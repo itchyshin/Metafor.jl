@@ -1,0 +1,144 @@
+{
+  "r_version": "R version 4.6.0 (2026-04-24)",
+  "metafor_version": "5.0.1",
+  "label": "R 5.0-1 cross-check",
+  "inputs": {
+    "seed": 50,
+    "data": {
+      "yi": [0.3649, -0.0525, 0.2099, 0.3572, -0.3183, 0.1166, 0.3082, 0.0227, 0.4927, -0.2337, 0.2886, 0.3664],
+      "vi": [0.0385, 0.059, 0.0547, 0.0354, 0.0395, 0.0421, 0.0415, 0.0445, 0.0463, 0.0571, 0.0333, 0.0576],
+      "x1": [-1.166, -0.3234, -0.3499, -0.5869, -1.5899, 1.6896, 0.5636, 2.6676, 0.3565, -0.3621, 0.5687, 0.0287]
+    },
+    "x2": ["a", "b", "c", "a", "b", "c", "a", "b", "c", "a", "b", "c"],
+    "study": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "mods": ["~x1", "~x1 + x2", "~x2 - 1", "~x1 * x2"]
+  },
+  "outputs": {
+    "model_matrix": [
+      {
+        "formula": "~x1",
+        "fn": "rma.uni",
+        "colnames": ["intrcpt", "x1"],
+        "nrow": 12,
+        "matrix": [
+          [1, -1.166],
+          [1, -0.3234],
+          [1, -0.3499],
+          [1, -0.5869],
+          [1, -1.5899],
+          [1, 1.6896],
+          [1, 0.5636],
+          [1, 2.6676],
+          [1, 0.3565],
+          [1, -0.3621],
+          [1, 0.5687],
+          [1, 0.0287]
+        ]
+      },
+      {
+        "formula": "~x1 + x2",
+        "fn": "rma.uni",
+        "colnames": ["intrcpt", "x1", "x2b", "x2c"],
+        "nrow": 12,
+        "matrix": [
+          [1, -1.166, 0, 0],
+          [1, -0.3234, 1, 0],
+          [1, -0.3499, 0, 1],
+          [1, -0.5869, 0, 0],
+          [1, -1.5899, 1, 0],
+          [1, 1.6896, 0, 1],
+          [1, 0.5636, 0, 0],
+          [1, 2.6676, 1, 0],
+          [1, 0.3565, 0, 1],
+          [1, -0.3621, 0, 0],
+          [1, 0.5687, 1, 0],
+          [1, 0.0287, 0, 1]
+        ]
+      },
+      {
+        "formula": "~x2 - 1",
+        "fn": "rma.uni",
+        "colnames": ["x2a", "x2b", "x2c"],
+        "nrow": 12,
+        "matrix": [
+          [1, 0, 0],
+          [0, 1, 0],
+          [0, 0, 1],
+          [1, 0, 0],
+          [0, 1, 0],
+          [0, 0, 1],
+          [1, 0, 0],
+          [0, 1, 0],
+          [0, 0, 1],
+          [1, 0, 0],
+          [0, 1, 0],
+          [0, 0, 1]
+        ]
+      },
+      {
+        "formula": "~x1 * x2",
+        "fn": "rma.uni",
+        "colnames": ["intrcpt", "x1", "x2b", "x2c", "x1:x2b", "x1:x2c"],
+        "nrow": 12,
+        "matrix": [
+          [1, -1.166, 0, 0, -0, -0],
+          [1, -0.3234, 1, 0, -0.3234, -0],
+          [1, -0.3499, 0, 1, -0, -0.3499],
+          [1, -0.5869, 0, 0, -0, -0],
+          [1, -1.5899, 1, 0, -1.5899, -0],
+          [1, 1.6896, 0, 1, 0, 1.6896],
+          [1, 0.5636, 0, 0, 0, 0],
+          [1, 2.6676, 1, 0, 2.6676, 0],
+          [1, 0.3565, 0, 1, 0, 0.3565],
+          [1, -0.3621, 0, 0, -0, -0],
+          [1, 0.5687, 1, 0, 0.5687, 0],
+          [1, 0.0287, 0, 1, 0, 0.0287]
+        ]
+      },
+      {
+        "formula": "~x1",
+        "fn": "rma.mv",
+        "colnames": ["intrcpt", "x1"],
+        "nrow": 12,
+        "matrix": [
+          [1, -1.166],
+          [1, -0.3234],
+          [1, -0.3499],
+          [1, -0.5869],
+          [1, -1.5899],
+          [1, 1.6896],
+          [1, 0.5636],
+          [1, 2.6676],
+          [1, 0.3565],
+          [1, -0.3621],
+          [1, 0.5687],
+          [1, 0.0287]
+        ]
+      },
+      {
+        "formula": "~x1 + x2",
+        "fn": "rma.mv",
+        "colnames": ["intrcpt", "x1", "x2b", "x2c"],
+        "nrow": 12,
+        "matrix": [
+          [1, -1.166, 0, 0],
+          [1, -0.3234, 1, 0],
+          [1, -0.3499, 0, 1],
+          [1, -0.5869, 0, 0],
+          [1, -1.5899, 1, 0],
+          [1, 1.6896, 0, 1],
+          [1, 0.5636, 0, 0],
+          [1, 2.6676, 1, 0],
+          [1, 0.3565, 0, 1],
+          [1, -0.3621, 0, 0],
+          [1, 0.5687, 1, 0],
+          [1, 0.0287, 0, 1]
+        ]
+      }
+    ],
+    "reporter_rmd": {
+      "mods_x1": "ERROR: Cannot currently use reporter function for models with moderators. This will be implemented eventually.",
+      "intercept_only": ["Table of Contents", "Analysis Report", "Generated with the reporter() Function of the metafor", "Package", "28 November, 2026", "Methods", "A random-effects model was fitted to the data. The amount of", "heterogeneity (i.e., \\(\\tau^2\\)), was", "estimated using the restricted maximum-likelihood estimator (Viechtbauer, 2005). In addition to the estimate", "of \\(\\tau^2\\), the \\(Q\\)-test for heterogeneity (Cochran, 1954) and the \\(I^2\\) statistic (Higgins &amp; Thompson, 2002) are reported. In", "case any amount of heterogeneity is detected (i.e., \\(\\hat{\\tau}^2 &gt; 0\\), regardless of the", "results of the \\(Q\\)-test), a", "prediction interval for the true outcomes is also provided (Riley et al., 2011). Studentized residuals and", "Cook’s distances are used to examine whether studies may be outliers", "and/or influential in the context of the model (Viechtbauer &amp; Cheung, 2010). Studies with a", "studentized residual larger than the \\(100", "\\times (1 - 0.05/(2 \\times k))\\)th percentile of a standard", "normal distribution are considered potential outliers (i.e., using a", "Bonferroni correction with two-sided \\(\\alpha", "= 0.05\\) for \\(k\\) studies", "included in the meta-analysis). Studies with a Cook’s distance larger", "than the median plus six times the interquartile range of the Cook’s", "distances are considered to be influential. The rank correlation test", "(Begg &amp; Mazumdar, 1994) and the", "regression test (Sterne &amp; Egger,", "2005), using the standard error of the observed outcomes as", "predictor, are used to check for funnel plot asymmetry. The analysis was", "carried out using R (version 4.6.0) (R Core Team,", "2020) and the metafor package (version 5.0.1)", "(Viechtbauer, 2010).", "Results", "A total of \\(k=12\\) studies were", "included in the analysis. The observed outcomes ranged from \\(-0.3183\\) to \\(0.4927\\), with the majority of estimates", "being positive (75%). The estimated average outcome based on the", "random-effects model was \\(\\hat{\\mu} =", "0.1684\\) (95% CI: \\(0.0237\\) to", "\\(0.3130\\)). Therefore, the average", "outcome differed significantly from zero (\\(z", "= 2.2816\\), \\(p = 0.0225\\)).", "According to the \\(Q\\)-test, there", "was no significant amount of heterogeneity in the true outcomes (\\(Q(11) = 16.0909\\), \\(p = 0.1378\\), \\(\\hat{\\tau}^2 = 0.0207\\), \\(I^2 = 31.7984\\)%). A 95% prediction", "interval for the true outcomes is given by \\(-0.1483\\) to \\(0.4851\\). Hence, although the average", "outcome is estimated to be positive, in some studies the true outcome", "may in fact be negative.", "An examination of the studentized residuals revealed that none of the", "studies had a value larger than \\(\\pm", "2.8653\\) and hence there was no indication of outliers in the", "context of this model. According to the Cook’s distances, one study (5)", "could be considered to be overly influential.", "Neither the rank correlation nor the regression test indicated any", "funnel plot asymmetry (\\(p = 0.3807\\)", "and \\(p = 0.4020\\), respectively).", "Notes", "This analysis report was dynamically generated for model object", "‘res0’ with the reporter() function of the", "metafor package. The model call that was used to fit", "the model was", "‘rma(yi = yi, vi = vi, data = dat, method = &quot;REML&quot;)’. This", "report provides an illustration of how the results of the model can be", "reported, but is not a substitute for a careful examination of the", "results.", "References", "Begg, C. B., &amp; Mazumdar, M. (1994). Operating characteristics of a", "rank correlation test for publication bias. Biometrics,", "50(4), 1088–1101. https://doi.org/10.2307/2533446", "Cochran, W. G. (1954). The combination of estimates from different", "experiments. Biometrics, 10(1), 101–129. https://doi.org/10.2307/3001666", "Higgins, J. P. T., &amp; Thompson, S. G. (2002). Quantifying", "heterogeneity in a meta-analysis. Statistics in Medicine,", "21(11), 1539–1558. https://doi.org/10.1002/sim.1186", "R Core Team. (2020). R: A language and environment for statistical", "computing. R Foundation for Statistical Computing. https://www.R-project.org/", "Riley, R. D., Higgins, J. P. T., &amp; Deeks, J. J. (2011).", "Interpretation of random effects meta-analyses. British Medical", "Journal, 342, d549. https://doi.org/10.1136/bmj.d549", "Sterne, J. A. C., &amp; Egger, M. (2005). Regression methods to detect", "publication and other bias in meta-analysis. In H. R. Rothstein, A. J.", "Sutton, &amp; M. Borenstein (Eds.), Publication bias in", "meta-analysis: Prevention, assessment and adjustment (pp. 99–110).", "Wiley.", "Viechtbauer, W. (2005). Bias and efficiency of meta-analytic variance", "estimators in the random-effects model. Journal of Educational and", "Behavioral Statistics, 30(3), 261–293. https://doi.org/10.3102/10769986030003261", "Viechtbauer, W. (2010). Conducting meta-analyses in R with", "the metafor package. Journal of Statistical Software,", "36(3), 1–48. https://doi.org/10.18637/jss.v036.i03", "Viechtbauer, W., &amp; Cheung, M. W.-L. (2010). Outlier and influence", "diagnostics for meta-analysis. Research Synthesis Methods,", "1(2), 112–125. https://doi.org/10.1002/jrsm.11", "// add bootstrap table styles to pandoc tables", "function bootstrapStylePandocTables() {", "$('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');", "}", "$(document).ready(function () {", "bootstrapStylePandocTables();", "});", "$(document).ready(function () {", "window.buildTabsets(\"TOC\");", "});", "$(document).ready(function () {", "$('.tabset-dropdown > .nav-tabs > li').click(function () {", "$(this).parent().toggleClass('nav-tabs-open');", "});", "});", "$(document).ready(function ()  {", "// temporarily add toc-ignore selector to headers for the consistency with Pandoc", "$('.unlisted.unnumbered').addClass('toc-ignore')", "// move toc-ignore selectors from section div to header", "$('div.section.toc-ignore')", ".removeClass('toc-ignore')", ".children('h1,h2,h3,h4,h5').addClass('toc-ignore');", "// establish options", "var options = {", "selectors: \"h1,h2,h3\",", "theme: \"bootstrap3\",", "context: '.toc-content',", "hashGenerator: function (text) {", "return text.replace(/[.\\\\/?&!#<>]/g, '').replace(/\\s/g, '_');", "},", "ignoreSelector: \".toc-ignore\",", "scrollTo: 0", "};", "options.showAndHide = false;", "options.smoothScroll = true;", "// tocify", "var toc = $(\"#TOC\").tocify(options).data(\"toc-tocify\");", "});", "(function () {", "var script = document.createElement(\"script\");", "script.type = \"text/javascript\";", "script.src  = \"https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML\";", "document.getElementsByTagName(\"head\")[0].appendChild(script);", "})();"]
+    }
+  }
+}

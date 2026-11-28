@@ -1,0 +1,513 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Ported from metafor R/formatters.r (fmtp, fmtp2, fmtx, fmtt), R/replmiss.r and R/dfround.r
+# (Wolfgang Viechtbauer), R 5.3-4, pinned commit 0031b3e. See PROVENANCE-W1-helpers.md.
+#
+# Data representation (shared with conv.jl):
+#  * NA is `missing`; NaN is NaN.
+#  * `HelperFrame` is a minimal R data.frame: column names, columns, per-column attributes
+#    (R attributes such as `ni`, `measure`, `tval`), optional row names, frame attributes and class.
+#  * `RFactor` is an R factor column.
+#  * fmtp/fmtp2/fmtx return a `FmtChar` (R: a `noquote` character vector or matrix);
+#    fmtt returns a `FmtChar` of length one, or an `RCall` when `call=true`.
+#  * `Int32` stands for an R integer scalar (`2L`); `Int`/`Float64` stand for an R double. This only
+#    matters for fmtx(drop0ifint=TRUE), which in R acts only when `digits` is an integer.
+
+using Printf
+
+# ------------------------------------------------------------------------------------------------
+# containers
+
+struct RFactor
+    levels::Vector{String}
+    codes::Vector{Union{Missing,Int}}
+end
+Base.length(f::RFactor) = length(f.codes)
+Base.getindex(f::RFactor, i::Int) = ismissing(f.codes[i]) ? missing : f.levels[f.codes[i]]
+RFactor(x::AbstractVector{<:Union{Missing,AbstractString}}) = begin
+    lv = sort(unique(String[v for v in x if !ismissing(v)]))
+    RFactor(lv, Union{Missing,Int}[ismissing(v) ? missing : findfirst(==(v), lv) for v in x])
+end
+
+mutable struct HelperFrame
+    names::Vector{String}
+    cols::Vector{Any}
+    colattrs::Vector{Dict{String,Any}}
+    rownames::Union{Nothing,Vector{String}}      # nothing: automatic row names 1..n
+    attrs::Dict{String,Any}
+    cls::Vector{String}
+end
+HelperFrame(names, cols; rownames=nothing, attrs=Dict{String,Any}(), cls=["data.frame"]) =
+    HelperFrame(String.(names), Any[c for c in cols], [Dict{String,Any}() for _ in cols], rownames,
+                Dict{String,Any}(attrs), String.(cls))
+Base.copy(f::HelperFrame) = HelperFrame(copy(f.names), Any[copy(c) for c in f.cols],
+    [copy(a) for a in f.colattrs], f.rownames === nothing ? nothing : copy(f.rownames), copy(f.attrs), copy(f.cls))
+nrow(f::HelperFrame) = isempty(f.cols) ? 0 : length(f.cols[1])
+ncol(f::HelperFrame) = length(f.cols)
+hasname(f::HelperFrame, nm) = nm in f.names
+colindex(f::HelperFrame, nm) = findfirst(==(nm), f.names)
+getcol(f::HelperFrame, nm) = f.cols[colindex(f, nm)]
+function setcol!(f::HelperFrame, nm, v; attrs=nothing)
+    i = colindex(f, nm)
+    if i === nothing
+        push!(f.names, nm); push!(f.cols, v); push!(f.colattrs, attrs === nothing ? Dict{String,Any}() : attrs)
+    else
+        f.cols[i] = v
+        attrs !== nothing && (f.colattrs[i] = attrs)
+    end
+    f
+end
+colattr(f::HelperFrame, nm) = f.colattrs[colindex(f, nm)]
+
+"""
+    FmtChar(values, names, rownames, colnames, noquote)
+
+Result of the `fmt*` functions (R: a `noquote` character vector, or matrix when `values` is a matrix).
+"""
+struct FmtChar
+    values::Array{String}
+    names::Union{Nothing,Vector{String}}
+    rownames::Union{Nothing,Vector{String}}
+    colnames::Union{Nothing,Vector{String}}
+    noquote::Bool
+end
+FmtChar(v::Vector{String}, names=nothing; noquote=true) = FmtChar(v, names, nothing, nothing, noquote)
+Base.length(x::FmtChar) = length(x.values)
+Base.getindex(x::FmtChar, i...) = x.values[i...]
+Base.iterate(x::FmtChar, s...) = iterate(x.values, s...)
+Base.size(x::FmtChar) = size(x.values)
+Base.eltype(::Type{FmtChar}) = String
+Base.show(io::IO, x::FmtChar) = print(io, x.noquote ? "noquote " : "", x.values)
+
+"A language object (R: the call returned by `fmtt(call=TRUE)`), kept as its deparsed text."
+struct RCall
+    text::String
+end
+Base.show(io::IO, x::RCall) = print(io, x.text)
+
+_fmt_stop(msg) = throw(ArgumentError(msg))
+
+# ------------------------------------------------------------------------------------------------
+# R numerics helpers
+
+# R's round(x, digits) (R >= 4.0.0 algorithm, src/nmath/fround.c)
+function _rround(x::Real, digits::Real)
+    x = float(x)
+    (isnan(x) || isnan(digits)) && return NaN
+    isfinite(x) || return x
+    dig = Int(floor(digits + 0.5))        # R: (int)floor(digits + 0.5)
+    dig > 308 + 15 && return x
+    dig < -308 && return 0.0
+    x == 0 && return x
+    dig == 0 && return round(x)
+    sgn = x < 0 ? -1.0 : 1.0
+    ax = abs(x)
+    if dig > 0
+        # already fewer digits than requested?
+        (dig + (floor(log2(ax)) + 0.5) * 0.301029995663981195 > 15) && return x
+        p10 = 10.0^dig
+        x10 = p10 * ax; i10 = floor(x10)
+        xd = i10 / p10; xu = ceil(x10) / p10
+        du = xu - ax; dd = ax - xd
+        return sgn * ((dd < du || (dd == du && iseven(Int(i10)))) ? xd : xu)
+    else
+        p10 = 10.0^(-dig)
+        return sgn * round(ax / p10) * p10
+    end
+end
+
+# as.character(<double>): up to 15 significant digits, fixed or scientific whichever is shorter
+function _rnum(x::Real)
+    x = float(x)
+    isnan(x) && return "NaN"
+    isinf(x) && return x > 0 ? "Inf" : "-Inf"
+    x == 0 && return "0"
+    s = @sprintf("%.14e", abs(x))
+    mant, ex = split(s, 'e')
+    e = parse(Int, ex)
+    digs = replace(replace(mant, "." => ""), r"0+$" => "")
+    isempty(digs) && (digs = "0")
+    d = length(digs)
+    sign = x < 0 ? "-" : ""
+    # fixed notation
+    if e >= 0
+        fixed = d <= e + 1 ? digs * "0"^(e + 1 - d) : digs[1:(e + 1)] * "." * digs[(e + 2):end]
+    else
+        fixed = "0." * "0"^(-e - 1) * digs
+    end
+    sci = (d == 1 ? digs : digs[1:1] * "." * digs[2:end]) * "e" * (e < 0 ? "-" : "+") * lpad(string(abs(e)), 2, '0')
+    return sign * (length(fixed) <= length(sci) ? fixed : sci)
+end
+
+# R's formatC(x, format = "f", digits, flag, width) for a single number (NA: `missing`)
+const _PFCACHE = Dict{String,Printf.Format}()
+function _formatC_f(x, digits, flag::AbstractString="", width=nothing; drop0trailing::Bool=false)
+    digits = digits < 0 ? 6 : Int(digits)
+    w = width === nothing ? digits + 1 : (Int(width) == 0 ? digits : Int(width))
+    local r::String
+    if ismissing(x) || !isfinite(x)
+        rq = ismissing(x) ? "NA" : isnan(x) ? "NaN" : x > 0 ? "Inf" : "-Inf"
+        if w < 0
+            left = true; w = -w
+        else
+            left = occursin('-', flag)
+        end
+        r = left ? rpad(rq, w) : lpad(rq, w)
+    else
+        fl = flag
+        d = digits
+        key = string(fl, "|", w, "|", d)
+        f = get!(() -> Printf.Format("%" * fl * string(w) * "." * string(d) * "f"), _PFCACHE, key)
+        r = Printf.format(f, float(x))
+    end
+    drop0trailing && (r = _drop0(r))
+    return r
+end
+function _drop0(r::String)
+    occursin('.', r) || return r
+    a, b = split(r, '.'; limit=2)
+    b = replace(b, r"0+$" => "")
+    return isempty(b) ? String(a) : string(a, ".", b)
+end
+
+_isna(x) = ismissing(x) || (x isa AbstractFloat && isnan(x))
+_vecof(x) = x isa AbstractArray ? x : [x]
+
+# ------------------------------------------------------------------------------------------------
+# fmtp
+
+function _clamp01(p)
+    return [(ismissing(v) || isnan(v)) ? v : (v < 0 ? 0.0 : v > 1 ? 1.0 : float(v)) for v in p]
+end
+
+function fmtp(p; digits=4, pname="", equal=false, sep=false, add0=false, quote=false, names=nothing)
+    pv = _clamp01(_vecof(p))
+    d = maximum(_vecof(digits)); d = max(d, 1)
+    d = Int(d)
+    cutoff = "." * "0"^(d - 1) * "1"
+    ncutoff = parse(Float64, cutoff)
+    eq = equal ? "=" : ""
+    if sep
+        pname != "" && (pname = pname * " ")
+        sp = " "
+    else
+        sp = ""
+    end
+    out = String[]
+    for v in pv
+        if _isna(v)
+            push!(out, string(pname, eq, sp, "NA"))
+        elseif v >= ncutoff
+            push!(out, string(pname, eq, sp, _formatC_f(v, d)))
+        else
+            push!(out, string(pname, "<", sp, add0 ? "0" : "", cutoff))
+        end
+    end
+    return FmtChar(out, names === nothing ? _names_of(p) : names; noquote=!quote)
+end
+_names_of(x) = x isa NamedVec ? x.names : nothing
+
+# ------------------------------------------------------------------------------------------------
+# fmtp2
+
+function fmtp2(p; cutoff=(0.001, 0.06), pname="p", sep=true, add0=false, quote=false, names=nothing)
+    pv = _clamp01(_vecof(p))
+    cutoff = collect(_vecof(cutoff))
+    length(cutoff) == 1 && _fmt_stop("Argument 'cutoff' must be of length 2.")
+    cutoff = sort(float.(cutoff))
+    cutoff[1] == 0 && _fmt_stop("The lower 'cutoff' value must be > 0.")
+    digits1 = length(_formatC_f(cutoff[1], 10; drop0trailing=true)) - 2
+    digits2 = length(_formatC_f(cutoff[2], 10; drop0trailing=true)) - 2
+    if sep
+        pname != "" && (pname = pname * " ")
+        sp = " "
+    else
+        sp = ""
+    end
+    out = String[]
+    for x in pv
+        if _isna(x)
+            push!(out, string(pname, "=", sp, "NA"))
+        elseif x < cutoff[1]
+            push!(out, string(pname, "<", sp, _formatC_f(cutoff[1], digits1)))
+        elseif x < cutoff[2]
+            push!(out, string(pname, "=", sp, _formatC_f(x, digits1)))
+        else
+            push!(out, string(pname, "=", sp, _formatC_f(x, digits2)))
+        end
+    end
+    add0 || (out = String[replace(s, "0." => ".") for s in out])
+    return FmtChar(out, names === nothing ? _names_of(p) : names; noquote=!quote)
+end
+
+# ------------------------------------------------------------------------------------------------
+# fmtx
+
+"""
+    fmtx(x; digits=4, flag="", quote=false, addwidth, drop0ifint, add0, thresh, postfix)
+
+R `fmtx()`. `x` is a number, a vector, or a matrix.
+"""
+function fmtx(x; digits=4, flag="", quote=false, names=nothing, kwargs...)
+    if x isa AbstractMatrix
+        nc = size(x, 2)
+        dg = digits isa AbstractArray ? digits : fill(digits, nc)       # .expand1
+        out = Matrix{String}(undef, size(x, 1), nc)
+        for j in 1:nc
+            j > length(dg) && throw(BoundsError(dg, j))             # R: "subscript out of bounds"
+            out[:, j] = fmtx(x[:, j]; digits=dg[j], flag=flag, kwargs...).values
+        end
+        dn = get(kwargs, :dimnames, (nothing, nothing))
+        return FmtChar(out, nothing, get(kwargs, :rownames, nothing), get(kwargs, :colnames, nothing), !quote)
+    end
+    kw = Dict{Symbol,Any}(kwargs)
+    width = haskey(kw, :addwidth) ? digits .+ kw[:addwidth] : nothing
+    drop0ifint = get(kw, :drop0ifint, false)
+    add0 = get(kw, :add0, true)
+    postfix = get(kw, :postfix, "")
+    xv = _vecof(x)
+    dg = digits
+    if haskey(kw, :thresh) && kw[:thresh] !== nothing
+        length(xv) != 1 && _fmt_stop("Can only use 'thresh' when 'x' is a scalar.")
+        (!_isna(xv[1]) && abs(xv[1]) <= kw[:thresh]) && (dg = 0)
+    end
+    out = String[]
+    for v in xv
+        if _isna(v)
+            push!(out, "NA" * postfix)
+            continue
+        end
+        # R >= 4.2: formatC() does `if (digits < 0L)`, an error for a vector of digits
+        (dg isa AbstractArray && length(dg) > 1) && _fmt_stop("the condition has length > 1")
+        dgs = dg isa AbstractArray ? dg[1] : dg
+        w = width === nothing ? nothing : (width isa AbstractArray ? width[1] : width)
+        s = _formatC_f(v, dgs, flag, w; drop0trailing=(drop0ifint && dgs isa Int32))
+        add0 || (s = replace(s, "0." => "."))
+        push!(out, s * postfix)
+    end
+    return FmtChar(out, names === nothing ? _names_of(x) : names; noquote=!quote)
+end
+
+# ------------------------------------------------------------------------------------------------
+# fmtt
+
+_dq(s) = "\"" * replace(replace(string(s), "\\" => "\\\\"), "\"" => "\\\"") * "\""
+
+function fmtt(val, tname=nothing; df=nothing, df1=nothing, df2=nothing, pval=nothing, digits=4,
+              pname="p-val", format=1, sep=true, quote=false, call=false, flag="")
+    _vecof(val) |> length != 1 && _fmt_stop("Argument 'val' must be a scalar.")
+    (format == 1 || format == 2) || _fmt_stop("Argument 'format' can only be equal to 1 or 2.")
+    pval === nothing && _fmt_stop("Must specify the 'pval' argument.")
+    sepset = sep
+    sp = sep ? " " : ""
+    # digits: c(test=, pval=)
+    local dtest, dpval
+    if digits isa Real || (digits isa AbstractArray && length(digits) == 1)
+        dtest = dpval = _vecof(digits)[1]
+    elseif digits isa NamedVec && length(digits.values) == 2 || (digits isa AbstractArray && length(digits) == 2)
+        v = digits isa NamedVec ? digits.values : digits
+        dtest, dpval = v[1], v[2]          # names are overwritten with c("test", "pval") in order
+    elseif digits isa NamedVec && all(nm -> nm in digits.names, ("test", "pval"))
+        dtest = digits.values[findfirst(==("test"), digits.names)]
+        dpval = digits.values[findfirst(==("pval"), digits.names)]
+    else
+        _fmt_stop("Argument 'digits' must have a 'test' and a 'pval' element.")
+    end
+    tname === nothing && _fmt_stop("argument \"tname\" is missing, with no default")
+    fval = fmtx(val; digits=dtest, flag=flag)
+    fp = fmtp(pval; digits=dpval, equal=true, sep=sepset)
+    vs = fval.values[1]; ps = fp.values[1]
+    # parts of paste(..., sep = ""), as (text, deparse) pairs
+    parts = Tuple{String,String}[]
+    lit(s) = push!(parts, (s, _dq(s)))
+    num(x) = push!(parts, (_rnum(x), _rnum(x)))
+    valp() = push!(parts, (vs, "structure(" * _dq(vs) * ", class = c(right = \"noquote\"))"))
+    pvp() = push!(parts, (ps, "structure(" * _dq(ps) * ", class = \"noquote\")"))
+    hasdf = df !== nothing
+    hasdf12 = df1 !== nothing && df2 !== nothing
+    if format == 1
+        if !hasdf
+            if hasdf12
+                lit(tname); lit("(df1"); lit(sp); lit("="); lit(sp); num(df1); lit(","); lit(sp); lit("df2"); lit(sp)
+                lit("="); lit(sp); num(_rround(df2, 2)); lit(")"); lit(sp); lit("="); lit(sp); valp(); lit(", ")
+                lit(pname); lit(sp); pvp()
+            else
+                lit(tname); lit(sp); lit("="); lit(sp); valp(); lit(", "); lit(pname); lit(sp); pvp()
+            end
+        else
+            lit(tname); lit("(df"); lit(sp); lit("="); lit(sp); num(df); lit(")"); lit(sp); lit("="); lit(sp); valp()
+            lit(", "); lit(pname); lit(sp); pvp()
+        end
+    else
+        if !hasdf
+            if hasdf12
+                lit(tname); lit(sp); lit("="); lit(sp); valp(); lit(", df1"); lit(sp); lit("="); lit(sp); num(df1)
+                lit(", df2"); lit(sp); lit("="); lit(sp); num(_rround(df2, 2)); lit(", "); lit(pname); lit(sp); pvp()
+            else
+                lit(tname); lit(sp); lit("="); lit(sp); valp(); lit(", "); lit(pname); lit(sp); pvp()
+            end
+        else
+            lit(tname); lit(sp); lit("="); lit(sp); valp(); lit(", df"); lit(sp); lit("="); lit(sp); num(df)
+            lit(", "); lit(pname); lit(sp); pvp()
+        end
+    end
+    if call
+        return RCall("paste(" * join((p[2] for p in parts), ", ") * ")")
+    end
+    return FmtChar([join((p[1] for p in parts))]; noquote=!quote)
+end
+
+# ------------------------------------------------------------------------------------------------
+# column access helper shared with conv.jl (R: .getx)
+
+_stopf(msg) = throw(ArgumentError(msg))
+
+_isnumeric_val(x) = x === nothing || all(_isna, x isa AbstractArray ? x : [x]) ||
+                    (x isa AbstractArray ? all(v -> ismissing(v) || v isa Real && !(v isa Bool), x) : x isa Real && !(x isa Bool))
+
+"""
+    _getx(name, val, data; checknumeric=false, checknull=true, default=nothing)
+
+R's `.getx()`: `val` is a value, `nothing` (argument not specified), or a `Symbol` naming a variable
+in `data`. A `Symbol` that cannot be resolved is an error with R's message.
+"""
+function _getx(name::AbstractString, val, data; checknumeric::Bool=false, checknull::Bool=true, default=nothing)
+    out = val
+    if val isa Symbol
+        nm = String(val)
+        if data isa HelperFrame && hasname(data, nm)
+            out = getcol(data, nm)
+        else
+            _stopf("Cannot find the object/variable ('$nm') specified for the '$name' argument.")
+        end
+    end
+    if out === nothing && val === nothing && default !== nothing
+        out = default
+    end
+    if checknumeric && out !== nothing && !(out isa AbstractVector{<:Union{Missing,AbstractString}} && false) &&
+       !_isnumeric_val(out)
+        _stopf("The object/variable specified for the '$name' argument is not numeric.")
+    end
+    return out
+end
+
+# ------------------------------------------------------------------------------------------------
+# replmiss
+
+_to_frame(data::HelperFrame) = data
+function _to_frame(data::AbstractMatrix; colnames=nothing, rownames=nothing)
+    nc = size(data, 2)
+    cn = colnames === nothing ? ["X$j" for j in 1:nc] : colnames
+    HelperFrame(cn, [Vector(data[:, j]) for j in 1:nc]; rownames=rownames)
+end
+function _to_frame(data::AbstractDict)
+    HelperFrame(collect(String.(keys(data))), [data[k] for k in keys(data)])
+end
+
+"""
+    replmiss(x, y; data=nothing)
+
+R `replmiss(x, y, data)`: replace the NAs in `x` by the corresponding values of `y` (`y` may be a
+scalar). `x`, `y` may be vectors, lists (`Vector{Any}`), factors (`RFactor`), matrices or
+`HelperFrame`s; with `data`, a `Symbol` argument names a column of `data`.
+"""
+function replmiss(x, y=nothing; data=nothing)
+    if data !== nothing && !(data isa HelperFrame)
+        data = _to_frame(data)
+    end
+    x = _getx("x", x, data; checknull=false)
+    y = _getx("y", y, data; checknull=false)
+    ylen(v) = v === nothing ? 0 : (v isa HelperFrame ? ncol(v) : (v isa AbstractArray || v isa RFactor ? length(v) : 1))
+    ylen(y) == 0 && return x
+    if x === nothing || (x isa AbstractArray && length(x) == 0)
+        x = Union{Missing,Float64}[missing for _ in 1:ylen(y)]
+    end
+    return _replmiss(x, y)
+end
+
+function _replmiss(x::HelperFrame, y::HelperFrame)
+    out = copy(x)
+    for j in 1:ncol(x)
+        out.cols[j] = _replmiss(x.cols[j], y.cols[j])
+    end
+    out
+end
+function _replmiss(x::RFactor, y)
+    codes = copy(x.codes)
+    warned = false
+    for i in eachindex(codes)
+        if ismissing(codes[i])
+            v = y isa RFactor ? y[mod1(i, length(y))] : (y isa AbstractArray ? y[mod1(i, length(y))] : y)
+            if !ismissing(v)
+                k = findfirst(==(string(v)), x.levels)
+                if k === nothing
+                    warned = true
+                else
+                    codes[i] = k
+                end
+            end
+        end
+    end
+    warned && @warn "invalid factor level, NA generated"
+    RFactor(x.levels, codes)
+end
+function _replmiss(x::AbstractArray, y)
+    yv = y isa RFactor ? [y[i] for i in 1:length(y)] : (y isa AbstractArray ? y : fill(y, length(x)))
+    length(yv) == 1 && length(x) != 1 && (yv = fill(yv[1], length(x)))
+    length(x) != length(yv) && _stopf("Length of 'x' and 'y' are not the same.")
+    out = copy(x)
+    if x isa AbstractVector{Float64} || x isa AbstractVector{Int}
+        # no NA possible in a Float64 vector, except NaN
+        out = Vector{Union{Missing,promote_type(eltype(x), Float64)}}(x)
+    end
+    isnax = [_isna(v) for v in x]
+    T = eltype(out)
+    for i in eachindex(out)
+        if isnax[i]
+            v = yv[i]
+            if T === Any || (T <: Union{Missing,Float64} && (v isa Real || ismissing(v))) || (v isa T) || ismissing(v)
+                out[i] = v
+            else
+                out = convert(Array{Any}, out); out[i] = v; T = Any
+            end
+        end
+    end
+    return out
+end
+_replmiss(x, y) = _replmiss([x], y)
+
+# ------------------------------------------------------------------------------------------------
+# dfround
+
+"""
+    dfround(x; digits=0, drop0=true)
+
+R `dfround(x, digits, drop0)`: round the numeric columns of a data frame (or matrix) to `digits`
+(scalar or one per column); with `drop0=false` the column is formatted with `formatC(format="f")`
+(character, trailing zeros kept).
+"""
+function dfround(x; digits=0, drop0=true)
+    if x isa AbstractMatrix
+        x = _to_frame(x; colnames=get(x isa Matrix ? Dict() : Dict(), :colnames, nothing))
+        x.names = [string(j) for j in 1:ncol(x)]
+    end
+    x isa HelperFrame || _stopf("Argument 'x' must be an object of class \"data.frame\".")
+    x = copy(x)
+    p = ncol(x)
+    dg = digits isa AbstractArray ? digits : (_rlen(digits) == 1 ? fill(digits, p) : digits)
+    d0 = drop0 isa AbstractArray ? drop0 : (_rlen(drop0) == 1 ? fill(drop0, p) : drop0)
+    p != length(dg) && _stopf("Number of columns in 'x' ($p) does not match the length of 'digits' ($(length(dg))).")
+    p != length(d0) && _stopf("Number of columns in 'x' ($p) does not match the length of 'drop0' ($(length(d0))).")
+    all(v -> v isa Real && !(v isa Bool) || ismissing(v), dg) || _stopf("Argument 'digits' must be a numeric vector.")
+    all(v -> v isa Bool || ismissing(v), d0) || _stopf("Argument 'drop0' must be a logical vector.")
+    for i in 1:p
+        col = x.cols[i]
+        (col isa AbstractVector{<:Union{Missing,Real}} && !(col isa AbstractVector{<:Union{Missing,Bool}})) || continue
+        if d0[i]
+            x.cols[i] = Union{Missing,Float64}[ismissing(v) ? missing : (ismissing(dg[i]) ? missing : _rround(v, dg[i])) for v in col]
+        else
+            x.cols[i] = String[_formatC_f(v, ismissing(dg[i]) ? 6 : dg[i]) for v in col]
+        end
+    end
+    return x
+end
+_rlen(x) = x isa AbstractArray ? length(x) : 1

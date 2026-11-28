@@ -1,0 +1,1707 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Slice S2: methods for rma_uni objects: predict, confint, anova, fitstats, logLik, leave1out,
+# blup, ranef, rstandard, rstudent, hatvalues, cooks_distance, influence, weights.
+# Ported from metafor R/predict.rma.r, confint.rma.uni.r, anova.rma.r, fitstats.rma.r,
+# leave1out.rma.uni.r, blup.rma.uni.r, ranef.rma.uni.r, rstandard.rma.uni.r, hatvalues.rma.uni.r,
+# influence.rma.uni.r, weights.rma.uni.r (5.3-4), Copyright (C) Wolfgang Viechtbauer.
+#
+# These are generic functions of this module (not extensions of StatsBase), so that loading the
+# port next to StatsBase/Statistics does not cause method pirating.
+
+const UniLike = Union{RmaUni,RmaLs}
+
+for f in (:predict, :confint, :anova, :fitstats, :logLik, :leave1out, :blup, :ranef, :rstandard,
+          :rstudent, :hatvalues, :cooks_distance, :influence, :weights, :coef, :vcov, :fitted, :residuals, :deviance,
+          :AIC, :BIC, :nobs, :df_residual, :dfbetas)
+    @eval function $f end
+end
+
+_psort(a, b) = (isnan(a) || isnan(b)) ? (a, b) : (min(a, b), max(a, b))
+_sortpairs(lb, ub) = (r = _psort.(lb, ub); (first.(r), last.(r)))
+
+function _crit(x, alpha, ddf)
+    x.test in ("knha", "adhoc", "t") ? (ddf > 0 ? _qt_upper(alpha / 2, ddf) : NaN) : _qnorm_upper(alpha / 2)
+end
+
+# ---------------------------------------------------------------- predict
+
+# side tables with the further R list elements of predict() / leave1out() results (read by getproperty, see print_s5.jl)
+const _PRED_EXTRA = WeakKeyDict{Vector{Float64},NamedTuple}()
+const _L1O_EXTRA = WeakKeyDict{Vector{Float64},NamedTuple}()
+
+# R: .chkddd / predtype handling (quirk kept: any prefix of "default", "simple", "riley" is accepted but only the exact word acts)
+function _predtype(pi_type, predtype)
+    pt = predtype === nothing ? (pi_type === nothing ? "default" : lowercase(String(pi_type))) : lowercase(String(predtype))
+    spec = nothing
+    if any(startswith(w, pt) for w in ("default", "simple", "riley")) || occursin(r"^t[0-9]*$", pt)
+        if occursin(r"^t[0-9]+$", pt)
+            spec = parse(Float64, pt[2:end]); pt = "tdf"
+        end
+    else
+        throw(ArgumentError("Unknown option specified for the 'predtype' argument."))
+    end
+    return pt, spec
+end
+
+_TARGS_FUNS = ()
+function _istargsfun(f)
+    f isa Function || return false
+    return f in (transf_exp_int, transf_ilogit_int, transf_iprobit_int, transf_ztor_int, transf_iarcsin_int, transf_iahw_int,
+                 transf_iabt_int, transf_dtocles_int, transf_exp_mode, transf_ilogit_mode, transf_iprobit_mode, transf_ztor_mode,
+                 transf_iarcsin_mode, transf_iahw_mode, transf_iabt_mode)
+end
+function _apptransf(f, v, targs)
+    [isnan(z) ? (targs === nothing ? NaN : NaN) : (targs === nothing ? f(z) : f(z; targs=targs)) for z in v]
+end
+
+# newmods / newscale -> design matrix (R predict.rma / predict.rma.ls)
+function _newdesign(nm, p, int_incl, int_only, intercept, int_spec, what, ls)
+    if !(nm isa AbstractVector || nm isa AbstractMatrix || nm isa Number)
+        throw(ArgumentError("Argument '$what' should be a vector or matrix, but is of class '$(typeof(nm))'."))
+    end
+    nm isa Number && (nm = [nm])
+    ncol_ = nm isa AbstractMatrix ? size(nm, 2) : 1
+    single = ncol_ == 1 && ((!int_incl && p == 1) || (int_incl && p == 2))
+    if single
+        k_new = length(nm); X = reshape(Float64.(vec(nm)), :, 1)
+    elseif nm isa AbstractVector || size(nm, 1) == 1
+        k_new = 1; X = reshape(Float64.(vec(permutedims(nm isa AbstractVector ? reshape(nm, :, 1) : nm))), 1, :)
+    else
+        k_new = size(nm, 1); X = Float64.(nm)
+    end
+    if !single && size(X, 2) == p
+        int_spec && @warn "Arguments 'intercept' ignored when '$what' includes 'p' columns."
+    else
+        addint = ls ? (int_incl && !(int_only && size(X, 2) == 1 && size(X, 1) == 1 && X[1, 1] == 1)) : int_incl
+        if addint
+            X = hcat(fill(intercept ? 1.0 : 0.0, size(X, 1)), X)
+        end
+    end
+    return X, k_new
+end
+
+"""
+    predict(x::Rma; newmods, intercept, level, adjust=false, transf, targs, vcov=false, addx=false, newscale, addz=false, prob,
+            digits, pi_type, predtype, newvi, na_action="na.omit") -> PredictRma
+
+Predicted values with confidence and prediction intervals (R: `predict.rma`, `predict.rma.ls`). Fields (`.` as `_`):
+`pred, se, ci_lb, ci_ub, pi_lb, pi_ub, cr_lb, cr_ub, slab, method, test, transf, pred_type, ddf, pi_dist, pi_ddf, pi_se`
+(and `X`, `Z`, `prob` on request). With `vcov=true` (and no `transf`) a list `(pred, vcov)` is returned.
+"""
+function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adjust=false, transf=nothing, targs=nothing,
+                 vcov::Bool=false, addx::Bool=false, newscale=nothing, addz::Bool=false, prob=nothing, digits=nothing,
+                 pi_type=nothing, predtype=nothing, newvi=nothing, na_action="na.omit", verbose=false, kwargs...)
+    na = _naact(na_action)
+    ls = x isa RmaLs
+    adjust isa Bool || throw(ArgumentError("Argument 'adjust' must be a logical."))
+    alpha = level === nothing ? x.level : _level(level)
+    transf === false && (transf = nothing)
+    (targs === nothing && _istargsfun(transf) && !ls) && (targs = (tau2=x.tau2,))
+    (targs === nothing && _istargsfun(transf) && ls) && (targs = nothing)
+    ptype, spec_ddf = _predtype(pi_type, predtype)
+    int_spec = intercept !== nothing
+    icpt = intercept === nothing ? x.intercept : intercept
+    if newmods !== nothing && x.int_only && !(ls && newmods isa Number && newmods == 1)
+        throw(ArgumentError("Cannot specify new moderator values for models without moderators."))
+    end
+    if ls && newscale !== nothing && x.Z_int_incl && x.q == 1 && !(newscale isa Number && newscale == 1)
+        throw(ArgumentError("Cannot specify new scale values for models without scale variables."))
+    end
+    local X_new::Matrix{Float64}, Z_new::Matrix{Float64}
+    k_new = 0; tau2_f = nothing
+    pred_mui = true
+    if newmods !== nothing
+        X_new, k_new = _newdesign(newmods, x.p, x.int_incl, x.int_only, icpt, int_spec, "newmods", ls)
+        size(X_new, 2) == x.p || throw(ArgumentError("Dimensions of 'newmods' ($(size(X_new, 2))) do not match the dimensions of the model ($(x.p))."))
+    end
+    if ls && newscale !== nothing
+        zicpt = (newmods !== nothing || intercept === nothing) ? true : intercept
+        Z_new, Zk = _newdesign(newscale, x.q, x.Z_int_incl, x.Z_int_incl && x.q == 1, zicpt, int_spec, "newscale", true)
+        if x.Z_int_incl && newmods !== nothing && !(size(Z_new, 2) == x.q)
+            # R: with newmods the scale intercept is always 1 (handled by recomputation below)
+        end
+        size(Z_new, 2) == x.q || throw(ArgumentError("Dimensions of 'newscale' ($(size(Z_new, 2))) do not match the dimensions of the scale model ($(x.q))."))
+    end
+    if newmods === nothing
+        if ls && newscale !== nothing
+            k_new = Zk; addx = false; pred_mui = false
+        elseif x.int_only
+            k_new = 1; X_new = ones(1, 1)
+        else
+            k_new = x.k_f; X_new = x.X_f
+        end
+        if ls && newscale === nothing
+            k_new = x.k_f; X_new = x.X_f; Z_new = x.Z_f
+            tau2_f = x.tau2_f isa Number ? fill(x.tau2_f, x.k_f) : x.tau2_f
+        end
+    elseif ls
+        if newscale === nothing
+            Z_new = fill(NaN, k_new, x.q); tau2_f = fill(NaN, k_new); addz = false
+        else
+            tau2_f = [dot(Z_new[i, :], x.alpha) for i in 1:Zk]
+            if x.link == "log"
+                tau2_f = exp.(tau2_f)
+            else
+                any(tau2_f .< 0) && @warn "Negative predicted 'tau2' values constrained to 0."
+                tau2_f = max.(tau2_f, 0.0)
+            end
+            if k_new == 1 && Zk > 1
+                X_new = X_new[fill(1, Zk), :]; k_new = Zk
+            end
+            if length(tau2_f) == 1 && k_new > 1
+                Z_new = Z_new[fill(1, k_new), :]; tau2_f = fill(tau2_f[1], k_new)
+            end
+            length(tau2_f) == k_new || throw(ArgumentError("Dimensions of 'newmods' ($(k_new)) do not match the dimensions of 'newscale' ($(length(tau2_f)))."))
+        end
+    end
+    beta = _betav(x)
+    local pred, vpred, ddf, crit, pi_dist
+    cl(a, d) = d > 0 ? _qt_upper(a / (adjust ? 2 * k_new : 2), d) : NaN
+    if pred_mui
+        dfs = x.dfs isa Missing ? x.k - x.p : x.dfs
+        ddf = ls ? [dfs] : fill(dfs, k_new)
+        pred = [dot(X_new[i, :], beta) for i in 1:k_new]
+        vpred = [X_new[i, :]' * x.vb * X_new[i, :] for i in 1:k_new]
+        if x.test in ("knha", "adhoc", "t")
+            crit = [cl(alpha, d) for d in ddf]; pi_dist = "t"
+        else
+            crit = fill(_qnorm_upper(alpha / (adjust ? 2 * k_new : 2)), k_new); pi_dist = "norm"
+        end
+    else
+        dfa = x.ddf_alpha isa Missing ? x.k - x.q : x.ddf_alpha
+        ddf = [dfa]
+        pred = [dot(Z_new[i, :], x.alpha) for i in 1:k_new]
+        vpred = [Z_new[i, :]' * x.va * Z_new[i, :] for i in 1:k_new]
+        crit = x.test in ("knha", "adhoc", "t") ? [cl(alpha, d) for d in ddf] : fill(_qnorm_upper(alpha / (adjust ? 2 * k_new : 2)), k_new)
+        pi_dist = x.test in ("knha", "adhoc", "t") ? "t" : "norm"
+    end
+    vpred = [v < 0 ? NaN : v for v in vpred]
+    se = sqrt.(vpred)
+    ci_lb = pred .- crit .* se; ci_ub = pred .+ crit .* se
+    vcovpred = nothing
+    pi_ddf = copy(ddf); pi_se = nothing
+    pi_lb = fill(NaN, k_new); pi_ub = fill(NaN, k_new)
+    probval = nothing
+    if pred_mui
+        if vcov
+            V = X_new * x.vb * X_new'
+            vcovpred = (V .+ V') ./ 2
+        end
+        vp = vpred
+        if ptype == "simple"
+            crit = fill(_qnorm_upper(alpha / (adjust ? 2 * k_new : 2)), k_new); vp = 0.0; pi_dist = "norm"
+        end
+        if ptype in ("riley", "t", "tdf")
+            if ptype == "riley"
+                pi_ddf = ls ? [x.k - x.p - x.q] : ddf .- x.parms .+ x.p
+            elseif ptype == "t"
+                pi_ddf = ls ? [x.k - x.p] : copy(ddf)
+            else
+                pi_ddf = fill(spec_ddf, k_new)
+            end
+            ls && ptype != "tdf" && (pi_ddf = [float(pi_ddf[1])])
+            pi_ddf = [max(float(d), 1.0) for d in pi_ddf]
+            crit = [cl(alpha, d) for d in pi_ddf]; pi_dist = "t"
+        end
+        nv = newvi === nothing ? 0.0 : (newvi isa Number ? fill(float(newvi), k_new) : collect(Float64, newvi))
+        (nv isa Number || length(nv) == k_new) || throw(ArgumentError("Length of the 'newvi' argument ($(length(nv))) does not match the number of predicted values ($k_new)."))
+        t2 = ls ? tau2_f : x.tau2
+        pi_se = sqrt.(vp .+ t2 .+ nv)
+        pi_lb = pred .- crit .* pi_se; pi_ub = pred .+ crit .* pi_se
+        if prob !== nothing
+            adjust && throw(ArgumentError("Cannot use 'prob' argument when adjust=TRUE."))
+            lower = occursin("<", prob)
+            pv = tryparse(Float64, replace(String(prob), r"[<=>]" => ""))
+            if pv !== nothing
+                probval = [begin z = (pv - pred[i]) / pi_se[i]
+                    pi_dist == "norm" ? (lower ? cdf(Normal(), z) : ccdf(Normal(), z)) :
+                                        (lower ? cdf(TDist(pi_ddf[i]), z) : ccdf(TDist(pi_ddf[i]), z)) end for i in 1:k_new]
+            end
+        end
+    else
+        if vcov
+            V = Z_new * x.va * Z_new'
+            vcovpred = (V .+ V') ./ 2
+        end
+    end
+    tf_on = transf isa Function
+    if tf_on
+        pred = _apptransf(transf, pred, targs); se = fill(NaN, k_new)
+        ci_lb = _apptransf(transf, ci_lb, targs); ci_ub = _apptransf(transf, ci_ub, targs)
+        pi_lb = _apptransf(transf, pi_lb, targs); pi_ub = _apptransf(transf, pi_ub, targs)
+    end
+    ci_lb, ci_ub = _sortpairs(ci_lb, ci_ub)
+    pi_lb, pi_ub = _sortpairs(pi_lb, pi_ub)
+    if ls && !pred_mui && x.link == "identity" && !tf_on
+        any(pred .< 0) && @warn "Negative predicted 'tau2' values constrained to 0."
+        pred = max.(pred, 0.0); ci_lb = [v < 0 ? 0.0 : v for v in ci_lb]; ci_ub = [v < 0 ? 0.0 : v for v in ci_ub]
+    end
+    fromfit = pred_mui ? (newmods === nothing && !x.int_only) : (newscale === nothing)
+    slab = fromfit ? x.slab : string.(1:k_new)
+    k_new == 1 && !fromfit && (slab = [""])
+    k_new == 1 && x.int_only && newmods === nothing && (slab = [""])
+    not_na = trues(k_new)
+    if na == :omit
+        not_na = fromfit ? x.not_na : .!isnan.(pred)
+    end
+    na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
+    sel(v) = (v isa AbstractVector && length(v) == k_new) ? v[not_na] : v
+    if na == :exclude && fromfit
+        ex(v) = [x.not_na[i] ? v[i] : NaN for i in eachindex(v)]
+        pred, se, ci_lb, ci_ub, pi_lb, pi_ub = ex(pred), ex(se), ex(ci_lb), ex(ci_ub), ex(pi_lb), ex(pi_ub)
+        if pi_se !== nothing; pi_se = ex(pi_se); end
+    end
+    fe = _isFE(x.method)
+    dropPI = fe || !pred_mui || (tf_on && _istargsfun(transf))
+    ex_ = Dict{Symbol,Any}()
+    if !dropPI
+        ex_[:cr_lb] = sel(pi_lb); ex_[:cr_ub] = sel(pi_ub)
+    end
+    probval !== nothing && (ex_[:prob] = sel(probval))
+    addx && (ex_[:X] = X_new[not_na, :]; ex_[:Xnames] = x.coefnames)
+    (ls && addz && @isdefined(Z_new)) && (ex_[:Z] = Z_new[not_na, :]; ex_[:Znames] = x.alphanames)
+    ex_[:digits] = digits
+    ex_[:pred_type] = pred_mui ? "location" : "scale"
+    x.test != "z" && (ex_[:ddf] = ddf)
+    if pred_mui
+        ex_[:pi_dist] = pi_dist
+        pi_dist == "t" && (ex_[:pi_ddf] = pi_ddf)
+        ex_[:pi_se] = pi_se
+    end
+    out = PredictRma(sel(pred), sel(se), sel(ci_lb), sel(ci_ub), sel(pi_lb), sel(pi_ub), String.(sel(slab)), x.method, x.test, tf_on)
+    _PRED_EXTRA[getfield(out, :pred)] = NamedTuple(ex_)
+    if vcov && !tf_on
+        vc = vcovpred[not_na, not_na]
+        return RmaList((pred=out, vcov=vc), "list")
+    end
+    return out
+end
+
+# ---------------------------------------------------------------- confint
+
+"""
+    Confint
+
+Result returned by `confint(x; ...)`: confidence intervals for the model coefficients and for the
+heterogeneity measures. Adapted from the R help page `confint.rma` ("confint" in metafor).
+
+# Fields
+- `fixed`: matrix with columns estimate, ci_lb, ci_ub, one row per coefficient (`nothing` unless `fixed=true`).
+- `random`: matrix with the same columns and one row per heterogeneity measure (tau^2, tau, I^2(%), H^2),
+  or per scale coefficient for location-scale models (`nothing` if `random=false`).
+- `ci_null`: whether the interval for tau^2 was set to the null value because the search range was too narrow.
+- `lb_sign`, `ub_sign`: sign strings used when printing bounds that hit the edge of the search range.
+- `tau2_min`: the smallest value of tau^2 allowed in the model.
+- `fixed_names`, `random_names`: row names of `fixed` and `random`.
+- `digits`: number of digits used when printing (`nothing` for the default).
+
+# Example
+```julia
+using Metafor
+yi = [0.1, 0.4, -0.2, 0.3, 0.5, 0.0]     # made-up effect sizes
+vi = [0.04, 0.05, 0.03, 0.06, 0.04, 0.05]
+res = rma_uni(yi, vi)
+ci = confint(res)        # a Confint
+ci.random                # rows tau^2, tau, I^2(%), H^2
+```
+"""
+struct Confint
+    fixed::Union{Nothing,Matrix{Float64}}     # columns: estimate, ci_lb, ci_ub
+    random::Union{Nothing,Matrix{Float64}}    # rows: tau^2, tau, I^2(%), H^2; columns: estimate, ci_lb, ci_ub
+    ci_null::Bool
+    lb_sign::String
+    ub_sign::String
+    tau2_min::Float64
+    fixed_names::Vector{String}
+    digits::Any                               # W2: the `digits` argument of confint(), used when printing
+    random_names::Vector{String}              # W2: row names of `random` (tau^2, tau, I^2(%), H^2 or alpha.j)
+end
+const _RANDOM_NAMES = ["tau^2", "tau", "I^2(%)", "H^2"]
+Confint(a, b, c, d, e, f, g) = Confint(a, b, c, d, e, f, g, nothing, _RANDOM_NAMES)
+Confint(a, b, c, d, e, f, g, h) = Confint(a, b, c, d, e, f, g, h, _RANDOM_NAMES)
+
+"""
+    confint(x::Rma; level, fixed=false, random=true, type, transf, targs, control, xlim, parm, digits) -> Confint
+
+Confidence intervals (R: `confint.rma.uni`, `.rma.mh`, `.rma.peto`, `.rma.ls`). For `rma_uni` models: tau^2, tau, I^2, H^2 by
+`type` "qp" (default), "pl", "ht", "wald", "wald.log", "wald.sqrt" (`type="genq"` needs a GENQ fit, which is not ported) and
+optionally the coefficients (`fixed=true`). `control` may set `tol`, `maxiter`, `tau2_min`, `tau2_max`; `xlim` sets the search range.
+"""
+function confint(x::Rma; level=nothing, fixed::Bool=false, random::Bool=true, control=nothing, type=nothing, parm=nothing,
+                 transf=nothing, targs=nothing, xlim=nothing, digits=nothing, verbose=false, alpha=nothing, kwargs...)
+    parm === nothing || @warn "Argument 'parm' (currently) ignored."
+    transf === false && (transf = nothing)
+    if x isa RmaLs
+        return _confint_ls(x; level=level, fixed=fixed, random=random, control=control, type=type, transf=transf, targs=targs,
+                           digits=digits, verbose=verbose, alpha=alpha, kwargs...)
+    elseif _ismhp(x)
+        alp = level === nothing ? x.level : _level(level)
+        crit = _qnorm_upper(alp / 2)
+        beta = _betav(x)
+        lb = beta .- crit .* x.se; ub = beta .+ crit .* x.se
+        if transf === true && (x isa RmaPeto || x.measure in ("OR", "RR", "IRR"))
+            transf = exp
+        end
+        if transf isa Function
+            beta = _apptransf(transf, beta, targs); lb = _apptransf(transf, lb, targs); ub = _apptransf(transf, ub, targs)
+        end
+        lb, ub = _sortpairs(lb, ub)
+        return Confint(hcat(beta, lb, ub), nothing, false, "", "", NaN, [""], digits)
+    end
+    r = _confint_uni(x; level=level, fixed=fixed, random=random, control=control, type=type, transf=transf, targs=targs,
+                     xlim=xlim, verbose=verbose)
+    return Confint(r.fixed, r.random, r.ci_null, r.lb_sign, r.ub_sign, r.tau2_min, r.fixed_names, digits, r.random_names)
+end
+
+function _confint_uni(x::RmaUni; level=nothing, fixed::Bool=false, random::Bool=true, control=nothing, type=nothing,
+                      transf=nothing, targs=nothing, xlim=nothing, verbose=false)
+    (_istargsfun(transf) && targs === nothing) && (targs = (tau2=x.tau2,))
+    (!fixed && !random) && throw(ArgumentError("At least one of the arguments 'fixed' and 'random' must be TRUE."))
+    ctl = Dict{Symbol,Any}(_ctrl_dict(control))
+    if xlim !== nothing
+        xl = xlim isa Number ? [0.0, float(xlim)] : collect(Float64, xlim)
+        length(xl) == 2 || throw(ArgumentError("Argument 'xlim' should be a vector of length 1 or 2."))
+        ctl[:tau2_min] = xl[1]; ctl[:tau2_max] = xl[2]
+    end
+    if type === nothing
+        type = x.method in ("GENQ", "GENQM") ? "genq" : "qp"
+    else
+        type = lowercase(String(type))
+        type in ("qp", "genq", "pl", "ht", "wald", "wald.log", "wald.sqrt") || throw(ArgumentError("Unknown 'type' specified."))
+    end
+    alpha = level === nothing ? x.level : _level(level)
+    k, p = x.k, x.p
+    res_random = nothing; res_fixed = nothing
+    ci_null = false; lb_sign = ""; ub_sign = ""; con_tau2_min = NaN
+    if random
+        k == 1 && throw(ErrorException("Stopped because k = 1."))
+        _isFE(x.method) && throw(ArgumentError("Model does not contain a random-effects component."))
+        x.tau2_fix && throw(ArgumentError("Model does not contain an estimated random-effects component."))
+        (type == "genq" && !(x.method in ("GENQ", "GENQM"))) &&
+            throw(ArgumentError("Model must be fitted with method=\"GENQ\" or method=\"GENQM\" to use this option."))
+        type == "genq" && throw(NotImplementedInPort("confint type='genq' (generalised Q-statistic CI via CompQuadForm::farebrother) is not ported."))
+        uc = x.user_control
+        tmin_u = get(uc, :tau2_min, nothing)
+        if tmin_u !== nothing && tmin_u == -minimum(x.vi)
+            tmin_u = tmin_u + 0.0001
+        end
+        tau2_min = tmin_u === nothing ? min(0.0, x.tau2) : float(tmin_u)
+        tmax_u = get(uc, :tau2_max, nothing)
+        tau2_max = tmax_u === nothing ? max(100.0, x.tau2 * 10, tau2_min * 10) : float(tmax_u)
+        con = Dict{Symbol,Any}(:tol => eps(Float64)^0.25, :maxiter => 1000, :tau2_min => tau2_min, :tau2_max => tau2_max)
+        for (kk, vv) in ctl
+            haskey(con, kk) && (con[kk] = vv)
+        end
+        tau2_lb = NaN; tau2_ub = NaN; lb_conv = false; ub_conv = false
+        if type == "qp"
+            x.allvipos || throw(ArgumentError("Cannot compute CI for tau^2 when there are non-positive sampling variances in the data."))
+            crit_u = quantile(Chisq(k - p), 1 - alpha / 2)   # qchisq(alpha/2, k-p, lower.tail = FALSE)
+            crit_l = quantile(Chisq(k - p), alpha / 2)
+            Y = x.yi
+            QEf(t) = _QE_func(t, Y, x.vi, x.X, k)
+            QE_max = QEf(con[:tau2_max])
+            QE_min = try QEf(con[:tau2_min]) catch; NaN end
+            if QE_min < crit_l
+                tau2_lb = con[:tau2_min]; tau2_ub = con[:tau2_min]
+                lb_sign = "<"; ub_sign = "<"; lb_conv = true; ub_conv = true
+                con[:tau2_min] <= 0 && (ci_null = true)
+            else
+                if QE_max > crit_l
+                    tau2_ub = con[:tau2_max]; ub_sign = ">"; ub_conv = true
+                else
+                    r = try _uniroot(t -> QEf(t) - crit_l, con[:tau2_min], con[:tau2_max]; tol=con[:tol], maxiter=con[:maxiter]) catch; nothing end
+                    r === nothing || (tau2_ub = r; ub_conv = true)
+                end
+            end
+            if QE_max > crit_u
+                tau2_lb = con[:tau2_max]; tau2_ub = con[:tau2_max]
+                lb_sign = ">"; ub_sign = ">"; lb_conv = true; ub_conv = true
+            else
+                if QE_min < crit_u
+                    tau2_lb = con[:tau2_min]; lb_conv = true
+                    con[:tau2_min] > 0 && (lb_sign = "<")
+                else
+                    r = try _uniroot(t -> QEf(t) - crit_u, con[:tau2_min], con[:tau2_max]; tol=con[:tol], maxiter=con[:maxiter]) catch; nothing end
+                    r === nothing || (tau2_lb = r; lb_conv = true)
+                end
+            end
+        elseif type == "pl"
+            con[:tau2_min] > x.tau2 && throw(ErrorException("Lower bound of interval to be searched must be <= actual value of component."))
+            con[:tau2_max] < x.tau2 && throw(ErrorException("Upper bound of interval to be searched must be >= actual value of component."))
+            objective = quantile(Chisq(1), 1 - alpha)
+            ll_full = logLik(x)
+            prof(v) = begin
+                r = with_logger(NullLogger()) do
+                    rma_uni(x.yi, x.vi; weights=x.weights, mods=x.X, intercept=false, method=x.method, weighted=x.weighted,
+                            test=x.test, level=x.level, control=x.user_control, tau2=v, skipr2=true)
+                end
+                -2 * (logLik(r) - ll_full) - objective
+            end
+            r1 = try prof(con[:tau2_min]) catch; NaN end
+            if !isnan(r1)
+                if r1 < 0
+                    tau2_lb = con[:tau2_min]; lb_conv = true
+                    con[:tau2_min] > 0 && (lb_sign = "<")
+                else
+                    r = try _uniroot(prof, con[:tau2_min], x.tau2; tol=con[:tol], maxiter=con[:maxiter]) catch; nothing end
+                    r === nothing || (tau2_lb = r; lb_conv = true)
+                end
+            end
+            r2 = try prof(con[:tau2_max]) catch; NaN end
+            if !isnan(r2)
+                if r2 < 0
+                    tau2_ub = con[:tau2_max]; ub_conv = true; ub_sign = ">"
+                else
+                    r = try _uniroot(prof, x.tau2, con[:tau2_max]; tol=con[:tol], maxiter=con[:maxiter]) catch; nothing end
+                    r === nothing || (tau2_ub = r; ub_conv = true)
+                end
+            end
+        elseif type == "ht"
+            x.int_only || throw(ArgumentError("Method only applicable to models without moderators."))
+            k <= 2 && throw(ArgumentError("Method only applicable when k > 2."))
+            se_lnH = x.QE > k ? 1 / 2 * (log(x.QE) - log(k - 1)) / (sqrt(2 * x.QE) - sqrt(2 * k - 3)) :
+                                sqrt(1 / (2 * (k - 2)) * (1 - 1 / (3 * (k - 2)^2)))
+            crit = _qnorm_upper(alpha / 2)
+            lb_conv = true; ub_conv = true
+            H2_lb = exp(log(x.H2) - crit * 2 * se_lnH); H2_ub = exp(log(x.H2) + crit * 2 * se_lnH)
+            I2_lb = (H2_lb - 1) / H2_lb; I2_ub = (H2_ub - 1) / H2_ub
+            tau2_lb = max(0.0, I2_lb * x.vt / (1 - I2_lb)); tau2_ub = I2_ub * x.vt / (1 - I2_ub)
+        else
+            crit = _qnorm_upper(alpha / 2); lb_conv = true; ub_conv = true
+            if type == "wald"
+                tau2_lb = x.tau2 - crit * x.se_tau2; tau2_ub = x.tau2 + crit * x.se_tau2
+                tau2_lb = max(get(uc, :tau2_min, 0.0), tau2_lb)
+            elseif type == "wald.log"
+                if x.tau2 >= 0
+                    tau2_lb = exp(log(x.tau2) - crit * x.se_tau2 / x.tau2); tau2_ub = exp(log(x.tau2) + crit * x.se_tau2 / x.tau2)
+                    tau2_ub = max(x.tau2, tau2_ub)
+                end
+            else
+                if x.tau2 >= 0
+                    tau2_lb = (max(0.0, sqrt(x.tau2) - crit * x.se_tau2 / (2 * sqrt(x.tau2))))^2
+                    tau2_ub = (sqrt(x.tau2) + crit * x.se_tau2 / (2 * sqrt(x.tau2)))^2
+                end
+            end
+        end
+        lb_conv || @warn "Error in iterative search for the lower bound."
+        ub_conv || @warn "Error in iterative search for the upper bound."
+        I2_lb = 100 * tau2_lb / (x.vt + tau2_lb); I2_ub = 100 * tau2_ub / (x.vt + tau2_ub)
+        H2_lb = tau2_lb / x.vt + 1; H2_ub = tau2_ub / x.vt + 1
+        t2 = [x.tau2, tau2_lb, tau2_ub]
+        tt = [t >= 0 ? sqrt(t) : NaN for t in t2]
+        res_random = permutedims(hcat(t2, tt, [x.I2, I2_lb, I2_ub], [x.H2, H2_lb, H2_ub]))   # 4 x 3
+        con_tau2_min = con[:tau2_min]
+    end
+    if fixed
+        crit = x.test in ("knha", "adhoc", "t") ? _qt_upper(alpha / 2, x.ddf) : _qnorm_upper(alpha / 2)
+        beta = _betav(x)
+        lb = beta .- crit .* x.se; ub = beta .+ crit .* x.se
+        if transf isa Function
+            beta = _apptransf(transf, beta, targs); lb = _apptransf(transf, lb, targs); ub = _apptransf(transf, ub, targs)
+        end
+        lb, ub = _sortpairs(lb, ub)
+        res_fixed = hcat(beta, lb, ub)
+    end
+    return Confint(res_fixed, res_random, ci_null, lb_sign, ub_sign, con_tau2_min, x.coefnames)
+end
+
+# R: confint.rma.ls(): profile-likelihood CIs for the scale coefficients (refit with one alpha fixed), Wald CIs for beta
+function _confint_ls(x::RmaLs; level=nothing, fixed::Bool=false, random::Bool=true, control=nothing, type=nothing, transf=nothing,
+                     targs=nothing, digits=nothing, verbose=false, alpha=nothing, xlim=nothing, kwargs...)
+    alp = level === nothing ? x.level : _level(level)
+    crit = _qnorm_upper(alp / 2)
+    isrand = alpha !== nothing
+    if !fixed && !isrand
+        free = [j for j in 1:x.q if !x.alpha_fix[j]]
+        isempty(free) && throw(ErrorException("No components for which a CI can be obtained."))
+        res = [_confint_ls(x; level=level, fixed=false, control=control, digits=digits, alpha=pos, xlim=xlim) for pos in free]
+        length(res) == 1 && return res[1]
+        return RmaList((; (Symbol(string(j)) => r for (j, r) in enumerate(res))..., digits=digits), "list.confint.rma")
+    end
+    res_random = nothing; lbs = ""; ubs = ""; rnames = _RANDOM_NAMES
+    if isrand
+        all(x.alpha_fix) && throw(ErrorException("Model does not contain any estimated 'alpha' components."))
+        alpha isa Bool && throw(ErrorException("Must specify a number for the 'alpha' component."))
+        (alpha isa AbstractVector && length(alpha) > 1) && throw(ErrorException("Can only specify one 'alpha' component."))
+        pos = alpha isa AbstractVector ? Int(alpha[1]) : Int(alpha)
+        (pos > x.q || pos <= 0) && throw(ErrorException("No such 'alpha' component in the model."))
+        x.alpha_fix[pos] && throw(ErrorException("Specified 'alpha' component was fixed."))
+        vc = x.alpha[pos]
+        se = x.se_alpha[pos]
+        con = Dict{Symbol,Any}(:tol => eps(Float64)^0.25, :maxiter => 1000, :eptries => 10)
+        if isnan(se)
+            con[:vc_min] = vc - 10 * abs(vc); con[:vc_max] = vc + 10 * abs(vc)
+        else
+            con[:vc_min] = max(vc - 10 * abs(vc), vc - 10 * crit * se)
+            con[:vc_max] = min(vc + 10 * abs(vc), vc + 10 * crit * se)
+        end
+        if xlim !== nothing
+            length(xlim) == 2 || throw(ArgumentError("Argument 'xlim' should be a vector of length 2."))
+            con[:vc_min] = float(xlim[1]); con[:vc_max] = float(xlim[2])
+        end
+        merge!(con, _ctrl_dict(control))
+        con[:vc_min] > vc && throw(ErrorException("Lower bound of interval to be searched must be <= estimated value of component."))
+        con[:vc_max] < vc && throw(ErrorException("Upper bound of interval to be searched must be >= estimated value of component."))
+        objective = quantile(Chisq(1), 1 - alp)
+        ml = x.method == "ML"
+        ll_obj = ml ? x.fit_stats.ML[1] : x.fit_stats.REML[1]
+        afix = [x.alpha_fix[j] ? x.alpha[j] : NaN for j in 1:x.q]
+        function prof(val)
+            aarg = copy(afix); aarg[pos] = val
+            res = with_logger(NullLogger()) do
+                rma_uni(x.yi, x.vi; weights=x.weights, mods=x.X, intercept=false, scale=x.Z, link=x.link, method=x.method,
+                        weighted=x.weighted, test=x.test, skiphes=true, alpha=aarg)
+            end
+            llr = ml ? res.fit_stats.ML[1] : res.fit_stats.REML[1]
+            return -2 * (llr - ll_obj) - objective
+        end
+        vclb = NaN; vcub = NaN; lbconv = false; ubconv = false
+        epdiff = abs(con[:vc_min] - vc) / con[:eptries]
+        for _ in 1:con[:eptries]
+            r = try prof(con[:vc_min]) catch; nothing end
+            if r !== nothing && !isnan(r)
+                if r < 0
+                    vclb = con[:vc_min]; lbconv = true; lbs = "<"
+                else
+                    root = try _uniroot(prof, con[:vc_min], vc; tol=con[:tol], maxiter=con[:maxiter]) catch; nothing end
+                    root === nothing || (vclb = root; lbconv = true)
+                end
+                break
+            end
+            con[:vc_min] += epdiff
+        end
+        epdiff = abs(con[:vc_max] - vc) / con[:eptries]
+        for _ in 1:con[:eptries]
+            r = try prof(con[:vc_max]) catch; nothing end
+            if r !== nothing && !isnan(r)
+                if r < 0
+                    vcub = con[:vc_max]; ubconv = true; ubs = ">"
+                else
+                    root = try _uniroot(prof, vc, con[:vc_max]; tol=con[:tol], maxiter=con[:maxiter]) catch; nothing end
+                    root === nothing || (vcub = root; ubconv = true)
+                end
+                break
+            end
+            con[:vc_max] -= epdiff
+        end
+        lbconv || @warn "Cannot obtain lower bound of profile likelihood CI due to convergence problems."
+        ubconv || @warn "Cannot obtain upper bound of profile likelihood CI due to convergence problems."
+        res_random = reshape([vc, vclb, vcub], 1, 3)
+        rnames = [x.q == 1 ? "alpha" : "alpha.$pos"]
+    end
+    res_fixed = nothing
+    if fixed
+        crit_b = x.test in ("knha", "adhoc", "t") ? _qt_upper(alp / 2, x.ddf) : crit
+        beta = x.beta; lb = beta .- crit_b .* x.se; ub = beta .+ crit_b .* x.se
+        if transf isa Function
+            beta = _apptransf(transf, beta, targs); lb = _apptransf(transf, lb, targs); ub = _apptransf(transf, ub, targs)
+        end
+        lb, ub = _sortpairs(lb, ub)
+        res_fixed = hcat(beta, lb, ub)
+    end
+    return Confint(res_fixed, res_random, false, lbs, ubs, NaN, x.coefnames, digits, rnames)
+end
+
+# ---------------------------------------------------------------- anova
+
+"""
+    AnovaWald
+
+Result of `anova(x; btt=..., X=..., ...)`: a Wald-type omnibus test of a set of coefficients, or of
+linear combinations of them. Adapted from the R help page `anova.rma` ("anova" in metafor).
+
+# Fields
+- `QM`: test statistic of the omnibus test (`missing` if not available).
+- `QMdf`: its degrees of freedom, a tuple `(df1, df2)` (`df2` is `missing` for a chi-square test).
+- `QMp`: p-value of the omnibus test.
+- `Xb`, `se`, `zval`, `pval`: estimates, standard errors, test statistics and p-values of the
+  tested linear combinations.
+- `btt`: indices of the tested coefficients (`nothing` when `X` or `rhs` was used).
+- `m`: number of linear combinations tested.
+- `type`: kind of test, such as `"Wald"`.
+- `extra`: further results (for example `k`, `p`, `test`, `hyp`, `ddf`, `digits`).
+
+# Example
+```julia
+using Metafor
+yi = [0.1, 0.4, -0.2, 0.3, 0.5, 0.0, 0.2, 0.6]     # made-up effect sizes
+vi = [0.04, 0.05, 0.03, 0.06, 0.04, 0.05, 0.03, 0.04]
+x1 = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]
+res = rma_uni(yi, vi; mods = reshape(x1, :, 1))
+a = anova(res; btt = [2])   # an AnovaWald
+a.QM, a.QMp
+```
+"""
+struct AnovaWald
+    QM::Union{Missing,Float64}
+    QMdf::Union{Missing,Tuple{Int,Union{Missing,Int}}}
+    QMp::Union{Missing,Float64}
+    Xb::Vector{Float64}
+    se::Vector{Float64}
+    zval::Vector{Float64}
+    pval::Vector{Float64}
+    btt::Union{Nothing,Vector{Int}}
+    m::Int
+    type::String
+    extra::NamedTuple          # W2: k, p (q), test, hyp, ddf, QS/QSdf/QSp/att/Za (Wald.att, Wald.Za), digits, class_f
+end
+AnovaWald(a, b, c, d, e, f, g, h, i, j) = AnovaWald(a, b, c, d, e, f, g, h, i, j, (;))
+
+function Base.getproperty(x::AnovaWald, s::Symbol)
+    hasfield(AnovaWald, s) && return getfield(x, s)
+    ex = getfield(x, :extra)
+    haskey(ex, s) && return ex[s]
+    throw(ErrorException("type AnovaWald has no field $s"))
+end
+Base.propertynames(x::AnovaWald, private::Bool=false) = (fieldnames(AnovaWald)[1:end-1]..., keys(getfield(x, :extra))...)
+
+"""
+    AnovaLRT
+
+Result of `anova(full, reduced; ...)`: a likelihood ratio test comparing two nested models. Adapted from
+the R help page `anova.rma` ("anova" in metafor).
+
+# Fields
+- `fit_stats_f`, `fit_stats_r`: fit statistics (logLik, deviance, AIC, BIC, AICc) of the full and reduced model.
+- `parms_f`, `parms_r`: number of parameters of the full and reduced model.
+- `LRT`: likelihood ratio test statistic.
+- `pval`: p-value of the test.
+- `QE_f`, `QE_r`: residual heterogeneity test statistics of the two models.
+- `tau2_f`, `tau2_r`: estimated tau^2 of the two models.
+- `R2`: percentage of the heterogeneity in the reduced model that the full model accounts for.
+- `method`: estimation method used for both fits.
+- `extra`: further results (`class_f`, `digits`, `type`).
+
+# Example
+```julia
+using Metafor
+yi = [0.1, 0.4, -0.2, 0.3, 0.5, 0.0, 0.2, 0.6]     # made-up effect sizes
+vi = [0.04, 0.05, 0.03, 0.06, 0.04, 0.05, 0.03, 0.04]
+x1 = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]
+full    = rma_uni(yi, vi; mods = reshape(x1, :, 1), method = "ML")
+reduced = rma_uni(yi, vi; method = "ML")
+a = anova(full, reduced)   # an AnovaLRT
+a.LRT, a.pval
+```
+"""
+struct AnovaLRT
+    fit_stats_f::Vector{Float64}
+    fit_stats_r::Vector{Float64}
+    parms_f::Int
+    parms_r::Int
+    LRT::Float64
+    pval::Float64
+    QE_f::Union{Missing,Float64}
+    QE_r::Union{Missing,Float64}
+    tau2_f::Float64
+    tau2_r::Float64
+    R2::Float64
+    method::String
+    extra::NamedTuple          # W2: class_f, digits, type
+end
+AnovaLRT(a, b, c, d, e, f, g, h, i, j, k, l) = AnovaLRT(a, b, c, d, e, f, g, h, i, j, k, l, (;))
+function Base.getproperty(x::AnovaLRT, s::Symbol)
+    hasfield(AnovaLRT, s) && return getfield(x, s)
+    ex = getfield(x, :extra)
+    haskey(ex, s) && return ex[s]
+    s === :type && return "LRT"
+    throw(ErrorException("type AnovaLRT has no field $s"))
+end
+Base.propertynames(x::AnovaLRT, private::Bool=false) = (fieldnames(AnovaLRT)[1:end-1]..., keys(getfield(x, :extra))...)
+
+# sigma(lm(y ~ X, weights = w))^2
+function _lm_sigma2(y, X, w)
+    A = hcat(ones(length(y)), X)
+    A = A[:, .!_redundant(A)]
+    sw = sqrt.(w)
+    coef = (sw .* A) \ (sw .* y)
+    sum(w .* (y .- A * coef) .^ 2) / (length(y) - size(A, 2))
+end
+
+# R: p.adjust (NA values are dropped and n is the number of non-NA p-values)
+const _PADJ = ("holm", "hochberg", "hommel", "bonferroni", "BH", "BY", "fdr", "none")
+_cummax(v) = accumulate(max, v)
+_cummin(v) = accumulate(min, v)
+function _padjust(p::AbstractVector, method::AbstractString)
+    out = collect(Float64, p)
+    nna = findall(!isnan, out)
+    pp = out[nna]; n = length(pp)
+    (n <= 1 || method == "none") && return out
+    method == "hommel" && n == 2 && (method = "hochberg")
+    res = if method == "bonferroni"
+        min.(1.0, n .* pp)
+    elseif method == "holm"
+        o = sortperm(pp); ro = invperm(o)
+        min.(1.0, _cummax((n + 1 .- (1:n)) .* pp[o]))[ro]
+    elseif method == "hochberg"
+        o = sortperm(pp; rev=true); ro = invperm(o)
+        min.(1.0, _cummin((n + 1 .- (n:-1:1)) .* pp[o]))[ro]
+    elseif method in ("BH", "fdr")
+        o = sortperm(pp; rev=true); ro = invperm(o)
+        min.(1.0, _cummin(n ./ (n:-1:1) .* pp[o]))[ro]
+    elseif method == "BY"
+        q = sum(1 ./ (1:n))
+        o = sortperm(pp; rev=true); ro = invperm(o)
+        min.(1.0, _cummin(q * n ./ (n:-1:1) .* pp[o]))[ro]
+    else  # hommel
+        o = sortperm(pp); p2 = pp[o]; ro = invperm(o)
+        q = fill(minimum(n .* p2 ./ (1:n)), n); pa = copy(q)
+        for m in (n - 1):-1:2
+            i1 = 1:(n - m + 1); i2 = (n - m + 2):n
+            q1 = minimum(m .* p2[i2] ./ (2:m))
+            q[i1] = min.(m .* p2[i1], q1)
+            q[i2] .= q[n - m + 1]
+            pa = max.(pa, q)
+        end
+        max.(pa, p2)[ro]
+    end
+    out[nna] = res
+    return out
+end
+
+function _adjmethod(adjust)
+    adjust === nothing && return nothing
+    adjust === true && return "bonferroni"
+    adjust === false && return "none"
+    try
+        return _matcharg(adjust, _PADJ)
+    catch
+        throw(ArgumentError("Unknown 'adjust' method specified (see 'help(p.adjust)' for options)."))
+    end
+end
+
+# hypothesis labels of a contrast matrix (R: the loop building `hyp`)
+function _hyp(M, rhs, names, d)
+    m = size(M, 1)
+    hyp = String[]
+    for j in 1:m
+        Mj = [_rround(v, d) for v in M[j, :]]
+        sel = Mj .!= 0
+        h = join([_rnum(Mj[i]) * "*" * names[i] for i in findall(sel)], " + ")
+        h = replace(h, "1*" => ""); h = replace(h, "+ -" => "- ")
+        push!(hyp, h)
+    end
+    if all(rhs .== 0)
+        hyp = hyp .* " = 0"
+    elseif length(unique(rhs)) == 1
+        hyp = hyp .* (" = " .* _rnum(_rround(rhs[1], d)))
+    else
+        hyp = hyp .* (" = " .* [_rfmtx(v, d) for v in rhs])
+    end
+    return RmaList(NamedTuple{(Symbol("1"),)}((hyp,)), "data.frame")
+end
+_rround(v, d) = round(v; digits=d)
+
+_expand1(v, m) = v isa Number ? fill(float(v), m) : (length(v) == 1 ? fill(float(v[1]), m) : collect(Float64, v))
+
+function _numdesign(M, name)
+    M isa AbstractString && throw(ArgumentError("Argument '$name' must be a numeric vector/matrix."))
+    M isa Number && (M = [M])
+    M isa AbstractVector ? reshape(Float64.(M), 1, :) : Float64.(M)
+end
+
+"""
+    anova(x::Rma; btt, X, att, Z, rhs, adjust, digits, fixed, test, L, abbrev) -> AnovaWald
+    anova(x1, x2; refit=false, df, test="LRT") -> AnovaLRT
+
+Wald-type test of the coefficients `btt` (and, for location-scale models, of the scale coefficients `att`), of linear contrasts of
+the location (`X`) or scale coefficients (`Z`), or a likelihood ratio test of two nested models (R: `anova.rma`).
+"""
+function anova(x::Rma; btt=nothing, X=nothing, att=nothing, Z=nothing, rhs=nothing, adjust=nothing, digits=nothing,
+               refit::Bool=false, fixed::Bool=false, L=nothing, abbrev::Bool=false, test=nothing, df=nothing)
+    _ismhp(x) && throw(ArgumentError("Method not applicable to objects of class \"$(x isa RmaMh ? "rma.mh" : "rma.peto")\"."))
+    ls = x isa RmaLs
+    L === nothing || (X = L)
+    dg = _rdigits_arg(digits, x)
+    att !== nothing && !ls && throw(ArgumentError("Can only specify 'att' for location-scale models."))
+    Z !== nothing && !ls && throw(ArgumentError("Can only specify 'Z' for location-scale models."))
+    adj = _adjmethod(adjust)
+    tt = x.test in ("knha", "adhoc", "t")
+    ex(extra...) = merge(NamedTuple(extra), (digits=dg,))
+    if X === nothing && Z === nothing
+        if ls && att !== nothing
+            btt !== nothing && throw(ArgumentError("Can only specify either 'btt' or 'att', but not both."))
+            a = att isa AbstractString && fixed ? findall(==(att), x.alphanames) : _set_btt(att, x.q, x.Z_int_incl, x.alphanames)
+            m = length(a)
+            rh = rhs === nothing ? zeros(m) : _expand1(rhs, m)
+            length(rh) == m || throw(ArgumentError("Length of 'rhs' ($(length(rh))) does not match the number of coefficients tested ($m)."))
+            al = copy(x.alpha); al[a] .-= rh
+            QS = try _wald_form(al[a], x.va[a, a]) catch; NaN end
+            if tt
+                QS /= m; QSdf = (m, x.QSdf[2]); QSp = _pf_upper(QS, m, QSdf[2])
+            else
+                QSdf = (m, missing); QSp = _pchisq_upper(QS, m)
+            end
+            adj === nothing || (QSp = _padjust([QSp], adj)[1])
+            return AnovaWald(_na(QS), QSdf, _na(QSp), Float64[], Float64[], Float64[], Float64[], a, m, "Wald.att",
+                             ex(:QS => _na(QS), :QSdf => QSdf, :QSp => _na(QSp), :att => a, :k => x.k, :q => x.q, :test => x.test))
+        end
+        b = if btt === nothing
+            x.btt
+        elseif btt isa AbstractString && fixed
+            r = findall(==(btt), x.coefnames); isempty(r) && throw(ArgumentError("Cannot identify coefficient(s) corresponding to the specified 'btt' string.")); r
+        else
+            _set_btt(btt, x.p, x.int_incl, x.coefnames)
+        end
+        m = length(b)
+        rh = rhs === nothing ? zeros(m) : _expand1(rhs, m)
+        length(rh) == m || throw(ArgumentError("Length of 'rhs' ($(length(rh))) does not match the number of coefficients tested ($m)."))
+        beta = copy(_betav(x)); beta[b] .-= rh
+        QM = try _wald_form(beta[b], x.vb[b, b]) catch; NaN end
+        if tt
+            QM /= m; QMdf = (m, x.QMdf[2]); QMp = _pf_upper(QM, m, QMdf[2])
+        else
+            QMdf = (m, missing); QMp = _pchisq_upper(QM, m)
+        end
+        adj === nothing || (QMp = _padjust([QMp], adj)[1])
+        return AnovaWald(_na(QM), QMdf, _na(QMp), Float64[], Float64[], Float64[], Float64[], b, m, "Wald.btt",
+                         ex(:k => x.k, :p => x.p, :test => x.test, :class_f => (ls ? ["rma.ls", "rma.uni", "rma"] : ["rma.uni", "rma"])))
+    end
+    if ls && Z !== nothing
+        X !== nothing && throw(ArgumentError("Can only specify either 'X' or 'Z', but not both."))
+        Zm = _numdesign(Z, "Z")
+        (x.Z_int_incl && size(Zm, 2) == x.q - 1) && (Zm = hcat(ones(size(Zm, 1)), Zm))
+        size(Zm, 2) == x.q || throw(ArgumentError("Length or number of columns of 'Z' ($(size(Zm, 2))) does not match the number of scale coefficients ($(x.q))."))
+        m = size(Zm, 1)
+        rh = rhs === nothing ? zeros(m) : _expand1(rhs, m)
+        length(rh) == m || throw(ArgumentError("Length of 'rhs' ($(length(rh))) does not match the number of linear combinations ($m)."))
+        Za = Zm * x.alpha .- rh
+        vZa = Zm * x.va * Zm'
+        se = sqrt.(diag(vZa)); zval = Za ./ se
+        dfa = x.ddf_alpha
+        pval = tt ? [(!(dfa isa Missing) && dfa > 0) ? _pt_two_sided(z, dfa) : NaN for z in zval] : [_pnorm_two_sided(z) for z in zval]
+        QS = NaN; QSp = NaN; QSdf = nothing
+        if rank(Zm) == m
+            QS = try _wald_form(Za, vZa) catch; NaN end
+            if tt
+                QS /= m; QSdf = (m, x.QSdf[2]); QSp = (!(QSdf[2] isa Missing) && QSdf[2] > 0) ? _pf_upper(QS, m, QSdf[2]) : NaN
+            else
+                QSdf = (m, missing); QSp = _pchisq_upper(QS, m)
+            end
+        end
+        QSdf === nothing && throw(ErrorException("object 'QSdf' not found"))
+        hyp = _hyp(Zm, rh, x.alphanames, dg.est)
+        adj === nothing || (pval = _padjust(pval, adj))
+        return AnovaWald(_na(QS), QSdf, _na(QSp), Za, se, zval, pval, nothing, m, "Wald.Za",
+                         ex(:QS => _na(QS), :QSdf => QSdf, :QSp => _na(QSp), :hyp => hyp, :Za => Za, :k => x.k, :q => x.q,
+                            :test => x.test, :ddf => dfa))
+    end
+    Xm = _numdesign(X, "X")
+    (x.int_incl && size(Xm, 2) == x.p - 1) && (Xm = hcat(ones(size(Xm, 1)), Xm))
+    size(Xm, 2) == x.p || throw(ArgumentError("Length or number of columns of 'X' ($(size(Xm, 2))) does not match the number of $(ls ? "location" : "model") coefficients ($(x.p))."))
+    m = size(Xm, 1)
+    ddf = if tt
+        dd = x.ddf; dd isa Missing ? fill(missing, m) : fill(dd, m)
+    else
+        fill(missing, m)
+    end
+    rh = rhs === nothing ? zeros(m) : _expand1(rhs, m)
+    length(rh) == m || throw(ArgumentError("Length of 'rhs' ($(length(rh))) does not match the number of linear combinations ($m)."))
+    Xb = Xm * _betav(x) .- rh
+    vXb = Xm * x.vb * Xm'
+    se = sqrt.(diag(vXb)); zval = Xb ./ se
+    pval = tt ? [(!(d isa Missing) && d > 0) ? _pt_two_sided(z, d) : NaN for (z, d) in zip(zval, ddf)] : [_pnorm_two_sided(z) for z in zval]
+    QM = NaN; QMp = NaN; QMdf = (m, missing)
+    qmdf_na = true
+    if rank(Xm) == m
+        qmdf_na = false
+        QM = try _wald_form(Xb, vXb) catch; NaN end
+        if tt
+            QM /= m; QMdf = (m, minimum(skipmissing(ddf))); QMp = QMdf[2] > 0 ? _pf_upper(QM, m, QMdf[2]) : NaN
+        else
+            QMdf = (m, missing); QMp = _pchisq_upper(QM, m)
+        end
+    end
+    hyp = _hyp(Xm, rh, x.coefnames, dg.est)
+    abbrev && (hyp = RmaList(NamedTuple{(Symbol("1"),)}((replace.(replace.(hyp[Symbol("1")], "factor(" => ""), ")" => ""),)), "data.frame"))
+    adj === nothing || (pval = _padjust(pval, adj))
+    qmdf_na && (QMdf = missing)
+    return AnovaWald(_na(QM), QMdf, _na(QMp), Xb, se, zval, pval, nothing, m, "Wald.Xb",
+                     ex(:hyp => hyp, :k => x.k, :p => x.p, :test => x.test, :ddf => ddf, :QMdf_na => qmdf_na))
+end
+
+function anova(object::Rma, object2::Rma; refit::Bool=false, df=nothing, test=nothing, digits=nothing, kwargs...)
+    (_ismhp(object2)) && throw(ArgumentError("Function not applicable to objects of class \"rma.mh\" or \"rma.peto\"."))
+    _ismhp(object) && throw(ArgumentError("Method not applicable to objects of class \"$(object isa RmaMh ? "rma.mh" : "rma.peto")\"."))
+    (object isa RmaLs) == (object2 isa RmaLs) || throw(ArgumentError("Class of 'object' must be the same as class of 'object2'."))
+    object isa RmaLs && throw(NotImplementedInPort("anova() for two rma.ls models is not ported."))
+    tst = test === nothing ? "LRT" : _matcharg(test, ["LRT", "Wald"])
+    dg = _rdigits_arg(digits, object)
+    mf, mr = object, object2
+    parms_f, parms_r = mf.parms, mr.parms
+    df === nothing && parms_f == parms_r && throw(ArgumentError("Models have the same number of parameters."))
+    if df === nothing && parms_f < parms_r
+        mf, mr = object2, object
+        parms_f, parms_r = mf.parms, mr.parms
+    end
+    (mf.yi == mr.yi && mf.vi == mr.vi) || throw(ArgumentError("The observed outcomes and/or sampling variances are not equal in the full and reduced model."))
+    (tst == "Wald" && mf.method != mr.method) && throw(ArgumentError("Full and reduced model must use the same 'method' for the model fitting."))
+    (_isFE(mf.method) && !_isFE(mr.method)) && throw(ArgumentError("Full model uses a fixed- and reduced model uses a random/mixed-effects model."))
+    if (mf.method == "ML" && mr.method == "REML") || (mr.method == "ML" && mf.method == "REML")
+        throw(ArgumentError("Mismatch between the use of $(mf.method) and $(mr.method) estimation in the full versus reduced model."))
+    end
+    if tst == "LRT" && mf.method == "REML" && mf.X != mr.X
+        if refit
+            refitml(m) = with_logger(NullLogger()) do
+                rma_uni(m.yi, m.vi; weights=m.weights, mods=m.X, intercept=false, method="ML", weighted=m.weighted,
+                        test=m.test, level=m.level, tau2=m.tau2_fix ? m.tau2 : nothing, control=m.user_control, skipr2=true)
+            end
+            mf = try refitml(mf) catch; throw(ErrorException("Refitting the full model with ML estimation failed.")) end
+            mr = try refitml(mr) catch; throw(ErrorException("Refitting the reduced model with ML estimation failed.")) end
+            parms_f, parms_r = mf.parms, mr.parms
+        else
+            @warn "REML comparisons not meaningful for models with different fixed effects\n(use 'refit=TRUE' to refit both models based on ML estimation)."
+        end
+    end
+    if tst == "Wald"
+        btt = setdiff(mf.coefnames, mr.coefnames)
+        isempty(btt) && throw(ArgumentError("Full and reduced models appear to contain the same moderators."))
+        isempty(setdiff(mr.coefnames, mf.coefnames)) || throw(ArgumentError("There are coefficients in the reduced model that are not in the full model."))
+        return anova(mf; btt=[findfirst(==(b), mf.coefnames) for b in btt], digits=digits)
+    end
+    # pseudo R^2
+    if _isFE(mf.method)
+        lmw(m) = m.weighted ? (m.weights === nothing ? 1 ./ m.vi : m.weights) : ones(m.k)
+        s2f = _lm_sigma2(mf.yi, mf.X, lmw(mf)); s2r = _lm_sigma2(mr.yi, mr.X, lmw(mr))
+        R2 = 100 * max(0.0, (s2r - s2f) / s2r)
+    elseif mr.tau2 == 0
+        R2 = 0.0
+    else
+        R2 = 100 * max(0.0, (mr.tau2 - mf.tau2) / mr.tau2)
+    end
+    if df === nothing
+        pdiff = parms_f - parms_r
+    else
+        parms_f += df; pdiff = df
+    end
+    col = mf.method == "REML" ? :REML : :ML
+    fsf = getproperty(mf.fit_stats, col); fsr = getproperty(mr.fit_stats, col)
+    LRT = max(0.0, fsr[2] - fsf[2])
+    pval = _pchisq_upper(LRT, pdiff)
+    return AnovaLRT(copy(fsf), copy(fsr), parms_f, parms_r, LRT, pval, mf.QE, mr.QE, mf.tau2, mr.tau2, R2, mf.method,
+                    (class_f=["rma.uni", "rma"], digits=dg, type="LRT"))
+end
+
+_rdigits_arg(d, x) = _rdigits(d)
+
+# ---------------------------------------------------------------- common helpers (W2)
+
+"R-style named list returned by the result methods (class `cls`, e.g. \"list.rma\"); fields are read with `x.name`."
+struct RmaList
+    nt::NamedTuple
+    cls::String
+end
+RmaList(nt::NamedTuple) = RmaList(nt, "list.rma")
+function Base.getproperty(x::RmaList, s::Symbol)
+    (s === :nt || s === :cls) && return getfield(x, s)
+    nt = getfield(x, :nt)
+    haskey(nt, s) && return nt[s]
+    getfield(x, :cls) == "infl.rma.uni" && haskey(nt.inf, s) && return nt.inf[s]   # influence(x).slab etc.
+    throw(KeyError(s))
+end
+Base.propertynames(x::RmaList, private::Bool=false) = (keys(getfield(x, :nt))..., (private ? (:nt, :cls) : ())...)
+Base.keys(x::RmaList) = keys(getfield(x, :nt))
+Base.haskey(x::RmaList, s::Symbol) = haskey(getfield(x, :nt), s)
+Base.getindex(x::RmaList, s::Symbol) = getfield(x, :nt)[s]
+Base.getindex(x::RmaList, s::AbstractString) = getfield(x, :nt)[Symbol(replace(s, "." => "_"))]
+Base.length(x::RmaList) = length(getfield(x, :nt))
+Base.iterate(x::RmaList, st...) = iterate(getfield(x, :nt), st...)
+
+# rma.mh / rma.peto (defined later, in rma_mh_peto.jl): tested at run time
+const RmaAny = Rma
+_ismhp(x) = x isa RmaMh || x isa RmaPeto
+
+# R: match.arg(type, choices) (exact or unique partial match)
+function _matcharg(a, choices)
+    s = String(a)
+    s in choices && return s
+    m = [c for c in choices if startswith(c, s)]
+    length(m) == 1 && s != "" && return m[1]
+    throw(ArgumentError("'arg' should be one of " * join(["“" * c * "”" for c in choices], ", ")))
+end
+
+# R: options(na.action) -> :omit | :exclude | :pass | :fail
+function _naact(a)
+    s = replace(String(a), "na." => "")
+    s in ("omit", "exclude", "pass", "fail") || throw(ArgumentError("Unknown 'na.action' specified under options()."))
+    return Symbol(s)
+end
+
+_betav(x) = x.beta isa Number ? [float(x.beta)] : collect(Float64, x.beta)
+
+# result of length k (non-NA studies) -> k.f vector (NA expanded) according to na.action; fail if NAs
+function _expand_na(v, x, na_action)
+    na = _naact(na_action)
+    na == :omit && return v
+    na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
+    out = fill(NaN, x.k_f); out[x.not_na] = v; out
+end
+_slab_out(x, na_action) = _naact(na_action) == :omit ? x.slab[x.not_na] : x.slab
+# a k.f-length vector (already containing NAs) -> according to na.action
+function _select_f(v, x, na_action)
+    na = _naact(na_action)
+    na == :omit && return v[x.not_na]
+    na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
+    na == :exclude && return [x.not_na[i] ? v[i] : NaN for i in eachindex(v)]
+    return v
+end
+
+# ---------------------------------------------------------------- hatvalues / weights / residuals
+
+function _hatmatrix(x::UniLike)
+    if x.weighted
+        if x.weights === nothing
+            wv = 1 ./ (x.vi .+ x.tau2)
+            return x.X * _invcalc(x.X, wv) * (x.X' * Diagonal(wv))
+        else
+            return x.X * _invcalc(x.X, x.weights) * (x.X' * Diagonal(x.weights))
+        end
+    else
+        return x.X * (_invcalc(x.X, ones(x.k)) * x.X')
+    end
+end
+
+"""
+    hatvalues(x; type="diagonal", na_action="na.omit")
+
+Diagonal of the hat matrix (default) or the full matrix (`type="matrix"`). Port of `hatvalues.rma.uni`.
+"""
+function hatvalues(x::Rma; type="diagonal", na_action="na.omit")
+    _ismhp(x) && throw(ArgumentError("Method not available for objects of class \"$(x isa RmaMh ? "rma.mh" : "rma.peto")\"."))
+    type = _matcharg(type, ("diagonal", "matrix"))
+    na = _naact(na_action)
+    H = _hatmatrix(x)
+    if type == "diagonal"
+        hii = fill(NaN, x.k_f)
+        hii[x.not_na] = diag(H)
+        hii = [h > 1 - 10 * eps(Float64) ? 1.0 : h for h in hii]
+        na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
+        return na == :omit ? hii[x.not_na] : hii
+    end
+    Hf = fill(NaN, x.k_f, x.k_f)
+    Hf[x.not_na, x.not_na] = H
+    na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
+    return na == :omit ? Hf[x.not_na, x.not_na] : Hf
+end
+
+function _wvec_mhpeto(x)
+    o = x.outdat
+    if x isa RmaPeto
+        n1 = o.ai .+ o.bi; n2 = o.ci .+ o.di; Ni = o.ai .+ o.bi .+ o.ci .+ o.di
+        xt = o.ai .+ o.ci; yt = o.bi .+ o.di
+        return xt .* yt .* (n1 ./ Ni) .* (n2 ./ Ni) ./ (Ni .- 1)
+    end
+    if x.measure in ("RR", "OR", "RD")
+        Ni = o.ai .+ o.bi .+ o.ci .+ o.di
+        x.measure == "OR" && return (o.bi ./ Ni) .* o.ci
+        x.measure == "RR" && return (o.ci ./ Ni) .* (o.ai .+ o.bi)
+        return ((o.ai .+ o.bi) ./ Ni) .* (o.ci .+ o.di)
+    end
+    Ti = o.t1i .+ o.t2i
+    x.measure == "IRR" && return (o.x2i ./ Ti) .* o.t1i
+    return (o.t1i ./ Ti) .* o.t2i
+end
+"""
+    weights(x; type="diagonal", na_action="na.omit") -> Vector | Matrix
+
+Weights in percent (`type="diagonal"`) or the weight matrix (R: `weights.rma.uni`, `weights.rma.mh`, `weights.rma.peto`).
+"""
+function weights(x::Rma; type="diagonal", na_action="na.omit")
+    type = _matcharg(type, ("diagonal", "matrix"))
+    na = _naact(na_action)
+    if _ismhp(x)
+        wi = _wvec_mhpeto(x)
+    elseif x.weighted
+        wi = x.weights === nothing ? 1 ./ (x.vi .+ x.tau2) : x.weights
+    else
+        wi = fill(1 / x.k, x.k)
+    end
+    na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in weights."))
+    if type == "diagonal"
+        w = fill(NaN, x.k_f); w[x.not_na] = wi ./ sum(wi) .* 100
+        return na == :omit ? w[x.not_na] : w
+    end
+    W = fill(NaN, x.k_f, x.k_f); W[x.not_na, x.not_na] = Diagonal(wi)
+    return na == :omit ? W[x.not_na, x.not_na] : W
+end
+
+"""
+    rstandard(x; type="marginal", digits, na_action="na.omit") -> RmaList (resid, se, z, slab)
+"""
+function rstandard(x::Rma; type="marginal", digits=nothing, na_action="na.omit")
+    _ismhp(x) && return _rstandard_mhp(x; digits=digits, na_action=na_action)
+    type = _matcharg(type, ("marginal", "conditional"))
+    na = _naact(na_action)
+    (type == "conditional" && (x.weights !== nothing || !x.weighted)) &&
+        throw(ArgumentError("Extraction of conditional residuals not available for models with non-standard weights."))
+    H = _hatmatrix(x)
+    ImH = Matrix(I, x.k, x.k) - H
+    if type == "marginal"
+        ei = x.yi .- x.X * x.beta
+        ei = [abs(e) < 100 * eps(Float64) ? 0.0 : e for e in ei]
+        ve = ImH * x.M * ImH'
+        sei = sqrt.(diag(ve))
+    else
+        li = x.tau2 ./ (x.tau2 .+ x.vi)
+        pred = li .* x.yi .+ (1 .- li) .* (x.X * x.beta)
+        ei = x.yi .- pred
+        sei = sqrt.(x.vi .^ 2 .* 1 ./ (x.vi .+ x.tau2) .* (1 .- diag(H)))
+    end
+    na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
+    return RmaList((resid=_expand_na(ei, x, na), se=_expand_na(sei, x, na), z=_expand_na(ei ./ sei, x, na),
+                    slab=_slab_out(x, na), digits=digits), "list.rma")
+end
+# rma.mh / rma.peto: Pearson-type residuals of the individual yi
+function _rstandard_mhp(x; digits=nothing, na_action="na.omit")
+    na = _naact(na_action)
+    resid = x.yi_f .- x.beta
+    resid = [abs(r) < 100 * eps(Float64) ? 0.0 : r for r in resid]
+    se = sqrt.(x.vi_f); z = resid ./ se
+    na == :fail && any(.!x.not_na_yivi) && throw(ErrorException("Missing values in results."))
+    sel(v) = na == :omit ? v[x.not_na_yivi] : v
+    return RmaList((resid=sel(resid), se=sel(se), z=sel(z), slab=sel(x.slab), digits=digits), "list.rma")
+end
+
+# ---------------------------------------------------------------- coef, vcov, fitted, residuals, nobs, df.residual, fit statistics (W2)
+
+"""
+    coef(x) -> Vector | NamedTuple
+
+Model coefficients (R: `coef.rma`); location-scale models give `(beta, alpha)`.
+"""
+function coef(x::RmaAny; type=nothing)
+    b = _betav(x)
+    (type !== nothing && String(type) == "beta") && return b
+    if x isa RmaLs
+        (type !== nothing && String(type) == "alpha") && return copy(x.alpha)
+        return (beta=b, alpha=copy(x.alpha))
+    end
+    return b
+end
+
+"""
+    vcov(x; type="fixed", na_action="na.omit")
+
+Variance-covariance matrix of the coefficients (`"fixed"`, `"beta"`, `"alpha"`), of the marginal distribution of the
+observed outcomes (`"obs"`, `"marginal"`), of the fitted values (`"fitted"`) or of the residuals (`"resid"`).
+"""
+function vcov(x::RmaAny; type="fixed", na_action="na.omit")
+    type = _matcharg(type, ("fixed", "beta", "alpha", "delta", "obs", "marginal", "fitted", "resid"))
+    na = _naact(na_action)
+    vb = x.vb
+    if type == "fixed"
+        return x isa RmaLs ? (beta=vb, alpha=x.va) : vb
+    elseif type == "beta"
+        return vb
+    elseif type == "alpha"
+        x isa RmaLs || throw(ArgumentError("Can only extract var-cov matrix of alpha coefficients for location-scale models."))
+        return x.va
+    elseif type == "delta"
+        throw(ArgumentError("Can only extract var-cov matrix of delta coefficients for selection models."))
+    elseif type in ("obs", "marginal")
+        _ismhp(x) && throw(ArgumentError("Extraction of marginal var-cov matrix not available for objects of this class."))
+        out = fill(NaN, x.k_f, x.k_f); out[x.not_na, x.not_na] = x.M
+        na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in data."))
+        na == :omit && (out = out[x.not_na, x.not_na])
+        return out
+    elseif type == "fitted"
+        out = x.X_f * vb * x.X_f'
+        na == :omit && return out[x.not_na, x.not_na]
+        if na == :exclude || na == :pass
+            out[.!x.not_na, :] .= NaN; out[:, .!x.not_na] .= NaN
+        end
+        return out
+    else  # resid
+        _ismhp(x) && throw(ArgumentError("Extraction of var-cov matrix of the residuals not available for objects of this type."))
+        H = invoke(hatvalues, Tuple{Rma}, x; type="matrix")
+        ImH = Matrix(I, x.k, x.k) - H
+        ve = ImH * x.M * ImH'
+        na == :omit && return ve
+        out = fill(NaN, x.k_f, x.k_f); out[x.not_na, x.not_na] = ve
+        return out
+    end
+end
+
+"""
+    fitted(x; na_action="na.omit")
+"""
+function fitted(x::RmaAny; na_action="na.omit")
+    na = _naact(na_action)
+    out = x.X_f * _betav(x)
+    na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
+    out = _select_f(out, x, na)
+    if x isa RmaLs
+        sc = _select_f(x.Z_f * x.alpha, x, na)
+        return (location=out, scale=sc)
+    end
+    return out
+end
+
+"""
+    residuals(x; type="response", na_action="na.omit")
+
+Residuals: `"response"`, `"rstandard"`, `"rstudent"`, `"pearson"`, `"cholesky"` (R: `residuals.rma`).
+"""
+function residuals(x::RmaAny; type="response", na_action="na.omit")
+    type = _matcharg(type, ("response", "rstandard", "rstudent", "pearson", "cholesky"))
+    na = _naact(na_action)
+    (_ismhp(x) && type == "pearson") && (type = "rstandard")
+    if type == "rstandard"
+        return collect(Float64, invoke(rstandard, Tuple{Rma}, x; na_action=na_action).z)
+    elseif type == "rstudent"
+        x isa RmaLs && throw(ArgumentError("Method not available for objects of class \"rma.ls\"."))
+        return collect(Float64, invoke(rstudent, Tuple{Rma}, x; na_action=na_action).z)
+    end
+    local out
+    if type == "response"
+        out = x.yi_f .- x.X_f * _betav(x)
+        out = [abs(o) < 100 * eps(Float64) ? 0.0 : o for o in out]
+    elseif type == "pearson"
+        out = x.yi_f .- x.X_f * _betav(x)
+        out = [abs(o) < 100 * eps(Float64) ? 0.0 : o for o in out]
+        se = fill(NaN, x.k_f); se[x.not_na] = sqrt.(diag(x.M))
+        out = out ./ se
+    else
+        _ismhp(x) && throw(ArgumentError("Extraction of Cholesky residuals not available for objects of class \"rma.mh\", \"rma.peto\", or \"rma.glmm\"."))
+        o = x.yi .- x.X * x.beta
+        o = [abs(v) < 100 * eps(Float64) ? 0.0 : v for v in o]
+        C = try
+            cholesky(Symmetric(inv(cholesky(Symmetric(x.M)).L * cholesky(Symmetric(x.M)).U))).U
+        catch
+            throw(ErrorException("Could not take Cholesky decomposition of the marginal var-cov matrix."))
+        end
+        tmp = C * o
+        out = fill(NaN, x.k_f); out[x.not_na] = tmp
+    end
+    return _select_f(out, x, na)
+end
+
+"""
+    df_residual(x)
+
+Residual degrees of freedom of a fitted model: the number of studies used in the fit minus the number of
+model coefficients (`k - p`). Adapted from the R function `df.residual` for metafor models.
+
+# Arguments
+- `x`: a fitted model object (for example from `rma_uni`).
+
+# Example
+```julia
+using Metafor
+yi = [0.1, 0.4, -0.2, 0.3, 0.5]     # made-up effect sizes
+vi = [0.04, 0.05, 0.03, 0.06, 0.04]
+res = rma_uni(yi, vi)
+df_residual(res)    # 4 = 5 studies - 1 coefficient
+```
+"""
+df_residual(x::RmaAny) = x.k_eff - x.p_eff
+
+"""
+    nobs(x; all=false)
+"""
+function nobs(x::RmaAny; all::Bool=false)
+    all || return x.k
+    return (studies=x.k, data=x.k_all, subset=(hasproperty(x, :ids) ? length(x.ids) : x.k_all), not_na=sum(x.not_na),
+            effective=x.k_eff, df_residual=x.k_eff - x.p_eff)
+end
+
+_reml_default(x, REML) = (REML === nothing || REML isa Rma) ? x.method == "REML" : Bool(REML)
+
+"""
+    fitstats(x, others...; REML=nothing) -> Matrix (5 x n)
+
+Fit statistics `[logLik, deviance, AIC, BIC, AICc]` based on the ML or REML likelihood (REML by default for
+`method = "REML"`, else ML), one column per model.
+"""
+function fitstats(x::RmaAny, others::RmaAny...; REML=nothing)
+    reml = _reml_default(x, REML)
+    return FitStats(hcat((reml ? o.fit_stats.REML : o.fit_stats.ML for o in (x, others...))...), x.fit_stats, reml)
+end
+
+# a 5 x n matrix (rows ll, dev, AIC, BIC, AICc) that also answers `.ML` / `.REML` with the stats of the first model
+# (the shape the pilot tests use); behaves as an ordinary matrix otherwise
+"""
+    FitStats
+
+Matrix returned by `fitstats(x, others...)`: a 5 x n matrix with rows logLik, deviance, AIC, BIC, AICc and
+one column per model. It behaves as an ordinary matrix, and `.ML` / `.REML` give the ML and REML fit
+statistics of the first model. Adapted from the R help page `fitstats.rma` ("fitstats" in metafor).
+
+# Fields
+- `m`: the 5 x n matrix of fit statistics.
+- `first`: the ML and REML statistics of the first model.
+- `reml`: whether the values are based on the REML (`true`) or ML (`false`) likelihood.
+
+# Example
+```julia
+using Metafor
+yi = [0.1, 0.4, -0.2, 0.3, 0.5]     # made-up effect sizes
+vi = [0.04, 0.05, 0.03, 0.06, 0.04]
+res = rma_uni(yi, vi)
+f = fitstats(res)    # a FitStats, 5 x 1
+f[3, 1]              # AIC
+```
+"""
+struct FitStats <: AbstractMatrix{Float64}
+    m::Matrix{Float64}
+    first::NamedTuple
+    reml::Bool
+end
+Base.size(f::FitStats) = size(getfield(f, :m))
+Base.getindex(f::FitStats, i::Int, j::Int) = getfield(f, :m)[i, j]
+Base.getindex(f::FitStats, i::Int) = getfield(f, :m)[i]
+function Base.getproperty(f::FitStats, s::Symbol)
+    (s === :ML || s === :REML) && return getfield(getfield(f, :first), s)
+    return getfield(f, s)
+end
+
+"""
+    logLik(x; REML=nothing) -> Float64
+"""
+logLik(x::RmaAny; REML=nothing) = _reml_default(x, REML) ? x.fit_stats.REML[1] : x.fit_stats.ML[1]
+"""
+    deviance(x; REML=nothing)
+
+Deviance (-2 times the log-likelihood, relative to a saturated model) of a fitted model. Adapted from the R
+help page `fitstats.rma` and the generic `deviance` for metafor models.
+
+# Arguments
+- `x`: a fitted model object (for example from `rma_uni`).
+- `REML`: `true` for the REML-based value, `false` for the ML-based value; the default (`nothing`) uses REML
+  when the model was fitted with `method = "REML"` and ML otherwise.
+
+# Example
+```julia
+using Metafor
+yi = [0.1, 0.4, -0.2, 0.3, 0.5]     # made-up effect sizes
+vi = [0.04, 0.05, 0.03, 0.06, 0.04]
+res = rma_uni(yi, vi)
+deviance(res)
+deviance(res; REML = false)
+```
+"""
+deviance(x::RmaAny; REML=nothing) = _reml_default(x, REML) ? x.fit_stats.REML[2] : x.fit_stats.ML[2]
+
+function _ic(x, others, correct, row, name)
+    col(o) = x.method == "REML" ? o.fit_stats.REML : o.fit_stats.ML
+    if isempty(others)
+        return col(x)[correct ? 5 : row]
+    end
+    ms = (x, others...)
+    return NamedTuple{(:df, Symbol(name))}(([o.parms for o in ms], [col(o)[correct ? 5 : row] for o in ms]))
+end
+"""
+    AIC(x, others...; k=2, correct=false)
+
+Akaike information criterion of one or more fitted models. With several models it returns a named tuple
+with the number of parameters (`df`) and the criterion for each. Adapted from the R help page
+`fitstats.rma` and the generic `AIC` for metafor models.
+
+# Arguments
+- `x`: a fitted model object (for example from `rma_uni`).
+- `others...`: further fitted models to compare.
+- `k`: accepted for compatibility with R but not used; the penalty is always 2.
+- `correct`: if `true`, return the small-sample corrected AICc instead of AIC.
+
+The criterion uses the REML likelihood when `x` was fitted with `method = "REML"`, otherwise ML. Models
+compared by REML-based AIC should have the same fixed effects.
+
+# Example
+```julia
+using Metafor
+yi = [0.1, 0.4, -0.2, 0.3, 0.5, 0.0, 0.2, 0.6]     # made-up effect sizes
+vi = [0.04, 0.05, 0.03, 0.06, 0.04, 0.05, 0.03, 0.04]
+m1 = rma_uni(yi, vi; method = "ML")
+m2 = rma_uni(yi, vi; method = "FE")
+AIC(m1)                  # one number
+AIC(m1, m2)              # (df = [...], AIC = [...])
+AIC(m1; correct = true)  # AICc
+```
+"""
+AIC(x::RmaAny, others::RmaAny...; k=2, correct::Bool=false) = _ic(x, others, correct, 3, correct ? "AICc" : "AIC")
+
+"""
+    BIC(x, others...) 
+"""
+function BIC(x::RmaAny, others::RmaAny...)
+    col(o) = x.method == "REML" ? o.fit_stats.REML : o.fit_stats.ML
+    isempty(others) && return col(x)[4]
+    ms = (x, others...)
+    return (df=[o.parms for o in ms], BIC=[col(o)[4] for o in ms])
+end
+
+# ---------------------------------------------------------------- blup / ranef
+
+_applytransf(f, v) = [isnan(z) ? NaN : f(z) for z in v]
+
+function _blup_core(x, level, na_action, ranef_, transf, digits)
+    (x isa RmaMh || x isa RmaPeto) && throw(ArgumentError("Method not available for objects of class \"$(x isa RmaMh ? "rma.mh" : "rma.peto")\"."))
+    na = _naact(na_action)
+    alpha = level === nothing ? x.level : _level(level)
+    crit = _crit(x, alpha, x.dfs isa Missing ? 0 : x.dfs)
+    (x.weights !== nothing || !x.weighted) && throw(ArgumentError("Extraction of random effects not available for models with non-standard weights."))
+    tf = x.tau2_f isa Number ? fill(x.tau2_f, x.k_f) : x.tau2_f
+    li = [isinf(t) ? 1.0 : t / (t + v) for (t, v) in zip(tf, x.vi_f)]
+    pred = fill(NaN, x.k_f); vpred = fill(NaN, x.k_f)
+    for i in findall(x.not_na)
+        Xi = x.X_f[i, :]
+        xb = dot(Xi, x.beta); xvx = Xi' * x.vb * Xi
+        if ranef_
+            if _isFE(x.method)
+                pred[i] = 0.0; vpred[i] = 0.0
+            else
+                pred[i] = li[i] * (x.yi_f[i] - xb)
+                vpred[i] = li[i] * x.vi_f[i] + li[i]^2 * xvx
+            end
+        else
+            pred[i] = li[i] * x.yi_f[i] + (1 - li[i]) * xb
+            vpred[i] = li[i] == 1 ? li[i] * x.vi_f[i] : li[i] * x.vi_f[i] + (1 - li[i])^2 * xvx
+        end
+    end
+    se = sqrt.(vpred)
+    pi_lb = pred .- crit .* se; pi_ub = pred .+ crit .* se
+    tf_on = transf !== nothing && transf !== false
+    if tf_on
+        pred = _applytransf(transf, pred); se = fill(NaN, x.k_f)
+        pi_lb = _applytransf(transf, pi_lb); pi_ub = _applytransf(transf, pi_ub)
+    end
+    pi_lb, pi_ub = _sortpairs(pi_lb, pi_ub)
+    na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
+    sel(v) = na == :omit ? v[x.not_na] : v
+    return RmaList((pred=sel(pred), se=sel(se), pi_lb=sel(pi_lb), pi_ub=sel(pi_ub), slab=sel(x.slab), digits=digits, transf=tf_on), "list.rma")
+end
+
+"""
+    blup(x::RmaUni; level=nothing, transf=nothing, digits, na_action="na.omit") -> RmaList (pred, se, pi_lb, pi_ub, slab)
+
+Best linear unbiased predictions of the study-specific true outcomes (R: `blup.rma.uni`).
+"""
+blup(x::Rma; level=nothing, transf=nothing, targs=nothing, digits=nothing, na_action="na.omit") = _blup_core(x, level, na_action, false, transf, digits)
+
+"""
+    ranef(x::RmaUni; level=nothing, transf=nothing, digits, na_action="na.omit") -> RmaList (pred, se, pi_lb, pi_ub, slab)
+
+Predicted random effects (R: `ranef.rma.uni`).
+"""
+ranef(x::Rma; level=nothing, transf=nothing, targs=nothing, digits=nothing, na_action="na.omit") = _blup_core(x, level, na_action, true, transf, digits)
+
+# ---------------------------------------------------------------- leave1out
+
+# refit of the model on a subset (R: .do.call(rma.uni, ...) with try(); NaN results on failure)
+function _l1o_stats(res, ismh::Bool)
+    (beta=res.beta isa Number ? res.beta : res.beta[1], se=res.se isa Number ? res.se : res.se[1],
+     zval=res.zval isa Number ? res.zval : res.zval[1], pval=res.pval isa Number ? res.pval : res.pval[1],
+     ci_lb=res.ci_lb isa Number ? res.ci_lb : res.ci_lb[1], ci_ub=res.ci_ub isa Number ? res.ci_ub : res.ci_ub[1],
+     QE=coalesce(res.QE, NaN), QEp=coalesce(res.QEp, NaN), tau2=ismh ? NaN : float(res.tau2), I2=coalesce(res.I2, NaN), H2=coalesce(res.H2, NaN))
+end
+
+"""
+    leave1out(x; transf=nothing, digits, na_action="na.omit") -> RmaList
+
+Leave-one-out analysis for intercept-only models (R: `leave1out.rma.uni`, `.rma.mh`, `.rma.peto`):
+`estimate, se, zval (tval), pval, ci_lb, ci_ub, Q, Qp, tau2, I2, H2, slab`. Each model is refitted with the original `control`.
+"""
+function leave1out(x::Rma; transf=nothing, targs=nothing, digits=nothing, na_action="na.omit")
+    na = _naact(na_action)
+    ismh = x isa RmaMh || x isa RmaPeto
+    (x isa RmaLs) && throw(ArgumentError("Method not available for objects of class \"rma.ls\"."))
+    x.int_only || throw(ArgumentError("Method only applicable to models without moderators."))
+    x.k == 1 && throw(ErrorException("Stopped because k = 1."))
+    n = x.k
+    keys_ = (:beta, :se, :zval, :pval, :ci_lb, :ci_ub, :QE, :QEp, :tau2, :I2, :H2)
+    out = Dict(s => fill(NaN, n) for s in keys_)
+    for i in 1:n
+        mask = [j != i for j in 1:n]
+        res = try
+            with_logger(NullLogger()) do
+                if x isa RmaMh
+                    kw = x.measure in ("IRR", "IRD") ? (; x1i=x.outdat.x1i, x2i=x.outdat.x2i, t1i=x.outdat.t1i, t2i=x.outdat.t2i) :
+                         (; ai=x.outdat.ai, bi=x.outdat.bi, ci=x.outdat.ci, di=x.outdat.di)
+                    rma_mh(; kw..., measure=x.measure, add=x.add, to=x.to, drop00=x.drop00, correct=x.correct, level=x.level, subset=mask)
+                elseif x isa RmaPeto
+                    rma_peto(; ai=x.outdat.ai, bi=x.outdat.bi, ci=x.outdat.ci, di=x.outdat.di, add=x.add, to=x.to, drop00=x.drop00,
+                             level=x.level, subset=mask)
+                else
+                    rma_uni(x.yi, x.vi; weights=x.weights, intercept=true, method=x.method, weighted=x.weighted, test=x.test,
+                            level=x.level, tau2=x.tau2_fix ? x.tau2 : nothing, control=x.user_control, subset=mask, skipr2=true)
+                end
+            end
+        catch
+            continue
+        end
+        st = _l1o_stats(res, ismh)
+        for s in keys_
+            out[s][i] = getfield(st, s)
+        end
+    end
+    beta = out[:beta]; se = out[:se]; ci_lb = out[:ci_lb]; ci_ub = out[:ci_ub]
+    if transf === true && ismh && (x isa RmaPeto || x.measure in ("OR", "RR", "IRR"))
+        transf = exp
+    end
+    tf_on = transf !== nothing && transf !== false
+    if tf_on
+        beta = _applytransf(transf, beta); se = fill(NaN, n)
+        ci_lb = _applytransf(transf, ci_lb); ci_ub = _applytransf(transf, ci_ub)
+    end
+    ci_lb, ci_ub = _sortpairs(ci_lb, ci_ub)
+    ex(v) = na == :omit ? v : (let o = fill(NaN, x.k_f); o[x.not_na] = v; o end)
+    na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
+    slab = ["-" * s for s in (na == :omit ? x.slab[x.not_na] : x.slab)]
+    nanv(v) = v
+    tau2v = (!ismh && !_isFE(x.method)) ? ex(out[:tau2]) : nothing
+    out_ = Leave1outRma(ex(beta), ex(se), ex(out[:zval]), ex(out[:pval]), ex(ci_lb), ex(ci_ub), ex(out[:QE]), ex(out[:QEp]),
+                        tau2v, ex(out[:I2]), ex(out[:H2]), String.(slab), x.method, x.test)
+    _L1O_EXTRA[getfield(out_, :estimate)] = (transf=tf_on, digits=digits)
+    return out_
+end
+
+# ---------------------------------------------------------------- influence / rstudent / cooks_distance / dfbetas
+
+"""
+    influence(x::RmaUni; btt=nothing, digits, na_action="na.omit") -> RmaList
+
+Leave-one-out diagnostics (R: `influence.rma.uni`): `inf` (`rstudent`, `dffits`, `cook_d`, `cov_r`, `tau2_del`, `QE_del`,
+`hat`, `weight`, `inf`, `slab`), `dfbs` (one element per coefficient, then `slab`), `ids`, `not_na`, `is_infl`, `tau2`,
+`QE`, `k`, `p`, `m`.
+"""
+function influence(x::Rma; btt=nothing, digits=nothing, na_action="na.omit", measure="all")
+    (x isa RmaMh || x isa RmaPeto) && throw(ArgumentError("Method not available for objects of class \"$(x isa RmaMh ? "rma.mh" : "rma.peto")\"."))
+    x isa RmaLs && throw(ArgumentError("Method not available for objects of class \"rma.ls\"."))
+    na = _naact(na_action)
+    k, p = x.k, x.p
+    k == 1 && throw(ErrorException("Stopped because k = 1."))
+    b = _set_btt(btt, p, false, x.coefnames)
+    m = length(b)
+    tau2_del = fill(NaN, k); delpred = fill(NaN, k); vdelpred = fill(NaN, k); s2w_del = fill(NaN, k)
+    QE_del = fill(NaN, k); dffits = fill(NaN, k); dfbs = fill(NaN, k, p); cook_d = fill(NaN, k); cov_r = fill(NaN, k)
+    pred_full = x.X * x.beta
+    svb = inv(Symmetric(x.vb[b, b]))
+    local A, stXAX, stXX, H
+    if x.weighted
+        if x.weights !== nothing
+            A = Diagonal(x.weights); stXAX = _invcalc(x.X, x.weights)
+            H = x.X * stXAX * x.X' * A
+        end
+    else
+        stXX = _invcalc(x.X, ones(k)); H = x.X * stXX * x.X'
+    end
+    hat = invoke(hatvalues, Tuple{Rma}, x)
+    for i in 1:k
+        res = try
+            with_logger(NullLogger()) do
+                rma_uni(x.yi, x.vi; weights=x.weights, mods=x.X, intercept=false, method=x.method, weighted=x.weighted,
+                        test=x.test, level=x.level, tau2=x.tau2_fix ? x.tau2 : nothing, control=x.user_control,
+                        subset=[j != i for j in 1:k], skipr2=true)
+            end
+        catch
+            continue
+        end
+        any(res.coef_na) && continue
+        tau2_del[i] = res.tau2; QE_del[i] = coalesce(res.QE, NaN)
+        Xi = x.X[i, :]
+        delpred[i] = dot(Xi, res.beta); vdelpred[i] = Xi' * res.vb * Xi
+        s2w_del[i] = res.s2w
+        if x.weighted && x.weights === nothing
+            dffits[i] = (pred_full[i] - delpred[i]) / sqrt(res.s2w * hat[i] * (tau2_del[i] + x.vi[i]))
+        else
+            dffits[i] = (pred_full[i] - delpred[i]) / sqrt(res.s2w * diag(H * Diagonal(tau2_del[i] .+ x.vi) * H')[i])
+        end
+        if x.weighted
+            vb_del = x.weights === nothing ? _invcalc(x.X, 1 ./ (x.vi .+ tau2_del[i])) :
+                     (stXAX * x.X') * A * Diagonal(x.vi .+ tau2_del[i]) * A * x.X * stXAX
+        else
+            vb_del = (stXX * x.X') * Diagonal(x.vi .+ tau2_del[i]) * x.X * stXX
+        end
+        dfb = x.beta .- res.beta
+        dfbs[i, :] = dfb ./ sqrt.(res.s2w .* diag(vb_del))
+        dfb_b = x.beta[b] .- res.beta[b]
+        cook_d[i] = dfb_b' * svb * dfb_b
+        cov_r[i] = det(res.vb[b, b]) / det(x.vb[b, b])
+    end
+    resid = x.yi .- delpred
+    resid = [abs(r) < 100 * eps(Float64) ? 0.0 : r for r in resid]
+    seresid = sqrt.(x.vi .* s2w_del .+ vdelpred .+ tau2_del .* s2w_del)
+    stresid = resid ./ seresid
+    wt = invoke(weights, Tuple{Rma}, x)
+    infm = fill(NaN, x.k_f, 8)
+    infm[x.not_na, :] = hcat(stresid, dffits, cook_d, cov_r, tau2_del, QE_del, hat, wt)
+    dfbsf = fill(NaN, x.k_f, p); dfbsf[x.not_na, :] = dfbs
+    is_infl = [(abs(infm[i, 2]) > 3 * sqrt(p / (k - p)) || _pchisq_lower(infm[i, 3], m) > 0.5 || infm[i, 7] > 3 * p / k ||
+                any(abs.(dfbsf[i, :]) .> 1)) for i in 1:x.k_f]   # NaN comparisons are false (R: NA -> not flagged below)
+    na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
+    sel(v) = na == :omit ? v[x.not_na] : v
+    starv = [is_infl[i] ? "*" : "" for i in 1:x.k_f]
+    slab = sel(x.slab)
+    inf = RmaList((rstudent=sel(infm[:, 1]), dffits=sel(infm[:, 2]), cook_d=sel(infm[:, 3]), cov_r=sel(infm[:, 4]),
+                   tau2_del=sel(infm[:, 5]), QE_del=sel(infm[:, 6]), hat=sel(infm[:, 7]), weight=sel(infm[:, 8]),
+                   inf=sel(starv), slab=slab, digits=digits), "list.rma")
+    cn = [Symbol(_r_make_name(n)) for n in x.coefnames]
+    dfbs_l = RmaList(merge(NamedTuple{Tuple(cn)}(Tuple(sel(dfbsf[:, j]) for j in 1:p)), (slab=slab, digits=digits)), "list.rma")
+    out = RmaList((inf=inf, dfbs=dfbs_l, ids=sel(x.ids), not_na=sel(x.not_na), is_infl=sel(is_infl), tau2=x.tau2, QE=x.QE,
+                   k=k, p=p, m=m, digits=digits), "infl.rma.uni")
+    measure == "cooks.distance" && return inf.cook_d
+    measure == "dfbetas" && return dfbs_l
+    if measure == "rstudent"
+        return RmaList((resid=sel(_expand_na(resid, x, :exclude)), se=sel(_expand_na(seresid, x, :exclude)),
+                        z=sel(_expand_na(stresid, x, :exclude)), slab=slab, digits=digits), "list.rma")
+    end
+    return out
+end
+
+# R make.names() for data frame column names (coefficient names)
+function _r_make_name(n::AbstractString)
+    s = replace(String(n), r"[^A-Za-z0-9._]" => ".")
+    (isempty(s) || !(isletter(s[1]) || s[1] == '.') || occursin(r"^\.[0-9]", s)) && (s = "X" * s)
+    return s
+end
+_pchisq_lower(q, df) = isnan(q) ? NaN : cdf(Chisq(df), q)
+
+"""
+    rstudent(x; digits, na_action="na.omit") -> RmaList (resid, se, z, slab)
+
+Externally standardised (studentised deleted) residuals (R: `rstudent.rma.uni`, `.rma.mh`, `.rma.peto`).
+"""
+function rstudent(x::Rma; digits=nothing, na_action="na.omit")
+    if x isa RmaMh || x isa RmaPeto
+        na = _naact(na_action)
+        delpred = fill(NaN, x.k_f); vdelpred = fill(NaN, x.k_f)
+        for i in 1:x.k_f
+            x.not_na[i] || continue
+            mask = [j != i for j in 1:x.k_f]
+            res = try
+                with_logger(NullLogger()) do
+                    if x isa RmaMh
+                        kw = x.measure in ("IRR", "IRD") ? (; x1i=x.outdat_f.x1i, x2i=x.outdat_f.x2i, t1i=x.outdat_f.t1i, t2i=x.outdat_f.t2i) :
+                             (; ai=x.outdat_f.ai, bi=x.outdat_f.bi, ci=x.outdat_f.ci, di=x.outdat_f.di)
+                        rma_mh(; kw..., measure=x.measure, add=x.add, to=x.to, drop00=x.drop00, correct=x.correct, level=x.level, subset=mask)
+                    else
+                        rma_peto(; ai=x.outdat_f.ai, bi=x.outdat_f.bi, ci=x.outdat_f.ci, di=x.outdat_f.di, add=x.add, to=x.to,
+                                 drop00=x.drop00, level=x.level, subset=mask)
+                    end
+                end
+            catch
+                continue
+            end
+            delpred[i] = res.beta; vdelpred[i] = res.vb[1, 1]
+        end
+        resid = x.yi_f .- delpred
+        resid = [abs(r) < 100 * eps(Float64) ? 0.0 : r for r in resid]
+        seresid = sqrt.(x.vi_f .+ vdelpred); stresid = resid ./ seresid
+        na == :fail && any(.!x.not_na_yivi) && throw(ErrorException("Missing values in results."))
+        sel(v) = na == :omit ? v[x.not_na_yivi] : v
+        return RmaList((resid=sel(resid), se=sel(seresid), z=sel(stresid), slab=sel(x.slab), digits=digits), "list.rma")
+    end
+    return invoke(influence, Tuple{Rma}, x; digits=digits, na_action=na_action, measure="rstudent")
+end
+
+"""
+    cooks_distance(x::RmaUni; btt, na_action="na.omit") -> Vector{Float64}
+"""
+cooks_distance(x::Rma; btt=nothing, na_action="na.omit") = invoke(influence, Tuple{Rma}, x; btt=btt, na_action=na_action, measure="cooks.distance")
+
+"""
+    dfbetas(x::RmaUni; na_action="na.omit") -> RmaList
+"""
+dfbetas(x::Rma; na_action="na.omit") = invoke(influence, Tuple{Rma}, x; na_action=na_action, measure="dfbetas")
+

@@ -1,0 +1,13 @@
+# W4 group "selmodel" public names (api-contract name | python callable | julia callable | file)
+selmodel | metafor_port.w4_selmodel.selmodel (adds ni=; wraps _selmodel.selmodel) | MetaforPort.selmodel(x; ..., ni=) | w4_selmodel.py + _selmodel.py / selmodel.jl
+selmodel.rma.uni | metafor_port.w4_selmodel.selmodel | MetaforPort.selmodel(::RmaUni; type, ...) | w4_selmodel.py + _selmodel.py / selmodel.jl
+permutest | metafor_port._permutest.permutest (RmaUni) and metafor_port.w4_permutest_ls.permutest_ls (RmaLs) | MetaforPort.permutest(::RmaUni) and W4PermutestLs.permutest_ls(::RmaLs) | _permutest.py, w4_permutest_ls.py / permutest.jl, w4_permutest_ls.jl
+permutest.rma.uni | metafor_port._permutest.permutest | MetaforPort.permutest(::RmaUni; ..., seed=) | _permutest.py / permutest.jl
+permutest.rma.ls | metafor_port.w4_permutest_ls.permutest_ls | W4PermutestLs.permutest_ls(::RmaLs) (Dict keyed by R names) | w4_permutest_ls.py / w4_permutest_ls.jl
+profile.rma.ls | metafor_port.w4_profile_ls.profile_rma_ls | W4ProfileLs.profile_rma_ls(::RmaLs) | w4_profile_ls.py / w4_profile_ls.jl
+profile.rma.uni.selmodel | metafor_port.w4_profile_sel.profile_selmodel | W4ProfileSel.profile_selmodel(::RmaUniSelmodel) | w4_profile_sel.py / w4_profile_sel.jl
+(R's RNG, internal) | metafor_port.w4_rrng (set_seed, runif, sample_replace, sample_perm, seed_draw) | MetaforPort.W4RRNG (included from permutest.jl) | w4_rrng.py / w4_rrng.jl
+(errors) | metafor_port.w4_profile.ProfileError (shared with the robust group) | W4ProfileLs.ProfileError, W4ProfileSel.ProfileError | w4_profile.py / w4_profile_ls.jl, w4_profile_sel.jl
+# NOT exported / NOT VERIFIED: confint.rma.uni.selmodel, plot.rma.uni.selmodel, print of selmodel/permutest objects.
+# Julia include order for MetaforPort.jl: permutest.jl already includes w4_rrng.jl; add include("w4_permutest_ls.jl"),
+# include("w4_profile_ls.jl"), include("w4_profile_sel.jl") after selmodel.jl (each is a submodule using ..MetaforPort).

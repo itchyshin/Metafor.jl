@@ -1,0 +1,167 @@
+{
+ "id": "regtest-ranktest-bcg",
+ "title": "Funnel-plot asymmetry tests without a plot: regression test and rank correlation test",
+ "intro": "A funnel plot is only a picture, so asymmetry is often checked with a test. The regression test regresses the effect sizes on their standard errors, and the rank correlation test asks whether effect size and sampling variance are correlated. Both are run here on the BCG vaccine trials, using log risk ratios from a REML random-effects model fitted with control = list(threshold = 1e-12, maxiter = 1000).",
+ "r_functions": "regtest(res) [model=\"rma\", predictor=\"sei\" default]; ranktest(res)",
+ "data_access": "The data are the BCG vaccine trials, dat.bcg, from the R package metadat (1.6.0). No rows are shown or bundled here. In R, dat.bcg is available after library(metadat). For Python and Julia, export it once with write.csv(metadat::dat.bcg, \"export/dat.bcg.csv\", row.names = FALSE), then load it with load_metadat(\"dat.bcg\", dir=\"export\") in Python or read_metadat(\"dat.bcg\"; dir=\"export\") in Julia.",
+ "r_code": "library(metafor)\nlibrary(metadat)\ndat <- escalc(measure = \"RR\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = dat.bcg)\nres <- rma(yi, vi, data = dat, method = \"REML\",\n           control = list(threshold = 1e-12, maxiter = 1000))\n\nrt <- regtest(res)                      # model = \"rma\", predictor = \"sei\" (defaults)\nrl <- regtest(res, model = \"lm\")        # classical Egger regression test\nrk <- ranktest(res)                     # Begg and Mazumdar rank correlation test\nrn <- ranktest(dat$yi, dat$vi, exact = FALSE)\n\nprint(c(rt$zval, rt$pval, rt$est, rt$ci.lb, rt$ci.ub), digits = 15)\nprint(c(rl$zval, rl$pval, rl$dfs, rl$est, rl$ci.lb, rl$ci.ub), digits = 15)\nprint(c(rk$tau, rk$pval), digits = 15)\nprint(c(rn$tau, rn$pval), digits = 15)",
+ "python_code": "from metafor import load_metadat, escalc, rma_uni, regtest, ranktest\n\nbcg = load_metadat(\"dat.bcg\", dir=\"export\")\ndat = escalc(measure=\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=bcg)\nctl = dict(threshold=1e-12, maxiter=1000)\nres = rma_uni(dat[\"yi\"], dat[\"vi\"], method=\"REML\", control=ctl)\n\nrt = regtest(res)                      # model=\"rma\", predictor=\"sei\" (defaults)\nrl = regtest(res, model=\"lm\")          # classical Egger regression test\nrk = ranktest(res)                     # Begg and Mazumdar rank correlation test\nrn = ranktest(dat[\"yi\"], dat[\"vi\"], exact=False)\n\nprint(\"regtest, model = rma:\", rt.zval, rt.pval, rt.est, rt.ci_lb, rt.ci_ub)\nprint(\"regtest, model = lm:\", rl.zval, rl.pval, rl.dfs, rl.est, rl.ci_lb, rl.ci_ub)\nprint(\"ranktest:\", rk.tau, rk.pval)\nprint(\"ranktest, exact = False:\", rn.tau, rn.pval)",
+ "julia_code": "using Metafor\n\nbcg = read_metadat(\"dat.bcg\"; dir=\"export\")\ndat = escalc(\"RR\"; ai=bcg.tpos, bi=bcg.tneg, ci=bcg.cpos, di=bcg.cneg, data=bcg)\nctl = Dict(\"threshold\" => 1e-12, \"maxiter\" => 1000)\nres = rma_uni(dat.yi, dat.vi; method=\"REML\", control=ctl)\n\nrt = regtest(res)                      # model=\"rma\", predictor=\"sei\" (defaults)\nrl = regtest(res; model=\"lm\")          # classical Egger regression test\nrk = ranktest(res)                     # Begg and Mazumdar rank correlation test\nrn = ranktest(dat.yi; vi=dat.vi, exact=false)\n\nprintln(\"regtest, model = rma: \", rt[\"zval\"], \" \", rt[\"pval\"], \" \", rt[\"est\"], \" \", rt[\"ci.lb\"], \" \", rt[\"ci.ub\"])\nprintln(\"regtest, model = lm: \", rl[\"zval\"], \" \", rl[\"pval\"], \" \", rl[\"dfs\"], \" \", rl[\"est\"], \" \", rl[\"ci.lb\"], \" \", rl[\"ci.ub\"])\nprintln(\"ranktest: \", rk[\"tau\"], \" \", rk[\"pval\"])\nprintln(\"ranktest, exact = false: \", rn[\"tau\"], \" \", rn[\"pval\"])",
+ "r_output": "regtest(res):  zval = -0.803329193090801, pval = 0.421784488855321, est = -0.510431874103036, ci.lb = -1.11822398900878, ci.ub = 0.0973602408027106\nregtest(res, model = \"lm\"):  zval = -1.40128200228933, pval = 0.188706995081979, dfs = 11, est = -0.19092864235982, ci.lb = -0.675332350276082, ci.ub = 0.293475065556441\nranktest(res):  tau = 0.0256410256410256, pval = 0.952361907960866\nranktest(dat$yi, dat$vi, exact = FALSE):  tau = 0.0256410256410256, pval = 0.90288494086971",
+ "python_output": "regtest, model = rma: -0.8033291930908062 0.4217844888553176 -0.5104318741030354 -1.1182239890087824 0.09736024080271155\nregtest, model = lm: -1.4012820022893318 0.18870699508197886 11 -0.19092864235982027 -0.675332350276082 0.2934750655564415\nranktest: 0.02564102564102564 0.9523619079608663\nranktest, exact = False: 0.02564102564102564 0.9028849408697099",
+ "julia_output": "regtest, model = rma: -0.8033291930908034 0.4217844888553193 -0.5104318741030363 -1.1182239890087848 0.09736024080271233\nregtest, model = lm: -1.4012820022893326 0.18870699508197877 11 -0.1909286423598201 -0.6753323502760816 0.29347506555644143\nranktest: 0.02564102564102564 0.9523619079608663\nranktest, exact = false: 0.02564102564102564 0.9028849408697099",
+ "comparison": [
+  {
+   "quantity": "regtest, model = rma: z value",
+   "r": -0.803329193090801,
+   "python": -0.8033291930908062,
+   "julia": -0.8033291930908034,
+   "abs_diff_python": 5.218048215738236e-15,
+   "abs_diff_julia": 2.4424906541753444e-15,
+   "rel_diff_python": 6.495529181084342e-15,
+   "rel_diff_julia": 3.040460467741607e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "regtest, model = rma: p value",
+   "r": 0.421784488855321,
+   "python": 0.4217844888553176,
+   "julia": 0.4217844888553193,
+   "abs_diff_python": 3.3861802251067274e-15,
+   "abs_diff_julia": 1.7208456881689926e-15,
+   "rel_diff_python": 8.02822368906089e-15,
+   "rel_diff_julia": 4.079916956735862e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "regtest, model = rma: intercept estimate",
+   "r": -0.510431874103036,
+   "python": -0.5104318741030354,
+   "julia": -0.5104318741030363,
+   "abs_diff_python": 6.661338147750939e-16,
+   "abs_diff_julia": 2.220446049250313e-16,
+   "rel_diff_python": 1.3050396116928776e-15,
+   "rel_diff_julia": 4.3501320389762586e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "regtest, model = rma: intercept CI lower",
+   "r": -1.11822398900878,
+   "python": -1.1182239890087824,
+   "julia": -1.1182239890087848,
+   "abs_diff_python": 2.4424906541753444e-15,
+   "abs_diff_julia": 4.884981308350689e-15,
+   "rel_diff_python": 2.1842588588538738e-15,
+   "rel_diff_julia": 4.3685177177077476e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "regtest, model = rma: intercept CI upper",
+   "r": 0.0973602408027106,
+   "python": 0.09736024080271155,
+   "julia": 0.09736024080271233,
+   "abs_diff_python": 9.575673587391975e-16,
+   "abs_diff_julia": 1.734723475976807e-15,
+   "rel_diff_python": 9.835301873170161e-15,
+   "rel_diff_julia": 1.7817575857192322e-14,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "regtest, model = lm: t value (reported as zval)",
+   "r": -1.40128200228933,
+   "python": -1.4012820022893318,
+   "julia": -1.4012820022893326,
+   "abs_diff_python": 1.7763568394002505e-15,
+   "abs_diff_julia": 2.6645352591003757e-15,
+   "rel_diff_python": 1.2676654923835073e-15,
+   "rel_diff_julia": 1.901498238575261e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "regtest, model = lm: p value",
+   "r": 0.188706995081979,
+   "python": 0.18870699508197886,
+   "julia": 0.18870699508197877,
+   "abs_diff_python": 1.3877787807814457e-16,
+   "abs_diff_julia": 2.220446049250313e-16,
+   "rel_diff_python": 7.354145934964203e-16,
+   "rel_diff_julia": 1.1766633495942725e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "regtest, model = lm: intercept estimate",
+   "r": -0.19092864235982,
+   "python": -0.19092864235982027,
+   "julia": -0.1909286423598201,
+   "abs_diff_python": 2.7755575615628914e-16,
+   "abs_diff_julia": 1.1102230246251565e-16,
+   "rel_diff_python": 1.453714606283187e-15,
+   "rel_diff_julia": 5.814858425132748e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "regtest, model = lm: intercept CI lower",
+   "r": -0.675332350276082,
+   "python": -0.675332350276082,
+   "julia": -0.6753323502760816,
+   "abs_diff_python": 0.0,
+   "abs_diff_julia": 3.3306690738754696e-16,
+   "rel_diff_python": 0.0,
+   "rel_diff_julia": 4.931896232297864e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "regtest, model = lm: intercept CI upper",
+   "r": 0.293475065556441,
+   "python": 0.2934750655564415,
+   "julia": 0.29347506555644143,
+   "abs_diff_python": 4.996003610813204e-16,
+   "abs_diff_julia": 4.440892098500626e-16,
+   "rel_diff_python": 1.702360505939601e-15,
+   "rel_diff_julia": 1.5132093386129787e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "ranktest: Kendall tau",
+   "r": 0.0256410256410256,
+   "python": 0.02564102564102564,
+   "julia": 0.02564102564102564,
+   "abs_diff_python": 4.163336342344337e-17,
+   "abs_diff_julia": 4.163336342344337e-17,
+   "rel_diff_python": 1.6237011735142942e-15,
+   "rel_diff_julia": 1.6237011735142942e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "ranktest: p value (exact)",
+   "r": 0.952361907960866,
+   "python": 0.9523619079608663,
+   "julia": 0.9523619079608663,
+   "abs_diff_python": 3.3306690738754696e-16,
+   "abs_diff_julia": 3.3306690738754696e-16,
+   "rel_diff_python": 3.497272461271448e-16,
+   "rel_diff_julia": 3.497272461271448e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "ranktest, exact = FALSE: p value",
+   "r": 0.90288494086971,
+   "python": 0.9028849408697099,
+   "julia": 0.9028849408697099,
+   "abs_diff_python": 1.1102230246251565e-16,
+   "abs_diff_julia": 1.1102230246251565e-16,
+   "rel_diff_python": 1.2296395413968546e-16,
+   "rel_diff_julia": 1.2296395413968546e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  }
+ ],
+ "r_source": "R metafor 5.3-4 reference output (stored full-precision values, 15 significant digits) for the four calls regtest(res), regtest(res, model = \"lm\"), ranktest(res) and ranktest(yi, vi, exact = FALSE). These were produced by fitting rma() with control = list(threshold = 1e-12, maxiter = 1000), as in the R code above. The R output block lists those stored values; it is not a console transcript. As a cross-check, the R code above was also run as written in R 5.0-1 (the only R metafor available here); its printed values match the 5.3-4 reference values to the digits printed.",
+ "status": "partly measured",
+ "not_verified": [
+  "R's formatted print() text of regtest() and ranktest() was not captured from 5.3-4; the R output block restates the stored reference values only.",
+  "The R code block was run live only in metafor 5.0-1 (cross-check), not in 5.3-4.",
+  "The BCG data used for the reference output are the 13 trials stored with it; the page code loads dat.bcg from your own metadat export, and the match of those two copies was not separately checked row by row on this page."
+ ],
+ "notes": "With the same control (threshold = 1e-12, maxiter = 1000) used in the R reference fit, Python and Julia agree with R metafor 5.3-4 for all 13 compared quantities. The largest absolute difference is 5.2e-15 (Python) and 4.9e-15 (Julia); the largest relative difference is 9.8e-15 (Python) and 1.8e-14 (Julia). The reference values carry 15 significant digits, so differences of this size are at the limit of what can be compared. regtest and ranktest return a dict-like object (Python) or Dict{String,Any} (Julia), not R's formatted text.",
+ "r_output_label": "values formatted from the 5.3-4 reference file (not console output)"
+}

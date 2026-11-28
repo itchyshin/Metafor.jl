@@ -1,0 +1,233 @@
+[
+  {
+    "r": "qnorm(p, lower.tail=FALSE)",
+    "julia": "-quantile(Normal(), a)",
+    "where": "src/port/optim_s2.jl:27",
+    "note": "Upper tail via negated lower quantile for a<=0.5; NaN input propagates as NaN (R gives NA). conv.jl:692 guards isnan explicitly.",
+    "status": "confirmed"
+  },
+  {
+    "r": "qnorm(p)",
+    "julia": "quantile(Normal(), p)",
+    "where": "src/port/conv.jl:692",
+    "note": "Wrapper _qn returns NaN for NaN; R returns NA. Julia throws DomainError outside [0,1] unless guarded; R returns NaN with a warning.",
+    "status": "confirmed"
+  },
+  {
+    "r": "pnorm(z, lower.tail=FALSE) two-sided p",
+    "julia": "2 * ccdf(Normal(), abs(z))",
+    "where": "src/port/optim_s2.jl:28",
+    "note": "ccdf keeps tail precision like R lower.tail=FALSE. missing handled explicitly (escalc_methods.jl:710).",
+    "status": "confirmed"
+  },
+  {
+    "r": "pnorm(x)",
+    "julia": "cdf(Normal(), x)",
+    "where": "src/port/conv.jl:694",
+    "note": "Same value; no vectorised recycling, use broadcasting (cdf.(Normal(), x)).",
+    "status": "confirmed"
+  },
+  {
+    "r": "dnorm(x, mean, sd)",
+    "julia": "pdf(Normal(mu, sd), x)",
+    "where": "src/port/w3_llplot.jl:203",
+    "note": "Julia needs sd>0 (error otherwise); R returns NaN.",
+    "status": "confirmed"
+  },
+  {
+    "r": "qt(p, df, lower.tail=FALSE)",
+    "julia": "-quantile(TDist(df), a)",
+    "where": "src/port/optim_s2.jl:26",
+    "note": "R accepts df=Inf; TDist(Inf) not guaranteed, w4_robust.jl:64 switches to Normal for isinf(df).",
+    "status": "confirmed"
+  },
+  {
+    "r": "pt(t, df, lower.tail=FALSE)*2",
+    "julia": "2 * ccdf(TDist(df), abs(z))",
+    "where": "src/port/optim_s2.jl:25",
+    "note": "As above; NaN guarded in w4_robust.jl:64.",
+    "status": "confirmed"
+  },
+  {
+    "r": "pchisq(q, df, lower.tail=FALSE)",
+    "julia": "ccdf(Chisq(df), q)",
+    "where": "src/port/optim_s2.jl:23",
+    "note": "Julia requires df>0 (R gives NaN); callers guard df>0 (legacy/dependent.jl:190 pattern).",
+    "status": "confirmed"
+  },
+  {
+    "r": "qchisq(p, df)",
+    "julia": "quantile(Chisq(df), p)",
+    "where": "src/port/uni_methods.jl:373",
+    "note": "Used for Q-profile CI limits.",
+    "status": "confirmed"
+  },
+  {
+    "r": "pf(q, df1, df2, lower.tail=FALSE)",
+    "julia": "ccdf(FDist(df1, df2), q)",
+    "where": "src/port/optim_s2.jl:24",
+    "note": "Also w5_matreg.jl:167.",
+    "status": "confirmed"
+  },
+  {
+    "r": "dbinom(x, n, p)",
+    "julia": "pdf(Binomial(n, p), x)",
+    "where": "src/port/w4_bias.jl:462",
+    "note": "Binomial requires 0<=p<=1 integer n.",
+    "status": "confirmed"
+  },
+  {
+    "r": "lgamma(x)",
+    "julia": "loggamma(x) (SpecialFunctions via Distributions)",
+    "where": "src/Metafor.jl:11",
+    "note": "loggamma errors for negative real input (R lgamma defined).",
+    "status": "confirmed"
+  },
+  {
+    "r": "choose(n, k)",
+    "julia": "binomial(n, k)",
+    "where": "src/port/w4_bias.jl:809; src/port/w3_plot_rma.jl:190",
+    "note": "binomial(BigInt, BigInt) used to avoid integer overflow (w4_bias.jl:809, w3_plot_rma.jl:190); w4_bias.jl:282 only uses the degenerate binomial(m+1, m+1).",
+    "status": "confirmed"
+  },
+  {
+    "r": "qlogis(p)/plogis(x)",
+    "julia": "_clog(p/(1-p)) / inv(1 + _cexp(-x))",
+    "where": "src/port/transf.jl:47",
+    "note": "Hand-written; calls the C maths library (libm) directly, as R does, so the results should be very close to R's. No bit-for-bit comparison with R is recorded. Missing and NaN handled explicitly (R: NA).",
+    "status": "confirmed"
+  },
+  {
+    "r": "exp, log, tanh, atanh, sin, cos, asin",
+    "julia": "ccall to libm (_cexp, _clog, _ctanh, _catanh, ...)",
+    "where": "src/port/transf.jl:17",
+    "note": "Calls the C maths library (libm) directly, as R does, instead of Julia's built-in functions, so results should be very close to R's. No bit-for-bit comparison with R is recorded; the recorded figure is 2e-9 for the tetrachoric correlation (RTET), on an Apple-silicon Mac only.",
+    "status": "confirmed"
+  },
+  {
+    "r": "chol2inv(chol(A))",
+    "julia": "inv(cholesky(Symmetric(A)))",
+    "where": "src/port/optim_s2.jl:161",
+    "note": "Returns nothing when not positive definite; R errors.",
+    "status": "confirmed"
+  },
+  {
+    "r": "solve(crossprod(X, W X)) via QR (.invcalc)",
+    "julia": "qr(sWX).R; inv(UpperTriangular(R))",
+    "where": "src/port/optim_s2.jl:124",
+    "note": "Julia qr has no pivoting by default; R qr() uses LINPACK limited pivoting.",
+    "status": "confirmed"
+  },
+  {
+    "r": "median, mad",
+    "julia": "median(abs.(x .- median(x))) * 1.4826",
+    "where": "src/port/optim_s2.jl:37",
+    "note": "_mad scales by 1.4826 as R mad(); NaN/missing in x is not removed (R needs na.rm=TRUE), caller must filter.",
+    "status": "confirmed"
+  },
+  {
+    "r": "uniroot(f, c(lower, upper), tol, maxiter)",
+    "julia": "_uniroot (hand port of R zeroin2)",
+    "where": "src/port/optim_s2.jl:105",
+    "note": "Not Roots.jl; custom port of zeroin.c, no interval extension. Used for tau2 CI (uni_methods.jl:387).",
+    "status": "confirmed"
+  },
+  {
+    "r": "optim(method='BFGS')",
+    "julia": "_minimize_bfgs (hand port)",
+    "where": "src/port/optim_s2.jl:249",
+    "note": "Not Optim.jl in the port; see selmodel.jl:648 which only supports BFGS.",
+    "status": "confirmed"
+  },
+  {
+    "r": "optim(method='BFGS') in rma.mv",
+    "julia": "_optim_vmmin",
+    "where": "src/port/optim_mv.jl:241",
+    "note": "Hand port of R vmmin.",
+    "status": "confirmed"
+  },
+  {
+    "r": "optim(method='Nelder-Mead')",
+    "julia": "_optim_nm",
+    "where": "src/port/optim_mv.jl:120",
+    "note": "Hand port of nmmin.",
+    "status": "confirmed"
+  },
+  {
+    "r": "optim(method='CG')",
+    "julia": "_optim_cgmin",
+    "where": "src/port/optim_mv.jl:337",
+    "note": "Hand port of cgmin.",
+    "status": "confirmed"
+  },
+  {
+    "r": "optimHess",
+    "julia": "_optimhess",
+    "where": "src/port/tetrachoric.jl:432",
+    "note": "Numerical Hessian, ndeps=1e-3 as R.",
+    "status": "confirmed"
+  },
+  {
+    "r": "optimize(f, interval)",
+    "julia": "_optimize / _optimize_fma",
+    "where": "src/port/tetrachoric.jl:266",
+    "note": "Port of Brent fmin; second variant at transf.jl:723.",
+    "status": "confirmed"
+  },
+  {
+    "r": "integrate(f, lower, upper) (QUADPACK qagi)",
+    "julia": "_qagi / _qagi_gen",
+    "where": "src/port/quadpack_qagi.jl:199",
+    "note": "Port of QUADPACK dqagi; also w4_bias.jl:1416. Not QuadGK.",
+    "status": "confirmed"
+  },
+  {
+    "r": "set.seed / runif / sample (Mersenne Twister)",
+    "julia": "set_seed, unif_rand, unif_index, sample_perm",
+    "where": "src/port/w4_rrng.jl:31",
+    "note": "Reimplements R RNG so permutest results match R; Julia Random not used for these.",
+    "status": "confirmed"
+  },
+  {
+    "r": "density(x) bandwidth bw.nrd0",
+    "julia": "_w3_bw_nrd0, w3_density",
+    "where": "src/port/w3_rutil.jl:22",
+    "note": "Own implementation, not KernelDensity.jl.",
+    "status": "confirmed"
+  },
+  {
+    "r": "diff, trapezoid",
+    "julia": "diff(xs)",
+    "where": "src/port/w3_llplot.jl:212",
+    "note": "Same semantics.",
+    "status": "confirmed"
+  },
+  {
+    "r": "is.na",
+    "julia": "ismissing(x) / isnan(x)",
+    "where": "src/port/w3_llplot.jl:102",
+    "note": "Julia separates missing and NaN; port converts missing to NaN for numeric work.",
+    "status": "confirmed"
+  },
+  {
+    "r": "order(x, decreasing=TRUE)",
+    "julia": "sortperm(x, rev=true)",
+    "where": "src/port/vcalc.jl:36",
+    "note": "1-based like R; ties not necessarily same order (sortperm is stable by default for Base).",
+    "status": "confirmed"
+  },
+  {
+    "r": "eigen(symmetric)",
+    "julia": "eigen(Symmetric(A)); eigvals",
+    "where": "src/legacy/dependent.jl:71",
+    "note": "Legacy code only; eigenvalue order ascending in Julia, descending in R.",
+    "status": "confirmed"
+  },
+  {
+    "r": "qr, svd, weighted.mean, cor, quantile, lm, glm, model.matrix, rstandard",
+    "julia": "",
+    "where": "",
+    "note": "No Julia counterpart was found in the source folder for these functions (qr, svd, weighted.mean, cor, quantile, lm, glm, model.matrix, rstandard), so none is claimed. Other base functions that were checked, such as det, kronecker (kron) and rank, are not listed in this row.",
+    "status": "unconfirmed"
+  }
+]

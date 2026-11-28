@@ -1,0 +1,664 @@
+{
+ "source": "R metafor commit 0031b3ea9d76a38fde69961af957a3fe16f40c1a (directory name of the extracted source archive); DESCRIPTION Version 5.3-4",
+ "yml_sha256": "5cf9b29dbc1357133902c94a9342ea8b5f2ba7bbb544c91537712cb8a949b3f9",
+ "n_rd_files": 114,
+ "note": "Rd files with several sections (hettest: Inference Methods and Print Methods) take the first.",
+ "sections": [
+  {
+   "title": "Package Introduction",
+   "desc": "Introduction to the package.",
+   "topics": [
+    "metafor-package"
+   ]
+  },
+  {
+   "title": "Effect Sizes / Outcome Measures / Data Prep",
+   "desc": "Functions to compute various types of effect sizes / outcome measures and for data preparation.",
+   "topics": [
+    "escalc",
+    "rcalc",
+    "vcalc",
+    "conv.wald",
+    "conv.delta",
+    "conv.fivenum",
+    "conv.2x2"
+   ]
+  },
+  {
+   "title": "Model Fitting",
+   "desc": "Main model fitting functions.",
+   "topics": [
+    "rma.uni",
+    "rma.mh",
+    "rma.peto",
+    "rma.glmm",
+    "rma.mv"
+   ]
+  },
+  {
+   "title": "Plots / Figures",
+   "desc": "Functions for creating various types of plots and figures.",
+   "topics": [
+    "funnel",
+    "forest",
+    "forest.default",
+    "forest.rma",
+    "forest.cumul.rma",
+    "addpoly",
+    "addpoly.default",
+    "addpoly.rma",
+    "addpoly.predict.rma",
+    "regplot",
+    "baujat",
+    "labbe",
+    "radial",
+    "llplot",
+    "gosh",
+    "plot.gosh.rma",
+    "plot.permutest.rma.uni",
+    "plot.rma",
+    "plot.cumul.rma",
+    "plot.infl.rma.uni",
+    "plot.profile.rma",
+    "plot.rma.uni.selmodel",
+    "plot.vif.rma",
+    "qqnorm.rma"
+   ]
+  },
+  {
+   "title": "Publication Bias",
+   "desc": "Functions for detecting, assessing the impact of, and correcting for publication bias (funnel plot asymmetry / small-study effects).",
+   "topics": [
+    "regtest",
+    "ranktest",
+    "trimfill",
+    "selmodel",
+    "hc",
+    "fsn",
+    "tes"
+   ]
+  },
+  {
+   "title": "Inference Methods",
+   "desc": "Functions for drawing inferences based on meta-analytic models and for assessing the model fit.",
+   "topics": [
+    "anova.rma",
+    "confint.rma",
+    "permutest",
+    "robust",
+    "cumul",
+    "fitted.rma",
+    "predict.rma",
+    "ranef",
+    "blup",
+    "fitstats",
+    "hettest",
+    "simulate.rma",
+    "update.rma"
+   ]
+  },
+  {
+   "title": "Model Diagnostics",
+   "desc": "Functions for identifying outliers / influential studies, sensitivity analyses, and checking for multicollinearity.",
+   "topics": [
+    "residuals.rma",
+    "influence.rma.uni",
+    "influence.rma.mv",
+    "weights.rma",
+    "leave1out",
+    "vif"
+   ]
+  },
+  {
+   "title": "Print Methods",
+   "desc": "Print methods.",
+   "topics": [
+    "print.rma",
+    "print.escalc",
+    "print.anova.rma",
+    "print.confint.rma",
+    "print.fsn",
+    "print.gosh.rma",
+    "print.hettest",
+    "print.hc.rma.uni",
+    "print.list.rma",
+    "print.permutest.rma.uni",
+    "print.ranktest",
+    "print.regtest",
+    "print.matreg",
+    "print.deltamethod"
+   ]
+  },
+  {
+   "title": "Extractor Functions",
+   "desc": "Functions to extract various elements from model objects.",
+   "topics": [
+    "coef.rma",
+    "coef.permutest.rma.uni",
+    "vcov.rma",
+    "se.rma",
+    "model.matrix.rma",
+    "formula.rma",
+    "coef.matreg",
+    "vcov.matreg",
+    "sigma.matreg",
+    "logLik.matreg",
+    "AIC.matreg",
+    "BIC.matreg",
+    "confint.matreg",
+    "print.confint.matreg",
+    "coef.deltamethod",
+    "vcov.deltamethod"
+   ]
+  },
+  {
+   "title": "Convenience Functions",
+   "desc": "Miscellaneous convenience functions.",
+   "topics": [
+    "mfopt",
+    "bldiag",
+    "blsplit",
+    "cmicalc",
+    "dfround",
+    "replmiss",
+    "to.long",
+    "to.wide",
+    "to.table",
+    "contrmat",
+    "reporter",
+    "matreg",
+    "predict.matreg",
+    "vec2mat",
+    "deltamethod",
+    "aggregate.escalc",
+    "metafor.news",
+    "transf",
+    "formatters",
+    "emmprep",
+    "pairmat"
+   ]
+  },
+  {
+   "title": "Other Methods",
+   "desc": "Other method functions.",
+   "topics": [
+    "methods.escalc",
+    "methods.list.rma",
+    "methods.confint.rma",
+    "methods.anova.rma",
+    "methods.vif.rma",
+    "methods.vcovmat"
+   ]
+  },
+  {
+   "title": "Miscellaneous Documentation",
+   "desc": "Miscellaneous documentation on models, recommendations, and options.",
+   "topics": [
+    "misc-models",
+    "misc-recs",
+    "misc-options"
+   ]
+  }
+ ],
+ "rd_first_section": {
+  "addpoly": "Plots / Figures",
+  "addpoly.default": "Plots / Figures",
+  "addpoly.predict.rma": "Plots / Figures",
+  "addpoly.rma": "Plots / Figures",
+  "aggregate.escalc": "Convenience Functions",
+  "anova.rma": "Inference Methods",
+  "baujat": "Plots / Figures",
+  "bldiag": "Convenience Functions",
+  "blsplit": "Convenience Functions",
+  "blup": "Inference Methods",
+  "cmicalc": "Convenience Functions",
+  "coef.permutest.rma.uni": "Extractor Functions",
+  "coef.rma": "Extractor Functions",
+  "confint.rma": "Inference Methods",
+  "contrmat": "Convenience Functions",
+  "conv.2x2": "Effect Sizes / Outcome Measures / Data Prep",
+  "conv.delta": "Effect Sizes / Outcome Measures / Data Prep",
+  "conv.fivenum": "Effect Sizes / Outcome Measures / Data Prep",
+  "conv.wald": "Effect Sizes / Outcome Measures / Data Prep",
+  "cumul": "Inference Methods",
+  "deltamethod": "Convenience Functions",
+  "dfround": "Convenience Functions",
+  "emmprep": "Convenience Functions",
+  "escalc": "Effect Sizes / Outcome Measures / Data Prep",
+  "fitstats": "Inference Methods",
+  "fitted.rma": "Inference Methods",
+  "forest": "Plots / Figures",
+  "forest.cumul.rma": "Plots / Figures",
+  "forest.default": "Plots / Figures",
+  "forest.rma": "Plots / Figures",
+  "formatters": "Convenience Functions",
+  "formula.rma": "Extractor Functions",
+  "fsn": "Publication Bias",
+  "funnel": "Plots / Figures",
+  "gosh": "Plots / Figures",
+  "hc": "Publication Bias",
+  "hettest": "Inference Methods",
+  "influence.rma.mv": "Model Diagnostics",
+  "influence.rma.uni": "Model Diagnostics",
+  "labbe": "Plots / Figures",
+  "leave1out": "Model Diagnostics",
+  "llplot": "Plots / Figures",
+  "matreg": "Convenience Functions",
+  "metafor-package": "Package Introduction",
+  "metafor.news": "Convenience Functions",
+  "methods.anova.rma": "Other Methods",
+  "methods.confint.rma": "Other Methods",
+  "methods.deltamethod": "Extractor Functions",
+  "methods.escalc": "Other Methods",
+  "methods.list.rma": "Other Methods",
+  "methods.matreg": "Extractor Functions",
+  "methods.vcovmat": "Other Methods",
+  "methods.vif.rma": "Other Methods",
+  "mfopt": "Convenience Functions",
+  "misc-models": "Miscellaneous Documentation",
+  "misc-options": "Miscellaneous Documentation",
+  "misc-recs": "Miscellaneous Documentation",
+  "model.matrix.rma": "Extractor Functions",
+  "pairmat": "Convenience Functions",
+  "permutest": "Inference Methods",
+  "plot.cumul.rma": "Plots / Figures",
+  "plot.gosh.rma": "Plots / Figures",
+  "plot.infl.rma.uni": "Plots / Figures",
+  "plot.permutest.rma.uni": "Plots / Figures",
+  "plot.rma": "Plots / Figures",
+  "plot.rma.uni.selmodel": "Plots / Figures",
+  "plot.vif.rma": "Plots / Figures",
+  "predict.matreg": "Convenience Functions",
+  "predict.rma": "Inference Methods",
+  "print.anova.rma": "Print Methods",
+  "print.confint.rma": "Print Methods",
+  "print.deltamethod": "Print Methods",
+  "print.escalc": "Print Methods",
+  "print.fsn": "Print Methods",
+  "print.gosh.rma": "Print Methods",
+  "print.hc.rma.uni": "Print Methods",
+  "print.list.rma": "Print Methods",
+  "print.matreg": "Print Methods",
+  "print.permutest.rma.uni": "Print Methods",
+  "print.ranktest.rma": "Print Methods",
+  "print.regtest.rma": "Print Methods",
+  "print.rma": "Print Methods",
+  "profile.rma": "Plots / Figures",
+  "qqnorm.rma": "Plots / Figures",
+  "radial": "Plots / Figures",
+  "ranef": "Inference Methods",
+  "ranktest": "Publication Bias",
+  "rcalc": "Effect Sizes / Outcome Measures / Data Prep",
+  "regplot": "Plots / Figures",
+  "regtest": "Publication Bias",
+  "replmiss": "Convenience Functions",
+  "reporter": "Convenience Functions",
+  "residuals.rma": "Model Diagnostics",
+  "rma.glmm": "Model Fitting",
+  "rma.mh": "Model Fitting",
+  "rma.mv": "Model Fitting",
+  "rma.peto": "Model Fitting",
+  "rma.uni": "Model Fitting",
+  "robust": "Inference Methods",
+  "se": "Extractor Functions",
+  "selmodel": "Publication Bias",
+  "simulate.rma": "Inference Methods",
+  "tes": "Publication Bias",
+  "to.long": "Convenience Functions",
+  "to.table": "Convenience Functions",
+  "to.wide": "Convenience Functions",
+  "transf": "Convenience Functions",
+  "trimfill": "Publication Bias",
+  "update.rma": "Inference Methods",
+  "vcalc": "Effect Sizes / Outcome Measures / Data Prep",
+  "vcov.rma": "Extractor Functions",
+  "vec2mat": "Convenience Functions",
+  "vif": "Model Diagnostics",
+  "weights.rma": "Model Diagnostics"
+ },
+ "rd_all_sections": {
+  "metafor-package": [
+   "Package Introduction"
+  ],
+  "escalc": [
+   "Effect Sizes / Outcome Measures / Data Prep"
+  ],
+  "rcalc": [
+   "Effect Sizes / Outcome Measures / Data Prep"
+  ],
+  "vcalc": [
+   "Effect Sizes / Outcome Measures / Data Prep"
+  ],
+  "conv.wald": [
+   "Effect Sizes / Outcome Measures / Data Prep"
+  ],
+  "conv.delta": [
+   "Effect Sizes / Outcome Measures / Data Prep"
+  ],
+  "conv.fivenum": [
+   "Effect Sizes / Outcome Measures / Data Prep"
+  ],
+  "conv.2x2": [
+   "Effect Sizes / Outcome Measures / Data Prep"
+  ],
+  "rma.uni": [
+   "Model Fitting"
+  ],
+  "rma.mh": [
+   "Model Fitting"
+  ],
+  "rma.peto": [
+   "Model Fitting"
+  ],
+  "rma.glmm": [
+   "Model Fitting"
+  ],
+  "rma.mv": [
+   "Model Fitting"
+  ],
+  "funnel": [
+   "Plots / Figures"
+  ],
+  "forest": [
+   "Plots / Figures"
+  ],
+  "forest.default": [
+   "Plots / Figures"
+  ],
+  "forest.rma": [
+   "Plots / Figures"
+  ],
+  "forest.cumul.rma": [
+   "Plots / Figures"
+  ],
+  "addpoly": [
+   "Plots / Figures"
+  ],
+  "addpoly.default": [
+   "Plots / Figures"
+  ],
+  "addpoly.rma": [
+   "Plots / Figures"
+  ],
+  "addpoly.predict.rma": [
+   "Plots / Figures"
+  ],
+  "regplot": [
+   "Plots / Figures"
+  ],
+  "baujat": [
+   "Plots / Figures"
+  ],
+  "labbe": [
+   "Plots / Figures"
+  ],
+  "radial": [
+   "Plots / Figures"
+  ],
+  "llplot": [
+   "Plots / Figures"
+  ],
+  "gosh": [
+   "Plots / Figures"
+  ],
+  "plot.gosh.rma": [
+   "Plots / Figures"
+  ],
+  "plot.permutest.rma.uni": [
+   "Plots / Figures"
+  ],
+  "plot.rma": [
+   "Plots / Figures"
+  ],
+  "plot.cumul.rma": [
+   "Plots / Figures"
+  ],
+  "plot.infl.rma.uni": [
+   "Plots / Figures"
+  ],
+  "profile.rma": [
+   "Plots / Figures"
+  ],
+  "plot.rma.uni.selmodel": [
+   "Plots / Figures"
+  ],
+  "plot.vif.rma": [
+   "Plots / Figures"
+  ],
+  "qqnorm.rma": [
+   "Plots / Figures"
+  ],
+  "regtest": [
+   "Publication Bias"
+  ],
+  "ranktest": [
+   "Publication Bias"
+  ],
+  "trimfill": [
+   "Publication Bias"
+  ],
+  "selmodel": [
+   "Publication Bias"
+  ],
+  "hc": [
+   "Publication Bias"
+  ],
+  "fsn": [
+   "Publication Bias"
+  ],
+  "tes": [
+   "Publication Bias"
+  ],
+  "anova.rma": [
+   "Inference Methods"
+  ],
+  "confint.rma": [
+   "Inference Methods"
+  ],
+  "permutest": [
+   "Inference Methods"
+  ],
+  "robust": [
+   "Inference Methods"
+  ],
+  "cumul": [
+   "Inference Methods"
+  ],
+  "fitted.rma": [
+   "Inference Methods"
+  ],
+  "predict.rma": [
+   "Inference Methods"
+  ],
+  "ranef": [
+   "Inference Methods"
+  ],
+  "blup": [
+   "Inference Methods"
+  ],
+  "fitstats": [
+   "Inference Methods"
+  ],
+  "hettest": [
+   "Inference Methods",
+   "Print Methods"
+  ],
+  "simulate.rma": [
+   "Inference Methods"
+  ],
+  "update.rma": [
+   "Inference Methods"
+  ],
+  "residuals.rma": [
+   "Model Diagnostics"
+  ],
+  "influence.rma.uni": [
+   "Model Diagnostics"
+  ],
+  "influence.rma.mv": [
+   "Model Diagnostics"
+  ],
+  "weights.rma": [
+   "Model Diagnostics"
+  ],
+  "leave1out": [
+   "Model Diagnostics"
+  ],
+  "vif": [
+   "Model Diagnostics"
+  ],
+  "print.rma": [
+   "Print Methods"
+  ],
+  "print.escalc": [
+   "Print Methods"
+  ],
+  "print.anova.rma": [
+   "Print Methods"
+  ],
+  "print.confint.rma": [
+   "Print Methods"
+  ],
+  "print.fsn": [
+   "Print Methods"
+  ],
+  "print.gosh.rma": [
+   "Print Methods"
+  ],
+  "print.hc.rma.uni": [
+   "Print Methods"
+  ],
+  "print.list.rma": [
+   "Print Methods"
+  ],
+  "print.permutest.rma.uni": [
+   "Print Methods"
+  ],
+  "print.ranktest.rma": [
+   "Print Methods"
+  ],
+  "print.regtest.rma": [
+   "Print Methods"
+  ],
+  "print.matreg": [
+   "Print Methods"
+  ],
+  "print.deltamethod": [
+   "Print Methods"
+  ],
+  "coef.rma": [
+   "Extractor Functions"
+  ],
+  "coef.permutest.rma.uni": [
+   "Extractor Functions"
+  ],
+  "vcov.rma": [
+   "Extractor Functions"
+  ],
+  "se": [
+   "Extractor Functions"
+  ],
+  "model.matrix.rma": [
+   "Extractor Functions"
+  ],
+  "formula.rma": [
+   "Extractor Functions"
+  ],
+  "methods.matreg": [
+   "Extractor Functions"
+  ],
+  "methods.deltamethod": [
+   "Extractor Functions"
+  ],
+  "mfopt": [
+   "Convenience Functions"
+  ],
+  "bldiag": [
+   "Convenience Functions"
+  ],
+  "blsplit": [
+   "Convenience Functions"
+  ],
+  "cmicalc": [
+   "Convenience Functions"
+  ],
+  "dfround": [
+   "Convenience Functions"
+  ],
+  "replmiss": [
+   "Convenience Functions"
+  ],
+  "to.long": [
+   "Convenience Functions"
+  ],
+  "to.wide": [
+   "Convenience Functions"
+  ],
+  "to.table": [
+   "Convenience Functions"
+  ],
+  "contrmat": [
+   "Convenience Functions"
+  ],
+  "reporter": [
+   "Convenience Functions"
+  ],
+  "matreg": [
+   "Convenience Functions"
+  ],
+  "predict.matreg": [
+   "Convenience Functions"
+  ],
+  "vec2mat": [
+   "Convenience Functions"
+  ],
+  "deltamethod": [
+   "Convenience Functions"
+  ],
+  "aggregate.escalc": [
+   "Convenience Functions"
+  ],
+  "metafor.news": [
+   "Convenience Functions"
+  ],
+  "transf": [
+   "Convenience Functions"
+  ],
+  "formatters": [
+   "Convenience Functions"
+  ],
+  "emmprep": [
+   "Convenience Functions"
+  ],
+  "pairmat": [
+   "Convenience Functions"
+  ],
+  "methods.escalc": [
+   "Other Methods"
+  ],
+  "methods.list.rma": [
+   "Other Methods"
+  ],
+  "methods.confint.rma": [
+   "Other Methods"
+  ],
+  "methods.anova.rma": [
+   "Other Methods"
+  ],
+  "methods.vif.rma": [
+   "Other Methods"
+  ],
+  "methods.vcovmat": [
+   "Other Methods"
+  ],
+  "misc-models": [
+   "Miscellaneous Documentation"
+  ],
+  "misc-recs": [
+   "Miscellaneous Documentation"
+  ],
+  "misc-options": [
+   "Miscellaneous Documentation"
+  ]
+ }
+}

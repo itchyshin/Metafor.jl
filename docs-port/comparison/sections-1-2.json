@@ -1,0 +1,169 @@
+[
+ {
+  "r_name": "metafor-package",
+  "native_name": null,
+  "r_signature": "(topic page; no function usage in Rd)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "not confirmed in the code or reports read: no Julia function of this name exists in the export list or name map.",
+  "behaviour_differences": [
+   "This is the R package overview page, not a function; the Julia package has no object that corresponds to it, so use the Home and Getting started pages instead."
+  ],
+  "match_with_R": "not verified",
+  "where": null,
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "escalc",
+  "native_name": "escalc",
+  "r_signature": "escalc(measure, ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, m1i, m2i, sd1i, sd2i, xi, mi, ri, ti, fi, pi, sdi, r2i, mini, maxi, ni, yi, vi, sei, data, slab, flip, subset, include, add=1/2, to=\"only0\", drop00=FALSE, vtype=\"LS\", correct=TRUE, cutoff, var.names=c(\"yi\",\"vi\"), add.measure=FALSE, append=TRUE, replace=TRUE, digits, ...)",
+  "native_signature": "escalc(measure=nothing; yi, vi, sei, data, slab, flip, subset, include, add=nothing, to=\"only0\", drop00=false, vtype=\"LS\", correct=true, cutoff, var_names=[\"yi\",\"vi\"], add_measure=false, append=true, replace=true, digits, addyi, addvi, onlyo1, kwargs...)  (ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, m1i, m2i, sd1i, sd2i, xi, mi, ri, ti, fi, pi, sdi, r2i, mini, maxi, ni are taken as keywords through kwargs)",
+  "argument_renames": [
+   [
+    "var.names",
+    "var_names"
+   ],
+   [
+    "add.measure",
+    "add_measure"
+   ]
+  ],
+  "returns_difference": "Returns an Escalc struct with fields measure, columns, yi, vi, data and frame; yi and vi are vectors that may hold `missing`, and `frame` holds the full R-style data frame with its attributes (digits, yi.names, vi.names). In R the result is a data.frame of class escalc. Julia counts from 1 like R, so no index shift. not confirmed in the code or reports read: how R's NA versus NaN is distinguished in the printed frame beyond the NA payload noted in the source.",
+  "behaviour_differences": [
+   "Only measure can be given by position; every other argument, including the data columns such as ai and n1i, is a keyword (ai=..., n1i=...).",
+   "The default for add is written nothing in Julia and means R's default (1/2, or 0 for AS, PHI, ZPHI, RTET, ZTET, IRSD, PAS, PFT, IRS and IRFT).",
+   "Three extra keywords, addyi, addvi and onlyo1, appear in the Julia signature; they are not in the R usage text.",
+   "A column of data is named with a Symbol (for example ai=:ai); the old R formula interface raises an error, as in recent R versions.",
+   "Missing values are Julia `missing` in the input vectors and in yi and vi."
+  ],
+  "match_with_R": "measured with gaps: 2491 R reference cases, 2253 pass, 0 fail (lead's own re-run); RTET agrees to 2e-9 on the same arm64 machine only, because R on arm64 uses fused multiply-adds and the Julia code mirrors them; conv.fivenum is listed separately",
+  "where": "src/port/escalc.jl:1830",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rcalc",
+  "native_name": "rcalc",
+  "r_signature": "rcalc(x, ni, data, rtoz=FALSE, nfun=\"min\", sparse=FALSE, ...)",
+  "native_signature": "rcalc(x; ni=nothing, data=nothing, rtoz=false, nfun=\"min\", sparse=false, upper=false, simplify=true, rowid=nothing, vnames=nothing, noid=nothing, extra...)",
+  "argument_renames": [],
+  "returns_difference": "Returns a named tuple (dat = RFrame, V = RArray) where R returns list(dat, V); (dat = nothing, V = nothing) for a 1x1 or 0x0 matrix; an RList of such results when simplify=false. not confirmed in the code or reports read: how NA entries appear inside dat.",
+  "behaviour_differences": [
+   "ni must be given by name (ni=...); R lets you pass it by position.",
+   "A formula is given as an RFormula object, for example RFormula(\"ri ~ var1 + var2 | study\"), not an R formula.",
+   "upper, simplify, rowid, vnames and noid are named keywords in Julia; in R they are read through `...`.",
+   "With sparse=true Julia returns the usual dense matrix instead of a sparse one in the Matrix package.",
+   "Unknown extra keywords are ignored with a warning, as in R."
+  ],
+  "match_with_R": "measured within tolerance: group record for to.long, to.wide, to.table, rcalc, bldiag and blsplit together: 978 R reference cases (rcalc 87), 978 pass (lead's own re-run), no gaps reported",
+  "where": "src/port/reshape.jl:1401",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "vcalc",
+  "native_name": "vcalc",
+  "r_signature": "vcalc(vi, cluster, subgroup, obs, type, time1, time2, grp1, grp2, w1, w2, data, rho, phi, rvars, checkpd=TRUE, nearpd=FALSE, sparse=FALSE, ...)",
+  "native_signature": "vcalc(vi, cluster; subgroup=nothing, obs=nothing, type=nothing, time1=nothing, time2=nothing, grp1=nothing, grp2=nothing, w1=nothing, w2=nothing, data=nothing, rho=nothing, phi=nothing, rvars=nothing, checkpd=true, nearpd=false, sparse=false)",
+  "argument_renames": [],
+  "returns_difference": "Returns a plain Matrix{Float64} (k by k). In R the result is a matrix, or a sparse matrix when sparse=TRUE. not confirmed in the code or reports read: whether R's matrix carries dimnames that Julia drops.",
+  "behaviour_differences": [
+   "Only vi and cluster can be given by position; the rest are keywords.",
+   "Julia has no `...`, so unknown keyword arguments raise an error instead of being accepted.",
+   "With sparse=true Julia accepts the argument but still returns a dense matrix with the same values.",
+   "Column names of data are given as Symbols, and data may be a NamedTuple or Dict."
+  ],
+  "match_with_R": "measured within tolerance: 32 R reference cases, 32 of 32 pass at 1e-10 (lead's aggregate re-run), no gaps reported",
+  "where": "src/port/vcalc.jl:78",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "conv.wald",
+  "native_name": "conv_wald",
+  "r_signature": "conv.wald(out, ci.lb, ci.ub, zval, pval, n, data, include, level=95, transf, check=TRUE, var.names, append=TRUE, replace=\"ifna\", ...)",
+  "native_signature": "conv_wald(; out, ci_lb, ci_ub, zval, pval, n, data, include, level=95, transf=false, check=true, var_names, append=true, replace=\"ifna\", kwargs...)",
+  "argument_renames": [
+   [
+    "ci.lb",
+    "ci_lb"
+   ],
+   [
+    "ci.ub",
+    "ci_ub"
+   ],
+   [
+    "var.names",
+    "var_names"
+   ]
+  ],
+  "returns_difference": "Returns a HelperFrame (fields names, cols, colattrs, rownames, attrs, cls; class starts as data.frame/escalc like R's data frame). Missing values in columns are Julia `missing`, not R's NA. Julia counts from 1 like R, so no index shift. not confirmed in the code or reports read: how R's NaN versus NA is shown for columns of the returned frame.",
+  "behaviour_differences": [
+   "All arguments are keyword-only in Julia (written after a semicolon); R also lets you pass them by position, so write conv_x(out=...) not conv.x(out, ...).",
+   "transf is false or a Julia function applied to each element, not an R function name.",
+   "Giving none of out, ci_lb, ci_ub, zval and pval stops with R's error text."
+  ],
+  "match_with_R": "measured within tolerance: group record for transf, conv, fmt, replmiss and dfround together: 1120 R reference cases, result reported as 'all' by the recorded report; the lead re-ran only 2 aggregate checks and did not re-read the itemised table; no per-function breakdown",
+  "where": "src/port/conv.jl:285",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "conv.delta",
+  "native_name": "conv_delta",
+  "r_signature": "conv.delta(yi, vi, ni, data, include, transf, var.names, append=TRUE, replace=\"ifna\", ...)",
+  "native_signature": "conv_delta(; yi, vi, ni, data, include, transf, var_names, append=true, replace=\"ifna\", vi_expr, kwargs...)",
+  "argument_renames": [
+   [
+    "var.names",
+    "var_names"
+   ]
+  ],
+  "returns_difference": "Returns a HelperFrame (fields names, cols, colattrs, rownames, attrs, cls; class starts as data.frame/escalc like R's data frame). Missing values in columns are Julia `missing`, not R's NA. Julia counts from 1 like R, so no index shift. not confirmed in the code or reports read: how R's NaN versus NA is shown for columns of the returned frame.",
+  "behaviour_differences": [
+   "All arguments are keyword-only in Julia (written after a semicolon); R also lets you pass them by position, so write conv_x(out=...) not conv.x(out, ...).",
+   "transf must be a Julia function f(x; kw...) or an RFun object; extra arguments and ni are passed on to it when it accepts them.",
+   "R inspects the written name of the vi argument and warns if it looks like standard errors; Julia cannot see that text, so you pass it as vi_expr to get the same warning."
+  ],
+  "match_with_R": "measured within tolerance: group record for transf, conv, fmt, replmiss and dfround together: 1120 R reference cases, result reported as 'all' by the recorded report; the lead re-ran only 2 aggregate checks and did not re-read the itemised table; no per-function breakdown",
+  "where": "src/port/conv.jl:418",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "conv.fivenum",
+  "native_name": "conv_fivenum",
+  "r_signature": "conv.fivenum(min, q1, median, q3, max, n, data, include, method=\"default\", dist=\"norm\", transf=TRUE, test=TRUE, var.names=c(\"mean\",\"sd\"), append=TRUE, replace=\"ifna\", ...)",
+  "native_signature": "conv_fivenum(; min, q1, median, q3, max, n, data, include, method=\"default\", dist=\"norm\", transf=true, test=true, var_names=[\"mean\",\"sd\"], append=true, replace=\"ifna\", kwargs...)",
+  "argument_renames": [
+   [
+    "var.names",
+    "var_names"
+   ]
+  ],
+  "returns_difference": "Returns a HelperFrame (fields names, cols, colattrs, rownames, attrs, cls; class starts as data.frame/escalc like R's data frame). Missing values in columns are Julia `missing`, not R's NA. Julia counts from 1 like R, so no index shift. not confirmed in the code or reports read: how R's NaN versus NA is shown for columns of the returned frame.",
+  "behaviour_differences": [
+   "All arguments are keyword-only in Julia (written after a semicolon); R also lets you pass them by position, so write conv_x(out=...) not conv.x(out, ...).",
+   "The methods \"qe\", \"bc\", \"mln\" and \"blue\" need the R packages estmeansd and metaBLUE and stop with a not-implemented error in Julia."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/port/conv.jl:705",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "conv.2x2",
+  "native_name": "conv_2x2",
+  "r_signature": "conv.2x2(ori, ri, x2i, ni, n1i, n2i, sens, spec, ppv, npv, correct=TRUE, drop01=TRUE, data, include, var.names=c(\"ai\",\"bi\",\"ci\",\"di\"), append=TRUE, replace=\"ifna\", ...)",
+  "native_signature": "conv_2x2(; ori, ri, x2i, ni, n1i, n2i, sens, spec, ppv, npv, correct=true, drop01=true, data, include, var_names=[\"ai\",\"bi\",\"ci\",\"di\"], append=true, replace=\"ifna\", method=\"optim\")",
+  "argument_renames": [
+   [
+    "var.names",
+    "var_names"
+   ]
+  ],
+  "returns_difference": "Returns a HelperFrame (fields names, cols, colattrs, rownames, attrs, cls; class starts as data.frame/escalc like R's data frame). Missing values in columns are Julia `missing`, not R's NA. Julia counts from 1 like R, so no index shift. not confirmed in the code or reports read: how R's NaN versus NA is shown for columns of the returned frame.",
+  "behaviour_differences": [
+   "All arguments are keyword-only in Julia (written after a semicolon); R also lets you pass them by position, so write conv_x(out=...) not conv.x(out, ...).",
+   "Julia lists a method keyword (default \"optim\") in its documentation string; the R usage text has no such argument. not confirmed in the code or reports read: what R does with it through `...`.",
+   "Results are rounded the way R rounds on arm64 machines, so they match R on that hardware only."
+  ],
+  "match_with_R": "measured with gaps: group record for transf, conv, fmt, replmiss and dfround together: 1120 R reference cases, 'all' per the recorded report (lead did not re-read the itemised table); the conv_2x2 code mirrors R's fused multiply-adds and matches R on arm64 only",
+  "where": "src/port/conv.jl:540",
+  "status": "confirmed"
+ }
+]

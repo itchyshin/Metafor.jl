@@ -1,4 +1,4 @@
-using Metafor, Test, DelimitedFiles, StatsModels, LinearAlgebra, Statistics
+include(joinpath(@__DIR__, "..", "src", "legacy", "MetaforPilot.jl")); using .MetaforPilot, Test, DelimitedFiles, StatsModels, LinearAlgebra, Statistics
 
 requested = isempty(ARGS) ? "all" : ARGS[1]
 selected(name) = requested == "all" || requested == name

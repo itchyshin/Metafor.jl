@@ -1,0 +1,256 @@
+{
+ "id": "escalc-rr-bcg",
+ "title": "Log risk ratios from 2x2 counts (escalc, measure RR)",
+ "intro": "Each trial reports vaccinated and control counts with and without tuberculosis. escalc turns the four counts into a log risk ratio (yi) and its sampling variance (vi). The example loads the data the way a user would and shows only the resulting yi and vi.",
+ "r_functions": "escalc(measure=\"RR\", ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)",
+ "data_access": "dat.bcg comes from the R package metadat (version 1.6.0) in your own installation; no data are bundled here, and no rows are printed on this page. In R, export it once with write.csv(metadat::dat.bcg, 'export/dat.bcg.csv', row.names = FALSE). Python: load_metadat('dat.bcg', dir='export'). Julia: read_metadat(\"dat.bcg\"; dir=\"export\").",
+ "r_code": "library(metafor)\nlibrary(metadat)\ndat <- escalc(measure=\"RR\", ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)\nprint(dat[, c(\"yi\", \"vi\")], digits=4)",
+ "python_code": "from metafor import load_metadat, escalc\n\nbcg = load_metadat(\"dat.bcg\", dir=\"export\")\ndat = escalc(measure=\"RR\", ai=bcg[\"tpos\"], bi=bcg[\"tneg\"], ci=bcg[\"cpos\"], di=bcg[\"cneg\"])\n\nprint(\"     yi      vi\")\nfor i, (y, v) in enumerate(zip(dat[\"yi\"], dat[\"vi\"]), start=1):\n    print(f\"{i:>2} {y:8.4f} {v:7.4f}\")\n",
+ "julia_code": "using Metafor, Printf\n\nbcg = read_metadat(\"dat.bcg\"; dir=\"export\")\ndat = escalc(\"RR\"; ai=bcg.tpos, bi=bcg.tneg, ci=bcg.cpos, di=bcg.cneg)\n\nprintln(\"     yi      vi\")\nfor (i, (y, v)) in enumerate(zip(dat.yi, dat.vi))\n    @printf(\"%2d %8.4f %7.4f\\n\", i, y, v)\nend\n",
+ "r_output": "        yi     vi \n1  -0.8893 0.3256 \n2  -1.5854 0.1946 \n3  -1.3481 0.4154 \n4  -1.4416 0.0200 \n5  -0.2175 0.0512 \n6  -0.7861 0.0069 \n7  -1.6209 0.2230 \n8   0.0120 0.0040 \n9  -0.4694 0.0564 \n10 -1.3713 0.0730 \n11 -0.3394 0.0124 \n12  0.4459 0.5325 \n13 -0.0173 0.0714 \n",
+ "python_output": "     yi      vi\n 1  -0.8893  0.3256\n 2  -1.5854  0.1946\n 3  -1.3481  0.4154\n 4  -1.4416  0.0200\n 5  -0.2175  0.0512\n 6  -0.7861  0.0069\n 7  -1.6209  0.2230\n 8   0.0120  0.0040\n 9  -0.4694  0.0564\n10  -1.3713  0.0730\n11  -0.3394  0.0124\n12   0.4459  0.5325\n13  -0.0173  0.0714\n",
+ "julia_output": "     yi      vi\n 1  -0.8893  0.3256\n 2  -1.5854  0.1946\n 3  -1.3481  0.4154\n 4  -1.4416  0.0200\n 5  -0.2175  0.0512\n 6  -0.7861  0.0069\n 7  -1.6209  0.2230\n 8   0.0120  0.0040\n 9  -0.4694  0.0564\n10  -1.3713  0.0730\n11  -0.3394  0.0124\n12   0.4459  0.5325\n13  -0.0173  0.0714\n",
+ "comparison": [
+  {
+   "quantity": "yi[1]",
+   "r": -0.889311333920205,
+   "python": -0.8893113339202054,
+   "julia": -0.8893113339202054,
+   "abs_diff_python": 4.440892098500626e-16,
+   "abs_diff_julia": 4.440892098500626e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "vi[1]",
+   "r": 0.325584765003961,
+   "python": 0.32558476500396133,
+   "julia": 0.32558476500396133,
+   "abs_diff_python": 3.3306690738754696e-16,
+   "abs_diff_julia": 3.3306690738754696e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "yi[2]",
+   "r": -1.58538865720143,
+   "python": -1.5853886572014306,
+   "julia": -1.5853886572014306,
+   "abs_diff_python": 6.661338147750939e-16,
+   "abs_diff_julia": 6.661338147750939e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "vi[2]",
+   "r": 0.194581121398144,
+   "python": 0.19458112139814385,
+   "julia": 0.19458112139814385,
+   "abs_diff_python": 1.6653345369377348e-16,
+   "abs_diff_julia": 1.6653345369377348e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "yi[3]",
+   "r": -1.34807314829969,
+   "python": -1.3480731482996933,
+   "julia": -1.3480731482996933,
+   "abs_diff_python": 3.3306690738754696e-15,
+   "abs_diff_julia": 3.3306690738754696e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "vi[3]",
+   "r": 0.415367965367965,
+   "python": 0.4153679653679654,
+   "julia": 0.4153679653679654,
+   "abs_diff_python": 3.885780586188048e-16,
+   "abs_diff_julia": 3.885780586188048e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "yi[4]",
+   "r": -1.44155119002131,
+   "python": -1.4415511900213054,
+   "julia": -1.4415511900213054,
+   "abs_diff_python": 4.6629367034256575e-15,
+   "abs_diff_julia": 4.6629367034256575e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "vi[4]",
+   "r": 0.0200100319022476,
+   "python": 0.020010031902247573,
+   "julia": 0.020010031902247573,
+   "abs_diff_python": 2.7755575615628914e-17,
+   "abs_diff_julia": 2.7755575615628914e-17,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "yi[5]",
+   "r": -0.217547322211296,
+   "python": -0.21754732221129558,
+   "julia": -0.21754732221129558,
+   "abs_diff_python": 4.163336342344337e-16,
+   "abs_diff_julia": 4.163336342344337e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "vi[5]",
+   "r": 0.0512101721696309,
+   "python": 0.05121017216963086,
+   "julia": 0.05121017216963086,
+   "abs_diff_python": 3.469446951953614e-17,
+   "abs_diff_julia": 3.469446951953614e-17,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "yi[6]",
+   "r": -0.786115585818864,
+   "python": -0.786115585818864,
+   "julia": -0.786115585818864,
+   "abs_diff_python": 0.0,
+   "abs_diff_julia": 0.0,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "vi[6]",
+   "r": 0.00690561845590876,
+   "python": 0.0069056184559087574,
+   "julia": 0.0069056184559087574,
+   "abs_diff_python": 2.6020852139652106e-18,
+   "abs_diff_julia": 2.6020852139652106e-18,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "yi[7]",
+   "r": -1.62089822359839,
+   "python": -1.6208982235983918,
+   "julia": -1.6208982235983918,
+   "abs_diff_python": 1.7763568394002505e-15,
+   "abs_diff_julia": 1.7763568394002505e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "vi[7]",
+   "r": 0.223017247572315,
+   "python": 0.22301724757231517,
+   "julia": 0.22301724757231517,
+   "abs_diff_python": 1.6653345369377348e-16,
+   "abs_diff_julia": 1.6653345369377348e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "yi[8]",
+   "r": 0.0119523335238405,
+   "python": 0.011952333523840508,
+   "julia": 0.011952333523840508,
+   "abs_diff_python": 8.673617379884035e-18,
+   "abs_diff_julia": 8.673617379884035e-18,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "vi[8]",
+   "r": 0.00396157929781773,
+   "python": 0.0039615792978177295,
+   "julia": 0.0039615792978177295,
+   "abs_diff_python": 8.673617379884035e-19,
+   "abs_diff_julia": 8.673617379884035e-19,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "yi[9]",
+   "r": -0.469417648738149,
+   "python": -0.4694176487381494,
+   "julia": -0.4694176487381494,
+   "abs_diff_python": 3.885780586188048e-16,
+   "abs_diff_julia": 3.885780586188048e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "vi[9]",
+   "r": 0.056434210463249,
+   "python": 0.056434210463248966,
+   "julia": 0.056434210463248966,
+   "abs_diff_python": 3.469446951953614e-17,
+   "abs_diff_julia": 3.469446951953614e-17,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "yi[10]",
+   "r": -1.37134480347278,
+   "python": -1.3713448034727844,
+   "julia": -1.3713448034727844,
+   "abs_diff_python": 4.440892098500626e-15,
+   "abs_diff_julia": 4.440892098500626e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "vi[10]",
+   "r": 0.0730247936130289,
+   "python": 0.07302479361302891,
+   "julia": 0.07302479361302891,
+   "abs_diff_python": 1.3877787807814457e-17,
+   "abs_diff_julia": 1.3877787807814457e-17,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "yi[11]",
+   "r": -0.339358828338391,
+   "python": -0.3393588283383906,
+   "julia": -0.3393588283383906,
+   "abs_diff_python": 3.885780586188048e-16,
+   "abs_diff_julia": 3.885780586188048e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "vi[11]",
+   "r": 0.0124122139715597,
+   "python": 0.01241221397155972,
+   "julia": 0.01241221397155972,
+   "abs_diff_python": 1.9081958235744878e-17,
+   "abs_diff_julia": 1.9081958235744878e-17,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "yi[12]",
+   "r": 0.445913400571379,
+   "python": 0.44591340057137874,
+   "julia": 0.44591340057137874,
+   "abs_diff_python": 2.7755575615628914e-16,
+   "abs_diff_julia": 2.7755575615628914e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "vi[12]",
+   "r": 0.532505845200153,
+   "python": 0.5325058452001528,
+   "julia": 0.5325058452001528,
+   "abs_diff_python": 2.220446049250313e-16,
+   "abs_diff_julia": 2.220446049250313e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "yi[13]",
+   "r": -0.0173139482168798,
+   "python": -0.017313948216879815,
+   "julia": -0.017313948216879815,
+   "abs_diff_python": 1.3877787807814457e-17,
+   "abs_diff_julia": 1.3877787807814457e-17,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "vi[13]",
+   "r": 0.0714046596839863,
+   "python": 0.0714046596839863,
+   "julia": 0.0714046596839863,
+   "abs_diff_python": 0.0,
+   "abs_diff_julia": 0.0,
+   "r_provenance": "5.3-4 reference output, full precision"
+  }
+ ],
+ "r_source": "R metafor 5.3-4 reference output. The printed yi/vi table (4 digits) is the yi/vi columns of the printed escalc result; the full-precision yi and vi values come from the same 5.3-4 run. No R call was made for this page: the locally installed metafor is 5.0-1, not 5.3-4.",
+ "status": "partly measured",
+ "not_verified": [
+  "A fresh run of R metafor 5.3-4 for this page: no R call was made and the installed R has metafor 5.0-1, so the R column is the stored 5.3-4 reference output, not a re-run.",
+  "That the CSV export used here (from the installed metadat) is identical to the data behind the 5.3-4 reference output beyond the agreement of all computed quantities listed in the table."
+ ],
+ "notes": "All 26 rows compare against R metafor 5.3-4 reference output at full precision. Maximum absolute difference over the 26 values: Python 4.66e-15, Julia 4.66e-15. The printed 4-digit tables match the R text. escalc has no iterative fit, so there is no control argument (threshold, maxiter) to set. The Python and Julia blocks were run exactly as shown and their output is pasted unchanged. The R block is the equivalent call; the R reference printed the full data frame, and only the yi and vi columns are shown here."
+}

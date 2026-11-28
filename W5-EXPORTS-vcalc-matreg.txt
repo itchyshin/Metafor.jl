@@ -1,0 +1,2 @@
+# lane W5 (vcalc/matreg), Julia; the lead adds `include("w5_matreg.jl")` after vcalc.jl and these exports:
+export matreg, Matreg, matreg_coef, matreg_vcov, matreg_sigma, matreg_AIC, matreg_BIC

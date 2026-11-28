@@ -1,0 +1,342 @@
+[
+ {
+  "r_name": "[.escalc",
+  "native_name": "rsubset",
+  "r_signature": "`[`(x, i, ...)  (usage in methods.escalc.Rd)",
+  "native_signature": "rsubset(x, i=:, j=:; drop=nothing); also x[i, j] and x[j]",
+  "argument_renames": [
+   [
+    "x",
+    "x"
+   ],
+   [
+    "i",
+    "i"
+   ],
+   [
+    "j (passed through ...)",
+    "j"
+   ],
+   [
+    "drop (passed through ...)",
+    "drop"
+   ]
+  ],
+  "returns_difference": "Returns an escalc table (EscalcFrame, or the Escalc wrapper for Escalc input), or the bare column when one column is left and drop is not false. Missing rows appear as Julia missing, not R NA.",
+  "behaviour_differences": [
+   "Row numbers count from 1 and negative numbers drop rows, as in R.",
+   "Rows can be chosen by integers, true/false vectors (a missing value gives an empty row), row names, or a function of the table; sample sizes, study labels and the measure attribute follow the chosen rows.",
+   "With one column left you get the column itself unless you pass drop=false."
+  ],
+  "match_with_R": "measured with gaps: escalc-class methods group result, 296 pass, 0 fail, plus 1 broken test (group result for the whole escalc methods suite, not per function)",
+  "where": "src/port/escalc_methods.jl:414",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "$<-.escalc",
+  "native_name": "setproperty! (x.name = value)",
+  "r_signature": "`$`(x, name) <- value  (usage in methods.escalc.Rd)",
+  "native_signature": "Base.setproperty!(x::Escalc, s::Symbol, value); Base.setproperty!(x::EscalcFrame, s::Symbol, value)",
+  "argument_renames": [
+   [
+    "name",
+    "field name (x.name = ...)"
+   ],
+   [
+    "value",
+    "value"
+   ]
+  ],
+  "returns_difference": "Changes the table in place and returns the assigned value; R's replacement function returns a modified copy.",
+  "behaviour_differences": [
+   "You assign with x.name = value and the table itself changes.",
+   "Assigning nothing removes the column, as assigning NULL does in R."
+  ],
+  "match_with_R": "measured with gaps: escalc-class methods group result, 296 pass, 0 fail, plus 1 broken test (group result for the whole escalc methods suite, not per function)",
+  "where": "src/port/escalc_methods.jl:1328 (Escalc), src/port/escalc_methods.jl:202 (EscalcFrame)",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "cbind.escalc",
+  "native_name": "cbind",
+  "r_signature": "cbind(..., deparse.level=1)  (usage in methods.escalc.Rd)",
+  "native_signature": "cbind(args...; kwargs...); cbind(x::Escalc, args...; kwargs...)",
+  "argument_renames": [
+   [
+    "... (vectors)",
+    "keyword arguments name=value"
+   ],
+   [
+    "deparse.level",
+    "(no counterpart found)"
+   ]
+  ],
+  "returns_difference": "Returns an escalc table when the first argument is one; otherwise a plain data frame.",
+  "behaviour_differences": [
+   "Plain vectors must be given by name, for example cbind(x, w=1:13); R can take the name from the argument expression.",
+   "A data frame given by keyword gets its name as a column-name prefix, as data.frame() does.",
+   "The column-name attributes of all arguments are merged and the digits setting comes from the last argument, as in R."
+  ],
+  "match_with_R": "measured with gaps: escalc-class methods group result, 296 pass, 0 fail, plus 1 broken test (group result for the whole escalc methods suite, not per function)",
+  "where": "src/port/escalc_methods.jl:500 (Escalc method at :1343)",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rbind.escalc",
+  "native_name": "rbind",
+  "r_signature": "rbind(..., deparse.level=1)  (usage in methods.escalc.Rd)",
+  "native_signature": "rbind(args...); rbind(x::Escalc, args...)",
+  "argument_renames": [
+   [
+    "...",
+    "args..."
+   ],
+   [
+    "deparse.level",
+    "(no counterpart found)"
+   ]
+  ],
+  "returns_difference": "Returns an escalc table that keeps the attributes of the first argument.",
+  "behaviour_differences": [
+   "Columns are matched by name; an error is raised if the number or names of columns differ.",
+   "Sample-size and study-label attributes are kept only when every argument has them."
+  ],
+  "match_with_R": "measured with gaps: escalc-class methods group result, 296 pass, 0 fail, plus 1 broken test (group result for the whole escalc methods suite, not per function)",
+  "where": "src/port/escalc_methods.jl:575 (Escalc method at :1344)",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "as.data.frame.list.rma",
+  "native_name": "(none)",
+  "r_signature": "as.data.frame(x, ...)  (usage in methods.list.rma.Rd)",
+  "native_signature": "no native function found in the source tree",
+  "argument_renames": [],
+  "returns_difference": "Not applicable: no native counterpart found.",
+  "behaviour_differences": [
+   "No matching function was found in the code. Result objects of predict and leave1out can be read with keys(x) and x[:name], which is not the same as this R method."
+  ],
+  "match_with_R": "not verified",
+  "where": "-",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "as.matrix.list.rma",
+  "native_name": "(none)",
+  "r_signature": "as.matrix(x, ...)  (usage in methods.list.rma.Rd)",
+  "native_signature": "no native function found in the source tree",
+  "argument_renames": [],
+  "returns_difference": "Not applicable: no native counterpart found.",
+  "behaviour_differences": [
+   "No matching function was found in the code. Result objects of predict and leave1out can be read with keys(x) and x[:name], which is not the same as this R method."
+  ],
+  "match_with_R": "not verified",
+  "where": "-",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "[.list.rma",
+  "native_name": "(none)",
+  "r_signature": "`[`(x, i, ...)  (usage in methods.list.rma.Rd)",
+  "native_signature": "no native function found in the source tree",
+  "argument_renames": [],
+  "returns_difference": "Not applicable: no native counterpart found.",
+  "behaviour_differences": [
+   "No matching function was found in the code. Result objects of predict and leave1out can be read with keys(x) and x[:name], which is not the same as this R method."
+  ],
+  "match_with_R": "not verified",
+  "where": "-",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "tail.list.rma",
+  "native_name": "(none)",
+  "r_signature": "tail(x, n=6L, ...)  (usage in methods.list.rma.Rd)",
+  "native_signature": "no native function found in the source tree",
+  "argument_renames": [],
+  "returns_difference": "Not applicable: no native counterpart found.",
+  "behaviour_differences": [
+   "No matching function was found in the code. Result objects of predict and leave1out can be read with keys(x) and x[:name], which is not the same as this R method."
+  ],
+  "match_with_R": "not verified",
+  "where": "-",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "$<-.list.rma",
+  "native_name": "(none)",
+  "r_signature": "`$`(x, name) <- value  (usage in methods.list.rma.Rd)",
+  "native_signature": "no native function found in the source tree",
+  "argument_renames": [],
+  "returns_difference": "Not applicable: no native counterpart found.",
+  "behaviour_differences": [
+   "No matching function was found in the code. Result objects of predict and leave1out can be read with keys(x) and x[:name], which is not the same as this R method."
+  ],
+  "match_with_R": "not verified",
+  "where": "-",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "head.list.rma",
+  "native_name": "head",
+  "r_signature": "head(x, n=6L, ...)  (usage in methods.list.rma.Rd)",
+  "native_signature": "head(x::EscalcFrame, n::Integer=6); head(x::Escalc, n::Integer=6); empty generic head in print_s5.jl",
+  "argument_renames": [
+   [
+    "x",
+    "x"
+   ],
+   [
+    "n",
+    "n"
+   ]
+  ],
+  "returns_difference": "Not applicable for result objects: the only methods defined are for escalc tables.",
+  "behaviour_differences": [
+   "The exported head works on escalc tables, not on the result objects of predict or leave1out; no method for those was found, so head.list.rma is not covered."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/port/escalc_methods.jl:480 (EscalcFrame), src/port/escalc_methods.jl:1341 (Escalc); src/port/print_s5.jl:277 (generic)",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "as.data.frame.confint.rma",
+  "native_name": "(none)",
+  "r_signature": "as.data.frame(x, ...)  (usage in methods.confint.rma.Rd)",
+  "native_signature": "no native function found in the source tree",
+  "argument_renames": [],
+  "returns_difference": "Not applicable: no native counterpart found.",
+  "behaviour_differences": [
+   "No function that turns this result into a data table was found in the code, so read results from their fields."
+  ],
+  "match_with_R": "not verified",
+  "where": "-",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "as.data.frame.list.confint.rma",
+  "native_name": "(none)",
+  "r_signature": "as.data.frame(x, ...)  (usage in methods.confint.rma.Rd)",
+  "native_signature": "no native function found in the source tree",
+  "argument_renames": [],
+  "returns_difference": "Not applicable: no native counterpart found.",
+  "behaviour_differences": [
+   "No function that turns this result into a data table was found in the code, so read results from their fields."
+  ],
+  "match_with_R": "not verified",
+  "where": "-",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "as.data.frame.anova.rma",
+  "native_name": "(none)",
+  "r_signature": "as.data.frame(x, ...)  (usage in methods.anova.rma.Rd)",
+  "native_signature": "no native function found in the source tree",
+  "argument_renames": [],
+  "returns_difference": "Not applicable: no native counterpart found.",
+  "behaviour_differences": [
+   "No function that turns this result into a data table was found in the code, so read results from their fields."
+  ],
+  "match_with_R": "not verified",
+  "where": "-",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "as.data.frame.list.anova.rma",
+  "native_name": "(none)",
+  "r_signature": "as.data.frame(x, ...)  (usage in methods.anova.rma.Rd)",
+  "native_signature": "no native function found in the source tree",
+  "argument_renames": [],
+  "returns_difference": "Not applicable: no native counterpart found.",
+  "behaviour_differences": [
+   "No function that turns this result into a data table was found in the code, so read results from their fields."
+  ],
+  "match_with_R": "not verified",
+  "where": "-",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "as.data.frame.vif.rma",
+  "native_name": "(none)",
+  "r_signature": "as.data.frame(x, ...)  (usage in methods.vif.rma.Rd)",
+  "native_signature": "no native function found in the source tree",
+  "argument_renames": [],
+  "returns_difference": "Not applicable: no native counterpart found.",
+  "behaviour_differences": [
+   "No function that turns this result into a data table was found in the code, so read results from their fields."
+  ],
+  "match_with_R": "not verified",
+  "where": "-",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "print.vcovmat",
+  "native_name": "(internal) _print_vcovmat",
+  "r_signature": "print(x, digits=4, tol, zero=\".\", na=\"\", ...)  (usage in methods.vcovmat.Rd)",
+  "native_signature": "_print_vcovmat(io, V, rn, cn) (not exported)",
+  "argument_renames": [],
+  "returns_difference": "Not applicable: a printing helper that writes to a stream.",
+  "behaviour_differences": [
+   "Only an internal printing helper was found; it is not an exported function with R's arguments."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/port/w2_print.jl:377",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "[.vcovmat",
+  "native_name": "(internal) _subblock; RArray with vcovmat flag",
+  "r_signature": "`[`(x, i, j, ...)  (usage in methods.vcovmat.Rd)",
+  "native_signature": "_subblock(x::AbstractMatrix, mask) (not exported); RArray(data; dimnames, vcovmat=false)",
+  "argument_renames": [],
+  "returns_difference": "The vcovmat flag is carried on RArray objects and kept by the internal sub-block helper.",
+  "behaviour_differences": [
+   "No exported indexing method that follows R's [.vcovmat was found; only an internal helper that keeps the vcovmat flag."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/port/reshape.jl:1360; RArray at src/port/reshape.jl:113",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "misc-models",
+  "native_name": "(none)",
+  "r_signature": "documentation page on models (no function)",
+  "native_signature": "no native function found in the source tree",
+  "argument_renames": [],
+  "returns_difference": "Not applicable: not a function.",
+  "behaviour_differences": [
+   "This is a documentation page in R, not a function; there is nothing to compare."
+  ],
+  "match_with_R": "not verified (no function)",
+  "where": "-",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "misc-recs",
+  "native_name": "(none)",
+  "r_signature": "documentation page on recommendations (no function)",
+  "native_signature": "no native function found in the source tree",
+  "argument_renames": [],
+  "returns_difference": "Not applicable: not a function.",
+  "behaviour_differences": [
+   "This is a documentation page in R, not a function; there is nothing to compare."
+  ],
+  "match_with_R": "not verified (no function)",
+  "where": "-",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "misc-options",
+  "native_name": "getmfopt / setmfopt (related only)",
+  "r_signature": "documentation page on options (no function)",
+  "native_signature": "getmfopt(name=nothing; default=nothing)",
+  "argument_renames": [],
+  "returns_difference": "Not applicable: not a function.",
+  "behaviour_differences": [
+   "This is a documentation page in R, not a function; there is nothing to compare.",
+   "The related option functions getmfopt and setmfopt exist natively (src/port/w6_util.jl:21); recorded group result for them: 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented."
+  ],
+  "match_with_R": "not verified (no function)",
+  "where": "src/port/w6_util.jl:21",
+  "status": "unconfirmed"
+ }
+]

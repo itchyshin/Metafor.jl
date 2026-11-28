@@ -1,0 +1,903 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Slice S7: selmodel() for rma.uni objects (selection models: beta, half-normal, negative exponential,
+# logistic, power and variants, step function, truncated normal).
+# Ported from metafor R/selmodel.rma.uni.r and R/misc.func.hidden.selmodel.r (5.3-4, pinned commit
+# 0031b3e), Copyright (C) Wolfgang Viechtbauer. optim(method="BFGS") is a port of vmmin() from R
+# (src/appl/optim.c, R Core Team, GPL-2+); integrate() is a port of QUADPACK dqagie (quadpack_qagi.jl).
+# See PROVENANCE-S4S7.md.
+#
+# The log-likelihood is evaluated with the same formulas, the same quadrature (and thus the same
+# integration error) as R, and the optimiser follows R's iterates (R's finite-difference gradient with
+# ndeps = 1e-3, reltol = sqrt(eps), maxit = 100). Not ported: type = "stepcon" (needs Rsolnp/nloptr),
+# optimisers other than optim/BFGS, `verbose` plots, parallel evaluation, the pracma/calculus Hessians,
+# `prec = "ninv"/"sqrtninv"` (RmaUni keeps no sample sizes).
+
+using LinearAlgebra
+import Printf
+using Distributions: Normal, logpdf, ccdf, cdf, quantile, Chisq
+using Distributions.SpecialFunctions: erfc
+
+include("quadpack_qagi.jl")
+
+"""
+    RmaUniSelmodel
+
+Result of [`selmodel`](@ref) (R class `rma.uni.selmodel`). Field names follow R's object with `.` -> `_`:
+`beta`, `se`, `zval`, `pval`, `ci_lb`, `ci_ub`, `vb`, `tau2`, `se_tau2`, `ci_lb_tau2`, `ci_ub_tau2`,
+`QM`, `QMp`, `delta`, `vd`, `se_delta`, `zval_delta`, `pval_delta`, `ci_lb_delta`, `ci_ub_delta`,
+`hessian`, `ll`, `ll0`, `LRT`, `LRTdf`, `LRTp`, `LRT_tau2`, `LRTp_tau2`, `type`, `steps`, `ptable`,
+`k`, `p`, `parms`, `fit_stats`, `opt`, ... NA values are `NaN`.
+"""
+Base.@kwdef struct RmaUniSelmodel <: Rma
+    beta::Vector{Float64}
+    se::Vector{Float64}
+    zval::Vector{Float64}
+    pval::Vector{Float64}
+    ci_lb::Vector{Float64}
+    ci_ub::Vector{Float64}
+    vb::Matrix{Float64}
+    tau2::Float64
+    se_tau2::Float64
+    ci_lb_tau2::Float64
+    ci_ub_tau2::Float64
+    QM::Float64
+    QMp::Float64
+    delta::Vector{Float64}
+    vd::Matrix{Float64}
+    se_delta::Vector{Float64}
+    zval_delta::Vector{Float64}
+    pval_delta::Vector{Float64}
+    ci_lb_delta::Vector{Float64}
+    ci_ub_delta::Vector{Float64}
+    deltas::Int
+    delta_fix::Vector{Bool}
+    hessian::Matrix{Float64}
+    hest::Vector{Bool}
+    ll::Float64
+    ll0::Float64
+    LRT::Float64
+    LRTdf::Int
+    LRTp::Float64
+    LRT_tau2::Float64
+    LRTp_tau2::Float64
+    type::String
+    steps::Vector{Float64}
+    stepsspec::Bool
+    decreasing::Bool
+    alternative::String
+    pvals::Vector{Float64}
+    pgrp::Union{Nothing,Vector{Int}}
+    ptable::Union{Nothing,Vector{Pair{String,Int}}}
+    k::Int
+    k0::Int
+    k1::Int
+    p::Int
+    parms::Int
+    method::String
+    model::String
+    int_only::Bool
+    int_incl::Bool
+    btt::Vector{Int}
+    m::Int
+    level::Float64
+    yi::Vector{Float64}
+    vi::Vector{Float64}
+    X::Matrix{Float64}
+    fit_stats::NamedTuple{(:ML, :REML),Tuple{Vector{Float64},Vector{Float64}}}
+    delta_lb::Vector{Float64}
+    delta_ub::Vector{Float64}
+    delta_min::Vector{Float64}
+    delta_max::Vector{Float64}
+    tau2_max::Float64
+    pval_min::Float64
+    opt::Any
+    coefnames::Vector{String}
+    # W4: what profile()/confint() need to refit the model as R does (R keeps them in the object)
+    uni::Any = nothing
+    tau2_fix::Bool = false
+    betaspec::Bool = false
+    prec::Any = nothing
+    scaleprec::Any = nothing
+    control::Any = nothing
+    defmap::Bool = false
+    ni::Any = nothing
+end
+
+logLik(x::RmaUniSelmodel; REML=nothing) = x.ll
+function Base.show(io::IO, x::RmaUniSelmodel)
+    print(io, "RmaUniSelmodel(type=", x.type, ", k=", x.k, ", beta=", round.(x.beta; digits=4), ", tau2=", round(x.tau2; digits=4),
+          ", delta=", round.(x.delta; digits=4), ", ll=", round(x.ll; digits=4), ")")
+end
+
+# ---------------------------------------------------------------- optim(method = "BFGS"): vmmin()
+
+function _optim_numgrad(fn, p, ndeps)
+    n = length(p)
+    df = zeros(n)
+    x = copy(p)
+    for i in 1:n
+        x[i] = p[i] + ndeps
+        v1 = fn(x)
+        x[i] = p[i] - ndeps
+        v2 = fn(x)
+        df[i] = (v1 - v2) / (2 * ndeps)
+        isfinite(df[i]) || error("non-finite finite-difference value [$i]")
+        x[i] = p[i]
+    end
+    df
+end
+
+"""
+    _optim_bfgs(fn, par; maxit=100, reltol=sqrt(eps()), abstol=-Inf, ndeps=1e-3)
+
+R's `optim(par, fn, method = "BFGS")` with numerical gradient (vmmin from R's src/appl/optim.c).
+Returns `(par, value, counts, convergence)` as a NamedTuple (`convergence` 1 = maxit reached).
+"""
+function _optim_bfgs(fn, par; maxit::Int=100, reltol=sqrt(eps(Float64)), abstol=-Inf, ndeps=1e-3)
+    stepredn = 0.2; acctol = 1e-4; reltest = 10.0
+    b = float.(collect(par)); n = length(b)
+    f = fn(b)
+    isfinite(f) || error("initial value in 'vmmin' is not finite")
+    Fmin = f
+    funcount = gradcount = 1
+    g = _optim_numgrad(fn, b, ndeps)
+    iter = 1; ilast = gradcount
+    B = zeros(n, n)
+    count = 0
+    fail = 0
+    # W4: loops in the order of vmmin() in R's src/appl/optim.c (B is the lower triangle, R's sums)
+    t = zeros(n); X = zeros(n); c = zeros(n); Xv = zeros(n)
+    while true
+        if ilast == gradcount
+            fill!(B, 0.0); for i in 1:n; B[i, i] = 1.0; end
+        end
+        X .= b; c .= g
+        gradproj = 0.0
+        for i in 1:n
+            s = 0.0
+            for j in 1:i; s -= B[i, j] * g[j]; end
+            for j in i+1:n; s -= B[j, i] * g[j]; end
+            t[i] = s
+            gradproj += s * g[i]
+        end
+        if gradproj < 0.0
+            steplength = 1.0
+            accpoint = false
+            while true
+                count = 0
+                bn = zeros(n)
+                for i in 1:n
+                    bn[i] = X[i] + steplength * t[i]
+                    reltest + X[i] == reltest + bn[i] && (count += 1)
+                end
+                b = bn
+                if count < n
+                    f = fn(b)
+                    funcount += 1
+                    accpoint = isfinite(f) && (f <= Fmin + gradproj * steplength * acctol)
+                    accpoint || (steplength *= stepredn)
+                end
+                (count == n || accpoint) && break
+            end
+            enough = (f > abstol) && abs(f - Fmin) > reltol * (abs(Fmin) + reltol)
+            if !enough
+                count = n
+                Fmin = f
+            end
+            if count < n
+                Fmin = f
+                g = _optim_numgrad(fn, b, ndeps)
+                gradcount += 1
+                iter += 1
+                D1 = 0.0
+                for i in 1:n
+                    t[i] = steplength * t[i]
+                    c[i] = g[i] - c[i]
+                    D1 += t[i] * c[i]
+                end
+                if D1 > 0
+                    D2 = 0.0
+                    for i in 1:n
+                        s = 0.0
+                        for j in 1:i; s += B[i, j] * c[j]; end
+                        for j in i+1:n; s += B[j, i] * c[j]; end
+                        Xv[i] = s
+                        D2 += s * c[i]
+                    end
+                    D2 = 1.0 + D2 / D1
+                    for i in 1:n, j in 1:i
+                        B[i, j] += (D2 * t[i] * t[j] - Xv[i] * t[j] - t[i] * Xv[j]) / D1
+                    end
+                else
+                    ilast = gradcount
+                end
+            else
+                if ilast < gradcount
+                    count = 0
+                    ilast = gradcount
+                end
+            end
+        else
+            count = 0
+            ilast == gradcount ? (count = n) : (ilast = gradcount)
+        end
+        if iter >= maxit
+            fail = 1
+            break
+        end
+        gradcount - ilast > 2n && (ilast = gradcount)
+        (count != n || ilast != gradcount) || break
+    end
+    (par=b, value=Fmin, counts=(funcount, gradcount), convergence=fail)
+end
+count_eq(a, b) = count(i -> a[i] == b[i], eachindex(a))
+
+# ---------------------------------------------------------------- helpers (R: misc.func.hidden.selmodel.r)
+
+function _selmodel_pval(yi, vi, alternative)
+    zi = yi ./ sqrt.(vi)
+    alternative == "two.sided" ? 2 .* ccdf.(Normal(), abs.(zi)) :
+        alternative == "less" ? cdf.(Normal(), zi) : ccdf.(Normal(), zi)
+end
+
+# R: .mapfun / .mapinvfun with `fun` one of nothing (logistic map), "exp", "I", "plogis"
+function _mapfun(x, lb, ub, fun)
+    if fun === nothing
+        return lb == 0 && ub == 1 ? 1 / (1 + exp(-x)) : lb + (ub - lb) / (1 + exp(-x))
+    end
+    v = fun == "exp" ? exp(x) : fun == "I" ? x : 1 / (1 + exp(-x))
+    min(max(v, lb), ub)
+end
+function _mapinvfun(x, lb, ub, fun)
+    if fun === nothing
+        return lb == 0 && ub == 1 ? log(x / (1 - x)) : log((x - lb) / (ub - x))
+    end
+    fun == "log" ? log(x) : fun == "I" ? x : log(x / (1 - x))
+end
+
+# W4: R as.character() of a double (15 significant digits)
+function _rnum(v)
+    isinf(v) && return v > 0 ? "Inf" : "-Inf"
+    isnan(v) && return "NA"
+    s = Printf.@sprintf("%.15g", v)
+    s
+end
+# W4: R match.arg() (exact, then unique partial match)
+function _match_arg(val, choices)
+    val in choices && return val
+    hit = [c for c in choices if val isa AbstractString && !isempty(val) && startswith(c, val)]
+    length(hit) == 1 && return hit[1]
+    throw(ArgumentError("'arg' should be one of " * join(["\u201c$c\u201d" for c in choices], ", ")))
+end
+
+function _ptable_sel(pvals, steps, subset)
+    pg = [ (subset[i] && !isnan(pvals[i])) ? (j = findfirst(s -> pvals[i] <= s, steps); j === nothing ? 0 : j) : 0 for i in eachindex(pvals)]
+    left = [_rnum(v) for v in [0.0; steps[1:end-1]]]        # W4: R's as.character() labels, left side padded
+    w = maximum(length.(left))
+    labels = ["$(rpad(left[j], w)) < p <= $(_rnum(steps[j]))" for j in eachindex(steps)]
+    pg, [labels[j] => count(==(j), pg) for j in eachindex(steps)]
+end
+
+function _wi_factory(type)
+    if type == "beta"
+        (x, d, pr, s) -> (c = min(max(s[1], x), s[2]); c^(d[1] - 1) * (1 - c)^(d[2] - 1))
+    elseif type == "halfnorm"
+        (x, d, pr, s) -> x <= s[1] ? 1.0 : exp(-d[1] * pr * x^2) / exp(-d[1] * pr * s[1]^2)
+    elseif type == "negexp"
+        (x, d, pr, s) -> x <= s[1] ? 1.0 : exp(-d[1] * pr * x) / exp(-d[1] * pr * s[1])
+    elseif type == "logistic"
+        (x, d, pr, s) -> x <= s[1] ? 1.0 :
+            (2 * exp(-d[1] * pr * x) / (1 + exp(-d[1] * pr * x))) / (2 * exp(-d[1] * pr * s[1]) / (1 + exp(-d[1] * pr * s[1])))
+    elseif type == "power"
+        (x, d, pr, s) -> x <= s[1] ? 1.0 : (1 - x)^(pr * d[1]) / (1 - s[1])^(pr * d[1])
+    elseif type == "halfnorm1"
+        (x, d, pr, s) -> x <= s[1] ? 1.0 : exp(-d[1] * pr * ((x - s[1]) / (1 - s[1]))^2)
+    elseif type == "negexp1"
+        (x, d, pr, s) -> x <= s[1] ? 1.0 : exp(-d[1] * pr * ((x - s[1]) / (1 - s[1])))
+    elseif type == "logistic1"
+        (x, d, pr, s) -> (x <= s[1] ? 1.0 : (u = exp(-d[1] * pr * ((x - s[1]) / (1 - s[1]))); 2 * u / (1 + u)))
+    elseif type == "power1"
+        (x, d, pr, s) -> x <= s[1] ? 1.0 : (1 - ((x - s[1]) / (1 - s[1])))^(pr * d[1])
+    elseif type == "negexppow"
+        (x, d, pr, s) -> x <= s[1] ? 1.0 : exp(-d[1] * pr * x^(1 / d[2])) / exp(-d[1] * pr * s[1]^(1 / d[2]))
+    elseif type == "halfnorm2"
+        (x, d, pr, s) -> x <= s[1] ? 1.0 : (d[1] + exp(-d[2] * pr * x^2) / exp(-d[2] * pr * s[1]^2)) / (1 + d[1])
+    elseif type == "negexp2"
+        (x, d, pr, s) -> x <= s[1] ? 1.0 : (d[1] + exp(-d[2] * pr * x) / exp(-d[2] * pr * s[1])) / (1 + d[1])
+    elseif type == "logistic2"
+        (x, d, pr, s) -> x <= s[1] ? 1.0 :
+            (d[1] + (2 * exp(-d[2] * pr * x) / (1 + exp(-d[2] * pr * x))) / (2 * exp(-d[2] * pr * s[1]) / (1 + exp(-d[2] * pr * s[1])))) / (1 + d[1])
+    elseif type == "power2"
+        (x, d, pr, s) -> x <= s[1] ? 1.0 : (d[1] + (1 - x)^(pr * d[2]) / (1 - s[1])^(pr * d[2])) / (1 + d[1])
+    else
+        nothing
+    end
+end
+
+const _SQRT2 = sqrt(2.0)
+const _LOG_SQRT2PI = 0.5 * log(2π)
+_dnorm_log(y, m, s) = -0.5 * ((y - m) / s)^2 - _LOG_SQRT2PI - log(s)
+
+# parameters -> (beta, tau2, delta) (R: the head of every .selmodel.ll.*)
+function _sel_unpack(par, c, delta_transf, tau2_transf, tau2_arg, beta_arg, delta_arg)
+    p = c.p
+    beta = [isnan(beta_arg[j]) ? par[j] : beta_arg[j] for j in 1:p]
+    tau2 = par[p + 1]
+    tau2_transf && (tau2 = exp(tau2))
+    isnan(tau2_arg) || (tau2 = tau2_arg)
+    tau2 < eps(Float64) * 10 && (tau2 = 0.0)
+    tau2 > c.tau2_max && (tau2 = c.tau2_max)
+    delta = par[p + 2:p + 1 + c.deltas]
+    if c.type == "stepfun" && c.decreasing
+        if delta_transf
+            delta = exp.(delta)
+            delta = exp.(cumsum([0.0; -delta[2:end]]))
+        end
+    elseif delta_transf
+        delta = [_mapfun(delta[j], c.delta_min[j], c.delta_max[j], c.mapfun[j]) for j in eachindex(delta)]
+    end
+    delta = [isnan(delta_arg[j]) ? delta[j] : delta_arg[j] for j in eachindex(delta)]
+    if c.type == "stepfun" && c.decreasing && any(!isnan, delta_arg[2:end])
+        delta = reverse(accumulate(max, reverse(delta)))
+    end
+    beta, tau2, delta
+end
+
+function _sel_ll_cont(par, c, dt, tt, tau2_arg, beta_arg, delta_arg; dofit=false)
+    beta, tau2, delta = _sel_unpack(par, c, dt, tt, tau2_arg, beta_arg, delta_arg)
+    yi, vi, subset, k = c.yi, c.vi, c.subset, length(c.yi)
+    yhat = c.X * beta
+    Ai = fill(NaN, k)
+    alt = c.alternative; pmin = c.pval_min; wi = c.wi
+    for i in 1:k
+        subset[i] || continue
+        sdv = sqrt(vi[i]); sd = sqrt(vi[i] + tau2); yh = yhat[i]; pr = c.preci[i]
+        f = function (y)
+            z = y / sdv
+            pv = alt == "two.sided" ? erfc(abs(z) / _SQRT2) : alt == "less" ? 0.5 * erfc(-z / _SQRT2) : 0.5 * erfc(z / _SQRT2)
+            pv < pmin && (pv = pmin)
+            pv > 1 - pmin && (pv = 1 - pmin)
+            wi(pv, delta, pr, c.steps) * exp(-0.5 * ((y - yh) / sd)^2 - _LOG_SQRT2PI) / sd
+        end
+        val, _, ier = _qagi(f; epsabs=c.rel_tol, epsrel=c.rel_tol, limit=c.subdivisions)
+        ier != 0 && error("Could not integrate over density in study $i.")
+        Ai[i] = val
+    end
+    sdi = sqrt.(vi .+ tau2)
+    ll0 = 0.0; ll1 = 0.0
+    for i in 1:k
+        if subset[i]
+            ll1 += log(wi(c.pvals[i], delta, c.preci[i], c.steps)) + _dnorm_log(yi[i], yhat[i], sdi[i]) - log(Ai[i])
+        else
+            ll0 += _dnorm_log(yi[i], yhat[i], sdi[i])
+        end
+    end
+    llval = ll0 + ll1
+    dofit && return (ll=llval, beta=beta, tau2=tau2, delta=delta)
+    -llval
+end
+
+function _sel_ll_stepfun(par, c, dt, tt, tau2_arg, beta_arg, delta_arg; dofit=false)
+    beta, tau2, delta = _sel_unpack(par, c, dt, tt, tau2_arg, beta_arg, delta_arg)
+    yi, vi, subset, k, steps, alt = c.yi, c.vi, c.subset, length(c.yi), c.steps, c.alternative
+    yhat = c.X * beta
+    sei = sqrt.(vi .+ tau2)
+    N = length(steps)
+    Ai = fill(NaN, k)
+    for i in 1:k
+        subset[i] || continue
+        sv = sqrt(vi[i]); m = yhat[i]; sd = sei[i]; pr = c.preci[i]
+        nm = Normal(m, sd); n0 = Normal(0.0, sv)
+        if alt == "greater"
+            qg(s) = -quantile(n0, s)                 # qnorm(s, 0, sv, lower.tail = FALSE)
+            up(s) = ccdf(nm, qg(s))
+            a = up(steps[1])
+            for j in 2:N
+                a += j < N ? delta[j] / pr * (up(steps[j]) - up(steps[j - 1])) : delta[j] / pr * cdf(nm, qg(steps[j - 1]))
+            end
+        elseif alt == "less"
+            qlo(s) = quantile(n0, s)
+            lo(s) = cdf(nm, qlo(s))
+            a = lo(steps[1])
+            for j in 2:N
+                a += j < N ? delta[j] / pr * (lo(steps[j]) - lo(steps[j - 1])) : delta[j] / pr * ccdf(nm, qlo(steps[j - 1]))
+            end
+        else
+            qu(s) = -quantile(n0, s / 2); ql(s) = quantile(n0, s / 2)
+            a = ccdf(nm, qu(steps[1])) + cdf(nm, ql(steps[1]))
+            for j in 2:N
+                a += j < N ? delta[j] / pr * ((ccdf(nm, qu(steps[j])) - ccdf(nm, qu(steps[j - 1]))) + (cdf(nm, ql(steps[j])) - cdf(nm, ql(steps[j - 1])))) :
+                             delta[j] / pr * (cdf(nm, qu(steps[j - 1])) - cdf(nm, ql(steps[j - 1])))
+            end
+        end
+        Ai[i] = a
+    end
+    ll0 = 0.0; ll1 = 0.0
+    for i in 1:k
+        if subset[i]
+            ll1 += log(delta[c.pgrp[i]] / c.preci[i]) + _dnorm_log(yi[i], yhat[i], sei[i]) - log(Ai[i])
+        else
+            ll0 += _dnorm_log(yi[i], yhat[i], sei[i])
+        end
+    end
+    llval = ll0 + ll1
+    dofit && return (ll=llval, beta=beta, tau2=tau2, delta=delta)
+    -llval
+end
+
+function _sel_ll_trunc(par, c, dt, tt, tau2_arg, beta_arg, delta_arg; dofit=false)
+    beta, tau2, delta = _sel_unpack(par, c, dt, tt, tau2_arg, beta_arg, delta_arg)
+    yi, vi, subset = c.yi, c.vi, c.subset
+    yhat = c.X * beta
+    sei = sqrt.(vi .+ tau2)
+    st = isnan(c.steps[1]) ? delta[2] : c.steps[1]
+    llval = 0.0
+    for i in eachindex(yi)
+        if !subset[i]
+            llval += _dnorm_log(yi[i], yhat[i], sei[i])
+        elseif c.alternative == "greater"
+            llval += (yi[i] > st ? 0.0 : log(delta[1])) + _dnorm_log(yi[i], yhat[i], sei[i]) -
+                     log(1 - (1 - delta[1]) * cdf(Normal(yhat[i], sei[i]), st))
+        else
+            llval += (yi[i] < st ? 0.0 : log(delta[1])) + _dnorm_log(yi[i], yhat[i], sei[i]) -
+                     log(1 - (1 - delta[1]) * ccdf(Normal(yhat[i], sei[i]), st))
+        end
+    end
+    dofit && return (ll=llval, beta=beta, tau2=tau2, delta=delta)
+    -llval
+end
+
+# ---------------------------------------------------------------- type definitions (R: the if-block in selmodel.rma.uni)
+
+const _SEL_TYPES = ("beta", "halfnorm", "negexp", "logistic", "power", "negexppow", "halfnorm1", "negexp1", "logistic1",
+                    "power1", "halfnorm2", "negexp2", "logistic2", "power2", "stepfun", "stepcon", "trunc", "truncest")
+
+function _sel_typedef(type, steps, stepsspec, decreasing, yi, alternative)
+    d = Dict{Symbol,Any}(:fun_t => nothing, :delta_max_check => true, :defmap => false)
+    if type == "beta"
+        if stepsspec
+            length(steps) == 2 || throw(ArgumentError("The 'steps' argument for this type of selection model should be of length 2."))
+        else
+            steps = [0.0, 1.0]
+        end
+        merge!(d, Dict(:deltas => 2, :tf => ["exp", "exp"], :inv => ["log", "log"], :lb => [0.0, 0.0], :ub => [Inf, Inf],
+                       :init => [1.0, 1.0], :dmin => [1e-5, 1e-5], :dmax => [100.0, 100.0], :H0 => [1.0, 1.0],
+                       :LRT => [true, true], :pval_min => 1e-5, :ll => :cont))
+    elseif type in ("halfnorm", "negexp", "logistic", "power", "halfnorm1", "negexp1", "logistic1", "power1")
+        if stepsspec
+            length(steps) == 2 || throw(ArgumentError("Can only specify a single value for the 'steps' argument for this type of selection model."))   # W4: R checks length 2 (1 was appended)
+        else
+            steps = [0.0]
+        end
+        merge!(d, Dict(:deltas => 1, :tf => ["exp"], :inv => ["log"], :lb => [0.0], :ub => [Inf], :init => [1.0],
+                       :dmin => [0.0], :dmax => [100.0], :H0 => [0.0], :LRT => [true],
+                       :pval_min => (type == "power" ? 1e-5 : 0.0), :ll => :cont))
+    elseif type in ("negexppow", "halfnorm2", "negexp2", "logistic2", "power2")
+        if stepsspec
+            length(steps) == 2 || throw(ArgumentError("Can only specify a single value for the 'steps' argument for this type of selection model."))   # W4: R checks length 2 (1 was appended)
+        else
+            steps = [0.0]
+        end
+        merge!(d, Dict(:deltas => 2, :tf => ["exp", "exp"], :inv => ["log", "log"], :lb => [0.0, 0.0], :ub => [Inf, Inf],
+                       :init => (type == "negexppow" ? [1.0, 1.0] : [1.0, 0.25]), :dmin => [0.0, 0.0], :dmax => [100.0, 100.0],
+                       :H0 => [0.0, 0.0], :LRT => [true, true], :pval_min => 0.0, :ll => :cont))
+    elseif type == "stepfun"
+        stepsspec || throw(ArgumentError("Must specify the 'steps' argument for this type of selection model."))
+        nd = length(steps)
+        if decreasing
+            merge!(d, Dict(:deltas => nd, :tf => fill("I", nd), :inv => fill("I", nd), :lb => [0.0; fill(-Inf, nd - 1)],
+                           :ub => [1.0; fill(Inf, nd - 1)], :init => [1.0; fill(-2.0, nd - 1)], :dmin => zeros(nd),
+                           :dmax => ones(nd), :delta_max_check => false, :defmap => true))
+        else
+            merge!(d, Dict(:deltas => nd, :tf => fill("exp", nd), :inv => fill("log", nd), :lb => zeros(nd),
+                           :ub => fill(Inf, nd), :init => collect(range(1, 0.8; length=nd)), :dmin => zeros(nd),
+                           :dmax => fill(100.0, nd)))
+        end
+        merge!(d, Dict(:H0 => ones(nd), :LRT => fill(true, nd), :pval_min => 0.0, :ll => :stepfun))
+    elseif type == "trunc"
+        length(steps) == 1 || throw(ArgumentError("Can only specify a single value for the 'steps' argument for this type of selection model."))
+        merge!(d, Dict(:deltas => 1, :tf => ["exp"], :inv => ["log"], :lb => [0.0], :ub => [Inf], :init => [1.0], :dmin => [0.0],
+                       :dmax => [100.0], :H0 => [1.0], :LRT => [true], :pval_min => 0.0, :ll => :trunc))
+    elseif type == "truncest"
+        sdy = std(yi)
+        merge!(d, Dict(:deltas => 2, :tf => ["exp", "I"], :inv => ["log", "I"], :lb => [0.0, -Inf], :ub => [Inf, Inf],
+                       :init => [1.0, mean(yi)],
+                       :dmin => [0.0, alternative == "greater" ? minimum(yi) - sdy : minimum(yi)],
+                       :dmax => [100.0, alternative == "greater" ? maximum(yi) : maximum(yi) + sdy],
+                       :H0 => [1.0, 0.0], :LRT => [true, false], :pval_min => 0.0, :ll => :trunc))
+    else
+        throw(ArgumentError("Unknown 'type' specified."))
+    end
+    d, steps
+end
+
+_sel_ctrl(c) = c === nothing ? Dict{String,Any}() : Dict{String,Any}(replace(String(k), "." => "_") => v for (k, v) in pairs(c))
+
+"""
+    selmodel(x::RmaUni; type, alternative="greater", prec=nothing, subset=nothing, delta=nothing,
+             steps=nothing, decreasing=false, control=nothing, tau2, beta, skiphes=false, skiphet=false,
+             skipintcheck=false, scaleprec=true, defmap=false, ptable=false, retopt=false) -> RmaUniSelmodel
+
+Port of R's `selmodel.rma.uni()`. `type` is one of `"beta"`, `"halfnorm"`, `"negexp"`, `"logistic"`,
+`"power"`, `"negexppow"`, `"halfnorm1"`, `"negexp1"`, `"logistic1"`, `"power1"`, `"halfnorm2"`,
+`"negexp2"`, `"logistic2"`, `"power2"`, `"stepfun"`, `"trunc"`, `"truncest"` (matched exactly, then by
+prefix). A model not fitted with ML/FE is first refitted with ML, as R does. `control` takes R's names
+(`delta_init`, `beta_init`, `tau2_init`, `delta_min`, `delta_max`, `tau2_max`, `tau2tol`, `deltatol`,
+`pval_min`, `hes_beta_fix`, `hes_tau2_fix`, `hes_delta_fix`, `htransf`, `hessianCtrl`, `scaleX`, `intCtrl`
+and the `optim` options `maxit`, `reltol`, `abstol`, `ndeps`). If the optimiser does not converge an
+error with R's message is thrown, as in R. Returns an [`RmaUniSelmodel`](@ref) (with
+`ptable=true`, only the table of p-value counts).
+"""
+function selmodel(x::RmaUni; type=nothing, alternative::AbstractString="greater", prec=nothing, subset=nothing,
+                  delta=nothing, steps=nothing, decreasing::Bool=false, control=nothing, tau2=nothing, beta=nothing,
+                  skiphes::Bool=false, skiphet::Bool=false, skipintcheck::Bool=false, scaleprec=nothing,
+                  defmap::Bool=false, ptable::Bool=false, retopt::Bool=false, pval=nothing, verbose::Bool=false,
+                  ni=nothing, kwargs...)
+    # W4: `ni` = R's x$ni (sample sizes; the Julia RmaUni does not keep them); other keywords = R's `...`
+    alternative = _match_arg(String(alternative), ["two.sided", "greater", "less"])
+    x.allvipos || throw(ArgumentError("Cannot fit selection model when one or more sampling variances are non-positive."))
+    (!x.weighted || x.weights !== nothing) && throw(ArgumentError("Cannot fit selection model for unweighted models or models with custom weights."))
+    type === nothing && throw(ArgumentError("Must choose a specific selection model via the 'type' argument (see 'help(selmodel)' for options)."))
+    type = String(type)
+    h = filter(t -> occursin(Regex(type), t), collect(_SEL_TYPES))     # W4: R type.options[grep(type, type.options)[1]]
+    type_ = isempty(h) ? nothing : h[1]
+    type_ === nothing && throw(ArgumentError("Unknown 'type' specified (see 'help(selmodel)' for options)."))
+    type_ == "stepcon" && throw(NotImplementedInPort("selmodel(type='stepcon') needs a constrained optimizer (Rsolnp/nloptr); not ported."))
+    verbose && @info "fitting selection model (type=$type_) ..."
+    if type_ in ("trunc", "truncest") && alternative == "two.sided"
+        throw(ArgumentError("Cannot use alternative='two-sided' with this type of selection model."))
+    end
+    if type_ != "stepfun" && decreasing
+        @warn "Argument 'decreasing' ignored (not applicable to this type of selection model)."
+        decreasing = false
+    end
+    con_in = _sel_ctrl(control)
+    if !isempty(kwargs)       # W4: R .chkdots()
+        nm = [String(a) for a in keys(kwargs)]
+        @warn "Extra argument" * (length(nm) > 1 ? "s " : " ") * "(" * join(["'$a'" for a in nm], ", ") * ") disregarded."
+    end
+
+    meth = x.method
+    if !(meth in ("FE", "EE", "CE", "ML"))
+        x = try
+            with_logger(NullLogger()) do
+                rma_uni(x.yi, x.vi; weights=x.weights, mods=x.X, intercept=false, method="ML", weighted=x.weighted,
+                        test=x.test, level=x.level, tau2=(x.tau2_fix ? x.tau2 : nothing), control=x.control, skipr2=true)
+            end
+        catch
+            error("Could not refit input model using method='ML'.")
+        end
+        meth = "ML"
+    end
+    fe = meth in ("FE", "EE", "CE")
+    tau2_arg = tau2 === nothing ? (fe ? 0.0 : (x.tau2_fix ? float(x.tau2) : NaN)) : float(tau2)
+    tau2fix = x.tau2_fix || (tau2 !== nothing && !isnan(tau2_arg))
+    p, k = x.p, x.k
+    betaspec = beta !== nothing
+    beta_arg = betaspec ? collect(Float64, beta) : fill(NaN, p)
+    yi = copy(x.yi); vi = copy(x.vi); X = copy(x.X)
+
+    precspec = prec !== nothing
+    if precspec
+        prec = _match_arg(String(prec), ["sei", "vi", "ninv", "sqrtninv"])     # W4: R match.arg
+        if prec in ("ninv", "sqrtninv") && (ni === nothing || any(isnan, Float64.(ni)))
+            throw(ArgumentError("No sample size information stored in model object (or sample size information stored in model object contains NAs)."))
+        end
+        preci = prec == "sei" ? sqrt.(vi) : prec == "vi" ? copy(vi) : prec == "ninv" ? 1 ./ Float64.(ni) : 1 ./ sqrt.(Float64.(ni))
+        (scaleprec === nothing || scaleprec) && (preci = preci ./ maximum(preci))
+    else
+        preci = ones(k)
+    end
+    if pval === nothing
+        pvals = _selmodel_pval(yi, vi, alternative)
+    else      # W4: R checks the length against k.all (no subset / NA in the Julia RmaUni)
+        pvals = collect(Float64, pval isa Number ? [pval] : pval)
+        length(pvals) == k || throw(ArgumentError("Length of the 'pval' argument ($(length(pvals))) does not correspond to the size of the original dataset ($k)."))
+        any(isnan, pvals) && throw(ArgumentError("No missing values in 'pval' argument allowed."))
+        any(v -> v <= 0 || v > 1, pvals) && throw(ArgumentError("One or more 'pval' values are <= 0 or > 1."))
+    end
+
+    stepsspec = false
+    steps_v = [NaN]
+    if steps !== nothing && !(steps isa Number && isnan(steps))
+        stepsspec = true
+        steps_v = sort(unique(collect(Float64, steps isa Number ? [steps] : steps)))
+        any(isnan, steps_v) && throw(ArgumentError("No missing values allowed in 'steps' argument."))
+        type_ != "trunc" && any(s -> s < 0 || s > 1, steps_v) && throw(ArgumentError("Value(s) specified for 'steps' argument must be between 0 and 1."))
+        if !(type_ in ("trunc", "beta"))
+            steps_v[1] == 0 && throw(ArgumentError("Lowest 'steps' value must be > 0."))
+            steps_v[end] != 1 && push!(steps_v, 1.0)
+        end
+    end
+    if type_ == "trunc" && !stepsspec
+        stepsspec = true; steps_v = [0.0]
+    end
+    if subset === nothing
+        subset_v = fill(true, k)
+    else
+        subset_v = collect(Bool, subset)
+        length(subset_v) == k || throw(ArgumentError("Length of 'subset' must equal the number of studies used in the model (k=$k)."))
+    end
+
+    # ----- control
+    con = Dict{String,Any}("delta_init" => nothing, "beta_init" => nothing, "tau2_init" => nothing, "delta_min" => nothing,
+                           "delta_max" => nothing, "tau2_max" => Inf, "tau2tol" => min(minimum(vi ./ 10), 1e-4), "deltatol" => 1e-4,
+                           "pval_min" => nothing, "hes_beta_fix" => false, "hes_tau2_fix" => false, "hes_delta_fix" => false,
+                           "htransf" => false, "hessianCtrl" => nothing, "scaleX" => !betaspec, "optimizer" => "optim",
+                           "optmethod" => "BFGS", "hesspack" => "numDeriv", "verbose" => false)
+    optkw = Dict{Symbol,Any}()
+    intctrl = Dict{String,Any}("subdivisions" => 100, "rel_tol" => eps(Float64)^0.25)
+    for (kn, v) in con_in
+        if kn == "intCtrl"
+            for (a, b) in pairs(v)
+                intctrl[replace(String(a), "." => "_")] = b
+            end
+            continue
+        end
+        hits = [c for c in keys(con) if c == kn]
+        isempty(hits) && (hits = [c for c in keys(con) if startswith(c, kn)])
+        if length(hits) == 1
+            con[hits[1]] = v
+        elseif kn in ("maxit", "reltol", "abstol", "ndeps")
+            optkw[Symbol(kn)] = v
+        else
+            throw(NotImplementedInPort("optim control argument '$kn' is not ported."))
+        end
+    end
+    (con["optimizer"] in ("optim", "BFGS") && con["optmethod"] == "BFGS") || throw(NotImplementedInPort("Only optim(method='BFGS') is ported."))
+    con["hesspack"] == "numDeriv" || throw(NotImplementedInPort("Only hesspack='numDeriv' is ported."))
+    hessctrl = Dict{Symbol,Any}(:r => 6, :d => 0.1, :eps => 1e-4, :v => 2)
+    con["hessianCtrl"] === nothing || for (a, b) in pairs(con["hessianCtrl"]); hessctrl[Symbol(a)] = b; end
+
+    # ----- scale moderators (R: scaleX)
+    int_only, int_incl = x.int_only, x.int_incl
+    Xsave = nothing; mX = nothing
+    if !int_only && int_incl && con["scaleX"]
+        Xsave = copy(X)
+        meanX = vec(mean(X[:, 2:end]; dims=1)); sdX = vec(std(X[:, 2:end]; dims=1))
+        isd = [_is_dummy(X[:, j]) for j in 1:p]
+        mX = zeros(p, p); mX[1, 1] = 1.0
+        mX[1, 2:end] = -[isd[j + 1] ? 0.0 : meanX[j] / sdX[j] for j in 1:p-1]
+        mX[2:end, 2:end] = Diagonal([isd[j + 1] ? 1.0 : 1 / sdX[j] for j in 1:p-1])
+        for j in 1:p
+            isd[j] || (X[:, j] = (X[:, j] .- mean(X[:, j])) ./ std(X[:, j]))
+        end
+    end
+    beta_init = con["beta_init"] === nothing ? copy(x.beta) : collect(Float64, con["beta_init"] isa Number ? [con["beta_init"]] : con["beta_init"])
+    length(beta_init) == p || throw(ArgumentError("Length of the 'beta.init' argument ($(length(beta_init))) does not match the actual number of parameters ($p)."))
+    mX === nothing || (beta_init = mX \ beta_init)
+    tau2_max = float(con["tau2_max"])
+    x.tau2 >= tau2_max && throw(ArgumentError("Value of 'tau2.max' must be > tau^2 value."))
+    if con["tau2_init"] === nothing
+        tau2_init = log(x.tau2 + 1e-3)
+    else
+        t2i = collect(Float64, con["tau2_init"] isa Number ? [con["tau2_init"]] : con["tau2_init"])      # W4: R's checks
+        length(t2i) == 1 || throw(ArgumentError("Argument 'tau2.init' should specify a single value."))
+        t2i[1] <= 0 && throw(ArgumentError("Value of 'tau2.init' must be > 0."))
+        t2i[1] >= tau2_max && throw(ArgumentError("Value of 'tau2.init' must be < 'tau2.max'."))
+        tau2_init = log(t2i[1])
+    end
+
+    td, steps_v = _sel_typedef(type_, steps_v, stepsspec, decreasing, yi, alternative)
+    deltas = td[:deltas]
+    if type_ == "stepfun" && precspec
+        if decreasing
+            @warn "Argument 'prec' ignored (not applicable to this type of selection model)."; preci = ones(k)
+        else
+            @warn "Adding a precision measure to this selection model is undocumented and experimental."
+        end
+    elseif precspec && type_ in ("beta", "trunc", "truncest")
+        @warn "Argument 'prec' ignored (not applicable to this type of selection model)."
+    end
+    if type_ == "truncest"
+        stepsspec && @warn "Argument 'steps' ignored (not applicable to this type of selection model)."
+        stepsspec = false; steps_v = [NaN]
+    end
+    delta_lb = Float64.(td[:lb]); delta_ub = Float64.(td[:ub])
+    lb_excl = type_ == "beta" ? [true, true] : fill(false, deltas)
+    ub_excl = fill(false, deltas)
+    delta_max_check = td[:delta_max_check]
+    (type_ == "stepfun" && decreasing && con["htransf"] == true) && throw(ArgumentError("Cannot use 'htransf=TRUE' for this type of selection model."))
+    # W4: R's checks on delta, delta.min, delta.max, delta.init (lower-bound loop, then upper-bound loop)
+    function _bounds(v, nm, naok)
+        for j in 1:deltas
+            (naok && isnan(v[j])) && continue
+            lb_excl[j] && v[j] <= delta_lb[j] && throw(ArgumentError("Value of '$nm[$j]' must be > $(_rnum(delta_lb[j])) for this type of selection model."))
+            !lb_excl[j] && v[j] < delta_lb[j] && throw(ArgumentError("Value of '$nm[$j]' must be >= $(_rnum(delta_lb[j])) for this type of selection model."))
+        end
+        for j in 1:deltas
+            (naok && isnan(v[j])) && continue
+            ub_excl[j] && v[j] >= delta_ub[j] && throw(ArgumentError("Value of '$nm[$j]' must be < $(_rnum(delta_ub[j])) for this type of selection model."))
+            !ub_excl[j] && v[j] > delta_ub[j] && throw(ArgumentError("Value of '$nm[$j]' must be <= $(_rnum(delta_ub[j])) for this type of selection model."))
+        end
+    end
+    function _vec(v, nm)
+        w = Float64[(z === nothing || z === missing) ? NaN : Float64(z) for z in (v isa Number ? [v] : v)]
+        length(w) == 1 && (w = fill(w[1], deltas))
+        length(w) == deltas || throw(ArgumentError("Argument '$nm' should be of length $deltas for this type of selection model."))
+        w
+    end
+    if delta === nothing
+        delta_arg = fill(NaN, deltas)
+    else
+        delta_arg = _vec(delta, "delta")
+        _bounds(delta_arg, "delta", true)
+    end
+    if type_ == "stepfun"
+        decreasing ? (delta_arg[1] = 1.0) : (isnan(delta_arg[1]) && (delta_arg[1] = 1.0))
+    end
+    delta_min = _vec(con["delta_min"] === nothing ? td[:dmin] : con["delta_min"], "delta.min")
+    any(isnan, delta_min) && throw(ArgumentError("No missing values allowed in 'delta.min'."))
+    _bounds(delta_min, "delta.min", false)
+    delta_min = [!isnan(delta_arg[j]) && delta_min[j] > delta_arg[j] ? delta_arg[j] - eps(Float64)^0.2 : delta_min[j] for j in 1:deltas]
+    delta_max = _vec(con["delta_max"] === nothing ? td[:dmax] : con["delta_max"], "delta.max")
+    any(isnan, delta_max) && throw(ArgumentError("No missing values allowed in 'delta.max'."))
+    _bounds(delta_max, "delta.max", false)
+    any(delta_max .< delta_min) && throw(ArgumentError("Value(s) of 'delta.max' must be >= value(s) of 'delta.min'."))
+    delta_max = [!isnan(delta_arg[j]) && delta_max[j] < delta_arg[j] ? delta_arg[j] + eps(Float64)^0.2 : delta_max[j] for j in 1:deltas]
+    delta_init = _vec(con["delta_init"] === nothing ? td[:init] : con["delta_init"], "delta.init")
+    any(isnan, delta_init) && throw(ArgumentError("No missing values allowed in 'delta.init'."))
+    _bounds(delta_init, "delta.init", false)
+    mapfun = Vector{Union{Nothing,String}}(fill(nothing, deltas)); mapinvfun = Vector{Union{Nothing,String}}(fill(nothing, deltas))
+    if defmap || td[:defmap] || any(isinf, delta_max)
+        mapfun = Vector{Union{Nothing,String}}(td[:tf]); mapinvfun = Vector{Union{Nothing,String}}(td[:inv])
+    end
+    type_ == "truncest" && (mapfun[2] = "I"; mapinvfun[2] = "I")
+    delta_init_t = [_mapinvfun(delta_init[j], delta_min[j], delta_max[j], mapinvfun[j]) for j in 1:deltas]
+    delta_init_t = [isnan(delta_arg[j]) ? delta_init_t[j] : delta_arg[j] for j in 1:deltas]
+    pval_min = con["pval_min"] === nothing ? td[:pval_min] : float(con["pval_min"])
+
+    nfree = (fe || tau2fix ? 0 : 1) + count(isnan, delta_arg)
+    ksub = count(subset_v)
+    ksub < p + nfree && throw(ArgumentError("Number of studies ($(subset === nothing ? "k" : "k_subset")=$ksub) is too small to fit the selection model."))
+    pvals = [pv < pval_min ? pval_min : pv for pv in pvals]
+    pvals = [pv > 1 - pval_min ? 1 - pval_min : pv for pv in pvals]
+
+    pgrp = nothing; ptab = nothing
+    if type_ != "trunc" && stepsspec
+        pgrp, ptab = _ptable_sel(pvals, steps_v, subset_v)
+        ptable && return ptab
+        if any(last.(ptab) .== 0) && !skipintcheck
+            type_ == "stepfun" && any(isnan, delta_arg[2:end]) && @warn "One or more intervals do not contain any observed p-values."
+            type_ != "stepfun" && @warn "One of the intervals does not contain any observed p-values."
+        end
+    end
+    ctx = (; yi, vi, X, preci, subset=subset_v, p, pvals, deltas, mapfun, delta_min, delta_max, decreasing, tau2_max,
+           steps=steps_v, pgrp, alternative, pval_min, type=type_, wi=_wi_factory(type_), rel_tol=float(intctrl["rel_tol"]),
+           subdivisions=Int(intctrl["subdivisions"]))
+    llfun = td[:ll] == :cont ? _sel_ll_cont : td[:ll] == :stepfun ? _sel_ll_stepfun : _sel_ll_trunc
+
+    par0 = [beta_init; tau2_init; delta_init_t]
+    opt = try
+        _optim_bfgs(par -> llfun(par, ctx, true, true, tau2_arg, beta_arg, delta_arg), par0; optkw...)
+    catch e
+        error("Error during the optimization. Use verbose=TRUE and see\n       help(selmodel) for more details on the optimization routines.")
+    end
+    retopt && return opt
+    opt.convergence != 0 && error("Optimizer (optim) did not achieve convergence (convergence = $(opt.convergence)).")
+    par_hat = opt.par
+    tau2_transf = par_hat[p + 1]
+    delta_transf = par_hat[p + 2:p + 1 + deltas]
+    fit = llfun(par_hat, ctx, true, true, tau2_arg, beta_arg, delta_arg; dofit=true)
+    ll = fit.ll; beta_hat = fit.beta; tau2_hat = fit.tau2; delta_hat = fit.delta
+    if any(isnan(delta_arg[j]) && delta_hat[j] <= delta_min[j] + eps(Float64)^0.25 for j in 1:deltas) ||
+       (delta_max_check && any(isnan(delta_arg[j]) && delta_hat[j] >= delta_max[j] - 100 * eps(Float64)^0.25 for j in 1:deltas))
+        @warn "One or more 'delta' estimates are (almost) equal to their lower or upper bound.\nTreat results with caution (or consider adjusting 'delta.min' and/or 'delta.max')."
+    end
+
+    # ----- Hessian
+    H = fill(NaN, p + 1 + deltas, p + 1 + deltas)
+    vb = fill(NaN, p, p); se_tau2 = NaN; vd = fill(NaN, deltas, deltas)
+    beta_hes = con["hes_beta_fix"] ? copy(beta_hat) : beta_arg
+    tau2_hes = (con["hes_tau2_fix"] || tau2_hat < con["tau2tol"]) ? tau2_hat : tau2_arg
+    delta_hes = con["hes_delta_fix"] ? copy(delta_hat) :
+                type_ == "stepfun" ? [delta_hat[j] < con["deltatol"] ? delta_hat[j] : delta_arg[j] for j in 1:deltas] : delta_arg
+    hest = [isnan.(beta_hes); isnan(tau2_hes); isnan.(delta_hes)]
+    if any(hest) && !skiphes
+        if con["htransf"]
+            fh = z -> llfun(z, ctx, true, true, tau2_hes, beta_hes, delta_hes); xh = par_hat
+        else
+            fh = z -> llfun(z, ctx, false, false, tau2_hes, beta_hes, delta_hes); xh = [beta_hat; tau2_hat; delta_hat]
+        end
+        Hh = try
+            H = _numderiv_hessian(fh, xh; r=hessctrl[:r], d=hessctrl[:d], eps_=hessctrl[:eps], v=hessctrl[:v])
+            H[hest, hest]
+        catch
+            @warn "Error when trying to compute the Hessian."; nothing
+        end
+        if Hh !== nothing
+            iH = try
+                ch = cholesky(Hermitian(Hh)); inv(ch)
+            catch
+                nothing
+            end
+            if iH === nothing || !all(isfinite, iH)
+                @warn "Error when trying to invert the Hessian."
+            else
+                full = zeros(length(hest), length(hest)); full[hest, hest] = iH
+                nb = isnan.(beta_hes)
+                any(nb) && (vb[nb, nb] = full[1:p, 1:p][nb, nb])
+                isnan(tau2_hes) && (se_tau2 = sqrt(full[p + 1, p + 1]))
+                nd = isnan.(delta_hes)
+                any(nd) && (vd[nd, nd] = full[p + 2:end, p + 2:end][nd, nd])
+            end
+        end
+    end
+
+    # ----- Wald-type tests
+    if mX !== nothing
+        beta_hat = mX * beta_hat
+        vb = mX * vb * mX'
+        X = Xsave
+    end
+    btt = x.btt
+    QM = try
+        Vb = vb[btt, btt]
+        ch = cholesky(Hermitian(Vb)); b = beta_hat[btt]
+        dot(b, inv(ch) * b)
+    catch
+        NaN
+    end
+    QMp = isnan(QM) ? NaN : ccdf(Chisq(x.m), QM)
+    se = sqrt.(diag(vb)); zv = beta_hat ./ se
+    pv = 2 .* ccdf.(Normal(), abs.(zv))
+    crit = _qnorm_upper(x.level / 2)
+    ci_lb = beta_hat .- crit .* se; ci_ub = beta_hat .+ crit .* se
+    se_delta = sqrt.(diag(vd))
+    if con["htransf"]
+        zval_delta = fill(NaN, deltas); pval_delta = fill(NaN, deltas)
+        ci_lb_delta = [_mapfun(delta_transf[j] - crit * se_delta[j], delta_min[j], delta_max[j], mapfun[j]) for j in 1:deltas]
+        ci_ub_delta = [_mapfun(delta_transf[j] + crit * se_delta[j], delta_min[j], delta_max[j], mapfun[j]) for j in 1:deltas]
+        vd = fill(NaN, deltas, deltas); se_delta = fill(NaN, deltas)
+    else
+        zval_delta = (delta_hat .- td[:H0]) ./ se_delta
+        pval_delta = 2 .* ccdf.(Normal(), abs.(zval_delta))
+        ci_lb_delta = delta_hat .- crit .* se_delta; ci_ub_delta = delta_hat .+ crit .* se_delta
+    end
+    ci_lb_delta = max.(ci_lb_delta, delta_lb); ci_ub_delta = min.(ci_ub_delta, delta_ub)
+    ci_lb_delta = max.(ci_lb_delta, delta_min); ci_ub_delta = min.(ci_ub_delta, delta_max)
+    if con["htransf"]
+        ci_lb_tau2 = exp(tau2_transf - crit * se_tau2); ci_ub_tau2 = exp(tau2_transf + crit * se_tau2)
+        se_tau2 = se_tau2 * exp(tau2_transf)
+    else
+        ci_lb_tau2 = tau2_hat - crit * se_tau2; ci_ub_tau2 = tau2_hat + crit * se_tau2
+    end
+    !isnan(ci_lb_tau2) && ci_lb_tau2 < 0 && (ci_lb_tau2 = 0.0)
+
+    # ----- LRT for tau^2 = 0
+    LRT_tau2 = LRTp_tau2 = NaN
+    if !tau2fix && !fe && !skiphet
+        # W4 (R quirk, reproduced): R has already put back the unscaled X (X <- Xsave) here, so the tau^2 = 0
+        # fit uses the original moderators with starting values on the rescaled-X scale.
+        ctx0 = merge(ctx, (X=X,))
+        try
+            opt0 = _optim_bfgs(par -> llfun(par, ctx0, true, false, 0.0, beta_arg, delta_arg), par0; optkw...)
+            if true      # W4: R does not check opt.res$convergence here
+                fit0 = llfun(opt0.par, ctx0, true, false, 0.0, beta_arg, delta_arg; dofit=true)
+                LRT_tau2 = max(0.0, -2 * (fit0.ll - ll))
+                LRTp_tau2 = ccdf(Chisq(1), LRT_tau2)
+            end
+        catch
+        end
+    end
+
+    # ----- LRT for the selection parameter(s)
+    ll0 = x.fit_stats.ML[1]
+    LRT = max(0.0, -2 * (ll0 - ll))
+    LRTdf = count(j -> isnan(delta_arg[j]) && td[:LRT][j], 1:deltas)
+    LRTp = LRTdf > 0 ? ccdf(Chisq(LRTdf), LRT) : NaN
+    parms = p + (fe || tau2fix ? 0 : 1) + count(isnan, delta_arg)
+    fs_ML = [ll, -2ll, -2ll + 2parms, -2ll + parms * log(k),
+             -2ll + 2parms * max(k, parms + 2) / (max(k, parms + 2) - parms - 1)]
+    fs = (ML=fs_ML, REML=fill(NaN, 5))
+    RmaUniSelmodel(; beta=beta_hat, se, zval=zv, pval=pv, ci_lb, ci_ub, vb, tau2=tau2_hat, se_tau2, ci_lb_tau2, ci_ub_tau2,
+                   QM, QMp, delta=delta_hat, vd, se_delta, zval_delta, pval_delta, ci_lb_delta, ci_ub_delta, deltas,
+                   delta_fix=.!isnan.(delta_arg), hessian=H, hest, ll, ll0, LRT, LRTdf, LRTp, LRT_tau2, LRTp_tau2,
+                   type=type_, steps=steps_v, stepsspec, decreasing, alternative, pvals, pgrp, ptable=ptab, k, k0=count(.!subset_v),
+                   k1=count(subset_v), p, parms, method=x.method, model="rma.uni.selmodel", int_only, int_incl, btt, m=x.m,
+                   level=x.level, yi=x.yi, vi=x.vi, X=x.X, fit_stats=fs, delta_lb, delta_ub, delta_min, delta_max, tau2_max,
+                   pval_min, opt, coefnames=x.coefnames, uni=x, tau2_fix=tau2fix, betaspec, prec, scaleprec, control,
+                   defmap, ni)
+end
+

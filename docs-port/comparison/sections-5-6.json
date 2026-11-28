@@ -1,0 +1,375 @@
+[
+ {
+  "r_name": "regtest",
+  "native_name": "regtest",
+  "r_signature": "regtest(x, vi, sei, ni, subset, data, model=\"rma\", predictor=\"sei\", ret.fit=FALSE, digits, ...)",
+  "native_signature": "regtest(x; vi, sei, ni, model=\"rma\", predictor=\"sei\", level, method, test)",
+  "argument_renames": [],
+  "returns_difference": "Returns a Dict{String,Any} with R's element names kept, dots included (\"ci.lb\", \"fit.beta\", \"fit.se\", \"fit.tau2\"); not an R list of class regtest. Missing values are NaN.",
+  "behaviour_differences": [
+   "Arguments subset, data, digits and ret.fit are not in the Julia signature; there is no data-frame lookup, so pass vectors or a fitted model.",
+   "Results are read from a Dict by string key, for example res[\"pval\"], not res$pval.",
+   "Extra arguments level, method and test can be given directly; in R they travel through the dots."
+  ],
+  "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), recorded report; gap: 5 vif reestimate=TRUE cases on rma.mv are not available and are NOT VERIFIED",
+  "where": "src/port/w4_bias.jl:287",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "ranktest",
+  "native_name": "ranktest",
+  "r_signature": "ranktest(x, vi, sei, subset, data, digits, ...)",
+  "native_signature": "ranktest(x; vi, sei, exact=true)",
+  "argument_renames": [],
+  "returns_difference": "Returns a Dict{String,Any} with keys \"tau\" and \"pval\"; no printing class.",
+  "behaviour_differences": [
+   "Arguments subset, data and digits are not in the Julia signature.",
+   "Given a fitted model with moderators it stops with an error, as R does."
+  ],
+  "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), recorded report; gap: 5 vif reestimate=TRUE cases on rma.mv are not available and are NOT VERIFIED",
+  "where": "src/port/w4_bias.jl:438",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "trimfill",
+  "native_name": "trimfill",
+  "r_signature": "trimfill(x, ...); trimfill.rma.uni(x, side, estimator=\"L0\", maxiter=100, verbose=FALSE, ilim, ...)",
+  "native_signature": "trimfill(x; side, estimator=\"L0\", maxiter=100, ilim, verbose=false, dots...)",
+  "argument_renames": [],
+  "returns_difference": "Returns a Dict{String,Any} holding \"k0\", \"se.k0\", \"side\", \"k0.est\", \"k.all\", \"p.k0\", \"fill\", \"ids\", \"slab\" and \"fit\" (the refitted model, or the input model when k0 = 0). \"ids\" are counted from 1. \"p.k0\" is NaN, not NA, unless estimator is \"R0\".",
+  "behaviour_differences": [
+   "The result is a Dict, not a copy of the fitted model with extra fields, so use res[\"fit\"] to get the model refitted with the filled-in studies.",
+   "Works only on a random-effects model without moderators; models with moderators stop with an error, and other model classes are refused with a not-available message."
+  ],
+  "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), recorded report; gap: 5 vif reestimate=TRUE cases on rma.mv are not available and are NOT VERIFIED",
+  "where": "src/port/w4_bias.jl:199",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "selmodel",
+  "native_name": "selmodel",
+  "r_signature": "selmodel(x, ...); selmodel.rma.uni(x, type, alternative=\"greater\", prec, subset, delta, steps, decreasing=FALSE, verbose=FALSE, digits, control, ...)",
+  "native_signature": "selmodel(x::RmaUni; type, alternative=\"greater\", prec, subset, delta, steps, decreasing=false, control, tau2, beta, skiphes, skiphet, skipintcheck, scaleprec, defmap, ptable, retopt, pval, verbose, ni, kwargs...)",
+  "argument_renames": [],
+  "returns_difference": "Returns an RmaUniSelmodel object (a table of p-value counts when ptable=true). Field names use underscores in place of R's dots.",
+  "behaviour_differences": [
+   "Argument digits is not in the signature; rounding happens when printing.",
+   "A fitted model must be an RmaUni; the Julia fitted model does not keep sample sizes, so they are passed as ni.",
+   "Three optimisers R can use are not available (see the match note), so some R fits cannot be reproduced."
+  ],
+  "match_with_R": "measured with gaps: group 'selmodel': 208 matched of 212 R cases (35 are R errors), recorded report; gap: 4 not available: Nelder-Mead, nlminb and stepcon (Rsolnp/nloptr) optimisers",
+  "where": "src/port/selmodel.jl:532",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "hc",
+  "native_name": "hc",
+  "r_signature": "hc(object, ...); hc.rma.uni(object, digits, transf, targs, control, ...)",
+  "native_signature": "hc(object; transf, targs, control)",
+  "argument_renames": [],
+  "returns_difference": "Returns a Dict{String,Any} with keys \"beta\", \"se\", \"ci.lb\", \"ci.ub\", \"beta.rma\", \"se.rma\", \"ci.lb.rma\", \"ci.ub.rma\", \"method\", \"method.rma\", \"tau2\", \"tau2.rma\".",
+  "behaviour_differences": [
+   "Argument digits is not in the signature.",
+   "Only random-effects models without moderators are accepted; location-scale and selection models are refused."
+  ],
+  "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), recorded report; gap: 5 vif reestimate=TRUE cases on rma.mv are not available and are NOT VERIFIED",
+  "where": "src/port/w4_bias.jl:860",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "fsn",
+  "native_name": "fsn",
+  "r_signature": "fsn(x, vi, sei, subset, data, type, alpha=0.05, target, method, exact=FALSE, verbose=FALSE, digits, ...)",
+  "native_signature": "fsn(x; vi, sei, type, alpha=0.05, target, method, exact=false, pool=\"stouffer\", mumiss=0, maxint=10^7, tol, maxiter=1000, interval, tau2, test, weighted)",
+  "argument_renames": [],
+  "returns_difference": "Returns a Dict{String,Any} with keys such as \"type\", \"fsnum\", \"est\", \"pval\", \"alpha\", \"target\", \"est.fsn\", \"tau2.fsn\", \"pval.fsn\", \"ub.sign\".",
+  "behaviour_differences": [
+   "Arguments subset, data, verbose and digits are not in the signature.",
+   "Extra tuning arguments (pool, mumiss, maxint, tol, maxiter, interval) are named keywords here; in R they go through the dots.",
+   "For a fitted rma.glmm model it stops with a not-available error."
+  ],
+  "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), recorded report; gap: 5 vif reestimate=TRUE cases on rma.mv are not available and are NOT VERIFIED",
+  "where": "src/port/w4_bias.jl:556",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "tes",
+  "native_name": "tes",
+  "r_signature": "tes(x, vi, sei, subset, data, H0=0, alternative=\"two.sided\", alpha=0.05, theta, tau2, test, tes.alternative=\"greater\", progbar=TRUE, tes.alpha=0.10, digits, ...); print.tes(x, digits=x$digits, ...)",
+  "native_signature": "tes(x; vi, sei, H0=0, alternative=\"two.sided\", alpha=0.05, theta, tau2, test, tes_alternative=\"greater\", tes_alpha=0.10, progbar=false, correct, rel_tol, subdivisions, tau2_lb, find_lim)",
+  "argument_renames": [
+   [
+    "tes.alternative",
+    "tes_alternative"
+   ],
+   [
+    "tes.alpha",
+    "tes_alpha"
+   ]
+  ],
+  "returns_difference": "Returns a Dict{String,Any} with keys \"k\", \"O\", \"E\", \"OEratio\", \"test\", \"X2\", \"pval\", \"power\", \"sig\", \"theta\", \"theta.lim\", \"tes.alternative\", \"tes.alpha\". Key names keep R's dots.",
+  "behaviour_differences": [
+   "Dots in argument names become underscores (tes_alpha), but the same names inside the returned Dict keep their dots (\"tes.alpha\").",
+   "The progress bar is off by default (R: on).",
+   "Arguments subset, data and digits are not in the signature."
+  ],
+  "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), recorded report; gap: 5 vif reestimate=TRUE cases on rma.mv are not available and are NOT VERIFIED",
+  "where": "src/port/w4_bias.jl:744",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "anova.rma",
+  "native_name": "anova",
+  "r_signature": "anova(object, object2, btt, X, att, Z, rhs, adjust, digits, refit=FALSE, ...)",
+  "native_signature": "anova(x::Rma; btt, X, att, Z, rhs, adjust, digits, refit=false, fixed=false, L, abbrev=false, test, df); anova(object::Rma, object2::Rma; refit=false, df, test, digits, kwargs...)",
+  "argument_renames": [
+   [
+    "object",
+    "x (one model) / object (two models)"
+   ]
+  ],
+  "returns_difference": "Returns an AnovaWald object (Wald test) or an AnovaLRT object (comparison of two models), not an R list of class anova.rma. Missing test statistics are NaN or missing.",
+  "behaviour_differences": [
+   "One model and two models are two separate methods; the second model is the second positional argument.",
+   "Methods for rma.mh, rma.peto and rma.glmm models stop with a not-available error.",
+   "Two models of different kinds (location-scale versus ordinary) are refused."
+  ],
+  "match_with_R": "measured with gaps: group 'Result methods' (predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights): 1291 matched of 1295 R cases, recorded report; gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114)",
+  "where": "src/port/uni_methods.jl:728 (one model); src/port/uni_methods.jl:841 (two models)",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "confint.rma",
+  "native_name": "confint",
+  "r_signature": "confint(object, parm, level, fixed=FALSE, random=TRUE, type, digits, transf, targs, verbose=FALSE, control, ...) (methods for rma.uni, rma.mh, rma.peto, rma.glmm, rma.mv, rma.uni.selmodel, rma.ls)",
+  "native_signature": "confint(x::Rma; level, fixed=false, random=true, control, type, parm, transf, targs, xlim, digits, verbose=false, alpha, kwargs...)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "Returns a Confint object with a matrix for the fixed effects (estimate, lower, upper) and a matrix for tau^2, tau, I^2 and H^2.",
+  "behaviour_differences": [
+   "The argument parm is accepted but ignored, with a warning.",
+   "type=\"genq\" needs a model fitted with generalized Q weights, which is not available.",
+   "Search limits for the profile-likelihood interval are set with xlim; the limits may differ from R's in a few location-scale fits (see the match note).",
+   "For rma.glmm models it stops with a not-available error."
+  ],
+  "match_with_R": "measured with gaps: group 'Result methods' (predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights): 1291 matched of 1295 R cases, recorded report; gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114)",
+  "where": "src/port/uni_methods.jl:305",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "permutest",
+  "native_name": "permutest (rma.ls: permutest_ls)",
+  "r_signature": "permutest(x, ...); permutest.rma.uni(x, exact=FALSE, iter=1000, btt=x$btt, permci=FALSE, progbar=TRUE, digits, control, ...); permutest.rma.ls(x, exact=FALSE, iter=1000, btt=x$btt, att=x$att, progbar=TRUE, digits, control, ...)",
+  "native_signature": "permutest(x::RmaUni; exact=false, iter=1000, btt, permci=false, control, rng, seed, tol, fixed=false, progbar=false, digits, kwargs...); permutest_ls(x::RmaLs; exact=false, iter=1000, btt, att, control, seed, skip_beta, skip_alpha, permci, tol, fixed, progbar, digits)",
+  "argument_renames": [
+   [
+    "permutest.rma.ls",
+    "permutest_ls"
+   ],
+   [
+    "btt=x$btt",
+    "btt=nothing (default means all coefficients)"
+   ]
+  ],
+  "returns_difference": "permutest returns a PermutestRmaUni object; the location-scale method has its own function and return type.",
+  "behaviour_differences": [
+   "The location-scale model has a separate function name, permutest_ls, not a method of permutest.",
+   "Random draws use R's own generator (same seed, same shuffles), so seeded results can be compared.",
+   "Progress bars are not implemented.",
+   "Permutation intervals for location-scale models are not available (a warning is given)."
+  ],
+  "match_with_R": "measured with gaps: permutest (rma.uni): 50 matched of 50 R cases, recorded report; permutest_ls: 18 matched of 22 R cases, recorded report; gap: LSA6 x4: the rma.ls refits fail at different permutations; p-values differ by up to 14%",
+  "where": "src/port/permutest.jl:189; src/port/w4_permutest_ls.jl:56",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "robust",
+  "native_name": "robust",
+  "r_signature": "robust(x, cluster, ...); robust.rma.uni(x, cluster, adjust=TRUE, clubSandwich=FALSE, digits, ...); robust.rma.mv(x, cluster, adjust=TRUE, clubSandwich=FALSE, digits, ...)",
+  "native_signature": "robust(x::RmaUni, cluster=nothing; kw...); robust(x::RmaMv, cluster=nothing; kw...)",
+  "argument_renames": [],
+  "returns_difference": "For rma.uni models it returns a Dict{String,Any} with R's names (\"ci.lb\", \"QMdf\", ...), not a model object. For rma.mv models it returns an RmaMv object that carries the robust estimates, with the full result Dict in its robust field.",
+  "behaviour_differences": [
+   "The returned object differs by model type: a Dict for univariate models, a model object for multivariate ones.",
+   "adjust, clubSandwich and digits are passed as keywords; extra clubSandwich options (vcov, coef_test, conf_test, wald_test) are accepted.",
+   "cluster has one value per row of the original data.",
+   "One boundary case on a near-singular matrix errors in R but returns a result here (see the match note)."
+  ],
+  "match_with_R": "measured with gaps: group 'robust': 191 matched of 192 R cases (9 are R errors), recorded report; end-to-end suite 183 of 183 compared (re-run); gap: one case M_assmod/CS/vcov=CR3 is an R error on rcond 1.25e-16, native gets 2.9e-16 (a rounding tie on a singular matrix)",
+  "where": "src/port/robust.jl:116 (rma.uni); src/port/robust.jl:125 (rma.mv)",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "cumul",
+  "native_name": "cumul",
+  "r_signature": "cumul(x, ...); cumul.rma.uni/.rma.mh/.rma.peto(x, order, digits, transf, targs, collapse=FALSE, progbar=FALSE, ...)",
+  "native_signature": "cumul(x::Union{RmaUni,W4Mh}; order, digits, transf, targs, collapse=false, decreasing=false, na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "na.action (R, via model)",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "Returns a dictionary-like result with R's names (\"estimate\", \"se\", \"ci.lb\", \"ci.ub\", \"Q\", \"Qp\", \"I2\", \"H2\", \"tau2\", \"slab\", \"ids\", ...). Row ids are counted from 1. Missing values are NaN.",
+  "behaviour_differences": [
+   "Argument order is a vector of length k.all (all studies, including any with missing data), as in R.",
+   "Mantel-Haenszel and Peto models are reached through an internal wrapper class, not a public type.",
+   "progbar is not an argument; decreasing is an extra argument."
+  ],
+  "match_with_R": "measured with gaps: influence family (rma.uni, mh, peto, mv): 446 of 446 R cases (re-run), measured through an internal module; gap: rma.mv reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser)",
+  "where": "src/port/w4_influence.jl:293",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "fitted.rma",
+  "native_name": "fitted",
+  "r_signature": "fitted(object, ...)",
+  "native_signature": "fitted(x::RmaAny; na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "Returns a plain vector of fitted values; entries for studies with missing data are NaN, not NA, when na_action keeps them.",
+  "behaviour_differences": [
+   "Missing-value handling is chosen with na_action (\"na.omit\", \"na.exclude\", \"na.fail\"); \"na.fail\" raises an error when any value is missing."
+  ],
+  "match_with_R": "measured with gaps (group member, not itemised): group 'Result methods' (predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights): 1291 matched of 1295 R cases, recorded report; gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114)",
+  "where": "src/port/uni_methods.jl:1146",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "predict.rma",
+  "native_name": "predict",
+  "r_signature": "predict(object, newmods, intercept, tau2.levels, gamma2.levels, hetvar, prob, addx=FALSE, level, adjust=FALSE, digits, transf, targs, vcov=FALSE, ...); predict.rma.ls(object, newmods, intercept, addx, newscale, addz, prob, level, adjust, digits, transf, targs, vcov, ...)",
+  "native_signature": "predict(x::Rma; newmods, intercept, level, adjust=false, transf, targs, vcov=false, addx=false, newscale, addz=false, prob, digits, pi_type, predtype, newvi, na_action, verbose, kwargs...); predict(x::RmaMv; newmods, intercept, tau2_levels, level, adjust=false, pi_type=\"default\")",
+  "argument_renames": [
+   [
+    "tau2.levels",
+    "tau2_levels (rma.mv only)"
+   ],
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "Returns a named result with pred, se, ci_lb, ci_ub, pi_lb, pi_ub, cr_lb, cr_ub, slab and more (dots replaced by underscores). With vcov=true and no transf, returns (pred, vcov).",
+  "behaviour_differences": [
+   "For rma.mv models the arguments hetvar, prob, transf and gamma2.levels are not available, and pi_type options \"riley\" and \"t\" are not available.",
+   "Field names use underscores (ci_lb) where R uses dots (ci.lb).",
+   "Missing values appear as NaN."
+  ],
+  "match_with_R": "measured with gaps: group 'Result methods' (predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights): 1291 matched of 1295 R cases, recorded report; gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114)",
+  "where": "src/port/uni_methods.jl:92 (rma.uni, rma.ls); src/port/rma_mv.jl:1408 (rma.mv)",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "ranef",
+  "native_name": "ranef",
+  "r_signature": "ranef(object, level, digits, transf, targs, ...) (rma.uni); ranef(object, level, digits, transf, targs, verbose=FALSE, ...) (rma.mv)",
+  "native_signature": "ranef(x::Rma; level, transf, targs, digits, na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "Returns an RmaList with pred, se, pi_lb, pi_ub and slab (underscores replace R's dots). Values are 0 for fixed-effect models.",
+  "behaviour_differences": [
+   "Not available for models with user-supplied weights; an error is raised.",
+   "Not available for rma.glmm, rma.mh or rma.peto models.",
+   "Whether the rma.mv method (a list per random effect in R) matches R's layout is not confirmed from the code read."
+  ],
+  "match_with_R": "measured with gaps: group 'Result methods' (predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights): 1291 matched of 1295 R cases, recorded report; gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114)",
+  "where": "src/port/uni_methods.jl:1315",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "blup",
+  "native_name": "blup",
+  "r_signature": "blup(x, ...); blup.rma.uni(x, level, digits, transf, targs, ...)",
+  "native_signature": "blup(x::Rma; level, transf, targs, digits, na_action=\"na.omit\")",
+  "argument_renames": [],
+  "returns_difference": "Returns an RmaList with pred, se, pi_lb, pi_ub and slab. When transf is given, se is NaN.",
+  "behaviour_differences": [
+   "With a transformation, standard errors are not returned (NaN).",
+   "Not available for models with user-supplied weights, or for rma.glmm, rma.mh and rma.peto."
+  ],
+  "match_with_R": "measured with gaps: group 'Result methods' (predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights): 1291 matched of 1295 R cases, recorded report; gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114)",
+  "where": "src/port/uni_methods.jl:1308",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "fitstats",
+  "native_name": "fitstats (also logLik, deviance, AIC, BIC, nobs, df_residual)",
+  "r_signature": "fitstats(object, ..., REML); logLik(object, REML, ...); deviance(object, REML, ...); AIC(object, ..., k=2, correct=FALSE); BIC(object, ...); df.residual(object, ...); nobs(object, all=FALSE, ...)",
+  "native_signature": "fitstats(x::RmaAny, others...; REML); logLik(x; REML); deviance(x; REML); AIC(x, others...; k=2, correct=false); BIC(x, others...); df_residual(x); nobs(x; all=false)",
+  "argument_renames": [
+   [
+    "df.residual",
+    "df_residual"
+   ],
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "fitstats returns a FitStats matrix (rows logLik, deviance, AIC, BIC, AICc; one column per model). nobs(all=true) returns a named tuple. AIC and BIC with several models return a named tuple with df and the criterion.",
+  "behaviour_differences": [
+   "AIC accepts k but the function body does not use it, so k other than 2 has no effect; this differs from R, where k sets the penalty.",
+   "Several models are passed as extra positional arguments.",
+   "df.residual is spelt df_residual."
+  ],
+  "match_with_R": "measured with gaps: group 'Result methods' (predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights): 1291 matched of 1295 R cases, recorded report; gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114) (fitstats measured; logLik, deviance, nobs, df_residual, AIC, BIC are group members, not itemised)",
+  "where": "src/port/uni_methods.jl:1216 (fitstats); src/port/uni_methods.jl:1239 (logLik); src/port/uni_methods.jl:1240 (deviance); src/port/uni_methods.jl:1250 (AIC); src/port/uni_methods.jl:1255 (BIC); src/port/uni_methods.jl:1197 (df_residual); src/port/uni_methods.jl:1202 (nobs)",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "hettest",
+  "native_name": "hettest",
+  "r_signature": "hettest(x, vi, sei, subset, data, method=\"REML\", test=\"score\", boot=TRUE, progbar=TRUE, digits, control, ...); print.hettest(x, digits=x$digits, ...)",
+  "native_signature": "hettest(x; vi, sei, method=\"REML\", test=\"score\", boot=true, control, model, seed, mom=false, method_given=false, progbar=false)",
+  "argument_renames": [],
+  "returns_difference": "Returns a Dict{String,Any} with keys \"statistic\", \"df\", \"pval\", \"method\", \"test\", \"boot\", \"iter\", \"tau2i\" (and \"se.tau2i\", \"statistic.boot\" when applicable). \"test\" is a vector.",
+  "behaviour_differences": [
+   "The progress bar is off by default (R: on).",
+   "A seed can be passed for the bootstrap; arguments subset, data and digits are not in the signature."
+  ],
+  "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), recorded report; gap: 5 vif reestimate=TRUE cases on rma.mv are not available and are NOT VERIFIED",
+  "where": "src/port/w4_bias.jl:1095",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "simulate.rma",
+  "native_name": "simulate (rma.glmm error stub only)",
+  "r_signature": "simulate(object, nsim=1, seed=NULL, olim, ...)",
+  "native_signature": "simulate(x::RmaGlmm, args...; kwargs...) (raises an error); no method for other model classes found",
+  "argument_renames": [],
+  "returns_difference": "No native result: the only method found raises an error.",
+  "behaviour_differences": [
+   "No working simulate method for fitted models was found in the code read; the generic exists but only rma.glmm has a method, and it raises R's not-available message."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/port/w6_methods.jl:34",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "update.rma",
+  "native_name": "update (rma.glmm stub only)",
+  "r_signature": "update(object, formula., ..., evaluate=TRUE)",
+  "native_signature": "update(x::RmaGlmm, args...; kwargs...) (raises NotImplementedInPort); no method for other model classes found",
+  "argument_renames": [],
+  "returns_difference": "No native result: the one method found raises an error.",
+  "behaviour_differences": [
+   "R re-runs the stored call with changed arguments; the Julia model does not keep its call, so refit with the changed arguments instead."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/port/w6_methods.jl:56",
+  "status": "unconfirmed"
+ }
+]

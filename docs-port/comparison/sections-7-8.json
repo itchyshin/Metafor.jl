@@ -1,0 +1,1112 @@
+[
+ {
+  "r_name": "residuals.rma",
+  "native_name": "residuals",
+  "r_signature": "residuals(object, type=\"response\", ...)",
+  "native_signature": "residuals(x::Rma; type=\"response\", na_action=\"na.omit\")  (RmaAny = Rma)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a named numeric vector; Julia returns a plain Vector{Float64} with no names (labels are not attached). Missing values are NaN.",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "Type may be spelled in full or abbreviated as in R (response, rstandard, rstudent, pearson, cholesky).",
+   "Residuals for rma.glmm models are handled by a separate method that accepts only type=\"response\" and gives R's errors for the other types."
+  ],
+  "match_with_R": "measured with gaps: counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2).",
+  "where": "src/port/uni_methods.jl:1163; glmm method src/port/w6_methods.jl:95",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rstandard.rma.uni",
+  "native_name": "rstandard",
+  "r_signature": "rstandard(model, digits, type=\"marginal\", ...)",
+  "native_signature": "rstandard(x::RmaUni; type=\"marginal\", digits=nothing, na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a list (class list.rma) with elements resid, se, z (and slab, digits). Julia returns the same names as a results object whose fields are read as x.resid, x.se, x.z; missing values are NaN, not NA, and observations are numbered by position (a vector index starts at 1 in both R and Julia).",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "Marginal and conditional residuals are both supported, as in R. Conditional residuals raise an error for models with non-standard weights, as in R."
+  ],
+  "match_with_R": "measured with gaps: counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2).",
+  "where": "src/port/w4_influence.jl:424 (W4Influence method for RmaUni); older general method src/port/uni_methods.jl:1049",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rstandard.rma.mh",
+  "native_name": "rstandard",
+  "r_signature": "rstandard(model, digits, ...)",
+  "native_signature": "rstandard(x::W4Mh; digits=nothing, na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a list (class list.rma) with elements resid, se, z (and slab, digits). Julia returns the same names as a results object whose fields are read as x.resid, x.se, x.z; missing values are NaN, not NA, and observations are numbered by position (a vector index starts at 1 in both R and Julia).",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "Needs a model fitted with rma_mh_w4, because the ordinary fit does not keep the data that the refitting needs. A model from plain rma_mh is not accepted by the influence-module method."
+  ],
+  "match_with_R": "measured with gaps: group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser).",
+  "where": "src/port/w4_influence.jl:449",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rstandard.rma.peto",
+  "native_name": "rstandard",
+  "r_signature": "rstandard(model, digits, ...)",
+  "native_signature": "rstandard(x::W4Mh; digits=nothing, na_action=\"na.omit\")  (same type serves rma.mh and rma.peto)",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a list (class list.rma) with elements resid, se, z (and slab, digits). Julia returns the same names as a results object whose fields are read as x.resid, x.se, x.z; missing values are NaN, not NA, and observations are numbered by position (a vector index starts at 1 in both R and Julia).",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "Needs a model fitted with rma_peto_w4, because the ordinary fit does not keep the data that the refitting needs."
+  ],
+  "match_with_R": "measured with gaps: group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser).",
+  "where": "src/port/w4_influence.jl:449",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rstandard.rma.mv",
+  "native_name": "rstandard",
+  "r_signature": "rstandard(model, digits, cluster, ...)",
+  "native_signature": "rstandard(x::RmaMv; kw...) and rstandard(x::W4Mv; kw...)",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a list (class list.rma) with elements resid, se, z (and slab, digits). Julia returns the same names as a results object whose fields are read as x.resid, x.se, x.z; missing values are NaN, not NA, and observations are numbered by position (a vector index starts at 1 in both R and Julia).",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "Needs a model fitted with rma_mv_w4 for the refitting variants; the signature is passed on as keyword arguments, so which keywords (for example cluster) are accepted is set by the internal helper, not by this line."
+  ],
+  "match_with_R": "measured with gaps: group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser).",
+  "where": "src/port/w4_influence.jl:634-635",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "rstudent.rma.uni",
+  "native_name": "rstudent",
+  "r_signature": "rstudent(model, digits, progbar=FALSE, ...)",
+  "native_signature": "rstudent(x::RmaUni; digits=nothing, na_action=\"na.omit\")  (also rstudent(x::Rma; ...) for rma.ls)",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a list (class list.rma) with elements resid, se, z (and slab, digits). Julia returns the same names as a results object whose fields are read as x.resid, x.se, x.z; missing values are NaN, not NA, and observations are numbered by position (a vector index starts at 1 in both R and Julia).",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "The progress bar (progbar) and the parallel arguments (parallel, ncpus, cl) do not exist in Julia.",
+   "The result comes from the influence calculation, so a model with a single study (k = 1) stops with an error."
+  ],
+  "match_with_R": "measured with gaps: counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2).",
+  "where": "src/port/w4_influence.jl:558; older general method src/port/uni_methods.jl:1493",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rstudent.rma.mh",
+  "native_name": "rstudent",
+  "r_signature": "rstudent(model, digits, progbar=FALSE, ...)",
+  "native_signature": "rstudent(x::W4Mh; digits=nothing, na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a list (class list.rma) with elements resid, se, z (and slab, digits). Julia returns the same names as a results object whose fields are read as x.resid, x.se, x.z; missing values are NaN, not NA, and observations are numbered by position (a vector index starts at 1 in both R and Julia).",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "The progress bar (progbar) and the parallel arguments (parallel, ncpus, cl) do not exist in Julia.",
+   "Needs a model fitted with rma_mh_w4."
+  ],
+  "match_with_R": "measured with gaps: group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser).",
+  "where": "src/port/w4_influence.jl:562",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rstudent.rma.peto",
+  "native_name": "rstudent",
+  "r_signature": "rstudent(model, digits, progbar=FALSE, ...)",
+  "native_signature": "rstudent(x::W4Mh; digits=nothing, na_action=\"na.omit\")  (same type serves rma.mh and rma.peto)",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a list (class list.rma) with elements resid, se, z (and slab, digits). Julia returns the same names as a results object whose fields are read as x.resid, x.se, x.z; missing values are NaN, not NA, and observations are numbered by position (a vector index starts at 1 in both R and Julia).",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "The progress bar (progbar) and the parallel arguments (parallel, ncpus, cl) do not exist in Julia.",
+   "Needs a model fitted with rma_peto_w4."
+  ],
+  "match_with_R": "measured with gaps: group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser).",
+  "where": "src/port/w4_influence.jl:562",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rstudent.rma.mv",
+  "native_name": "rstudent",
+  "r_signature": "rstudent(model, digits, progbar=FALSE, cluster, reestimate=TRUE, parallel=\"no\", ncpus=1, cl, ...)",
+  "native_signature": "rstudent(x::W4Mv; cluster=nothing, reestimate=true, digits=nothing, na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a list (class list.rma) with elements resid, se, z (and slab, digits). Julia returns the same names as a results object whose fields are read as x.resid, x.se, x.z; missing values are NaN, not NA, and observations are numbered by position (a vector index starts at 1 in both R and Julia).",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "The progress bar (progbar) and the parallel arguments (parallel, ncpus, cl) do not exist in Julia.",
+   "Needs a model fitted with rma_mv_w4. The default re-estimation of the variance components follows R (reestimate=true)."
+  ],
+  "match_with_R": "measured with gaps: group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser).",
+  "where": "src/port/w4_influence.jl:666",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "influence.rma.uni",
+  "native_name": "influence",
+  "r_signature": "influence(model, digits, progbar=FALSE, ...)",
+  "native_signature": "influence(x::RmaUni; btt=nothing, digits=nothing, measure=\"all\", na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ],
+   [
+    "(none)",
+    "btt"
+   ],
+   [
+    "(none)",
+    "measure"
+   ]
+  ],
+  "returns_difference": "R returns a list of class infl.rma.uni with elements inf (a table), dfbs, ids, not.na, is.infl, tau2, QE, k, p, m. Julia returns a dictionary-like object with the same element names, readable as x.inf and so on; missing values are NaN. In the Julia docstring the table is keyed by rstudent, dffits, cook.d, cov.r, tau2.del, QE.del, hat, weight, inf and slab, and dotted names are reached with an underscore (x.cook_d).",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "Julia adds two keywords that R's signature does not show: btt (which coefficients to test) and measure (compute only one measure, for example \"cooks.distance\" or \"dfbetas\").",
+   "The progress bar argument does not exist. A model with a single study (k = 1) stops with an error."
+  ],
+  "match_with_R": "measured with gaps: counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2).",
+  "where": "src/port/w4_influence.jl:465; older method src/port/uni_methods.jl:1396",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "print.infl.rma.uni",
+  "native_name": null,
+  "r_signature": "print(x, digits=x$digits, infonly=FALSE, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Julia print method for the influence result was found. The result is a PropDict; its only text method (show) formats leave1out results, so other results are shown as an ordinary dictionary.",
+  "behaviour_differences": [
+   "Printing an influence result does not give R's formatted table with the influential-study markers; read the elements (x.inf, x.is_infl) directly."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/port/w4_influence.jl:62 (show for PropDict, leave1out only)",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "cooks.distance.rma.uni",
+  "native_name": "cooks_distance",
+  "r_signature": "cooks.distance(model, progbar=FALSE, ...)",
+  "native_signature": "cooks_distance(x::RmaUni; btt=nothing, na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a numeric vector (cooks.distance) or a data frame of DFBETAS, one row per study. Julia calls influence() with a single measure and returns that part: a vector for Cook's distance and a matrix-like table for DFBETAS. Missing values are NaN; the dot in the R name becomes an underscore (cooks_distance).",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "Progress bar and parallel arguments do not exist in Julia."
+  ],
+  "match_with_R": "measured with gaps: counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2).",
+  "where": "src/port/w4_influence.jl:559",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "dfbetas.rma.uni",
+  "native_name": "dfbetas",
+  "r_signature": "dfbetas(model, progbar=FALSE, ...)",
+  "native_signature": "dfbetas(x::RmaUni; na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a numeric vector (cooks.distance) or a data frame of DFBETAS, one row per study. Julia calls influence() with a single measure and returns that part: a vector for Cook's distance and a matrix-like table for DFBETAS. Missing values are NaN; the dot in the R name becomes an underscore (cooks_distance).",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "Progress bar and parallel arguments do not exist in Julia."
+  ],
+  "match_with_R": "measured with gaps: counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2).",
+  "where": "src/port/w4_influence.jl:560",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "cooks.distance.rma.mv",
+  "native_name": "cooks_distance",
+  "r_signature": "cooks.distance(model, progbar=FALSE, cluster, reestimate=TRUE, parallel=\"no\", ncpus=1, cl, ...)",
+  "native_signature": "cooks_distance(x::W4Mv; cluster=nothing, reestimate=true, btt=nothing, na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a numeric vector (cooks.distance) or a data frame of DFBETAS, one row per study. Julia calls influence() with a single measure and returns that part: a vector for Cook's distance and a matrix-like table for DFBETAS. Missing values are NaN; the dot in the R name becomes an underscore (cooks_distance).",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "Progress bar and parallel arguments do not exist in Julia.",
+   "Needs a model fitted with rma_mv_w4."
+  ],
+  "match_with_R": "measured with gaps: group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser).",
+  "where": "src/port/w4_influence.jl:717",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "dfbetas.rma.mv",
+  "native_name": "dfbetas",
+  "r_signature": "dfbetas(model, progbar=FALSE, cluster, reestimate=TRUE, parallel=\"no\", ncpus=1, cl, ...)",
+  "native_signature": "dfbetas(x::W4Mv; cluster=nothing, reestimate=true, na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a numeric vector (cooks.distance) or a data frame of DFBETAS, one row per study. Julia calls influence() with a single measure and returns that part: a vector for Cook's distance and a matrix-like table for DFBETAS. Missing values are NaN; the dot in the R name becomes an underscore (cooks_distance).",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "Progress bar and parallel arguments do not exist in Julia.",
+   "Needs a model fitted with rma_mv_w4."
+  ],
+  "match_with_R": "measured with gaps: group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser).",
+  "where": "src/port/w4_influence.jl:740",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "hatvalues.rma.uni",
+  "native_name": "hatvalues",
+  "r_signature": "hatvalues(model, type=\"diagonal\", ...)",
+  "native_signature": "hatvalues(x::RmaUni; type=\"diagonal\", na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a named vector (or the hat matrix for type=\"matrix\"); Julia returns a plain Vector{Float64} or Matrix without names. Missing values are NaN.",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA."
+  ],
+  "match_with_R": "measured with gaps: counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2).",
+  "where": "src/port/w4_influence.jl:390 (uses _hatvalues_u at line 392 onwards); older method src/port/uni_methods.jl:987",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "hatvalues.rma.mv",
+  "native_name": "hatvalues",
+  "r_signature": "hatvalues(model, type=\"diagonal\", ...)",
+  "native_signature": "hatvalues(x::RmaMv; kw...) and hatvalues(x::W4Mv; kw...)",
+  "argument_renames": [
+   [
+    "model",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a named vector (or matrix); Julia returns a plain vector or matrix without names. Missing values are NaN.",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "type and na_action are accepted as keywords (they are passed through the kw... argument)."
+  ],
+  "match_with_R": "measured with gaps: group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser).",
+  "where": "src/port/w4_influence.jl:391-392",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "weights.rma.uni",
+  "native_name": "weights",
+  "r_signature": "weights(object, type=\"diagonal\", ...)",
+  "native_signature": "weights(x::RmaUni; type=\"diagonal\", na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a named vector of weights in percent (or the weight matrix for type=\"matrix\"); Julia returns a plain vector or matrix without names. Missing values are NaN.",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA."
+  ],
+  "match_with_R": "measured with gaps: counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2).",
+  "where": "src/port/w4_influence.jl:406; older method src/port/uni_methods.jl:1027",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "weights.rma.mh",
+  "native_name": "weights",
+  "r_signature": "weights(object, type=\"diagonal\", ...)",
+  "native_signature": "weights(x::Rma; type=\"diagonal\", na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a named vector of weights in percent (or the weight matrix for type=\"matrix\"); Julia returns a plain vector or matrix without names. Missing values are NaN.",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA."
+  ],
+  "match_with_R": "measured with gaps: counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2).",
+  "where": "src/port/uni_methods.jl:1027 (docstring names weights.rma.mh and weights.rma.peto)",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "weights.rma.peto",
+  "native_name": "weights",
+  "r_signature": "weights(object, type=\"diagonal\", ...)",
+  "native_signature": "weights(x::Rma; type=\"diagonal\", na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ],
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a named vector of weights in percent (or the weight matrix for type=\"matrix\"); Julia returns a plain vector or matrix without names. Missing values are NaN.",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA."
+  ],
+  "match_with_R": "measured with gaps: counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2).",
+  "where": "src/port/uni_methods.jl:1027 (docstring names weights.rma.mh and weights.rma.peto)",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "weights.rma.glmm",
+  "native_name": "weights",
+  "r_signature": "weights(object, ...)",
+  "native_signature": "weights(x::RmaGlmm; kwargs...)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "Nothing is returned; the call raises an error.",
+  "behaviour_differences": [
+   "Julia raises the error \"Method not available for objects of class rma.glmm\" (a deliberate copy of R's behaviour for this class)."
+  ],
+  "match_with_R": "measured with gaps: group 'rma.glmm methods' (266 match, 18 last-digit differences, 33 errors reproduced, 324 intended R S3 errors, 36 not implemented). Group gap: Not implemented: update, labels and the emmprep class.",
+  "where": "src/port/w6_methods.jl:33",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "weights.rma.mv",
+  "native_name": "weights",
+  "r_signature": "weights(object, type=\"diagonal\", ...)",
+  "native_signature": null,
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "unknown",
+  "behaviour_differences": [
+   "No weights method written for the rma.mv type was found; whether weights(x::Rma) also accepts an rma_mv fit was not confirmed."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/port/uni_methods.jl:1027 (general method only)",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "leave1out",
+  "native_name": "leave1out",
+  "r_signature": "leave1out(x, ...)",
+  "native_signature": "leave1out (Julia generic function, methods listed under the three classes below)",
+  "argument_renames": [],
+  "returns_difference": "See the methods.",
+  "behaviour_differences": [
+   "In R this is the generic; in Julia it is one function with methods chosen by model type."
+  ],
+  "match_with_R": "measured with gaps: group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser).",
+  "where": "src/port/w4_influence.jl:240",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "leave1out.rma.uni",
+  "native_name": "leave1out",
+  "r_signature": "leave1out(x, cluster, digits, transf, targs, progbar=FALSE, ...)",
+  "native_signature": "leave1out(x::RmaUni; cluster=nothing, digits=nothing, transf=nothing, targs=nothing, na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a list of class list.rma with beta, se, zval, pval, ci.lb, ci.ub, Q, Qp, tau2, I2, H2 per left-out study. Julia returns a dictionary-like result with the same element names, readable as x.estimate etc.; missing values are NaN. It prints like R's print.list.rma.",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "The progress bar argument does not exist.",
+   "Only for models without moderators (an error otherwise); a single study (k = 1) stops with an error."
+  ],
+  "match_with_R": "measured with gaps: counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2).",
+  "where": "src/port/w4_influence.jl:240; older method src/port/uni_methods.jl:1333",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "leave1out.rma.mh",
+  "native_name": "leave1out",
+  "r_signature": "leave1out(x, cluster, digits, transf, targs, progbar=FALSE, ...)",
+  "native_signature": "leave1out(x::W4Mh; ...)  (same keywords)",
+  "argument_renames": [
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a list of class list.rma with beta, se, zval, pval, ci.lb, ci.ub, Q, Qp, tau2, I2, H2 per left-out study. Julia returns a dictionary-like result with the same element names, readable as x.estimate etc.; missing values are NaN. It prints like R's print.list.rma.",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "The progress bar argument does not exist.",
+   "Needs a model fitted with rma_mh_w4."
+  ],
+  "match_with_R": "measured with gaps: group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser).",
+  "where": "src/port/w4_influence.jl:241",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "leave1out.rma.peto",
+  "native_name": "leave1out",
+  "r_signature": "leave1out(x, cluster, digits, transf, targs, progbar=FALSE, ...)",
+  "native_signature": "leave1out(x::W4Mh; ...)  (same keywords; the type serves rma.mh and rma.peto)",
+  "argument_renames": [
+   [
+    "(options(na.action))",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a list of class list.rma with beta, se, zval, pval, ci.lb, ci.ub, Q, Qp, tau2, I2, H2 per left-out study. Julia returns a dictionary-like result with the same element names, readable as x.estimate etc.; missing values are NaN. It prints like R's print.list.rma.",
+  "behaviour_differences": [
+   "The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default \"na.omit\"). Missing results are shown as NaN, not NA.",
+   "The progress bar argument does not exist.",
+   "Needs a model fitted with rma_peto_w4."
+  ],
+  "match_with_R": "measured with gaps: group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser).",
+  "where": "src/port/w4_influence.jl:241",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "vif",
+  "native_name": "vif",
+  "r_signature": "vif(x, ...)",
+  "native_signature": "vif(x; btt=nothing, att=nothing, table=false, reestimate=false, sim=false, fixed=false, intercept=false, digits=nothing)",
+  "argument_renames": [
+   [
+    "x",
+    "x"
+   ]
+  ],
+  "returns_difference": "See vif.rma.",
+  "behaviour_differences": [
+   "R's vif is the generic and vif.rma the method; Julia has one function for the generic call."
+  ],
+  "match_with_R": "measured with gaps: group 'Publication bias and related tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif' (597 of 603 R cases matched, 51 of the 603 are R errors). Group gap: 5 vif reestimate=TRUE cases on rma.mv are not implemented in Julia and are NOT VERIFIED.",
+  "where": "src/port/w4_bias.jl:1375",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "vif.rma",
+  "native_name": "vif",
+  "r_signature": "vif(x, btt, att, table=FALSE, reestimate=FALSE, sim=FALSE, progbar=TRUE, seed=NULL, parallel=\"no\", ncpus=1, cl, digits, ...)",
+  "native_signature": "vif(x; btt=nothing, att=nothing, table=false, reestimate=false, sim=false, fixed=false, intercept=false, digits=nothing)",
+  "argument_renames": [
+   [
+    "TRUE/FALSE",
+    "true/false"
+   ]
+  ],
+  "returns_difference": "R returns an object of class vif.rma (a list with vif, and a table when table=TRUE). Julia returns a list of dictionaries, one per coefficient group, with the VIF and a spec string; a vif.rma class and its print method were not found.",
+  "behaviour_differences": [
+   "Julia adds two keywords that R's signature does not show: fixed and intercept.",
+   "The progress bar, seed and parallel arguments (progbar, seed, parallel, ncpus, cl) do not exist in Julia.",
+   "reestimate=true for rma.mv models is not implemented in Julia for some cases (5 oracle cases are NOT VERIFIED).",
+   "For rma.glmm fits a separate method accepts only the default call (no btt, table or extra keywords) and returns a dictionary with vifs and names."
+  ],
+  "match_with_R": "measured with gaps: group 'Publication bias and related tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif' (597 of 603 R cases matched, 51 of the 603 are R errors). Group gap: 5 vif reestimate=TRUE cases on rma.mv are not implemented in Julia and are NOT VERIFIED.",
+  "where": "src/port/w4_bias.jl:1375; glmm method src/port/w6_methods.jl:79",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "print.vif.rma",
+  "native_name": null,
+  "r_signature": "print(x, digits=x$digits, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No print method for the vif result was found.",
+  "behaviour_differences": [
+   "The result is not formatted as R does; read the returned entries directly."
+  ],
+  "match_with_R": "not verified",
+  "where": "(not found)",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "print.rma.uni",
+  "native_name": "show",
+  "r_signature": "print(x, digits, showfit=FALSE, signif.stars=getOption(\"show.signif.stars\"), signif.legend=signif.stars, ...)",
+  "native_signature": "show(io::IO, ::MIME\"text/plain\", x::RmaUni)  and  rtext(x; digits=nothing, showfit=false, signif_stars=true, signif_legend=nothing, num=false)",
+  "argument_renames": [
+   [
+    "signif.stars",
+    "signif_stars"
+   ],
+   [
+    "signif.legend",
+    "signif_legend"
+   ],
+   [
+    "print(x)",
+    "show(x) / rtext(x)"
+   ]
+  ],
+  "returns_difference": "R prints and returns the object invisibly. Julia's show prints the text; rtext returns it as a String.",
+  "behaviour_differences": [
+   "R calls print(x) at the console. In Julia, showing the object (typing its name, or display(x)) gives the text; rtext(x) returns the same text as a String.",
+   "The console show method takes no digits or showfit options; use rtext(x; digits=..., showfit=true) to set them. Julia's plain one-line show (inside containers) is a short summary, not R's text.",
+   "Julia also prints rma.ls fits through the same route."
+  ],
+  "match_with_R": "measured with gaps: group 'print and summary texts' (517 of 520 R cases matched; 478 exact, 39 location-scale within 5e-3). Group gap: 3 confint ls_REML texts do not match.",
+  "where": "src/port/print_s5.jl:257; rtext at src/port/w2_print.jl:268",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "print.rma.mh",
+  "native_name": "rtext",
+  "r_signature": "print(x, digits, showfit=FALSE, ...)",
+  "native_signature": "rtext(x; digits=nothing, showfit=false, signif_stars=true, signif_legend=nothing, num=false)",
+  "argument_renames": [
+   [
+    "print(x)",
+    "rtext(x)"
+   ]
+  ],
+  "returns_difference": "R prints; Julia returns the printed text as a String.",
+  "behaviour_differences": [
+   "Equal-effects model text for rma.mh.",
+   "Only rtext was found for this class; a plain show of an RmaMh/RmaPeto fit was not confirmed to print R's text."
+  ],
+  "match_with_R": "measured with gaps: group 'print and summary texts' (517 of 520 R cases matched; 478 exact, 39 location-scale within 5e-3). Group gap: 3 confint ls_REML texts do not match.",
+  "where": "src/port/w2_print.jl:268 (calls _print_mhp, line 176)",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "print.rma.peto",
+  "native_name": "rtext",
+  "r_signature": "print(x, digits, showfit=FALSE, ...)",
+  "native_signature": "rtext(x; digits=nothing, showfit=false, signif_stars=true, signif_legend=nothing, num=false)",
+  "argument_renames": [
+   [
+    "print(x)",
+    "rtext(x)"
+   ]
+  ],
+  "returns_difference": "R prints; Julia returns the printed text as a String.",
+  "behaviour_differences": [
+   "Equal-effects model text for rma.peto.",
+   "Only rtext was found for this class; a plain show of an RmaMh/RmaPeto fit was not confirmed to print R's text."
+  ],
+  "match_with_R": "measured with gaps: group 'print and summary texts' (517 of 520 R cases matched; 478 exact, 39 location-scale within 5e-3). Group gap: 3 confint ls_REML texts do not match.",
+  "where": "src/port/w2_print.jl:268 (calls _print_mhp, line 176)",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "print.rma.glmm",
+  "native_name": "print_rma_glmm",
+  "r_signature": "print(x, digits, showfit=FALSE, signif.stars=getOption(\"show.signif.stars\"), signif.legend=signif.stars, ...)",
+  "native_signature": "print_rma_glmm(io::IO, x::RmaGlmm; digits=nothing, showfit::Bool=false, signif_stars::Bool=true, signif_legend::Bool=signif_stars, num=false)",
+  "argument_renames": [
+   [
+    "signif.stars",
+    "signif_stars"
+   ],
+   [
+    "signif.legend",
+    "signif_legend"
+   ],
+   [
+    "(implicit stdout)",
+    "io"
+   ]
+  ],
+  "returns_difference": "Prints to the given IO, returns nothing.",
+  "behaviour_differences": [
+   "The first argument is the output stream. Showing the object at the console calls it (show text/plain). Text is claimed to match R character for character, without colour styling."
+  ],
+  "match_with_R": "measured with gaps: group 'rma.glmm methods' (266 match, 18 last-digit differences, 33 errors reproduced, 324 intended R S3 errors, 36 not implemented). Group gap: Not implemented: update, labels and the emmprep class.",
+  "where": "src/port/w6_methods.jl:115",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "print.rma.mv",
+  "native_name": null,
+  "r_signature": "print(x, digits, showfit=FALSE, signif.stars=getOption(\"show.signif.stars\"), signif.legend=signif.stars, ...)",
+  "native_signature": "Base.show(io::IO, x::RmaMv)",
+  "argument_renames": [],
+  "returns_difference": "Julia's show for an rma_mv fit prints one short line (method, k, p, sigma2, tau2, rho, beta rounded to 4 decimals), not R's multi-section text.",
+  "behaviour_differences": [
+   "No version of R's full print for rma.mv models was found, so printed output will not look like R's."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/port/rma_mv.jl:127",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "summary.rma",
+  "native_name": "summary",
+  "r_signature": "summary(object, digits, ...)",
+  "native_signature": "Base.summary(x::RmaUni)  and  Base.summary(x::RmaLs/RmaMh/RmaPeto); Base.summary(x::RmaGlmm)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "R returns an object of class summary.rma with the full fit. Julia returns a wrapper (SummaryRma, SummaryRmaX or SummaryGlmm) that forwards field access to the fit and prints with fit statistics.",
+  "behaviour_differences": [
+   "The wrapper reads every field of the original fit; only the text shown differs (it adds the fit statistics block)."
+  ],
+  "match_with_R": "measured with gaps: group 'print and summary texts' (517 of 520 R cases matched; 478 exact, 39 location-scale within 5e-3). Group gap: 3 confint ls_REML texts do not match.",
+  "where": "src/port/print_s5.jl:268; src/port/w2_print.jl:254-256; src/port/w6_methods.jl:224",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "print.summary.rma",
+  "native_name": "show",
+  "r_signature": "print(x, digits, showfit=TRUE, signif.stars=getOption(\"show.signif.stars\"), signif.legend=signif.stars, ...)",
+  "native_signature": "show(io::IO, ::MIME\"text/plain\", s::SummaryRma)  and  SummaryRmaX, SummaryGlmm; rtext(x; digits=nothing, showfit=false, signif_stars=true, signif_legend=nothing, num=false)",
+  "argument_renames": [
+   [
+    "signif.stars",
+    "signif_stars"
+   ],
+   [
+    "signif.legend",
+    "signif_legend"
+   ]
+  ],
+  "returns_difference": "Prints the text; rtext(summary(x)) returns it as a String.",
+  "behaviour_differences": [
+   "R calls print(x) at the console. In Julia, showing the object (typing its name, or display(x)) gives the text; rtext(x) returns the same text as a String.",
+   "The fit statistics block is on by default, as in R.",
+   "The renamed arguments signif_stars and signif_legend (and digits, showfit) are arguments of rtext, not of the show methods, which print with fixed settings."
+  ],
+  "match_with_R": "measured with gaps: group 'print and summary texts' (517 of 520 R cases matched; 478 exact, 39 location-scale within 5e-3). Group gap: 3 confint ls_REML texts do not match.",
+  "where": "src/port/print_s5.jl:271; src/port/w2_print.jl:259; src/port/w6_methods.jl:232",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "print.escalc",
+  "native_name": "print_escalc",
+  "r_signature": "print(x, digits=attr(x,\"digits\"), ...)",
+  "native_signature": "print_escalc(io::IO, x0::Union{EscalcFrame,Escalc}; digits=nothing, row_names::Bool=true, right::Bool=true, ...)",
+  "argument_renames": [
+   [
+    "(implicit stdout)",
+    "io"
+   ],
+   [
+    "(none)",
+    "row_names"
+   ],
+   [
+    "(none)",
+    "right"
+   ]
+  ],
+  "returns_difference": "Prints to the given IO; show(io, x) calls it.",
+  "behaviour_differences": [
+   "R's print.data.frame options row.names and right appear as row_names and right in Julia.",
+   "The digits default comes from the object when digits is nothing."
+  ],
+  "match_with_R": "measured with gaps: group 'escalc methods' (296 pass, 0 fail, plus 1 broken test; lead's re-run, MORNING section 3 row 'escalc methods').",
+  "where": "src/port/escalc_methods.jl:1176; show at 1348-1349",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "summary.escalc",
+  "native_name": "summary",
+  "r_signature": "summary(object, out.names=c(\"sei\",\"zi\",\"pval\",\"ci.lb\",\"ci.ub\"), var.names, H0=0, append=TRUE, replace=TRUE, level=95, olim, digits, transf, ...)",
+  "native_signature": "Base.summary(object::Union{EscalcFrame,Escalc}; out_names=[\"sei\",\"zi\",\"pval\",\"ci.lb\",\"ci.ub\"], ...)",
+  "argument_renames": [
+   [
+    "out.names",
+    "out_names"
+   ],
+   [
+    "object",
+    "object"
+   ]
+  ],
+  "returns_difference": "R returns an escalc data frame with extra columns; Julia returns an escalc object (frame or wrapped Escalc) with the same columns.",
+  "behaviour_differences": [
+   "Argument names with dots become underscores (out_names, var_names, and so on); the rest of the keyword list was not read in full."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/port/escalc_methods.jl:663; Escalc wrapper at line 1345",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "format.escalc",
+  "native_name": null,
+  "r_signature": "format(x, ...)  [signature not in the pinned Rd text; unconfirmed]",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "unknown",
+  "behaviour_differences": [
+   "No Julia counterpart is listed (in_jl is false in the shared name map)."
+  ],
+  "match_with_R": "not verified",
+  "where": "(not found)",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "print.anova.rma",
+  "native_name": "show",
+  "r_signature": "print(x, digits=x$digits, ...)",
+  "native_signature": "show(io::IO, ::MIME\"text/plain\", x::AnovaWald; digits=nothing)  (also AnovaLRT via rtext)",
+  "argument_renames": [
+   [
+    "print(x)",
+    "show(x) / rtext(x)"
+   ]
+  ],
+  "returns_difference": "Prints the text; rtext(x) returns it as a String.",
+  "behaviour_differences": [
+   "R calls print(x) at the console. In Julia, showing the object (typing its name, or display(x)) gives the text; rtext(x) returns the same text as a String."
+  ],
+  "match_with_R": "not verified: the recorded group 'Result methods' counts the computed results, and the recorded 'print and summary texts' group does not name this print method, so no comparison of its printed text is recorded.",
+  "where": "src/port/print_s5.jl:396; src/port/w2_print.jl:400 (_print_anova2)",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "print.list.anova.rma",
+  "native_name": null,
+  "r_signature": "print(x, digits=x[[1]]$digits, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No separate method found.",
+  "behaviour_differences": [
+   "A list of several anova results was not found to have its own print method."
+  ],
+  "match_with_R": "not verified",
+  "where": "(not found)",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "print.confint.rma",
+  "native_name": "show",
+  "r_signature": "print(x, digits=x$digits, ...)",
+  "native_signature": "show(io::IO, ::MIME\"text/plain\", x::Confint; digits=nothing)",
+  "argument_renames": [
+   [
+    "print(x)",
+    "show(x) / rtext(x)"
+   ]
+  ],
+  "returns_difference": "Prints the text; rtext(x) returns it as a String.",
+  "behaviour_differences": [
+   "R calls print(x) at the console. In Julia, showing the object (typing its name, or display(x)) gives the text; rtext(x) returns the same text as a String."
+  ],
+  "match_with_R": "not verified: the recorded group 'Result methods' counts the computed results, and the recorded 'print and summary texts' group does not name this print method, so no comparison of its printed text is recorded.",
+  "where": "src/port/print_s5.jl:378; src/port/w2_print.jl:458 (_print_confint2)",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "print.list.confint.rma",
+  "native_name": "rtext",
+  "r_signature": "print(x, digits=x$digits, ...)",
+  "native_signature": "rtext(x::RmaList with class list.confint.rma)",
+  "argument_renames": [],
+  "returns_difference": "Text returned as a String by rtext; whether a console show method exists for this list type was not confirmed.",
+  "behaviour_differences": [
+   "R calls print(x) at the console. In Julia, showing the object (typing its name, or display(x)) gives the text; rtext(x) returns the same text as a String."
+  ],
+  "match_with_R": "measured with gaps: counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2).",
+  "where": "src/port/w2_print.jl:490-501",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "print.list.rma",
+  "native_name": "show",
+  "r_signature": "print(x, digits=x$digits, ...)",
+  "native_signature": "show(io::IO, ::MIME\"text/plain\", x::ListRma; digits=nothing)  and  rtext for RmaList / PredictRma / Leave1outRma",
+  "argument_renames": [
+   [
+    "print(x)",
+    "show(x) / rtext(x)"
+   ]
+  ],
+  "returns_difference": "Prints the text; rtext returns it as a String. A leave1out result prints through the same route.",
+  "behaviour_differences": [
+   "R calls print(x) at the console. In Julia, showing the object (typing its name, or display(x)) gives the text; rtext(x) returns the same text as a String."
+  ],
+  "match_with_R": "not verified: the recorded group 'Result methods' counts the computed results, and the recorded 'print and summary texts' group does not name this print method, so no comparison of its printed text is recorded.",
+  "where": "src/port/print_s5.jl:333; src/port/w2_print.jl:343 (_print_listrma)",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "print.permutest.rma.uni",
+  "native_name": "show",
+  "r_signature": "print(x, digits=x$digits, signif.stars=getOption(\"show.signif.stars\"), signif.legend=signif.stars, ...)",
+  "native_signature": "Base.show(io::IO, x::PermutestRmaUni)",
+  "argument_renames": [],
+  "returns_difference": "Julia prints one short line (exact or random, iterations, p-values, QMp), not R's coefficient table.",
+  "behaviour_differences": [
+   "The text will not look like R's printout; the numbers are in the object's fields."
+  ],
+  "match_with_R": "not verified (the permutest numbers are measured: 50 of 50 R cases matched; the print text is not compared)",
+  "where": "src/port/permutest.jl:56",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "print.fsn",
+  "native_name": null,
+  "r_signature": "print(x, digits=x$digits, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Julia print method was found for the result of fsn(); the result is a dictionary-like object printed as an ordinary dictionary.",
+  "behaviour_differences": [
+   "The R-formatted text (rounded values and labels) is not reproduced; read the returned entries directly."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/port/w4_bias.jl (no show or print method in the file)",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "print.gosh.rma",
+  "native_name": null,
+  "r_signature": "print(x, digits=x$digits, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Julia print method was found for the result of gosh(); the result is a dictionary-like object printed as an ordinary dictionary.",
+  "behaviour_differences": [
+   "The R-formatted text (rounded values and labels) is not reproduced; read the returned entries directly."
+  ],
+  "match_with_R": "not verified",
+  "where": "(no gosh function found in src/port)",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "print.hettest",
+  "native_name": null,
+  "r_signature": "print(x, digits=x$digits, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Julia print method was found for the result of hettest(); the result is a dictionary-like object printed as an ordinary dictionary.",
+  "behaviour_differences": [
+   "The R-formatted text (rounded values and labels) is not reproduced; read the returned entries directly."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/port/w4_bias.jl (no show or print method in the file)",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "print.hc.rma.uni",
+  "native_name": null,
+  "r_signature": "print(x, digits=x$digits, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Julia print method was found for the result of hc(); the result is a dictionary-like object printed as an ordinary dictionary.",
+  "behaviour_differences": [
+   "The R-formatted text (rounded values and labels) is not reproduced; read the returned entries directly."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/port/w4_bias.jl (no show or print method in the file)",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "print.ranktest",
+  "native_name": null,
+  "r_signature": "print(x, digits=x$digits, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Julia print method was found for the result of ranktest(); the result is a dictionary-like object printed as an ordinary dictionary.",
+  "behaviour_differences": [
+   "The R-formatted text (rounded values and labels) is not reproduced; read the returned entries directly."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/port/w4_bias.jl (no show or print method in the file)",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "print.regtest",
+  "native_name": null,
+  "r_signature": "print(x, digits=x$digits, ret.fit=x$ret.fit, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No Julia print method was found for the result of regtest(); the result is a dictionary-like object printed as an ordinary dictionary.",
+  "behaviour_differences": [
+   "The R-formatted text (rounded values and labels) is not reproduced; read the returned entries directly."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/port/w4_bias.jl (no show or print method in the file)",
+  "status": "unconfirmed"
+ },
+ {
+  "r_name": "print.matreg",
+  "native_name": null,
+  "r_signature": "print(x, digits, signif.stars=getOption(\"show.signif.stars\"), signif.legend=signif.stars, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "Not available: matreg() returns a Matreg object without these text methods.",
+  "behaviour_differences": [
+   "The source file says text printing, summary, confint and predict are not implemented for matreg objects."
+  ],
+  "match_with_R": "not verified (matreg fits: 23 of 23 R cases matched at 1e-10; print, summary, confint and predict for matreg objects are not implemented)",
+  "where": "src/port/w5_matreg.jl:7 (comment) and struct Matreg at line 19",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "summary.matreg",
+  "native_name": null,
+  "r_signature": "summary(object, digits, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "Not available: matreg() returns a Matreg object without these text methods.",
+  "behaviour_differences": [
+   "The source file says text printing, summary, confint and predict are not implemented for matreg objects."
+  ],
+  "match_with_R": "not verified (matreg fits: 23 of 23 R cases matched at 1e-10; print, summary, confint and predict for matreg objects are not implemented)",
+  "where": "src/port/w5_matreg.jl:7 (comment) and struct Matreg at line 19",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "print.summary.matreg",
+  "native_name": null,
+  "r_signature": "print(x, digits, signif.stars=getOption(\"show.signif.stars\"), signif.legend=signif.stars, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "Not available: matreg() returns a Matreg object without these text methods.",
+  "behaviour_differences": [
+   "The source file says text printing, summary, confint and predict are not implemented for matreg objects."
+  ],
+  "match_with_R": "not verified (matreg fits: 23 of 23 R cases matched at 1e-10; print, summary, confint and predict for matreg objects are not implemented)",
+  "where": "src/port/w5_matreg.jl:7 (comment) and struct Matreg at line 19",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "print.deltamethod",
+  "native_name": null,
+  "r_signature": "print(x, digits, signif.stars=getOption(\"show.signif.stars\"), signif.legend=signif.stars, ...)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "No deltamethod function or print method found in the source tree (w6_util.jl mentions deltamethod only in a header comment).",
+  "behaviour_differences": [
+   "Not available in Julia as far as found."
+  ],
+  "match_with_R": "not verified",
+  "where": "src/port/w6_util.jl:7 (comment only)",
+  "status": "unconfirmed"
+ }
+]

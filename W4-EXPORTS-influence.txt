@@ -1,0 +1,24 @@
+# api-contract name | python callable (metafor_port.w4_influence) | julia callable (MetaforPort.W4Influence) | file
+leave1out.rma.uni | leave1out | W4Influence.leave1out(::RmaUni) | w4_influence.py / w4_influence.jl
+leave1out.rma.mh | leave1out (fit with rma_mh_w4) | W4Influence.leave1out(::W4Mh) | w4_influence.py / w4_influence.jl
+leave1out.rma.peto | leave1out (fit with rma_peto_w4) | W4Influence.leave1out(::W4Mh) | w4_influence.py / w4_influence.jl
+cumul.rma.uni | cumul | W4Influence.cumul(::RmaUni) | w4_influence.py / w4_influence.jl
+cumul.rma.mh | cumul (fit with rma_mh_w4) | W4Influence.cumul(::W4Mh) | w4_influence.py / w4_influence.jl
+cumul.rma.peto | cumul (fit with rma_peto_w4) | W4Influence.cumul(::W4Mh) | w4_influence.py / w4_influence.jl
+hatvalues.rma.uni | hatvalues | W4Influence.hatvalues(::RmaUni) | w4_influence.py / w4_influence.jl
+hatvalues.rma.mv | hatvalues | W4Influence.hatvalues(::Union{RmaMv,W4Mv}) | w4_influence.py / w4_influence.jl
+weights.rma.uni | weights | W4Influence.weights(::RmaUni) | w4_influence.py / w4_influence.jl
+rstandard.rma.uni | rstandard | W4Influence.rstandard(::RmaUni) | w4_influence.py / w4_influence.jl
+rstandard.rma.mh | rstandard | W4Influence.rstandard(::W4Mh) | w4_influence.py / w4_influence.jl
+rstandard.rma.peto | rstandard | W4Influence.rstandard(::W4Mh) | w4_influence.py / w4_influence.jl
+rstandard.rma.mv | rstandard | W4Influence.rstandard(::Union{RmaMv,W4Mv}) | w4_influence.py / w4_influence.jl
+rstudent.rma.uni | rstudent | W4Influence.rstudent(::RmaUni) | w4_influence.py / w4_influence.jl
+rstudent.rma.mh | rstudent | W4Influence.rstudent(::W4Mh) | w4_influence.py / w4_influence.jl
+rstudent.rma.peto | rstudent | W4Influence.rstudent(::W4Mh) | w4_influence.py / w4_influence.jl
+rstudent.rma.mv | rstudent | W4Influence.rstudent(::W4Mv) | w4_influence.py / w4_influence.jl
+influence.rma.uni | influence | W4Influence.influence(::RmaUni) | w4_influence.py / w4_influence.jl
+cooks.distance.rma.uni | cooks_distance | W4Influence.cooks_distance(::RmaUni) | w4_influence.py / w4_influence.jl
+cooks.distance.rma.mv | cooks_distance | W4Influence.cooks_distance(::W4Mv) | w4_influence.py / w4_influence.jl
+dfbetas.rma.uni | dfbetas | W4Influence.dfbetas(::RmaUni) | w4_influence.py / w4_influence.jl
+dfbetas.rma.mv | dfbetas | W4Influence.dfbetas(::W4Mv) | w4_influence.py / w4_influence.jl
+(helper) | rma_mh_w4, rma_peto_w4 | W4Influence.rma_mh_w4, rma_peto_w4, rma_mv_w4, W4Mh, W4Mv | w4_influence.py / w4_influence.jl

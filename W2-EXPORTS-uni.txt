@@ -1,0 +1,26 @@
+# W2 (lane m2, Julia) new public names; MetaforPort.jl must export them (the lead merges). Callables live in src/port/*.jl, module MetaforPort.
+# name | kind | defined in | note
+coef | function | uni_methods.jl | rma_uni / rma_mh / rma_peto
+vcov | function | uni_methods.jl | R's vcov.rma, type = "fixed" | "obs" | "fitted" | "resid"
+fitted | function | uni_methods.jl |
+residuals | function | uni_methods.jl | type = "response" | "rstandard" | "pearson"
+nobs | function | uni_methods.jl |
+df_residual | function | uni_methods.jl | R's df.residual
+deviance | function | uni_methods.jl |
+AIC | function | uni_methods.jl |
+BIC | function | uni_methods.jl |
+dfbetas | function | uni_methods.jl | also defined by W4Influence (see note below)
+RmaList | struct | uni_methods.jl | named list container (blup, ranef, rstandard, influence, predict with vcov, list.confint.rma)
+PredictRma | struct (pilot, print_s5.jl) | print_s5.jl | extra fields through appended getproperty (W3 regplot depends on it)
+Leave1outRma | struct (pilot, print_s5.jl) | print_s5.jl | extra fields through appended getproperty
+SummaryRmaX | struct | w2_print.jl | summary() of rma.ls / rma.mh / rma.peto
+rtext | function | w2_print.jl | the text R prints for a fit, summary or result object
+NotImplementedInPort | exists | optim_s2.jl | already exported
+
+# names already exported but now with W2 methods or more arguments
+rma_uni, rma, rma_mh, rma_peto, predict, confint, anova, fitstats, logLik, leave1out, blup, ranef, rstandard, rstudent, hatvalues,
+cooks_distance, influence, weights, Confint, AnovaWald, AnovaLRT
+
+# NOTE for the lead: src/port/w4_influence.jl (W4Influence) defines leave1out, hatvalues, weights, rstandard, rstudent, influence,
+# cooks_distance, dfbetas for the same fit types and exports them; uni_methods.jl (W2) defines them too. Both lanes are tested against R;
+# the two modules must not both be `using`-ed unqualified.
