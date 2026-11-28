@@ -23,6 +23,9 @@ struct CmelStudy
     lo::Int           # support: lo:hi
     hi::Int
     lw0::Vector{Float64}   # log C(m1, x) + log C(m2, n - x) over the support
+    # typed inner constructor: replaces the default untyped one, which would share its
+    # signature with CmelStudy(ai, bi, ci, di) below (method overwriting breaks precompilation)
+    CmelStudy(a::Int, lo::Int, hi::Int, lw0::Vector{Float64}) = new(a, lo, hi, lw0)
 end
 
 function CmelStudy(ai, bi, ci, di)
