@@ -26,3 +26,10 @@ Default is rtol 1e-6, atol 1e-8. Each override sits next to its measured gap (ov
 
 ## NOT covered
 optbeta, vccon, subset, phylogenetic structures, dist="gcd", sparse as a real sparse algorithm (accepted, dense used), print/summary text comparison (not done).
+
+## Gap closure round (2026-11-28)
+- sp-SPGAU: closed. R stops at a genuine local mode (rho 0.1323, ll 0.564276); the higher mode (rho 0.675, ll 0.624824) is not reached by nlminb. The spatial restart from other ranges now runs only when the first fit sits on the flat plateau (objective unchanged when the range shrinks by e^-5). Reproduces R for sp-SPGAU, SPEXP, SPEXP-2groups. Heuristic, not R's path.
+- sp-SPLIN: R fails (nlminb convergence = 1) at a kink; the port raises the same kind of error (matches by error).
+- two-UN-HCS: not closable. phi = -0.545 is below the positive-definite bound (-0.5) of a 3-level CS correlation; M is nearly singular (cond 2.2e9), R's point is not stationary, and the likelihood is unbounded toward singular M. Fixed-component QM differs by 3.6e-7: in 200-bit arithmetic on the same M the port is within 1.6e-8 of exact and R within 3.5e-7, so R's QM is the less accurate. The full fit raises a convergence error.
+- time-CS: no gap in either language.
+- Name collision found and fixed: selmodel.jl (another lane) defines `_optim_nm`, which silently replaced rma_mv's Nelder-Mead and broke kon-opt-optim-Nelder-Mead and sp-SPLIN-NM. rma_mv's copy is now `_mv_optim_nm` (optim_mv.jl). Other lanes should keep helper names unique inside the module.

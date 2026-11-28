@@ -103,7 +103,7 @@ function _optimize_mv(f, x0::Vector{Float64}; gtol=1e-9, maxiter=500)
         end
     end
     if length(x0) <= 8
-        xn, fn, _ = _optim_nm(f, x0; reltol=1e-12, maxit=4000)
+        xn, fn, _ = _mv_optim_nm(f, x0; reltol=1e-12, maxit=4000)
         xn = _bfgs_tr(f, g, xn; gtol=gtol, maxiter=maxiter)
         fn = f(xn)
         if isfinite(fn) && fn < fx - 1e-10 * max(1.0, abs(fx))
@@ -117,7 +117,7 @@ end
 # Ported from R's src/appl/optim.c (nmmin, vmmin, cgmin) and the numerical gradient of src/library/stats/src/optim.c
 # (central differences, ndeps = 1e-3). Copyright (C) R Core Team, GPL-2.
 
-function _optim_nm(f, b0; abstol=-Inf, reltol=sqrt(eps(Float64)), maxit=500, alpha=1.0, bet=0.5, gamm=2.0)
+function _mv_optim_nm(f, b0; abstol=-Inf, reltol=sqrt(eps(Float64)), maxit=500, alpha=1.0, bet=0.5, gamm=2.0)
     big = 1.0e35
     n = length(b0); B = copy(b0)
     P = zeros(n + 1, n + 2)
@@ -226,7 +226,7 @@ function _optim_nm(f, b0; abstol=-Inf, reltol=sqrt(eps(Float64)), maxit=500, alp
     return [P[i, L] for i in 1:n], P[n1, L], fail
 end
 
-function _optim_numgrad(f, p; ndeps=1e-3)
+function _mv_optim_numgrad(f, p; ndeps=1e-3)
     n = length(p); g = zeros(n); x = copy(p)
     for i in 1:n
         x[i] = p[i] + ndeps; v1 = f(x)
@@ -421,9 +421,9 @@ function _mv_optimize(optimizer, optmethod, negll_full, negll, par0, fidx, optco
     if optimizer == "optim" && optmethod in ("Nelder-Mead", "BFGS", "CG")
         reltol = oc(:reltol, sqrt(eps(Float64))); abstol = oc(:abstol, -Inf)
         if optmethod == "Nelder-Mead"
-            x, fx, fail = _optim_nm(negll_full, par0; reltol=reltol, abstol=abstol, maxit=oc(:maxit, 500))
+            x, fx, fail = _mv_optim_nm(negll_full, par0; reltol=reltol, abstol=abstol, maxit=oc(:maxit, 500))
         else
-            gr = p -> _optim_numgrad(negll_full, p)
+            gr = p -> _mv_optim_numgrad(negll_full, p)
             x, fx, fail = optmethod == "BFGS" ?
                 _optim_vmmin(negll_full, gr, par0; reltol=reltol, abstol=abstol, maxit=oc(:maxit, 100)) :
                 _optim_cgmin(negll_full, gr, par0; intol=reltol, abstol=abstol, maxit=oc(:maxit, 100), type=oc(:type, 1))

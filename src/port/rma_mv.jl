@@ -1185,6 +1185,16 @@ function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing,
             rpos = Int[]
             withG && _isSP(gstruct[1]) && push!(rpos, sigma2s + tau2s + 1)
             withH && _isSP(gstruct[2]) && push!(rpos, sigma2s + tau2s + rhos + gamma2s + 1)
+            # Restart from other ranges only when the single-start fit sits on the flat plateau (the objective does not change
+            # when the range is shrunk towards 0): there nlminb moves away, our line search does not.  A fit that is already a
+            # genuine local optimum is kept, because R stops at such optima too (e.g. sp-SPGAU, where a higher mode exists).
+            pflat = copy(res.par); pflat[rpos] .-= 5.0
+            fflat = negll_full(pflat)
+            on_plateau = isfinite(fflat) && abs(fflat - res.value) < 1e-7 * max(1.0, abs(res.value))
+        else
+            on_plateau = false
+        end
+        if on_plateau
             for mult in (0.1, 0.3, 3.0, 10.0)
                 p0 = copy(par0); p0[rpos] .+= log(mult)
                 r2 = try
