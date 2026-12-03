@@ -493,3 +493,48 @@ figure.plotfig figcaption { font-size: .85rem; color: var(--muted); margin-top: 
 /* three-way page, section 7: the numbers of a row stay on one line (the table scrolls on a phone) */
 table.agree td:nth-child(n+2):nth-child(-n+5) { white-space: nowrap; }
 table.agree td:first-child { min-width: 10rem; }
+
+/* ---------------------------------------------------------------- phone fixes (3 Dec 2026, from the mobile review)
+   A scroll shadow on every box that scrolls sideways (tables, code), so that a reader can see that more lies to the right;
+   --sc is the colour that hides the shadow while the box is not scrolled. */
+table { --sc: var(--bg); }
+pre { --sc: var(--code-bg); }
+pre.out { --sc: var(--out-bg); }
+table, pre {
+  background-image:
+    linear-gradient(to right, var(--sc) 30%, transparent),
+    linear-gradient(to left, var(--sc) 30%, transparent),
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, .28), transparent),
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .28), transparent);
+  background-position: left center, right center, left center, right center;
+  background-size: 2rem 100%, 2rem 100%, .7rem 100%, .7rem 100%;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
+/* the search button in the top bar (shown only where the sidebar is a drawer) */
+.docs-search-button {
+  display: none; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; padding: 0;
+  background: none; color: var(--fg); border: 0; border-radius: 6px; cursor: pointer;
+}
+.docs-search-button:hover { background: var(--sidebar-hover); }
+@media (max-width: 1055px) { .docs-search-button { display: inline-flex; } }
+@media (max-width: 40rem) {
+  th, td { padding: .35rem .5rem; }
+  table td:first-child { min-width: 7rem; }
+  /* Verification: the group name stays in view while the other six columns scroll */
+  table.verif { font-size: .88em; }
+  table.verif th, table.verif td { min-width: 7.5rem; }
+  table.verif th:first-child, table.verif td:first-child { position: sticky; left: 0; z-index: 2; min-width: 8.5rem; max-width: 9.5rem; box-shadow: 2px 0 3px -1px rgba(0, 0, 0, .25); }
+  table.verif td:first-child { background: var(--bg); }
+  table.verif th:first-child { background: var(--th-bg); }
+  table.verif th:nth-child(n+4):nth-child(-n+5), table.verif td:nth-child(n+4):nth-child(-n+5), table.verif th:nth-child(7), table.verif td:nth-child(7) { min-width: 11rem; }
+  /* long status labels in a table cell stay short enough not to make a row very tall */
+  td .badge { max-width: 9.5rem; font-size: .74rem; line-height: 1.25; }
+  /* the rule list: the label stays in the line of text */
+  .content li > .badge, .status-rule .badge, .status-rule-names .badge { display: inline; padding: 0 .35em; white-space: normal; }
+  /* tap targets of at least 24 px high (WCAG 2.5.8) */
+  .docs-sidebar-button, .docs-search-button { min-width: 2.75rem; min-height: 2.75rem; }
+  .docs-navbar-link, .docs-settings-button { min-height: 2.75rem; min-width: 2.75rem; justify-content: center; }
+  .docs-breadcrumb a, .content > p.small a, .docs-footer a { display: inline-block; padding: .2rem 0; }
+  .docs-menu-scroll a { padding-top: .55rem; padding-bottom: .55rem; }
+}
