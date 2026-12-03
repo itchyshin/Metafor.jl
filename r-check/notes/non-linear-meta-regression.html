@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers checked against R: Curved relationships in meta-regression · Metafor.jl</title>
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
+<link rel="stylesheet" type="text/css" href="../../assets/documenter-like.css" />
+<script defer src="../../assets/search-index.js"></script>
+<link rel="canonical" href="https://itchyshin.github.io/Metafor.jl/r-check/notes/non-linear-meta-regression.html">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="docs-backdrop" aria-hidden="true"></div>
+<aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
+  <div class="docs-sidebar-head">
+    <p class="docs-package-name"><a href="../../index.html">Metafor.jl</a></p>
+    <p class="docs-version">early preview &middot; not registered</p>
+    <form class="docs-search" role="search" onsubmit="return false">
+      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <input type="search" id="docs-search-query" data-root="../../" placeholder="Search docs" autocomplete="off">
+    </form>
+  </div>
+  <div class="docs-search-results" id="docs-search-results" hidden></div>
+  <div class="docs-menu-scroll">
+    <ul class="docs-menu docs-menu-home"><li><div class="docs-tocrow"><a class="tocitem" href="../../index.html">Home</a></div></li></ul>
+    <nav class="nav" aria-label="Main">
+  <ul class="docs-menu">
+    <li><div class="docs-tocrow"><a class="tocitem" href="../../getting-started.html">Getting started</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../../reference/index.html">Reference</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Reference"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../../reference/index.html#effect-sizes-outcome-measures-data-prep"><span class="docs-label">Effect Sizes / Outcome Measures / Data Prep</span></a></li><li><a href="../../reference/index.html#model-fitting"><span class="docs-label">Model Fitting</span></a></li><li><a href="../../reference/index.html#plots-figures"><span class="docs-label">Plots / Figures</span></a></li><li><a href="../../reference/index.html#publication-bias"><span class="docs-label">Publication Bias</span></a></li><li><a href="../../reference/index.html#inference-methods"><span class="docs-label">Inference Methods</span></a></li><li><a href="../../reference/index.html#model-diagnostics"><span class="docs-label">Model Diagnostics</span></a></li><li><a href="../../reference/index.html#print-methods"><span class="docs-label">Print Methods</span></a></li><li><a href="../../reference/index.html#extractor-functions"><span class="docs-label">Extractor Functions</span></a></li><li><a href="../../reference/index.html#convenience-functions"><span class="docs-label">Convenience Functions</span></a></li><li><a href="../../reference/index.html#other-methods"><span class="docs-label">Other Methods</span></a></li><li><a href="../../reference/index.html#julia-side-types-and-helpers"><span class="docs-label">Julia-side types and helpers</span></a></li><li><a href="../../reference/index.html#data-types"><span class="docs-label">Data types</span></a></li><li><a href="../../reference/index.html#r-help-topics"><span class="docs-label">R help topics</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../../analyses/index.html">Analysis examples</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Analysis examples"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../../analyses/p1-bcg-metaregression.html"><span class="docs-label">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</span></a></li><li><a href="../../analyses/p2-ee-vs-re-smd.html"><span class="docs-label">Equal-effects or random-effects? Standardised mean differences in nine trials</span></a></li><li><a href="../../analyses/p3-tau2-estimators.html"><span class="docs-label">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</span></a></li><li><a href="../../analyses/p4-knha-prediction.html"><span class="docs-label">Knapp-Hartung adjustment and prediction intervals</span></a></li><li><a href="../../analyses/binary.html"><span class="docs-label">Binary data: Mantel-Haenszel and Peto against inverse variance</span></a></li><li><a href="../../analyses/multilevel.html"><span class="docs-label">Multilevel model: schools nested in districts</span></a></li><li><a href="../../analyses/multilevel-vcalc.html"><span class="docs-label">Multilevel meta-analysis with a known sampling covariance matrix</span></a></li><li><a href="../../analyses/multivariate.html"><span class="docs-label">Multivariate model with a given sampling covariance matrix</span></a></li><li><a href="../../analyses/heterogeneity.html"><span class="docs-label">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</span></a></li><li><a href="../../analyses/pubbias.html"><span class="docs-label">Is the pooled effect inflated by publication bias?</span></a></li><li><a href="../../analyses/influence.html"><span class="docs-label">Outliers and influential studies: residuals, leave-one-out, Cook's distance and DFBETAS</span></a></li><li><a href="../../analyses/yusuf1985.html"><span class="docs-label">Peto's method for sparse trials: beta blockers after a heart attack</span></a></li><li><a href="../../analyses/raudenbush1985.html"><span class="docs-label">Teacher expectancy: random effects, a moderator, predictions and BLUPs</span></a></li><li><a href="../../analyses/raudenbush2009.html"><span class="docs-label">Estimators of between-study variance, Knapp-Hartung and robust inference</span></a></li><li><a href="../../analyses/miller1978.html"><span class="docs-label">Pooling proportions with the Freeman-Tukey double arcsine transformation</span></a></li><li><a href="../../analyses/morris2008.html"><span class="docs-label">Standardized mean change in pre-post studies</span></a></li><li><a href="../../analyses/normand1999.html"><span class="docs-label">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</span></a></li><li><a href="../../analyses/berkey1995.html"><span class="docs-label">Random-effects meta-regression of the BCG vaccine trials</span></a></li><li><a href="../../analyses/dersimonian2007.html"><span class="docs-label">Comparing estimators of the between-study variance</span></a></li><li><a href="../../analyses/gleser2009.html"><span class="docs-label">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</span></a></li><li><a href="../../analyses/rothman2008.html"><span class="docs-label">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</span></a></li><li><a href="../../analyses/viechtbauer2005.html"><span class="docs-label">Eight estimators of the between-study variance in the random-effects model</span></a></li><li><a href="../../analyses/viechtbauer2007a.html"><span class="docs-label">Confidence intervals for the between-study variance</span></a></li><li><a href="../../analyses/viechtbauer2007b.html"><span class="docs-label">Random-effects models and moderators: St. John's wort for depression</span></a></li><li><a href="../../analyses/stijnen2010.html"><span class="docs-label">Sparse event data: exact likelihoods in place of the normal approximation</span></a></li><li><a href="../../analyses/vanhouwelingen1993.html"><span class="docs-label">Odds ratios from 2x2 tables: the exact conditional likelihood</span></a></li><li><a href="../../analyses/vanhouwelingen2002.html"><span class="docs-label">From one effect size per trial to a bivariate model of the two arms</span></a></li><li><a href="../../analyses/henmi2010.html"><span class="docs-label">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</span></a></li><li><a href="../../analyses/konstantopoulos2011.html"><span class="docs-label">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</span></a></li><li><a href="../../analyses/lipsey2001.html"><span class="docs-label">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</span></a></li><li><a href="../../analyses/cumulative-lau1992.html"><span class="docs-label">Cumulative meta-analysis over time</span></a></li><li><a href="../../analyses/cluster-robust.html"><span class="docs-label">Cluster-robust inference for dependent effect sizes</span></a></li><li><a href="../../analyses/funnel-asymmetry-magnesium.html"><span class="docs-label">Funnel asymmetry tests and their options: the magnesium trials</span></a></li><li><a href="../../analyses/network-senn2013.html"><span class="docs-label">Network meta-analysis from contrasts: glucose-lowering drugs</span></a></li><li><a href="../../analyses/matreg-craft2003.html"><span class="docs-label">Regression from pooled correlation matrices</span></a></li><li><a href="../../analyses/proportions-glmm.html"><span class="docs-label">Pooling single proportions: transformations against a binomial model</span></a></li><li><a href="../../analyses/network-hasselblad1998.html"><span class="docs-label">Network meta-analysis from arm-level counts: smoking cessation</span></a></li><li><a href="../../analyses/kalaian1996.html"><span class="docs-label">Two outcomes per study with missing outcomes: coaching for the SAT</span></a></li><li><a href="../../analyses/ishak2007.html"><span class="docs-label">Repeated measurements over time: autoregressive structures</span></a></li><li><a href="../../analyses/phylogenetic-lim2014.html"><span class="docs-label">Phylogenetic meta-analysis: a known correlation matrix among species</span></a></li><li><a href="../../analyses/spatial-maire2019.html"><span class="docs-label">Spatially correlated effects: distance-based structures</span></a></li><li><a href="../../analyses/rare-events-nissen2007.html"><span class="docs-label">Rare events: Mantel-Haenszel, Peto and exact models compared</span></a></li><li><a href="../../analyses/crede2010.html"><span class="docs-label">Crede et al. (2010): class attendance and grades</span></a></li><li><a href="../../analyses/selection-models.html"><span class="docs-label">Selection models: step functions and smooth weight functions</span></a></li><li><a href="../../analyses/location-scale.html"><span class="docs-label">Location-scale models: predictors of heterogeneity</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../../plots.html">Plots</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Plots"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../../plots/forest.html"><span class="docs-label">Forest plot</span></a></li><li><a href="../../plots/funnel.html"><span class="docs-label">Funnel plot</span></a></li><li><a href="../../plots/radial.html"><span class="docs-label">Radial (Galbraith) plot</span></a></li><li><a href="../../plots/labbe.html"><span class="docs-label">L'Abbe plot</span></a></li><li><a href="../../plots/baujat.html"><span class="docs-label">Baujat plot</span></a></li><li><a href="../../plots/qqnorm.html"><span class="docs-label">Normal quantile-quantile plot</span></a></li><li><a href="../../plots/regplot.html"><span class="docs-label">Meta-regression plot</span></a></li><li><a href="../../plots/cumul.html"><span class="docs-label">Cumulative meta-analysis plots</span></a></li><li><a href="../../plots/influence.html"><span class="docs-label">Influence diagnostics plot</span></a></li><li><a href="../../plots/profile.html"><span class="docs-label">Profile likelihood plot</span></a></li><li><a href="../../plots/gosh.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../../plots/plotrma.html"><span class="docs-label">Default plot of a fitted model</span></a></li><li><a href="../../plots/forest-het.html"><span class="docs-label">Forest plot with counts and heterogeneity</span></a></li><li><a href="../../plots/forest-subgroups.html"><span class="docs-label">Forest plot by subgroup</span></a></li><li><a href="../../plots/forest-multici.html"><span class="docs-label">Forest plot with two interval levels</span></a></li><li><a href="../../plots/forest-textpos.html"><span class="docs-label">Forest plot with a moved text column</span></a></li><li><a href="../../plots/forest-superscript.html"><span class="docs-label">Forest plot with superscript labels</span></a></li><li><a href="../../plots/forest-grouped.html"><span class="docs-label">Forest plot of many estimates per study</span></a></li><li><a href="../../plots/orchard.html"><span class="docs-label">Orchard-style forest plot</span></a></li><li><a href="../../plots/caterpillar.html"><span class="docs-label">Caterpillar plot</span></a></li><li><a href="../../plots/exact-ci.html"><span class="docs-label">Wald and exact confidence intervals</span></a></li><li><a href="../../plots/aggregated.html"><span class="docs-label">Forest plot of aggregated estimates</span></a></li><li><a href="../../plots/missing.html"><span class="docs-label">Forest plot that keeps missing data</span></a></li><li><a href="../../plots/labbe-plot.html"><span class="docs-label">The L'Abbe plot for binary outcomes</span></a></li><li><a href="../../plots/forest-plot-revman.html"><span class="docs-label">Forest plot in a RevMan-like layout</span></a></li><li><a href="../../plots/funnel-plot-with-limit-estimate.html"><span class="docs-label">Funnel plot with a limit estimate</span></a></li><li><a href="../../plots/contour-enhanced-funnel-plot-2.html"><span class="docs-label">Contour-enhanced funnel plot with precision on the vertical axis</span></a></li><li><a href="../../plots/forest-plot-bmj.html"><span class="docs-label">Forest plot in the style of a journal figure</span></a></li><li><a href="../../plots/forest-plot-orchard-style.html"><span class="docs-label">Forest plot in orchard style</span></a></li><li><a href="../../plots/gosh-plot.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../../plots/permutation-distribution.html"><span class="docs-label">Plot of a permutation distribution</span></a></li><li><a href="../../plots/profile-likelihood-multilevel.html"><span class="docs-label">Profile likelihood plots for multilevel models</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../../function-map.html">Function map</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../../tips.html">Tips</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../../notes/index.html">Tips and notes</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Tips and notes"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../../notes/assembling-data-or.html"><span class="docs-label">Assembling data for a meta-analysis of odds ratios</span></a></li><li><a href="../../notes/assembling-data-smd.html"><span class="docs-label">Assembling data for a meta-analysis of standardized mean differences</span></a></li><li><a href="../../notes/input-to-rma-function.html"><span class="docs-label">Giving effect sizes to rma(): variances or standard errors</span></a></li><li><a href="../../notes/regression-with-rma.html"><span class="docs-label">Linear regression and the mixed-effects meta-regression model</span></a></li><li><a href="../../notes/rma-uni-vs-rma-mv.html"><span class="docs-label">A comparison of rma() and rma.mv()</span></a></li><li><a href="../../notes/rma-vs-lm-lme-lmer.html"><span class="docs-label">A comparison of rma() with lm(), lme() and lmer()</span></a></li><li><a href="../../notes/two-stage-analysis.html"><span class="docs-label">Two-stage analysis versus linear mixed-effects models</span></a></li><li><a href="../../notes/comp-mh-different-software.html"><span class="docs-label">Comparing the Mantel-Haenszel method across programs</span></a></li><li><a href="../../notes/random-effects-mh-method.html"><span class="docs-label">The random-effects Mantel-Haenszel method</span></a></li><li><a href="../../notes/hunter-schmidt-method.html"><span class="docs-label">Hunter and Schmidt estimator for correlations</span></a></li><li><a href="../../notes/clogit-paired-binary-data.html"><span class="docs-label">Matched-pair binary data: conditional logistic regression in a meta-analysis</span></a></li><li><a href="../../notes/models-with-or-without-intercept.html"><span class="docs-label">Meta-regression models with or without an intercept</span></a></li><li><a href="../../notes/meta-regression-with-log-rr.html"><span class="docs-label">Reading meta-regression coefficients when the outcome is a log risk ratio</span></a></li><li><a href="../../notes/testing-factors-lincoms.html"><span class="docs-label">Testing factors and linear combinations of coefficients</span></a></li><li><a href="../../notes/multiple-factors-interactions.html"><span class="docs-label">Models with multiple factors and their interactions</span></a></li><li><a href="../../notes/computing-adjusted-effects.html"><span class="docs-label">Computing adjusted effects from a meta-regression</span></a></li><li><a href="../../notes/diff-omnibus-vs-individual-tests.html"><span class="docs-label">Why the omnibus test and the tests of single coefficients can disagree</span></a></li><li><a href="../../notes/increasing-tau2-when-adding-moderators.html"><span class="docs-label">When tau^2 goes up after adding a moderator</span></a></li><li><a href="../../notes/ci-for-r2.html"><span class="docs-label">Confidence intervals for R2 in a meta-regression</span></a></li><li><a href="../../notes/comp-two-independent-estimates.html"><span class="docs-label">Comparing estimates of independent meta-analyses</span></a></li><li><a href="../../notes/different-tau2-across-subgroups.html"><span class="docs-label">Letting tau^2 differ across subgroups</span></a></li><li><a href="../../notes/non-linear-meta-regression.html"><span class="docs-label">Curved relationships in meta-regression</span></a></li><li><a href="../../notes/bootstrapping-with-ma.html"><span class="docs-label">Bootstrapping with meta-analytic models</span></a></li><li><a href="../../notes/model-selection-with-glmulti-and-mumin.html"><span class="docs-label">Model selection and multimodel inference for a meta-regression</span></a></li><li><a href="../../notes/multiple-imputation-with-mice-and-metafor.html"><span class="docs-label">Multiple imputation for missing moderators</span></a></li><li><a href="../../notes/i2-multilevel-multivariate.html"><span class="docs-label">I^2 for multilevel and multivariate models</span></a></li><li><a href="../../notes/weights-in-rma-mv-models.html"><span class="docs-label">Weights in models fitted with rma.mv()</span></a></li><li><a href="../../notes/speeding-up-model-fitting.html"><span class="docs-label">Speeding up model fitting</span></a></li><li><a href="../../notes/convergence-problems-rma.html"><span class="docs-label">Convergence problems with the rma() function</span></a></li><li><a href="../../notes/convergence-problems-rma-mv.html"><span class="docs-label">Convergence problems with rma.mv()</span></a></li><li><a href="../../notes/model-selection-with-glmulti.html"><span class="docs-label">Model selection with an all-subsets search (replaces the glmulti page)</span></a></li><li><a href="../../notes/rma-vs-lm-and-lme.html"><span class="docs-label">A comparison of rma() with lm() and lme() (superseded)</span></a></li><li><a href="../../notes/deltamethod.html"><span class="docs-label">Standard errors of transformed estimates: the delta method</span></a></li><li><a href="../../notes/blup-ranef-multilevel.html"><span class="docs-label">Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a></li><li><a href="../../notes/effect-size-conversion.html"><span class="docs-label">Recovering effect sizes from incomplete reports</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../../recipes.html">Recipes</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../../datasets.html">Datasets</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../../help.html">Help</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../../faq.html">FAQ</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../../features.html">Features</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../../compared-with-r.html">Compared with R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../../match-r.html">How closely we match R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../../three-way.html">R, Python and Julia compared</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../../verification.html">Verification</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../../limitations.html">Limitations</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../../news.html">News</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../../updates.html">Updates</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../../credits-and-links.html">Credits and links</a></div></li>
+  </ul>
+</nav>
+  </div>
+</aside>
+<div class="docs-main">
+  <header class="docs-navbar">
+    <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="non-linear-meta-regression.html" aria-current="page">Numbers checked against R: Curved relationships in meta-regression</a></li></ol></nav>
+    <div class="docs-right">
+      <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
+      <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
+        <p class="docs-settings-title">Settings</p>
+        <label for="docs-theme-select">Theme</label>
+        <select id="docs-theme-select">
+          <option value="auto">Automatic (follow the system)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="docs-settings-note">Generated on 2026-12-02 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="content">
+<p class="notice">Preview built 2026-12-02, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="../../r-check/index.html">R checks</a> / Curved relationships in meta-regression</p><h1>Numbers checked against R: Curved relationships in meta-regression</h1><p>This page is for readers who want to see how closely metafor for Julia matches R. The lesson <a href="../../notes/non-linear-meta-regression.html">Curved relationships in meta-regression</a> shows how to run the analysis and how to read the Julia results; this page sets the Julia values beside R metafor 5.3-4 and gives the difference. The numbers are the ones the lesson was built from, written to <code>results_R.json</code> and <code>results_Julia.json</code> by the scripts of the page.</p><p class="check-badge">26 values compared; largest difference 1.2e-10; tolerance 1.0e-6; no value is above the tolerance; 28 further row(s) in the tables below are listed without a comparison.</p><h2 id="r-code-for-the-figures-and-other-steps">R code for the figures and other steps</h2>
+<h3>R</h3>
+<pre class="code"><code class="language-r"># Curved relationships in meta-regression: polynomials and a restricted cubic spline &#40;80 simulated estimates&#41;
+library&#40;metafor&#41;
+
+dat &lt;- read.csv&#40;&quot;nonlinear-sim.csv&quot;&#41;   # columns: id, xi &#40;weeks&#41;, yi, vi &#40;simulated, seed 4127&#41;
+
+# Maximum likelihood, so that models with different moderators can be compared by likelihood, AIC and BIC
+fit_lin  &lt;- rma&#40;yi, vi, mods &#61; ~ xi, data &#61; dat, method &#61; &quot;ML&quot;&#41;
+fit_quad &lt;- rma&#40;yi, vi, mods &#61; ~ xi &#43; I&#40;xi^2&#41;, data &#61; dat, method &#61; &quot;ML&quot;&#41;
+fit_cub  &lt;- rma&#40;yi, vi, mods &#61; ~ xi &#43; I&#40;xi^2&#41; &#43; I&#40;xi^3&#41;, data &#61; dat, method &#61; &quot;ML&quot;&#41;
+
+# Restricted cubic spline basis: cubic between the knots, straight lines beyond the outer knots
+rcs_basis &lt;- function&#40;x, knots&#41; &#123;
+   nk &lt;- length&#40;knots&#41;
+   p3 &lt;- function&#40;u&#41; pmax&#40;u, 0&#41;^3
+   X  &lt;- cbind&#40;x&#41;
+   for &#40;j in seq_len&#40;nk - 2&#41;&#41; &#123;
+      term &lt;- p3&#40;x - knots&#91;j&#93;&#41; -
+              p3&#40;x - knots&#91;nk - 1&#93;&#41; * &#40;knots&#91;nk&#93; - knots&#91;j&#93;&#41; / &#40;knots&#91;nk&#93; - knots&#91;nk - 1&#93;&#41; &#43;
+              p3&#40;x - knots&#91;nk&#93;&#41; * &#40;knots&#91;nk - 1&#93; - knots&#91;j&#93;&#41; / &#40;knots&#91;nk&#93; - knots&#91;nk - 1&#93;&#41;
+      X &lt;- cbind&#40;X, term / &#40;knots&#91;nk&#93; - knots&#91;1&#93;&#41;^2&#41;
+   &#125;
+   unname&#40;X&#41;
+&#125;
+
+# Four knots at fixed quantiles of the moderator: the same number of coefficients as the cubic polynomial
+knots   &lt;- quantile&#40;dat&#36;xi, c&#40;0.05, 0.35, 0.65, 0.95&#41;, names &#61; FALSE&#41;
+fit_rcs &lt;- rma&#40;yi, vi, mods &#61; rcs_basis&#40;dat&#36;xi, knots&#41;, data &#61; dat, method &#61; &quot;ML&quot;&#41;
+
+# Is the curve needed? Wald test of the two non-linear spline terms, and likelihood ratio tests against the line
+wald_rcs &lt;- anova&#40;fit_rcs, btt &#61; 3:4&#41;
+lrt_rcs  &lt;- anova&#40;fit_rcs, fit_lin&#41;
+lrt_cub  &lt;- anova&#40;fit_cub, fit_lin&#41;
+
+# Fit statistics of the four models side by side
+fs &lt;- fitstats&#40;fit_lin, fit_quad, fit_cub, fit_rcs&#41;
+
+# Predicted mean effects on a grid, and at 25 weeks &#40;beyond the data, which stop at 20 weeks&#41;
+grid_wk       &lt;- seq&#40;1, 20, by &#61; 0.25&#41;
+pred_lin &lt;- predict&#40;fit_lin, newmods &#61; grid_wk&#41;
+pred_cub &lt;- predict&#40;fit_cub, newmods &#61; cbind&#40;grid_wk, grid_wk^2, grid_wk^3&#41;&#41;
+pred_rcs &lt;- predict&#40;fit_rcs, newmods &#61; rcs_basis&#40;grid_wk, knots&#41;&#41;
+out_lin  &lt;- predict&#40;fit_lin, newmods &#61; 25&#41;
+out_cub  &lt;- predict&#40;fit_cub, newmods &#61; cbind&#40;25, 25^2, 25^3&#41;&#41;
+out_rcs  &lt;- predict&#40;fit_rcs, newmods &#61; rcs_basis&#40;25, knots&#41;&#41;
+
+# Figure: bubble plot of the cubic model, its curve and band taken from predict&#40;&#41; through pred and xvals,
+# plus the line of the linear model, the spline curve and the knots
+png&#40;&quot;curves_R.png&quot;, width &#61; 7, height &#61; 5.5, units &#61; &quot;in&quot;, res &#61; 150&#41;
+regplot&#40;fit_cub, mod &#61; 2, pred &#61; pred_cub, xvals &#61; grid_wk, xlab &#61; &quot;Programme length &#40;weeks&#41;&quot;, ylab &#61; &quot;Effect size&quot;, xlim &#61; c&#40;0, 21&#41;&#41;
+lines&#40;grid_wk, pred_lin&#36;pred, col &#61; &quot;red&quot;, lwd &#61; 2, lty &#61; &quot;dashed&quot;&#41;
+lines&#40;grid_wk, pred_rcs&#36;pred, col &#61; &quot;blue&quot;, lwd &#61; 2&#41;
+abline&#40;v &#61; knots, lty &#61; &quot;dotted&quot;, col &#61; &quot;gray50&quot;&#41;
+legend&#40;&quot;bottomright&quot;, legend &#61; c&#40;&quot;Cubic polynomial &#40;with 95&#37; CI&#41;&quot;, &quot;Linear&quot;, &quot;Restricted cubic spline&quot;&#41;,
+       col &#61; c&#40;&quot;black&quot;, &quot;red&quot;, &quot;blue&quot;&#41;, lty &#61; c&#40;&quot;solid&quot;, &quot;dashed&quot;, &quot;solid&quot;&#41;, lwd &#61; c&#40;3, 2, 2&#41;&#41;
+dev.off&#40;&#41;</code></pre>
+<h2 id="results">Results</h2>
+<p>The summaries show the R 5.3-4 values. The tables after them set R and Julia side by side.</p>
+<table class="ref"><tr><th align="right">Model</th><th align="right">Coefficients</th><th align="right">Log-likelihood</th><th align="right">AIC</th><th align="right">BIC</th><th align="right">AICc</th><th align="right">tau2</th></tr><tr><td align="right">Linear</td><td align="right">2</td><td align="right">28.420</td><td align="right">-50.84</td><td align="right">-43.69</td><td align="right">-50.52</td><td align="right">0.0107</td></tr><tr><td align="right">Quadratic</td><td align="right">3</td><td align="right">32.106</td><td align="right">-56.21</td><td align="right">-46.68</td><td align="right">-55.68</td><td align="right">0.0084</td></tr><tr><td align="right">Cubic</td><td align="right">4</td><td align="right">32.891</td><td align="right">-55.78</td><td align="right">-43.87</td><td align="right">-54.97</td><td align="right">0.0084</td></tr><tr><td align="right">Restricted cubic spline, 4 knots</td><td align="right">4</td><td align="right">32.565</td><td align="right">-55.13</td><td align="right">-43.22</td><td align="right">-54.32</td><td align="right">0.0085</td></tr></table>
+<p>The coefficient count includes the intercept; each model also estimates tau2. Lower AIC, BIC and AICc are better.</p>
+<table class="ref"><tr><th align="right">Weeks</th><th align="right">Linear</th><th align="right">Cubic</th><th align="right">Spline</th><th align="right">True mean used in the simulation</th></tr><tr><td align="right">2</td><td align="right">0.559</td><td align="right">0.442</td><td align="right">0.455</td><td align="right">0.441</td></tr><tr><td align="right">5</td><td align="right">0.610</td><td align="right">0.628</td><td align="right">0.619</td><td align="right">0.668</td></tr><tr><td align="right">10</td><td align="right">0.696</td><td align="right">0.752</td><td align="right">0.753</td><td align="right">0.775</td></tr><tr><td align="right">15</td><td align="right">0.782</td><td align="right">0.768</td><td align="right">0.767</td><td align="right">0.795</td></tr><tr><td align="right">19</td><td align="right">0.851</td><td align="right">0.798</td><td align="right">0.798</td><td align="right">0.799</td></tr></table>
+<p>Tests of curvature: Wald test of the two non-linear spline terms QM&#40;2&#41; &#61; 8.596, p &#61; 0.0136; likelihood ratio test of the spline against the line 8.290, p &#61; 0.0158; likelihood ratio test of the cubic against the line 8.942, p &#61; 0.0114.</p>
+<p>Predicted mean effect at 25 weeks &#40;95&#37; confidence interval&#41;, five weeks beyond the longest programme in the data: linear 0.954 &#40;0.843 to 1.064&#41;; cubic 1.046 &#40;0.286 to 1.806&#41;; spline 0.847 &#40;0.567 to 1.128&#41;.</p>
+<h3>Figure</h3>
+<p>The bubble plot &#40;point size by precision&#41; is drawn by <code>regplot</code> for the cubic model. Because that model has three moderator columns, the curve and its 95&#37; confidence band come from the <code>predict</code> result passed through <code>pred</code>, together with the grid of weeks in <code>xvals</code>. The line of the linear model &#40;red, dashed&#41;, the restricted cubic spline &#40;blue&#41; and the knot positions &#40;dotted&#41; are added to the same plot.</p>
+<p>The R version of this analysis, with its own figure, is on the <a href="https://www.metafor-project.org/doku.php/tips:non_linear_meta_regression">metafor project page</a>.</p>
+<h3>Spline basis</h3>
+<table class="ref"><tr><th align="right">Spline basis</th><th align="right">Julia</th><th align="right">R</th><th align="right">Julia minus R</th><th align="right">Check</th></tr><tr><td align="right">knots &#40;5th, 35th, 65th, 95th percentile of weeks&#41;</td><td align="right">2.495, 7.665, 12.3, 18.3</td><td align="right">2.495, 7.665, 12.3, 18.3</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">basis values for the first study</td><td align="right">3.4, 0.00296727, 0</td><td align="right">3.4, 0.00296727, 0</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">column sums of the basis</td><td align="right">802, 308.71, 59.0727</td><td align="right">802, 308.71, 59.0727</td><td align="right"></td><td align="right">not compared</td></tr></table>
+<h3>Model fits</h3>
+<table class="ref"><tr><th align="right">Model fits &#40;ML&#41;</th><th align="right">Julia</th><th align="right">R</th><th align="right">Julia minus R</th><th align="right">Check</th></tr><tr><td align="right">linear: coefficients</td><td align="right">0.524711, 0.0171571</td><td align="right">0.524711, 0.0171571</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">linear: standard errors</td><td align="right">0.040439, 0.00356251</td><td align="right">0.040439, 0.00356251</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">linear: tau2</td><td align="right">0.0107272</td><td align="right">0.0107272</td><td align="right">1.4e-17</td><td align="right">ok</td></tr><tr><td align="right">linear: QM</td><td align="right">23.1941</td><td align="right">23.1941</td><td align="right">1.5e-13</td><td align="right">ok</td></tr><tr><td align="right">linear: QM p value</td><td align="right">1.46449e-06</td><td align="right">1.46449e-06</td><td align="right">1.2e-19</td><td align="right">ok</td></tr><tr><td align="right">linear: QE</td><td align="right">136.666</td><td align="right">136.666</td><td align="right">0</td><td align="right">ok</td></tr><tr><td align="right">linear: R2 &#40;&#37;&#41;</td><td align="right">45.4725</td><td align="right">45.4725</td><td align="right">1.1e-13</td><td align="right">ok</td></tr><tr><td align="right">quadratic: coefficients</td><td align="right">0.367914, 0.0575579, -0.00194122</td><td align="right">0.367914, 0.0575579, -0.00194122</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">quadratic: standard errors</td><td align="right">0.0682448, 0.0148965, 0.000699625</td><td align="right">0.0682448, 0.0148965, 0.000699625</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">quadratic: tau2</td><td align="right">0.00844746</td><td align="right">0.00844746</td><td align="right">1.2e-17</td><td align="right">ok</td></tr><tr><td align="right">quadratic: QM</td><td align="right">33.6603</td><td align="right">33.6603</td><td align="right">4.2e-12</td><td align="right">ok</td></tr><tr><td align="right">quadratic: QM p value</td><td align="right">4.90646e-08</td><td align="right">4.90646e-08</td><td align="right">1.0e-19</td><td align="right">ok</td></tr><tr><td align="right">quadratic: QE</td><td align="right">124.331</td><td align="right">124.331</td><td align="right">7.1e-14</td><td align="right">ok</td></tr><tr><td align="right">quadratic: R2 &#40;&#37;&#41;</td><td align="right">57.0606</td><td align="right">57.0606</td><td align="right">0</td><td align="right">ok</td></tr><tr><td align="right">cubic: coefficients</td><td align="right">0.252932, 0.109779, -0.00789348, 0.000190865</td><td align="right">0.252932, 0.109779, -0.00789348, 0.000190865</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">cubic: standard errors</td><td align="right">0.114293, 0.0442599, 0.00480299, 0.000152368</td><td align="right">0.114293, 0.0442599, 0.00480299, 0.000152368</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">cubic: tau2</td><td align="right">0.00835743</td><td align="right">0.00835743</td><td align="right">2.3e-15</td><td align="right">ok</td></tr><tr><td align="right">cubic: QM</td><td align="right">35.3805</td><td align="right">35.3805</td><td align="right">1.2e-10</td><td align="right">ok</td></tr><tr><td align="right">cubic: QM p value</td><td align="right">1.01237e-07</td><td align="right">1.01237e-07</td><td align="right">5.9e-18</td><td align="right">ok</td></tr><tr><td align="right">cubic: QE</td><td align="right">122.885</td><td align="right">122.885</td><td align="right">1.2e-11</td><td align="right">ok</td></tr><tr><td align="right">cubic: R2 &#40;&#37;&#41;</td><td align="right">57.5182</td><td align="right">57.5182</td><td align="right">1.2e-11</td><td align="right">ok</td></tr><tr><td align="right">spline: coefficients</td><td align="right">0.341392, 0.0568568, -0.0997869, 0.231569</td><td align="right">0.341392, 0.0568568, -0.0997869, 0.231569</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">spline: standard errors</td><td align="right">0.0786613, 0.0166725, 0.0574659, 0.174699</td><td align="right">0.0786613, 0.0166725, 0.0574659, 0.174699</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">spline: tau2</td><td align="right">0.00851162</td><td align="right">0.00851162</td><td align="right">2.9e-16</td><td align="right">ok</td></tr><tr><td align="right">spline: QM</td><td align="right">34.4704</td><td align="right">34.4704</td><td align="right">7.5e-12</td><td align="right">ok</td></tr><tr><td align="right">spline: QM p value</td><td align="right">1.57618e-07</td><td align="right">1.57618e-07</td><td align="right">5.7e-19</td><td align="right">ok</td></tr><tr><td align="right">spline: QE</td><td align="right">123.783</td><td align="right">123.783</td><td align="right">4.5e-12</td><td align="right">ok</td></tr><tr><td align="right">spline: R2 &#40;&#37;&#41;</td><td align="right">56.7344</td><td align="right">56.7344</td><td align="right">1.4e-12</td><td align="right">ok</td></tr></table>
+<h3>Fit statistics</h3>
+<table class="ref"><tr><th align="right">Fit statistics &#40;linear, quadratic, cubic, spline&#41;</th><th align="right">Julia</th><th align="right">R</th><th align="right">Julia minus R</th><th align="right">Check</th></tr><tr><td align="right">log-likelihood</td><td align="right">28.4196, 32.1064, 32.8907, 32.5647</td><td align="right">28.4196, 32.1064, 32.8907, 32.5647</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">deviance</td><td align="right">122.158, 114.785, 113.216, 113.868</td><td align="right">122.158, 114.785, 113.216, 113.868</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">AIC</td><td align="right">-50.8393, -56.2128, -55.7814, -55.1294</td><td align="right">-50.8393, -56.2128, -55.7814, -55.1294</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">BIC</td><td align="right">-43.6932, -46.6847, -43.8712, -43.2193</td><td align="right">-43.6932, -46.6847, -43.8712, -43.2193</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">AICc</td><td align="right">-50.5235, -55.6794, -54.9706, -54.3186</td><td align="right">-50.5235, -55.6794, -54.9706, -54.3186</td><td align="right"></td><td align="right">not compared</td></tr></table>
+<h3>Tests of curvature</h3>
+<table class="ref"><tr><th align="right">Tests of curvature</th><th align="right">Julia</th><th align="right">R</th><th align="right">Julia minus R</th><th align="right">Check</th></tr><tr><td align="right">Wald test of the two non-linear spline terms, QM &#40;2 df&#41;</td><td align="right">8.5961</td><td align="right">8.5961</td><td align="right">4.6e-12</td><td align="right">ok</td></tr><tr><td align="right">its p value</td><td align="right">0.0135951</td><td align="right">0.0135951</td><td align="right">3.1e-14</td><td align="right">ok</td></tr><tr><td align="right">likelihood ratio test, spline against linear &#40;2 df&#41;</td><td align="right">8.29014</td><td align="right">8.29014</td><td align="right">1.2e-13</td><td align="right">ok</td></tr><tr><td align="right">its p value</td><td align="right">0.0158423</td><td align="right">0.0158423</td><td align="right">9.3e-16</td><td align="right">ok</td></tr><tr><td align="right">likelihood ratio test, cubic against linear &#40;2 df&#41;</td><td align="right">8.94211</td><td align="right">8.94211</td><td align="right">5.9e-14</td><td align="right">ok</td></tr><tr><td align="right">its p value</td><td align="right">0.0114352</td><td align="right">0.0114352</td><td align="right">3.5e-16</td><td align="right">ok</td></tr></table>
+<h3>Predictions</h3>
+<table class="ref"><tr><th align="right">Predicted mean effects</th><th align="right">Julia</th><th align="right">R</th><th align="right">Julia minus R</th><th align="right">Check</th></tr><tr><td align="right">linear: all 77 grid values &#40;1 to 20 weeks&#41;</td><td align="right">0.541868, 0.546157, 0.550447, ... &#40;77 values&#41;</td><td align="right">0.541868, 0.546157, 0.550447, ... &#40;77 values&#41;</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">linear: CI lower bounds on the grid</td><td align="right">0.468747, 0.474547, 0.480335, ... &#40;77 values&#41;</td><td align="right">0.468747, 0.474547, 0.480335, ... &#40;77 values&#41;</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">linear: CI upper bounds on the grid</td><td align="right">0.614989, 0.617768, 0.620558, ... &#40;77 values&#41;</td><td align="right">0.614989, 0.617768, 0.620558, ... &#40;77 values&#41;</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">linear: at 25 weeks &#40;estimate, CI lower, CI upper&#41;</td><td align="right">0.953639, 0.843403, 1.06387</td><td align="right">0.953639, 0.843403, 1.06387</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">cubic: all 77 grid values &#40;1 to 20 weeks&#41;</td><td align="right">0.355009, 0.378196, 0.400485, ... &#40;77 values&#41;</td><td align="right">0.355009, 0.378196, 0.400485, ... &#40;77 values&#41;</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">cubic: CI lower bounds on the grid</td><td align="right">0.202534, 0.240493, 0.276303, ... &#40;77 values&#41;</td><td align="right">0.202534, 0.240493, 0.276303, ... &#40;77 values&#41;</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">cubic: CI upper bounds on the grid</td><td align="right">0.507485, 0.515899, 0.524668, ... &#40;77 values&#41;</td><td align="right">0.507485, 0.515899, 0.524668, ... &#40;77 values&#41;</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">cubic: at 25 weeks &#40;estimate, CI lower, CI upper&#41;</td><td align="right">1.04627, 0.286176, 1.80636</td><td align="right">1.04627, 0.286176, 1.80636</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">spline: all 77 grid values &#40;1 to 20 weeks&#41;</td><td align="right">0.398249, 0.412463, 0.426677, ... &#40;77 values&#41;</td><td align="right">0.398249, 0.412463, 0.426677, ... &#40;77 values&#41;</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">spline: CI lower bounds on the grid</td><td align="right">0.273864, 0.295284, 0.31657, ... &#40;77 values&#41;</td><td align="right">0.273864, 0.295284, 0.31657, ... &#40;77 values&#41;</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">spline: CI upper bounds on the grid</td><td align="right">0.522634, 0.529642, 0.536784, ... &#40;77 values&#41;</td><td align="right">0.522634, 0.529642, 0.536784, ... &#40;77 values&#41;</td><td align="right"></td><td align="right">not compared</td></tr><tr><td align="right">spline: at 25 weeks &#40;estimate, CI lower, CI upper&#41;</td><td align="right">0.847321, 0.567141, 1.1275</td><td align="right">0.847321, 0.567141, 1.1275</td><td align="right"></td><td align="right">not compared</td></tr></table>
+<h2 id="compared-with-r">Compared with R</h2>
+<p>The tables above set the R 5.3-4 value beside the Julia value for 54 quantities &#40;a vector counts as one quantity, and the difference shown is the largest over its elements&#41;. The largest absolute difference from R is 1.2e-10. No quantity differs by more than 1e-6, the tolerance of the check column. Every value was produced by the scripts in this folder and written to <code>results_R.json</code> and <code>results_Julia.json</code>.</p>
+<p>The cubic polynomial is the least well conditioned model on the page, because weeks, weeks squared and weeks cubed are strongly correlated and differ in size by orders of magnitude; its quantities carry the largest differences, still far below the tolerance. Centring the moderator before taking powers would reduce this further.</p>
+<h2 id="not-yet-available">Not yet available</h2>
+<ul>
+<li><p>Nothing is missing for the figure. Passing a <code>predict</code> result to <code>pred</code> of <code>regplot</code> together with <code>xvals</code> was run for this page in R and Julia, and works in both.</p>
+</li>
+<li><p>The spline basis functions of R &#40;<code>rms::rcs</code>, <code>splines::ns</code>&#41; and the penalised smooths of mgcv are not part of metafor in any language. The restricted cubic spline basis here is written out as a short function; thin plate and other penalised smooths are not covered.</p>
+</li>
+</ul>
+<p><a href="../../notes/non-linear-meta-regression.html">Back to the lesson: Curved relationships in meta-regression</a></p><h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>
+  </main>
+  
+  <footer class="site-footer"><p>Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Julia version). GPL-2.0-only.</p>
+<p>Metafor.jl (metafor for Julia), by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer, is translated from the R package <strong>metafor</strong> by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, pinned commit 0031b3e), licensed under GPL (>= 2). The code is derived from metafor, Copyright (C) Wolfgang Viechtbauer, and modified here (translated to Julia, 2026); see the provenance notes in the repository. Metafor.jl itself is licensed under <strong>GPL-2.0-only</strong>.</p><p class="docs-powered">Powered by a documentation generator written in Julia for this site and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></footer>
+</div>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var sb = doc.getElementById("docs-sidebar"), btn = doc.getElementById("docs-sidebar-button");
+  function closeSidebar() { sb.classList.remove("is-open"); doc.body.classList.remove("sidebar-open"); btn.setAttribute("aria-expanded", "false"); }
+  if (btn && sb) {
+    btn.addEventListener("click", function () {
+      var open = sb.classList.toggle("is-open"); doc.body.classList.toggle("sidebar-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
+    doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
+  }
+  // collapsible sections of the page tree
+  doc.querySelectorAll(".docs-chevron").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var li = b.closest("li"), open = li.classList.toggle("is-expanded");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  var act = sb && sb.querySelector("a[aria-current=page]");
+  if (act && act.scrollIntoView) { var sc = sb.querySelector(".docs-menu-scroll"); if (sc) sc.scrollTop = Math.max(0, act.offsetTop - sc.clientHeight / 3); }
+  // settings menu: theme choice
+  var gear = doc.getElementById("docs-settings-button"), panel = doc.getElementById("docs-settings");
+  if (gear && panel) {
+    gear.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden = !panel.hidden; gear.setAttribute("aria-expanded", panel.hidden ? "false" : "true"); });
+    doc.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); } });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); gear.focus(); } });
+  }
+  var sel = doc.getElementById("docs-theme-select");
+  if (sel) {
+    var cur = root.getAttribute("data-theme"); sel.value = cur === "light" || cur === "dark" ? cur : "auto";
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      if (v === "auto") { root.removeAttribute("data-theme"); try { localStorage.removeItem("mf-theme"); } catch (e) {} }
+      else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
+    });
+  }
+  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
+  if (q && res && menu) {
+    var base = q.getAttribute("data-root") || "";
+    function run() {
+      var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
+      if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
+      var words = s.split(/\s+/), hits = [];
+      for (var i = 0; i < pages.length; i++) {
+        var t = pages[i][1].toLowerCase(), ok = true;
+        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
+        if (ok) hits.push(pages[i]);
+      }
+      hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
+      res.textContent = "";
+      var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      var ul = doc.createElement("ul");
+      hits.slice(0, 60).forEach(function (p) {
+        var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
+        a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
+        a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);
+      });
+      res.appendChild(cnt); res.appendChild(ul); res.hidden = false; menu.hidden = true;
+    }
+    q.addEventListener("input", run);
+    q.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return; e.preventDefault();
+      var first = res.querySelector("a"); if (first) window.location.href = first.getAttribute("href");
+    });
+  }
+  // syntax colouring
+  var KW = {
+    julia: "function end if elseif else for while in return let do begin true false nothing missing const struct mutable module using import export try catch finally break continue where isa abstract type macro quote local global",
+    r: "function if else for while in return TRUE FALSE NULL NA Inf NaN library require repeat break next",
+    python: "def return if elif else for while in import from as True False None and or not with try except finally lambda class pass"
+  };
+  function langOf(pre) {
+    var c = pre.querySelector("code"), cls = (c ? c.className : "") + " " + pre.className;
+    if (/\bshell\b|language-(sh|bash)/.test(cls)) return null;
+    if (/language-julia/.test(cls)) return "julia";
+    if (/language-r\b|\br-code\b|\br-example\b/.test(cls)) return "r";
+    if (/language-python/.test(cls)) return "python";
+    if (pre.closest(".pane-jl")) return "julia";
+    if (pre.closest(".pane-r") || pre.closest("details.r-example")) return "r";
+    if (pre.closest(".pane-py")) return "python";
+    if (/\bsig\b/.test(pre.className) || pre.id === "julia-example" || pre.id === "julia-example-not-run") return "julia";
+    if (/\bcode\b/.test(pre.className)) return "julia";
+    return null;
+  }
+  function colour(text, lang) {
+    var kw = {}; KW[lang].split(" ").forEach(function (w) { kw[w] = 1; });
+    var out = "", i = 0, n = text.length, prev = "";
+    function span(c, s) { return '<span class="hl-' + c + '">' + esc2(s) + "</span>"; }
+    function esc2(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    while (i < n) {
+      var ch = text[i], rest = text.slice(i), m;
+      if ((i === 0 || text[i - 1] === "\n") && (m = /^(julia>|>>>|> )/.exec(rest)) && (lang === "julia" ? m[1] === "julia>" : m[1] !== "julia>")) { out += span("prompt", m[1]); i += m[1].length; prev = " "; continue; }
+      if (ch === "#") { var e = text.indexOf("\n", i); if (e === -1) e = n; out += span("comment", text.slice(i, e)); i = e; continue; }
+      if (ch === '"' || (ch === "'" && lang !== "julia")) {
+        var q3 = rest.slice(0, 3) === '\x22\x22\x22' ? '\x22\x22\x22' : ch, j = i + q3.length;
+        while (j < n && text.slice(j, j + q3.length) !== q3) { if (text[j] === "\x5c") j++; j++; }
+        j = Math.min(n, j + q3.length); out += span("string", text.slice(i, j)); i = j; prev = '"'; continue;
+      }
+      if (lang === "julia" && ch === "'" && (m = /^'(\\.|[^'\\\n])'/.exec(rest)) && !/[\w)\]]/.test(prev)) { out += span("string", m[0]); i += m[0].length; prev = "'"; continue; }
+      if (lang === "julia" && ch === ":" && /[\s(,=\[{]/.test(prev || " ") && (m = /^:[A-Za-z_][A-Za-z0-9_!]*/.exec(rest))) { out += span("symbol", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (lang === "julia" && ch === "@" && (m = /^@[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) { out += span("macro", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (/[0-9]/.test(ch) && !/[A-Za-z_0-9.]/.test(prev) && (m = /^(0x[0-9a-fA-F]+|[0-9][0-9_]*(\.[0-9]+)?([eE][-+]?[0-9]+)?)/.exec(rest))) { out += span("number", m[0]); i += m[0].length; prev = "0"; continue; }
+      if (/[A-Za-z_]/.test(ch) && (m = /^[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) {
+        if (kw[m[0]]) out += span("keyword", m[0]);
+        else if (text[i + m[0].length] === "(") out += span("call", m[0]);
+        else out += esc2(m[0]);
+        i += m[0].length; prev = "a"; continue;
+      }
+      out += esc2(ch); if (!/\s/.test(ch)) prev = ch; else prev = " "; i++;
+    }
+    return out;
+  }
+  doc.querySelectorAll("main pre").forEach(function (pre) {
+    var lang = langOf(pre); if (!lang) return;
+    var target = pre.querySelector("code") || pre;
+    if (target.children.length) return;
+    target.innerHTML = colour(target.textContent, lang);
+    pre.classList.add("hl", "hl-" + lang);
+  });
+})();
+</script>
+</body>
+</html>

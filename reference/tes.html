@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tes · Metafor.jl</title>
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false})"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
+<link rel="stylesheet" type="text/css" href="../assets/documenter-like.css" />
+<script defer src="../assets/search-index.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="docs-backdrop" aria-hidden="true"></div>
+<aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
+  <div class="docs-sidebar-head">
+    <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
+    <p class="docs-version">early preview &middot; not registered</p>
+    <form class="docs-search" role="search" onsubmit="return false">
+      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+    </form>
+  </div>
+  <div class="docs-search-results" id="docs-search-results" hidden></div>
+  <div class="docs-menu-scroll">
+    <ul class="docs-menu docs-menu-home"><li><div class="docs-tocrow"><a class="tocitem" href="../index.html">Home</a></div></li></ul>
+    <nav class="nav" aria-label="Main">
+  <ul class="docs-menu">
+    <li><div class="docs-tocrow"><a class="tocitem" href="../getting-started.html">Getting started</a></div></li>
+        <li class="is-open has-children is-expanded"><div class="docs-tocrow"><a class="tocitem" href="../reference/index.html">Reference</a><button class="docs-chevron" type="button" aria-expanded="true" aria-label="Show or hide the pages under Reference"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../reference/index.html#effect-sizes-outcome-measures-data-prep"><span class="docs-label">Effect Sizes / Outcome Measures / Data Prep</span></a></li><li><a href="../reference/index.html#model-fitting"><span class="docs-label">Model Fitting</span></a></li><li><a href="../reference/index.html#plots-figures"><span class="docs-label">Plots / Figures</span></a></li><li><a href="../reference/index.html#publication-bias"><span class="docs-label">Publication Bias</span></a></li><li><a href="../reference/index.html#inference-methods"><span class="docs-label">Inference Methods</span></a></li><li><a href="../reference/index.html#model-diagnostics"><span class="docs-label">Model Diagnostics</span></a></li><li><a href="../reference/index.html#print-methods"><span class="docs-label">Print Methods</span></a></li><li><a href="../reference/index.html#extractor-functions"><span class="docs-label">Extractor Functions</span></a></li><li><a href="../reference/index.html#convenience-functions"><span class="docs-label">Convenience Functions</span></a></li><li><a href="../reference/index.html#other-methods"><span class="docs-label">Other Methods</span></a></li><li><a href="../reference/index.html#julia-side-types-and-helpers"><span class="docs-label">Julia-side types and helpers</span></a></li><li><a href="../reference/index.html#data-types"><span class="docs-label">Data types</span></a></li><li><a href="../reference/index.html#r-help-topics"><span class="docs-label">R help topics</span></a></li><li class="is-active is-extra"><a href="tes.html" aria-current="page"><span class="docs-label">tes</span></a><ul class="docs-pagetoc"><li><a href="#description"><span class="docs-label">Description</span></a></li><li><a href="#usage"><span class="docs-label">Usage</span></a></li><li><a href="#arguments"><span class="docs-label">Arguments</span></a></li><li><a href="#details"><span class="docs-label">Details</span></a></li><li><a href="#value"><span class="docs-label">Value</span></a></li><li><a href="#note"><span class="docs-label">Note</span></a></li><li><a href="#author"><span class="docs-label">Author</span></a></li><li><a href="#references"><span class="docs-label">References</span></a></li><li><a href="#see-also"><span class="docs-label">See also</span></a></li><li><a href="#examples"><span class="docs-label">Examples</span></a></li><li><a href="#notes-for-julia-users"><span class="docs-label">Notes for Julia users</span></a></li></ul></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../analyses/index.html">Analysis examples</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Analysis examples"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../analyses/p1-bcg-metaregression.html"><span class="docs-label">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</span></a></li><li><a href="../analyses/p2-ee-vs-re-smd.html"><span class="docs-label">Equal-effects or random-effects? Standardised mean differences in nine trials</span></a></li><li><a href="../analyses/p3-tau2-estimators.html"><span class="docs-label">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</span></a></li><li><a href="../analyses/p4-knha-prediction.html"><span class="docs-label">Knapp-Hartung adjustment and prediction intervals</span></a></li><li><a href="../analyses/binary.html"><span class="docs-label">Binary data: Mantel-Haenszel and Peto against inverse variance</span></a></li><li><a href="../analyses/multilevel.html"><span class="docs-label">Multilevel model: schools nested in districts</span></a></li><li><a href="../analyses/multilevel-vcalc.html"><span class="docs-label">Multilevel meta-analysis with a known sampling covariance matrix</span></a></li><li><a href="../analyses/multivariate.html"><span class="docs-label">Multivariate model with a given sampling covariance matrix</span></a></li><li><a href="../analyses/heterogeneity.html"><span class="docs-label">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</span></a></li><li><a href="../analyses/pubbias.html"><span class="docs-label">Is the pooled effect inflated by publication bias?</span></a></li><li><a href="../analyses/influence.html"><span class="docs-label">Outliers and influential studies: residuals, leave-one-out, Cook's distance and DFBETAS</span></a></li><li><a href="../analyses/yusuf1985.html"><span class="docs-label">Peto's method for sparse trials: beta blockers after a heart attack</span></a></li><li><a href="../analyses/raudenbush1985.html"><span class="docs-label">Teacher expectancy: random effects, a moderator, predictions and BLUPs</span></a></li><li><a href="../analyses/raudenbush2009.html"><span class="docs-label">Estimators of between-study variance, Knapp-Hartung and robust inference</span></a></li><li><a href="../analyses/miller1978.html"><span class="docs-label">Pooling proportions with the Freeman-Tukey double arcsine transformation</span></a></li><li><a href="../analyses/morris2008.html"><span class="docs-label">Standardized mean change in pre-post studies</span></a></li><li><a href="../analyses/normand1999.html"><span class="docs-label">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</span></a></li><li><a href="../analyses/berkey1995.html"><span class="docs-label">Random-effects meta-regression of the BCG vaccine trials</span></a></li><li><a href="../analyses/dersimonian2007.html"><span class="docs-label">Comparing estimators of the between-study variance</span></a></li><li><a href="../analyses/gleser2009.html"><span class="docs-label">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</span></a></li><li><a href="../analyses/rothman2008.html"><span class="docs-label">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</span></a></li><li><a href="../analyses/viechtbauer2005.html"><span class="docs-label">Eight estimators of the between-study variance in the random-effects model</span></a></li><li><a href="../analyses/viechtbauer2007a.html"><span class="docs-label">Confidence intervals for the between-study variance</span></a></li><li><a href="../analyses/viechtbauer2007b.html"><span class="docs-label">Random-effects models and moderators: St. John's wort for depression</span></a></li><li><a href="../analyses/stijnen2010.html"><span class="docs-label">Sparse event data: exact likelihoods in place of the normal approximation</span></a></li><li><a href="../analyses/vanhouwelingen1993.html"><span class="docs-label">Odds ratios from 2x2 tables: the exact conditional likelihood</span></a></li><li><a href="../analyses/vanhouwelingen2002.html"><span class="docs-label">From one effect size per trial to a bivariate model of the two arms</span></a></li><li><a href="../analyses/henmi2010.html"><span class="docs-label">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</span></a></li><li><a href="../analyses/konstantopoulos2011.html"><span class="docs-label">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</span></a></li><li><a href="../analyses/lipsey2001.html"><span class="docs-label">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</span></a></li><li><a href="../analyses/cumulative-lau1992.html"><span class="docs-label">Cumulative meta-analysis over time</span></a></li><li><a href="../analyses/cluster-robust.html"><span class="docs-label">Cluster-robust inference for dependent effect sizes</span></a></li><li><a href="../analyses/funnel-asymmetry-magnesium.html"><span class="docs-label">Funnel asymmetry tests and their options: the magnesium trials</span></a></li><li><a href="../analyses/network-senn2013.html"><span class="docs-label">Network meta-analysis from contrasts: glucose-lowering drugs</span></a></li><li><a href="../analyses/matreg-craft2003.html"><span class="docs-label">Regression from pooled correlation matrices</span></a></li><li><a href="../analyses/proportions-glmm.html"><span class="docs-label">Pooling single proportions: transformations against a binomial model</span></a></li><li><a href="../analyses/network-hasselblad1998.html"><span class="docs-label">Network meta-analysis from arm-level counts: smoking cessation</span></a></li><li><a href="../analyses/kalaian1996.html"><span class="docs-label">Two outcomes per study with missing outcomes: coaching for the SAT</span></a></li><li><a href="../analyses/ishak2007.html"><span class="docs-label">Repeated measurements over time: autoregressive structures</span></a></li><li><a href="../analyses/phylogenetic-lim2014.html"><span class="docs-label">Phylogenetic meta-analysis: a known correlation matrix among species</span></a></li><li><a href="../analyses/spatial-maire2019.html"><span class="docs-label">Spatially correlated effects: distance-based structures</span></a></li><li><a href="../analyses/rare-events-nissen2007.html"><span class="docs-label">Rare events: Mantel-Haenszel, Peto and exact models compared</span></a></li><li><a href="../analyses/crede2010.html"><span class="docs-label">Crede et al. (2010): class attendance and grades</span></a></li><li><a href="../analyses/selection-models.html"><span class="docs-label">Selection models: step functions and smooth weight functions</span></a></li><li><a href="../analyses/location-scale.html"><span class="docs-label">Location-scale models: predictors of heterogeneity</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../plots.html">Plots</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Plots"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../plots/forest.html"><span class="docs-label">Forest plot</span></a></li><li><a href="../plots/funnel.html"><span class="docs-label">Funnel plot</span></a></li><li><a href="../plots/radial.html"><span class="docs-label">Radial (Galbraith) plot</span></a></li><li><a href="../plots/labbe.html"><span class="docs-label">L'Abbe plot</span></a></li><li><a href="../plots/baujat.html"><span class="docs-label">Baujat plot</span></a></li><li><a href="../plots/qqnorm.html"><span class="docs-label">Normal quantile-quantile plot</span></a></li><li><a href="../plots/regplot.html"><span class="docs-label">Meta-regression plot</span></a></li><li><a href="../plots/cumul.html"><span class="docs-label">Cumulative meta-analysis plots</span></a></li><li><a href="../plots/influence.html"><span class="docs-label">Influence diagnostics plot</span></a></li><li><a href="../plots/profile.html"><span class="docs-label">Profile likelihood plot</span></a></li><li><a href="../plots/gosh.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/plotrma.html"><span class="docs-label">Default plot of a fitted model</span></a></li><li><a href="../plots/forest-het.html"><span class="docs-label">Forest plot with counts and heterogeneity</span></a></li><li><a href="../plots/forest-subgroups.html"><span class="docs-label">Forest plot by subgroup</span></a></li><li><a href="../plots/forest-multici.html"><span class="docs-label">Forest plot with two interval levels</span></a></li><li><a href="../plots/forest-textpos.html"><span class="docs-label">Forest plot with a moved text column</span></a></li><li><a href="../plots/forest-superscript.html"><span class="docs-label">Forest plot with superscript labels</span></a></li><li><a href="../plots/forest-grouped.html"><span class="docs-label">Forest plot of many estimates per study</span></a></li><li><a href="../plots/orchard.html"><span class="docs-label">Orchard-style forest plot</span></a></li><li><a href="../plots/caterpillar.html"><span class="docs-label">Caterpillar plot</span></a></li><li><a href="../plots/exact-ci.html"><span class="docs-label">Wald and exact confidence intervals</span></a></li><li><a href="../plots/aggregated.html"><span class="docs-label">Forest plot of aggregated estimates</span></a></li><li><a href="../plots/missing.html"><span class="docs-label">Forest plot that keeps missing data</span></a></li><li><a href="../plots/labbe-plot.html"><span class="docs-label">The L'Abbe plot for binary outcomes</span></a></li><li><a href="../plots/forest-plot-revman.html"><span class="docs-label">Forest plot in a RevMan-like layout</span></a></li><li><a href="../plots/funnel-plot-with-limit-estimate.html"><span class="docs-label">Funnel plot with a limit estimate</span></a></li><li><a href="../plots/contour-enhanced-funnel-plot-2.html"><span class="docs-label">Contour-enhanced funnel plot with precision on the vertical axis</span></a></li><li><a href="../plots/forest-plot-bmj.html"><span class="docs-label">Forest plot in the style of a journal figure</span></a></li><li><a href="../plots/forest-plot-orchard-style.html"><span class="docs-label">Forest plot in orchard style</span></a></li><li><a href="../plots/gosh-plot.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/permutation-distribution.html"><span class="docs-label">Plot of a permutation distribution</span></a></li><li><a href="../plots/profile-likelihood-multilevel.html"><span class="docs-label">Profile likelihood plots for multilevel models</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../function-map.html">Function map</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../tips.html">Tips</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../notes/index.html">Tips and notes</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Tips and notes"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../notes/assembling-data-or.html"><span class="docs-label">Assembling data for a meta-analysis of odds ratios</span></a></li><li><a href="../notes/assembling-data-smd.html"><span class="docs-label">Assembling data for a meta-analysis of standardized mean differences</span></a></li><li><a href="../notes/input-to-rma-function.html"><span class="docs-label">Giving effect sizes to rma(): variances or standard errors</span></a></li><li><a href="../notes/regression-with-rma.html"><span class="docs-label">Linear regression and the mixed-effects meta-regression model</span></a></li><li><a href="../notes/rma-uni-vs-rma-mv.html"><span class="docs-label">A comparison of rma() and rma.mv()</span></a></li><li><a href="../notes/rma-vs-lm-lme-lmer.html"><span class="docs-label">A comparison of rma() with lm(), lme() and lmer()</span></a></li><li><a href="../notes/two-stage-analysis.html"><span class="docs-label">Two-stage analysis versus linear mixed-effects models</span></a></li><li><a href="../notes/comp-mh-different-software.html"><span class="docs-label">Comparing the Mantel-Haenszel method across programs</span></a></li><li><a href="../notes/random-effects-mh-method.html"><span class="docs-label">The random-effects Mantel-Haenszel method</span></a></li><li><a href="../notes/hunter-schmidt-method.html"><span class="docs-label">Hunter and Schmidt estimator for correlations</span></a></li><li><a href="../notes/clogit-paired-binary-data.html"><span class="docs-label">Matched-pair binary data: conditional logistic regression in a meta-analysis</span></a></li><li><a href="../notes/models-with-or-without-intercept.html"><span class="docs-label">Meta-regression models with or without an intercept</span></a></li><li><a href="../notes/meta-regression-with-log-rr.html"><span class="docs-label">Reading meta-regression coefficients when the outcome is a log risk ratio</span></a></li><li><a href="../notes/testing-factors-lincoms.html"><span class="docs-label">Testing factors and linear combinations of coefficients</span></a></li><li><a href="../notes/multiple-factors-interactions.html"><span class="docs-label">Models with multiple factors and their interactions</span></a></li><li><a href="../notes/computing-adjusted-effects.html"><span class="docs-label">Computing adjusted effects from a meta-regression</span></a></li><li><a href="../notes/diff-omnibus-vs-individual-tests.html"><span class="docs-label">Why the omnibus test and the tests of single coefficients can disagree</span></a></li><li><a href="../notes/increasing-tau2-when-adding-moderators.html"><span class="docs-label">When tau^2 goes up after adding a moderator</span></a></li><li><a href="../notes/ci-for-r2.html"><span class="docs-label">Confidence intervals for R2 in a meta-regression</span></a></li><li><a href="../notes/comp-two-independent-estimates.html"><span class="docs-label">Comparing estimates of independent meta-analyses</span></a></li><li><a href="../notes/different-tau2-across-subgroups.html"><span class="docs-label">Letting tau^2 differ across subgroups</span></a></li><li><a href="../notes/non-linear-meta-regression.html"><span class="docs-label">Curved relationships in meta-regression</span></a></li><li><a href="../notes/bootstrapping-with-ma.html"><span class="docs-label">Bootstrapping with meta-analytic models</span></a></li><li><a href="../notes/model-selection-with-glmulti-and-mumin.html"><span class="docs-label">Model selection and multimodel inference for a meta-regression</span></a></li><li><a href="../notes/multiple-imputation-with-mice-and-metafor.html"><span class="docs-label">Multiple imputation for missing moderators</span></a></li><li><a href="../notes/i2-multilevel-multivariate.html"><span class="docs-label">I^2 for multilevel and multivariate models</span></a></li><li><a href="../notes/weights-in-rma-mv-models.html"><span class="docs-label">Weights in models fitted with rma.mv()</span></a></li><li><a href="../notes/speeding-up-model-fitting.html"><span class="docs-label">Speeding up model fitting</span></a></li><li><a href="../notes/convergence-problems-rma.html"><span class="docs-label">Convergence problems with the rma() function</span></a></li><li><a href="../notes/convergence-problems-rma-mv.html"><span class="docs-label">Convergence problems with rma.mv()</span></a></li><li><a href="../notes/model-selection-with-glmulti.html"><span class="docs-label">Model selection with an all-subsets search (replaces the glmulti page)</span></a></li><li><a href="../notes/rma-vs-lm-and-lme.html"><span class="docs-label">A comparison of rma() with lm() and lme() (superseded)</span></a></li><li><a href="../notes/deltamethod.html"><span class="docs-label">Standard errors of transformed estimates: the delta method</span></a></li><li><a href="../notes/blup-ranef-multilevel.html"><span class="docs-label">Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a></li><li><a href="../notes/effect-size-conversion.html"><span class="docs-label">Recovering effect sizes from incomplete reports</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../recipes.html">Recipes</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../datasets.html">Datasets</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../help.html">Help</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../faq.html">FAQ</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../features.html">Features</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../compared-with-r.html">Compared with R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../match-r.html">How closely we match R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../three-way.html">R, Python and Julia compared</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../verification.html">Verification</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../limitations.html">Limitations</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../news.html">News</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../updates.html">Updates</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../credits-and-links.html">Credits and links</a></div></li>
+  </ul>
+</nav>
+  </div>
+</aside>
+<div class="docs-main">
+  <header class="docs-navbar">
+    <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../reference/index.html">Reference</a></li><li><a href="tes.html" aria-current="page">tes</a></li></ol></nav>
+    <div class="docs-right">
+      <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
+      <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
+        <p class="docs-settings-title">Settings</p>
+        <label for="docs-theme-select">Theme</label>
+        <select id="docs-theme-select">
+          <option value="auto">Automatic (follow the system)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="docs-settings-note">Generated on 2026-12-02 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="content">
+<p class="notice">Preview built 2026-12-02, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Reference</a> / Function</p>
+<h1><code>tes</code></h1>
+<p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/tes.html">tes on the metafor reference site</a>.</p>
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.tes" href="#Metafor.tes"><code>Metafor.tes</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 908 to 1059</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">tes(x; vi=nothing, sei=nothing, subset=nothing, data=nothing, H0=0,
+    alternative=&quot;two.sided&quot;, alpha=0.05, theta=nothing, tau2=nothing,
+    test=nothing, tes_alternative=&quot;greater&quot;, tes_alpha=0.1, progbar=false,
+    correct=false, rel_tol=0.0001220703125, subdivisions=100, tau2_lb=0,
+    find_lim=true)
+tes(x::AbstractVector{&lt;:Real}, vi::AbstractVector{&lt;:Real}; sei=nothing,
+    subset=nothing, data=nothing, H0=0, alternative=&quot;two.sided&quot;,
+    alpha=0.05, theta=nothing, tau2=nothing, test=nothing,
+    tes_alternative=&quot;greater&quot;, tes_alpha=0.1, progbar=false, correct=false,
+    rel_tol=0.0001220703125, subdivisions=100, tau2_lb=0, find_lim=true)</pre><p class="lead docstring-summary">Test of Excess Significance</p></div></article>
+<h2 id="description">Description</h2><p>Function that carries out the test of excess significance.</p>
+<h2 id="usage">Usage</h2><p class="small">The Julia signature is at the top of this page. R's own usage is on <a id="r-usage" href="https://wviechtb.github.io/metafor/reference/tes.html#ref-usage">R's reference page</a>.</p>
+<h2 id="arguments">Arguments</h2><table class="ref args" id="arguments-table"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th><th>Description</th></tr></thead><tbody><tr><td class="argname"><code>x</code></td><td class="rname"><code>x</code></td><td class="default">(required)</td><td>a vector with the effect size estimates or a fitted model (R class &quot;rma&quot;).</td></tr><tr><td class="argname"><code>vi</code></td><td class="rname"><code>vi</code></td><td class="default"><code>nothing</code> or (required)</td><td>vector with the corresponding sampling variances. Ignored if x is a fitted model.</td></tr><tr><td class="argname"><code>sei</code></td><td class="rname"><code>sei</code></td><td class="default"><code>nothing</code></td><td>vector with the corresponding standard errors (note: only one of the two, vi or sei, needs to be specified).</td></tr><tr><td class="argname"><em>(no Julia argument)</em></td><td class="rname"><code>subset</code></td><td class="default"><em>(not applicable)</em></td><td><strong>Not available yet in Julia.</strong> optional (logical or numeric) vector to specify the subset of studies that should be included. Ignored if x is a fitted model.<br><span class="small">In Julia: Not available yet in Julia; subset the vectors before calling tes.</span></td></tr><tr><td class="argname"><em>(no Julia argument)</em></td><td class="rname"><code>data</code></td><td class="default"><em>(not applicable)</em></td><td><strong>Not available yet in Julia.</strong> optional data frame containing the variables given to the arguments above.<br><span class="small">In Julia: Not available yet in Julia; pass the columns themselves (for example dat.yi).</span></td></tr><tr><td class="argname"><code>H0</code></td><td class="rname"><code>H0</code></td><td class="default"><code>0</code></td><td>numeric value to specify the value under the null hypothesis (the default is 0).</td></tr><tr><td class="argname"><code>alternative</code></td><td class="rname"><code>alternative</code></td><td class="default"><code>&quot;two.sided&quot;</code></td><td>character string to specify the sidedness of the hypothesis when testing the effect size estimates. Possible options are &quot;two.sided&quot; (the default), &quot;greater&quot;, or &quot;less&quot;. Can be abbreviated.</td></tr><tr><td class="argname"><code>alpha</code></td><td class="rname"><code>alpha</code></td><td class="default"><code>0.05</code></td><td>alpha level for testing the effect size estimates (the default is 0.05).</td></tr><tr><td class="argname"><code>theta</code></td><td class="rname"><code>theta</code></td><td class="default"><code>nothing</code></td><td>optional numeric value to specify the value of the (average) true effect under the alternative hypothesis. If unspecified, it will be estimated based on the data or the value is taken from the fitted model.</td></tr><tr><td class="argname"><code>tau2</code></td><td class="rname"><code>tau2</code></td><td class="default"><code>nothing</code></td><td>optional numeric value to specify the amount of heterogeneity in the true effects. If unspecified, the true effects are assumed to be homogeneous or the value is taken from the fitted model.</td></tr><tr><td class="argname"><code>test</code></td><td class="rname"><code>test</code></td><td class="default"><code>nothing</code></td><td>optional character string to specify the type of test to use for conducting the test of excess significance. Possible options are &quot;chi2&quot;, &quot;binom&quot;, or &quot;exact&quot;. If unspecified, the function chooses the type of test based on the data.</td></tr><tr><td class="argname"><code>tes_alternative</code></td><td class="rname"><code>tes.alternative</code></td><td class="default"><code>&quot;greater&quot;</code></td><td>character string to specify the sidedness of the hypothesis for the test of excess significance. Possible options are &quot;greater&quot; (the default), &quot;two.sided&quot;, or &quot;less&quot;. Can be abbreviated.</td></tr><tr><td class="argname"><code>progbar</code></td><td class="rname"><code>progbar</code></td><td class="default"><code>false</code></td><td>logical to specify whether a progress bar should be shown. Only relevant when conducting an exact test.<br><span class="small">In Julia: The default is false in Julia (R uses true).</span></td></tr><tr><td class="argname"><code>tes_alpha</code></td><td class="rname"><code>tes.alpha</code></td><td class="default"><code>0.1</code></td><td>alpha level for the test of excess significance (the default is 0.10). Only relevant for finding the 'limit estimate'.</td></tr><tr><td class="argname"><code>digits</code> <span class="small">(argument of <a href="rtext_tes.html"><code>rtext_tes</code></a>)</span></td><td class="rname"><code>digits</code></td><td class="default"><code>nothing</code></td><td><strong>Not available yet in Julia.</strong> optional integer to specify the number of decimal places to which the printed results should be rounded.<br><span class="small">In Julia: Not an argument of tes in Julia; give digits to rtext_tes instead.</span><br><span class="small">In Julia this argument belongs to <a href="rtext_tes.html"><code>rtext_tes</code></a>, not to <a href="tes.html"><code>tes</code></a>.</span></td></tr><tr><td class="argname"><code>kw...</code></td><td class="rname"><code>...</code></td><td class="default"><em>(not applicable)</em></td><td>other arguments.<br><span class="small">In Julia: Explicit keywords: correct=false, rel_tol, subdivisions=100, tau2_lb=0, find_lim=true.</span></td></tr><tr><td class="argname"><code>subset</code></td><td class="rname"><code>subset</code></td><td class="default"><code>nothing</code></td><td>optional (logical or numeric) vector to specify the subset of rows to include when aggregating the estimates (numeric values are 1-based row numbers, negative values exclude rows, as in R). <span class="small">(From R's help topic <a href="aggregate.html"><code>aggregate.escalc</code></a>.)</span></td></tr><tr><td class="argname"><code>data</code></td><td class="rname"><code>data</code></td><td class="default"><code>nothing</code></td><td>a data frame in wide format (for example a NamedTuple of columns, a DataFrame, or the result of to_wide). <span class="small">(From R's help topic <a href="contrmat.html"><code>contrmat</code></a>.)</span></td></tr><tr><td class="argname"><code>correct</code></td><td class="rname"><code>(native) tables, slab, add, to, drop00, correct</code> <span class="small">(through <code>...</code> in R)</span></td><td class="default"><code>false</code></td><td>for RmaMh and RmaPeto fits, which do not store the 2x2 tables or labels: the tables as tables=(ai=..., bi=..., ci=..., di=...), the study labels, and the add, to, drop00 and correct settings used when the model was fitted (if they were not the defaults). <span class="small">(From R's help topic <a href="baujat.html"><code>baujat</code></a>.)</span></td></tr><tr><td class="argname"><code>rel_tol</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>0.0001220703125</code></td><td>numerical-integration settings used when <code>tau2 &gt; 0</code>.</td></tr><tr><td class="argname"><code>subdivisions</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>100</code></td><td>numerical-integration settings used when <code>tau2 &gt; 0</code>.</td></tr><tr><td class="argname"><code>tau2_lb</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>0</code></td><td>lower bound for tau^2 (default 0).</td></tr><tr><td class="argname"><code>find_lim</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>true</code></td><td>whether to search for the limit estimate (default true).</td></tr></tbody></table>
+<h2 id="details">Details</h2><p>The function performs the test of excess significance of Ioannidis and Trikalinos (2007). It examines whether the number of significant findings observed exceeds the number expected from the power of the tests. Too many significant tests may be a sign that the collection of studies does not represent all the studies conducted on a given topic.</p>
+<p>Argument x takes either a fitted model or a vector of effect size estimates. In the latter case, the sampling variances go in vi, or the standard errors in sei.</p>
+<p>Each estimate is tested for significance with a standard Wald-type test, i.e., $z_i = (y_i - H_0) / \sqrt{v_i}$ is compared with the matching critical value(s) from a standard normal distribution (e.g., ±1.96 for alternative=&quot;two.sided&quot; and alpha=0.05, the defaults). O stands for the observed number of significant tests.</p>
+<p>Take a given value of the (average) true effect, denoted θ. If θ is not specified, it is the average of the effect size estimates weighted by inverse variance, or it is taken from the model object. $1-\beta_i$ denotes the power of the ith test, where $\beta_i$ is the Type II error probability. When $\tau^2 &gt; 0$, $1-\beta_i$ denotes the expected power, which is computed by integrating the power over a normal distribution with mean θ and variance $\tau^2$. $E = \sum_{i=1}^k (1-\beta_i)$ is the expected number of significant tests.</p>
+<p>The test of excess significance checks whether O is significantly greater than E (if tes_alternative=&quot;greater&quot;). Options are Pearson's chi-square test (test=&quot;chi2&quot;), a binomial test (test=&quot;binom&quot;), and an exact test (test=&quot;exact&quot;), the last described in Francis (2013). When test is not given, an exact test is done if the number of elements of the sum to be computed is at most 10^6, and a chi-square test otherwise.</p>
+<p>An iterative search can also find the value of θ at which the test of excess significance gives a p-value equal to tes_alpha (0.10 by default). Ioannidis and Trikalinos (2007) call this value the 'limit estimate' and denote it $\theta_{lim}$. The limit estimate cannot be computed when the p-value exceeds tes_alpha even at θ = H0.</p>
+
+<h2 id="value">Value</h2><p><span class="jl-note">A Dict{String,Any} keyed by R's element names (for example res[&quot;pval&quot;], res[&quot;theta.lim&quot;]).</span> <span class="jl-note">The results are formatted with rtext_tes (R's print).</span></p><table class="ref"><thead><tr><th>Julia field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>k</code></td><td><code>k</code></td><td>the number of studies included in the analysis.</td></tr><tr><td><code>O</code></td><td><code>O</code></td><td>the observed number of significant tests.</td></tr><tr><td><code>E</code></td><td><code>E</code></td><td>the expected number of significant tests.</td></tr><tr><td><code>OEratio</code></td><td><code>OEratio</code></td><td>the ratio of O over E.</td></tr><tr><td><code>test</code></td><td><code>test</code></td><td>the type of test conducted.</td></tr><tr><td><code>pval</code></td><td><code>pval</code></td><td>the p-value of the test of excess significance.</td></tr><tr><td><code>power</code></td><td><code>power</code></td><td>the (estimated) power of the tests.</td></tr><tr><td><code>sig</code></td><td><code>sig</code></td><td>logical vector indicating which tests were significant.</td></tr><tr><td><code>theta</code></td><td><code>theta</code></td><td>the value of θ used for computing the power of the tests.</td></tr><tr><td><code>&quot;theta.lim&quot;</code></td><td><code>theta.lim</code></td><td>the 'limit estimate' (i.e., θ_lim).</td></tr><tr><td><span class="small">(other fields)</span></td><td><code>...</code></td><td>some additional elements/values.</td></tr></tbody></table>
+<h2 id="note">Note</h2><p>When tes_alternative=&quot;greater&quot; (the default), then the function tests if O is significantly greater than E and hence this is indeed a test of excess significance. When tes_alternative=&quot;two.sided&quot;, then the function tests if O differs significantly from E in either direction and hence it would be more apt to describe this as a test of (in)consistency (between O and E). Finally, one can also set tes_alternative=&quot;less&quot;, in which case the function tests if O is significantly lower than E, which could be considered a test of excess non-significance. When tes_alternative=&quot;two.sided&quot;, one can actually compute two limit estimates. The function attempts to compute both. The function computes the significance and power of the studies based on Wald-type tests regardless of the effect size measure used as input. This works as an adequate approximation as long as the within-study sample sizes are not too small. Note that the test is not a test for publication bias but a test whether the set of studies includes an unusual number of significant findings given the power of the studies. The general usefulness of the test and its usefulness under particular circumstances (e.g., when there is substantial heterogeneity in the true effects) has been the subject of considerable debate. See Francis (2013) and the commentaries on this article in the same issue of the journal.</p>
+<h2 id="author">Author</h2><p>Wolfgang Viechtbauer (wvb@metafor-project.org, https://www.metafor-project.org).</p><p><span class="jl-note">Julia version (metafor for Julia): Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</span></p><p class="small">Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).</p>
+<h2 id="references">References</h2><ul class="refs"><li>Francis, G. (2013). Replication, statistical consistency, and publication bias. Journal of Mathematical Psychology, 57(5), 153-169. <a href="https://doi.org/10.1016/j.jmp.2013.02.003">https://doi.org/10.1016/j.jmp.2013.02.003</a></li><li>Ioannidis, J. P. A., &amp; Trikalinos, T. A. (2007). An exploratory test for an excess of significant findings. Clinical Trials, 4(3), 245-253. <a href="https://doi.org/10.1177/1740774507079441">https://doi.org/10.1177/1740774507079441</a></li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul>
+<h2 id="see-also">See also</h2><p><a href="regtest.html"><code>regtest</code></a> for the regression test, <a href="ranktest.html"><code>ranktest</code></a> for the rank correlation test, <a href="trimfill.html"><code>trimfill</code></a> for the trim and fill method, <a href="fsn.html"><code>fsn</code></a> to compute the fail-safe N (file drawer analysis), and <a href="selmodel.html"><code>selmodel</code></a> for selection models.</p>
+<h2 id="examples">Examples</h2><p class="small">A worked example in Julia (the file <code>examples/rd/tes.jl</code> in the repository, without the lines that record its output), with all of its comments. The script below was run when this page was built: a statement that raised an error in Julia is commented out, with that error, so the script runs as printed.</p>
+<pre class="code" id="julia-example"># Examples of R help page tes (metafor 5.3-4), translated to Julia.
+using Metafor
+
+### calculate log risk ratios and corresponding sampling variances
+dat_dorn = load_dataset(&quot;dat.dorn2007&quot;)
+es = escalc(&quot;RR&quot;; ai=Symbol(&quot;x.a&quot;), n1i=Symbol(&quot;n.a&quot;), ci=Symbol(&quot;x.p&quot;), n2i=Symbol(&quot;n.p&quot;), data=dat_dorn)
+dat = (yi=es.yi, vi=es.vi)
+
+### conduct test of excess significance (using test=&quot;chi2&quot; to speed things up)
+tes(dat.yi; vi=dat.vi, test=&quot;chi2&quot;)
+
+### same as fitting an EE model and then passing the object to the function
+res = rma(dat.yi, dat.vi; data=dat, method=&quot;EE&quot;)
+tes(res; test=&quot;chi2&quot;)
+
+thetas = range(0, 1; length=101)
+pvals = [tes(dat.yi; vi=dat.vi, test=&quot;chi2&quot;, theta=th)[&quot;pval&quot;] for th in thetas]
+# plot()/abline() are base-R graphics calls; not translated
+sav = tes(dat.yi; vi=dat.vi, test=&quot;chi2&quot;)
+
+alphas = range(0.01, 0.99; length=101)
+pvals = [tes(dat.yi; vi=dat.vi, test=&quot;chi2&quot;, alpha=a)[&quot;pval&quot;] for a in alphas]
+
+### illustrate limit estimate (value of theta where p-value of test is equal to tes.alpha)
+### examine significance of test as a function of alpha (to examine 'significance chasing')</pre>
+<h3 id="example-output">Output</h3><p class="small">What Julia prints when the script above is run: the first line of each statement, then what it prints. Nothing is edited.</p><pre class="code output" id="julia-example-output"># tes(dat.yi; vi=dat.vi, test=&quot;chi2&quot;)
+
+Test of Excess Significance
+
+Observed Number of Significant Findings: 10 (out of 19)
+Expected Number of Significant Findings: 4.9233
+Observed Number / Expected Number:       2.0311
+
+Estimated Power of Tests (based on theta = 0.3123)
+
+   min      q1  median      q3     max 
+0.0894  0.1270  0.2118  0.3537  0.5397 
+
+Test of Excess Significance: p = 0.0039 (X^2 = 7.0656, df = 1)
+Limit Estimate (theta_lim):  0.4062 (where p = 0.1)
+
+# tes(res; test=&quot;chi2&quot;)
+
+Test of Excess Significance
+
+Observed Number of Significant Findings: 10 (out of 19)
+Expected Number of Significant Findings: 4.9233
+Observed Number / Expected Number:       2.0311
+
+Estimated Power of Tests (based on theta = 0.3123)
+
+   min      q1  median      q3     max 
+0.0894  0.1270  0.2118  0.3537  0.5397 
+
+Test of Excess Significance: p = 0.0039 (X^2 = 7.0656, df = 1)
+Limit Estimate (theta_lim):  0.4062 (where p = 0.1)</pre>
+<p class="small">All R examples are translated.</p>
+<p class="small r-example-link">Wolfgang Viechtbauer's version of this example, in R: <a href="https://wviechtb.github.io/metafor/reference/tes.html#ref-examples">tes in the metafor reference</a>. <a href="../r-check/reference/tes.html">R code of the example and the calls it makes</a>.</p>
+
+
+<section class="julia-notes"><h2 id="notes-for-julia-users">Notes for Julia users</h2><p class="small">R help topic <code>tes</code> (R metafor 5.3-4), translated for Julia; R name(s): <code>tes</code>. R's own page: <a href="https://wviechtb.github.io/metafor/reference/tes.html">wviechtb.github.io/metafor</a> (an outside website, not checked automatically). Section: <a href="index.html#publication-bias">Publication Bias</a>. The same help topic also describes <a href="rtext_tes.html"><code>rtext_tes</code></a>.</p>
+<h3>Help text in the Julia package</h3>
+<p class="small">The docstring of the Julia function, which you get with <code>?tes</code> in Julia.</p><article class="docstring"><header class="docstring-header"><a class="docstring-binding" href="#Metafor.tes"><code>Metafor.tes</code></a><span class="docstring-category">Function</span></header><div class="docstring-body"><pre><code>tes&#40;x; vi&#61;nothing, sei&#61;nothing, subset&#61;nothing, data&#61;nothing, H0&#61;0, alternative&#61;&quot;two.sided&quot;, alpha&#61;0.05, theta&#61;nothing,
+    tau2&#61;nothing, test&#61;nothing, tes_alternative&#61;&quot;greater&quot;, tes_alpha&#61;0.10, progbar&#61;false,
+    correct&#61;false, rel_tol, subdivisions&#61;100, tau2_lb&#61;0, find_lim&#61;true&#41;</code></pre>
+<p>Test of excess significance &#40;Ioannidis and Trikalinos&#41;. It compares the observed number of statistically significant studies with the number expected from the studies&#39; power; too many significant results may indicate that the set of studies is not representative of all studies done. Counterpart of R&#39;s <code>tes&#40;&#41;</code>.</p>
+<h1>Arguments</h1>
+<ul>
+<li><p><code>x</code>: a vector of effect size estimates, or a fitted model &#40;<code>rma</code>&#41; object.</p>
+</li>
+<li><p><code>vi</code>, <code>sei</code>: sampling variances or standard errors &#40;ignored if <code>x</code> is a model&#41;.</p>
+</li>
+<li><p><code>H0</code>: null value for the per-study Wald tests &#40;default 0&#41;.</p>
+</li>
+<li><p><code>alternative</code>: <code>&quot;two.sided&quot;</code> &#40;default&#41;, <code>&quot;greater&quot;</code> or <code>&quot;less&quot;</code>; sidedness of the per-study tests.</p>
+</li>
+<li><p><code>alpha</code>: level for the per-study tests &#40;default 0.05&#41;.</p>
+</li>
+<li><p><code>theta</code>: assumed true average effect; estimated from the data &#40;or taken from the model&#41; if omitted.</p>
+</li>
+<li><p><code>tau2</code>: assumed heterogeneity; treated as 0 &#40;or taken from the model&#41; if omitted.</p>
+</li>
+<li><p><code>test</code>: <code>&quot;chi2&quot;</code>, <code>&quot;binom&quot;</code> or <code>&quot;exact&quot;</code>; chosen from the data if omitted.</p>
+</li>
+<li><p><code>tes_alternative</code>: sidedness of the excess-significance test, default <code>&quot;greater&quot;</code>.</p>
+</li>
+<li><p><code>tes_alpha</code>: level used when searching for the &quot;limit estimate&quot; &#40;default 0.10&#41;.</p>
+</li>
+<li><p><code>progbar</code>: show a progress bar &#40;exact test only; default <code>false</code>&#41;.</p>
+</li>
+<li><p><code>correct</code>: continuity-correction switch &#40;default <code>false</code>&#41;.</p>
+</li>
+<li><p><code>rel_tol</code>, <code>subdivisions</code>: numerical-integration settings used when <code>tau2 &gt; 0</code>.</p>
+</li>
+<li><p><code>tau2_lb</code>: lower bound for tau^2 &#40;default 0&#41;.</p>
+</li>
+<li><p><code>find_lim</code>: whether to search for the limit estimate &#40;default <code>true</code>&#41;.</p>
+</li>
+</ul>
+<p>Returns a <code>Dict&#123;String,Any&#125;</code> keyed by R&#39;s element names.</p>
+<h1>Example</h1>
+<pre><code class="language-julia">yi &#61; &#91;0.10, 0.35, -0.20, 0.50, 0.28, 0.05, 0.40, 0.15&#93;   # made-up effect sizes
+vi &#61; &#91;0.04, 0.06, 0.03, 0.09, 0.05, 0.02, 0.08, 0.07&#93;    # made-up sampling variances
+res &#61; tes&#40;yi; vi &#61; vi&#41;
+res &#61; tes&#40;yi; vi &#61; vi, theta &#61; 0.2, tau2 &#61; 0.01, test &#61; &quot;chi2&quot;&#41;</code></pre>
+</div></article>
+<h3>Compared with R</h3>
+<div class="notice"><p><strong>Status: <span class="badge caution">Recorded comparison, counts not reconciled</span></strong>. This label follows from the figures of the group below. Counts not reconciled: the recorded figures do not add up, so they are shown as recorded and are not a match count.. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>Publication bias and related tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif</dd>
+<dt>R reference cases</dt><dd>603 (51 are R errors)</dd>
+<dt>Matched by Julia</dt><dd>597 matched (project notes; the aggregate suite passes in the project's run).</dd>
+<dt>Unmatched, measured gap</dt><dd>5 vif reestimate=TRUE cases on rma.mv are not implemented in Julia and are NOT VERIFIED.</dd>
+<dt>Tolerance recorded</dt><dd>not recorded</dd>
+<dt>Source</dt><dd><code>The project notes section 4; project notes</code></dd>
+</dl>
+<p class="notice"><strong>Counts not reconciled: the recorded figures do not add up, so they are shown as recorded and are not a match count.</strong> 603 R cases are recorded and 597 matched, so 6 are unmatched, but the gaps listed cover only 5 case(s). 1 unmatched case(s) are not accounted for. The record also says some of the cases are R errors and does not say whether they are inside the matched count.</p>
+<p class="note">These figures are for the whole group of 8 names tested together (the Group line above); they are not a count for this function alone. See <a href="../verification.html#bias">this group on the Verification page</a>.</p>
+<h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/tes.html"><code>tes</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/tes.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/tes.html"><code>tes</code></a></li></ul></div></section>
+
+  </main>
+  
+  <footer class="site-footer"><p>Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Julia version). GPL-2.0-only.</p>
+<p>Metafor.jl (metafor for Julia), by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer, is translated from the R package <strong>metafor</strong> by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, pinned commit 0031b3e), licensed under GPL (>= 2). The code is derived from metafor, Copyright (C) Wolfgang Viechtbauer, and modified here (translated to Julia, 2026); see the provenance notes in the repository. Metafor.jl itself is licensed under <strong>GPL-2.0-only</strong>.</p><p class="docs-powered">Powered by a documentation generator written in Julia for this site and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></footer>
+</div>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var sb = doc.getElementById("docs-sidebar"), btn = doc.getElementById("docs-sidebar-button");
+  function closeSidebar() { sb.classList.remove("is-open"); doc.body.classList.remove("sidebar-open"); btn.setAttribute("aria-expanded", "false"); }
+  if (btn && sb) {
+    btn.addEventListener("click", function () {
+      var open = sb.classList.toggle("is-open"); doc.body.classList.toggle("sidebar-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
+    doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
+  }
+  // collapsible sections of the page tree
+  doc.querySelectorAll(".docs-chevron").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var li = b.closest("li"), open = li.classList.toggle("is-expanded");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  var act = sb && sb.querySelector("a[aria-current=page]");
+  if (act && act.scrollIntoView) { var sc = sb.querySelector(".docs-menu-scroll"); if (sc) sc.scrollTop = Math.max(0, act.offsetTop - sc.clientHeight / 3); }
+  // settings menu: theme choice
+  var gear = doc.getElementById("docs-settings-button"), panel = doc.getElementById("docs-settings");
+  if (gear && panel) {
+    gear.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden = !panel.hidden; gear.setAttribute("aria-expanded", panel.hidden ? "false" : "true"); });
+    doc.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); } });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); gear.focus(); } });
+  }
+  var sel = doc.getElementById("docs-theme-select");
+  if (sel) {
+    var cur = root.getAttribute("data-theme"); sel.value = cur === "light" || cur === "dark" ? cur : "auto";
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      if (v === "auto") { root.removeAttribute("data-theme"); try { localStorage.removeItem("mf-theme"); } catch (e) {} }
+      else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
+    });
+  }
+  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
+  if (q && res && menu) {
+    var base = q.getAttribute("data-root") || "";
+    function run() {
+      var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
+      if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
+      var words = s.split(/\s+/), hits = [];
+      for (var i = 0; i < pages.length; i++) {
+        var t = pages[i][1].toLowerCase(), ok = true;
+        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
+        if (ok) hits.push(pages[i]);
+      }
+      hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
+      res.textContent = "";
+      var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      var ul = doc.createElement("ul");
+      hits.slice(0, 60).forEach(function (p) {
+        var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
+        a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
+        a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);
+      });
+      res.appendChild(cnt); res.appendChild(ul); res.hidden = false; menu.hidden = true;
+    }
+    q.addEventListener("input", run);
+    q.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return; e.preventDefault();
+      var first = res.querySelector("a"); if (first) window.location.href = first.getAttribute("href");
+    });
+  }
+  // syntax colouring
+  var KW = {
+    julia: "function end if elseif else for while in return let do begin true false nothing missing const struct mutable module using import export try catch finally break continue where isa abstract type macro quote local global",
+    r: "function if else for while in return TRUE FALSE NULL NA Inf NaN library require repeat break next",
+    python: "def return if elif else for while in import from as True False None and or not with try except finally lambda class pass"
+  };
+  function langOf(pre) {
+    var c = pre.querySelector("code"), cls = (c ? c.className : "") + " " + pre.className;
+    if (/\bshell\b|language-(sh|bash)/.test(cls)) return null;
+    if (/language-julia/.test(cls)) return "julia";
+    if (/language-r\b|\br-code\b|\br-example\b/.test(cls)) return "r";
+    if (/language-python/.test(cls)) return "python";
+    if (pre.closest(".pane-jl")) return "julia";
+    if (pre.closest(".pane-r") || pre.closest("details.r-example")) return "r";
+    if (pre.closest(".pane-py")) return "python";
+    if (/\bsig\b/.test(pre.className) || pre.id === "julia-example" || pre.id === "julia-example-not-run") return "julia";
+    if (/\bcode\b/.test(pre.className)) return "julia";
+    return null;
+  }
+  function colour(text, lang) {
+    var kw = {}; KW[lang].split(" ").forEach(function (w) { kw[w] = 1; });
+    var out = "", i = 0, n = text.length, prev = "";
+    function span(c, s) { return '<span class="hl-' + c + '">' + esc2(s) + "</span>"; }
+    function esc2(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    while (i < n) {
+      var ch = text[i], rest = text.slice(i), m;
+      if ((i === 0 || text[i - 1] === "\n") && (m = /^(julia>|>>>|> )/.exec(rest)) && (lang === "julia" ? m[1] === "julia>" : m[1] !== "julia>")) { out += span("prompt", m[1]); i += m[1].length; prev = " "; continue; }
+      if (ch === "#") { var e = text.indexOf("\n", i); if (e === -1) e = n; out += span("comment", text.slice(i, e)); i = e; continue; }
+      if (ch === '"' || (ch === "'" && lang !== "julia")) {
+        var q3 = rest.slice(0, 3) === '\x22\x22\x22' ? '\x22\x22\x22' : ch, j = i + q3.length;
+        while (j < n && text.slice(j, j + q3.length) !== q3) { if (text[j] === "\x5c") j++; j++; }
+        j = Math.min(n, j + q3.length); out += span("string", text.slice(i, j)); i = j; prev = '"'; continue;
+      }
+      if (lang === "julia" && ch === "'" && (m = /^'(\\.|[^'\\\n])'/.exec(rest)) && !/[\w)\]]/.test(prev)) { out += span("string", m[0]); i += m[0].length; prev = "'"; continue; }
+      if (lang === "julia" && ch === ":" && /[\s(,=\[{]/.test(prev || " ") && (m = /^:[A-Za-z_][A-Za-z0-9_!]*/.exec(rest))) { out += span("symbol", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (lang === "julia" && ch === "@" && (m = /^@[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) { out += span("macro", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (/[0-9]/.test(ch) && !/[A-Za-z_0-9.]/.test(prev) && (m = /^(0x[0-9a-fA-F]+|[0-9][0-9_]*(\.[0-9]+)?([eE][-+]?[0-9]+)?)/.exec(rest))) { out += span("number", m[0]); i += m[0].length; prev = "0"; continue; }
+      if (/[A-Za-z_]/.test(ch) && (m = /^[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) {
+        if (kw[m[0]]) out += span("keyword", m[0]);
+        else if (text[i + m[0].length] === "(") out += span("call", m[0]);
+        else out += esc2(m[0]);
+        i += m[0].length; prev = "a"; continue;
+      }
+      out += esc2(ch); if (!/\s/.test(ch)) prev = ch; else prev = " "; i++;
+    }
+    return out;
+  }
+  doc.querySelectorAll("main pre").forEach(function (pre) {
+    var lang = langOf(pre); if (!lang) return;
+    var target = pre.querySelector("code") || pre;
+    if (target.children.length) return;
+    target.innerHTML = colour(target.textContent, lang);
+    pre.classList.add("hl", "hl-" + lang);
+  });
+})();
+</script>
+</body>
+</html>

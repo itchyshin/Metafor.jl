@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phylogenetic meta-analysis: a known correlation matrix among species · Metafor.jl</title>
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
+<link rel="stylesheet" type="text/css" href="../assets/documenter-like.css" />
+<script defer src="../assets/search-index.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="docs-backdrop" aria-hidden="true"></div>
+<aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
+  <div class="docs-sidebar-head">
+    <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
+    <p class="docs-version">early preview &middot; not registered</p>
+    <form class="docs-search" role="search" onsubmit="return false">
+      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+    </form>
+  </div>
+  <div class="docs-search-results" id="docs-search-results" hidden></div>
+  <div class="docs-menu-scroll">
+    <ul class="docs-menu docs-menu-home"><li><div class="docs-tocrow"><a class="tocitem" href="../index.html">Home</a></div></li></ul>
+    <nav class="nav" aria-label="Main">
+  <ul class="docs-menu">
+    <li><div class="docs-tocrow"><a class="tocitem" href="../getting-started.html">Getting started</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../reference/index.html">Reference</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Reference"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../reference/index.html#effect-sizes-outcome-measures-data-prep"><span class="docs-label">Effect Sizes / Outcome Measures / Data Prep</span></a></li><li><a href="../reference/index.html#model-fitting"><span class="docs-label">Model Fitting</span></a></li><li><a href="../reference/index.html#plots-figures"><span class="docs-label">Plots / Figures</span></a></li><li><a href="../reference/index.html#publication-bias"><span class="docs-label">Publication Bias</span></a></li><li><a href="../reference/index.html#inference-methods"><span class="docs-label">Inference Methods</span></a></li><li><a href="../reference/index.html#model-diagnostics"><span class="docs-label">Model Diagnostics</span></a></li><li><a href="../reference/index.html#print-methods"><span class="docs-label">Print Methods</span></a></li><li><a href="../reference/index.html#extractor-functions"><span class="docs-label">Extractor Functions</span></a></li><li><a href="../reference/index.html#convenience-functions"><span class="docs-label">Convenience Functions</span></a></li><li><a href="../reference/index.html#other-methods"><span class="docs-label">Other Methods</span></a></li><li><a href="../reference/index.html#julia-side-types-and-helpers"><span class="docs-label">Julia-side types and helpers</span></a></li><li><a href="../reference/index.html#data-types"><span class="docs-label">Data types</span></a></li><li><a href="../reference/index.html#r-help-topics"><span class="docs-label">R help topics</span></a></li></ul></li>
+        <li class="is-open has-children is-expanded"><div class="docs-tocrow"><a class="tocitem" href="../analyses/index.html">Analysis examples</a><button class="docs-chevron" type="button" aria-expanded="true" aria-label="Show or hide the pages under Analysis examples"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../analyses/p1-bcg-metaregression.html"><span class="docs-label">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</span></a></li><li><a href="../analyses/p2-ee-vs-re-smd.html"><span class="docs-label">Equal-effects or random-effects? Standardised mean differences in nine trials</span></a></li><li><a href="../analyses/p3-tau2-estimators.html"><span class="docs-label">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</span></a></li><li><a href="../analyses/p4-knha-prediction.html"><span class="docs-label">Knapp-Hartung adjustment and prediction intervals</span></a></li><li><a href="../analyses/binary.html"><span class="docs-label">Binary data: Mantel-Haenszel and Peto against inverse variance</span></a></li><li><a href="../analyses/multilevel.html"><span class="docs-label">Multilevel model: schools nested in districts</span></a></li><li><a href="../analyses/multilevel-vcalc.html"><span class="docs-label">Multilevel meta-analysis with a known sampling covariance matrix</span></a></li><li><a href="../analyses/multivariate.html"><span class="docs-label">Multivariate model with a given sampling covariance matrix</span></a></li><li><a href="../analyses/heterogeneity.html"><span class="docs-label">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</span></a></li><li><a href="../analyses/pubbias.html"><span class="docs-label">Is the pooled effect inflated by publication bias?</span></a></li><li><a href="../analyses/influence.html"><span class="docs-label">Outliers and influential studies: residuals, leave-one-out, Cook's distance and DFBETAS</span></a></li><li><a href="../analyses/yusuf1985.html"><span class="docs-label">Peto's method for sparse trials: beta blockers after a heart attack</span></a></li><li><a href="../analyses/raudenbush1985.html"><span class="docs-label">Teacher expectancy: random effects, a moderator, predictions and BLUPs</span></a></li><li><a href="../analyses/raudenbush2009.html"><span class="docs-label">Estimators of between-study variance, Knapp-Hartung and robust inference</span></a></li><li><a href="../analyses/miller1978.html"><span class="docs-label">Pooling proportions with the Freeman-Tukey double arcsine transformation</span></a></li><li><a href="../analyses/morris2008.html"><span class="docs-label">Standardized mean change in pre-post studies</span></a></li><li><a href="../analyses/normand1999.html"><span class="docs-label">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</span></a></li><li><a href="../analyses/berkey1995.html"><span class="docs-label">Random-effects meta-regression of the BCG vaccine trials</span></a></li><li><a href="../analyses/dersimonian2007.html"><span class="docs-label">Comparing estimators of the between-study variance</span></a></li><li><a href="../analyses/gleser2009.html"><span class="docs-label">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</span></a></li><li><a href="../analyses/rothman2008.html"><span class="docs-label">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</span></a></li><li><a href="../analyses/viechtbauer2005.html"><span class="docs-label">Eight estimators of the between-study variance in the random-effects model</span></a></li><li><a href="../analyses/viechtbauer2007a.html"><span class="docs-label">Confidence intervals for the between-study variance</span></a></li><li><a href="../analyses/viechtbauer2007b.html"><span class="docs-label">Random-effects models and moderators: St. John's wort for depression</span></a></li><li><a href="../analyses/stijnen2010.html"><span class="docs-label">Sparse event data: exact likelihoods in place of the normal approximation</span></a></li><li><a href="../analyses/vanhouwelingen1993.html"><span class="docs-label">Odds ratios from 2x2 tables: the exact conditional likelihood</span></a></li><li><a href="../analyses/vanhouwelingen2002.html"><span class="docs-label">From one effect size per trial to a bivariate model of the two arms</span></a></li><li><a href="../analyses/henmi2010.html"><span class="docs-label">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</span></a></li><li><a href="../analyses/konstantopoulos2011.html"><span class="docs-label">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</span></a></li><li><a href="../analyses/lipsey2001.html"><span class="docs-label">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</span></a></li><li><a href="../analyses/cumulative-lau1992.html"><span class="docs-label">Cumulative meta-analysis over time</span></a></li><li><a href="../analyses/cluster-robust.html"><span class="docs-label">Cluster-robust inference for dependent effect sizes</span></a></li><li><a href="../analyses/funnel-asymmetry-magnesium.html"><span class="docs-label">Funnel asymmetry tests and their options: the magnesium trials</span></a></li><li><a href="../analyses/network-senn2013.html"><span class="docs-label">Network meta-analysis from contrasts: glucose-lowering drugs</span></a></li><li><a href="../analyses/matreg-craft2003.html"><span class="docs-label">Regression from pooled correlation matrices</span></a></li><li><a href="../analyses/proportions-glmm.html"><span class="docs-label">Pooling single proportions: transformations against a binomial model</span></a></li><li><a href="../analyses/network-hasselblad1998.html"><span class="docs-label">Network meta-analysis from arm-level counts: smoking cessation</span></a></li><li><a href="../analyses/kalaian1996.html"><span class="docs-label">Two outcomes per study with missing outcomes: coaching for the SAT</span></a></li><li><a href="../analyses/ishak2007.html"><span class="docs-label">Repeated measurements over time: autoregressive structures</span></a></li><li class="is-active"><a href="../analyses/phylogenetic-lim2014.html" aria-current="page"><span class="docs-label">Phylogenetic meta-analysis: a known correlation matrix among species</span></a><ul class="docs-pagetoc"><li><a href="#description"><span class="docs-label">Description</span></a></li><li><a href="#steps"><span class="docs-label">Steps</span></a></li><li><a href="#results"><span class="docs-label">Results</span></a></li><li><a href="#how-to-read-this"><span class="docs-label">How to read this</span></a></li><li><a href="#licence-and-credit"><span class="docs-label">Licence and credit</span></a></li></ul></li><li><a href="../analyses/spatial-maire2019.html"><span class="docs-label">Spatially correlated effects: distance-based structures</span></a></li><li><a href="../analyses/rare-events-nissen2007.html"><span class="docs-label">Rare events: Mantel-Haenszel, Peto and exact models compared</span></a></li><li><a href="../analyses/crede2010.html"><span class="docs-label">Crede et al. (2010): class attendance and grades</span></a></li><li><a href="../analyses/selection-models.html"><span class="docs-label">Selection models: step functions and smooth weight functions</span></a></li><li><a href="../analyses/location-scale.html"><span class="docs-label">Location-scale models: predictors of heterogeneity</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../plots.html">Plots</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Plots"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../plots/forest.html"><span class="docs-label">Forest plot</span></a></li><li><a href="../plots/funnel.html"><span class="docs-label">Funnel plot</span></a></li><li><a href="../plots/radial.html"><span class="docs-label">Radial (Galbraith) plot</span></a></li><li><a href="../plots/labbe.html"><span class="docs-label">L'Abbe plot</span></a></li><li><a href="../plots/baujat.html"><span class="docs-label">Baujat plot</span></a></li><li><a href="../plots/qqnorm.html"><span class="docs-label">Normal quantile-quantile plot</span></a></li><li><a href="../plots/regplot.html"><span class="docs-label">Meta-regression plot</span></a></li><li><a href="../plots/cumul.html"><span class="docs-label">Cumulative meta-analysis plots</span></a></li><li><a href="../plots/influence.html"><span class="docs-label">Influence diagnostics plot</span></a></li><li><a href="../plots/profile.html"><span class="docs-label">Profile likelihood plot</span></a></li><li><a href="../plots/gosh.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/plotrma.html"><span class="docs-label">Default plot of a fitted model</span></a></li><li><a href="../plots/forest-het.html"><span class="docs-label">Forest plot with counts and heterogeneity</span></a></li><li><a href="../plots/forest-subgroups.html"><span class="docs-label">Forest plot by subgroup</span></a></li><li><a href="../plots/forest-multici.html"><span class="docs-label">Forest plot with two interval levels</span></a></li><li><a href="../plots/forest-textpos.html"><span class="docs-label">Forest plot with a moved text column</span></a></li><li><a href="../plots/forest-superscript.html"><span class="docs-label">Forest plot with superscript labels</span></a></li><li><a href="../plots/forest-grouped.html"><span class="docs-label">Forest plot of many estimates per study</span></a></li><li><a href="../plots/orchard.html"><span class="docs-label">Orchard-style forest plot</span></a></li><li><a href="../plots/caterpillar.html"><span class="docs-label">Caterpillar plot</span></a></li><li><a href="../plots/exact-ci.html"><span class="docs-label">Wald and exact confidence intervals</span></a></li><li><a href="../plots/aggregated.html"><span class="docs-label">Forest plot of aggregated estimates</span></a></li><li><a href="../plots/missing.html"><span class="docs-label">Forest plot that keeps missing data</span></a></li><li><a href="../plots/labbe-plot.html"><span class="docs-label">The L'Abbe plot for binary outcomes</span></a></li><li><a href="../plots/forest-plot-revman.html"><span class="docs-label">Forest plot in a RevMan-like layout</span></a></li><li><a href="../plots/funnel-plot-with-limit-estimate.html"><span class="docs-label">Funnel plot with a limit estimate</span></a></li><li><a href="../plots/contour-enhanced-funnel-plot-2.html"><span class="docs-label">Contour-enhanced funnel plot with precision on the vertical axis</span></a></li><li><a href="../plots/forest-plot-bmj.html"><span class="docs-label">Forest plot in the style of a journal figure</span></a></li><li><a href="../plots/forest-plot-orchard-style.html"><span class="docs-label">Forest plot in orchard style</span></a></li><li><a href="../plots/gosh-plot.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/permutation-distribution.html"><span class="docs-label">Plot of a permutation distribution</span></a></li><li><a href="../plots/profile-likelihood-multilevel.html"><span class="docs-label">Profile likelihood plots for multilevel models</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../function-map.html">Function map</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../tips.html">Tips</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../notes/index.html">Tips and notes</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Tips and notes"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../notes/assembling-data-or.html"><span class="docs-label">Assembling data for a meta-analysis of odds ratios</span></a></li><li><a href="../notes/assembling-data-smd.html"><span class="docs-label">Assembling data for a meta-analysis of standardized mean differences</span></a></li><li><a href="../notes/input-to-rma-function.html"><span class="docs-label">Giving effect sizes to rma(): variances or standard errors</span></a></li><li><a href="../notes/regression-with-rma.html"><span class="docs-label">Linear regression and the mixed-effects meta-regression model</span></a></li><li><a href="../notes/rma-uni-vs-rma-mv.html"><span class="docs-label">A comparison of rma() and rma.mv()</span></a></li><li><a href="../notes/rma-vs-lm-lme-lmer.html"><span class="docs-label">A comparison of rma() with lm(), lme() and lmer()</span></a></li><li><a href="../notes/two-stage-analysis.html"><span class="docs-label">Two-stage analysis versus linear mixed-effects models</span></a></li><li><a href="../notes/comp-mh-different-software.html"><span class="docs-label">Comparing the Mantel-Haenszel method across programs</span></a></li><li><a href="../notes/random-effects-mh-method.html"><span class="docs-label">The random-effects Mantel-Haenszel method</span></a></li><li><a href="../notes/hunter-schmidt-method.html"><span class="docs-label">Hunter and Schmidt estimator for correlations</span></a></li><li><a href="../notes/clogit-paired-binary-data.html"><span class="docs-label">Matched-pair binary data: conditional logistic regression in a meta-analysis</span></a></li><li><a href="../notes/models-with-or-without-intercept.html"><span class="docs-label">Meta-regression models with or without an intercept</span></a></li><li><a href="../notes/meta-regression-with-log-rr.html"><span class="docs-label">Reading meta-regression coefficients when the outcome is a log risk ratio</span></a></li><li><a href="../notes/testing-factors-lincoms.html"><span class="docs-label">Testing factors and linear combinations of coefficients</span></a></li><li><a href="../notes/multiple-factors-interactions.html"><span class="docs-label">Models with multiple factors and their interactions</span></a></li><li><a href="../notes/computing-adjusted-effects.html"><span class="docs-label">Computing adjusted effects from a meta-regression</span></a></li><li><a href="../notes/diff-omnibus-vs-individual-tests.html"><span class="docs-label">Why the omnibus test and the tests of single coefficients can disagree</span></a></li><li><a href="../notes/increasing-tau2-when-adding-moderators.html"><span class="docs-label">When tau^2 goes up after adding a moderator</span></a></li><li><a href="../notes/ci-for-r2.html"><span class="docs-label">Confidence intervals for R2 in a meta-regression</span></a></li><li><a href="../notes/comp-two-independent-estimates.html"><span class="docs-label">Comparing estimates of independent meta-analyses</span></a></li><li><a href="../notes/different-tau2-across-subgroups.html"><span class="docs-label">Letting tau^2 differ across subgroups</span></a></li><li><a href="../notes/non-linear-meta-regression.html"><span class="docs-label">Curved relationships in meta-regression</span></a></li><li><a href="../notes/bootstrapping-with-ma.html"><span class="docs-label">Bootstrapping with meta-analytic models</span></a></li><li><a href="../notes/model-selection-with-glmulti-and-mumin.html"><span class="docs-label">Model selection and multimodel inference for a meta-regression</span></a></li><li><a href="../notes/multiple-imputation-with-mice-and-metafor.html"><span class="docs-label">Multiple imputation for missing moderators</span></a></li><li><a href="../notes/i2-multilevel-multivariate.html"><span class="docs-label">I^2 for multilevel and multivariate models</span></a></li><li><a href="../notes/weights-in-rma-mv-models.html"><span class="docs-label">Weights in models fitted with rma.mv()</span></a></li><li><a href="../notes/speeding-up-model-fitting.html"><span class="docs-label">Speeding up model fitting</span></a></li><li><a href="../notes/convergence-problems-rma.html"><span class="docs-label">Convergence problems with the rma() function</span></a></li><li><a href="../notes/convergence-problems-rma-mv.html"><span class="docs-label">Convergence problems with rma.mv()</span></a></li><li><a href="../notes/model-selection-with-glmulti.html"><span class="docs-label">Model selection with an all-subsets search (replaces the glmulti page)</span></a></li><li><a href="../notes/rma-vs-lm-and-lme.html"><span class="docs-label">A comparison of rma() with lm() and lme() (superseded)</span></a></li><li><a href="../notes/deltamethod.html"><span class="docs-label">Standard errors of transformed estimates: the delta method</span></a></li><li><a href="../notes/blup-ranef-multilevel.html"><span class="docs-label">Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a></li><li><a href="../notes/effect-size-conversion.html"><span class="docs-label">Recovering effect sizes from incomplete reports</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../recipes.html">Recipes</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../datasets.html">Datasets</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../help.html">Help</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../faq.html">FAQ</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../features.html">Features</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../compared-with-r.html">Compared with R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../match-r.html">How closely we match R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../three-way.html">R, Python and Julia compared</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../verification.html">Verification</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../limitations.html">Limitations</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../news.html">News</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../updates.html">Updates</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../credits-and-links.html">Credits and links</a></div></li>
+  </ul>
+</nav>
+  </div>
+</aside>
+<div class="docs-main">
+  <header class="docs-navbar">
+    <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../analyses/index.html">Analysis examples</a></li><li><a href="phylogenetic-lim2014.html" aria-current="page">Phylogenetic meta-analysis: a known correlation matrix among species</a></li></ol></nav>
+    <div class="docs-right">
+      <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
+      <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
+        <p class="docs-settings-title">Settings</p>
+        <label for="docs-theme-select">Theme</label>
+        <select id="docs-theme-select">
+          <option value="auto">Automatic (follow the system)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="docs-settings-note">Generated on 2026-12-02 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="content">
+<p class="notice">Preview built 2026-12-02, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Phylogenetic meta-analysis: a known correlation matrix among species</p><h1>Phylogenetic meta-analysis: a known correlation matrix among species</h1><p class="check-badge">Checked against R metafor 5.3-4: 69 values, largest difference 8.3e-8 (tolerance 1.0e-6). <a href="../r-check/analyses/phylogenetic-lim2014.html">Details</a></p><h2 id="description">Description</h2>
+<p>Meta-analyses in ecology and evolution combine studies of many species, and species are not independent: close relatives share ancestry, so they tend to be alike. A phylogenetic meta-analysis adds a random effect for species whose correlation matrix is known in advance from the evolutionary tree. Two species that split recently get a correlation near 1, two species on opposite sides of the root get a correlation near 0. In <code>rma.mv</code> such a known matrix is given through the argument <code>R</code>, and the model then estimates only the size of the variance that follows the tree.</p>
+<p>The example asks whether animals that produce more offspring produce smaller ones. Lim, Senior and Nakagawa &#40;2014&#41; collected correlations between offspring size and offspring number within species, for 120 species that include arthropods, fishes, amphibians and reptiles. This page is an independent worked example written for this project.</p>
+<p>The data are the <code>dat.lim2014</code> data set of the metadat package &#40;the companion data package for Julia carries the same data&#41;. It is a list with four data sets and four trees; the one used here is <code>o_o_unadj</code> &#40;170 correlations from 125 articles&#41; with its tree <code>o_o_unadj_tree</code>. <code>ri</code> is the correlation between offspring size and number, <code>ni</code> the sample size. The first rows:</p>
+<table class="ref"><tr><th align="right">article</th><th align="right">author</th><th align="right">year</th><th align="right">species</th><th align="right">amniotes</th><th align="right">environment</th><th align="right">ri</th><th align="right">ni</th></tr><tr><td align="right">1</td><td align="right">Abell, A.J.</td><td align="right">1999</td><td align="right">Sceloporus_virgatus</td><td align="right">yes</td><td align="right">wild</td><td align="right">0.10</td><td align="right">21</td></tr><tr><td align="right">1</td><td align="right">Abell, A.J.</td><td align="right">1999</td><td align="right">Sceloporus_virgatus</td><td align="right">yes</td><td align="right">wild</td><td align="right">-0.17</td><td align="right">14</td></tr><tr><td align="right">1</td><td align="right">Abell, A.J.</td><td align="right">1999</td><td align="right">Sceloporus_virgatus</td><td align="right">yes</td><td align="right">wild</td><td align="right">-0.07</td><td align="right">21</td></tr></table>
+<h2 id="steps">Steps</h2>
+<ol>
+<li><p>Load the data and the tree, and turn each correlation into Fisher&#39;s z with its sampling variance &#40;<code>escalc</code>, measure <code>ZCOR</code>&#41;.</p>
+</li>
+<li><p>The tree comes without branch lengths. Give it lengths by Grafen&#39;s method: the height of a node is the number of tips below it minus 1, divided by the number of all tips minus 1, and a branch is as long as the difference in height between its two ends.</p>
+</li>
+<li><p>Turn the tree into the correlation matrix <code>A</code> expected under Brownian motion &#40;two species correlate by the share of their path from the root that they have in common&#41;.</p>
+</li>
+<li><p>Fit three models with <code>rma.mv</code>: random effects for article and effect size; plus species; plus a second species effect &#40;<code>phylo</code>&#41; whose correlation matrix is <code>A</code>, given as <code>R &#61; list&#40;phylo &#61; A&#41;</code>.</p>
+</li>
+<li><p>Compare the last two models with a likelihood ratio test and get profile likelihood intervals for the two species variances with <code>confint</code>.</p>
+</li>
+<li><p>Back-transform the pooled Fisher&#39;s z to a correlation with <code>predict</code>.</p>
+</li>
+<li><p>See what <code>Rscale</code> does, using a second tree in which every branch has length 1.</p>
+</li>
+</ol>
+<h3>Code</h3>
+<pre class="code"><code class="language-julia"># Phylogenetic meta-analysis: offspring size against offspring number, with a known correlation matrix among species
+using Metafor, Metadat, DataFrames
+
+lim &#61; Metadat.dat_lim2014&#40;&#41;                  # a NamedTuple: four data sets and four trees
+dat &#61; DataFrame&#40;lim.o_o_unadj&#41;               # 170 correlations between offspring size and offspring number
+tree &#61; lim.o_o_unadj_tree                    # topology of the species tree &#40;Newick text&#41;, without branch lengths
+
+# Fisher&#39;s z transformed correlations and their sampling variances
+es &#61; escalc&#40;&quot;ZCOR&quot;; ri &#61; dat.ri, ni &#61; dat.ni&#41;
+dat.yi, dat.vi &#61; es.yi, es.vi
+dat.esid &#61; 1:size&#40;dat, 1&#41;                    # one level per effect size
+dat.phylo &#61; dat.species                      # a second copy of species, for the phylogenetic random effect
+
+# A tree node: its label and its children &#40;a tip has none&#41;
+struct Node
+    label::String
+    children::Vector&#123;Node&#125;
+end
+ntips&#40;n::Node&#41; &#61; isempty&#40;n.children&#41; ? 1 : sum&#40;ntips, n.children&#41;
+
+&quot;&quot;&quot;
+Newick text with branch lengths added: Grafen&#39;s method &#40;a node&#39;s height is the number of tips below it minus 1,
+divided by the number of all tips minus 1&#41; or, with &#96;method &#61; :unit&#96;, every branch of length 1.
+&quot;&quot;&quot;
+function add_branch_lengths&#40;newick::AbstractString; method::Symbol &#61; :grafen&#41;
+    text &#61; collect&#40;rstrip&#40;strip&#40;newick&#41;, &#39;;&#39;&#41;&#41;
+    pos &#61; Ref&#40;1&#41;
+    function parse_node&#40;&#41;
+        children &#61; Node&#91;&#93;
+        if text&#91;pos&#91;&#93;&#93; &#61;&#61; &#39;&#40;&#39;
+            pos&#91;&#93; &#43;&#61; 1
+            while true
+                push&#33;&#40;children, parse_node&#40;&#41;&#41;
+                pos&#91;&#93; &#43;&#61; 1                   # step over &#39;,&#39; or &#39;&#41;&#39;
+                text&#91;pos&#91;&#93; - 1&#93; &#61;&#61; &#39;&#41;&#39; &amp;&amp; break
+            end
+        end
+        start &#61; pos&#91;&#93;
+        while pos&#91;&#93; &lt;&#61; length&#40;text&#41; &amp;&amp; &#33;&#40;text&#91;pos&#91;&#93;&#93; in &#40;&#39;,&#39;, &#39;&#40;&#39;, &#39;&#41;&#39;&#41;&#41;
+            pos&#91;&#93; &#43;&#61; 1
+        end
+        return Node&#40;String&#40;text&#91;start:pos&#91;&#93; - 1&#93;&#41;, children&#41;
+    end
+    root &#61; parse_node&#40;&#41;
+    height&#40;n&#41; &#61; &#40;ntips&#40;n&#41; - 1&#41; / &#40;ntips&#40;root&#41; - 1&#41;
+    function write&#40;n, parent&#41;
+        out &#61; isempty&#40;n.children&#41; ? n.label : &quot;&#40;&quot; * join&#40;&#40;write&#40;c, n&#41; for c in n.children&#41;, &quot;,&quot;&#41; * &quot;&#41;&quot; * n.label
+        parent &#61;&#61;&#61; nothing &amp;&amp; return out * &quot;;&quot;
+        return out * &quot;:&quot; * string&#40;method &#61;&#61; :grafen ? height&#40;parent&#41; - height&#40;n&#41; : 1.0&#41;
+    end
+    return write&#40;root, nothing&#41;
+end
+
+# Branch lengths by Grafen&#39;s method, then the correlation matrix implied by Brownian motion along the tree
+A, tips &#61; vcv_phylo&#40;add_branch_lengths&#40;tree&#41;; corr &#61; true&#41;
+
+# Three models of increasing structure
+res_a &#61; rma_mv&#40;dat.yi, dat.vi; random &#61; &#91;&quot;~ 1 | article&quot;, &quot;~ 1 | esid&quot;&#93;, data &#61; dat&#41;
+res_s &#61; rma_mv&#40;dat.yi, dat.vi; random &#61; &#91;&quot;~ 1 | article&quot;, &quot;~ 1 | esid&quot;, &quot;~ 1 | species&quot;&#93;, data &#61; dat&#41;
+four &#61; &#91;&quot;~ 1 | article&quot;, &quot;~ 1 | esid&quot;, &quot;~ 1 | species&quot;, &quot;~ 1 | phylo&quot;&#93;
+res_p &#61; rma_mv&#40;dat.yi, dat.vi; random &#61; four, R &#61; Dict&#40;&quot;phylo&quot; &#61;&gt; &#40;tips, A&#41;&#41;, data &#61; dat&#41;   # labels first, so rows are matched to species
+
+# Does the phylogenetic component improve the fit?
+lrt &#61; anova&#40;res_p, res_s&#41;
+
+# Profile likelihood intervals for the species and the phylogenetic variance
+# &#40;confint refits the model many times; with an R matrix the refit has to be passed in, see the text&#41;
+refit_p &#61; &#40;; sigma2 &#61; nothing, kw...&#41; -&gt; rma_mv&#40;dat.yi, dat.vi; random &#61; four, R &#61; Dict&#40;&quot;phylo&quot; &#61;&gt; &#40;tips, A&#41;&#41;, data &#61; dat, sigma2 &#61; sigma2&#41;
+ci_s &#61; confint&#40;res_p; sigma2 &#61; 3, refit &#61; refit_p, control &#61; Dict&#40;:tol &#61;&gt; 1e-10&#41;&#41;
+ci_p &#61; confint&#40;res_p; sigma2 &#61; 4, refit &#61; refit_p, control &#61; Dict&#40;:tol &#61;&gt; 1e-10&#41;&#41;
+
+# Share of the total heterogeneity that follows the tree
+h2 &#61; res_p.sigma2&#91;4&#93; / sum&#40;res_p.sigma2&#41;
+
+# Pooled correlation, back-transformed from Fisher&#39;s z
+pr &#61; predict&#40;res_p; transf &#61; transf_ztor&#41;
+
+# Rscale: a tree with every branch of length 1 is not ultrametric, so its covariance matrix is not a correlation matrix
+A1, tips1 &#61; vcv_phylo&#40;add_branch_lengths&#40;tree; method &#61; :unit&#41;&#41;
+res_cor &#61; rma_mv&#40;dat.yi, dat.vi; random &#61; four, R &#61; Dict&#40;&quot;phylo&quot; &#61;&gt; &#40;tips1, A1&#41;&#41;, Rscale &#61; &quot;cor&quot;, data &#61; dat&#41;
+res_none &#61; rma_mv&#40;dat.yi, dat.vi; random &#61; four, R &#61; Dict&#40;&quot;phylo&quot; &#61;&gt; &#40;tips1, A1&#41;&#41;, Rscale &#61; false, data &#61; dat&#41;</code></pre>
+<p>What differs between R and Julia, beyond names:</p>
+<ul>
+<li><p><strong>Tree handling.</strong> R uses the ape package &#40;<code>compute.brlen</code>, <code>vcv</code>&#41;. Julia has <code>vcv_phylo</code>, which reads a Newick text with branch lengths and returns the matrix and the tip labels, but it has no function that adds branch lengths. The snippet therefore carries a short helper, <code>add_branch_lengths</code>, written with a small <code>struct Node</code>. It was checked against ape: the matrix <code>A</code> agrees with <code>ape::vcv</code> to rounding error &#40;table below&#41;.</p>
+</li>
+<li><p><strong>Labelled matrix.</strong> <code>rma.mv</code> matches the rows of <code>A</code> to the species names. In R the names are the dimnames of the matrix. In Julia it is a tuple of labels and matrix, <code>&#40;tips, A&#41;</code>; note the order, because <code>vcv_phylo</code> returns <code>&#40;A, tips&#41;</code>.</p>
+</li>
+<li><p><strong>confint.</strong> See the note under &quot;Not yet available&quot; below: R calls <code>confint</code> directly, and Julia needs the <code>refit</code> argument.</p>
+</li>
+</ul>
+<h2 id="results">Results</h2>
+<h3>Output</h3>
+<p>The code above stores its results without printing them. The output below is what <code>show</code> prints for each fitted model and result object it creates, in order.</p>
+<pre class="code"><code># res_a
+
+Multivariate Meta-Analysis Model &#40;k &#61; 170; method: REML&#41;
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed   factor 
+sigma^2.1  0.1741  0.4172    125     no  article 
+sigma^2.2  0.0091  0.0952    170     no     esid 
+
+Test for Heterogeneity:
+Q&#40;df &#61; 169&#41; &#61; 1823.4239, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub     
+ -0.1159  0.0406  -2.8559  0.0043  -0.1955  -0.0364  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# res_s
+
+Multivariate Meta-Analysis Model &#40;k &#61; 170; method: REML&#41;
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed   factor 
+sigma^2.1  0.1741  0.4172    125     no  article 
+sigma^2.2  0.0091  0.0952    170     no     esid 
+sigma^2.3  0.0000  0.0000    120     no  species 
+
+Test for Heterogeneity:
+Q&#40;df &#61; 169&#41; &#61; 1823.4239, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub     
+ -0.1159  0.0406  -2.8559  0.0043  -0.1955  -0.0364  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# res_p
+
+Multivariate Meta-Analysis Model &#40;k &#61; 170; method: REML&#41;
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed   factor    R 
+sigma^2.1  0.1387  0.3725    125     no  article   no 
+sigma^2.2  0.0093  0.0962    170     no     esid   no 
+sigma^2.3  0.0000  0.0000    120     no  species   no 
+sigma^2.4  0.0572  0.2392    120     no    phylo  yes 
+
+Test for Heterogeneity:
+Q&#40;df &#61; 169&#41; &#61; 1823.4239, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb   ci.ub    
+ -0.1564  0.1277  -1.2242  0.2209  -0.4067  0.0940    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# pr
+
+    pred   ci.lb  ci.ub   pi.lb  pi.ub 
+ -0.1551 -0.3857 0.0937 -0.7928 0.6447 
+
+# res_cor
+
+Multivariate Meta-Analysis Model &#40;k &#61; 170; method: REML&#41;
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed   factor    R 
+sigma^2.1  0.1336  0.3654    125     no  article   no 
+sigma^2.2  0.0087  0.0934    170     no     esid   no 
+sigma^2.3  0.0000  0.0000    120     no  species   no 
+sigma^2.4  0.0544  0.2333    120     no    phylo  yes 
+
+Test for Heterogeneity:
+Q&#40;df &#61; 169&#41; &#61; 1823.4239, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb   ci.ub    
+ -0.1643  0.1135  -1.4478  0.1477  -0.3866  0.0581    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# res_none
+
+Multivariate Meta-Analysis Model &#40;k &#61; 170; method: REML&#41;
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed   factor    R 
+sigma^2.1  0.1415  0.3762    125     no  article   no 
+sigma^2.2  0.0093  0.0965    170     no     esid   no 
+sigma^2.3  0.0000  0.0000    120     no  species   no 
+sigma^2.4  0.0043  0.0655    120     no    phylo  yes 
+
+Test for Heterogeneity:
+Q&#40;df &#61; 169&#41; &#61; 1823.4239, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb   ci.ub    
+ -0.1581  0.0971  -1.6289  0.1033  -0.3484  0.0321    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</code></pre>
+<h3>Figure</h3>
+<p>Each panel is drawn with CairoMakie: the correlation matrix <code>A</code> among the 120 species, in the order of the tree. Bright blocks on the diagonal are groups of close relatives; the dark band along the first rows and columns is the first split at the root, which separates twelve arthropod species from the rest.</p>
+<p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-phylogenetic-lim2014/fig_lim2014_Julia.png" alt="Heat map of the phylogenetic correlation matrix among the 120 species, Julia" /></p>
+<h2 id="how-to-read-this">How to read this</h2>
+<p>Without the tree, the pooled Fisher&#39;s z is -0.116 &#40;p &#61; 0.004&#41;: more offspring go with smaller offspring. With the tree the estimate is -0.156 but its standard error triples &#40;0.041 to 0.128&#41; and the interval includes zero &#40;p &#61; 0.22&#41;, because related species are not independent evidence. The phylogenetic variance is real: adding it improves the fit &#40;likelihood ratio statistic 8.64, p &#61; 0.003&#41; and its profile interval &#40;0.010 to 0.233&#41; excludes zero, and about 28&#37; of the heterogeneity follows the tree. The plain species variance is then zero.</p>
+<p>For Wolfgang Viechtbauer&#39;s own explanations, see the <a href="https://wviechtb.github.io/metafor/reference/index.html">R metafor function reference</a>.</p>
+<h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>
+  </main>
+  <nav class="docs-footer" aria-label="Previous and next page"><a class="docs-prev" href="../analyses/ishak2007.html" rel="prev"><span class="docs-dir">&laquo; Previous</span><span class="docs-pn-title">Repeated measurements over time: autoregressive structures</span></a><a class="docs-next" href="../analyses/spatial-maire2019.html" rel="next"><span class="docs-dir">Next &raquo;</span><span class="docs-pn-title">Spatially correlated effects: distance-based structures</span></a></nav>
+  <footer class="site-footer"><p>Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Julia version). GPL-2.0-only.</p>
+<p>Metafor.jl (metafor for Julia), by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer, is translated from the R package <strong>metafor</strong> by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, pinned commit 0031b3e), licensed under GPL (>= 2). The code is derived from metafor, Copyright (C) Wolfgang Viechtbauer, and modified here (translated to Julia, 2026); see the provenance notes in the repository. Metafor.jl itself is licensed under <strong>GPL-2.0-only</strong>.</p><p class="docs-powered">Powered by a documentation generator written in Julia for this site and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></footer>
+</div>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var sb = doc.getElementById("docs-sidebar"), btn = doc.getElementById("docs-sidebar-button");
+  function closeSidebar() { sb.classList.remove("is-open"); doc.body.classList.remove("sidebar-open"); btn.setAttribute("aria-expanded", "false"); }
+  if (btn && sb) {
+    btn.addEventListener("click", function () {
+      var open = sb.classList.toggle("is-open"); doc.body.classList.toggle("sidebar-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
+    doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
+  }
+  // collapsible sections of the page tree
+  doc.querySelectorAll(".docs-chevron").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var li = b.closest("li"), open = li.classList.toggle("is-expanded");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  var act = sb && sb.querySelector("a[aria-current=page]");
+  if (act && act.scrollIntoView) { var sc = sb.querySelector(".docs-menu-scroll"); if (sc) sc.scrollTop = Math.max(0, act.offsetTop - sc.clientHeight / 3); }
+  // settings menu: theme choice
+  var gear = doc.getElementById("docs-settings-button"), panel = doc.getElementById("docs-settings");
+  if (gear && panel) {
+    gear.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden = !panel.hidden; gear.setAttribute("aria-expanded", panel.hidden ? "false" : "true"); });
+    doc.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); } });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); gear.focus(); } });
+  }
+  var sel = doc.getElementById("docs-theme-select");
+  if (sel) {
+    var cur = root.getAttribute("data-theme"); sel.value = cur === "light" || cur === "dark" ? cur : "auto";
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      if (v === "auto") { root.removeAttribute("data-theme"); try { localStorage.removeItem("mf-theme"); } catch (e) {} }
+      else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
+    });
+  }
+  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
+  if (q && res && menu) {
+    var base = q.getAttribute("data-root") || "";
+    function run() {
+      var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
+      if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
+      var words = s.split(/\s+/), hits = [];
+      for (var i = 0; i < pages.length; i++) {
+        var t = pages[i][1].toLowerCase(), ok = true;
+        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
+        if (ok) hits.push(pages[i]);
+      }
+      hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
+      res.textContent = "";
+      var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      var ul = doc.createElement("ul");
+      hits.slice(0, 60).forEach(function (p) {
+        var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
+        a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
+        a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);
+      });
+      res.appendChild(cnt); res.appendChild(ul); res.hidden = false; menu.hidden = true;
+    }
+    q.addEventListener("input", run);
+    q.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return; e.preventDefault();
+      var first = res.querySelector("a"); if (first) window.location.href = first.getAttribute("href");
+    });
+  }
+  // syntax colouring
+  var KW = {
+    julia: "function end if elseif else for while in return let do begin true false nothing missing const struct mutable module using import export try catch finally break continue where isa abstract type macro quote local global",
+    r: "function if else for while in return TRUE FALSE NULL NA Inf NaN library require repeat break next",
+    python: "def return if elif else for while in import from as True False None and or not with try except finally lambda class pass"
+  };
+  function langOf(pre) {
+    var c = pre.querySelector("code"), cls = (c ? c.className : "") + " " + pre.className;
+    if (/\bshell\b|language-(sh|bash)/.test(cls)) return null;
+    if (/language-julia/.test(cls)) return "julia";
+    if (/language-r\b|\br-code\b|\br-example\b/.test(cls)) return "r";
+    if (/language-python/.test(cls)) return "python";
+    if (pre.closest(".pane-jl")) return "julia";
+    if (pre.closest(".pane-r") || pre.closest("details.r-example")) return "r";
+    if (pre.closest(".pane-py")) return "python";
+    if (/\bsig\b/.test(pre.className) || pre.id === "julia-example" || pre.id === "julia-example-not-run") return "julia";
+    if (/\bcode\b/.test(pre.className)) return "julia";
+    return null;
+  }
+  function colour(text, lang) {
+    var kw = {}; KW[lang].split(" ").forEach(function (w) { kw[w] = 1; });
+    var out = "", i = 0, n = text.length, prev = "";
+    function span(c, s) { return '<span class="hl-' + c + '">' + esc2(s) + "</span>"; }
+    function esc2(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    while (i < n) {
+      var ch = text[i], rest = text.slice(i), m;
+      if ((i === 0 || text[i - 1] === "\n") && (m = /^(julia>|>>>|> )/.exec(rest)) && (lang === "julia" ? m[1] === "julia>" : m[1] !== "julia>")) { out += span("prompt", m[1]); i += m[1].length; prev = " "; continue; }
+      if (ch === "#") { var e = text.indexOf("\n", i); if (e === -1) e = n; out += span("comment", text.slice(i, e)); i = e; continue; }
+      if (ch === '"' || (ch === "'" && lang !== "julia")) {
+        var q3 = rest.slice(0, 3) === '\x22\x22\x22' ? '\x22\x22\x22' : ch, j = i + q3.length;
+        while (j < n && text.slice(j, j + q3.length) !== q3) { if (text[j] === "\x5c") j++; j++; }
+        j = Math.min(n, j + q3.length); out += span("string", text.slice(i, j)); i = j; prev = '"'; continue;
+      }
+      if (lang === "julia" && ch === "'" && (m = /^'(\\.|[^'\\\n])'/.exec(rest)) && !/[\w)\]]/.test(prev)) { out += span("string", m[0]); i += m[0].length; prev = "'"; continue; }
+      if (lang === "julia" && ch === ":" && /[\s(,=\[{]/.test(prev || " ") && (m = /^:[A-Za-z_][A-Za-z0-9_!]*/.exec(rest))) { out += span("symbol", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (lang === "julia" && ch === "@" && (m = /^@[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) { out += span("macro", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (/[0-9]/.test(ch) && !/[A-Za-z_0-9.]/.test(prev) && (m = /^(0x[0-9a-fA-F]+|[0-9][0-9_]*(\.[0-9]+)?([eE][-+]?[0-9]+)?)/.exec(rest))) { out += span("number", m[0]); i += m[0].length; prev = "0"; continue; }
+      if (/[A-Za-z_]/.test(ch) && (m = /^[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) {
+        if (kw[m[0]]) out += span("keyword", m[0]);
+        else if (text[i + m[0].length] === "(") out += span("call", m[0]);
+        else out += esc2(m[0]);
+        i += m[0].length; prev = "a"; continue;
+      }
+      out += esc2(ch); if (!/\s/.test(ch)) prev = ch; else prev = " "; i++;
+    }
+    return out;
+  }
+  doc.querySelectorAll("main pre").forEach(function (pre) {
+    var lang = langOf(pre); if (!lang) return;
+    var target = pre.querySelector("code") || pre;
+    if (target.children.length) return;
+    target.innerHTML = colour(target.textContent, lang);
+    pre.classList.add("hl", "hl-" + lang);
+  });
+})();
+</script>
+</body>
+</html>

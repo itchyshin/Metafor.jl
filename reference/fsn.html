@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fsn · Metafor.jl</title>
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false})"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
+<link rel="stylesheet" type="text/css" href="../assets/documenter-like.css" />
+<script defer src="../assets/search-index.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="docs-backdrop" aria-hidden="true"></div>
+<aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
+  <div class="docs-sidebar-head">
+    <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
+    <p class="docs-version">early preview &middot; not registered</p>
+    <form class="docs-search" role="search" onsubmit="return false">
+      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+    </form>
+  </div>
+  <div class="docs-search-results" id="docs-search-results" hidden></div>
+  <div class="docs-menu-scroll">
+    <ul class="docs-menu docs-menu-home"><li><div class="docs-tocrow"><a class="tocitem" href="../index.html">Home</a></div></li></ul>
+    <nav class="nav" aria-label="Main">
+  <ul class="docs-menu">
+    <li><div class="docs-tocrow"><a class="tocitem" href="../getting-started.html">Getting started</a></div></li>
+        <li class="is-open has-children is-expanded"><div class="docs-tocrow"><a class="tocitem" href="../reference/index.html">Reference</a><button class="docs-chevron" type="button" aria-expanded="true" aria-label="Show or hide the pages under Reference"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../reference/index.html#effect-sizes-outcome-measures-data-prep"><span class="docs-label">Effect Sizes / Outcome Measures / Data Prep</span></a></li><li><a href="../reference/index.html#model-fitting"><span class="docs-label">Model Fitting</span></a></li><li><a href="../reference/index.html#plots-figures"><span class="docs-label">Plots / Figures</span></a></li><li><a href="../reference/index.html#publication-bias"><span class="docs-label">Publication Bias</span></a></li><li><a href="../reference/index.html#inference-methods"><span class="docs-label">Inference Methods</span></a></li><li><a href="../reference/index.html#model-diagnostics"><span class="docs-label">Model Diagnostics</span></a></li><li><a href="../reference/index.html#print-methods"><span class="docs-label">Print Methods</span></a></li><li><a href="../reference/index.html#extractor-functions"><span class="docs-label">Extractor Functions</span></a></li><li><a href="../reference/index.html#convenience-functions"><span class="docs-label">Convenience Functions</span></a></li><li><a href="../reference/index.html#other-methods"><span class="docs-label">Other Methods</span></a></li><li><a href="../reference/index.html#julia-side-types-and-helpers"><span class="docs-label">Julia-side types and helpers</span></a></li><li><a href="../reference/index.html#data-types"><span class="docs-label">Data types</span></a></li><li><a href="../reference/index.html#r-help-topics"><span class="docs-label">R help topics</span></a></li><li class="is-active is-extra"><a href="fsn.html" aria-current="page"><span class="docs-label">fsn</span></a><ul class="docs-pagetoc"><li><a href="#description"><span class="docs-label">Description</span></a></li><li><a href="#usage"><span class="docs-label">Usage</span></a></li><li><a href="#arguments"><span class="docs-label">Arguments</span></a></li><li><a href="#details"><span class="docs-label">Details</span></a></li><li><a href="#value"><span class="docs-label">Value</span></a></li><li><a href="#note"><span class="docs-label">Note</span></a></li><li><a href="#author"><span class="docs-label">Author</span></a></li><li><a href="#references"><span class="docs-label">References</span></a></li><li><a href="#see-also"><span class="docs-label">See also</span></a></li><li><a href="#examples"><span class="docs-label">Examples</span></a></li><li><a href="#notes-for-julia-users"><span class="docs-label">Notes for Julia users</span></a></li></ul></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../analyses/index.html">Analysis examples</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Analysis examples"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../analyses/p1-bcg-metaregression.html"><span class="docs-label">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</span></a></li><li><a href="../analyses/p2-ee-vs-re-smd.html"><span class="docs-label">Equal-effects or random-effects? Standardised mean differences in nine trials</span></a></li><li><a href="../analyses/p3-tau2-estimators.html"><span class="docs-label">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</span></a></li><li><a href="../analyses/p4-knha-prediction.html"><span class="docs-label">Knapp-Hartung adjustment and prediction intervals</span></a></li><li><a href="../analyses/binary.html"><span class="docs-label">Binary data: Mantel-Haenszel and Peto against inverse variance</span></a></li><li><a href="../analyses/multilevel.html"><span class="docs-label">Multilevel model: schools nested in districts</span></a></li><li><a href="../analyses/multilevel-vcalc.html"><span class="docs-label">Multilevel meta-analysis with a known sampling covariance matrix</span></a></li><li><a href="../analyses/multivariate.html"><span class="docs-label">Multivariate model with a given sampling covariance matrix</span></a></li><li><a href="../analyses/heterogeneity.html"><span class="docs-label">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</span></a></li><li><a href="../analyses/pubbias.html"><span class="docs-label">Is the pooled effect inflated by publication bias?</span></a></li><li><a href="../analyses/influence.html"><span class="docs-label">Outliers and influential studies: residuals, leave-one-out, Cook's distance and DFBETAS</span></a></li><li><a href="../analyses/yusuf1985.html"><span class="docs-label">Peto's method for sparse trials: beta blockers after a heart attack</span></a></li><li><a href="../analyses/raudenbush1985.html"><span class="docs-label">Teacher expectancy: random effects, a moderator, predictions and BLUPs</span></a></li><li><a href="../analyses/raudenbush2009.html"><span class="docs-label">Estimators of between-study variance, Knapp-Hartung and robust inference</span></a></li><li><a href="../analyses/miller1978.html"><span class="docs-label">Pooling proportions with the Freeman-Tukey double arcsine transformation</span></a></li><li><a href="../analyses/morris2008.html"><span class="docs-label">Standardized mean change in pre-post studies</span></a></li><li><a href="../analyses/normand1999.html"><span class="docs-label">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</span></a></li><li><a href="../analyses/berkey1995.html"><span class="docs-label">Random-effects meta-regression of the BCG vaccine trials</span></a></li><li><a href="../analyses/dersimonian2007.html"><span class="docs-label">Comparing estimators of the between-study variance</span></a></li><li><a href="../analyses/gleser2009.html"><span class="docs-label">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</span></a></li><li><a href="../analyses/rothman2008.html"><span class="docs-label">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</span></a></li><li><a href="../analyses/viechtbauer2005.html"><span class="docs-label">Eight estimators of the between-study variance in the random-effects model</span></a></li><li><a href="../analyses/viechtbauer2007a.html"><span class="docs-label">Confidence intervals for the between-study variance</span></a></li><li><a href="../analyses/viechtbauer2007b.html"><span class="docs-label">Random-effects models and moderators: St. John's wort for depression</span></a></li><li><a href="../analyses/stijnen2010.html"><span class="docs-label">Sparse event data: exact likelihoods in place of the normal approximation</span></a></li><li><a href="../analyses/vanhouwelingen1993.html"><span class="docs-label">Odds ratios from 2x2 tables: the exact conditional likelihood</span></a></li><li><a href="../analyses/vanhouwelingen2002.html"><span class="docs-label">From one effect size per trial to a bivariate model of the two arms</span></a></li><li><a href="../analyses/henmi2010.html"><span class="docs-label">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</span></a></li><li><a href="../analyses/konstantopoulos2011.html"><span class="docs-label">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</span></a></li><li><a href="../analyses/lipsey2001.html"><span class="docs-label">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</span></a></li><li><a href="../analyses/cumulative-lau1992.html"><span class="docs-label">Cumulative meta-analysis over time</span></a></li><li><a href="../analyses/cluster-robust.html"><span class="docs-label">Cluster-robust inference for dependent effect sizes</span></a></li><li><a href="../analyses/funnel-asymmetry-magnesium.html"><span class="docs-label">Funnel asymmetry tests and their options: the magnesium trials</span></a></li><li><a href="../analyses/network-senn2013.html"><span class="docs-label">Network meta-analysis from contrasts: glucose-lowering drugs</span></a></li><li><a href="../analyses/matreg-craft2003.html"><span class="docs-label">Regression from pooled correlation matrices</span></a></li><li><a href="../analyses/proportions-glmm.html"><span class="docs-label">Pooling single proportions: transformations against a binomial model</span></a></li><li><a href="../analyses/network-hasselblad1998.html"><span class="docs-label">Network meta-analysis from arm-level counts: smoking cessation</span></a></li><li><a href="../analyses/kalaian1996.html"><span class="docs-label">Two outcomes per study with missing outcomes: coaching for the SAT</span></a></li><li><a href="../analyses/ishak2007.html"><span class="docs-label">Repeated measurements over time: autoregressive structures</span></a></li><li><a href="../analyses/phylogenetic-lim2014.html"><span class="docs-label">Phylogenetic meta-analysis: a known correlation matrix among species</span></a></li><li><a href="../analyses/spatial-maire2019.html"><span class="docs-label">Spatially correlated effects: distance-based structures</span></a></li><li><a href="../analyses/rare-events-nissen2007.html"><span class="docs-label">Rare events: Mantel-Haenszel, Peto and exact models compared</span></a></li><li><a href="../analyses/crede2010.html"><span class="docs-label">Crede et al. (2010): class attendance and grades</span></a></li><li><a href="../analyses/selection-models.html"><span class="docs-label">Selection models: step functions and smooth weight functions</span></a></li><li><a href="../analyses/location-scale.html"><span class="docs-label">Location-scale models: predictors of heterogeneity</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../plots.html">Plots</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Plots"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../plots/forest.html"><span class="docs-label">Forest plot</span></a></li><li><a href="../plots/funnel.html"><span class="docs-label">Funnel plot</span></a></li><li><a href="../plots/radial.html"><span class="docs-label">Radial (Galbraith) plot</span></a></li><li><a href="../plots/labbe.html"><span class="docs-label">L'Abbe plot</span></a></li><li><a href="../plots/baujat.html"><span class="docs-label">Baujat plot</span></a></li><li><a href="../plots/qqnorm.html"><span class="docs-label">Normal quantile-quantile plot</span></a></li><li><a href="../plots/regplot.html"><span class="docs-label">Meta-regression plot</span></a></li><li><a href="../plots/cumul.html"><span class="docs-label">Cumulative meta-analysis plots</span></a></li><li><a href="../plots/influence.html"><span class="docs-label">Influence diagnostics plot</span></a></li><li><a href="../plots/profile.html"><span class="docs-label">Profile likelihood plot</span></a></li><li><a href="../plots/gosh.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/plotrma.html"><span class="docs-label">Default plot of a fitted model</span></a></li><li><a href="../plots/forest-het.html"><span class="docs-label">Forest plot with counts and heterogeneity</span></a></li><li><a href="../plots/forest-subgroups.html"><span class="docs-label">Forest plot by subgroup</span></a></li><li><a href="../plots/forest-multici.html"><span class="docs-label">Forest plot with two interval levels</span></a></li><li><a href="../plots/forest-textpos.html"><span class="docs-label">Forest plot with a moved text column</span></a></li><li><a href="../plots/forest-superscript.html"><span class="docs-label">Forest plot with superscript labels</span></a></li><li><a href="../plots/forest-grouped.html"><span class="docs-label">Forest plot of many estimates per study</span></a></li><li><a href="../plots/orchard.html"><span class="docs-label">Orchard-style forest plot</span></a></li><li><a href="../plots/caterpillar.html"><span class="docs-label">Caterpillar plot</span></a></li><li><a href="../plots/exact-ci.html"><span class="docs-label">Wald and exact confidence intervals</span></a></li><li><a href="../plots/aggregated.html"><span class="docs-label">Forest plot of aggregated estimates</span></a></li><li><a href="../plots/missing.html"><span class="docs-label">Forest plot that keeps missing data</span></a></li><li><a href="../plots/labbe-plot.html"><span class="docs-label">The L'Abbe plot for binary outcomes</span></a></li><li><a href="../plots/forest-plot-revman.html"><span class="docs-label">Forest plot in a RevMan-like layout</span></a></li><li><a href="../plots/funnel-plot-with-limit-estimate.html"><span class="docs-label">Funnel plot with a limit estimate</span></a></li><li><a href="../plots/contour-enhanced-funnel-plot-2.html"><span class="docs-label">Contour-enhanced funnel plot with precision on the vertical axis</span></a></li><li><a href="../plots/forest-plot-bmj.html"><span class="docs-label">Forest plot in the style of a journal figure</span></a></li><li><a href="../plots/forest-plot-orchard-style.html"><span class="docs-label">Forest plot in orchard style</span></a></li><li><a href="../plots/gosh-plot.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/permutation-distribution.html"><span class="docs-label">Plot of a permutation distribution</span></a></li><li><a href="../plots/profile-likelihood-multilevel.html"><span class="docs-label">Profile likelihood plots for multilevel models</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../function-map.html">Function map</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../tips.html">Tips</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../notes/index.html">Tips and notes</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Tips and notes"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../notes/assembling-data-or.html"><span class="docs-label">Assembling data for a meta-analysis of odds ratios</span></a></li><li><a href="../notes/assembling-data-smd.html"><span class="docs-label">Assembling data for a meta-analysis of standardized mean differences</span></a></li><li><a href="../notes/input-to-rma-function.html"><span class="docs-label">Giving effect sizes to rma(): variances or standard errors</span></a></li><li><a href="../notes/regression-with-rma.html"><span class="docs-label">Linear regression and the mixed-effects meta-regression model</span></a></li><li><a href="../notes/rma-uni-vs-rma-mv.html"><span class="docs-label">A comparison of rma() and rma.mv()</span></a></li><li><a href="../notes/rma-vs-lm-lme-lmer.html"><span class="docs-label">A comparison of rma() with lm(), lme() and lmer()</span></a></li><li><a href="../notes/two-stage-analysis.html"><span class="docs-label">Two-stage analysis versus linear mixed-effects models</span></a></li><li><a href="../notes/comp-mh-different-software.html"><span class="docs-label">Comparing the Mantel-Haenszel method across programs</span></a></li><li><a href="../notes/random-effects-mh-method.html"><span class="docs-label">The random-effects Mantel-Haenszel method</span></a></li><li><a href="../notes/hunter-schmidt-method.html"><span class="docs-label">Hunter and Schmidt estimator for correlations</span></a></li><li><a href="../notes/clogit-paired-binary-data.html"><span class="docs-label">Matched-pair binary data: conditional logistic regression in a meta-analysis</span></a></li><li><a href="../notes/models-with-or-without-intercept.html"><span class="docs-label">Meta-regression models with or without an intercept</span></a></li><li><a href="../notes/meta-regression-with-log-rr.html"><span class="docs-label">Reading meta-regression coefficients when the outcome is a log risk ratio</span></a></li><li><a href="../notes/testing-factors-lincoms.html"><span class="docs-label">Testing factors and linear combinations of coefficients</span></a></li><li><a href="../notes/multiple-factors-interactions.html"><span class="docs-label">Models with multiple factors and their interactions</span></a></li><li><a href="../notes/computing-adjusted-effects.html"><span class="docs-label">Computing adjusted effects from a meta-regression</span></a></li><li><a href="../notes/diff-omnibus-vs-individual-tests.html"><span class="docs-label">Why the omnibus test and the tests of single coefficients can disagree</span></a></li><li><a href="../notes/increasing-tau2-when-adding-moderators.html"><span class="docs-label">When tau^2 goes up after adding a moderator</span></a></li><li><a href="../notes/ci-for-r2.html"><span class="docs-label">Confidence intervals for R2 in a meta-regression</span></a></li><li><a href="../notes/comp-two-independent-estimates.html"><span class="docs-label">Comparing estimates of independent meta-analyses</span></a></li><li><a href="../notes/different-tau2-across-subgroups.html"><span class="docs-label">Letting tau^2 differ across subgroups</span></a></li><li><a href="../notes/non-linear-meta-regression.html"><span class="docs-label">Curved relationships in meta-regression</span></a></li><li><a href="../notes/bootstrapping-with-ma.html"><span class="docs-label">Bootstrapping with meta-analytic models</span></a></li><li><a href="../notes/model-selection-with-glmulti-and-mumin.html"><span class="docs-label">Model selection and multimodel inference for a meta-regression</span></a></li><li><a href="../notes/multiple-imputation-with-mice-and-metafor.html"><span class="docs-label">Multiple imputation for missing moderators</span></a></li><li><a href="../notes/i2-multilevel-multivariate.html"><span class="docs-label">I^2 for multilevel and multivariate models</span></a></li><li><a href="../notes/weights-in-rma-mv-models.html"><span class="docs-label">Weights in models fitted with rma.mv()</span></a></li><li><a href="../notes/speeding-up-model-fitting.html"><span class="docs-label">Speeding up model fitting</span></a></li><li><a href="../notes/convergence-problems-rma.html"><span class="docs-label">Convergence problems with the rma() function</span></a></li><li><a href="../notes/convergence-problems-rma-mv.html"><span class="docs-label">Convergence problems with rma.mv()</span></a></li><li><a href="../notes/model-selection-with-glmulti.html"><span class="docs-label">Model selection with an all-subsets search (replaces the glmulti page)</span></a></li><li><a href="../notes/rma-vs-lm-and-lme.html"><span class="docs-label">A comparison of rma() with lm() and lme() (superseded)</span></a></li><li><a href="../notes/deltamethod.html"><span class="docs-label">Standard errors of transformed estimates: the delta method</span></a></li><li><a href="../notes/blup-ranef-multilevel.html"><span class="docs-label">Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a></li><li><a href="../notes/effect-size-conversion.html"><span class="docs-label">Recovering effect sizes from incomplete reports</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../recipes.html">Recipes</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../datasets.html">Datasets</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../help.html">Help</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../faq.html">FAQ</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../features.html">Features</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../compared-with-r.html">Compared with R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../match-r.html">How closely we match R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../three-way.html">R, Python and Julia compared</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../verification.html">Verification</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../limitations.html">Limitations</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../news.html">News</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../updates.html">Updates</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../credits-and-links.html">Credits and links</a></div></li>
+  </ul>
+</nav>
+  </div>
+</aside>
+<div class="docs-main">
+  <header class="docs-navbar">
+    <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../reference/index.html">Reference</a></li><li><a href="fsn.html" aria-current="page">fsn</a></li></ol></nav>
+    <div class="docs-right">
+      <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
+      <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
+        <p class="docs-settings-title">Settings</p>
+        <label for="docs-theme-select">Theme</label>
+        <select id="docs-theme-select">
+          <option value="auto">Automatic (follow the system)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="docs-settings-note">Generated on 2026-12-02 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="content">
+<p class="notice">Preview built 2026-12-02, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Reference</a> / Function</p>
+<h1><code>fsn</code></h1>
+<p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/fsn.html">fsn on the metafor reference site</a>.</p>
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.fsn" href="#Metafor.fsn"><code>Metafor.fsn</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 670 to 888</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">fsn(x; vi=nothing, sei=nothing, subset=nothing, data=nothing, type=nothing,
+    alpha=0.05, target=nothing, method=nothing, exact=false,
+    pool=&quot;stouffer&quot;, mumiss=0, maxint=10 ^ 7, tol=0.0001220703125,
+    maxiter=1000, interval=nothing, tau2=nothing, test=nothing,
+    weighted=nothing)
+fsn(x::AbstractVector{&lt;:Real}, vi::AbstractVector{&lt;:Real}; sei=nothing,
+    subset=nothing, data=nothing, type=nothing, alpha=0.05, target=nothing,
+    method=nothing, exact=false, pool=&quot;stouffer&quot;, mumiss=0, maxint=10 ^ 7,
+    tol=0.0001220703125, maxiter=1000, interval=nothing, tau2=nothing,
+    test=nothing, weighted=nothing)</pre><p class="lead docstring-summary">Fail-Safe N Analysis (File Drawer Analysis)</p></div></article>
+<h2 id="description">Description</h2><p>Computes the fail-safe N, also known as a file drawer analysis.</p>
+<h2 id="usage">Usage</h2><p class="small">The Julia signature is at the top of this page. R's own usage is on <a id="r-usage" href="https://wviechtb.github.io/metafor/reference/fsn.html#ref-usage">R's reference page</a>.</p>
+<h2 id="arguments">Arguments</h2><table class="ref args" id="arguments-table"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th><th>Description</th></tr></thead><tbody><tr><td class="argname"><code>x</code></td><td class="rname"><code>x</code></td><td class="default">(required)</td><td>a vector with the effect size estimates or a fitted model (from rma() or rma_uni()).</td></tr><tr><td class="argname"><code>vi</code></td><td class="rname"><code>vi</code></td><td class="default"><code>nothing</code> or (required)</td><td>vector with the corresponding sampling variances. Ignored if x is a fitted model.</td></tr><tr><td class="argname"><code>sei</code></td><td class="rname"><code>sei</code></td><td class="default"><code>nothing</code></td><td>vector with the corresponding standard errors (note: only one of the two, vi or sei, needs to be specified).</td></tr><tr><td class="argname"><em>(no Julia argument)</em></td><td class="rname"><code>subset</code></td><td class="default"><em>(not applicable)</em></td><td><strong>Not available yet in Julia.</strong> optional (logical or numeric) vector to specify the subset of studies that should be used for the calculation. Ignored if x is a fitted model.<br><span class="small">In Julia: Not available yet in Julia; subset the vectors before passing them.</span></td></tr><tr><td class="argname"><em>(no Julia argument)</em></td><td class="rname"><code>data</code></td><td class="default"><em>(not applicable)</em></td><td><strong>Not available yet in Julia.</strong> optional data frame containing the variables given to the arguments above.<br><span class="small">In Julia: Not available yet in Julia; pass the columns themselves (for example fsn(dat.yi; vi=dat.vi)).</span></td></tr><tr><td class="argname"><code>type</code></td><td class="rname"><code>type</code></td><td class="default"><code>nothing</code></td><td>optional string to specify the type of method to use for the calculation of the fail-safe N. Possible options are &quot;Rosenthal&quot; (the default when x is a vector with estimates), &quot;Orwin&quot;, &quot;Rosenberg&quot;, or &quot;General&quot; (the default when x is a fitted model). Can be abbreviated. See Details.<br><span class="small">In Julia: &quot;Binomial&quot; is also accepted.</span></td></tr><tr><td class="argname"><code>alpha</code></td><td class="rname"><code>alpha</code></td><td class="default"><code>0.05</code></td><td>target alpha level for the Rosenthal, Rosenberg, and General methods (the default is 0.05).</td></tr><tr><td class="argname"><code>target</code></td><td class="rname"><code>target</code></td><td class="default"><code>nothing</code></td><td>target pooled estimate for the Orwin and General methods.</td></tr><tr><td class="argname"><code>method</code></td><td class="rname"><code>method</code></td><td class="default"><code>nothing</code></td><td>optional string to specify the model fitting method for type=&quot;General&quot; (if unspecified, either &quot;REML&quot; by default or the method that was used in fitting the model). See rma_uni for options.</td></tr><tr><td class="argname"><code>exact</code></td><td class="rname"><code>exact</code></td><td class="default"><code>false</code></td><td>logical to specify whether the general method should be based on exact (but slower) or approximate (but faster) calculations.</td></tr><tr><td class="argname"><em>(no Julia argument)</em></td><td class="rname"><code>verbose</code></td><td class="default"><em>(not applicable)</em></td><td><strong>Not available yet in Julia.</strong> logical to specify whether output should be generated on the progress of the calculations for type=&quot;General&quot; (the default is false).<br><span class="small">In Julia: Not available yet in Julia.</span></td></tr><tr><td class="argname"><em>(no Julia argument)</em></td><td class="rname"><code>digits</code></td><td class="default"><em>(not applicable)</em></td><td><strong>Not available yet in Julia.</strong> optional integer to specify the number of decimal places to which the printed results should be rounded.<br><span class="small">In Julia: Not available yet in Julia; give digits when printing (rtext_fsn) instead.</span></td></tr><tr><td class="argname"><code>kw...</code></td><td class="rname"><code>...</code></td><td class="default"><em>(not applicable)</em></td><td>other arguments.<br><span class="small">In Julia: Julia has no catch-all; the extra arguments R accepts through ... are explicit keywords, listed below.</span></td></tr><tr><td class="argname"><code>subset</code></td><td class="rname"><code>subset</code></td><td class="default"><code>nothing</code></td><td>optional (logical or numeric) vector to specify the subset of rows to include when aggregating the estimates (numeric values are 1-based row numbers, negative values exclude rows, as in R). <span class="small">(From R's help topic <a href="aggregate.html"><code>aggregate.escalc</code></a>.)</span></td></tr><tr><td class="argname"><code>data</code></td><td class="rname"><code>data</code></td><td class="default"><code>nothing</code></td><td>a data frame in wide format (for example a NamedTuple of columns, a DataFrame, or the result of to_wide). <span class="small">(From R's help topic <a href="contrmat.html"><code>contrmat</code></a>.)</span></td></tr><tr><td class="argname"><code>pool</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;stouffer&quot;</code></td><td>how p-values are combined for the Rosenthal method: &quot;stouffer&quot; (default) or &quot;fisher&quot;.<br><span class="small">In Julia: Native argument (in R it is passed through ...).</span></td></tr><tr><td class="argname"><code>mumiss</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>0</code></td><td>average effect of the studies assumed to be in the file drawer (default 0, i.e. null results).<br><span class="small">In Julia: Native argument (in R it is passed through ...).</span></td></tr><tr><td class="argname"><code>maxint</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>10 ^ 7</code></td><td>upper bound on the reported fail-safe N.<br><span class="small">In Julia: Native argument (in R it is passed through ...).</span></td></tr><tr><td class="argname"><code>tol</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>0.0001220703125</code></td><td>tolerance of the root search used by the iterative methods.<br><span class="small">In Julia: Native argument (in R it is passed through ...).</span></td></tr><tr><td class="argname"><code>maxiter</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>1000</code></td><td>maximum number of iterations of the root search.<br><span class="small">In Julia: Native argument (in R it is passed through ...).</span></td></tr><tr><td class="argname"><code>interval</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>nothing</code></td><td>search interval of the root search (default (0, 50k)).<br><span class="small">In Julia: Native argument (in R it is passed through ...).</span></td></tr><tr><td class="argname"><code>tau2</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>nothing</code></td><td>fix the amount of heterogeneity for type=&quot;General&quot;.<br><span class="small">In Julia: Native argument (in R it is passed through ...).</span></td></tr><tr><td class="argname"><code>test</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>nothing</code></td><td>test used for type=&quot;General&quot; (for example &quot;z&quot; or &quot;t&quot;).<br><span class="small">In Julia: Native argument (in R it is passed through ...).</span></td></tr><tr><td class="argname"><code>weighted</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>nothing</code></td><td>switch inverse-variance weighting on or off (Orwin and General methods).<br><span class="small">In Julia: Native argument (in R it is passed through ...).</span></td></tr></tbody></table>
+<h2 id="details">Details</h2><p>The function computes the 'fail-safe N': the minimum number of additional studies with null results on average that would change the conclusion of a meta-analysis when added to the $k$ studies at hand. When this number is small compared with the number of studies actually observed, the results cannot be considered robust against publication bias (of the type the method assumes, i.e., a set of missing studies with null results on average). Because the method assumes that studies averaging null results are hidden in file drawers and could overturn the findings of a meta-analysis, the method also goes by the name 'file drawer analysis'. Several variants exist, all built on one principle, and they are described in more detail below. The fail-safe N does not estimate the number of missing studies. It only tells how many studies would have to sit in file drawers to overturn the findings.</p>
+<p>Through argument x, one can pass either a vector of effect size estimates (then supply sampling variances in vi, or alternatively standard errors in sei) or a fitted model. If a model object is passed to x, it must contain no moderators (i.e., it is either an equal-effects or a random-effects model).</p>
+<h3>Rosenthal Method</h3><p>The Rosenthal method (type=&quot;Rosenthal&quot;) computes how many studies averaging null results would need to be added to the given studies to lower the combined one-tailed significance level (that is, the p-value) to a given alpha level, which is set by the alpha argument and has a default of 0.05. It is derived from Stouffer's way of combining p-values. Rosenthal (1979) describes it. The method is mainly of historical interest, since the other methods below fit better with how meta-analyses are usually carried out.</p>
+<h3>Orwin Method</h3><p>Orwin (1983) describes the Orwin method (type=&quot;Orwin&quot;). It computes how many studies averaging null results would need to be added to the given studies to bring the pooled estimate down to a target value (given by the target argument). If neither vi nor sei is given, the plain (unweighted) mean of the estimates is used, and otherwise the inverse-variance weighted average. When target is not specified, the default is the unweighted mean of the estimates, divided by 2. This default is entirely arbitrary and always produces a fail-safe N equal to $k$. In practice, the value of target should be chosen as a pooled estimate regarded as practically irrelevant. When target and the observed average have opposite signs, the sign of target is flipped automatically.</p>
+<h3>Rosenberg Method</h3><p>With type=&quot;Rosenberg&quot;, the function computes how many studies averaging null results would need to be added to the given studies to lower the p-value (i.e., significance level) of the pooled estimate, which is based on an equal-effects model, down to a given alpha level (set via the alpha argument, with 0.05 as the default). Rosenberg (2005) describes the method. Unlike the t-distribution suggested by Rosenberg (2005), the p-value here comes from a standard normal distribution, which typically makes a negligible difference.</p>
+<h3>General Method</h3><p>This method generalizes those of Orwin and Rosenberg (see Viechtbauer, 2024). Without a target value (the default), it computes how many studies averaging null results would need to be added to the given studies to lower the p-value (i.e., significance level) of the pooled estimate, estimated with a chosen model, to a given alpha level (set via the alpha argument, with 0.05 as the default). The model used is selected via the method argument. If method is not given, a random-effects model is fitted automatically (with method=&quot;REML&quot;) or the method used to fit the model is reused (see rma_uni for options). Hence, method=&quot;EE&quot; produces an equal-effects model, with (essentially) the same results as Rosenberg's method.</p><p>When target is specified, the method instead computes how many studies averaging null results would need to be added to the given studies to bring the pooled estimate, estimated with a chosen model, down to the target value (given in the target argument). The model is again selected via the method argument. With method=&quot;EE&quot;, an equal-effects model is used, and the results are (essentially) identical to those of the Orwin method with inverse-variance weights.</p><p>The fail-safe N is obtained with an iterative algorithm, which may be computationally demanding, particularly when N is large. The default is approximate (but faster) calculation. With exact=true, exact (but slower) calculation is used instead. The two usually differ only negligibly. When N exceeds $10^7$, the result is displayed as &gt;1e+07.</p>
+
+<h2 id="value">Value</h2><p>A Dict{String,Any} (keys listed below, for example res[&quot;fsnum&quot;]). Some components may be NaN if they are not applicable to the chosen method. The results are formatted with rtext_fsn().</p><table class="ref"><thead><tr><th>Julia field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>&quot;type&quot;</code></td><td><code>type</code></td><td>the type of method used.</td></tr><tr><td><code>&quot;fsnum&quot;</code></td><td><code>fsnum</code></td><td>the calculated fail-safe N.</td></tr><tr><td><code>&quot;est&quot;</code></td><td><code>est</code></td><td>the pooled estimate based on the observed studies.</td></tr><tr><td><code>&quot;tau2&quot;</code></td><td><code>tau2</code></td><td>the estimated amount of heterogeneity based on the observed studies.</td></tr><tr><td><code>&quot;pval&quot;</code></td><td><code>pval</code></td><td>the p-value of the observed results.</td></tr><tr><td><code>&quot;alpha&quot;</code></td><td><code>alpha</code></td><td>the specified target alpha level.</td></tr><tr><td><code>&quot;target&quot;</code></td><td><code>target</code></td><td>the target pooled estimate.</td></tr><tr><td><code>&quot;est.fsn&quot;</code></td><td><code>est.fsn</code></td><td>the pooled estimate when combining the observed studies with those in the file drawer.</td></tr><tr><td><code>&quot;tau2.fsn&quot;</code></td><td><code>tau2</code></td><td>the estimated amount of heterogeneity when combining the observed studies with those in the file drawer.</td></tr><tr><td><code>&quot;pval.fsn&quot;</code></td><td><code>pval</code></td><td>the p-value when combining the observed studies with those in the file drawer.</td></tr><tr><td><span class="small">(other fields)</span></td><td><code>...</code></td><td>some additional elements/values.</td></tr></tbody></table>
+<h2 id="note">Note</h2><p>If the significance level of the pooled estimate is already above the specified alpha level or if the pooled estimate is already below the target value for the given set of studies, then the fail-safe N value is zero.</p>
+<h2 id="author">Author</h2><p>Wolfgang Viechtbauer (wvb@metafor-project.org, https://www.metafor-project.org).</p><p><span class="jl-note">Julia version (metafor for Julia): Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</span></p><p class="small">Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).</p>
+<h2 id="references">References</h2><ul class="refs"><li>Rosenthal, R. (1979). The &quot;file drawer problem&quot; and tolerance for null results. Psychological Bulletin, 86(3), 638-641. <a href="https://doi.org/10.1037/0033-2909.86.3.638">https://doi.org/10.1037/0033-2909.86.3.638</a></li><li>Orwin, R. G. (1983). A fail-safe N for effect size in meta-analysis. Journal of Educational Statistics, 8(2), 157-159. <a href="https://doi.org/10.3102/10769986008002157">https://doi.org/10.3102/10769986008002157</a></li><li>Rosenberg, M. S. (2005). The file-drawer problem revisited: A general weighted method for calculating fail-safe numbers in meta-analysis. Evolution, 59(2), 464-468. <a href="https://doi.org/10.1111/j.0014-3820.2005.tb01004.x">https://doi.org/10.1111/j.0014-3820.2005.tb01004.x</a></li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li><li>Viechtbauer, W. (2024). A fail-safe N computation based on the random-effects model. Annual Meeting of the Society for Research Synthesis Methodology, Amsterdam, The Netherlands. <a href="https://www.wvbauer.com/lib/exe/fetch.php/talks:2024_viechtbauer_srsm_fail_safe_n.pdf">https://www.wvbauer.com/lib/exe/fetch.php/talks:2024_viechtbauer_srsm_fail_safe_n.pdf</a></li></ul>
+<h2 id="see-also">See also</h2><p><a href="regtest.html"><code>regtest</code></a> for the regression test, <a href="ranktest.html"><code>ranktest</code></a> for the rank correlation test, <a href="trimfill.html"><code>trimfill</code></a> for the trim and fill method, <a href="tes.html"><code>tes</code></a> for the test of excess significance, and <a href="selmodel.html"><code>selmodel</code></a> for selection models.</p>
+<h2 id="examples">Examples</h2><p class="small">A worked example in Julia (the file <code>examples/rd/fsn.jl</code> in the repository, without the lines that record its output), with all of its comments. The script below was run when this page was built: a statement that raised an error in Julia is commented out, with that error, so the script runs as printed.</p>
+<pre class="code" id="julia-example"># Examples of R help page fsn (metafor 5.3-4), translated to Julia.
+using Metafor
+### calculate log risk ratios and corresponding sampling variances
+dat_bcg = load_dataset(&quot;dat.bcg&quot;)
+es = escalc(&quot;RR&quot;; ai=:tpos, bi=:tneg, ci=:cpos, di=:cneg, data=dat_bcg)
+dat = copy(dat_bcg)
+dat.yi = es.yi
+dat.vi = es.vi
+### fit equal-effects model
+rma(dat.yi, dat.vi; data=dat, method=&quot;EE&quot;)
+### fail-safe N computations
+fsn(dat.yi; vi=dat.vi)
+fsn(dat.yi; type=&quot;Orwin&quot;, target=log(0.95))  # target corresponds to a 5% risk reduction
+fsn(dat.yi; vi=dat.vi, type=&quot;Orwin&quot;, target=log(0.95))  # Orwin's method with 1/vi weights
+fsn(dat.yi; vi=dat.vi, type=&quot;General&quot;, target=log(0.95), method=&quot;EE&quot;)  # like Orwin's method
+fsn(dat.yi; vi=dat.vi, type=&quot;Rosenberg&quot;)
+fsn(dat.yi; vi=dat.vi, type=&quot;General&quot;, method=&quot;EE&quot;)  # like Rosenberg's method
+fsn(dat.yi; vi=dat.vi, type=&quot;General&quot;)  # based on a random-effects model
+fsn(dat.yi; vi=dat.vi, type=&quot;General&quot;, target=log(0.95))  # based on a random-effects model
+### fit a random-effects model and use fsn() on the model object
+res = rma(dat.yi, dat.vi; data=dat)
+fsn(res)
+fsn(res; target=log(0.95))</pre>
+<h3 id="example-output">Output</h3><p class="small">What Julia prints when the script above is run: the first line of each statement, then what it prints. Nothing is edited.</p><details><summary>Show the output (118 lines)</summary><pre class="code output" id="julia-example-output"># rma(dat.yi, dat.vi; data=dat, method=&quot;EE&quot;)
+
+Equal-Effects Model (k = 13)
+
+I^2 (total heterogeneity / total variability):   92.12%
+H^2 (total variability / sampling variability):  12.69
+
+Test for Heterogeneity:
+Q(df = 12) = 152.2330, p-val &lt; .0001
+
+Model Results:
+
+estimate      se      zval    pval    ci.lb    ci.ub      
+ -0.4303  0.0405  -10.6247  &lt;.0001  -0.5097  -0.3509  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# fsn(dat.yi; vi=dat.vi)
+
+Fail-safe N Calculation Using the Rosenthal Approach
+
+Observed Significance Level: &lt;.0001
+Target Significance Level:   0.05
+
+Fail-safe N: 598
+
+# fsn(dat.yi; type=&quot;Orwin&quot;, target=log(0.95))  # target corresponds to a 5% risk reduction
+
+Fail-safe N Calculation Using the Orwin Approach
+
+Average Effect Size: -0.7407
+Target Effect Size:  -0.0513
+
+Fail-safe N: 175
+
+# fsn(dat.yi; vi=dat.vi, type=&quot;Orwin&quot;, target=log(0.95))  # Orwin's method with 1/vi weights
+
+Fail-safe N Calculation Using the Orwin Approach
+
+Average Effect Size: -0.4303
+Target Effect Size:  -0.0513
+
+Fail-safe N: 97
+
+# fsn(dat.yi; vi=dat.vi, type=&quot;General&quot;, target=log(0.95), method=&quot;EE&quot;)  # like Orwin's method
+
+Fail-safe N Calculation Using the General Approach
+
+Average Effect Size:         -0.4303 (with file drawer: -0.0509)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.0003)
+Target Effect Size:          -0.0513
+
+Fail-safe N: 97
+
+# fsn(dat.yi; vi=dat.vi, type=&quot;Rosenberg&quot;)
+
+Fail-safe N Calculation Using the Rosenberg Approach
+
+Average Effect Size:         -0.4303
+Observed Significance Level:  &lt;.0001
+Target Significance Level:    0.05
+
+Fail-safe N: 370
+
+# fsn(dat.yi; vi=dat.vi, type=&quot;General&quot;, method=&quot;EE&quot;)  # like Rosenberg's method
+
+Fail-safe N Calculation Using the General Approach
+
+Average Effect Size:         -0.4303 (with file drawer: -0.0146)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.0503)
+Target Significance Level:    0.05
+
+Fail-safe N: 370
+
+# fsn(dat.yi; vi=dat.vi, type=&quot;General&quot;)  # based on a random-effects model
+
+Fail-safe N Calculation Using the General Approach
+
+Average Effect Size:         -0.7145 (with file drawer: -0.2112)
+Amount of Heterogeneity:      0.3132 (with file drawer:  0.4214)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.0543)
+Target Significance Level:    0.05
+
+Fail-safe N: 26
+
+# fsn(dat.yi; vi=dat.vi, type=&quot;General&quot;, target=log(0.95))  # based on a random-effects model
+
+Fail-safe N Calculation Using the General Approach
+
+Average Effect Size:         -0.7145 (with file drawer: -0.0508)
+Amount of Heterogeneity:      0.3132 (with file drawer:  0.3516)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.3109)
+Target Effect Size:          -0.0513
+
+Fail-safe N: 138
+
+# fsn(res)
+
+Fail-safe N Calculation Using the General Approach
+
+Average Effect Size:         -0.7145 (with file drawer: -0.2112)
+Amount of Heterogeneity:      0.3132 (with file drawer:  0.4214)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.0543)
+Target Significance Level:    0.05
+
+Fail-safe N: 26
+
+# fsn(res; target=log(0.95))
+
+Fail-safe N Calculation Using the General Approach
+
+Average Effect Size:         -0.7145 (with file drawer: -0.0508)
+Amount of Heterogeneity:      0.3132 (with file drawer:  0.3516)
+Observed Significance Level:  &lt;.0001 (with file drawer:  0.3109)
+Target Effect Size:          -0.0513
+
+Fail-safe N: 138</pre></details>
+<p class="small">Translation of the examples section of the R help page.</p>
+<p class="small r-example-link">Wolfgang Viechtbauer's version of this example, in R: <a href="https://wviechtb.github.io/metafor/reference/fsn.html#ref-examples">fsn in the metafor reference</a>. <a href="../r-check/reference/fsn.html">R code of the example and the calls it makes</a>.</p>
+
+
+<section class="julia-notes"><h2 id="notes-for-julia-users">Notes for Julia users</h2><p class="small">R help topic <code>fsn</code> (R metafor 5.3-4), translated for Julia; R name(s): <code>fsn</code>. R's own page: <a href="https://wviechtb.github.io/metafor/reference/fsn.html">wviechtb.github.io/metafor</a> (an outside website, not checked automatically). Section: <a href="index.html#publication-bias">Publication Bias</a>.</p>
+<h3>Help text in the Julia package</h3>
+<p class="small">The docstring of the Julia function, which you get with <code>?fsn</code> in Julia.</p><article class="docstring"><header class="docstring-header"><a class="docstring-binding" href="#Metafor.fsn"><code>Metafor.fsn</code></a><span class="docstring-category">Function</span></header><div class="docstring-body"><pre><code>fsn&#40;x; vi&#61;nothing, sei&#61;nothing, subset&#61;nothing, data&#61;nothing, type&#61;nothing, alpha&#61;0.05, target&#61;nothing, method&#61;nothing,
+    exact&#61;false, pool&#61;&quot;stouffer&quot;, mumiss&#61;0, maxint&#61;10^7, tol&#61;..., maxiter&#61;1000, interval&#61;nothing,
+    tau2&#61;nothing, test&#61;nothing, weighted&#61;nothing&#41;</code></pre>
+<p>Fail-safe N &#40;file drawer analysis&#41;: the smallest number of extra studies averaging null results that would overturn the conclusion of a meta-analysis. A small number relative to the observed number of studies suggests the result is not robust to this form of publication bias. It is not an estimate of the number of missing studies.</p>
+<h1>Arguments</h1>
+<ul>
+<li><p><code>x</code>: a vector of effect size estimates, or a fitted model without moderators &#40;an equal- or random-effects model&#41;, in which case <code>type</code> is set to <code>&quot;General&quot;</code>.</p>
+</li>
+<li><p><code>vi</code>, <code>sei</code>: sampling variances or standard errors &#40;give one&#41;. Ignored, with a warning, when <code>x</code> is a model.</p>
+</li>
+<li><p><code>type</code>: <code>&quot;Rosenthal&quot;</code> &#40;default for a vector&#41;, <code>&quot;Orwin&quot;</code>, <code>&quot;Rosenberg&quot;</code>, <code>&quot;General&quot;</code> &#40;default for a model&#41; or <code>&quot;Binomial&quot;</code>; abbreviations are matched.</p>
+</li>
+<li><p><code>alpha</code>: target significance level for the Rosenthal, Rosenberg and General types &#40;default 0.05&#41;.</p>
+</li>
+<li><p><code>target</code>: target pooled estimate for the Orwin and General types. For Orwin without <code>target</code>, half the average estimate is used, and its sign is flipped to match the observed average if needed.</p>
+</li>
+<li><p><code>method</code>: model fitting method for <code>type&#61;&quot;General&quot;</code> &#40;default <code>&quot;REML&quot;</code>, or the method of the fitted model&#41;.</p>
+</li>
+<li><p><code>exact</code>: use exact &#40;slower&#41; rather than approximate calculations for the General type &#40;default <code>false</code>&#41;.</p>
+</li>
+<li><p><code>pool</code>: <code>&quot;stouffer&quot;</code> &#40;default&#41; or <code>&quot;fisher&quot;</code>, how p-values are combined for the Rosenthal type.</p>
+</li>
+<li><p><code>mumiss</code>: average effect of the missing studies &#40;default 0, i.e. null results&#41;.</p>
+</li>
+<li><p><code>maxint</code>: upper bound on the reported number &#40;default 10^7&#41;.</p>
+</li>
+<li><p><code>tol</code>, <code>maxiter</code>, <code>interval</code>: settings for the root search used by the iterative types.</p>
+</li>
+<li><p><code>tau2</code>, <code>test</code>, <code>weighted</code>: fix the heterogeneity, choose the test &#40;e.g. <code>&quot;z&quot;</code>, <code>&quot;t&quot;</code>&#41;, or switch inverse-variance weighting on or off in the General type and the Orwin type.</p>
+</li>
+</ul>
+<h1>Value</h1>
+<p>A <code>Dict&#123;String,Any&#125;</code> with keys including <code>&quot;type&quot;</code>, <code>&quot;fsnum&quot;</code> &#40;the fail-safe N&#41;, <code>&quot;est&quot;</code>, <code>&quot;tau2&quot;</code>, <code>&quot;pval&quot;</code>, <code>&quot;alpha&quot;</code>, <code>&quot;target&quot;</code>, <code>&quot;est.fsn&quot;</code>, <code>&quot;tau2.fsn&quot;</code> and <code>&quot;pval.fsn&quot;</code> &#40;the last three describe the pooled result after adding the file-drawer studies&#41;. <code>&quot;fsnum&quot;</code> is 0 if the result is already not significant &#40;or already below <code>target</code>&#41;.</p>
+<h1>Example</h1>
+<pre><code class="language-julia">using Metafor
+# made-up data
+yi &#61; &#91;-0.51, -0.30, -0.80, -0.22, -0.45, -0.63, 0.05, -0.38&#93;
+vi &#61; &#91;0.04, 0.03, 0.09, 0.05, 0.06, 0.04, 0.08, 0.05&#93;
+fsn&#40;yi; vi&#61;vi&#41;                                        # Rosenthal
+fsn&#40;yi; vi&#61;vi, type&#61;&quot;Orwin&quot;, target&#61;log&#40;0.95&#41;&#41;        # Orwin, inverse-variance weights
+fsn&#40;yi; vi&#61;vi, type&#61;&quot;General&quot;&#41;                        # random-effects based
+fsn&#40;rma_uni&#40;yi, vi&#41;&#41;                                  # from a fitted model</code></pre>
+<p>Adapted from the R help page for <code>fsn</code> &#40;metafor 5.3-4, pinned commit 0031b3e&#41;.</p>
+</div></article>
+<h3>Compared with R</h3>
+<div class="notice"><p><strong>Status: <span class="badge caution">Recorded comparison, counts not reconciled</span></strong>. This label follows from the figures of the group below. Counts not reconciled: the recorded figures do not add up, so they are shown as recorded and are not a match count.. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>Publication bias and related tests: trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif</dd>
+<dt>R reference cases</dt><dd>603 (51 are R errors)</dd>
+<dt>Matched by Julia</dt><dd>597 matched (project notes; the aggregate suite passes in the project's run).</dd>
+<dt>Unmatched, measured gap</dt><dd>5 vif reestimate=TRUE cases on rma.mv are not implemented in Julia and are NOT VERIFIED.</dd>
+<dt>Tolerance recorded</dt><dd>not recorded</dd>
+<dt>Source</dt><dd><code>The project notes section 4; project notes</code></dd>
+</dl>
+<p class="notice"><strong>Counts not reconciled: the recorded figures do not add up, so they are shown as recorded and are not a match count.</strong> 603 R cases are recorded and 597 matched, so 6 are unmatched, but the gaps listed cover only 5 case(s). 1 unmatched case(s) are not accounted for. The record also says some of the cases are R errors and does not say whether they are inside the matched count.</p>
+<p class="note">These figures are for the whole group of 8 names tested together (the Group line above); they are not a count for this function alone. See <a href="../verification.html#bias">this group on the Verification page</a>.</p>
+<h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/fsn.html"><code>fsn</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/fsn.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/fsn.html"><code>fsn</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> fsn(type=&quot;General&quot;) draws random numbers, so it moves the random stream and its result changes in the last digits from call to call</p><p class="note-on-r"><strong>Note on R:</strong> fsn() on rma.mh and rma.peto fits stops in <code>&amp;&amp;</code></p></div></section>
+
+  </main>
+  
+  <footer class="site-footer"><p>Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Julia version). GPL-2.0-only.</p>
+<p>Metafor.jl (metafor for Julia), by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer, is translated from the R package <strong>metafor</strong> by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, pinned commit 0031b3e), licensed under GPL (>= 2). The code is derived from metafor, Copyright (C) Wolfgang Viechtbauer, and modified here (translated to Julia, 2026); see the provenance notes in the repository. Metafor.jl itself is licensed under <strong>GPL-2.0-only</strong>.</p><p class="docs-powered">Powered by a documentation generator written in Julia for this site and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></footer>
+</div>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var sb = doc.getElementById("docs-sidebar"), btn = doc.getElementById("docs-sidebar-button");
+  function closeSidebar() { sb.classList.remove("is-open"); doc.body.classList.remove("sidebar-open"); btn.setAttribute("aria-expanded", "false"); }
+  if (btn && sb) {
+    btn.addEventListener("click", function () {
+      var open = sb.classList.toggle("is-open"); doc.body.classList.toggle("sidebar-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
+    doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
+  }
+  // collapsible sections of the page tree
+  doc.querySelectorAll(".docs-chevron").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var li = b.closest("li"), open = li.classList.toggle("is-expanded");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  var act = sb && sb.querySelector("a[aria-current=page]");
+  if (act && act.scrollIntoView) { var sc = sb.querySelector(".docs-menu-scroll"); if (sc) sc.scrollTop = Math.max(0, act.offsetTop - sc.clientHeight / 3); }
+  // settings menu: theme choice
+  var gear = doc.getElementById("docs-settings-button"), panel = doc.getElementById("docs-settings");
+  if (gear && panel) {
+    gear.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden = !panel.hidden; gear.setAttribute("aria-expanded", panel.hidden ? "false" : "true"); });
+    doc.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); } });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); gear.focus(); } });
+  }
+  var sel = doc.getElementById("docs-theme-select");
+  if (sel) {
+    var cur = root.getAttribute("data-theme"); sel.value = cur === "light" || cur === "dark" ? cur : "auto";
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      if (v === "auto") { root.removeAttribute("data-theme"); try { localStorage.removeItem("mf-theme"); } catch (e) {} }
+      else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
+    });
+  }
+  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
+  if (q && res && menu) {
+    var base = q.getAttribute("data-root") || "";
+    function run() {
+      var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
+      if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
+      var words = s.split(/\s+/), hits = [];
+      for (var i = 0; i < pages.length; i++) {
+        var t = pages[i][1].toLowerCase(), ok = true;
+        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
+        if (ok) hits.push(pages[i]);
+      }
+      hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
+      res.textContent = "";
+      var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      var ul = doc.createElement("ul");
+      hits.slice(0, 60).forEach(function (p) {
+        var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
+        a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
+        a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);
+      });
+      res.appendChild(cnt); res.appendChild(ul); res.hidden = false; menu.hidden = true;
+    }
+    q.addEventListener("input", run);
+    q.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return; e.preventDefault();
+      var first = res.querySelector("a"); if (first) window.location.href = first.getAttribute("href");
+    });
+  }
+  // syntax colouring
+  var KW = {
+    julia: "function end if elseif else for while in return let do begin true false nothing missing const struct mutable module using import export try catch finally break continue where isa abstract type macro quote local global",
+    r: "function if else for while in return TRUE FALSE NULL NA Inf NaN library require repeat break next",
+    python: "def return if elif else for while in import from as True False None and or not with try except finally lambda class pass"
+  };
+  function langOf(pre) {
+    var c = pre.querySelector("code"), cls = (c ? c.className : "") + " " + pre.className;
+    if (/\bshell\b|language-(sh|bash)/.test(cls)) return null;
+    if (/language-julia/.test(cls)) return "julia";
+    if (/language-r\b|\br-code\b|\br-example\b/.test(cls)) return "r";
+    if (/language-python/.test(cls)) return "python";
+    if (pre.closest(".pane-jl")) return "julia";
+    if (pre.closest(".pane-r") || pre.closest("details.r-example")) return "r";
+    if (pre.closest(".pane-py")) return "python";
+    if (/\bsig\b/.test(pre.className) || pre.id === "julia-example" || pre.id === "julia-example-not-run") return "julia";
+    if (/\bcode\b/.test(pre.className)) return "julia";
+    return null;
+  }
+  function colour(text, lang) {
+    var kw = {}; KW[lang].split(" ").forEach(function (w) { kw[w] = 1; });
+    var out = "", i = 0, n = text.length, prev = "";
+    function span(c, s) { return '<span class="hl-' + c + '">' + esc2(s) + "</span>"; }
+    function esc2(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    while (i < n) {
+      var ch = text[i], rest = text.slice(i), m;
+      if ((i === 0 || text[i - 1] === "\n") && (m = /^(julia>|>>>|> )/.exec(rest)) && (lang === "julia" ? m[1] === "julia>" : m[1] !== "julia>")) { out += span("prompt", m[1]); i += m[1].length; prev = " "; continue; }
+      if (ch === "#") { var e = text.indexOf("\n", i); if (e === -1) e = n; out += span("comment", text.slice(i, e)); i = e; continue; }
+      if (ch === '"' || (ch === "'" && lang !== "julia")) {
+        var q3 = rest.slice(0, 3) === '\x22\x22\x22' ? '\x22\x22\x22' : ch, j = i + q3.length;
+        while (j < n && text.slice(j, j + q3.length) !== q3) { if (text[j] === "\x5c") j++; j++; }
+        j = Math.min(n, j + q3.length); out += span("string", text.slice(i, j)); i = j; prev = '"'; continue;
+      }
+      if (lang === "julia" && ch === "'" && (m = /^'(\\.|[^'\\\n])'/.exec(rest)) && !/[\w)\]]/.test(prev)) { out += span("string", m[0]); i += m[0].length; prev = "'"; continue; }
+      if (lang === "julia" && ch === ":" && /[\s(,=\[{]/.test(prev || " ") && (m = /^:[A-Za-z_][A-Za-z0-9_!]*/.exec(rest))) { out += span("symbol", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (lang === "julia" && ch === "@" && (m = /^@[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) { out += span("macro", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (/[0-9]/.test(ch) && !/[A-Za-z_0-9.]/.test(prev) && (m = /^(0x[0-9a-fA-F]+|[0-9][0-9_]*(\.[0-9]+)?([eE][-+]?[0-9]+)?)/.exec(rest))) { out += span("number", m[0]); i += m[0].length; prev = "0"; continue; }
+      if (/[A-Za-z_]/.test(ch) && (m = /^[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) {
+        if (kw[m[0]]) out += span("keyword", m[0]);
+        else if (text[i + m[0].length] === "(") out += span("call", m[0]);
+        else out += esc2(m[0]);
+        i += m[0].length; prev = "a"; continue;
+      }
+      out += esc2(ch); if (!/\s/.test(ch)) prev = ch; else prev = " "; i++;
+    }
+    return out;
+  }
+  doc.querySelectorAll("main pre").forEach(function (pre) {
+    var lang = langOf(pre); if (!lang) return;
+    var target = pre.querySelector("code") || pre;
+    if (target.children.length) return;
+    target.innerHTML = colour(target.textContent, lang);
+    pre.classList.add("hl", "hl-" + lang);
+  });
+})();
+</script>
+</body>
+</html>

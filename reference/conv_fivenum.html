@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conv_fivenum · Metafor.jl</title>
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false})"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
+<link rel="stylesheet" type="text/css" href="../assets/documenter-like.css" />
+<script defer src="../assets/search-index.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="docs-backdrop" aria-hidden="true"></div>
+<aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
+  <div class="docs-sidebar-head">
+    <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
+    <p class="docs-version">early preview &middot; not registered</p>
+    <form class="docs-search" role="search" onsubmit="return false">
+      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+    </form>
+  </div>
+  <div class="docs-search-results" id="docs-search-results" hidden></div>
+  <div class="docs-menu-scroll">
+    <ul class="docs-menu docs-menu-home"><li><div class="docs-tocrow"><a class="tocitem" href="../index.html">Home</a></div></li></ul>
+    <nav class="nav" aria-label="Main">
+  <ul class="docs-menu">
+    <li><div class="docs-tocrow"><a class="tocitem" href="../getting-started.html">Getting started</a></div></li>
+        <li class="is-open has-children is-expanded"><div class="docs-tocrow"><a class="tocitem" href="../reference/index.html">Reference</a><button class="docs-chevron" type="button" aria-expanded="true" aria-label="Show or hide the pages under Reference"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../reference/index.html#effect-sizes-outcome-measures-data-prep"><span class="docs-label">Effect Sizes / Outcome Measures / Data Prep</span></a></li><li><a href="../reference/index.html#model-fitting"><span class="docs-label">Model Fitting</span></a></li><li><a href="../reference/index.html#plots-figures"><span class="docs-label">Plots / Figures</span></a></li><li><a href="../reference/index.html#publication-bias"><span class="docs-label">Publication Bias</span></a></li><li><a href="../reference/index.html#inference-methods"><span class="docs-label">Inference Methods</span></a></li><li><a href="../reference/index.html#model-diagnostics"><span class="docs-label">Model Diagnostics</span></a></li><li><a href="../reference/index.html#print-methods"><span class="docs-label">Print Methods</span></a></li><li><a href="../reference/index.html#extractor-functions"><span class="docs-label">Extractor Functions</span></a></li><li><a href="../reference/index.html#convenience-functions"><span class="docs-label">Convenience Functions</span></a></li><li><a href="../reference/index.html#other-methods"><span class="docs-label">Other Methods</span></a></li><li><a href="../reference/index.html#julia-side-types-and-helpers"><span class="docs-label">Julia-side types and helpers</span></a></li><li><a href="../reference/index.html#data-types"><span class="docs-label">Data types</span></a></li><li><a href="../reference/index.html#r-help-topics"><span class="docs-label">R help topics</span></a></li><li class="is-active is-extra"><a href="conv_fivenum.html" aria-current="page"><span class="docs-label">conv_fivenum</span></a><ul class="docs-pagetoc"><li><a href="#description"><span class="docs-label">Description</span></a></li><li><a href="#usage"><span class="docs-label">Usage</span></a></li><li><a href="#arguments"><span class="docs-label">Arguments</span></a></li><li><a href="#details"><span class="docs-label">Details</span></a></li><li><a href="#value"><span class="docs-label">Value</span></a></li><li><a href="#note"><span class="docs-label">Note</span></a></li><li><a href="#author"><span class="docs-label">Author</span></a></li><li><a href="#references"><span class="docs-label">References</span></a></li><li><a href="#see-also"><span class="docs-label">See also</span></a></li><li><a href="#examples"><span class="docs-label">Examples</span></a></li><li><a href="#notes-for-julia-users"><span class="docs-label">Notes for Julia users</span></a></li></ul></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../analyses/index.html">Analysis examples</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Analysis examples"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../analyses/p1-bcg-metaregression.html"><span class="docs-label">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</span></a></li><li><a href="../analyses/p2-ee-vs-re-smd.html"><span class="docs-label">Equal-effects or random-effects? Standardised mean differences in nine trials</span></a></li><li><a href="../analyses/p3-tau2-estimators.html"><span class="docs-label">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</span></a></li><li><a href="../analyses/p4-knha-prediction.html"><span class="docs-label">Knapp-Hartung adjustment and prediction intervals</span></a></li><li><a href="../analyses/binary.html"><span class="docs-label">Binary data: Mantel-Haenszel and Peto against inverse variance</span></a></li><li><a href="../analyses/multilevel.html"><span class="docs-label">Multilevel model: schools nested in districts</span></a></li><li><a href="../analyses/multilevel-vcalc.html"><span class="docs-label">Multilevel meta-analysis with a known sampling covariance matrix</span></a></li><li><a href="../analyses/multivariate.html"><span class="docs-label">Multivariate model with a given sampling covariance matrix</span></a></li><li><a href="../analyses/heterogeneity.html"><span class="docs-label">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</span></a></li><li><a href="../analyses/pubbias.html"><span class="docs-label">Is the pooled effect inflated by publication bias?</span></a></li><li><a href="../analyses/influence.html"><span class="docs-label">Outliers and influential studies: residuals, leave-one-out, Cook's distance and DFBETAS</span></a></li><li><a href="../analyses/yusuf1985.html"><span class="docs-label">Peto's method for sparse trials: beta blockers after a heart attack</span></a></li><li><a href="../analyses/raudenbush1985.html"><span class="docs-label">Teacher expectancy: random effects, a moderator, predictions and BLUPs</span></a></li><li><a href="../analyses/raudenbush2009.html"><span class="docs-label">Estimators of between-study variance, Knapp-Hartung and robust inference</span></a></li><li><a href="../analyses/miller1978.html"><span class="docs-label">Pooling proportions with the Freeman-Tukey double arcsine transformation</span></a></li><li><a href="../analyses/morris2008.html"><span class="docs-label">Standardized mean change in pre-post studies</span></a></li><li><a href="../analyses/normand1999.html"><span class="docs-label">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</span></a></li><li><a href="../analyses/berkey1995.html"><span class="docs-label">Random-effects meta-regression of the BCG vaccine trials</span></a></li><li><a href="../analyses/dersimonian2007.html"><span class="docs-label">Comparing estimators of the between-study variance</span></a></li><li><a href="../analyses/gleser2009.html"><span class="docs-label">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</span></a></li><li><a href="../analyses/rothman2008.html"><span class="docs-label">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</span></a></li><li><a href="../analyses/viechtbauer2005.html"><span class="docs-label">Eight estimators of the between-study variance in the random-effects model</span></a></li><li><a href="../analyses/viechtbauer2007a.html"><span class="docs-label">Confidence intervals for the between-study variance</span></a></li><li><a href="../analyses/viechtbauer2007b.html"><span class="docs-label">Random-effects models and moderators: St. John's wort for depression</span></a></li><li><a href="../analyses/stijnen2010.html"><span class="docs-label">Sparse event data: exact likelihoods in place of the normal approximation</span></a></li><li><a href="../analyses/vanhouwelingen1993.html"><span class="docs-label">Odds ratios from 2x2 tables: the exact conditional likelihood</span></a></li><li><a href="../analyses/vanhouwelingen2002.html"><span class="docs-label">From one effect size per trial to a bivariate model of the two arms</span></a></li><li><a href="../analyses/henmi2010.html"><span class="docs-label">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</span></a></li><li><a href="../analyses/konstantopoulos2011.html"><span class="docs-label">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</span></a></li><li><a href="../analyses/lipsey2001.html"><span class="docs-label">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</span></a></li><li><a href="../analyses/cumulative-lau1992.html"><span class="docs-label">Cumulative meta-analysis over time</span></a></li><li><a href="../analyses/cluster-robust.html"><span class="docs-label">Cluster-robust inference for dependent effect sizes</span></a></li><li><a href="../analyses/funnel-asymmetry-magnesium.html"><span class="docs-label">Funnel asymmetry tests and their options: the magnesium trials</span></a></li><li><a href="../analyses/network-senn2013.html"><span class="docs-label">Network meta-analysis from contrasts: glucose-lowering drugs</span></a></li><li><a href="../analyses/matreg-craft2003.html"><span class="docs-label">Regression from pooled correlation matrices</span></a></li><li><a href="../analyses/proportions-glmm.html"><span class="docs-label">Pooling single proportions: transformations against a binomial model</span></a></li><li><a href="../analyses/network-hasselblad1998.html"><span class="docs-label">Network meta-analysis from arm-level counts: smoking cessation</span></a></li><li><a href="../analyses/kalaian1996.html"><span class="docs-label">Two outcomes per study with missing outcomes: coaching for the SAT</span></a></li><li><a href="../analyses/ishak2007.html"><span class="docs-label">Repeated measurements over time: autoregressive structures</span></a></li><li><a href="../analyses/phylogenetic-lim2014.html"><span class="docs-label">Phylogenetic meta-analysis: a known correlation matrix among species</span></a></li><li><a href="../analyses/spatial-maire2019.html"><span class="docs-label">Spatially correlated effects: distance-based structures</span></a></li><li><a href="../analyses/rare-events-nissen2007.html"><span class="docs-label">Rare events: Mantel-Haenszel, Peto and exact models compared</span></a></li><li><a href="../analyses/crede2010.html"><span class="docs-label">Crede et al. (2010): class attendance and grades</span></a></li><li><a href="../analyses/selection-models.html"><span class="docs-label">Selection models: step functions and smooth weight functions</span></a></li><li><a href="../analyses/location-scale.html"><span class="docs-label">Location-scale models: predictors of heterogeneity</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../plots.html">Plots</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Plots"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../plots/forest.html"><span class="docs-label">Forest plot</span></a></li><li><a href="../plots/funnel.html"><span class="docs-label">Funnel plot</span></a></li><li><a href="../plots/radial.html"><span class="docs-label">Radial (Galbraith) plot</span></a></li><li><a href="../plots/labbe.html"><span class="docs-label">L'Abbe plot</span></a></li><li><a href="../plots/baujat.html"><span class="docs-label">Baujat plot</span></a></li><li><a href="../plots/qqnorm.html"><span class="docs-label">Normal quantile-quantile plot</span></a></li><li><a href="../plots/regplot.html"><span class="docs-label">Meta-regression plot</span></a></li><li><a href="../plots/cumul.html"><span class="docs-label">Cumulative meta-analysis plots</span></a></li><li><a href="../plots/influence.html"><span class="docs-label">Influence diagnostics plot</span></a></li><li><a href="../plots/profile.html"><span class="docs-label">Profile likelihood plot</span></a></li><li><a href="../plots/gosh.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/plotrma.html"><span class="docs-label">Default plot of a fitted model</span></a></li><li><a href="../plots/forest-het.html"><span class="docs-label">Forest plot with counts and heterogeneity</span></a></li><li><a href="../plots/forest-subgroups.html"><span class="docs-label">Forest plot by subgroup</span></a></li><li><a href="../plots/forest-multici.html"><span class="docs-label">Forest plot with two interval levels</span></a></li><li><a href="../plots/forest-textpos.html"><span class="docs-label">Forest plot with a moved text column</span></a></li><li><a href="../plots/forest-superscript.html"><span class="docs-label">Forest plot with superscript labels</span></a></li><li><a href="../plots/forest-grouped.html"><span class="docs-label">Forest plot of many estimates per study</span></a></li><li><a href="../plots/orchard.html"><span class="docs-label">Orchard-style forest plot</span></a></li><li><a href="../plots/caterpillar.html"><span class="docs-label">Caterpillar plot</span></a></li><li><a href="../plots/exact-ci.html"><span class="docs-label">Wald and exact confidence intervals</span></a></li><li><a href="../plots/aggregated.html"><span class="docs-label">Forest plot of aggregated estimates</span></a></li><li><a href="../plots/missing.html"><span class="docs-label">Forest plot that keeps missing data</span></a></li><li><a href="../plots/labbe-plot.html"><span class="docs-label">The L'Abbe plot for binary outcomes</span></a></li><li><a href="../plots/forest-plot-revman.html"><span class="docs-label">Forest plot in a RevMan-like layout</span></a></li><li><a href="../plots/funnel-plot-with-limit-estimate.html"><span class="docs-label">Funnel plot with a limit estimate</span></a></li><li><a href="../plots/contour-enhanced-funnel-plot-2.html"><span class="docs-label">Contour-enhanced funnel plot with precision on the vertical axis</span></a></li><li><a href="../plots/forest-plot-bmj.html"><span class="docs-label">Forest plot in the style of a journal figure</span></a></li><li><a href="../plots/forest-plot-orchard-style.html"><span class="docs-label">Forest plot in orchard style</span></a></li><li><a href="../plots/gosh-plot.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/permutation-distribution.html"><span class="docs-label">Plot of a permutation distribution</span></a></li><li><a href="../plots/profile-likelihood-multilevel.html"><span class="docs-label">Profile likelihood plots for multilevel models</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../function-map.html">Function map</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../tips.html">Tips</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../notes/index.html">Tips and notes</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Tips and notes"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../notes/assembling-data-or.html"><span class="docs-label">Assembling data for a meta-analysis of odds ratios</span></a></li><li><a href="../notes/assembling-data-smd.html"><span class="docs-label">Assembling data for a meta-analysis of standardized mean differences</span></a></li><li><a href="../notes/input-to-rma-function.html"><span class="docs-label">Giving effect sizes to rma(): variances or standard errors</span></a></li><li><a href="../notes/regression-with-rma.html"><span class="docs-label">Linear regression and the mixed-effects meta-regression model</span></a></li><li><a href="../notes/rma-uni-vs-rma-mv.html"><span class="docs-label">A comparison of rma() and rma.mv()</span></a></li><li><a href="../notes/rma-vs-lm-lme-lmer.html"><span class="docs-label">A comparison of rma() with lm(), lme() and lmer()</span></a></li><li><a href="../notes/two-stage-analysis.html"><span class="docs-label">Two-stage analysis versus linear mixed-effects models</span></a></li><li><a href="../notes/comp-mh-different-software.html"><span class="docs-label">Comparing the Mantel-Haenszel method across programs</span></a></li><li><a href="../notes/random-effects-mh-method.html"><span class="docs-label">The random-effects Mantel-Haenszel method</span></a></li><li><a href="../notes/hunter-schmidt-method.html"><span class="docs-label">Hunter and Schmidt estimator for correlations</span></a></li><li><a href="../notes/clogit-paired-binary-data.html"><span class="docs-label">Matched-pair binary data: conditional logistic regression in a meta-analysis</span></a></li><li><a href="../notes/models-with-or-without-intercept.html"><span class="docs-label">Meta-regression models with or without an intercept</span></a></li><li><a href="../notes/meta-regression-with-log-rr.html"><span class="docs-label">Reading meta-regression coefficients when the outcome is a log risk ratio</span></a></li><li><a href="../notes/testing-factors-lincoms.html"><span class="docs-label">Testing factors and linear combinations of coefficients</span></a></li><li><a href="../notes/multiple-factors-interactions.html"><span class="docs-label">Models with multiple factors and their interactions</span></a></li><li><a href="../notes/computing-adjusted-effects.html"><span class="docs-label">Computing adjusted effects from a meta-regression</span></a></li><li><a href="../notes/diff-omnibus-vs-individual-tests.html"><span class="docs-label">Why the omnibus test and the tests of single coefficients can disagree</span></a></li><li><a href="../notes/increasing-tau2-when-adding-moderators.html"><span class="docs-label">When tau^2 goes up after adding a moderator</span></a></li><li><a href="../notes/ci-for-r2.html"><span class="docs-label">Confidence intervals for R2 in a meta-regression</span></a></li><li><a href="../notes/comp-two-independent-estimates.html"><span class="docs-label">Comparing estimates of independent meta-analyses</span></a></li><li><a href="../notes/different-tau2-across-subgroups.html"><span class="docs-label">Letting tau^2 differ across subgroups</span></a></li><li><a href="../notes/non-linear-meta-regression.html"><span class="docs-label">Curved relationships in meta-regression</span></a></li><li><a href="../notes/bootstrapping-with-ma.html"><span class="docs-label">Bootstrapping with meta-analytic models</span></a></li><li><a href="../notes/model-selection-with-glmulti-and-mumin.html"><span class="docs-label">Model selection and multimodel inference for a meta-regression</span></a></li><li><a href="../notes/multiple-imputation-with-mice-and-metafor.html"><span class="docs-label">Multiple imputation for missing moderators</span></a></li><li><a href="../notes/i2-multilevel-multivariate.html"><span class="docs-label">I^2 for multilevel and multivariate models</span></a></li><li><a href="../notes/weights-in-rma-mv-models.html"><span class="docs-label">Weights in models fitted with rma.mv()</span></a></li><li><a href="../notes/speeding-up-model-fitting.html"><span class="docs-label">Speeding up model fitting</span></a></li><li><a href="../notes/convergence-problems-rma.html"><span class="docs-label">Convergence problems with the rma() function</span></a></li><li><a href="../notes/convergence-problems-rma-mv.html"><span class="docs-label">Convergence problems with rma.mv()</span></a></li><li><a href="../notes/model-selection-with-glmulti.html"><span class="docs-label">Model selection with an all-subsets search (replaces the glmulti page)</span></a></li><li><a href="../notes/rma-vs-lm-and-lme.html"><span class="docs-label">A comparison of rma() with lm() and lme() (superseded)</span></a></li><li><a href="../notes/deltamethod.html"><span class="docs-label">Standard errors of transformed estimates: the delta method</span></a></li><li><a href="../notes/blup-ranef-multilevel.html"><span class="docs-label">Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a></li><li><a href="../notes/effect-size-conversion.html"><span class="docs-label">Recovering effect sizes from incomplete reports</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../recipes.html">Recipes</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../datasets.html">Datasets</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../help.html">Help</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../faq.html">FAQ</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../features.html">Features</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../compared-with-r.html">Compared with R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../match-r.html">How closely we match R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../three-way.html">R, Python and Julia compared</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../verification.html">Verification</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../limitations.html">Limitations</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../news.html">News</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../updates.html">Updates</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../credits-and-links.html">Credits and links</a></div></li>
+  </ul>
+</nav>
+  </div>
+</aside>
+<div class="docs-main">
+  <header class="docs-navbar">
+    <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../reference/index.html">Reference</a></li><li><a href="conv_fivenum.html" aria-current="page">conv_fivenum</a></li></ol></nav>
+    <div class="docs-right">
+      <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
+      <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
+        <p class="docs-settings-title">Settings</p>
+        <label for="docs-theme-select">Theme</label>
+        <select id="docs-theme-select">
+          <option value="auto">Automatic (follow the system)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="docs-settings-note">Generated on 2026-12-02 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="content">
+<p class="notice">Preview built 2026-12-02, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Reference</a> / Function</p>
+<h1><code>conv_fivenum</code></h1>
+<p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/conv.fivenum.html">conv.fivenum on the metafor reference site</a>.</p>
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.conv_fivenum" href="#Metafor.conv_fivenum"><code>Metafor.conv_fivenum</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 710 to 1006</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">conv_fivenum(; min=nothing, q1=nothing, median=nothing, q3=nothing,
+    max=nothing, n=nothing, data=nothing, include=nothing,
+    method=&quot;default&quot;, dist=&quot;norm&quot;, transf=true, test=true,
+    var_names=[&quot;mean&quot;, &quot;sd&quot;], append=true, replace=&quot;ifna&quot;, kwargs...)</pre><p class="lead docstring-summary">Estimate Means and Standard Deviations from Five-Number Summary Values</p></div></article>
+<h2 id="description">Description</h2><p>Estimates means and standard deviations from a set of five-number summary values.</p>
+<h2 id="usage">Usage</h2><p class="small">The Julia signature is at the top of this page. R's own usage is on <a id="r-usage" href="https://wviechtb.github.io/metafor/reference/conv.fivenum.html#ref-usage">R's reference page</a>.</p>
+<h2 id="arguments">Arguments</h2><table class="ref args" id="arguments-table"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th><th>Description</th></tr></thead><tbody><tr><td class="argname"><code>min</code></td><td class="rname"><code>min</code></td><td class="default"><code>nothing</code></td><td>minimum values (Vector, or a Symbol naming a column of data).</td></tr><tr><td class="argname"><code>q1</code></td><td class="rname"><code>q1</code></td><td class="default"><code>nothing</code></td><td>lower (first) quartile values (Vector, or a Symbol naming a column of data).</td></tr><tr><td class="argname"><code>median</code></td><td class="rname"><code>median</code></td><td class="default"><code>nothing</code></td><td>median values (Vector, or a Symbol naming a column of data).</td></tr><tr><td class="argname"><code>q3</code></td><td class="rname"><code>q3</code></td><td class="default"><code>nothing</code></td><td>upper (third) quartile values (Vector, or a Symbol naming a column of data).</td></tr><tr><td class="argname"><code>max</code></td><td class="rname"><code>max</code></td><td class="default"><code>nothing</code></td><td>maximum values (Vector, or a Symbol naming a column of data).</td></tr><tr><td class="argname"><code>n</code></td><td class="rname"><code>n</code></td><td class="default"><code>nothing</code></td><td>sample sizes (Vector, or a Symbol naming a column of data).</td></tr><tr><td class="argname"><code>data</code></td><td class="rname"><code>data</code></td><td class="default"><code>nothing</code></td><td>optional data frame containing the variables given to the arguments above. A NamedTuple of columns, a DataFrame-like table or the package's own data frame is accepted.</td></tr><tr><td class="argname"><code>include</code></td><td class="rname"><code>include</code></td><td class="default"><code>nothing</code></td><td>optional (logical or 1-based numeric) vector to specify the subset of studies for which means and standard deviations should be estimated.</td></tr><tr><td class="argname"><code>method</code></td><td class="rname"><code>method</code></td><td class="default"><code>&quot;default&quot;</code></td><td>string to specify the method to use. Either &quot;default&quot; (same as &quot;luo/wan/shi&quot;, which is the current default), &quot;qe&quot;, &quot;bc&quot;, &quot;mln&quot; or &quot;blue&quot;. Can be abbreviated. See Details.<br><span class="small">In Julia: The values &quot;qe&quot;, &quot;bc&quot;, &quot;mln&quot; and &quot;blue&quot; are translations of the R packages estmeansd and metaBLUE and are available in Julia. &quot;blue&quot; is part of Metafor. &quot;qe&quot;, &quot;bc&quot; and &quot;mln&quot; are in the optional add-on package MetaforEstmeansd (GPL-3.0-or-later): load it with using MetaforEstmeansd, otherwise they stop with a message that says how to add it. A vector of two strings sets the method for the means and for the SDs separately.</span></td></tr><tr><td class="argname"><code>dist</code></td><td class="rname"><code>dist</code></td><td class="default"><code>&quot;norm&quot;</code></td><td>string to specify the assumed distribution for the underlying data (&quot;norm&quot; for a normal distribution or &quot;lnorm&quot; for a log-normal distribution). Can also be a vector of strings if different distributions are assumed for different studies. Only relevant when method=&quot;default&quot;.</td></tr><tr><td class="argname"><code>transf</code></td><td class="rname"><code>transf</code></td><td class="default"><code>true</code></td><td>whether the estimated means and standard deviations of the log-transformed data should be back-transformed as described by Shi et al. (2020b). Only relevant when dist=&quot;lnorm&quot; and method=&quot;default&quot;.</td></tr><tr><td class="argname"><code>test</code></td><td class="rname"><code>test</code></td><td class="default"><code>true</code></td><td>whether a study should be excluded from the estimation if the test for skewness is significant (whether this is applicable depends on the method; see Details).</td></tr><tr><td class="argname"><code>var_names</code></td><td class="rname"><code>var.names</code></td><td class="default"><code>[&quot;mean&quot;, &quot;sd&quot;]</code></td><td>two names: the name of the variable for the estimated means and the name of the variable for the estimated standard deviations.</td></tr><tr><td class="argname"><code>append</code></td><td class="rname"><code>append</code></td><td class="default"><code>true</code></td><td>whether the data frame given via data should be returned together with the estimated values.</td></tr><tr><td class="argname"><code>replace</code></td><td class="rname"><code>replace</code></td><td class="default"><code>&quot;ifna&quot;</code></td><td>string or logical to specify how values in var_names should be replaced (&quot;ifna&quot; or false, &quot;all&quot; or true, or &quot;complete&quot;). Only relevant when data is given and the variables in var_names already exist in it. See Value.</td></tr><tr><td class="argname"><code>kwargs...</code></td><td class="rname"><code>...</code></td><td class="default"><em>(not applicable)</em></td><td>other arguments. Only verbose and seed are accepted; seed seeds the random numbers of the methods &quot;bc&quot; and &quot;mln&quot;; verbose is accepted but the messages of estmeansd are not shown.<br><span class="small">In Julia: Other keywords are accepted and not used.</span></td></tr></tbody></table>
+<h2 id="details">Details</h2><p>Various effect size measures are based on means and standard deviations (SDs), such as ratios of means / response ratios and raw or standardized mean differences (see escalc for details). Some authors report other statistics instead of means and SDs, e.g., the so-called five-number summary, built from the sample minimum, the lower (first) quartile, the median, the upper (third) quartile and the maximum (plus the sample sizes). Sometimes only some of these values are given.</p>
+<p>The function estimates means and SDs from five-number summary values by various methods from the literature: Bland (2015), Cai et al. (2021), Hozo et al. (2005), Luo et al. (2016), McGrath et al. (2020), Shi et al. (2020a), Walter &amp; Yao (2007), Wan et al. (2014), and Yang et al. (2022).</p>
+<p>With method=&quot;default&quot; (equivalent to &quot;luo/wan/shi&quot;), the function applies the following methods:</p>
+<h3>Case 1: Min, Median, Max</h3><p>For a study that reports nothing but the minimum, median and maximum (and the sample size), the function takes the mean from equation (7) of Luo et al. (2016) and the SD from equation (9) of Wan et al. (2014).</p>
+<h3>Case 2: Q1, Median, Q3</h3><p>For a study that reports nothing but the first (lower) quartile, the median and the third (upper) quartile (and the sample size), the function takes the mean from equation (11) of Luo et al. (2016) and the SD from equation (16) of Wan et al. (2014).</p>
+<h3>Case 3: Min, Q1, Median, Q3, Max</h3><p>For a study that reports the complete five-number summary (together with the sample size), the function takes the mean from equation (15) of Luo et al. (2016) and the SD from equation (10) of Shi et al. (2020a).</p>
+<p>The median is not needed by Wan et al. (2014) or Shi et al. (2020a), which means the SD can be obtained even when the median is missing. This is handy when a study reports the mean directly but, in place of the SD, gives the quartiles (first/third) and/or the minimum/maximum.</p>
+<p>These methods need a sample size of at least 5. Studies with smaller samples are left out of the estimation. The function also verifies that $min \le q1 \le median \le q3 \le max$ and stops with an error for any study where this fails.</p>
+<h3>Test for Skewness</h3><p>All of these methods were derived assuming normally distributed data. A test of this assumption needs the raw data. For each of the three cases described earlier, though, Shi et al. (2023) derived skewness tests that need only the given quantile values and sample sizes. The tests are run automatically. By default (test=true), a study is dropped from the estimation when its test is significant. Set test=false to keep all studies, but expect the methods to be less accurate when the data seem to come from a skewed (and thus non-normal) distribution.</p>
+<h3>Log-Normal Distribution</h3><p>With dist=&quot;lnorm&quot;, a log-normal distribution is assumed for the raw data. Shi et al. (2020b) describe methods that yield mean and SD estimates for the log-transformed data in each of the three cases above, and these are used. With transf=true (the default), these estimates on the log scale are converted back to a mean and SD for the raw data, by means of the bias-corrected back-transformation of Shi et al. (2020b). The skewness test is also run when dist=&quot;lnorm&quot;, but it then examines whether the log-transformed data are skewed.</p>
+<h3>Alternative Methods</h3><p><span class="jl-note">In R, the estmeansd package provides alternative methods that handle the same three cases: quantile estimation (method=&quot;qe&quot;, McGrath et al., 2020), the Box-Cox approach (method=&quot;bc&quot;, McGrath et al., 2020), and the method for non-normal distributions of unknown form (method=&quot;mln&quot;, Cai et al., 2021).</span> They do not assume normal data, so test is ignored. They require positive values, except quantile estimation, which handles negative values too, but assumes normality then (so the skewness test applies if test=true). These methods may all struggle when values repeat (many ties or rounded values). Both the Box-Cox approach and the method for non-normal distributions of unknown form work with simulated data, so repeated runs give slightly different results unless the seed is set.</p><p>Using method=&quot;blue&quot; makes R call BLUE_s from the metaBLUE package (Yang et al., 2022), which presumes normality of the data (so the skewness test applies when test=true).</p><p>These four methods rely on estmeansd and metaBLUE, two R packages. <span class="jl-note">In Julia they are translated: &quot;blue&quot; is part of Metafor, and &quot;qe&quot;, &quot;bc&quot; and &quot;mln&quot; are in the optional add-on package MetaforEstmeansd, which must be loaded first.</span></p>
+
+<h2 id="value">Value</h2><p>If data was not given or append=false, a data frame with two variables named var_names[1] (default &quot;mean&quot;) and var_names[2] (default &quot;sd&quot;) holding the estimated means and SDs. If data was given and append=true, the data frame is returned with these variables added or filled in. If a variable in var_names already exists and replace=&quot;ifna&quot; (or false), only its missing values are replaced with the estimates (where possible). With replace=&quot;all&quot; (or true), every value for which an estimate can be computed is replaced, but a non-missing value is never replaced with a missing one; replace=&quot;complete&quot; replaces all values. Per-column attributes are kept in the colattrs field of the result.</p><table class="ref"><thead><tr><th>Julia field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>colattrs[&lt;mean or sd column&gt;][&quot;est&quot;]</code></td><td><code>attr &quot;est&quot;</code></td><td>Logical vector that is true for values that were estimated (added when missing values of an existing variable are replaced).</td></tr><tr><td><code>colattrs[&lt;mean column&gt;][&quot;tval&quot;]</code></td><td><code>attr &quot;tval&quot;</code></td><td>Test statistic of the test for skewness.</td></tr><tr><td><code>colattrs[&lt;mean column&gt;][&quot;crit&quot;]</code></td><td><code>attr &quot;crit&quot;</code></td><td>Critical value of the test for skewness.</td></tr><tr><td><code>colattrs[&lt;mean column&gt;][&quot;sig&quot;]</code></td><td><code>attr &quot;sig&quot;</code></td><td>Whether the test for skewness was significant.</td></tr><tr><td><code>colattrs[&lt;mean column&gt;][&quot;dist&quot;]</code></td><td><code>attr &quot;dist&quot;</code></td><td>The assumed distribution.</td></tr></tbody></table>
+<h2 id="note">Note</h2><p>A word of caution: under the given distributional assumptions, the estimated means and SDs are approximately unbiased, and so are effect size estimates computed from them (assuming the measure is unbiased when computed from directly given means and SDs). However, estimated means and SDs are less precise (more variable) than directly given ones (especially under case 1), so computing the sampling variance of a measure with equations that assume directly given means and SDs will tend to underestimate its actual sampling variance, giving too much weight to estimates based on estimated means and SDs (see also McGrath et al., 2023). It is therefore prudent to treat such effect size estimates with caution (for example, by examining in a moderator analysis whether studies that give means and SDs directly differ systematically from those where they had to be estimated, and/or as part of a sensitivity analysis). McGrath et al. (2023) also suggest bootstrapping to estimate the sampling variance of such effect size estimates (see the R package metamedian). Methods for estimating means and SDs from five-number summary values are an active area of research. Currently method=&quot;default&quot; is identical to method=&quot;luo/wan/shi&quot;, but this might change in the future; for reproducibility, set method=&quot;luo/wan/shi&quot; explicitly.</p>
+<h2 id="author">Author</h2><p>Wolfgang Viechtbauer (wvb@metafor-project.org, https://www.metafor-project.org).</p><p><span class="jl-note">Julia version (metafor for Julia): Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</span></p><p class="small">Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).</p>
+<h2 id="references">References</h2><ul class="refs"><li>Bland, M. (2015). Estimating mean and standard deviation from the sample size, three quartiles, minimum, and maximum. International Journal of Statistics in Medical Research, 4(1), 57-64. <a href="https://doi.org/10.6000/1929-6029.2015.04.01.6">https://doi.org/10.6000/1929-6029.2015.04.01.6</a></li><li>Cai, S., Zhou, J., &amp; Pan, J. (2021). Estimating the sample mean and standard deviation from order statistics and sample size in meta-analysis. Statistical Methods in Medical Research, 30(12), 2701-2719. <a href="https://doi.org/10.1177/09622802211047348">https://doi.org/10.1177/09622802211047348</a></li><li>Hozo, S. P., Djulbegovic, B. &amp; Hozo, I. (2005). Estimating the mean and variance from the median, range, and the size of a sample. BMC Medical Research Methodology, 5, 13. <a href="https://doi.org/10.1186/1471-2288-5-13">https://doi.org/10.1186/1471-2288-5-13</a></li><li>Luo, D., Wan, X., Liu, J. &amp; Tong, T. (2016). Optimally estimating the sample mean from the sample size, median, mid-range, and/or mid-quartile range. Statistical Methods in Medical Research, 27(6), 1785-1805. <a href="https://doi.org/10.1177/0962280216669183">https://doi.org/10.1177/0962280216669183</a></li><li>McGrath, S., Zhao, X., Steele, R., Thombs, B. D., Benedetti, A., &amp; the DEPRESsion Screening Data (DEPRESSD) Collaboration (2020). Estimating the sample mean and standard deviation from commonly reported quantiles in meta-analysis. Statistical Methods in Medical Research, 29(9), 2520-2537. <a href="https://doi.org/10.1177/0962280219889080">https://doi.org/10.1177/0962280219889080</a></li><li>McGrath, S., Katzenschlager, S., Zimmer, A. J., Seitel, A., Steele, R., &amp; Benedetti, A. (2023). Standard error estimation in meta-analysis of studies reporting medians. Statistical Methods in Medical Research, 32(2), 373-388. <a href="https://doi.org/10.1177/09622802221139233">https://doi.org/10.1177/09622802221139233</a></li><li>Shi, J., Luo, D., Weng, H., Zeng, X.-T., Lin, L., Chu, H. &amp; Tong, T. (2020a). Optimally estimating the sample standard deviation from the five-number summary. Research Synthesis Methods, 11(5), 641-654. <a href="https://doi.org/https://doi.org/10.1002/jrsm.1429">https://doi.org/https://doi.org/10.1002/jrsm.1429</a></li><li>Shi, J., Tong, T., Wang, Y. &amp; Genton, M. G. (2020b). Estimating the mean and variance from the five-number summary of a log-normal distribution. Statistics and Its Interface, 13(4), 519-531. <a href="https://doi.org/10.4310/sii.2020.v13.n4.a9">https://doi.org/10.4310/sii.2020.v13.n4.a9</a></li><li>Shi, J., Luo, D., Wan, X., Liu, Y., Liu, J., Bian, Z. &amp; Tong, T. (2023). Detecting the skewness of data from the five-number summary and its application in meta-analysis. Statistical Methods in Medical Research, 32(7), 1338-1360. <a href="https://doi.org/10.1177/09622802231172043">https://doi.org/10.1177/09622802231172043</a></li><li>Walter, S. D. &amp; Yao, X. (2007). Effect sizes can be calculated for studies reporting ranges for outcome variables in systematic reviews. Journal of Clinical Epidemiology, 60(8), 849-852. <a href="https://doi.org/10.1016/j.jclinepi.2006.11.003">https://doi.org/10.1016/j.jclinepi.2006.11.003</a></li><li>Wan, X., Wang, W., Liu, J. &amp; Tong, T. (2014). Estimating the sample mean and standard deviation from the sample size, median, range and/or interquartile range. BMC Medical Research Methodology, 14, 135. <a href="https://doi.org/10.1186/1471-2288-14-135">https://doi.org/10.1186/1471-2288-14-135</a></li><li>Yang, X., Hutson, A. D., &amp; Wang, D. (2022). A generalized BLUE approach for combining location and scale information in a meta-analysis. Journal of Applied Statistics, 49(15), 3846-3867. <a href="https://doi.org/10.1080/02664763.2021.1967890">https://doi.org/10.1080/02664763.2021.1967890</a></li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul>
+<h2 id="see-also">See also</h2><p><a href="escalc.html"><code>escalc</code></a> for a function to compute various effect size measures based on means and standard deviations.</p>
+<h2 id="examples">Examples</h2><p class="small">A worked example in Julia (the file <code>examples/rd/conv.fivenum.jl</code> in the repository, without the lines that record its output), with all of its comments. The script below was run when this page was built: a statement that raised an error in Julia is commented out, with that error, so the script runs as printed.</p>
+<pre class="code" id="julia-example"># Examples of R help page conv.fivenum (metafor 5.3-4), translated to Julia.
+using Metafor
+na(v...) = Union{Missing,Float64}[x === nothing ? missing : float(x) for x in v]
+# NamedTuple of columns &lt;-&gt; the data-frame type that the conv_*() functions take and return (HelperFrame)
+hf(x::NamedTuple) = HelperFrame(String.(collect(keys(x))), Any[collect(v) for v in values(x)])
+nt(x::HelperFrame) = (; (Symbol(n) =&gt; Metafor.getcol(x, n) for n in x.names)...)
+nt(x) = x
+withyv(d, es) = merge(d, (yi=es.yi, vi=es.vi))
+
+mkdat(; q3=(nothing, 10, 10, nothing), mx=(14, nothing, 14, nothing)) =
+    (case=na(1, 2, 3, nothing), min=na(2, nothing, 2, nothing), q1=na(nothing, 4, 4, nothing),
+     median=na(6, 6, 6, nothing), q3=na(q3...), max=na(mx...), mean=na(nothing, nothing, nothing, 7.0),
+     sd=na(nothing, nothing, nothing, 4.2), n=na(20, 20, 20, 20))
+
+# R: data.frame(attributes(dat$mean)) rounded to 3 digits: the per-column attributes tval and crit
+function attrs_of(x::HelperFrame, col)
+    a = Metafor.colattr(x, col)
+    (; (Symbol(k) =&gt; Union{Missing,Float64}[ismissing(v) || (v isa Number &amp;&amp; isnan(v)) ? missing : round(Float64(v); digits=3) for v in a[k]] for k in (&quot;tval&quot;, &quot;crit&quot;) if haskey(a, k))...)
+end
+
+# example data frame
+dat = mkdat()
+dat
+
+# note that study 4 provides the mean and SD directly, while studies 1-3 provide five-number
+# summary values or a subset thereof (corresponding to cases 1-3 above)
+
+# estimate means/SDs (note: existing values in 'mean' and 'sd' are not touched)
+fr = nothing
+global fr = conv_fivenum(; min=:min, q1=:q1, median=:median, q3=:q3, max=:max, n=:n, data=hf(dat))
+global dat = nt(fr)
+dat
+
+# check attributes (none of the tests are significant, so means/SDs are estimated for studies 1-3)
+attrs_of(fr, &quot;mean&quot;)
+
+# calculate the log transformed coefficient of variation and corresponding sampling variance
+es = escalc(&quot;CVLN&quot;; mi=:mean, sdi=:sd, ni=:n, data=dat)
+global dat = withyv(dat, es)
+dat
+
+# fit equal-effects model to the estimates
+res = nothing
+global res = rma(dat.yi, dat.vi; method=&quot;EE&quot;)
+res
+
+# estimated coefficient of variation (with 95% CI)
+predict(res; transf=exp, digits=2)
+
+############################################################################
+
+# example data frame
+dat = mkdat()
+dat
+
+# try out different methods
+nt(conv_fivenum(; min=:min, q1=:q1, median=:median, q3=:q3, max=:max, n=:n, data=hf(dat)))
+# L46-L50 (set.seed(1234); conv.fivenum(..., method=&quot;qe&quot;/&quot;bc&quot;/&quot;mln&quot;/&quot;blue&quot;)) ERROR in R itself (the optional R
+# packages estmeansd and metaBLUE are not installed), so they are skipped.
+
+############################################################################
+
+# example data frame
+dat = mkdat(q3=(nothing, 10, 14, nothing), mx=(14, nothing, 20, nothing))
+dat
+
+# for study 3, the third quartile and maximum value suggest that the data have
+# a right skewed distribution (they are much further away from the median than
+# the minimum and first quartile)
+
+# estimate means/SDs
+global fr = conv_fivenum(; min=:min, q1=:q1, median=:median, q3=:q3, max=:max, n=:n, data=hf(dat))
+global dat = nt(fr)
+dat
+
+# note that the mean and SD are not estimated for study 3; this is because the
+# test for skewness is significant for this study
+attrs_of(fr, &quot;mean&quot;)
+
+# estimate means/SDs, but assume that the data for study 3 come from a log-normal distribution
+# and back-transform the estimated mean/SD of the log-transformed data back to the raw data
+global fr = conv_fivenum(; min=:min, q1=:q1, median=:median, q3=:q3, max=:max, n=:n, data=hf(dat),
+                         dist=[&quot;norm&quot;, &quot;norm&quot;, &quot;lnorm&quot;, &quot;norm&quot;], replace=&quot;all&quot;)
+global dat = nt(fr)
+dat
+
+# this works now because the test for skewness of the log-transformed data is not significant
+attrs_of(fr, &quot;mean&quot;)</pre>
+<h3 id="example-output">Output</h3><p class="small">What Julia prints when the script above is run: the first line of each statement, then what it prints. Nothing is edited.</p><pre class="code output" id="julia-example-output"># attrs_of(fr, &quot;mean&quot;)
+(tval = Union{Missing, Float64}[0.333, 0.333, 0.491, missing], crit = Union{Missing, Float64}[0.416, 0.578, 0.666, missing])
+
+# res
+
+Equal-Effects Model (k = 4)
+
+I^2 (total heterogeneity / total variability):   0.00%
+H^2 (total variability / sampling variability):  0.60
+
+Test for Heterogeneity:
+Q(df = 3) = 1.7974, p-val = 0.6155
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.5405  0.1038  -5.2092  &lt;.0001  -0.7439  -0.3372  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# predict(res; transf=exp, digits=2)
+
+ pred ci.lb ci.ub 
+ 0.58  0.48  0.71
+
+# attrs_of(fr, &quot;mean&quot;)
+(tval = Union{Missing, Float64}[0.333, 0.333, 0.818, missing], crit = Union{Missing, Float64}[0.416, 0.578, 0.666, missing])
+
+# attrs_of(fr, &quot;mean&quot;)
+(tval = Union{Missing, Float64}[0.333, 0.333, 0.353, missing], crit = Union{Missing, Float64}[0.416, 0.578, 0.666, missing])</pre>
+<p class="small">The R examples translated line by line, including the methods &quot;qe&quot;, &quot;bc&quot;, &quot;mln&quot; and &quot;blue&quot; (translations of estmeansd and metaBLUE; qe, bc and mln need the add-on MetaforEstmeansd; blue, bc and mln agree with R to 4e-15, qe to 6.8e-8).</p>
+<p class="small r-example-link">Wolfgang Viechtbauer's version of this example, in R: <a href="https://wviechtb.github.io/metafor/reference/conv.fivenum.html#ref-examples">conv.fivenum in the metafor reference</a>. <a href="../r-check/reference/conv_fivenum.html">R code of the example and the calls it makes</a>.</p>
+
+
+<section class="julia-notes"><h2 id="notes-for-julia-users">Notes for Julia users</h2><p class="small">R help topic <code>conv.fivenum</code> (R metafor 5.3-4), translated for Julia; R name(s): <code>conv.fivenum</code>. R's own page: <a href="https://wviechtb.github.io/metafor/reference/conv.fivenum.html">wviechtb.github.io/metafor</a> (an outside website, not checked automatically). Section: <a href="index.html#effect-sizes-outcome-measures-data-prep">Effect Sizes / Outcome Measures / Data Prep</a>.</p>
+<h3>Help text in the Julia package</h3>
+<p class="small">The docstring of the Julia function, which you get with <code>?conv_fivenum</code> in Julia.</p><article class="docstring"><header class="docstring-header"><a class="docstring-binding" href="#Metafor.conv_fivenum"><code>Metafor.conv_fivenum</code></a><span class="docstring-category">Function</span></header><div class="docstring-body"><pre><code>conv_fivenum&#40;; min, q1, median, q3, max, n, data, include, method&#61;&quot;default&quot;, dist&#61;&quot;norm&quot;,
+             transf&#61;true, test&#61;true, var_names&#61;&#91;&quot;mean&quot;,&quot;sd&quot;&#93;, append&#61;true, replace&#61;&quot;ifna&quot;, kwargs...&#41;</code></pre>
+<p>R <code>conv.fivenum&#40;&#41;</code>. The method &quot;blue&quot; is a translation of the R package metaBLUE 1.0.0 &#40;conv_blue.jl&#41;. The methods &quot;qe&quot;, &quot;bc&quot; and &quot;mln&quot; are translations of the R package estmeansd 1.0.1 and are in the optional add-on package MetaforEstmeansd &#40;addons/MetaforEstmeansd, GPL-3.0-or-later&#41;; without it they stop with a message that says how to add it. &quot;bc&quot; and &quot;mln&quot; draw random numbers with this package&#39;s copy of R&#39;s generator: <code>seed &#61; s</code> gives R&#39;s <code>conv.fivenum&#40;..., seed &#61; s&#41;</code> result; without it the result is not reproducible, as in R. For &quot;qe&quot;, the beta fit and the Weibull starting value use stand-ins &#40;see the compatibility notes in the repository&#41;. With <code>verbose &#61; true</code> the messages and warnings of estmeansd are not shown &#40;R shows them&#41;.</p>
+</div></article>
+<h3>Compared with R</h3>
+<div class="notice"><p><strong>Status: <span class="badge match">Matches R, tolerance not recorded</span></strong>. This label follows from the figures of the group below. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>conv.fivenum (methods qe, bc, mln and blue)</dd>
+<dt>R reference cases</dt><dd>82 new R 5.3-4 calls (estmeansd 1.0.1, metaBLUE 1.0.0), made by an independent reviewer</dd>
+<dt>Matched by Julia</dt><dd>Matched in all 82 calls (independent check): blue 2.9e-15, bc 2.7e-15 and mln 3.7e-15 relative (bc and mln with seed=); qe up to 6.8e-8 relative (a gamma fit; the L-BFGS-B stopping point and two stand-in quantile functions differ), 3.6e-9 for a log-normal row, other rows 3e-13 or better. The selected distribution, errors, warnings and the dist attribute equal R's.</dd>
+<dt>Unmatched, measured gap</dt><dd>none recorded</dd>
+<dt>Tolerance recorded</dt><dd>not recorded</dd>
+<dt>Source</dt><dd><code>the later check section 1</code></dd>
+</dl>
+<p class="note">The methods qe, bc and mln (estmeansd, GPL-3.0-or-later) are in the separate optional add-on MetaforEstmeansd and are checked with it loaded; blue (metaBLUE, GPL-2 only) is in the package, which is GPL-2.0-only.</p>
+<p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#conv_fivenum">this group on the Verification page</a>.</p>
+<h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/conv.fivenum.html"><code>conv.fivenum</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/conv.fivenum.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/conv_fivenum.html"><code>conv_fivenum</code></a></li></ul></div></section>
+
+  </main>
+  
+  <footer class="site-footer"><p>Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Julia version). GPL-2.0-only.</p>
+<p>Metafor.jl (metafor for Julia), by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer, is translated from the R package <strong>metafor</strong> by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, pinned commit 0031b3e), licensed under GPL (>= 2). The code is derived from metafor, Copyright (C) Wolfgang Viechtbauer, and modified here (translated to Julia, 2026); see the provenance notes in the repository. Metafor.jl itself is licensed under <strong>GPL-2.0-only</strong>.</p><p class="docs-powered">Powered by a documentation generator written in Julia for this site and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></footer>
+</div>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var sb = doc.getElementById("docs-sidebar"), btn = doc.getElementById("docs-sidebar-button");
+  function closeSidebar() { sb.classList.remove("is-open"); doc.body.classList.remove("sidebar-open"); btn.setAttribute("aria-expanded", "false"); }
+  if (btn && sb) {
+    btn.addEventListener("click", function () {
+      var open = sb.classList.toggle("is-open"); doc.body.classList.toggle("sidebar-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
+    doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
+  }
+  // collapsible sections of the page tree
+  doc.querySelectorAll(".docs-chevron").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var li = b.closest("li"), open = li.classList.toggle("is-expanded");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  var act = sb && sb.querySelector("a[aria-current=page]");
+  if (act && act.scrollIntoView) { var sc = sb.querySelector(".docs-menu-scroll"); if (sc) sc.scrollTop = Math.max(0, act.offsetTop - sc.clientHeight / 3); }
+  // settings menu: theme choice
+  var gear = doc.getElementById("docs-settings-button"), panel = doc.getElementById("docs-settings");
+  if (gear && panel) {
+    gear.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden = !panel.hidden; gear.setAttribute("aria-expanded", panel.hidden ? "false" : "true"); });
+    doc.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); } });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); gear.focus(); } });
+  }
+  var sel = doc.getElementById("docs-theme-select");
+  if (sel) {
+    var cur = root.getAttribute("data-theme"); sel.value = cur === "light" || cur === "dark" ? cur : "auto";
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      if (v === "auto") { root.removeAttribute("data-theme"); try { localStorage.removeItem("mf-theme"); } catch (e) {} }
+      else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
+    });
+  }
+  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
+  if (q && res && menu) {
+    var base = q.getAttribute("data-root") || "";
+    function run() {
+      var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
+      if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
+      var words = s.split(/\s+/), hits = [];
+      for (var i = 0; i < pages.length; i++) {
+        var t = pages[i][1].toLowerCase(), ok = true;
+        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
+        if (ok) hits.push(pages[i]);
+      }
+      hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
+      res.textContent = "";
+      var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      var ul = doc.createElement("ul");
+      hits.slice(0, 60).forEach(function (p) {
+        var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
+        a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
+        a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);
+      });
+      res.appendChild(cnt); res.appendChild(ul); res.hidden = false; menu.hidden = true;
+    }
+    q.addEventListener("input", run);
+    q.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return; e.preventDefault();
+      var first = res.querySelector("a"); if (first) window.location.href = first.getAttribute("href");
+    });
+  }
+  // syntax colouring
+  var KW = {
+    julia: "function end if elseif else for while in return let do begin true false nothing missing const struct mutable module using import export try catch finally break continue where isa abstract type macro quote local global",
+    r: "function if else for while in return TRUE FALSE NULL NA Inf NaN library require repeat break next",
+    python: "def return if elif else for while in import from as True False None and or not with try except finally lambda class pass"
+  };
+  function langOf(pre) {
+    var c = pre.querySelector("code"), cls = (c ? c.className : "") + " " + pre.className;
+    if (/\bshell\b|language-(sh|bash)/.test(cls)) return null;
+    if (/language-julia/.test(cls)) return "julia";
+    if (/language-r\b|\br-code\b|\br-example\b/.test(cls)) return "r";
+    if (/language-python/.test(cls)) return "python";
+    if (pre.closest(".pane-jl")) return "julia";
+    if (pre.closest(".pane-r") || pre.closest("details.r-example")) return "r";
+    if (pre.closest(".pane-py")) return "python";
+    if (/\bsig\b/.test(pre.className) || pre.id === "julia-example" || pre.id === "julia-example-not-run") return "julia";
+    if (/\bcode\b/.test(pre.className)) return "julia";
+    return null;
+  }
+  function colour(text, lang) {
+    var kw = {}; KW[lang].split(" ").forEach(function (w) { kw[w] = 1; });
+    var out = "", i = 0, n = text.length, prev = "";
+    function span(c, s) { return '<span class="hl-' + c + '">' + esc2(s) + "</span>"; }
+    function esc2(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    while (i < n) {
+      var ch = text[i], rest = text.slice(i), m;
+      if ((i === 0 || text[i - 1] === "\n") && (m = /^(julia>|>>>|> )/.exec(rest)) && (lang === "julia" ? m[1] === "julia>" : m[1] !== "julia>")) { out += span("prompt", m[1]); i += m[1].length; prev = " "; continue; }
+      if (ch === "#") { var e = text.indexOf("\n", i); if (e === -1) e = n; out += span("comment", text.slice(i, e)); i = e; continue; }
+      if (ch === '"' || (ch === "'" && lang !== "julia")) {
+        var q3 = rest.slice(0, 3) === '\x22\x22\x22' ? '\x22\x22\x22' : ch, j = i + q3.length;
+        while (j < n && text.slice(j, j + q3.length) !== q3) { if (text[j] === "\x5c") j++; j++; }
+        j = Math.min(n, j + q3.length); out += span("string", text.slice(i, j)); i = j; prev = '"'; continue;
+      }
+      if (lang === "julia" && ch === "'" && (m = /^'(\\.|[^'\\\n])'/.exec(rest)) && !/[\w)\]]/.test(prev)) { out += span("string", m[0]); i += m[0].length; prev = "'"; continue; }
+      if (lang === "julia" && ch === ":" && /[\s(,=\[{]/.test(prev || " ") && (m = /^:[A-Za-z_][A-Za-z0-9_!]*/.exec(rest))) { out += span("symbol", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (lang === "julia" && ch === "@" && (m = /^@[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) { out += span("macro", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (/[0-9]/.test(ch) && !/[A-Za-z_0-9.]/.test(prev) && (m = /^(0x[0-9a-fA-F]+|[0-9][0-9_]*(\.[0-9]+)?([eE][-+]?[0-9]+)?)/.exec(rest))) { out += span("number", m[0]); i += m[0].length; prev = "0"; continue; }
+      if (/[A-Za-z_]/.test(ch) && (m = /^[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) {
+        if (kw[m[0]]) out += span("keyword", m[0]);
+        else if (text[i + m[0].length] === "(") out += span("call", m[0]);
+        else out += esc2(m[0]);
+        i += m[0].length; prev = "a"; continue;
+      }
+      out += esc2(ch); if (!/\s/.test(ch)) prev = ch; else prev = " "; i++;
+    }
+    return out;
+  }
+  doc.querySelectorAll("main pre").forEach(function (pre) {
+    var lang = langOf(pre); if (!lang) return;
+    var target = pre.querySelector("code") || pre;
+    if (target.children.length) return;
+    target.innerHTML = colour(target.textContent, lang);
+    pre.classList.add("hl", "hl-" + lang);
+  });
+})();
+</script>
+</body>
+</html>

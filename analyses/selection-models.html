@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selection models: step functions and smooth weight functions · Metafor.jl</title>
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
+<link rel="stylesheet" type="text/css" href="../assets/documenter-like.css" />
+<script defer src="../assets/search-index.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="docs-backdrop" aria-hidden="true"></div>
+<aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
+  <div class="docs-sidebar-head">
+    <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
+    <p class="docs-version">early preview &middot; not registered</p>
+    <form class="docs-search" role="search" onsubmit="return false">
+      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+    </form>
+  </div>
+  <div class="docs-search-results" id="docs-search-results" hidden></div>
+  <div class="docs-menu-scroll">
+    <ul class="docs-menu docs-menu-home"><li><div class="docs-tocrow"><a class="tocitem" href="../index.html">Home</a></div></li></ul>
+    <nav class="nav" aria-label="Main">
+  <ul class="docs-menu">
+    <li><div class="docs-tocrow"><a class="tocitem" href="../getting-started.html">Getting started</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../reference/index.html">Reference</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Reference"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../reference/index.html#effect-sizes-outcome-measures-data-prep"><span class="docs-label">Effect Sizes / Outcome Measures / Data Prep</span></a></li><li><a href="../reference/index.html#model-fitting"><span class="docs-label">Model Fitting</span></a></li><li><a href="../reference/index.html#plots-figures"><span class="docs-label">Plots / Figures</span></a></li><li><a href="../reference/index.html#publication-bias"><span class="docs-label">Publication Bias</span></a></li><li><a href="../reference/index.html#inference-methods"><span class="docs-label">Inference Methods</span></a></li><li><a href="../reference/index.html#model-diagnostics"><span class="docs-label">Model Diagnostics</span></a></li><li><a href="../reference/index.html#print-methods"><span class="docs-label">Print Methods</span></a></li><li><a href="../reference/index.html#extractor-functions"><span class="docs-label">Extractor Functions</span></a></li><li><a href="../reference/index.html#convenience-functions"><span class="docs-label">Convenience Functions</span></a></li><li><a href="../reference/index.html#other-methods"><span class="docs-label">Other Methods</span></a></li><li><a href="../reference/index.html#julia-side-types-and-helpers"><span class="docs-label">Julia-side types and helpers</span></a></li><li><a href="../reference/index.html#data-types"><span class="docs-label">Data types</span></a></li><li><a href="../reference/index.html#r-help-topics"><span class="docs-label">R help topics</span></a></li></ul></li>
+        <li class="is-open has-children is-expanded"><div class="docs-tocrow"><a class="tocitem" href="../analyses/index.html">Analysis examples</a><button class="docs-chevron" type="button" aria-expanded="true" aria-label="Show or hide the pages under Analysis examples"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../analyses/p1-bcg-metaregression.html"><span class="docs-label">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</span></a></li><li><a href="../analyses/p2-ee-vs-re-smd.html"><span class="docs-label">Equal-effects or random-effects? Standardised mean differences in nine trials</span></a></li><li><a href="../analyses/p3-tau2-estimators.html"><span class="docs-label">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</span></a></li><li><a href="../analyses/p4-knha-prediction.html"><span class="docs-label">Knapp-Hartung adjustment and prediction intervals</span></a></li><li><a href="../analyses/binary.html"><span class="docs-label">Binary data: Mantel-Haenszel and Peto against inverse variance</span></a></li><li><a href="../analyses/multilevel.html"><span class="docs-label">Multilevel model: schools nested in districts</span></a></li><li><a href="../analyses/multilevel-vcalc.html"><span class="docs-label">Multilevel meta-analysis with a known sampling covariance matrix</span></a></li><li><a href="../analyses/multivariate.html"><span class="docs-label">Multivariate model with a given sampling covariance matrix</span></a></li><li><a href="../analyses/heterogeneity.html"><span class="docs-label">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</span></a></li><li><a href="../analyses/pubbias.html"><span class="docs-label">Is the pooled effect inflated by publication bias?</span></a></li><li><a href="../analyses/influence.html"><span class="docs-label">Outliers and influential studies: residuals, leave-one-out, Cook's distance and DFBETAS</span></a></li><li><a href="../analyses/yusuf1985.html"><span class="docs-label">Peto's method for sparse trials: beta blockers after a heart attack</span></a></li><li><a href="../analyses/raudenbush1985.html"><span class="docs-label">Teacher expectancy: random effects, a moderator, predictions and BLUPs</span></a></li><li><a href="../analyses/raudenbush2009.html"><span class="docs-label">Estimators of between-study variance, Knapp-Hartung and robust inference</span></a></li><li><a href="../analyses/miller1978.html"><span class="docs-label">Pooling proportions with the Freeman-Tukey double arcsine transformation</span></a></li><li><a href="../analyses/morris2008.html"><span class="docs-label">Standardized mean change in pre-post studies</span></a></li><li><a href="../analyses/normand1999.html"><span class="docs-label">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</span></a></li><li><a href="../analyses/berkey1995.html"><span class="docs-label">Random-effects meta-regression of the BCG vaccine trials</span></a></li><li><a href="../analyses/dersimonian2007.html"><span class="docs-label">Comparing estimators of the between-study variance</span></a></li><li><a href="../analyses/gleser2009.html"><span class="docs-label">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</span></a></li><li><a href="../analyses/rothman2008.html"><span class="docs-label">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</span></a></li><li><a href="../analyses/viechtbauer2005.html"><span class="docs-label">Eight estimators of the between-study variance in the random-effects model</span></a></li><li><a href="../analyses/viechtbauer2007a.html"><span class="docs-label">Confidence intervals for the between-study variance</span></a></li><li><a href="../analyses/viechtbauer2007b.html"><span class="docs-label">Random-effects models and moderators: St. John's wort for depression</span></a></li><li><a href="../analyses/stijnen2010.html"><span class="docs-label">Sparse event data: exact likelihoods in place of the normal approximation</span></a></li><li><a href="../analyses/vanhouwelingen1993.html"><span class="docs-label">Odds ratios from 2x2 tables: the exact conditional likelihood</span></a></li><li><a href="../analyses/vanhouwelingen2002.html"><span class="docs-label">From one effect size per trial to a bivariate model of the two arms</span></a></li><li><a href="../analyses/henmi2010.html"><span class="docs-label">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</span></a></li><li><a href="../analyses/konstantopoulos2011.html"><span class="docs-label">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</span></a></li><li><a href="../analyses/lipsey2001.html"><span class="docs-label">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</span></a></li><li><a href="../analyses/cumulative-lau1992.html"><span class="docs-label">Cumulative meta-analysis over time</span></a></li><li><a href="../analyses/cluster-robust.html"><span class="docs-label">Cluster-robust inference for dependent effect sizes</span></a></li><li><a href="../analyses/funnel-asymmetry-magnesium.html"><span class="docs-label">Funnel asymmetry tests and their options: the magnesium trials</span></a></li><li><a href="../analyses/network-senn2013.html"><span class="docs-label">Network meta-analysis from contrasts: glucose-lowering drugs</span></a></li><li><a href="../analyses/matreg-craft2003.html"><span class="docs-label">Regression from pooled correlation matrices</span></a></li><li><a href="../analyses/proportions-glmm.html"><span class="docs-label">Pooling single proportions: transformations against a binomial model</span></a></li><li><a href="../analyses/network-hasselblad1998.html"><span class="docs-label">Network meta-analysis from arm-level counts: smoking cessation</span></a></li><li><a href="../analyses/kalaian1996.html"><span class="docs-label">Two outcomes per study with missing outcomes: coaching for the SAT</span></a></li><li><a href="../analyses/ishak2007.html"><span class="docs-label">Repeated measurements over time: autoregressive structures</span></a></li><li><a href="../analyses/phylogenetic-lim2014.html"><span class="docs-label">Phylogenetic meta-analysis: a known correlation matrix among species</span></a></li><li><a href="../analyses/spatial-maire2019.html"><span class="docs-label">Spatially correlated effects: distance-based structures</span></a></li><li><a href="../analyses/rare-events-nissen2007.html"><span class="docs-label">Rare events: Mantel-Haenszel, Peto and exact models compared</span></a></li><li><a href="../analyses/crede2010.html"><span class="docs-label">Crede et al. (2010): class attendance and grades</span></a></li><li class="is-active"><a href="../analyses/selection-models.html" aria-current="page"><span class="docs-label">Selection models: step functions and smooth weight functions</span></a><ul class="docs-pagetoc"><li><a href="#description"><span class="docs-label">Description</span></a></li><li><a href="#steps"><span class="docs-label">Steps</span></a></li><li><a href="#results"><span class="docs-label">Results</span></a></li><li><a href="#how-to-read-this"><span class="docs-label">How to read this</span></a></li><li><a href="#not-yet-available"><span class="docs-label">Not yet available</span></a></li><li><a href="#credit"><span class="docs-label">Credit</span></a></li><li><a href="#licence-and-credit"><span class="docs-label">Licence and credit</span></a></li></ul></li><li><a href="../analyses/location-scale.html"><span class="docs-label">Location-scale models: predictors of heterogeneity</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../plots.html">Plots</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Plots"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../plots/forest.html"><span class="docs-label">Forest plot</span></a></li><li><a href="../plots/funnel.html"><span class="docs-label">Funnel plot</span></a></li><li><a href="../plots/radial.html"><span class="docs-label">Radial (Galbraith) plot</span></a></li><li><a href="../plots/labbe.html"><span class="docs-label">L'Abbe plot</span></a></li><li><a href="../plots/baujat.html"><span class="docs-label">Baujat plot</span></a></li><li><a href="../plots/qqnorm.html"><span class="docs-label">Normal quantile-quantile plot</span></a></li><li><a href="../plots/regplot.html"><span class="docs-label">Meta-regression plot</span></a></li><li><a href="../plots/cumul.html"><span class="docs-label">Cumulative meta-analysis plots</span></a></li><li><a href="../plots/influence.html"><span class="docs-label">Influence diagnostics plot</span></a></li><li><a href="../plots/profile.html"><span class="docs-label">Profile likelihood plot</span></a></li><li><a href="../plots/gosh.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/plotrma.html"><span class="docs-label">Default plot of a fitted model</span></a></li><li><a href="../plots/forest-het.html"><span class="docs-label">Forest plot with counts and heterogeneity</span></a></li><li><a href="../plots/forest-subgroups.html"><span class="docs-label">Forest plot by subgroup</span></a></li><li><a href="../plots/forest-multici.html"><span class="docs-label">Forest plot with two interval levels</span></a></li><li><a href="../plots/forest-textpos.html"><span class="docs-label">Forest plot with a moved text column</span></a></li><li><a href="../plots/forest-superscript.html"><span class="docs-label">Forest plot with superscript labels</span></a></li><li><a href="../plots/forest-grouped.html"><span class="docs-label">Forest plot of many estimates per study</span></a></li><li><a href="../plots/orchard.html"><span class="docs-label">Orchard-style forest plot</span></a></li><li><a href="../plots/caterpillar.html"><span class="docs-label">Caterpillar plot</span></a></li><li><a href="../plots/exact-ci.html"><span class="docs-label">Wald and exact confidence intervals</span></a></li><li><a href="../plots/aggregated.html"><span class="docs-label">Forest plot of aggregated estimates</span></a></li><li><a href="../plots/missing.html"><span class="docs-label">Forest plot that keeps missing data</span></a></li><li><a href="../plots/labbe-plot.html"><span class="docs-label">The L'Abbe plot for binary outcomes</span></a></li><li><a href="../plots/forest-plot-revman.html"><span class="docs-label">Forest plot in a RevMan-like layout</span></a></li><li><a href="../plots/funnel-plot-with-limit-estimate.html"><span class="docs-label">Funnel plot with a limit estimate</span></a></li><li><a href="../plots/contour-enhanced-funnel-plot-2.html"><span class="docs-label">Contour-enhanced funnel plot with precision on the vertical axis</span></a></li><li><a href="../plots/forest-plot-bmj.html"><span class="docs-label">Forest plot in the style of a journal figure</span></a></li><li><a href="../plots/forest-plot-orchard-style.html"><span class="docs-label">Forest plot in orchard style</span></a></li><li><a href="../plots/gosh-plot.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/permutation-distribution.html"><span class="docs-label">Plot of a permutation distribution</span></a></li><li><a href="../plots/profile-likelihood-multilevel.html"><span class="docs-label">Profile likelihood plots for multilevel models</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../function-map.html">Function map</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../tips.html">Tips</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../notes/index.html">Tips and notes</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Tips and notes"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../notes/assembling-data-or.html"><span class="docs-label">Assembling data for a meta-analysis of odds ratios</span></a></li><li><a href="../notes/assembling-data-smd.html"><span class="docs-label">Assembling data for a meta-analysis of standardized mean differences</span></a></li><li><a href="../notes/input-to-rma-function.html"><span class="docs-label">Giving effect sizes to rma(): variances or standard errors</span></a></li><li><a href="../notes/regression-with-rma.html"><span class="docs-label">Linear regression and the mixed-effects meta-regression model</span></a></li><li><a href="../notes/rma-uni-vs-rma-mv.html"><span class="docs-label">A comparison of rma() and rma.mv()</span></a></li><li><a href="../notes/rma-vs-lm-lme-lmer.html"><span class="docs-label">A comparison of rma() with lm(), lme() and lmer()</span></a></li><li><a href="../notes/two-stage-analysis.html"><span class="docs-label">Two-stage analysis versus linear mixed-effects models</span></a></li><li><a href="../notes/comp-mh-different-software.html"><span class="docs-label">Comparing the Mantel-Haenszel method across programs</span></a></li><li><a href="../notes/random-effects-mh-method.html"><span class="docs-label">The random-effects Mantel-Haenszel method</span></a></li><li><a href="../notes/hunter-schmidt-method.html"><span class="docs-label">Hunter and Schmidt estimator for correlations</span></a></li><li><a href="../notes/clogit-paired-binary-data.html"><span class="docs-label">Matched-pair binary data: conditional logistic regression in a meta-analysis</span></a></li><li><a href="../notes/models-with-or-without-intercept.html"><span class="docs-label">Meta-regression models with or without an intercept</span></a></li><li><a href="../notes/meta-regression-with-log-rr.html"><span class="docs-label">Reading meta-regression coefficients when the outcome is a log risk ratio</span></a></li><li><a href="../notes/testing-factors-lincoms.html"><span class="docs-label">Testing factors and linear combinations of coefficients</span></a></li><li><a href="../notes/multiple-factors-interactions.html"><span class="docs-label">Models with multiple factors and their interactions</span></a></li><li><a href="../notes/computing-adjusted-effects.html"><span class="docs-label">Computing adjusted effects from a meta-regression</span></a></li><li><a href="../notes/diff-omnibus-vs-individual-tests.html"><span class="docs-label">Why the omnibus test and the tests of single coefficients can disagree</span></a></li><li><a href="../notes/increasing-tau2-when-adding-moderators.html"><span class="docs-label">When tau^2 goes up after adding a moderator</span></a></li><li><a href="../notes/ci-for-r2.html"><span class="docs-label">Confidence intervals for R2 in a meta-regression</span></a></li><li><a href="../notes/comp-two-independent-estimates.html"><span class="docs-label">Comparing estimates of independent meta-analyses</span></a></li><li><a href="../notes/different-tau2-across-subgroups.html"><span class="docs-label">Letting tau^2 differ across subgroups</span></a></li><li><a href="../notes/non-linear-meta-regression.html"><span class="docs-label">Curved relationships in meta-regression</span></a></li><li><a href="../notes/bootstrapping-with-ma.html"><span class="docs-label">Bootstrapping with meta-analytic models</span></a></li><li><a href="../notes/model-selection-with-glmulti-and-mumin.html"><span class="docs-label">Model selection and multimodel inference for a meta-regression</span></a></li><li><a href="../notes/multiple-imputation-with-mice-and-metafor.html"><span class="docs-label">Multiple imputation for missing moderators</span></a></li><li><a href="../notes/i2-multilevel-multivariate.html"><span class="docs-label">I^2 for multilevel and multivariate models</span></a></li><li><a href="../notes/weights-in-rma-mv-models.html"><span class="docs-label">Weights in models fitted with rma.mv()</span></a></li><li><a href="../notes/speeding-up-model-fitting.html"><span class="docs-label">Speeding up model fitting</span></a></li><li><a href="../notes/convergence-problems-rma.html"><span class="docs-label">Convergence problems with the rma() function</span></a></li><li><a href="../notes/convergence-problems-rma-mv.html"><span class="docs-label">Convergence problems with rma.mv()</span></a></li><li><a href="../notes/model-selection-with-glmulti.html"><span class="docs-label">Model selection with an all-subsets search (replaces the glmulti page)</span></a></li><li><a href="../notes/rma-vs-lm-and-lme.html"><span class="docs-label">A comparison of rma() with lm() and lme() (superseded)</span></a></li><li><a href="../notes/deltamethod.html"><span class="docs-label">Standard errors of transformed estimates: the delta method</span></a></li><li><a href="../notes/blup-ranef-multilevel.html"><span class="docs-label">Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a></li><li><a href="../notes/effect-size-conversion.html"><span class="docs-label">Recovering effect sizes from incomplete reports</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../recipes.html">Recipes</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../datasets.html">Datasets</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../help.html">Help</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../faq.html">FAQ</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../features.html">Features</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../compared-with-r.html">Compared with R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../match-r.html">How closely we match R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../three-way.html">R, Python and Julia compared</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../verification.html">Verification</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../limitations.html">Limitations</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../news.html">News</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../updates.html">Updates</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../credits-and-links.html">Credits and links</a></div></li>
+  </ul>
+</nav>
+  </div>
+</aside>
+<div class="docs-main">
+  <header class="docs-navbar">
+    <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../analyses/index.html">Analysis examples</a></li><li><a href="selection-models.html" aria-current="page">Selection models: step functions and smooth weight functions</a></li></ol></nav>
+    <div class="docs-right">
+      <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
+      <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
+        <p class="docs-settings-title">Settings</p>
+        <label for="docs-theme-select">Theme</label>
+        <select id="docs-theme-select">
+          <option value="auto">Automatic (follow the system)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="docs-settings-note">Generated on 2026-12-02 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="content">
+<p class="notice">Preview built 2026-12-02, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Selection models: step functions and smooth weight functions</p><h1>Selection models: step functions and smooth weight functions</h1><p class="check-badge">Checked against R metafor 5.3-4: 169 values, largest difference 2.2e-2 (tolerance 1.0e-6). <a href="../r-check/analyses/selection-models.html">Details</a></p><h2 id="description">Description</h2>
+<p>A meta-analysis can only use the studies that were written up and found. If studies with significant results are more likely to be published, the mean of the published effects overstates the true mean. A selection model describes this process directly. It combines the usual random-effects model with a weight function <code>w&#40;p&#41;</code> that gives the relative chance that a study with one-sided p value <code>p</code> ends up in the data. The model is fitted by maximum likelihood, and it returns a mean effect and a heterogeneity variance adjusted for the estimated selection, together with a test of whether any selection is needed at all.</p>
+<p>Two families of weight functions are common:</p>
+<ul>
+<li><p><strong>Step functions</strong> &#40;Hedges, 1992; Vevea and Hedges, 1995&#41;. The p value scale is cut into intervals and each interval has its own weight. The first interval is the reference &#40;weight 1&#41;. With one cutpoint at 0.025 this is the &quot;three-parameter selection model&quot;: mean, heterogeneity variance, and one weight for the non-significant studies.</p>
+</li>
+<li><p><strong>Smooth functions</strong>. The weight changes gradually with <code>p</code>. One parameter <code>delta</code> sets how fast: half-normal, negative exponential, logistic and power functions &#40;Preston et al., 2004&#41;, and the two-parameter beta function &#40;Citkowicz and Vevea, 2017&#41;. <code>delta &#61; 0</code> &#40;or both beta parameters equal to 1&#41; means no selection.</p>
+</li>
+</ul>
+<p>In metafor all of them are fitted by <code>selmodel</code>, which takes a model fitted by <code>rma</code>. This page fits them to two data sets from the metadat companion packages:</p>
+<ul>
+<li><p><code>dat.lehmann2018</code>: 81 standardized mean differences from experiments on whether the colour red makes a person look more attractive &#40;Lehmann et al., 2018&#41;; 25 of them have a one-sided p value of 0.025 or less.</p>
+</li>
+<li><p><code>dat.baskerville2012</code>: 23 trials of practice facilitation in primary care &#40;Baskerville et al., 2012&#41;, too few to estimate a weight function well, so the weights are fixed in advance as a sensitivity analysis &#40;Vevea and Woods, 2005&#41;.</p>
+</li>
+</ul>
+<h2 id="steps">Steps</h2>
+<ol>
+<li><p>Fit the random-effects model by maximum likelihood &#40;<code>method &#61; &quot;ML&quot;</code>&#41;. Selection models are compared with this model by likelihood ratio tests, so it has to be an ML fit.</p>
+</li>
+<li><p>Fit step functions with one, two and three cutpoints &#40;<code>type &#61; &quot;stepfun&quot;</code>, <code>steps &#61; ...</code>&#41;. Test the second cutpoint with <code>anova</code>. With <code>decreasing &#61; TRUE</code> the weights are not allowed to rise as <code>p</code> rises.</p>
+</li>
+<li><p>For the one-cutpoint model, get profile likelihood intervals for the weight and for tau^2 with <code>confint</code>, and look at the profile with <code>profile</code>.</p>
+</li>
+<li><p>Fit the five smooth weight functions and collect all models in one table.</p>
+</li>
+<li><p>Draw the estimated selection functions. The plot method &#40;<code>plot</code> in R, <code>plot_selmodel</code> in Julia&#41; returns the curve it draws, so the page takes the curves and draws them together with base R graphics and Makie.</p>
+</li>
+<li><p>For the second data set, fix the weights at values that stand for moderate and for severe selection &#40;<code>delta &#61; ...</code>&#41; and see how far the mean moves.</p>
+</li>
+</ol>
+<p>In Julia the data are DataFrames.jl tables and the fits sit in a <code>Dict</code>. Julia has no <code>NA</code>, so the Julia table uses <code>missing</code> for the model without selection.</p>
+<h3>Code</h3>
+<pre class="code"><code class="language-julia"># Selection models for publication bias: step functions and smooth weight functions
+using Metafor, Metadat, DataFrames, CairoMakie
+
+# Part 1. 81 effects from studies of whether the colour red makes a person look more attractive
+dat &#61; DataFrame&#40;dat_lehmann2018&#40;&#41;&#41;            # yi &#61; standardized mean difference, vi &#61; its sampling variance
+res &#61; rma&#40;dat.yi, dat.vi; method &#61; &quot;ML&quot;&#41;      # selection models are fitted by maximum likelihood
+res
+
+# Step functions: studies with a one-sided p value above a cutpoint are less likely to be published
+sel1 &#61; selmodel&#40;res; type &#61; &quot;stepfun&quot;, steps &#61; 0.025&#41;             # one cutpoint
+sel2 &#61; selmodel&#40;res; type &#61; &quot;stepfun&quot;, steps &#61; &#91;0.025, 0.5&#93;&#41;      # two cutpoints
+sel1
+sel2
+anova&#40;sel1, sel2&#41;                             # does the second cutpoint improve the fit?
+
+# Profile likelihood for the relative weight of the non-significant studies in the one-cutpoint model
+ci_delta &#61; confint&#40;sel1; delta &#61; 2&#41;
+ci_tau2  &#61; confint&#40;sel1; tau2 &#61; true&#41;
+prof &#61; profile&#40;sel1; delta &#61; 2, xlim &#61; &#40;0.1, 2&#41;, steps &#61; 20, plot &#61; false&#41;
+
+# The same step model with the weights forced to fall as p rises
+sel3  &#61; selmodel&#40;res; type &#61; &quot;stepfun&quot;, steps &#61; &#91;0.025, 0.10, 0.5&#93;&#41;
+sel3d &#61; selmodel&#40;res; type &#61; &quot;stepfun&quot;, steps &#61; &#91;0.025, 0.10, 0.5&#93;, decreasing &#61; true&#41;
+
+# Smooth weight functions: the weight changes gradually with the p value
+types  &#61; &#91;&quot;beta&quot;, &quot;halfnorm&quot;, &quot;negexp&quot;, &quot;logistic&quot;, &quot;power&quot;&#93;
+smooth &#61; Dict&#40;type &#61;&gt; selmodel&#40;res; type &#61; type&#41; for type in types&#41;
+smooth&#91;&quot;halfnorm&quot;&#93;
+
+# One table for all models
+names_ &#61; &#91;&quot;none&quot;, &quot;step1&quot;, &quot;step2&quot;, types...&#93;
+models &#61; &#91;res, sel1, sel2, &#40;smooth&#91;t&#93; for t in types&#41;...&#93;
+tab &#61; DataFrame&#40;model &#61; names_,
+                estimate &#61; &#91;m.beta&#91;1&#93; for m in models&#93;,
+                ci_lb &#61; &#91;m.ci_lb&#91;1&#93; for m in models&#93;,
+                ci_ub &#61; &#91;m.ci_ub&#91;1&#93; for m in models&#93;,
+                tau2 &#61; &#91;m.tau2 for m in models&#93;,
+                AIC &#61; &#91;AIC&#40;m&#41; for m in models&#93;,
+                LRT_pval &#61; &#91;hasproperty&#40;m, :LRTp&#41; ? m.LRTp : missing for m in models&#93;&#41;
+tab
+
+# Estimated selection functions &#40;plot_selmodel returns the curve; here they are drawn together&#41;
+shown &#61; &#91;&quot;step &#40;0.025, 0.5&#41;&quot; &#61;&gt; sel2, &quot;half-normal&quot; &#61;&gt; smooth&#91;&quot;halfnorm&quot;&#93;, &quot;negative exponential&quot; &#61;&gt; smooth&#91;&quot;negexp&quot;&#93;,
+         &quot;logistic&quot; &#61;&gt; smooth&#91;&quot;logistic&quot;&#93;, &quot;power&quot; &#61;&gt; smooth&#91;&quot;power&quot;&#93;&#93;
+curves &#61; &#91;label &#61;&gt; plot_selmodel&#40;m; draw &#61; false&#41; for &#40;label, m&#41; in shown&#93;
+fig &#61; Figure&#40;size &#61; &#40;750, 500&#41;&#41;
+ax &#61; Axis&#40;fig&#91;1, 1&#93;; xlabel &#61; &quot;One-sided p value&quot;, ylabel &#61; &quot;Relative likelihood of selection&quot;, limits &#61; &#40;0, 1, 0, 1.05&#41;&#41;
+for &#40;&#40;label, cv&#41;, colour&#41; in zip&#40;curves, &#91;&quot;black&quot;, &quot;#1b6ca8&quot;, &quot;#d95f02&quot;, &quot;#2a9d5c&quot;, &quot;#9b59b6&quot;&#93;&#41;
+    if startswith&#40;label, &quot;step&quot;&#41;
+        stairs&#33;&#40;ax, cv.xs, cv.ys; step &#61; :post, color &#61; colour, linewidth &#61; 2, label &#61; label&#41;
+    else
+        lines&#33;&#40;ax, cv.xs, cv.ys; color &#61; colour, linewidth &#61; 2, label &#61; label&#41;
+    end
+end
+scatter&#33;&#40;ax, sel1.pvals, fill&#40;0.01, length&#40;sel1.pvals&#41;&#41;; marker &#61; :vline, color &#61; :black, markersize &#61; 12&#41;
+axislegend&#40;ax; position &#61; :rt, framevisible &#61; false&#41;
+save&#40;&quot;selection_functions_Julia.png&quot;, fig; px_per_unit &#61; 2&#41;
+
+# Profile likelihood of the weight parameter, with the 95&#37; cut-off line
+est, lb, ub &#61; ci_delta.random&#91;1, :&#93;
+fig &#61; Figure&#40;size &#61; &#40;700, 450&#41;&#41;
+ax &#61; Axis&#40;fig&#91;1, 1&#93;; xlabel &#61; &quot;Relative weight of studies with p &gt; 0.025&quot;, ylabel &#61; &quot;Log-likelihood&quot;&#41;
+scatterlines&#33;&#40;ax, prof.delta, prof.ll; color &#61; :black&#41;
+hlines&#33;&#40;ax, logLik&#40;sel1&#41; - 3.841459 / 2; color &#61; :black, linestyle &#61; :dash&#41;     # 3.841459: 95th percentile of chi-square with 1 df
+vlines&#33;&#40;ax, est; color &#61; :black&#41;
+vlines&#33;&#40;ax, &#91;lb, ub&#93;; color &#61; :black, linestyle &#61; :dot&#41;
+save&#40;&quot;profile_delta_Julia.png&quot;, fig; px_per_unit &#61; 2&#41;
+
+# Part 2. Sensitivity analysis with fixed weights: 23 trials of practice facilitation
+bas &#61; DataFrame&#40;dat_baskerville2012&#40;&#41;&#41;
+res_b &#61; rma&#40;bas.smd; sei &#61; bas.se, method &#61; &quot;ML&quot;&#41;
+steps &#61; &#91;0.05, 0.10, 0.50, 1&#93;
+moderate &#61; selmodel&#40;res_b; type &#61; &quot;stepfun&quot;, steps &#61; steps, delta &#61; &#91;1, 0.9, 0.7, 0.5&#93;&#41;
+severe   &#61; selmodel&#40;res_b; type &#61; &quot;stepfun&quot;, steps &#61; steps, delta &#61; &#91;1, 0.7, 0.5, 0.3&#93;&#41;
+moderate
+severe
+sel_b &#61; selmodel&#40;res_b; type &#61; &quot;stepfun&quot;, steps &#61; 0.025&#41;   # an estimated weight, for comparison</code></pre>
+<h2 id="results">Results</h2>
+<p>Without selection the mean effect of red is 0.207 &#40;95&#37; interval 0.119 to 0.295&#41;. The step, half-normal, negative exponential and logistic selection models all pull it towards zero: 0.133 with one cutpoint, 0.073 with two, and 0.085, 0.112 and 0.099 for the half-normal, negative exponential and logistic functions. The power and beta functions do not behave like this, as described below. In the one-cutpoint model a non-significant result is estimated to be 0.55 times as likely to be in the data as a significant one, but the profile likelihood interval for that weight runs from 0.22 to 1.33 and includes 1, and the likelihood ratio test of the weight gives p &#61; 0.18. So the data are compatible with a good deal of selection and also with none.</p>
+<h3>Output</h3>
+<p>The code above stores its results without printing them. The output below is what <code>show</code> prints for each fitted model and result object it creates, in order.</p>
+<pre class="code"><code># res
+
+Random-Effects Model &#40;k &#61; 81; tau^2 estimator: ML&#41;
+
+tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.1009 &#40;SE &#61; 0.0245&#41;
+tau &#40;square root of estimated tau^2 value&#41;:      0.3176
+I^2 &#40;total heterogeneity / total variability&#41;:   81.54&#37;
+H^2 &#40;total variability / sampling variability&#41;:  5.42
+
+Test for Heterogeneity:
+Q&#40;df &#61; 80&#41; &#61; 246.9683, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2069  0.0448  4.6175  &lt;.0001  0.1191  0.2947  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# sel1
+
+Random-Effects Model &#40;k &#61; 81; tau^2 estimator: ML&#41;
+
+tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.0811 &#40;SE &#61; 0.0261&#41;
+tau &#40;square root of estimated tau^2 value&#41;:      0.2848
+
+Test for Heterogeneity:
+LRT&#40;df &#61; 1&#41; &#61; 37.3674, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.1328  0.0655  2.0267  0.0427  0.0044  0.2612  * 
+
+Test for Selection Model Parameters:
+LRT&#40;df &#61; 1&#41; &#61; 1.7646, p-val &#61; 0.1840
+
+Selection Model Results:
+
+                     k  estimate      se     zval    pval   ci.lb   ci.ub    
+0     &lt; p &lt;&#61; 0.025  25    1.0000     ---      ---     ---     ---     ---    
+0.025 &lt; p &lt;&#61; 1      56    0.5485  0.2495  -1.8097  0.0703  0.0594  1.0375  . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# sel2
+
+Random-Effects Model &#40;k &#61; 81; tau^2 estimator: ML&#41;
+
+tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.0842 &#40;SE &#61; 0.0278&#41;
+tau &#40;square root of estimated tau^2 value&#41;:      0.2902
+
+Test for Heterogeneity:
+LRT&#40;df &#61; 1&#41; &#61; 38.2351, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval    ci.lb   ci.ub    
+  0.0725  0.0900  0.8053  0.4206  -0.1040  0.2490    
+
+Test for Selection Model Parameters:
+LRT&#40;df &#61; 2&#41; &#61; 2.7182, p-val &#61; 0.2569
+
+Selection Model Results:
+
+                     k  estimate      se     zval    pval   ci.lb   ci.ub     
+0     &lt; p &lt;&#61; 0.025  25    1.0000     ---      ---     ---     ---     ---     
+0.025 &lt; p &lt;&#61; 0.5    33    0.5022  0.2337  -2.1299  0.0332  0.0442  0.9603   * 
+0.5   &lt; p &lt;&#61; 1      23    0.3410  0.2292  -2.8757  0.0040  0.0000  0.7901  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# sel3
+
+Random-Effects Model &#40;k &#61; 81; tau^2 estimator: ML&#41;
+
+tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.0838 &#40;SE &#61; 0.0283&#41;
+tau &#40;square root of estimated tau^2 value&#41;:      0.2896
+
+Test for Heterogeneity:
+LRT&#40;df &#61; 1&#41; &#61; 37.5458, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval    ci.lb   ci.ub    
+  0.0701  0.0973  0.7210  0.4709  -0.1205  0.2607    
+
+Test for Selection Model Parameters:
+LRT&#40;df &#61; 3&#41; &#61; 2.7223, p-val &#61; 0.4364
+
+Selection Model Results:
+
+                     k  estimate      se     zval    pval   ci.lb   ci.ub     
+0     &lt; p &lt;&#61; 0.025  25    1.0000     ---      ---     ---     ---     ---     
+0.025 &lt; p &lt;&#61; 0.1     9    0.5071  0.2476  -1.9908  0.0465  0.0219  0.9924   * 
+0.1   &lt; p &lt;&#61; 0.5    24    0.4934  0.2674  -1.8946  0.0581  0.0000  1.0175   . 
+0.5   &lt; p &lt;&#61; 1      23    0.3353  0.2424  -2.7425  0.0061  0.0000  0.8103  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# sel3d
+
+Random-Effects Model &#40;k &#61; 81; tau^2 estimator: ML&#41;
+
+tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.0838 &#40;SE &#61; 0.0283&#41;
+tau &#40;square root of estimated tau^2 value&#41;:      0.2895
+
+Test for Heterogeneity:
+LRT&#40;df &#61; 1&#41; &#61; 37.7609, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval    ci.lb   ci.ub    
+  0.0698  0.0971  0.7188  0.4723  -0.1206  0.2602    
+
+Test for Selection Model Parameters:
+LRT&#40;df &#61; 3&#41; &#61; 2.7223, p-val &#61; 0.4365
+
+Selection Model Results:
+
+                     k  estimate      se     zval    pval   ci.lb   ci.ub     
+0     &lt; p &lt;&#61; 0.025  25    1.0000     ---      ---     ---     ---     ---     
+0.025 &lt; p &lt;&#61; 0.1     9    0.5078  0.2480  -1.9845  0.0472  0.0216  0.9939   * 
+0.1   &lt; p &lt;&#61; 0.5    24    0.4923  0.2664  -1.9059  0.0567  0.0000  1.0000   . 
+0.5   &lt; p &lt;&#61; 1      23    0.3345  0.2416  -2.7546  0.0059  0.0000  0.8080  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# res_b
+
+Random-Effects Model &#40;k &#61; 23; tau^2 estimator: ML&#41;
+
+tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.0162 &#40;SE &#61; 0.0236&#41;
+tau &#40;square root of estimated tau^2 value&#41;:      0.1274
+I^2 &#40;total heterogeneity / total variability&#41;:   18.64&#37;
+H^2 &#40;total variability / sampling variability&#41;:  1.23
+
+Test for Heterogeneity:
+Q&#40;df &#61; 22&#41; &#61; 27.5518, p-val &#61; 0.1910
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.5552  0.0633  8.7751  &lt;.0001  0.4312  0.6792  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# moderate
+
+Random-Effects Model &#40;k &#61; 23; tau^2 estimator: ML&#41;
+
+tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.0166 &#40;SE &#61; 0.0260&#41;
+tau &#40;square root of estimated tau^2 value&#41;:      0.1289
+
+Test for Heterogeneity:
+LRT&#40;df &#61; 1&#41; &#61; 0.6500, p-val &#61; 0.4201
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.5173  0.0689  7.5109  &lt;.0001  0.3823  0.6523  *** 
+
+Test for Selection Model Parameters:
+LRT&#40;df &#61; 0&#41; &#61; 3.4836, p-val &#61; NA
+
+Selection Model Results:
+
+                   k  estimate   se  zval  pval  ci.lb  ci.ub   
+0    &lt; p &lt;&#61; 0.05  18    1.0000  ---   ---   ---    ---    ---   
+0.05 &lt; p &lt;&#61; 0.1    2    0.9000  ---   ---   ---    ---    ---   
+0.1  &lt; p &lt;&#61; 0.5    3    0.7000  ---   ---   ---    ---    ---   
+0.5  &lt; p &lt;&#61; 1      0    0.5000  ---   ---   ---    ---    ---   
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# severe
+
+Random-Effects Model &#40;k &#61; 23; tau^2 estimator: ML&#41;
+
+tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.0162 &#40;SE &#61; 0.0276&#41;
+tau &#40;square root of estimated tau^2 value&#41;:      0.1272
+
+Test for Heterogeneity:
+LRT&#40;df &#61; 1&#41; &#61; 0.5434, p-val &#61; 0.4610
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.4820  0.0693  6.9582  &lt;.0001  0.3462  0.6177  *** 
+
+Test for Selection Model Parameters:
+LRT&#40;df &#61; 0&#41; &#61; 6.0629, p-val &#61; NA
+
+Selection Model Results:
+
+                   k  estimate   se  zval  pval  ci.lb  ci.ub   
+0    &lt; p &lt;&#61; 0.05  18    1.0000  ---   ---   ---    ---    ---   
+0.05 &lt; p &lt;&#61; 0.1    2    0.7000  ---   ---   ---    ---    ---   
+0.1  &lt; p &lt;&#61; 0.5    3    0.5000  ---   ---   ---    ---    ---   
+0.5  &lt; p &lt;&#61; 1      0    0.3000  ---   ---   ---    ---    ---   
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# sel_b
+
+Random-Effects Model &#40;k &#61; 23; tau^2 estimator: ML&#41;
+
+tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.0077 &#40;SE &#61; 0.0219&#41;
+tau &#40;square root of estimated tau^2 value&#41;:      0.0877
+
+Test for Heterogeneity:
+LRT&#40;df &#61; 1&#41; &#61; 0.1542, p-val &#61; 0.6945
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.4690  0.0924  5.0776  &lt;.0001  0.2880  0.6501  *** 
+
+Test for Selection Model Parameters:
+LRT&#40;df &#61; 1&#41; &#61; 1.4722, p-val &#61; 0.2250
+
+Selection Model Results:
+
+                     k  estimate      se     zval    pval   ci.lb   ci.ub    
+0     &lt; p &lt;&#61; 0.025  13    1.0000     ---      ---     ---     ---     ---    
+0.025 &lt; p &lt;&#61; 1      10    0.4404  0.2967  -1.8859  0.0593  0.0000  1.0220  . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</code></pre>
+<h3>Figure: Estimated selection functions</h3>
+<p>Each curve is the estimated chance of selection relative to a study with a p value near zero. The ticks at the bottom are the observed one-sided p values. The beta function is left out of the figure: with both parameters above 1 its weight is zero at p &#61; 0, so it has no reference point at the left edge.</p>
+<p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-selection-models/selection_functions_Julia.png" alt="Estimated selection functions, Julia" /></p>
+<h3>Figure: Profile likelihood of the weight in the one-cutpoint model</h3>
+<p>The solid vertical line is the estimate, the dotted lines are the 95&#37; profile likelihood limits, and the dashed line is the log-likelihood at which the limits are read off.</p>
+<p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-selection-models/profile_delta_Julia.png" alt="Profile likelihood of the weight in the one-cutpoint model, Julia" /></p>
+<h2 id="how-to-read-this">How to read this</h2>
+<p>A selection model asks how much the conclusion could change if significant results were more likely to be published; read it as a sensitivity analysis. The step, half-normal, negative exponential and logistic models all lower the mean, but the adjusted value ranges from 0.07 to 0.13 and none of their tests of selection is significant &#40;p &#61; 0.18 to 0.36&#41;. Extra cutpoints add little &#40;the second improves the fit with p &#61; 0.33&#41;, because each weight rests on fewer studies. The power function ends at a weight of zero for p &#61; 1 and gives a negative mean &#40;-0.26, interval -0.81 to 0.30&#41;, so the answer depends on the model.</p>
+<p>For Wolfgang Viechtbauer&#39;s own explanations, see the <a href="https://wviechtb.github.io/metafor/reference/index.html">R metafor function reference</a>.</p>
+<h2 id="not-yet-available">Not yet available</h2>
+<p>Some options of these functions are not available yet in Julia. The list, with what R does beside it, is under &quot;Not yet available&quot; on the <a href="../r-check/analyses/selection-models.html#not-yet-available">R check page</a>.</p>
+<h2 id="credit">Credit</h2>
+<p>Inspired by the selection model examples of the metafor project &#40;https://www.metafor-project.org/doku.php/metafor and the <code>selmodel</code> help page, https://wviechtb.github.io/metafor/reference/selmodel.html&#41;; see the original for the R version. References: Hedges, L. V. &#40;1992&#41;. Modeling publication selection effects in meta-analysis. Statistical Science, 7, 246-255. Vevea, J. L. and Hedges, L. V. &#40;1995&#41;. A general linear model for estimating effect size in the presence of publication bias. Psychometrika, 60, 419-435. Vevea, J. L. and Woods, C. M. &#40;2005&#41;. Publication bias in research synthesis: sensitivity analysis using a priori weight functions. Psychological Methods, 10, 428-443. Preston, C., Ashby, D. and Smyth, R. &#40;2004&#41;. Adjusting for publication bias: modelling the selection process. Journal of Evaluation in Clinical Practice, 10, 313-322. Citkowicz, M. and Vevea, J. L. &#40;2017&#41;. A parsimonious weight function for modeling publication bias. Psychological Methods, 22, 28-41. Lehmann, G. K., Elliot, A. J. and Calin-Jageman, R. J. &#40;2018&#41;. Meta-analysis of the effect of red on perceived attractiveness. Evolutionary Psychology, 16&#40;4&#41;. Baskerville, N. B., Liddy, C. and Hogg, W. &#40;2012&#41;. Systematic review and meta-analysis of practice facilitation within primary care settings. Annals of Family Medicine, 10, 63-74.</p>
+<h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>
+  </main>
+  <nav class="docs-footer" aria-label="Previous and next page"><a class="docs-prev" href="../analyses/crede2010.html" rel="prev"><span class="docs-dir">&laquo; Previous</span><span class="docs-pn-title">Crede et al. (2010): class attendance and grades</span></a><a class="docs-next" href="../analyses/location-scale.html" rel="next"><span class="docs-dir">Next &raquo;</span><span class="docs-pn-title">Location-scale models: predictors of heterogeneity</span></a></nav>
+  <footer class="site-footer"><p>Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Julia version). GPL-2.0-only.</p>
+<p>Metafor.jl (metafor for Julia), by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer, is translated from the R package <strong>metafor</strong> by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, pinned commit 0031b3e), licensed under GPL (>= 2). The code is derived from metafor, Copyright (C) Wolfgang Viechtbauer, and modified here (translated to Julia, 2026); see the provenance notes in the repository. Metafor.jl itself is licensed under <strong>GPL-2.0-only</strong>.</p><p class="docs-powered">Powered by a documentation generator written in Julia for this site and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></footer>
+</div>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var sb = doc.getElementById("docs-sidebar"), btn = doc.getElementById("docs-sidebar-button");
+  function closeSidebar() { sb.classList.remove("is-open"); doc.body.classList.remove("sidebar-open"); btn.setAttribute("aria-expanded", "false"); }
+  if (btn && sb) {
+    btn.addEventListener("click", function () {
+      var open = sb.classList.toggle("is-open"); doc.body.classList.toggle("sidebar-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
+    doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
+  }
+  // collapsible sections of the page tree
+  doc.querySelectorAll(".docs-chevron").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var li = b.closest("li"), open = li.classList.toggle("is-expanded");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  var act = sb && sb.querySelector("a[aria-current=page]");
+  if (act && act.scrollIntoView) { var sc = sb.querySelector(".docs-menu-scroll"); if (sc) sc.scrollTop = Math.max(0, act.offsetTop - sc.clientHeight / 3); }
+  // settings menu: theme choice
+  var gear = doc.getElementById("docs-settings-button"), panel = doc.getElementById("docs-settings");
+  if (gear && panel) {
+    gear.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden = !panel.hidden; gear.setAttribute("aria-expanded", panel.hidden ? "false" : "true"); });
+    doc.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); } });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); gear.focus(); } });
+  }
+  var sel = doc.getElementById("docs-theme-select");
+  if (sel) {
+    var cur = root.getAttribute("data-theme"); sel.value = cur === "light" || cur === "dark" ? cur : "auto";
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      if (v === "auto") { root.removeAttribute("data-theme"); try { localStorage.removeItem("mf-theme"); } catch (e) {} }
+      else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
+    });
+  }
+  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
+  if (q && res && menu) {
+    var base = q.getAttribute("data-root") || "";
+    function run() {
+      var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
+      if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
+      var words = s.split(/\s+/), hits = [];
+      for (var i = 0; i < pages.length; i++) {
+        var t = pages[i][1].toLowerCase(), ok = true;
+        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
+        if (ok) hits.push(pages[i]);
+      }
+      hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
+      res.textContent = "";
+      var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      var ul = doc.createElement("ul");
+      hits.slice(0, 60).forEach(function (p) {
+        var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
+        a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
+        a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);
+      });
+      res.appendChild(cnt); res.appendChild(ul); res.hidden = false; menu.hidden = true;
+    }
+    q.addEventListener("input", run);
+    q.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return; e.preventDefault();
+      var first = res.querySelector("a"); if (first) window.location.href = first.getAttribute("href");
+    });
+  }
+  // syntax colouring
+  var KW = {
+    julia: "function end if elseif else for while in return let do begin true false nothing missing const struct mutable module using import export try catch finally break continue where isa abstract type macro quote local global",
+    r: "function if else for while in return TRUE FALSE NULL NA Inf NaN library require repeat break next",
+    python: "def return if elif else for while in import from as True False None and or not with try except finally lambda class pass"
+  };
+  function langOf(pre) {
+    var c = pre.querySelector("code"), cls = (c ? c.className : "") + " " + pre.className;
+    if (/\bshell\b|language-(sh|bash)/.test(cls)) return null;
+    if (/language-julia/.test(cls)) return "julia";
+    if (/language-r\b|\br-code\b|\br-example\b/.test(cls)) return "r";
+    if (/language-python/.test(cls)) return "python";
+    if (pre.closest(".pane-jl")) return "julia";
+    if (pre.closest(".pane-r") || pre.closest("details.r-example")) return "r";
+    if (pre.closest(".pane-py")) return "python";
+    if (/\bsig\b/.test(pre.className) || pre.id === "julia-example" || pre.id === "julia-example-not-run") return "julia";
+    if (/\bcode\b/.test(pre.className)) return "julia";
+    return null;
+  }
+  function colour(text, lang) {
+    var kw = {}; KW[lang].split(" ").forEach(function (w) { kw[w] = 1; });
+    var out = "", i = 0, n = text.length, prev = "";
+    function span(c, s) { return '<span class="hl-' + c + '">' + esc2(s) + "</span>"; }
+    function esc2(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    while (i < n) {
+      var ch = text[i], rest = text.slice(i), m;
+      if ((i === 0 || text[i - 1] === "\n") && (m = /^(julia>|>>>|> )/.exec(rest)) && (lang === "julia" ? m[1] === "julia>" : m[1] !== "julia>")) { out += span("prompt", m[1]); i += m[1].length; prev = " "; continue; }
+      if (ch === "#") { var e = text.indexOf("\n", i); if (e === -1) e = n; out += span("comment", text.slice(i, e)); i = e; continue; }
+      if (ch === '"' || (ch === "'" && lang !== "julia")) {
+        var q3 = rest.slice(0, 3) === '\x22\x22\x22' ? '\x22\x22\x22' : ch, j = i + q3.length;
+        while (j < n && text.slice(j, j + q3.length) !== q3) { if (text[j] === "\x5c") j++; j++; }
+        j = Math.min(n, j + q3.length); out += span("string", text.slice(i, j)); i = j; prev = '"'; continue;
+      }
+      if (lang === "julia" && ch === "'" && (m = /^'(\\.|[^'\\\n])'/.exec(rest)) && !/[\w)\]]/.test(prev)) { out += span("string", m[0]); i += m[0].length; prev = "'"; continue; }
+      if (lang === "julia" && ch === ":" && /[\s(,=\[{]/.test(prev || " ") && (m = /^:[A-Za-z_][A-Za-z0-9_!]*/.exec(rest))) { out += span("symbol", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (lang === "julia" && ch === "@" && (m = /^@[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) { out += span("macro", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (/[0-9]/.test(ch) && !/[A-Za-z_0-9.]/.test(prev) && (m = /^(0x[0-9a-fA-F]+|[0-9][0-9_]*(\.[0-9]+)?([eE][-+]?[0-9]+)?)/.exec(rest))) { out += span("number", m[0]); i += m[0].length; prev = "0"; continue; }
+      if (/[A-Za-z_]/.test(ch) && (m = /^[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) {
+        if (kw[m[0]]) out += span("keyword", m[0]);
+        else if (text[i + m[0].length] === "(") out += span("call", m[0]);
+        else out += esc2(m[0]);
+        i += m[0].length; prev = "a"; continue;
+      }
+      out += esc2(ch); if (!/\s/.test(ch)) prev = ch; else prev = " "; i++;
+    }
+    return out;
+  }
+  doc.querySelectorAll("main pre").forEach(function (pre) {
+    var lang = langOf(pre); if (!lang) return;
+    var target = pre.querySelector("code") || pre;
+    if (target.children.length) return;
+    target.innerHTML = colour(target.textContent, lang);
+    pre.classList.add("hl", "hl-" + lang);
+  });
+})();
+</script>
+</body>
+</html>

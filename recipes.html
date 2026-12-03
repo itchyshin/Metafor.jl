@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frequently needed recipes · Metafor.jl</title>
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
+<link rel="stylesheet" type="text/css" href="assets/documenter-like.css" />
+<script defer src="assets/search-index.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="docs-backdrop" aria-hidden="true"></div>
+<aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
+  <div class="docs-sidebar-head">
+    <p class="docs-package-name"><a href="index.html">Metafor.jl</a></p>
+    <p class="docs-version">early preview &middot; not registered</p>
+    <form class="docs-search" role="search" onsubmit="return false">
+      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <input type="search" id="docs-search-query" data-root="" placeholder="Search docs" autocomplete="off">
+    </form>
+  </div>
+  <div class="docs-search-results" id="docs-search-results" hidden></div>
+  <div class="docs-menu-scroll">
+    <ul class="docs-menu docs-menu-home"><li><div class="docs-tocrow"><a class="tocitem" href="index.html">Home</a></div></li></ul>
+    <nav class="nav" aria-label="Main">
+  <ul class="docs-menu">
+    <li><div class="docs-tocrow"><a class="tocitem" href="getting-started.html">Getting started</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="reference/index.html">Reference</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Reference"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="reference/index.html#effect-sizes-outcome-measures-data-prep"><span class="docs-label">Effect Sizes / Outcome Measures / Data Prep</span></a></li><li><a href="reference/index.html#model-fitting"><span class="docs-label">Model Fitting</span></a></li><li><a href="reference/index.html#plots-figures"><span class="docs-label">Plots / Figures</span></a></li><li><a href="reference/index.html#publication-bias"><span class="docs-label">Publication Bias</span></a></li><li><a href="reference/index.html#inference-methods"><span class="docs-label">Inference Methods</span></a></li><li><a href="reference/index.html#model-diagnostics"><span class="docs-label">Model Diagnostics</span></a></li><li><a href="reference/index.html#print-methods"><span class="docs-label">Print Methods</span></a></li><li><a href="reference/index.html#extractor-functions"><span class="docs-label">Extractor Functions</span></a></li><li><a href="reference/index.html#convenience-functions"><span class="docs-label">Convenience Functions</span></a></li><li><a href="reference/index.html#other-methods"><span class="docs-label">Other Methods</span></a></li><li><a href="reference/index.html#julia-side-types-and-helpers"><span class="docs-label">Julia-side types and helpers</span></a></li><li><a href="reference/index.html#data-types"><span class="docs-label">Data types</span></a></li><li><a href="reference/index.html#r-help-topics"><span class="docs-label">R help topics</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="analyses/index.html">Analysis examples</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Analysis examples"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="analyses/p1-bcg-metaregression.html"><span class="docs-label">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</span></a></li><li><a href="analyses/p2-ee-vs-re-smd.html"><span class="docs-label">Equal-effects or random-effects? Standardised mean differences in nine trials</span></a></li><li><a href="analyses/p3-tau2-estimators.html"><span class="docs-label">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</span></a></li><li><a href="analyses/p4-knha-prediction.html"><span class="docs-label">Knapp-Hartung adjustment and prediction intervals</span></a></li><li><a href="analyses/binary.html"><span class="docs-label">Binary data: Mantel-Haenszel and Peto against inverse variance</span></a></li><li><a href="analyses/multilevel.html"><span class="docs-label">Multilevel model: schools nested in districts</span></a></li><li><a href="analyses/multilevel-vcalc.html"><span class="docs-label">Multilevel meta-analysis with a known sampling covariance matrix</span></a></li><li><a href="analyses/multivariate.html"><span class="docs-label">Multivariate model with a given sampling covariance matrix</span></a></li><li><a href="analyses/heterogeneity.html"><span class="docs-label">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</span></a></li><li><a href="analyses/pubbias.html"><span class="docs-label">Is the pooled effect inflated by publication bias?</span></a></li><li><a href="analyses/influence.html"><span class="docs-label">Outliers and influential studies: residuals, leave-one-out, Cook's distance and DFBETAS</span></a></li><li><a href="analyses/yusuf1985.html"><span class="docs-label">Peto's method for sparse trials: beta blockers after a heart attack</span></a></li><li><a href="analyses/raudenbush1985.html"><span class="docs-label">Teacher expectancy: random effects, a moderator, predictions and BLUPs</span></a></li><li><a href="analyses/raudenbush2009.html"><span class="docs-label">Estimators of between-study variance, Knapp-Hartung and robust inference</span></a></li><li><a href="analyses/miller1978.html"><span class="docs-label">Pooling proportions with the Freeman-Tukey double arcsine transformation</span></a></li><li><a href="analyses/morris2008.html"><span class="docs-label">Standardized mean change in pre-post studies</span></a></li><li><a href="analyses/normand1999.html"><span class="docs-label">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</span></a></li><li><a href="analyses/berkey1995.html"><span class="docs-label">Random-effects meta-regression of the BCG vaccine trials</span></a></li><li><a href="analyses/dersimonian2007.html"><span class="docs-label">Comparing estimators of the between-study variance</span></a></li><li><a href="analyses/gleser2009.html"><span class="docs-label">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</span></a></li><li><a href="analyses/rothman2008.html"><span class="docs-label">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</span></a></li><li><a href="analyses/viechtbauer2005.html"><span class="docs-label">Eight estimators of the between-study variance in the random-effects model</span></a></li><li><a href="analyses/viechtbauer2007a.html"><span class="docs-label">Confidence intervals for the between-study variance</span></a></li><li><a href="analyses/viechtbauer2007b.html"><span class="docs-label">Random-effects models and moderators: St. John's wort for depression</span></a></li><li><a href="analyses/stijnen2010.html"><span class="docs-label">Sparse event data: exact likelihoods in place of the normal approximation</span></a></li><li><a href="analyses/vanhouwelingen1993.html"><span class="docs-label">Odds ratios from 2x2 tables: the exact conditional likelihood</span></a></li><li><a href="analyses/vanhouwelingen2002.html"><span class="docs-label">From one effect size per trial to a bivariate model of the two arms</span></a></li><li><a href="analyses/henmi2010.html"><span class="docs-label">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</span></a></li><li><a href="analyses/konstantopoulos2011.html"><span class="docs-label">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</span></a></li><li><a href="analyses/lipsey2001.html"><span class="docs-label">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</span></a></li><li><a href="analyses/cumulative-lau1992.html"><span class="docs-label">Cumulative meta-analysis over time</span></a></li><li><a href="analyses/cluster-robust.html"><span class="docs-label">Cluster-robust inference for dependent effect sizes</span></a></li><li><a href="analyses/funnel-asymmetry-magnesium.html"><span class="docs-label">Funnel asymmetry tests and their options: the magnesium trials</span></a></li><li><a href="analyses/network-senn2013.html"><span class="docs-label">Network meta-analysis from contrasts: glucose-lowering drugs</span></a></li><li><a href="analyses/matreg-craft2003.html"><span class="docs-label">Regression from pooled correlation matrices</span></a></li><li><a href="analyses/proportions-glmm.html"><span class="docs-label">Pooling single proportions: transformations against a binomial model</span></a></li><li><a href="analyses/network-hasselblad1998.html"><span class="docs-label">Network meta-analysis from arm-level counts: smoking cessation</span></a></li><li><a href="analyses/kalaian1996.html"><span class="docs-label">Two outcomes per study with missing outcomes: coaching for the SAT</span></a></li><li><a href="analyses/ishak2007.html"><span class="docs-label">Repeated measurements over time: autoregressive structures</span></a></li><li><a href="analyses/phylogenetic-lim2014.html"><span class="docs-label">Phylogenetic meta-analysis: a known correlation matrix among species</span></a></li><li><a href="analyses/spatial-maire2019.html"><span class="docs-label">Spatially correlated effects: distance-based structures</span></a></li><li><a href="analyses/rare-events-nissen2007.html"><span class="docs-label">Rare events: Mantel-Haenszel, Peto and exact models compared</span></a></li><li><a href="analyses/crede2010.html"><span class="docs-label">Crede et al. (2010): class attendance and grades</span></a></li><li><a href="analyses/selection-models.html"><span class="docs-label">Selection models: step functions and smooth weight functions</span></a></li><li><a href="analyses/location-scale.html"><span class="docs-label">Location-scale models: predictors of heterogeneity</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="plots.html">Plots</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Plots"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="plots/forest.html"><span class="docs-label">Forest plot</span></a></li><li><a href="plots/funnel.html"><span class="docs-label">Funnel plot</span></a></li><li><a href="plots/radial.html"><span class="docs-label">Radial (Galbraith) plot</span></a></li><li><a href="plots/labbe.html"><span class="docs-label">L'Abbe plot</span></a></li><li><a href="plots/baujat.html"><span class="docs-label">Baujat plot</span></a></li><li><a href="plots/qqnorm.html"><span class="docs-label">Normal quantile-quantile plot</span></a></li><li><a href="plots/regplot.html"><span class="docs-label">Meta-regression plot</span></a></li><li><a href="plots/cumul.html"><span class="docs-label">Cumulative meta-analysis plots</span></a></li><li><a href="plots/influence.html"><span class="docs-label">Influence diagnostics plot</span></a></li><li><a href="plots/profile.html"><span class="docs-label">Profile likelihood plot</span></a></li><li><a href="plots/gosh.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="plots/plotrma.html"><span class="docs-label">Default plot of a fitted model</span></a></li><li><a href="plots/forest-het.html"><span class="docs-label">Forest plot with counts and heterogeneity</span></a></li><li><a href="plots/forest-subgroups.html"><span class="docs-label">Forest plot by subgroup</span></a></li><li><a href="plots/forest-multici.html"><span class="docs-label">Forest plot with two interval levels</span></a></li><li><a href="plots/forest-textpos.html"><span class="docs-label">Forest plot with a moved text column</span></a></li><li><a href="plots/forest-superscript.html"><span class="docs-label">Forest plot with superscript labels</span></a></li><li><a href="plots/forest-grouped.html"><span class="docs-label">Forest plot of many estimates per study</span></a></li><li><a href="plots/orchard.html"><span class="docs-label">Orchard-style forest plot</span></a></li><li><a href="plots/caterpillar.html"><span class="docs-label">Caterpillar plot</span></a></li><li><a href="plots/exact-ci.html"><span class="docs-label">Wald and exact confidence intervals</span></a></li><li><a href="plots/aggregated.html"><span class="docs-label">Forest plot of aggregated estimates</span></a></li><li><a href="plots/missing.html"><span class="docs-label">Forest plot that keeps missing data</span></a></li><li><a href="plots/labbe-plot.html"><span class="docs-label">The L'Abbe plot for binary outcomes</span></a></li><li><a href="plots/forest-plot-revman.html"><span class="docs-label">Forest plot in a RevMan-like layout</span></a></li><li><a href="plots/funnel-plot-with-limit-estimate.html"><span class="docs-label">Funnel plot with a limit estimate</span></a></li><li><a href="plots/contour-enhanced-funnel-plot-2.html"><span class="docs-label">Contour-enhanced funnel plot with precision on the vertical axis</span></a></li><li><a href="plots/forest-plot-bmj.html"><span class="docs-label">Forest plot in the style of a journal figure</span></a></li><li><a href="plots/forest-plot-orchard-style.html"><span class="docs-label">Forest plot in orchard style</span></a></li><li><a href="plots/gosh-plot.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="plots/permutation-distribution.html"><span class="docs-label">Plot of a permutation distribution</span></a></li><li><a href="plots/profile-likelihood-multilevel.html"><span class="docs-label">Profile likelihood plots for multilevel models</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="function-map.html">Function map</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="tips.html">Tips</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="notes/index.html">Tips and notes</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Tips and notes"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="notes/assembling-data-or.html"><span class="docs-label">Assembling data for a meta-analysis of odds ratios</span></a></li><li><a href="notes/assembling-data-smd.html"><span class="docs-label">Assembling data for a meta-analysis of standardized mean differences</span></a></li><li><a href="notes/input-to-rma-function.html"><span class="docs-label">Giving effect sizes to rma(): variances or standard errors</span></a></li><li><a href="notes/regression-with-rma.html"><span class="docs-label">Linear regression and the mixed-effects meta-regression model</span></a></li><li><a href="notes/rma-uni-vs-rma-mv.html"><span class="docs-label">A comparison of rma() and rma.mv()</span></a></li><li><a href="notes/rma-vs-lm-lme-lmer.html"><span class="docs-label">A comparison of rma() with lm(), lme() and lmer()</span></a></li><li><a href="notes/two-stage-analysis.html"><span class="docs-label">Two-stage analysis versus linear mixed-effects models</span></a></li><li><a href="notes/comp-mh-different-software.html"><span class="docs-label">Comparing the Mantel-Haenszel method across programs</span></a></li><li><a href="notes/random-effects-mh-method.html"><span class="docs-label">The random-effects Mantel-Haenszel method</span></a></li><li><a href="notes/hunter-schmidt-method.html"><span class="docs-label">Hunter and Schmidt estimator for correlations</span></a></li><li><a href="notes/clogit-paired-binary-data.html"><span class="docs-label">Matched-pair binary data: conditional logistic regression in a meta-analysis</span></a></li><li><a href="notes/models-with-or-without-intercept.html"><span class="docs-label">Meta-regression models with or without an intercept</span></a></li><li><a href="notes/meta-regression-with-log-rr.html"><span class="docs-label">Reading meta-regression coefficients when the outcome is a log risk ratio</span></a></li><li><a href="notes/testing-factors-lincoms.html"><span class="docs-label">Testing factors and linear combinations of coefficients</span></a></li><li><a href="notes/multiple-factors-interactions.html"><span class="docs-label">Models with multiple factors and their interactions</span></a></li><li><a href="notes/computing-adjusted-effects.html"><span class="docs-label">Computing adjusted effects from a meta-regression</span></a></li><li><a href="notes/diff-omnibus-vs-individual-tests.html"><span class="docs-label">Why the omnibus test and the tests of single coefficients can disagree</span></a></li><li><a href="notes/increasing-tau2-when-adding-moderators.html"><span class="docs-label">When tau^2 goes up after adding a moderator</span></a></li><li><a href="notes/ci-for-r2.html"><span class="docs-label">Confidence intervals for R2 in a meta-regression</span></a></li><li><a href="notes/comp-two-independent-estimates.html"><span class="docs-label">Comparing estimates of independent meta-analyses</span></a></li><li><a href="notes/different-tau2-across-subgroups.html"><span class="docs-label">Letting tau^2 differ across subgroups</span></a></li><li><a href="notes/non-linear-meta-regression.html"><span class="docs-label">Curved relationships in meta-regression</span></a></li><li><a href="notes/bootstrapping-with-ma.html"><span class="docs-label">Bootstrapping with meta-analytic models</span></a></li><li><a href="notes/model-selection-with-glmulti-and-mumin.html"><span class="docs-label">Model selection and multimodel inference for a meta-regression</span></a></li><li><a href="notes/multiple-imputation-with-mice-and-metafor.html"><span class="docs-label">Multiple imputation for missing moderators</span></a></li><li><a href="notes/i2-multilevel-multivariate.html"><span class="docs-label">I^2 for multilevel and multivariate models</span></a></li><li><a href="notes/weights-in-rma-mv-models.html"><span class="docs-label">Weights in models fitted with rma.mv()</span></a></li><li><a href="notes/speeding-up-model-fitting.html"><span class="docs-label">Speeding up model fitting</span></a></li><li><a href="notes/convergence-problems-rma.html"><span class="docs-label">Convergence problems with the rma() function</span></a></li><li><a href="notes/convergence-problems-rma-mv.html"><span class="docs-label">Convergence problems with rma.mv()</span></a></li><li><a href="notes/model-selection-with-glmulti.html"><span class="docs-label">Model selection with an all-subsets search (replaces the glmulti page)</span></a></li><li><a href="notes/rma-vs-lm-and-lme.html"><span class="docs-label">A comparison of rma() with lm() and lme() (superseded)</span></a></li><li><a href="notes/deltamethod.html"><span class="docs-label">Standard errors of transformed estimates: the delta method</span></a></li><li><a href="notes/blup-ranef-multilevel.html"><span class="docs-label">Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a></li><li><a href="notes/effect-size-conversion.html"><span class="docs-label">Recovering effect sizes from incomplete reports</span></a></li></ul></li>
+        <li class="is-active"><div class="docs-tocrow"><a class="tocitem" href="recipes.html" aria-current="page">Recipes</a></div><ul class="docs-pagetoc"><li><a href="#description"><span class="docs-label">Description</span></a></li><li><a href="#setup"><span class="docs-label">Setup</span></a></li><li><a href="#1-compute-effect-sizes-from-2x2-counts"><span class="docs-label">1. Compute effect sizes from 2x2 counts</span></a></li><li><a href="#2-pool-the-studies-and-report-a-risk-ratio"><span class="docs-label">2. Pool the studies and report a risk ratio</span></a></li><li><a href="#3-give-a-prediction-interval"><span class="docs-label">3. Give a prediction interval</span></a></li><li><a href="#4-report-heterogeneity-with-confidence-intervals"><span class="docs-label">4. Report heterogeneity with confidence intervals</span></a></li><li><a href="#5-pool-odds-ratios-instead-of-risk-ratios"><span class="docs-label">5. Pool odds ratios instead of risk ratios</span></a></li><li><a href="#6-test-moderators-and-predict-at-chosen-values"><span class="docs-label">6. Test moderators and predict at chosen values</span></a></li><li><a href="#7-estimate-subgroups-and-test-whether-they-differ"><span class="docs-label">7. Estimate subgroups and test whether they differ</span></a></li><li><a href="#8-compare-two-nested-models"><span class="docs-label">8. Compare two nested models</span></a></li><li><a href="#9-leave-one-study-out-at-a-time"><span class="docs-label">9. Leave one study out at a time</span></a></li><li><a href="#10-show-the-weight-of-each-study"><span class="docs-label">10. Show the weight of each study</span></a></li><li><a href="#11-compute-standardized-mean-differences"><span class="docs-label">11. Compute standardized mean differences</span></a></li><li><a href="#12-combine-several-effect-sizes-from-the-same-study"><span class="docs-label">12. Combine several effect sizes from the same study</span></a></li><li><a href="#13-reshape-between-one-row-per-study-and-one-row-per-group"><span class="docs-label">13. Reshape between one row per study and one row per group</span></a></li><li><a href="#14-export-a-table-of-results"><span class="docs-label">14. Export a table of results</span></a></li><li><a href="#15-draw-a-forest-plot-with-subgroup-rows-and-a-funnel-plot"><span class="docs-label">15. Draw a forest plot with subgroup rows, and a funnel plot</span></a></li><li><a href="#notes"><span class="docs-label">Notes</span></a></li><li><a href="#source-of-the-idea"><span class="docs-label">Source of the idea</span></a></li><li><a href="#licence-and-credit"><span class="docs-label">Licence and credit</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="datasets.html">Datasets</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="help.html">Help</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="faq.html">FAQ</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="features.html">Features</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="compared-with-r.html">Compared with R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="match-r.html">How closely we match R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="three-way.html">R, Python and Julia compared</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="verification.html">Verification</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="limitations.html">Limitations</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="news.html">News</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="updates.html">Updates</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="credits-and-links.html">Credits and links</a></div></li>
+  </ul>
+</nav>
+  </div>
+</aside>
+<div class="docs-main">
+  <header class="docs-navbar">
+    <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="recipes.html" aria-current="page">Frequently needed recipes</a></li></ol></nav>
+    <div class="docs-right">
+      <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
+      <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
+        <p class="docs-settings-title">Settings</p>
+        <label for="docs-theme-select">Theme</label>
+        <select id="docs-theme-select">
+          <option value="auto">Automatic (follow the system)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="docs-settings-note">Generated on 2026-12-02 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="content">
+<p class="notice">Preview built 2026-12-02, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
+<h1>Frequently needed recipes</h1><p class="check-badge">Checked against R metafor 5.3-4: 115 values, largest difference 3.2e-11 (tolerance 1.0e-6). <a href="r-check/recipes.html">Details</a></p><h2 id="description">Description</h2>
+<p>The recipes build on each other: recipe 1 creates the data used by recipes 2 to 10, and the names of the fitted models &#40;<code>res</code>, <code>mr</code>, <code>by_alloc</code>&#41; are reused later.</p>
+<p>The data are three sets from the metadat collection: the 13 BCG vaccine trials &#40;<code>dat.bcg</code>, counts of tuberculosis cases&#41;, nine studies of specialist stroke care &#40;<code>dat.normand1999</code>, means and standard deviations of the length of hospital stay&#41; and 100 effect sizes from 17 studies on the association between recidivism and mental health &#40;<code>dat.assink2016</code>&#41;.</p>
+<h2 id="setup">Setup</h2>
+<pre class="code"><code class="language-julia"># Fifteen short recipes for common meta-analysis tasks, each a few lines
+using Metafor, Metadat, DataFrames
+using Metafor: forest_trace, funnel_trace, addpoly_rma, render_trace
+
+bcg &#61; DataFrame&#40;Metadat.dat_bcg&#40;&#41;&#41;   # 13 BCG vaccine trials</code></pre>
+<h2 id="1-compute-effect-sizes-from-2x2-counts">1. Compute effect sizes from 2x2 counts</h2>
+<p>Each trial reports how many people fell ill in the vaccinated and in the control group. <code>escalc</code> turns the four counts into a log risk ratio <code>yi</code> and its sampling variance <code>vi</code>. In Julia the two new columns are added to the DataFrame.</p>
+<pre class="code"><code class="language-julia"># 1. Effect sizes from 2x2 counts: log risk ratios &#40;columns are given by name&#41;, added to the DataFrame
+es &#61; escalc&#40;&quot;RR&quot;; ai &#61; :tpos, bi &#61; :tneg, ci &#61; :cpos, di &#61; :cneg, data &#61; bcg&#41;
+dat &#61; transform&#40;bcg, &#91;:author, :year&#93; &#61;&gt; ByRow&#40;&#40;a, y&#41; -&gt; &quot;&#36;a &#36;y&quot;&#41; &#61;&gt; :label&#41;
+dat.yi, dat.vi &#61; es.yi, es.vi</code></pre>
+<p>Result &#40;log risk ratios&#41;:</p>
+<table class="ref"><tr><th align="right">Recipe 1: log risk ratios</th><th align="right">Julia</th></tr><tr><td align="right">yi, Aronson 1948</td><td align="right">-0.889311</td></tr><tr><td align="right">vi, Aronson 1948</td><td align="right">0.325585</td></tr><tr><td align="right">yi, Ferguson &amp; Simes 1949</td><td align="right">-1.58539</td></tr><tr><td align="right">vi, Ferguson &amp; Simes 1949</td><td align="right">0.194581</td></tr><tr><td align="right">yi, Comstock et al 1976</td><td align="right">-0.0173139</td></tr><tr><td align="right">vi, Comstock et al 1976</td><td align="right">0.0714047</td></tr></table>
+<h2 id="2-pool-the-studies-and-report-a-risk-ratio">2. Pool the studies and report a risk ratio</h2>
+<p>The model is fitted on the log scale, where the sampling distribution is close to normal, and the result is moved back to the risk ratio scale for reporting. Here the pooled risk ratio is 0.49 &#40;95&#37; CI 0.34 to 0.70&#41;: on average the vaccine about halves the risk.</p>
+<pre class="code"><code class="language-julia"># 2. Pool with a random-effects model and report the result as a risk ratio
+res &#61; rma&#40;dat.yi, dat.vi; slab &#61; dat.label&#41;
+pred &#61; predict&#40;res; transf &#61; exp, digits &#61; 3&#41;
+display&#40;pred&#41;</code></pre>
+<h4>Output</h4>
+<p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>
+<pre class="code"><code># res
+
+Random-Effects Model &#40;k &#61; 13; tau^2 estimator: REML&#41;
+
+tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.3132 &#40;SE &#61; 0.1664&#41;
+tau &#40;square root of estimated tau^2 value&#41;:      0.5597
+I^2 &#40;total heterogeneity / total variability&#41;:   92.22&#37;
+H^2 &#40;total variability / sampling variability&#41;:  12.86
+
+Test for Heterogeneity:
+Q&#40;df &#61; 12&#41; &#61; 152.2330, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7145  0.1798  -3.9744  &lt;.0001  -1.0669  -0.3622  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# pred
+
+  pred ci.lb ci.ub pi.lb pi.ub 
+ 0.489 0.344 0.696 0.155 1.549</code></pre>
+<h2 id="3-give-a-prediction-interval">3. Give a prediction interval</h2>
+<p>The confidence interval describes the average effect. The prediction interval describes where the true effect of one new, comparable trial may lie, and it is much wider when the trials disagree. Here it runs from 0.15 to 1.55, so a new trial with no benefit at all would not be surprising. <code>predict</code> returns both intervals in one call.</p>
+<pre class="code"><code class="language-julia"># 3. Prediction interval: where the true effect of a new study is expected to fall
+println&#40;pred.pi_lb, &quot; &quot;, pred.pi_ub&#41;</code></pre>
+<h4>Output</h4>
+<p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>
+<pre class="code"><code>&#91;0.1546342934988252&#93; &#91;1.5490280192502832&#93;</code></pre>
+<h2 id="4-report-heterogeneity-with-confidence-intervals">4. Report heterogeneity with confidence intervals</h2>
+<p>A point estimate of <code>tau^2</code> or <code>I^2</code> from 13 trials is imprecise, and the interval says how imprecise. <code>confint</code> gives Q-profile intervals: <code>I^2</code> is 92&#37; with a 95&#37; CI from 82&#37; to 98&#37;.</p>
+<pre class="code"><code class="language-julia"># 4. Confidence intervals for tau^2, tau, I^2 and H^2, as a DataFrame
+het &#61; confint&#40;res&#41;
+het_tab &#61; DataFrame&#40;quantity &#61; &#91;&quot;tau2&quot;, &quot;tau&quot;, &quot;I2&quot;, &quot;H2&quot;&#93;, estimate &#61; het.random&#91;:, 1&#93;,
+                    ci_lb &#61; het.random&#91;:, 2&#93;, ci_ub &#61; het.random&#91;:, 3&#93;&#41;
+println&#40;het_tab&#41;</code></pre>
+<h4>Output</h4>
+<p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>
+<pre class="code"><code># het
+
+       estimate   ci.lb   ci.ub 
+tau^2    0.3132  0.1197  1.1115 
+tau      0.5597  0.3460  1.0543 
+I^2&#40;&#37;&#41;  92.2214 81.9177 97.6781 
+H^2     12.8558  5.5303 43.0680 
+
+4×4 DataFrame
+ Row │ quantity  estimate   ci_lb      ci_ub
+     │ String    Float64    Float64    Float64
+─────┼──────────────────────────────────────────
+   1 │ tau2       0.313243   0.119695   1.11149
+   2 │ tau        0.559681   0.34597    1.05427
+   3 │ I2        92.2214    81.9177    97.6781
+   4 │ H2        12.8558     5.53028   43.068</code></pre>
+<h2 id="5-pool-odds-ratios-instead-of-risk-ratios">5. Pool odds ratios instead of risk ratios</h2>
+<p>Only the <code>measure</code> changes. The other measures for 2x2 tables work the same way &#40;<code>&quot;RD&quot;</code> for risk differences, <code>&quot;AS&quot;</code> for the arcsine difference, <code>&quot;PETO&quot;</code> for Peto&#39;s odds ratio&#41;.</p>
+<pre class="code"><code class="language-julia"># 5. Pool odds ratios instead: change the measure, keep everything else
+es_or &#61; escalc&#40;&quot;OR&quot;; ai &#61; :tpos, bi &#61; :tneg, ci &#61; :cpos, di &#61; :cneg, data &#61; bcg&#41;
+res_or &#61; rma&#40;es_or.yi, es_or.vi&#41;
+display&#40;predict&#40;res_or; transf &#61; exp, digits &#61; 3&#41;&#41;</code></pre>
+<h4>Output</h4>
+<p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>
+<pre class="code"><code># res_or
+
+Random-Effects Model &#40;k &#61; 13; tau^2 estimator: REML&#41;
+
+tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.3378 &#40;SE &#61; 0.1784&#41;
+tau &#40;square root of estimated tau^2 value&#41;:      0.5812
+I^2 &#40;total heterogeneity / total variability&#41;:   92.07&#37;
+H^2 &#40;total variability / sampling variability&#41;:  12.61
+
+Test for Heterogeneity:
+Q&#40;df &#61; 12&#41; &#61; 163.1649, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7452  0.1860  -4.0057  &lt;.0001  -1.1098  -0.3806  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</code></pre>
+<h2 id="6-test-moderators-and-predict-at-chosen-values">6. Test moderators and predict at chosen values</h2>
+<p>Moderators go into <code>mods</code> as a formula. The omnibus test of the two slopes is requested with <code>btt</code>. <code>predict</code> with <code>newmods</code> gives the expected effect at chosen values: one row per scenario, one column per moderator, in the order of the formula. At latitude 20 the predicted risk ratio is 0.71, at latitude 40 it is 0.40.</p>
+<pre class="code"><code class="language-julia"># 6. Test moderators and predict at chosen values &#40;latitude 20 and 40 degrees, year 1970&#41;
+mr &#61; rma&#40;dat.yi, dat.vi; mods &#61; &quot;~ ablat &#43; year&quot;, data &#61; dat&#41;
+display&#40;anova&#40;mr; btt &#61; &#91;2, 3&#93;&#41;&#41;
+pred_mr &#61; predict&#40;mr; newmods &#61; &#91;20 1970; 40 1970&#93;, transf &#61; exp&#41;
+display&#40;pred_mr&#41;</code></pre>
+<h4>Output</h4>
+<p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>
+<pre class="code"><code># mr
+
+Mixed-Effects Model &#40;k &#61; 13; tau^2 estimator: REML&#41;
+
+tau^2 &#40;estimated amount of residual heterogeneity&#41;:     0.1108 &#40;SE &#61; 0.0845&#41;
+tau &#40;square root of estimated tau^2 value&#41;:             0.3328
+I^2 &#40;residual heterogeneity / unaccounted variability&#41;: 71.98&#37;
+H^2 &#40;unaccounted variability / sampling variability&#41;:   3.57
+R^2 &#40;amount of heterogeneity accounted for&#41;:            64.63&#37;
+
+Test for Residual Heterogeneity:
+QE&#40;df &#61; 10&#41; &#61; 28.3251, p-val &#61; 0.0016
+
+Test of Moderators &#40;coefficients 2:3&#41;:
+QM&#40;df &#61; 2&#41; &#61; 12.2043, p-val &#61; 0.0022
+
+Model Results:
+
+         estimate       se     zval    pval     ci.lb    ci.ub     
+intrcpt   -3.5455  29.0959  -0.1219  0.9030  -60.5724  53.4814     
+ablat     -0.0280   0.0102  -2.7371  0.0062   -0.0481  -0.0080  ** 
+year       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# pred_mr
+
+    pred  ci.lb  ci.ub  pi.lb  pi.ub 
+1 0.7062 0.5149 0.9686 0.3421 1.4579 
+2 0.4033 0.2956 0.5502 0.1958 0.8306</code></pre>
+<h2 id="7-estimate-subgroups-and-test-whether-they-differ">7. Estimate subgroups and test whether they differ</h2>
+<p>Two questions are answered separately. Fitting the model within each subgroup gives one estimate &#40;and one <code>tau^2</code>&#41; per subgroup. Using the grouping variable as a moderator gives a test of whether the subgroup means differ, with one common <code>tau^2</code>. Here the test gives QM &#61; 1.77 on 2 degrees of freedom &#40;p &#61; 0.41&#41;: no clear evidence that the allocation method matters.</p>
+<pre class="code"><code class="language-julia"># 7. Subgroups: one estimate per allocation method &#40;groupby and combine&#41;, and a test of whether they differ
+by_alloc &#61; Dict&#40;key.alloc &#61;&gt; rma&#40;g.yi, g.vi&#41; for &#40;key, g&#41; in pairs&#40;groupby&#40;dat, :alloc&#41;&#41;&#41;
+sub_tab &#61; combine&#40;groupby&#40;dat, :alloc&#41;&#41; do g
+    m &#61; rma&#40;g.yi, g.vi&#41;
+    &#40;k &#61; m.k, estimate &#61; m.beta&#91;1&#93;, se &#61; m.se&#91;1&#93;, tau2 &#61; m.tau2&#41;
+end
+println&#40;sub_tab&#41;
+sub &#61; rma&#40;dat.yi, dat.vi; mods &#61; &quot;~ alloc&quot;, data &#61; dat&#41;
+println&#40;sub.QM, &quot; &quot;, sub.QMp&#41;</code></pre>
+<h4>Output</h4>
+<p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>
+<pre class="code"><code>3×5 DataFrame
+ Row │ alloc       k      estimate   se        tau2
+     │ String      Int64  Float64    Float64   Float64
+─────┼──────────────────────────────────────────────────
+   1 │ random          7  -0.970964  0.275956  0.392527
+   2 │ alternate       2  -0.540793  0.281602  0.132577
+   3 │ systematic      4  -0.424207  0.359745  0.400346
+
+# sub
+
+Mixed-Effects Model &#40;k &#61; 13; tau^2 estimator: REML&#41;
+
+tau^2 &#40;estimated amount of residual heterogeneity&#41;:     0.3615 &#40;SE &#61; 0.2111&#41;
+tau &#40;square root of estimated tau^2 value&#41;:             0.6013
+I^2 &#40;residual heterogeneity / unaccounted variability&#41;: 88.77&#37;
+H^2 &#40;unaccounted variability / sampling variability&#41;:   8.91
+R^2 &#40;amount of heterogeneity accounted for&#41;:            0.00&#37;
+
+Test for Residual Heterogeneity:
+QE&#40;df &#61; 10&#41; &#61; 132.3676, p-val &lt; .0001
+
+Test of Moderators &#40;coefficients 2:3&#41;:
+QM&#40;df &#61; 2&#41; &#61; 1.7675, p-val &#61; 0.4132
+
+Model Results:
+
+                 estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt           -0.5180  0.4412  -1.1740  0.2404  -1.3827  0.3468    
+allocrandom       -0.4478  0.5158  -0.8682  0.3853  -1.4588  0.5632    
+allocsystematic    0.0890  0.5600   0.1590  0.8737  -1.0086  1.1867    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1.7675130417729947 0.41322769394331005</code></pre>
+<h2 id="8-compare-two-nested-models">8. Compare two nested models</h2>
+<p>A likelihood ratio test of fixed effects needs both models fitted by maximum likelihood &#40;<code>method &#61; &quot;ML&quot;</code>&#41;, because REML likelihoods of models with different moderators are not comparable. Adding latitude improves the fit clearly &#40;statistic 9.96, p &#61; 0.0016&#41;.</p>
+<pre class="code"><code class="language-julia"># 8. Compare two nested models with a likelihood ratio test &#40;both fitted by maximum likelihood&#41;
+full &#61; rma&#40;dat.yi, dat.vi; mods &#61; &quot;~ ablat&quot;, data &#61; dat, method &#61; &quot;ML&quot;&#41;
+reduced &#61; rma&#40;dat.yi, dat.vi; method &#61; &quot;ML&quot;&#41;
+lrt &#61; anova&#40;full, reduced&#41;
+display&#40;lrt&#41;</code></pre>
+<h4>Output</h4>
+<p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>
+<pre class="code"><code># full
+
+Mixed-Effects Model &#40;k &#61; 13; tau^2 estimator: ML&#41;
+
+tau^2 &#40;estimated amount of residual heterogeneity&#41;:     0.0344 &#40;SE &#61; 0.0280&#41;
+tau &#40;square root of estimated tau^2 value&#41;:             0.1854
+I^2 &#40;residual heterogeneity / unaccounted variability&#41;: 49.33&#37;
+H^2 &#40;unaccounted variability / sampling variability&#41;:   1.97
+R^2 &#40;amount of heterogeneity accounted for&#41;:            87.73&#37;
+
+Test for Residual Heterogeneity:
+QE&#40;df &#61; 11&#41; &#61; 30.7331, p-val &#61; 0.0012
+
+Test of Moderators &#40;coefficient 2&#41;:
+QM&#40;df &#61; 1&#41; &#61; 28.9115, p-val &lt; .0001
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt    0.2821  0.1872   1.5070  0.1318  -0.0848   0.6490      
+ablat     -0.0295  0.0055  -5.3769  &lt;.0001  -0.0403  -0.0188  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# reduced
+
+Random-Effects Model &#40;k &#61; 13; tau^2 estimator: ML&#41;
+
+tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.2800 &#40;SE &#61; 0.1443&#41;
+tau &#40;square root of estimated tau^2 value&#41;:      0.5292
+I^2 &#40;total heterogeneity / total variability&#41;:   91.38&#37;
+H^2 &#40;total variability / sampling variability&#41;:  11.60
+
+Test for Heterogeneity:
+Q&#40;df &#61; 12&#41; &#61; 152.2330, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7112  0.1719  -4.1374  &lt;.0001  -1.0481  -0.3743  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# lrt
+
+        df     AIC     BIC    AICc   logLik    LRT   pval       QE  tau^2 
+Full     3 21.3713 23.0662 24.0380  -7.6857                30.7331 0.0344 
+Reduced  2 29.3302 30.4601 30.5302 -12.6651 9.9588 0.0016 152.2330 0.2800 
+             R^2 
+Full             
+Reduced 87.7302&#37;</code></pre>
+<h2 id="9-leave-one-study-out-at-a-time">9. Leave one study out at a time</h2>
+<p>The model is refitted 13 times, each time without one trial. If one row stands apart, the result depends on a single study. Here the pooled log risk ratio stays between -0.79 and -0.63, so no single trial drives the conclusion.</p>
+<pre class="code"><code class="language-julia"># 9. Leave one study out at a time, collected in a DataFrame
+l1o &#61; leave1out&#40;res&#41;
+l1o_tab &#61; DataFrame&#40;left_out &#61; dat.label, estimate &#61; l1o.estimate, se &#61; l1o.se, tau2 &#61; l1o.tau2, I2 &#61; l1o.I2&#41;
+println&#40;l1o_tab&#41;</code></pre>
+<h4>Output</h4>
+<p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>
+<pre class="code"><code># l1o
+
+                           estimate     se    zval   pval   ci.lb   ci.ub 
+-Aronson 1948               -0.7071 0.1900 -3.7223 0.0002 -1.0794 -0.3348 
+-Ferguson &amp; Simes 1949      -0.6540 0.1807 -3.6195 0.0003 -1.0082 -0.2999 
+-Rosenthal et al 1960       -0.6856 0.1857 -3.6916 0.0002 -1.0495 -0.3216 
+-Hart &amp; Sutherland 1977     -0.6284 0.1766 -3.5580 0.0004 -0.9746 -0.2822 
+-Frimodt-Moller et al 1973  -0.7642 0.1918 -3.9845 0.0001 -1.1401 -0.3883 
+-Stein &amp; Aronson 1953       -0.7109 0.2003 -3.5499 0.0004 -1.1034 -0.3184 
+-Vandiviere et al 1973      -0.6552 0.1805 -3.6307 0.0003 -1.0090 -0.3015 
+-TPT Madras 1980            -0.7948 0.1799 -4.4184 0.0000 -1.1473 -0.4422 
+-Coetzee &amp; Berjak 1968      -0.7412 0.1967 -3.7686 0.0002 -1.1267 -0.3557 
+-Rosenthal et al 1961       -0.6530 0.1843 -3.5439 0.0004 -1.0142 -0.2919 
+-Comstock et al 1974        -0.7579 0.1958 -3.8708 0.0001 -1.1416 -0.3741 
+-Comstock &amp; Webster 1969    -0.7598 0.1821 -4.1727 0.0000 -1.1167 -0.4029 
+-Comstock et al 1976        -0.7775 0.1855 -4.1908 0.0000 -1.1412 -0.4139 
+                                  Q     Qp   tau2      I2      H2 
+-Aronson 1948              151.5826 0.0000 0.3362 93.2259 14.7622 
+-Ferguson &amp; Simes 1949     145.3176 0.0000 0.2926 92.2540 12.9098 
+-Rosenthal et al 1960      150.1970 0.0000 0.3207 92.9354 14.1551 
+-Hart &amp; Sutherland 1977     96.5626 0.0000 0.2628 90.4125 10.4302 
+-Frimodt-Moller et al 1973 151.3200 0.0000 0.3278 92.7634 13.8187 
+-Stein &amp; Aronson 1953      128.1867 0.0000 0.3596 90.9118 11.0033 
+-Vandiviere et al 1973     145.8296 0.0000 0.2930 92.2777 12.9495 
+-TPT Madras 1980            67.9858 0.0000 0.2732 87.0314  7.7109 
+-Coetzee &amp; Berjak 1968     152.2051 0.0000 0.3495 93.2133 14.7346 
+-Rosenthal et al 1961      139.8271 0.0000 0.2987 92.2322 12.8737 
+-Comstock et al 1974       151.4655 0.0000 0.3405 91.8110 12.2114 
+-Comstock &amp; Webster 1969   150.7868 0.0000 0.3082 92.6782 13.6579 
+-Comstock et al 1976       149.7884 0.0000 0.3037 92.3444 13.0623 
+
+13×5 DataFrame
+ Row │ left_out                   estimate   se        tau2      I2
+     │ String                     Float64    Float64   Float64   Float64
+─────┼───────────────────────────────────────────────────────────────────
+   1 │ Aronson 1948               -0.707084  0.189961  0.336157  93.2259
+   2 │ Ferguson &amp; Simes 1949      -0.654031  0.180695  0.292583  92.254
+   3 │ Rosenthal et al 1960       -0.685554  0.185706  0.320738  92.9354
+   4 │ Hart &amp; Sutherland 1977     -0.628409  0.176619  0.262758  90.4125
+   5 │ Frimodt-Moller et al 1973  -0.76417   0.191788  0.327803  92.7634
+   6 │ Stein &amp; Aronson 1953       -0.710877  0.200254  0.359554  90.9118
+   7 │ Vandiviere et al 1973      -0.655248  0.180473  0.293026  92.2777
+   8 │ TPT Madras 1980            -0.794768  0.179878  0.273183  87.0314
+   9 │ Coetzee &amp; Berjak 1968      -0.741197  0.196675  0.349452  93.2133
+  10 │ Rosenthal et al 1961       -0.653033  0.184268  0.298725  92.2322
+  11 │ Comstock et al 1974        -0.757859  0.195787  0.340488  91.811
+  12 │ Comstock &amp; Webster 1969    -0.759812  0.182091  0.308162  92.6782
+  13 │ Comstock et al 1976        -0.777536  0.185536  0.303733  92.3444</code></pre>
+<h2 id="10-show-the-weight-of-each-study">10. Show the weight of each study</h2>
+<p>In a random-effects model the weights are <code>1 / &#40;vi &#43; tau^2&#41;</code>, scaled to sum to 100. With large heterogeneity they are far more equal than the trial sizes suggest: the largest weight here is 10.2&#37; and the smallest 3.8&#37;.</p>
+<pre class="code"><code class="language-julia"># 10. Weight of each study in percent
+w &#61; weights&#40;res&#41;
+println&#40;DataFrame&#40;trial &#61; dat.label, weight &#61; round.&#40;w; digits &#61; 1&#41;&#41;&#41;</code></pre>
+<h4>Output</h4>
+<p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>
+<pre class="code"><code>13×2 DataFrame
+ Row │ trial                      weight
+     │ String                     Float64
+─────┼────────────────────────────────────
+   1 │ Aronson 1948                   5.1
+   2 │ Ferguson &amp; Simes 1949          6.4
+   3 │ Rosenthal et al 1960           4.4
+   4 │ Hart &amp; Sutherland 1977         9.7
+   5 │ Frimodt-Moller et al 1973      8.9
+   6 │ Stein &amp; Aronson 1953          10.1
+   7 │ Vandiviere et al 1973          6.0
+   8 │ TPT Madras 1980               10.2
+   9 │ Coetzee &amp; Berjak 1968          8.7
+  10 │ Rosenthal et al 1961           8.4
+  11 │ Comstock et al 1974            9.9
+  12 │ Comstock &amp; Webster 1969        3.8
+  13 │ Comstock et al 1976            8.4</code></pre>
+<h2 id="11-compute-standardized-mean-differences">11. Compute standardized mean differences</h2>
+<p>For two-group studies that report means, standard deviations and sample sizes. <code>&quot;SMD&quot;</code> is the bias-corrected standardized mean difference &#40;Hedges&#39; g&#41;; <code>&quot;MD&quot;</code> gives the raw mean difference and <code>&quot;ROM&quot;</code> the log ratio of means. Both languages warn that some values are larger than 2 in absolute size, which is a prompt to check that standard deviations and not standard errors were entered. In this dataset the large values are real.</p>
+<pre class="code"><code class="language-julia"># 11. Standardized mean differences from means, standard deviations and group sizes
+normand &#61; DataFrame&#40;Metadat.dat_normand1999&#40;&#41;&#41;
+es_n &#61; escalc&#40;&quot;SMD&quot;; m1i &#61; :m1i, sd1i &#61; :sd1i, n1i &#61; :n1i, m2i &#61; :m2i, sd2i &#61; :sd2i, n2i &#61; :n2i, data &#61; normand&#41;
+res_n &#61; rma&#40;es_n.yi, es_n.vi&#41;</code></pre>
+<h4>Output</h4>
+<p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>
+<pre class="code"><code># res_n
+
+Random-Effects Model &#40;k &#61; 9; tau^2 estimator: REML&#41;
+
+tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.7908 &#40;SE &#61; 0.4281&#41;
+tau &#40;square root of estimated tau^2 value&#41;:      0.8893
+I^2 &#40;total heterogeneity / total variability&#41;:   95.49&#37;
+H^2 &#40;total variability / sampling variability&#41;:  22.20
+
+Test for Heterogeneity:
+Q&#40;df &#61; 8&#41; &#61; 123.7293, p-val &lt; .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb   ci.ub    
+ -0.5371  0.3087  -1.7401  0.0818  -1.1421  0.0679  . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</code></pre>
+<h2 id="12-combine-several-effect-sizes-from-the-same-study">12. Combine several effect sizes from the same study</h2>
+<p>When a study contributes several effect sizes from the same participants, a simple and transparent option is to combine them into one value per study, assuming a correlation among them &#40;0.6 here; try other values as a sensitivity analysis&#41;. The alternative that keeps all rows is a multilevel model &#40;<code>rma.mv</code> / <code>rma_mv</code>&#41;. <code>aggregate</code> works on an effect size object, so in Julia the data frame is first passed through <code>escalc</code> with <code>measure</code> <code>&quot;GEN&quot;</code> to mark the <code>yi</code> and <code>vi</code> columns.</p>
+<pre class="code"><code class="language-julia"># 12. Several effect sizes per study: combine them into one per study &#40;assumed correlation 0.6&#41;
+assink &#61; DataFrame&#40;Metadat.dat_assink2016&#40;&#41;&#41;
+es_a &#61; escalc&#40;&quot;GEN&quot;; yi &#61; :yi, vi &#61; :vi, data &#61; assink&#41;   # mark yi and vi as effect sizes and variances
+agg &#61; aggregate&#40;es_a; cluster &#61; assink.study, rho &#61; 0.6&#41;
+res_agg &#61; rma&#40;agg.yi, agg.vi&#41;
+println&#40;size&#40;assink, 1&#41;, &quot; &quot;, length&#40;agg.yi&#41;&#41;   # Metafor and DataFrames both export nrow, so size&#40;&#41; is used here</code></pre>
+<h4>Output</h4>
+<p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>
+<pre class="code"><code># res_agg
+
+Random-Effects Model &#40;k &#61; 17; tau^2 estimator: REML&#41;
+
+tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.0839 &#40;SE &#61; 0.0377&#41;
+tau &#40;square root of estimated tau^2 value&#41;:      0.2896
+I^2 &#40;total heterogeneity / total variability&#41;:   89.37&#37;
+H^2 &#40;total variability / sampling variability&#41;:  9.41
+
+Test for Heterogeneity:
+Q&#40;df &#61; 16&#41; &#61; 90.5385, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2845  0.0801  3.5500  0.0004  0.1274  0.4415  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+100 17</code></pre>
+<h2 id="13-reshape-between-one-row-per-study-and-one-row-per-group">13. Reshape between one row per study and one row per group</h2>
+<p>Arm-based models and network meta-analyses want one row per group; contrast-based analyses want one row per study. <code>to.long</code> &#40;<code>to_long</code>&#41; and <code>to.wide</code> &#40;<code>to_wide</code>&#41; move between the two layouts.</p>
+<pre class="code"><code class="language-julia"># 13. Reshape: one row per study to one row per group, and back
+long &#61; to_long&#40;&quot;RR&quot;; ai &#61; :tpos, bi &#61; :tneg, ci &#61; :cpos, di &#61; :cneg, data &#61; bcg&#41;
+asdf&#40;f&#41; &#61; DataFrame&#40;&#91;n &#61;&gt; &#40;hasproperty&#40;c, :levels&#41; ? c.levels&#91;c.codes&#93; : c&#41; for &#40;n, c&#41; in zip&#40;f.names, f.columns&#41;&#93;&#41;   # factor columns become their labels
+println&#40;first&#40;asdf&#40;long&#41;, 4&#41;&#41;
+wide &#61; to_wide&#40;long; study &#61; &quot;study&quot;, grp &#61; &quot;group&quot;, grpvars &#61; &#91;&quot;out1&quot;, &quot;out2&quot;&#93;&#41;
+println&#40;first&#40;asdf&#40;wide&#41;, 2&#41;&#41;</code></pre>
+<h4>Output</h4>
+<p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>
+<pre class="code"><code>4×13 DataFrame
+ Row │ trial     author            year      tpos      tneg      cpos      cneg      ablat     alloc    study   group   out1      out2
+     │ Float64?  String?           Float64?  Float64?  Float64?  Float64?  Float64?  Float64?  String?  String  String  Float64?  Float64?
+─────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │      1.0  Aronson             1948.0       4.0     119.0      11.0     128.0      44.0  random   1       1            4.0     119.0
+   2 │      1.0  Aronson             1948.0       4.0     119.0      11.0     128.0      44.0  random   1       2           11.0     128.0
+   3 │      2.0  Ferguson &amp; Simes    1949.0       6.0     300.0      29.0     274.0      55.0  random   2       1            6.0     300.0
+   4 │      2.0  Ferguson &amp; Simes    1949.0       6.0     300.0      29.0     274.0      55.0  random   2       2           29.0     274.0
+
+2×19 DataFrame
+ Row │ trial     author            year      tpos      tneg      cpos      cneg      ablat     alloc    study   group.1  out1.1    out2.1    group.2  out1.2    out2.2    id     comp     design
+     │ Float64?  String?           Float64?  Float64?  Float64?  Float64?  Float64?  Float64?  String?  String  String   Float64?  Float64?  String   Float64?  Float64?  Int64  String?  String?
+─────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │      1.0  Aronson             1948.0       4.0     119.0      11.0     128.0      44.0  random   1       1             4.0     119.0  2            11.0     128.0      1  1-2      1-2
+   2 │      2.0  Ferguson &amp; Simes    1949.0       6.0     300.0      29.0     274.0      55.0  random   2       1             6.0     300.0  2            29.0     274.0      2  1-2      1-2</code></pre>
+<h2 id="14-export-a-table-of-results">14. Export a table of results</h2>
+<p>Collect what you want to report in a data frame and write it with the usual tool of the language: <code>write.csv</code> or a delimited-file writer. The file can then go into a manuscript table or a supplementary file.</p>
+<pre class="code"><code class="language-julia"># 14. Export a table of results to a CSV file &#40;DelimitedFiles is a standard library; CSV.jl works as well&#41;
+using DelimitedFiles
+tab &#61; DataFrame&#40;term &#61; &#91;&quot;intercept&quot;, &quot;ablat&quot;, &quot;year&quot;&#93;, estimate &#61; mr.beta, se &#61; mr.se, zval &#61; mr.zval,
+                pval &#61; mr.pval, ci_lb &#61; mr.ci_lb, ci_ub &#61; mr.ci_ub&#41;
+writedlm&#40;&quot;results_table_Julia.csv&quot;, vcat&#40;permutedims&#40;names&#40;tab&#41;&#41;, Matrix&#40;tab&#41;&#41;, &#39;,&#39;&#41;</code></pre>
+<p>Result &#40;numbers read back from the CSV file&#41;:</p>
+<table class="ref"><tr><th align="right">Recipe 14: numbers read back from the CSV file</th><th align="right">Julia</th></tr><tr><td align="right">estimate, intercept</td><td align="right">-3.54551</td></tr><tr><td align="right">standard error, intercept</td><td align="right">29.0959</td></tr><tr><td align="right">p value, intercept</td><td align="right">0.903013</td></tr><tr><td align="right">estimate, ablat</td><td align="right">-0.0280113</td></tr><tr><td align="right">standard error, ablat</td><td align="right">0.010234</td></tr><tr><td align="right">p value, ablat</td><td align="right">0.00619893</td></tr><tr><td align="right">estimate, year</td><td align="right">0.00190756</td></tr><tr><td align="right">standard error, year</td><td align="right">0.0146838</td></tr><tr><td align="right">p value, year</td><td align="right">0.896639</td></tr></table>
+<h2 id="15-draw-a-forest-plot-with-subgroup-rows-and-a-funnel-plot">15. Draw a forest plot with subgroup rows, and a funnel plot</h2>
+<p><code>addpoly</code> adds a summary polygon for any fitted model in a row of your choice, so the subgroup estimates from recipe 7 can sit under the overall estimate. <code>ylim</code> leaves room for the extra rows. The funnel plot puts the effect size against its standard error; with 13 heterogeneous trials it should be read with care.</p>
+<pre class="code"><code class="language-julia"># 15. Forest plot with one extra row per subgroup, and a funnel plot
+r &#61; forest_trace&#40;res; atransf &#61; exp, at &#61; log.&#40;&#91;0.05, 0.25, 1, 4&#93;&#41;, xlim &#61; &#91;-8, 6&#93;, ylim &#61; &#91;-4.5, 16&#93;,
+                 header &#61; &#91;&quot;Trial&quot;, &quot;Risk ratio &#91;95&#37; CI&#93;&quot;&#93;, mlab &#61; &quot;All trials &#40;random effects&#41;&quot;,
+                 xlab &#61; &quot;Risk ratio &#40;log scale&#41;&quot;, cex &#61; 0.85&#41;
+addpoly_rma&#40;by_alloc&#91;&quot;random&quot;&#93;; row &#61; -2.5, mlab &#61; &quot;Random allocation&quot;, cex &#61; 0.85, rec &#61; r.rec&#41;
+addpoly_rma&#40;by_alloc&#91;&quot;alternate&quot;&#93;; row &#61; -3.5, mlab &#61; &quot;Alternate allocation&quot;, cex &#61; 0.85, rec &#61; r.rec&#41;
+render_trace&#40;r.rec.calls; file &#61; &quot;forest_Julia.png&quot;, size &#61; &#40;900, 650&#41;&#41;
+f &#61; funnel_trace&#40;res; xlab &#61; &quot;Log risk ratio&quot;&#41;
+render_trace&#40;f.rec.calls; file &#61; &quot;funnel_Julia.png&quot;, size &#61; &#40;700, 600&#41;&#41;</code></pre>
+<p>Forest plot, drawn in Julia:</p>
+<p><img style="max-width: 100%; height: auto;" src="assets/mirror/recipes/forest_Julia.png" alt="Forest plot of the BCG trials with two subgroup rows, drawn in Julia" /></p>
+<p>Funnel plot, drawn in Julia:</p>
+<p><img style="max-width: 100%; height: auto;" src="assets/mirror/recipes/funnel_Julia.png" alt="Funnel plot of the BCG trials, drawn in Julia" /></p>
+<p>The plots are drawn with CairoMakie.</p>
+<h2 id="notes">Notes</h2>
+<ul>
+<li><p>Language idioms used above. Julia: <code>escalc</code> accepts column names as symbols &#40;<code>ai &#61; :tpos</code>&#41;, and the <code>yi</code> and <code>vi</code> vectors are added to the DataFrame.</p>
+<ul>
+<li><p>Julia: <code>DataFrame&#40;es&#41;</code> on the result of <code>escalc</code> raises an error &#40;the effect size object is not a Tables.jl table&#41;, so the recipes take <code>es.yi</code> and <code>es.vi</code>.</p>
+</li>
+<li><p>Julia: <code>Metafor</code> and <code>DataFrames</code> both export a function called <code>nrow</code>, so a bare <code>nrow&#40;df&#41;</code> is ambiguous when both are loaded. Use <code>size&#40;df, 1&#41;</code> or <code>DataFrames.nrow&#40;df&#41;</code>.</p>
+</li>
+<li><p>The values are the same.</p>
+</li>
+<li><p>Julia: <code>aggregate</code> needs an effect size object &#40;where the method belongs to the <code>escalc</code> class&#41;. A plain Julia DataFrame is rejected with an error.</p>
+</li>
+</ul>
+</li>
+<li><p>Not yet available: nothing needed for these recipes is missing from the Julia version.</p>
+</li>
+<li><p>The Julia figures need CairoMakie.</p>
+</li>
+</ul>
+<h2 id="source-of-the-idea">Source of the idea</h2>
+<p>Inspired by the tips and FAQ pages of the metafor project website &#40;https://www.metafor-project.org/doku.php/tips and https://www.metafor-project.org/doku.php/faq&#41;; see the original for the R version. The selection of recipes, the text, the code and the figures here are our own.</p>
+<h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>
+  </main>
+  <nav class="docs-footer" aria-label="Previous and next page"><a class="docs-prev" href="notes/effect-size-conversion.html" rel="prev"><span class="docs-dir">&laquo; Previous</span><span class="docs-pn-title">Recovering effect sizes from incomplete reports</span></a><a class="docs-next" href="datasets.html" rel="next"><span class="docs-dir">Next &raquo;</span><span class="docs-pn-title">Datasets</span></a></nav>
+  <footer class="site-footer"><p>Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Julia version). GPL-2.0-only.</p>
+<p>Metafor.jl (metafor for Julia), by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer, is translated from the R package <strong>metafor</strong> by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, pinned commit 0031b3e), licensed under GPL (>= 2). The code is derived from metafor, Copyright (C) Wolfgang Viechtbauer, and modified here (translated to Julia, 2026); see the provenance notes in the repository. Metafor.jl itself is licensed under <strong>GPL-2.0-only</strong>.</p><p class="docs-powered">Powered by a documentation generator written in Julia for this site and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></footer>
+</div>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var sb = doc.getElementById("docs-sidebar"), btn = doc.getElementById("docs-sidebar-button");
+  function closeSidebar() { sb.classList.remove("is-open"); doc.body.classList.remove("sidebar-open"); btn.setAttribute("aria-expanded", "false"); }
+  if (btn && sb) {
+    btn.addEventListener("click", function () {
+      var open = sb.classList.toggle("is-open"); doc.body.classList.toggle("sidebar-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
+    doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
+  }
+  // collapsible sections of the page tree
+  doc.querySelectorAll(".docs-chevron").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var li = b.closest("li"), open = li.classList.toggle("is-expanded");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  var act = sb && sb.querySelector("a[aria-current=page]");
+  if (act && act.scrollIntoView) { var sc = sb.querySelector(".docs-menu-scroll"); if (sc) sc.scrollTop = Math.max(0, act.offsetTop - sc.clientHeight / 3); }
+  // settings menu: theme choice
+  var gear = doc.getElementById("docs-settings-button"), panel = doc.getElementById("docs-settings");
+  if (gear && panel) {
+    gear.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden = !panel.hidden; gear.setAttribute("aria-expanded", panel.hidden ? "false" : "true"); });
+    doc.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); } });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); gear.focus(); } });
+  }
+  var sel = doc.getElementById("docs-theme-select");
+  if (sel) {
+    var cur = root.getAttribute("data-theme"); sel.value = cur === "light" || cur === "dark" ? cur : "auto";
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      if (v === "auto") { root.removeAttribute("data-theme"); try { localStorage.removeItem("mf-theme"); } catch (e) {} }
+      else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
+    });
+  }
+  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
+  if (q && res && menu) {
+    var base = q.getAttribute("data-root") || "";
+    function run() {
+      var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
+      if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
+      var words = s.split(/\s+/), hits = [];
+      for (var i = 0; i < pages.length; i++) {
+        var t = pages[i][1].toLowerCase(), ok = true;
+        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
+        if (ok) hits.push(pages[i]);
+      }
+      hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
+      res.textContent = "";
+      var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      var ul = doc.createElement("ul");
+      hits.slice(0, 60).forEach(function (p) {
+        var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
+        a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
+        a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);
+      });
+      res.appendChild(cnt); res.appendChild(ul); res.hidden = false; menu.hidden = true;
+    }
+    q.addEventListener("input", run);
+    q.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return; e.preventDefault();
+      var first = res.querySelector("a"); if (first) window.location.href = first.getAttribute("href");
+    });
+  }
+  // syntax colouring
+  var KW = {
+    julia: "function end if elseif else for while in return let do begin true false nothing missing const struct mutable module using import export try catch finally break continue where isa abstract type macro quote local global",
+    r: "function if else for while in return TRUE FALSE NULL NA Inf NaN library require repeat break next",
+    python: "def return if elif else for while in import from as True False None and or not with try except finally lambda class pass"
+  };
+  function langOf(pre) {
+    var c = pre.querySelector("code"), cls = (c ? c.className : "") + " " + pre.className;
+    if (/\bshell\b|language-(sh|bash)/.test(cls)) return null;
+    if (/language-julia/.test(cls)) return "julia";
+    if (/language-r\b|\br-code\b|\br-example\b/.test(cls)) return "r";
+    if (/language-python/.test(cls)) return "python";
+    if (pre.closest(".pane-jl")) return "julia";
+    if (pre.closest(".pane-r") || pre.closest("details.r-example")) return "r";
+    if (pre.closest(".pane-py")) return "python";
+    if (/\bsig\b/.test(pre.className) || pre.id === "julia-example" || pre.id === "julia-example-not-run") return "julia";
+    if (/\bcode\b/.test(pre.className)) return "julia";
+    return null;
+  }
+  function colour(text, lang) {
+    var kw = {}; KW[lang].split(" ").forEach(function (w) { kw[w] = 1; });
+    var out = "", i = 0, n = text.length, prev = "";
+    function span(c, s) { return '<span class="hl-' + c + '">' + esc2(s) + "</span>"; }
+    function esc2(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    while (i < n) {
+      var ch = text[i], rest = text.slice(i), m;
+      if ((i === 0 || text[i - 1] === "\n") && (m = /^(julia>|>>>|> )/.exec(rest)) && (lang === "julia" ? m[1] === "julia>" : m[1] !== "julia>")) { out += span("prompt", m[1]); i += m[1].length; prev = " "; continue; }
+      if (ch === "#") { var e = text.indexOf("\n", i); if (e === -1) e = n; out += span("comment", text.slice(i, e)); i = e; continue; }
+      if (ch === '"' || (ch === "'" && lang !== "julia")) {
+        var q3 = rest.slice(0, 3) === '\x22\x22\x22' ? '\x22\x22\x22' : ch, j = i + q3.length;
+        while (j < n && text.slice(j, j + q3.length) !== q3) { if (text[j] === "\x5c") j++; j++; }
+        j = Math.min(n, j + q3.length); out += span("string", text.slice(i, j)); i = j; prev = '"'; continue;
+      }
+      if (lang === "julia" && ch === "'" && (m = /^'(\\.|[^'\\\n])'/.exec(rest)) && !/[\w)\]]/.test(prev)) { out += span("string", m[0]); i += m[0].length; prev = "'"; continue; }
+      if (lang === "julia" && ch === ":" && /[\s(,=\[{]/.test(prev || " ") && (m = /^:[A-Za-z_][A-Za-z0-9_!]*/.exec(rest))) { out += span("symbol", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (lang === "julia" && ch === "@" && (m = /^@[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) { out += span("macro", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (/[0-9]/.test(ch) && !/[A-Za-z_0-9.]/.test(prev) && (m = /^(0x[0-9a-fA-F]+|[0-9][0-9_]*(\.[0-9]+)?([eE][-+]?[0-9]+)?)/.exec(rest))) { out += span("number", m[0]); i += m[0].length; prev = "0"; continue; }
+      if (/[A-Za-z_]/.test(ch) && (m = /^[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) {
+        if (kw[m[0]]) out += span("keyword", m[0]);
+        else if (text[i + m[0].length] === "(") out += span("call", m[0]);
+        else out += esc2(m[0]);
+        i += m[0].length; prev = "a"; continue;
+      }
+      out += esc2(ch); if (!/\s/.test(ch)) prev = ch; else prev = " "; i++;
+    }
+    return out;
+  }
+  doc.querySelectorAll("main pre").forEach(function (pre) {
+    var lang = langOf(pre); if (!lang) return;
+    var target = pre.querySelector("code") || pre;
+    if (target.children.length) return;
+    target.innerHTML = colour(target.textContent, lang);
+    pre.classList.add("hl", "hl-" + lang);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cumul · Metafor.jl</title>
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false})"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
+<link rel="stylesheet" type="text/css" href="../assets/documenter-like.css" />
+<script defer src="../assets/search-index.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="docs-backdrop" aria-hidden="true"></div>
+<aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
+  <div class="docs-sidebar-head">
+    <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
+    <p class="docs-version">early preview &middot; not registered</p>
+    <form class="docs-search" role="search" onsubmit="return false">
+      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+    </form>
+  </div>
+  <div class="docs-search-results" id="docs-search-results" hidden></div>
+  <div class="docs-menu-scroll">
+    <ul class="docs-menu docs-menu-home"><li><div class="docs-tocrow"><a class="tocitem" href="../index.html">Home</a></div></li></ul>
+    <nav class="nav" aria-label="Main">
+  <ul class="docs-menu">
+    <li><div class="docs-tocrow"><a class="tocitem" href="../getting-started.html">Getting started</a></div></li>
+        <li class="is-open has-children is-expanded"><div class="docs-tocrow"><a class="tocitem" href="../reference/index.html">Reference</a><button class="docs-chevron" type="button" aria-expanded="true" aria-label="Show or hide the pages under Reference"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../reference/index.html#effect-sizes-outcome-measures-data-prep"><span class="docs-label">Effect Sizes / Outcome Measures / Data Prep</span></a></li><li><a href="../reference/index.html#model-fitting"><span class="docs-label">Model Fitting</span></a></li><li><a href="../reference/index.html#plots-figures"><span class="docs-label">Plots / Figures</span></a></li><li><a href="../reference/index.html#publication-bias"><span class="docs-label">Publication Bias</span></a></li><li><a href="../reference/index.html#inference-methods"><span class="docs-label">Inference Methods</span></a></li><li><a href="../reference/index.html#model-diagnostics"><span class="docs-label">Model Diagnostics</span></a></li><li><a href="../reference/index.html#print-methods"><span class="docs-label">Print Methods</span></a></li><li><a href="../reference/index.html#extractor-functions"><span class="docs-label">Extractor Functions</span></a></li><li><a href="../reference/index.html#convenience-functions"><span class="docs-label">Convenience Functions</span></a></li><li><a href="../reference/index.html#other-methods"><span class="docs-label">Other Methods</span></a></li><li><a href="../reference/index.html#julia-side-types-and-helpers"><span class="docs-label">Julia-side types and helpers</span></a></li><li><a href="../reference/index.html#data-types"><span class="docs-label">Data types</span></a></li><li><a href="../reference/index.html#r-help-topics"><span class="docs-label">R help topics</span></a></li><li class="is-active is-extra"><a href="cumul.html" aria-current="page"><span class="docs-label">cumul</span></a><ul class="docs-pagetoc"><li><a href="#description"><span class="docs-label">Description</span></a></li><li><a href="#usage"><span class="docs-label">Usage</span></a></li><li><a href="#arguments"><span class="docs-label">Arguments</span></a></li><li><a href="#details"><span class="docs-label">Details</span></a></li><li><a href="#value"><span class="docs-label">Value</span></a></li><li><a href="#note"><span class="docs-label">Note</span></a></li><li><a href="#author"><span class="docs-label">Author</span></a></li><li><a href="#references"><span class="docs-label">References</span></a></li><li><a href="#see-also"><span class="docs-label">See also</span></a></li><li><a href="#examples"><span class="docs-label">Examples</span></a></li><li><a href="#notes-for-julia-users"><span class="docs-label">Notes for Julia users</span></a></li></ul></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../analyses/index.html">Analysis examples</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Analysis examples"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../analyses/p1-bcg-metaregression.html"><span class="docs-label">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</span></a></li><li><a href="../analyses/p2-ee-vs-re-smd.html"><span class="docs-label">Equal-effects or random-effects? Standardised mean differences in nine trials</span></a></li><li><a href="../analyses/p3-tau2-estimators.html"><span class="docs-label">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</span></a></li><li><a href="../analyses/p4-knha-prediction.html"><span class="docs-label">Knapp-Hartung adjustment and prediction intervals</span></a></li><li><a href="../analyses/binary.html"><span class="docs-label">Binary data: Mantel-Haenszel and Peto against inverse variance</span></a></li><li><a href="../analyses/multilevel.html"><span class="docs-label">Multilevel model: schools nested in districts</span></a></li><li><a href="../analyses/multilevel-vcalc.html"><span class="docs-label">Multilevel meta-analysis with a known sampling covariance matrix</span></a></li><li><a href="../analyses/multivariate.html"><span class="docs-label">Multivariate model with a given sampling covariance matrix</span></a></li><li><a href="../analyses/heterogeneity.html"><span class="docs-label">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</span></a></li><li><a href="../analyses/pubbias.html"><span class="docs-label">Is the pooled effect inflated by publication bias?</span></a></li><li><a href="../analyses/influence.html"><span class="docs-label">Outliers and influential studies: residuals, leave-one-out, Cook's distance and DFBETAS</span></a></li><li><a href="../analyses/yusuf1985.html"><span class="docs-label">Peto's method for sparse trials: beta blockers after a heart attack</span></a></li><li><a href="../analyses/raudenbush1985.html"><span class="docs-label">Teacher expectancy: random effects, a moderator, predictions and BLUPs</span></a></li><li><a href="../analyses/raudenbush2009.html"><span class="docs-label">Estimators of between-study variance, Knapp-Hartung and robust inference</span></a></li><li><a href="../analyses/miller1978.html"><span class="docs-label">Pooling proportions with the Freeman-Tukey double arcsine transformation</span></a></li><li><a href="../analyses/morris2008.html"><span class="docs-label">Standardized mean change in pre-post studies</span></a></li><li><a href="../analyses/normand1999.html"><span class="docs-label">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</span></a></li><li><a href="../analyses/berkey1995.html"><span class="docs-label">Random-effects meta-regression of the BCG vaccine trials</span></a></li><li><a href="../analyses/dersimonian2007.html"><span class="docs-label">Comparing estimators of the between-study variance</span></a></li><li><a href="../analyses/gleser2009.html"><span class="docs-label">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</span></a></li><li><a href="../analyses/rothman2008.html"><span class="docs-label">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</span></a></li><li><a href="../analyses/viechtbauer2005.html"><span class="docs-label">Eight estimators of the between-study variance in the random-effects model</span></a></li><li><a href="../analyses/viechtbauer2007a.html"><span class="docs-label">Confidence intervals for the between-study variance</span></a></li><li><a href="../analyses/viechtbauer2007b.html"><span class="docs-label">Random-effects models and moderators: St. John's wort for depression</span></a></li><li><a href="../analyses/stijnen2010.html"><span class="docs-label">Sparse event data: exact likelihoods in place of the normal approximation</span></a></li><li><a href="../analyses/vanhouwelingen1993.html"><span class="docs-label">Odds ratios from 2x2 tables: the exact conditional likelihood</span></a></li><li><a href="../analyses/vanhouwelingen2002.html"><span class="docs-label">From one effect size per trial to a bivariate model of the two arms</span></a></li><li><a href="../analyses/henmi2010.html"><span class="docs-label">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</span></a></li><li><a href="../analyses/konstantopoulos2011.html"><span class="docs-label">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</span></a></li><li><a href="../analyses/lipsey2001.html"><span class="docs-label">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</span></a></li><li><a href="../analyses/cumulative-lau1992.html"><span class="docs-label">Cumulative meta-analysis over time</span></a></li><li><a href="../analyses/cluster-robust.html"><span class="docs-label">Cluster-robust inference for dependent effect sizes</span></a></li><li><a href="../analyses/funnel-asymmetry-magnesium.html"><span class="docs-label">Funnel asymmetry tests and their options: the magnesium trials</span></a></li><li><a href="../analyses/network-senn2013.html"><span class="docs-label">Network meta-analysis from contrasts: glucose-lowering drugs</span></a></li><li><a href="../analyses/matreg-craft2003.html"><span class="docs-label">Regression from pooled correlation matrices</span></a></li><li><a href="../analyses/proportions-glmm.html"><span class="docs-label">Pooling single proportions: transformations against a binomial model</span></a></li><li><a href="../analyses/network-hasselblad1998.html"><span class="docs-label">Network meta-analysis from arm-level counts: smoking cessation</span></a></li><li><a href="../analyses/kalaian1996.html"><span class="docs-label">Two outcomes per study with missing outcomes: coaching for the SAT</span></a></li><li><a href="../analyses/ishak2007.html"><span class="docs-label">Repeated measurements over time: autoregressive structures</span></a></li><li><a href="../analyses/phylogenetic-lim2014.html"><span class="docs-label">Phylogenetic meta-analysis: a known correlation matrix among species</span></a></li><li><a href="../analyses/spatial-maire2019.html"><span class="docs-label">Spatially correlated effects: distance-based structures</span></a></li><li><a href="../analyses/rare-events-nissen2007.html"><span class="docs-label">Rare events: Mantel-Haenszel, Peto and exact models compared</span></a></li><li><a href="../analyses/crede2010.html"><span class="docs-label">Crede et al. (2010): class attendance and grades</span></a></li><li><a href="../analyses/selection-models.html"><span class="docs-label">Selection models: step functions and smooth weight functions</span></a></li><li><a href="../analyses/location-scale.html"><span class="docs-label">Location-scale models: predictors of heterogeneity</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../plots.html">Plots</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Plots"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../plots/forest.html"><span class="docs-label">Forest plot</span></a></li><li><a href="../plots/funnel.html"><span class="docs-label">Funnel plot</span></a></li><li><a href="../plots/radial.html"><span class="docs-label">Radial (Galbraith) plot</span></a></li><li><a href="../plots/labbe.html"><span class="docs-label">L'Abbe plot</span></a></li><li><a href="../plots/baujat.html"><span class="docs-label">Baujat plot</span></a></li><li><a href="../plots/qqnorm.html"><span class="docs-label">Normal quantile-quantile plot</span></a></li><li><a href="../plots/regplot.html"><span class="docs-label">Meta-regression plot</span></a></li><li><a href="../plots/cumul.html"><span class="docs-label">Cumulative meta-analysis plots</span></a></li><li><a href="../plots/influence.html"><span class="docs-label">Influence diagnostics plot</span></a></li><li><a href="../plots/profile.html"><span class="docs-label">Profile likelihood plot</span></a></li><li><a href="../plots/gosh.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/plotrma.html"><span class="docs-label">Default plot of a fitted model</span></a></li><li><a href="../plots/forest-het.html"><span class="docs-label">Forest plot with counts and heterogeneity</span></a></li><li><a href="../plots/forest-subgroups.html"><span class="docs-label">Forest plot by subgroup</span></a></li><li><a href="../plots/forest-multici.html"><span class="docs-label">Forest plot with two interval levels</span></a></li><li><a href="../plots/forest-textpos.html"><span class="docs-label">Forest plot with a moved text column</span></a></li><li><a href="../plots/forest-superscript.html"><span class="docs-label">Forest plot with superscript labels</span></a></li><li><a href="../plots/forest-grouped.html"><span class="docs-label">Forest plot of many estimates per study</span></a></li><li><a href="../plots/orchard.html"><span class="docs-label">Orchard-style forest plot</span></a></li><li><a href="../plots/caterpillar.html"><span class="docs-label">Caterpillar plot</span></a></li><li><a href="../plots/exact-ci.html"><span class="docs-label">Wald and exact confidence intervals</span></a></li><li><a href="../plots/aggregated.html"><span class="docs-label">Forest plot of aggregated estimates</span></a></li><li><a href="../plots/missing.html"><span class="docs-label">Forest plot that keeps missing data</span></a></li><li><a href="../plots/labbe-plot.html"><span class="docs-label">The L'Abbe plot for binary outcomes</span></a></li><li><a href="../plots/forest-plot-revman.html"><span class="docs-label">Forest plot in a RevMan-like layout</span></a></li><li><a href="../plots/funnel-plot-with-limit-estimate.html"><span class="docs-label">Funnel plot with a limit estimate</span></a></li><li><a href="../plots/contour-enhanced-funnel-plot-2.html"><span class="docs-label">Contour-enhanced funnel plot with precision on the vertical axis</span></a></li><li><a href="../plots/forest-plot-bmj.html"><span class="docs-label">Forest plot in the style of a journal figure</span></a></li><li><a href="../plots/forest-plot-orchard-style.html"><span class="docs-label">Forest plot in orchard style</span></a></li><li><a href="../plots/gosh-plot.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/permutation-distribution.html"><span class="docs-label">Plot of a permutation distribution</span></a></li><li><a href="../plots/profile-likelihood-multilevel.html"><span class="docs-label">Profile likelihood plots for multilevel models</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../function-map.html">Function map</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../tips.html">Tips</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../notes/index.html">Tips and notes</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Tips and notes"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../notes/assembling-data-or.html"><span class="docs-label">Assembling data for a meta-analysis of odds ratios</span></a></li><li><a href="../notes/assembling-data-smd.html"><span class="docs-label">Assembling data for a meta-analysis of standardized mean differences</span></a></li><li><a href="../notes/input-to-rma-function.html"><span class="docs-label">Giving effect sizes to rma(): variances or standard errors</span></a></li><li><a href="../notes/regression-with-rma.html"><span class="docs-label">Linear regression and the mixed-effects meta-regression model</span></a></li><li><a href="../notes/rma-uni-vs-rma-mv.html"><span class="docs-label">A comparison of rma() and rma.mv()</span></a></li><li><a href="../notes/rma-vs-lm-lme-lmer.html"><span class="docs-label">A comparison of rma() with lm(), lme() and lmer()</span></a></li><li><a href="../notes/two-stage-analysis.html"><span class="docs-label">Two-stage analysis versus linear mixed-effects models</span></a></li><li><a href="../notes/comp-mh-different-software.html"><span class="docs-label">Comparing the Mantel-Haenszel method across programs</span></a></li><li><a href="../notes/random-effects-mh-method.html"><span class="docs-label">The random-effects Mantel-Haenszel method</span></a></li><li><a href="../notes/hunter-schmidt-method.html"><span class="docs-label">Hunter and Schmidt estimator for correlations</span></a></li><li><a href="../notes/clogit-paired-binary-data.html"><span class="docs-label">Matched-pair binary data: conditional logistic regression in a meta-analysis</span></a></li><li><a href="../notes/models-with-or-without-intercept.html"><span class="docs-label">Meta-regression models with or without an intercept</span></a></li><li><a href="../notes/meta-regression-with-log-rr.html"><span class="docs-label">Reading meta-regression coefficients when the outcome is a log risk ratio</span></a></li><li><a href="../notes/testing-factors-lincoms.html"><span class="docs-label">Testing factors and linear combinations of coefficients</span></a></li><li><a href="../notes/multiple-factors-interactions.html"><span class="docs-label">Models with multiple factors and their interactions</span></a></li><li><a href="../notes/computing-adjusted-effects.html"><span class="docs-label">Computing adjusted effects from a meta-regression</span></a></li><li><a href="../notes/diff-omnibus-vs-individual-tests.html"><span class="docs-label">Why the omnibus test and the tests of single coefficients can disagree</span></a></li><li><a href="../notes/increasing-tau2-when-adding-moderators.html"><span class="docs-label">When tau^2 goes up after adding a moderator</span></a></li><li><a href="../notes/ci-for-r2.html"><span class="docs-label">Confidence intervals for R2 in a meta-regression</span></a></li><li><a href="../notes/comp-two-independent-estimates.html"><span class="docs-label">Comparing estimates of independent meta-analyses</span></a></li><li><a href="../notes/different-tau2-across-subgroups.html"><span class="docs-label">Letting tau^2 differ across subgroups</span></a></li><li><a href="../notes/non-linear-meta-regression.html"><span class="docs-label">Curved relationships in meta-regression</span></a></li><li><a href="../notes/bootstrapping-with-ma.html"><span class="docs-label">Bootstrapping with meta-analytic models</span></a></li><li><a href="../notes/model-selection-with-glmulti-and-mumin.html"><span class="docs-label">Model selection and multimodel inference for a meta-regression</span></a></li><li><a href="../notes/multiple-imputation-with-mice-and-metafor.html"><span class="docs-label">Multiple imputation for missing moderators</span></a></li><li><a href="../notes/i2-multilevel-multivariate.html"><span class="docs-label">I^2 for multilevel and multivariate models</span></a></li><li><a href="../notes/weights-in-rma-mv-models.html"><span class="docs-label">Weights in models fitted with rma.mv()</span></a></li><li><a href="../notes/speeding-up-model-fitting.html"><span class="docs-label">Speeding up model fitting</span></a></li><li><a href="../notes/convergence-problems-rma.html"><span class="docs-label">Convergence problems with the rma() function</span></a></li><li><a href="../notes/convergence-problems-rma-mv.html"><span class="docs-label">Convergence problems with rma.mv()</span></a></li><li><a href="../notes/model-selection-with-glmulti.html"><span class="docs-label">Model selection with an all-subsets search (replaces the glmulti page)</span></a></li><li><a href="../notes/rma-vs-lm-and-lme.html"><span class="docs-label">A comparison of rma() with lm() and lme() (superseded)</span></a></li><li><a href="../notes/deltamethod.html"><span class="docs-label">Standard errors of transformed estimates: the delta method</span></a></li><li><a href="../notes/blup-ranef-multilevel.html"><span class="docs-label">Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a></li><li><a href="../notes/effect-size-conversion.html"><span class="docs-label">Recovering effect sizes from incomplete reports</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../recipes.html">Recipes</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../datasets.html">Datasets</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../help.html">Help</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../faq.html">FAQ</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../features.html">Features</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../compared-with-r.html">Compared with R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../match-r.html">How closely we match R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../three-way.html">R, Python and Julia compared</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../verification.html">Verification</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../limitations.html">Limitations</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../news.html">News</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../updates.html">Updates</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../credits-and-links.html">Credits and links</a></div></li>
+  </ul>
+</nav>
+  </div>
+</aside>
+<div class="docs-main">
+  <header class="docs-navbar">
+    <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../reference/index.html">Reference</a></li><li><a href="cumul.html" aria-current="page">cumul</a></li></ol></nav>
+    <div class="docs-right">
+      <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
+      <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
+        <p class="docs-settings-title">Settings</p>
+        <label for="docs-theme-select">Theme</label>
+        <select id="docs-theme-select">
+          <option value="auto">Automatic (follow the system)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="docs-settings-note">Generated on 2026-12-02 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="content">
+<p class="notice">Preview built 2026-12-02, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Reference</a> / Function</p>
+<h1><code>cumul</code></h1>
+<p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/cumul.html">cumul on the metafor reference site</a>.</p>
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.cumul" href="#Metafor.cumul"><code>Metafor.cumul</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 325 to 407</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">cumul(x::Union{RmaMh, RmaPeto}; order=nothing, digits=nothing,
+    transf=nothing, targs=nothing, collapse=false, decreasing=false,
+    na_action=&quot;na.omit&quot;)
+cumul(x::TrimfillRma, args...; order=nothing, digits=nothing,
+    transf=nothing, targs=nothing, collapse=false, decreasing=false,
+    na_action=&quot;na.omit&quot;)</pre><p class="lead docstring-summary">Cumulative Meta-Analysis for 'rma' Objects</p></div></article>
+<h2 id="description">Description</h2><p>Carries out a 'cumulative meta-analysis' by fitting the specified model again and again, adding one more estimate each time.</p>
+<h2 id="usage">Usage</h2><p class="small">The Julia signature is at the top of this page. R's own usage is on <a id="r-usage" href="https://wviechtb.github.io/metafor/reference/cumul.html#ref-usage">R's reference page</a>.</p>
+<h2 id="arguments">Arguments</h2><table class="ref args" id="arguments-table"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th><th>Description</th></tr></thead><tbody><tr><td class="argname"><code>x</code></td><td class="rname"><code>x</code></td><td class="default">(required)</td><td>an object of class &quot;rma.uni&quot;, &quot;rma.mh&quot;, or &quot;rma.peto&quot;.<br><span class="small">In Julia: An RmaUni (no moderators) object, or a Mantel-Haenszel or Peto fit from rma_mh_with_data or rma_peto_with_data; positional.</span></td></tr><tr><td class="argname"><code>order</code></td><td class="rname"><code>order</code></td><td class="default"><code>nothing</code></td><td>optional argument to specify a variable based on which the estimates will be ordered for the cumulative meta-analysis.<br><span class="small">In Julia: A Vector of the same length as the original data (for example dat.year).</span></td></tr><tr><td class="argname"><code>digits</code></td><td class="rname"><code>digits</code></td><td class="default"><code>nothing</code></td><td>optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.</td></tr><tr><td class="argname"><code>transf</code></td><td class="rname"><code>transf</code></td><td class="default"><code>nothing</code></td><td>optional argument to specify a function to transform the model coefficients and interval bounds (e.g., transf=exp). If unspecified, no transformation is used.<br><span class="small">In Julia: A function, for example exp.</span></td></tr><tr><td class="argname"><code>targs</code></td><td class="rname"><code>targs</code></td><td class="default"><code>nothing</code></td><td>optional arguments needed by the function specified under transf.</td></tr><tr><td class="argname"><code>collapse</code></td><td class="rname"><code>collapse</code></td><td class="default"><code>false</code></td><td>logical to specify whether estimates with the same value of the order variable should be added simultaneously (the default is FALSE).</td></tr><tr><td class="argname"><em>(no Julia argument)</em></td><td class="rname"><code>progbar</code></td><td class="default"><em>(not applicable)</em></td><td><strong>Not available yet in Julia.</strong> logical to specify whether a progress bar should be shown (the default is FALSE).<br><span class="small">In Julia: Not available yet in Julia; no progress bar is shown.</span></td></tr><tr><td class="argname"><code>args</code>, <code>kw...</code></td><td class="rname"><code>...</code></td><td class="default">(any number)</td><td>other arguments.<br><span class="small">In Julia: Further positional values are collected by the positional splat. Not available yet in Julia; the extra arguments are listed below as named keywords.</span></td></tr><tr><td class="argname"><code>decreasing</code></td><td class="rname"><code>decreasing</code> <span class="small">(through <code>...</code> in R)</span></td><td class="default"><code>false</code></td><td>Sort the order variable in decreasing instead of increasing order (passed through ... in R).</td></tr><tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td><td>How to handle studies with missing values: &quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot; or &quot;na.fail&quot; (R takes this from options(na.action)).</td></tr></tbody></table><h3 id="arguments-by-method">Arguments of each Julia method</h3><p class="small">The arguments and defaults each method has, as written in the source code of the package. What each argument means is in the table above.</p>
+<h4>Arguments of <code>cumul(x::Union{RmaMh, RmaPeto}; ...)</code></h4>
+<table class="ref methods-args"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th></tr></thead><tbody>
+<tr><td class="argname"><code>x</code></td><td class="rname"><code>x</code></td><td class="default">(required)</td></tr>
+<tr><td class="argname"><code>kw...</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><em>(not applicable)</em></td></tr>
+<tr><td class="argname"><code>order</code></td><td class="rname"><code>order</code></td><td class="default"><code>nothing</code></td></tr>
+<tr><td class="argname"><code>digits</code></td><td class="rname"><code>digits</code></td><td class="default"><code>nothing</code></td></tr>
+<tr><td class="argname"><code>transf</code></td><td class="rname"><code>transf</code></td><td class="default"><code>nothing</code></td></tr>
+<tr><td class="argname"><code>targs</code></td><td class="rname"><code>targs</code></td><td class="default"><code>nothing</code></td></tr>
+<tr><td class="argname"><code>collapse</code></td><td class="rname"><code>collapse</code></td><td class="default"><code>false</code></td></tr>
+<tr><td class="argname"><code>decreasing</code></td><td class="rname"><code>decreasing</code> <span class="small">(through <code>...</code> in R)</span></td><td class="default"><code>false</code></td></tr>
+<tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td></tr>
+</tbody></table>
+<h4>Arguments of <code>cumul(x::TrimfillRma, args...; ...)</code></h4>
+<table class="ref methods-args"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th></tr></thead><tbody>
+<tr><td class="argname"><code>x</code></td><td class="rname"><code>x</code></td><td class="default">(required)</td></tr>
+<tr><td class="argname"><code>args...</code></td><td class="rname"><code>...</code></td><td class="default">(any number)</td></tr>
+<tr><td class="argname"><code>kw...</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><em>(not applicable)</em></td></tr>
+<tr><td class="argname"><code>order</code></td><td class="rname"><code>order</code></td><td class="default"><code>nothing</code></td></tr>
+<tr><td class="argname"><code>digits</code></td><td class="rname"><code>digits</code></td><td class="default"><code>nothing</code></td></tr>
+<tr><td class="argname"><code>transf</code></td><td class="rname"><code>transf</code></td><td class="default"><code>nothing</code></td></tr>
+<tr><td class="argname"><code>targs</code></td><td class="rname"><code>targs</code></td><td class="default"><code>nothing</code></td></tr>
+<tr><td class="argname"><code>collapse</code></td><td class="rname"><code>collapse</code></td><td class="default"><code>false</code></td></tr>
+<tr><td class="argname"><code>decreasing</code></td><td class="rname"><code>decreasing</code> <span class="small">(through <code>...</code> in R)</span></td><td class="default"><code>false</code></td></tr>
+<tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td></tr>
+</tbody></table>
+
+<h2 id="details">Details</h2><p>A cumulative meta-analysis shows how evidence accumulates (for instance, evidence on how well a particular treatment or intervention works) as effect size estimates enter the analysis, typically in chronological order (Chalmers &amp; Lau, 1993, and Lau et al., 1995). With $k$ estimates, this means $k$ meta-analyses: the first uses only the first estimate, the second the first and second, the third estimates 1 to 3, and so forth until all $k$ estimates are included.</p>
+<p>With models fitted by rma_uni, the model must have no moderators (i.e., it is an equal-effects or a random-effects model).</p>
+<p>If argument order is left unspecified, estimates are added in the order they have in the original dataset.</p>
+<p>A variable given for order is assumed to be as long as the dataset originally used for fitting the model. Any subsetting, and any dropping of rows that have missing values, done during the model fitting is automatically applied to the variable passed through the order argument.</p>
+<p>Normally, one estimate is added at a time. If the order argument gets a variable and collapse is true, though, estimates that share the same order value are added together.</p>
+
+<h2 id="value">Value</h2><p><span class="jl-note">A Dict{String,Any} keyed by R's names (&quot;estimate&quot;, &quot;ci.lb&quot;, ...), like R's list.rma object (class c(&quot;list.rma&quot;,&quot;cumul.rma&quot;)).</span> When the model was fitted with test=&quot;t&quot;, &quot;knha&quot;, &quot;hksj&quot; or &quot;adhoc&quot;, zval is called tval. <span class="jl-note">The object prints like R's print.list.rma; as_data_frame gives a data frame; forest_cumul_trace draws a cumulative forest plot and plot_cumul offers a different visualization.</span></p><table class="ref"><thead><tr><th>Julia field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>k</code></td><td><code>k</code></td><td>number of estimates included in the analysis.</td></tr><tr><td><code>estimate</code></td><td><code>estimate</code></td><td>the pooled estimates.</td></tr><tr><td><code>se</code></td><td><code>se</code></td><td>corresponding standard errors.</td></tr><tr><td><code>zval</code></td><td><code>zval</code></td><td>corresponding test statistics.</td></tr><tr><td><code>pval</code></td><td><code>pval</code></td><td>corresponding p-values.</td></tr><tr><td><code>ci.lb</code></td><td><code>ci.lb</code></td><td>lower bounds of the confidence intervals.</td></tr><tr><td><code>ci.ub</code></td><td><code>ci.ub</code></td><td>upper bounds of the confidence intervals.</td></tr><tr><td><code>Q</code></td><td><code>Q</code></td><td>test statistics for the test of heterogeneity.</td></tr><tr><td><code>Qp</code></td><td><code>Qp</code></td><td>corresponding p-values.</td></tr><tr><td><code>tau2</code></td><td><code>tau2</code></td><td>estimated amount of heterogeneity (only for random-effects models).</td></tr><tr><td><code>I2</code></td><td><code>I2</code></td><td>values of $I^2$.</td></tr><tr><td><code>H2</code></td><td><code>H2</code></td><td>values of $H^2$.</td></tr><tr><td><code>order</code></td><td><code>order</code></td><td>values of the order variable (if specified).</td></tr><tr><td><span class="small">(other fields)</span></td><td><code>...</code></td><td>other arguments.</td></tr></tbody></table>
+<h2 id="note">Note</h2><p>When using the transf option, the transformation is applied to the pooled estimates and the corresponding interval bounds. The standard errors are then set equal to missing (NaN) and are omitted from the printed output.</p>
+<h2 id="author">Author</h2><p>Wolfgang Viechtbauer (wvb@metafor-project.org, https://www.metafor-project.org).</p><p><span class="jl-note">Julia version (metafor for Julia): Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</span></p><p class="small">Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).</p>
+<h2 id="references">References</h2><ul class="refs"><li>Chalmers, T. C., &amp; Lau, J. (1993). Meta-analytic stimulus for changes in clinical trials. Statistical Methods in Medical Research, 2(2), 161-172. <a href="https://doi.org/10.1177/096228029300200204">https://doi.org/10.1177/096228029300200204</a></li><li>Lau, J., Schmid, C. H., &amp; Chalmers, T. C. (1995). Cumulative meta-analysis of clinical trials builds evidence for exemplary medical care. Journal of Clinical Epidemiology, 48(1), 45-57. <a href="https://doi.org/10.1016/0895-4356(94)00106-z">https://doi.org/10.1016/0895-4356(94)00106-z</a></li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul>
+<h2 id="see-also">See also</h2><p><a href="forest_cumul_trace.html"><code>forest</code></a> for a function to draw cumulative forest plots and <a href="plot_cumul.html"><code>plot</code></a> for a different visualization of the cumulative results.</p>
+<h2 id="examples">Examples</h2><p class="small">A worked example in Julia (the file <code>examples/rd/cumul.jl</code> in the repository, without the lines that record its output), with all of its comments. The script below was run when this page was built: a statement that raised an error in Julia is commented out, with that error, so the script runs as printed.</p>
+<pre class="code" id="julia-example"># Examples of R help page cumul (metafor 5.3-4), translated to Julia.
+using Metafor
+
+### calculate log risk ratios and corresponding sampling variances
+dat_bcg = load_dataset(&quot;dat.bcg&quot;)
+slab = [&quot;$(a), $(Int(y))&quot; for (a, y) in zip(dat_bcg.author, dat_bcg.year)]
+es = escalc(&quot;RR&quot;; ai=:tpos, bi=:tneg, ci=:cpos, di=:cneg, data=dat_bcg, slab=slab)
+# Julia: escalc() returns a new object; its yi and vi are merged back into dat
+dat = copy(dat_bcg)
+dat.yi = es.yi
+dat.vi = es.vi
+year = dat_bcg.year
+
+### fit random-effects model
+res = rma(dat.yi, dat.vi; data=dat, slab=slab, digits=3)
+
+### cumulative meta-analysis (in the order of publication year)
+cumul(res; order=year)
+cumul(res; order=year, transf=exp)
+
+### add studies with the same publication year simultaneously
+cumul(res; order=year, transf=exp, collapse=true)
+
+### meta-analysis of the (log) risk ratios using the Mantel-Haenszel method
+res = rma_mh(; measure=&quot;RR&quot;, ai=dat_bcg.tpos, bi=dat_bcg.tneg, ci=dat_bcg.cpos, di=dat_bcg.cneg, data=dat_bcg, slab=slab, digits=3)
+
+### cumulative meta-analysis
+cumul(res; order=year)
+cumul(res; order=year, transf=exp)
+
+### add studies with the same publication year simultaneously
+cumul(res; order=year, transf=exp, collapse=true)
+
+### meta-analysis of the (log) odds ratios using Peto's method
+res = rma_peto(; ai=dat_bcg.tpos, bi=dat_bcg.tneg, ci=dat_bcg.cpos, di=dat_bcg.cneg, data=dat_bcg, slab=slab, digits=3)
+
+### cumulative meta-analysis
+cumul(res; order=year)
+cumul(res; order=year, transf=exp)
+
+### add studies with the same publication year simultaneously
+cumul(res; order=year, transf=exp, collapse=true)
+
+### make the first log risk ratio missing and fit the model without study 2;
+### then the variable specified via 'order' should still be of the same length
+### as the original dataset; subsetting and removal of studies with missing
+### values is automatically done by the cumul() function
+yi = Union{Missing,Float64}[es.yi...]; yi[1] = missing
+dat.yi = yi
+
+# Julia: R subset=-2 (drop study 2) is written as a logical mask
+res = rma(dat.yi, dat.vi; data=dat, slab=slab, subset=[i != 2 for i in 1:13], digits=3)
+cumul(res; transf=exp, order=year)</pre>
+<h3 id="example-output">Output</h3><p class="small">What Julia prints when the script above is run: the first line of each statement, then what it prints. Nothing is edited.</p><details><summary>Show the output (260 lines)</summary><pre class="code output" id="julia-example-output"># cumul(res; order=year)
+
+                            k estimate    se   zval  pval  ci.lb  ci.ub       Q 
+Aronson, 1948               1   -0.889 0.571 -1.559 0.119 -2.008  0.229   0.000 
+Ferguson &amp; Simes, 1949      2   -1.325 0.349 -3.797 0.000 -2.009 -0.641   0.931 
+Stein &amp; Aronson, 1953       3   -0.972 0.245 -3.960 0.000 -1.453 -0.491   3.188 
+Rosenthal et al, 1960       4   -1.001 0.222 -4.504 0.000 -1.437 -0.565   3.861 
+Rosenthal et al, 1961       5   -1.101 0.200 -5.516 0.000 -1.493 -0.710   7.642 
+Coetzee &amp; Berjak, 1968      6   -0.973 0.188 -5.188 0.000 -1.341 -0.606  10.185 
+Comstock &amp; Webster, 1969    7   -0.901 0.191 -4.725 0.000 -1.275 -0.527  13.212 
+Frimodt-Moller et al, 1973  8   -0.789 0.197 -4.004 0.000 -1.175 -0.403  19.575 
+Vandiviere et al, 1973      9   -0.866 0.196 -4.411 0.000 -1.250 -0.481  22.821 
+Comstock et al, 1974       10   -0.785 0.180 -4.359 0.000 -1.138 -0.432  34.120 
+Comstock et al, 1976       11   -0.708 0.178 -3.970 0.000 -1.058 -0.359  39.612 
+Hart &amp; Sutherland, 1977    12   -0.795 0.180 -4.418 0.000 -1.147 -0.442  67.986 
+TPT Madras, 1980           13   -0.715 0.180 -3.974 0.000 -1.067 -0.362 152.233 
+                              Qp  tau2     I2     H2 
+Aronson, 1948              1.000 0.000  0.000  1.000 
+Ferguson &amp; Simes, 1949     0.334 0.000  0.000  1.000 
+Stein &amp; Aronson, 1953      0.203 0.087 40.709  1.687 
+Rosenthal et al, 1960      0.277 0.076 33.975  1.515 
+Rosenthal et al, 1961      0.106 0.086 48.412  1.938 
+Coetzee &amp; Berjak, 1968     0.070 0.105 60.001  2.500 
+Comstock &amp; Webster, 1969   0.040 0.120 59.998  2.500 
+Frimodt-Moller et al, 1973 0.007 0.178 72.390  3.622 
+Vandiviere et al, 1973     0.004 0.202 73.506  3.775 
+Comstock et al, 1974       0.000 0.201 81.403  5.377 
+Comstock et al, 1976       0.000 0.228 83.011  5.886 
+Hart &amp; Sutherland, 1977    0.000 0.273 87.031  7.711 
+TPT Madras, 1980           0.000 0.313 92.221 12.856
+
+# cumul(res; order=year, transf=exp)
+
+                            k estimate   zval  pval ci.lb ci.ub       Q    Qp 
+Aronson, 1948               1    0.411 -1.559 0.119 0.134 1.257   0.000 1.000 
+Ferguson &amp; Simes, 1949      2    0.266 -3.797 0.000 0.134 0.527   0.931 0.334 
+Stein &amp; Aronson, 1953       3    0.378 -3.960 0.000 0.234 0.612   3.188 0.203 
+Rosenthal et al, 1960       4    0.367 -4.504 0.000 0.238 0.568   3.861 0.277 
+Rosenthal et al, 1961       5    0.332 -5.516 0.000 0.225 0.492   7.642 0.106 
+Coetzee &amp; Berjak, 1968      6    0.378 -5.188 0.000 0.262 0.546  10.185 0.070 
+Comstock &amp; Webster, 1969    7    0.406 -4.725 0.000 0.279 0.590  13.212 0.040 
+Frimodt-Moller et al, 1973  8    0.454 -4.004 0.000 0.309 0.669  19.575 0.007 
+Vandiviere et al, 1973      9    0.421 -4.411 0.000 0.286 0.618  22.821 0.004 
+Comstock et al, 1974       10    0.456 -4.359 0.000 0.320 0.649  34.120 0.000 
+Comstock et al, 1976       11    0.493 -3.970 0.000 0.347 0.699  39.612 0.000 
+Hart &amp; Sutherland, 1977    12    0.452 -4.418 0.000 0.317 0.643  67.986 0.000 
+TPT Madras, 1980           13    0.489 -3.974 0.000 0.344 0.696 152.233 0.000 
+                            tau2     I2     H2 
+Aronson, 1948              0.000  0.000  1.000 
+Ferguson &amp; Simes, 1949     0.000  0.000  1.000 
+Stein &amp; Aronson, 1953      0.087 40.709  1.687 
+Rosenthal et al, 1960      0.076 33.975  1.515 
+Rosenthal et al, 1961      0.086 48.412  1.938 
+Coetzee &amp; Berjak, 1968     0.105 60.001  2.500 
+Comstock &amp; Webster, 1969   0.120 59.998  2.500 
+Frimodt-Moller et al, 1973 0.178 72.390  3.622 
+Vandiviere et al, 1973     0.202 73.506  3.775 
+Comstock et al, 1974       0.201 81.403  5.377 
+Comstock et al, 1976       0.228 83.011  5.886 
+Hart &amp; Sutherland, 1977    0.273 87.031  7.711 
+TPT Madras, 1980           0.313 92.221 12.856
+
+# cumul(res; order=year, transf=exp, collapse=true)
+
+      k estimate   zval  pval ci.lb ci.ub       Q    Qp  tau2     I2     H2 
+1948  1    0.411 -1.559 0.119 0.134 1.257   0.000 1.000 0.000  0.000  1.000 
+1949  2    0.266 -3.797 0.000 0.134 0.527   0.931 0.334 0.000  0.000  1.000 
+1953  3    0.378 -3.960 0.000 0.234 0.612   3.188 0.203 0.087 40.709  1.687 
+1960  4    0.367 -4.504 0.000 0.238 0.568   3.861 0.277 0.076 33.975  1.515 
+1961  5    0.332 -5.516 0.000 0.225 0.492   7.642 0.106 0.086 48.412  1.938 
+1968  6    0.378 -5.188 0.000 0.262 0.546  10.185 0.070 0.105 60.001  2.500 
+1969  7    0.406 -4.725 0.000 0.279 0.590  13.212 0.040 0.120 59.998  2.500 
+1973  9    0.421 -4.411 0.000 0.286 0.618  22.821 0.004 0.202 73.506  3.775 
+1974 10    0.456 -4.359 0.000 0.320 0.649  34.120 0.000 0.201 81.403  5.377 
+1976 11    0.493 -3.970 0.000 0.347 0.699  39.612 0.000 0.228 83.011  5.886 
+1977 12    0.452 -4.418 0.000 0.317 0.643  67.986 0.000 0.273 87.031  7.711 
+1980 13    0.489 -3.974 0.000 0.344 0.696 152.233 0.000 0.313 92.221 12.856
+
+# cumul(res; order=year)
+
+                            k estimate    se    zval  pval  ci.lb  ci.ub 
+Aronson, 1948               1   -0.889 0.571  -1.559 0.119 -2.008  0.229 
+Ferguson &amp; Simes, 1949      2   -1.352 0.346  -3.912 0.000 -2.029 -0.675 
+Stein &amp; Aronson, 1953       3   -0.827 0.081 -10.237 0.000 -0.986 -0.669 
+Rosenthal et al, 1960       4   -0.838 0.080 -10.449 0.000 -0.995 -0.681 
+Rosenthal et al, 1961       5   -0.894 0.077 -11.625 0.000 -1.045 -0.743 
+Coetzee &amp; Berjak, 1968      6   -0.851 0.073 -11.648 0.000 -0.994 -0.708 
+Comstock &amp; Webster, 1969    7   -0.836 0.073 -11.528 0.000 -0.978 -0.694 
+Frimodt-Moller et al, 1973  8   -0.774 0.069 -11.262 0.000 -0.909 -0.640 
+Vandiviere et al, 1973      9   -0.790 0.068 -11.619 0.000 -0.923 -0.656 
+Comstock et al, 1974       10   -0.666 0.058 -11.537 0.000 -0.779 -0.553 
+Comstock et al, 1976       11   -0.635 0.056 -11.281 0.000 -0.745 -0.525 
+Hart &amp; Sutherland, 1977    12   -0.776 0.052 -14.927 0.000 -0.878 -0.674 
+TPT Madras, 1980           13   -0.454 0.039 -11.534 0.000 -0.531 -0.377 
+                                 Q    Qp     I2     H2 
+Aronson, 1948                0.000 1.000  0.000  1.000 
+Ferguson &amp; Simes, 1949       0.937 0.333  0.000  0.937 
+Stein &amp; Aronson, 1953        3.211 0.201 37.713  1.605 
+Rosenthal et al, 1960        3.895 0.273 22.969  1.298 
+Rosenthal et al, 1961        7.759 0.101 48.446  1.940 
+Coetzee &amp; Berjak, 1968      10.266 0.068 51.296  2.053 
+Comstock &amp; Webster, 1969    13.277 0.039 54.808  2.213 
+Frimodt-Moller et al, 1973  19.613 0.006 64.309  2.802 
+Vandiviere et al, 1973      22.844 0.004 64.980  2.856 
+Comstock et al, 1974        34.138 0.000 73.636  3.793 
+Comstock et al, 1976        39.623 0.000 74.762  3.962 
+Hart &amp; Sutherland, 1977     68.376 0.000 83.913  6.216 
+TPT Madras, 1980           152.568 0.000 92.135 12.714
+
+# cumul(res; order=year, transf=exp)
+
+                            k estimate    zval  pval ci.lb ci.ub       Q    Qp 
+Aronson, 1948               1    0.411  -1.559 0.119 0.134 1.257   0.000 1.000 
+Ferguson &amp; Simes, 1949      2    0.259  -3.912 0.000 0.131 0.509   0.937 0.333 
+Stein &amp; Aronson, 1953       3    0.437 -10.237 0.000 0.373 0.512   3.211 0.201 
+Rosenthal et al, 1960       4    0.433 -10.449 0.000 0.370 0.506   3.895 0.273 
+Rosenthal et al, 1961       5    0.409 -11.625 0.000 0.352 0.476   7.759 0.101 
+Coetzee &amp; Berjak, 1968      6    0.427 -11.648 0.000 0.370 0.493  10.266 0.068 
+Comstock &amp; Webster, 1969    7    0.434 -11.528 0.000 0.376 0.500  13.277 0.039 
+Frimodt-Moller et al, 1973  8    0.461 -11.262 0.000 0.403 0.527  19.613 0.006 
+Vandiviere et al, 1973      9    0.454 -11.619 0.000 0.397 0.519  22.844 0.004 
+Comstock et al, 1974       10    0.514 -11.537 0.000 0.459 0.575  34.138 0.000 
+Comstock et al, 1976       11    0.530 -11.281 0.000 0.475 0.592  39.623 0.000 
+Hart &amp; Sutherland, 1977    12    0.460 -14.927 0.000 0.416 0.510  68.376 0.000 
+TPT Madras, 1980           13    0.635 -11.534 0.000 0.588 0.686 152.568 0.000 
+                               I2     H2 
+Aronson, 1948               0.000  1.000 
+Ferguson &amp; Simes, 1949      0.000  0.937 
+Stein &amp; Aronson, 1953      37.713  1.605 
+Rosenthal et al, 1960      22.969  1.298 
+Rosenthal et al, 1961      48.446  1.940 
+Coetzee &amp; Berjak, 1968     51.296  2.053 
+Comstock &amp; Webster, 1969   54.808  2.213 
+Frimodt-Moller et al, 1973 64.309  2.802 
+Vandiviere et al, 1973     64.980  2.856 
+Comstock et al, 1974       73.636  3.793 
+Comstock et al, 1976       74.762  3.962 
+Hart &amp; Sutherland, 1977    83.913  6.216 
+TPT Madras, 1980           92.135 12.714
+
+# cumul(res; order=year, transf=exp, collapse=true)
+
+      k estimate    zval  pval ci.lb ci.ub       Q    Qp     I2     H2 
+1948  1    0.411  -1.559 0.119 0.134 1.257   0.000 1.000  0.000  1.000 
+1949  2    0.259  -3.912 0.000 0.131 0.509   0.937 0.333  0.000  0.937 
+1953  3    0.437 -10.237 0.000 0.373 0.512   3.211 0.201 37.713  1.605 
+1960  4    0.433 -10.449 0.000 0.370 0.506   3.895 0.273 22.969  1.298 
+1961  5    0.409 -11.625 0.000 0.352 0.476   7.759 0.101 48.446  1.940 
+1968  6    0.427 -11.648 0.000 0.370 0.493  10.266 0.068 51.296  2.053 
+1969  7    0.434 -11.528 0.000 0.376 0.500  13.277 0.039 54.808  2.213 
+1973  9    0.454 -11.619 0.000 0.397 0.519  22.844 0.004 64.980  2.856 
+1974 10    0.514 -11.537 0.000 0.459 0.575  34.138 0.000 73.636  3.793 
+1976 11    0.530 -11.281 0.000 0.475 0.592  39.623 0.000 74.762  3.962 
+1977 12    0.460 -14.927 0.000 0.416 0.510  68.376 0.000 83.913  6.216 
+1980 13    0.635 -11.534 0.000 0.588 0.686 152.568 0.000 92.135 12.714
+
+# cumul(res; order=year)
+
+                            k estimate    se    zval  pval  ci.lb  ci.ub 
+Aronson, 1948               1   -0.860 0.532  -1.618 0.106 -1.903  0.182 
+Ferguson &amp; Simes, 1949      2   -1.240 0.291  -4.259 0.000 -1.811 -0.669 
+Stein &amp; Aronson, 1953       3   -0.957 0.090 -10.669 0.000 -1.133 -0.781 
+Rosenthal et al, 1960       4   -0.964 0.089 -10.895 0.000 -1.138 -0.791 
+Rosenthal et al, 1961       5   -1.000 0.082 -12.156 0.000 -1.162 -0.839 
+Coetzee &amp; Berjak, 1968      6   -0.941 0.078 -12.126 0.000 -1.093 -0.789 
+Comstock &amp; Webster, 1969    7   -0.925 0.077 -11.987 0.000 -1.076 -0.773 
+Frimodt-Moller et al, 1973  8   -0.850 0.073 -11.652 0.000 -0.993 -0.707 
+Vandiviere et al, 1973      9   -0.871 0.072 -12.030 0.000 -1.013 -0.729 
+Comstock et al, 1974       10   -0.727 0.061 -11.827 0.000 -0.847 -0.606 
+Comstock et al, 1976       11   -0.691 0.060 -11.542 0.000 -0.809 -0.574 
+Hart &amp; Sutherland, 1977    12   -0.816 0.053 -15.384 0.000 -0.920 -0.712 
+TPT Madras, 1980           13   -0.474 0.041 -11.669 0.000 -0.554 -0.395 
+                                 Q    Qp     I2     H2 
+Aronson, 1948                0.000 1.000  0.000  1.000 
+Ferguson &amp; Simes, 1949       0.728 0.394  0.000  0.728 
+Stein &amp; Aronson, 1953        1.772 0.412  0.000  0.886 
+Rosenthal et al, 1960        2.015 0.569  0.000  0.672 
+Rosenthal et al, 1961        3.243 0.518  0.000  0.811 
+Coetzee &amp; Berjak, 1968       7.934 0.160 36.981  1.587 
+Comstock &amp; Webster, 1969    11.673 0.070 48.599  1.945 
+Frimodt-Moller et al, 1973  20.536 0.005 65.913  2.934 
+Vandiviere et al, 1973      26.116 0.001 69.367  3.264 
+Comstock et al, 1974        40.319 0.000 77.678  4.480 
+Comstock et al, 1976        46.997 0.000 78.722  4.700 
+Hart &amp; Sutherland, 1977     67.184 0.000 83.627  6.108 
+TPT Madras, 1980           167.730 0.000 92.846 13.978
+
+# cumul(res; order=year, transf=exp)
+
+                            k estimate    zval  pval ci.lb ci.ub       Q    Qp 
+Aronson, 1948               1    0.423  -1.618 0.106 0.149 1.200   0.000 1.000 
+Ferguson &amp; Simes, 1949      2    0.289  -4.259 0.000 0.164 0.512   0.728 0.394 
+Stein &amp; Aronson, 1953       3    0.384 -10.669 0.000 0.322 0.458   1.772 0.412 
+Rosenthal et al, 1960       4    0.381 -10.895 0.000 0.321 0.454   2.015 0.569 
+Rosenthal et al, 1961       5    0.368 -12.156 0.000 0.313 0.432   3.243 0.518 
+Coetzee &amp; Berjak, 1968      6    0.390 -12.126 0.000 0.335 0.454   7.934 0.160 
+Comstock &amp; Webster, 1969    7    0.397 -11.987 0.000 0.341 0.461  11.673 0.070 
+Frimodt-Moller et al, 1973  8    0.427 -11.652 0.000 0.370 0.493  20.536 0.005 
+Vandiviere et al, 1973      9    0.418 -12.030 0.000 0.363 0.482  26.116 0.001 
+Comstock et al, 1974       10    0.483 -11.827 0.000 0.429 0.545  40.319 0.000 
+Comstock et al, 1976       11    0.501 -11.542 0.000 0.445 0.563  46.997 0.000 
+Hart &amp; Sutherland, 1977    12    0.442 -15.384 0.000 0.398 0.491  67.184 0.000 
+TPT Madras, 1980           13    0.622 -11.669 0.000 0.575 0.674 167.730 0.000 
+                               I2     H2 
+Aronson, 1948               0.000  1.000 
+Ferguson &amp; Simes, 1949      0.000  0.728 
+Stein &amp; Aronson, 1953       0.000  0.886 
+Rosenthal et al, 1960       0.000  0.672 
+Rosenthal et al, 1961       0.000  0.811 
+Coetzee &amp; Berjak, 1968     36.981  1.587 
+Comstock &amp; Webster, 1969   48.599  1.945 
+Frimodt-Moller et al, 1973 65.913  2.934 
+Vandiviere et al, 1973     69.367  3.264 
+Comstock et al, 1974       77.678  4.480 
+Comstock et al, 1976       78.722  4.700 
+Hart &amp; Sutherland, 1977    83.627  6.108 
+TPT Madras, 1980           92.846 13.978
+
+# cumul(res; order=year, transf=exp, collapse=true)
+
+      k estimate    zval  pval ci.lb ci.ub       Q    Qp     I2     H2 
+1948  1    0.423  -1.618 0.106 0.149 1.200   0.000 1.000  0.000  1.000 
+1949  2    0.289  -4.259 0.000 0.164 0.512   0.728 0.394  0.000  0.728 
+1953  3    0.384 -10.669 0.000 0.322 0.458   1.772 0.412  0.000  0.886 
+1960  4    0.381 -10.895 0.000 0.321 0.454   2.015 0.569  0.000  0.672 
+1961  5    0.368 -12.156 0.000 0.313 0.432   3.243 0.518  0.000  0.811 
+1968  6    0.390 -12.126 0.000 0.335 0.454   7.934 0.160 36.981  1.587 
+1969  7    0.397 -11.987 0.000 0.341 0.461  11.673 0.070 48.599  1.945 
+1973  9    0.418 -12.030 0.000 0.363 0.482  26.116 0.001 69.367  3.264 
+1974 10    0.483 -11.827 0.000 0.429 0.545  40.319 0.000 77.678  4.480 
+1976 11    0.501 -11.542 0.000 0.445 0.563  46.997 0.000 78.722  4.700 
+1977 12    0.442 -15.384 0.000 0.398 0.491  67.184 0.000 83.627  6.108 
+1980 13    0.622 -11.669 0.000 0.575 0.674 167.730 0.000 92.846 13.978
+
+# cumul(res; transf=exp, order=year)
+
+                            k estimate   zval  pval ci.lb ci.ub       Q    Qp 
+Stein &amp; Aronson, 1953       1    0.456 -9.460 0.000 0.387 0.536   0.000 1.000 
+Rosenthal et al, 1960       2    0.451 -9.650 0.000 0.384 0.531   0.748 0.387 
+Rosenthal et al, 1961       3    0.350 -4.321 0.000 0.218 0.564   4.905 0.086 
+Coetzee &amp; Berjak, 1968      4    0.410 -4.268 0.000 0.272 0.617   7.149 0.067 
+Comstock &amp; Webster, 1969    5    0.448 -3.670 0.000 0.292 0.688  10.067 0.039 
+Frimodt-Moller et al, 1973  6    0.507 -3.167 0.002 0.334 0.772  15.924 0.007 
+Vandiviere et al, 1973      7    0.458 -3.554 0.000 0.298 0.705  19.344 0.004 
+Comstock et al, 1974        8    0.497 -3.680 0.000 0.342 0.721  29.434 0.000 
+Comstock et al, 1976        9    0.539 -3.344 0.001 0.375 0.774  34.595 0.000 
+Hart &amp; Sutherland, 1977    10    0.484 -3.729 0.000 0.330 0.708  64.205 0.000 
+TPT Madras, 1980           11    0.526 -3.358 0.001 0.362 0.765 144.639 0.000 
+                            tau2     I2     H2 
+Stein &amp; Aronson, 1953      0.000  0.000  1.000 
+Rosenthal et al, 1960      0.000  0.000  1.000 
+Rosenthal et al, 1961      0.101 59.691  2.481 
+Coetzee &amp; Berjak, 1968     0.103 66.811  3.013 
+Comstock &amp; Webster, 1969   0.130 66.725  3.005 
+Frimodt-Moller et al, 1973 0.170 75.563  4.092 
+Vandiviere et al, 1973     0.213 77.609  4.466 
+Comstock et al, 1974       0.188 83.286  5.983 
+Comstock et al, 1976       0.208 84.088  6.284 
+Hart &amp; Sutherland, 1977    0.283 89.108  9.181 
+TPT Madras, 1980           0.314 93.304 14.935</pre></details>
+<p class="small r-example-link">Wolfgang Viechtbauer's version of this example, in R: <a href="https://wviechtb.github.io/metafor/reference/cumul.html#ref-examples">cumul in the metafor reference</a>. <a href="../r-check/reference/cumul.html">R code of the example and the calls it makes</a>.</p>
+
+
+<section class="julia-notes"><h2 id="notes-for-julia-users">Notes for Julia users</h2><p class="small">R help topic <code>cumul</code> (R metafor 5.3-4), translated for Julia; R name(s): <code>cumul</code>, <code>cumul.rma.mh</code>, <code>cumul.rma.peto</code>, <code>cumul.rma.uni</code>. R's own page: <a href="https://wviechtb.github.io/metafor/reference/cumul.html">wviechtb.github.io/metafor</a> (an outside website, not checked automatically). Section: <a href="index.html#inference-methods">Inference Methods</a>.</p>
+<h3>Help text in the Julia package</h3>
+<p class="small">The docstring of the Julia function, which you get with <code>?cumul</code> in Julia.</p><article class="docstring"><header class="docstring-header"><a class="docstring-binding" href="#Metafor.cumul"><code>Metafor.cumul</code></a><span class="docstring-category">Function</span></header><div class="docstring-body"><pre><code>cumul&#40;x; order&#61;nothing, digits&#61;nothing, transf&#61;nothing, targs&#61;nothing, collapse&#61;false, decreasing&#61;false,
+      na_action&#61;&quot;na.omit&quot;&#41;</code></pre>
+<p>R: cumul.rma.uni / cumul.rma.mh / cumul.rma.peto &#40;<code>order</code> is a vector of length k.all&#41;.</p>
+</div></article>
+<h3>Compared with R</h3>
+<div class="notice"><p><strong>Status: <span class="badge caution">Group result only; this function itself not verified</span></strong>. The group's figures below give the group label Partly matches R (Step 2. Otherwise, if any recorded case did not match, or the record lists a gap or a failed or broken test, or a caution on the row names a feature that is not available in Julia, a case outside the stated agreement, or records that disagree on whether the feature is ready to use. The page then states how many of the recorded cases matched (N of M matched). A recorded tolerance does not change this step. Here: the record lists gaps (the Unmatched, measured gap line).) This function's label is lower than its group's because the function's group was compared, but the record is not shown to describe this function's own code, or this function's own cases are NOT VERIFIED. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>cumul and the influence family</dd>
+<dt>R reference cases</dt><dd>446 (influence family: rma.uni, mh, peto, mv)</dd>
+<dt>Matched by Julia</dt><dd>446 of 446 (re-run), measured through the influence functions.</dd>
+<dt>Unmatched, measured gap</dt><dd>rma.mv reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs metafor for Julia optimiser).</dd>
+<dt>Tolerance recorded</dt><dd>not recorded (for the cases named in the gap column only: rtol 1e-4)</dd>
+<dt>Source</dt><dd><code>The project notes section 4; project notes</code></dd>
+</dl>
+<p class="note">The tolerance rtol 1e-4 is written in the gap line, so it applies to the cases named there, not to the whole group.</p>
+<p class="note">plot suite also kept private copies of cumul for the plot traces.</p>
+<p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#influence_family">this group on the Verification page</a>.</p>
+<h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/cumul.html"><code>cumul</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/cumul.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/cumul.html"><code>cumul</code></a></li></ul></div></section>
+
+  </main>
+  
+  <footer class="site-footer"><p>Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Julia version). GPL-2.0-only.</p>
+<p>Metafor.jl (metafor for Julia), by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer, is translated from the R package <strong>metafor</strong> by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, pinned commit 0031b3e), licensed under GPL (>= 2). The code is derived from metafor, Copyright (C) Wolfgang Viechtbauer, and modified here (translated to Julia, 2026); see the provenance notes in the repository. Metafor.jl itself is licensed under <strong>GPL-2.0-only</strong>.</p><p class="docs-powered">Powered by a documentation generator written in Julia for this site and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></footer>
+</div>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var sb = doc.getElementById("docs-sidebar"), btn = doc.getElementById("docs-sidebar-button");
+  function closeSidebar() { sb.classList.remove("is-open"); doc.body.classList.remove("sidebar-open"); btn.setAttribute("aria-expanded", "false"); }
+  if (btn && sb) {
+    btn.addEventListener("click", function () {
+      var open = sb.classList.toggle("is-open"); doc.body.classList.toggle("sidebar-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
+    doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
+  }
+  // collapsible sections of the page tree
+  doc.querySelectorAll(".docs-chevron").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var li = b.closest("li"), open = li.classList.toggle("is-expanded");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  var act = sb && sb.querySelector("a[aria-current=page]");
+  if (act && act.scrollIntoView) { var sc = sb.querySelector(".docs-menu-scroll"); if (sc) sc.scrollTop = Math.max(0, act.offsetTop - sc.clientHeight / 3); }
+  // settings menu: theme choice
+  var gear = doc.getElementById("docs-settings-button"), panel = doc.getElementById("docs-settings");
+  if (gear && panel) {
+    gear.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden = !panel.hidden; gear.setAttribute("aria-expanded", panel.hidden ? "false" : "true"); });
+    doc.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); } });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); gear.focus(); } });
+  }
+  var sel = doc.getElementById("docs-theme-select");
+  if (sel) {
+    var cur = root.getAttribute("data-theme"); sel.value = cur === "light" || cur === "dark" ? cur : "auto";
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      if (v === "auto") { root.removeAttribute("data-theme"); try { localStorage.removeItem("mf-theme"); } catch (e) {} }
+      else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
+    });
+  }
+  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
+  if (q && res && menu) {
+    var base = q.getAttribute("data-root") || "";
+    function run() {
+      var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
+      if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
+      var words = s.split(/\s+/), hits = [];
+      for (var i = 0; i < pages.length; i++) {
+        var t = pages[i][1].toLowerCase(), ok = true;
+        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
+        if (ok) hits.push(pages[i]);
+      }
+      hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
+      res.textContent = "";
+      var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      var ul = doc.createElement("ul");
+      hits.slice(0, 60).forEach(function (p) {
+        var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
+        a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
+        a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);
+      });
+      res.appendChild(cnt); res.appendChild(ul); res.hidden = false; menu.hidden = true;
+    }
+    q.addEventListener("input", run);
+    q.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return; e.preventDefault();
+      var first = res.querySelector("a"); if (first) window.location.href = first.getAttribute("href");
+    });
+  }
+  // syntax colouring
+  var KW = {
+    julia: "function end if elseif else for while in return let do begin true false nothing missing const struct mutable module using import export try catch finally break continue where isa abstract type macro quote local global",
+    r: "function if else for while in return TRUE FALSE NULL NA Inf NaN library require repeat break next",
+    python: "def return if elif else for while in import from as True False None and or not with try except finally lambda class pass"
+  };
+  function langOf(pre) {
+    var c = pre.querySelector("code"), cls = (c ? c.className : "") + " " + pre.className;
+    if (/\bshell\b|language-(sh|bash)/.test(cls)) return null;
+    if (/language-julia/.test(cls)) return "julia";
+    if (/language-r\b|\br-code\b|\br-example\b/.test(cls)) return "r";
+    if (/language-python/.test(cls)) return "python";
+    if (pre.closest(".pane-jl")) return "julia";
+    if (pre.closest(".pane-r") || pre.closest("details.r-example")) return "r";
+    if (pre.closest(".pane-py")) return "python";
+    if (/\bsig\b/.test(pre.className) || pre.id === "julia-example" || pre.id === "julia-example-not-run") return "julia";
+    if (/\bcode\b/.test(pre.className)) return "julia";
+    return null;
+  }
+  function colour(text, lang) {
+    var kw = {}; KW[lang].split(" ").forEach(function (w) { kw[w] = 1; });
+    var out = "", i = 0, n = text.length, prev = "";
+    function span(c, s) { return '<span class="hl-' + c + '">' + esc2(s) + "</span>"; }
+    function esc2(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    while (i < n) {
+      var ch = text[i], rest = text.slice(i), m;
+      if ((i === 0 || text[i - 1] === "\n") && (m = /^(julia>|>>>|> )/.exec(rest)) && (lang === "julia" ? m[1] === "julia>" : m[1] !== "julia>")) { out += span("prompt", m[1]); i += m[1].length; prev = " "; continue; }
+      if (ch === "#") { var e = text.indexOf("\n", i); if (e === -1) e = n; out += span("comment", text.slice(i, e)); i = e; continue; }
+      if (ch === '"' || (ch === "'" && lang !== "julia")) {
+        var q3 = rest.slice(0, 3) === '\x22\x22\x22' ? '\x22\x22\x22' : ch, j = i + q3.length;
+        while (j < n && text.slice(j, j + q3.length) !== q3) { if (text[j] === "\x5c") j++; j++; }
+        j = Math.min(n, j + q3.length); out += span("string", text.slice(i, j)); i = j; prev = '"'; continue;
+      }
+      if (lang === "julia" && ch === "'" && (m = /^'(\\.|[^'\\\n])'/.exec(rest)) && !/[\w)\]]/.test(prev)) { out += span("string", m[0]); i += m[0].length; prev = "'"; continue; }
+      if (lang === "julia" && ch === ":" && /[\s(,=\[{]/.test(prev || " ") && (m = /^:[A-Za-z_][A-Za-z0-9_!]*/.exec(rest))) { out += span("symbol", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (lang === "julia" && ch === "@" && (m = /^@[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) { out += span("macro", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (/[0-9]/.test(ch) && !/[A-Za-z_0-9.]/.test(prev) && (m = /^(0x[0-9a-fA-F]+|[0-9][0-9_]*(\.[0-9]+)?([eE][-+]?[0-9]+)?)/.exec(rest))) { out += span("number", m[0]); i += m[0].length; prev = "0"; continue; }
+      if (/[A-Za-z_]/.test(ch) && (m = /^[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) {
+        if (kw[m[0]]) out += span("keyword", m[0]);
+        else if (text[i + m[0].length] === "(") out += span("call", m[0]);
+        else out += esc2(m[0]);
+        i += m[0].length; prev = "a"; continue;
+      }
+      out += esc2(ch); if (!/\s/.test(ch)) prev = ch; else prev = " "; i++;
+    }
+    return out;
+  }
+  doc.querySelectorAll("main pre").forEach(function (pre) {
+    var lang = langOf(pre); if (!lang) return;
+    var target = pre.querySelector("code") || pre;
+    if (target.children.length) return;
+    target.innerHTML = colour(target.textContent, lang);
+    pre.classList.add("hl", "hl-" + lang);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R checks · Metafor.jl</title>
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
+<link rel="stylesheet" type="text/css" href="../assets/documenter-like.css" />
+<script defer src="../assets/search-index.js"></script>
+<link rel="canonical" href="https://itchyshin.github.io/Metafor.jl/r-check/index.html">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="docs-backdrop" aria-hidden="true"></div>
+<aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
+  <div class="docs-sidebar-head">
+    <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
+    <p class="docs-version">early preview &middot; not registered</p>
+    <form class="docs-search" role="search" onsubmit="return false">
+      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+    </form>
+  </div>
+  <div class="docs-search-results" id="docs-search-results" hidden></div>
+  <div class="docs-menu-scroll">
+    <ul class="docs-menu docs-menu-home"><li><div class="docs-tocrow"><a class="tocitem" href="../index.html">Home</a></div></li></ul>
+    <nav class="nav" aria-label="Main">
+  <ul class="docs-menu">
+    <li><div class="docs-tocrow"><a class="tocitem" href="../getting-started.html">Getting started</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../reference/index.html">Reference</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Reference"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../reference/index.html#effect-sizes-outcome-measures-data-prep"><span class="docs-label">Effect Sizes / Outcome Measures / Data Prep</span></a></li><li><a href="../reference/index.html#model-fitting"><span class="docs-label">Model Fitting</span></a></li><li><a href="../reference/index.html#plots-figures"><span class="docs-label">Plots / Figures</span></a></li><li><a href="../reference/index.html#publication-bias"><span class="docs-label">Publication Bias</span></a></li><li><a href="../reference/index.html#inference-methods"><span class="docs-label">Inference Methods</span></a></li><li><a href="../reference/index.html#model-diagnostics"><span class="docs-label">Model Diagnostics</span></a></li><li><a href="../reference/index.html#print-methods"><span class="docs-label">Print Methods</span></a></li><li><a href="../reference/index.html#extractor-functions"><span class="docs-label">Extractor Functions</span></a></li><li><a href="../reference/index.html#convenience-functions"><span class="docs-label">Convenience Functions</span></a></li><li><a href="../reference/index.html#other-methods"><span class="docs-label">Other Methods</span></a></li><li><a href="../reference/index.html#julia-side-types-and-helpers"><span class="docs-label">Julia-side types and helpers</span></a></li><li><a href="../reference/index.html#data-types"><span class="docs-label">Data types</span></a></li><li><a href="../reference/index.html#r-help-topics"><span class="docs-label">R help topics</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../analyses/index.html">Analysis examples</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Analysis examples"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../analyses/p1-bcg-metaregression.html"><span class="docs-label">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</span></a></li><li><a href="../analyses/p2-ee-vs-re-smd.html"><span class="docs-label">Equal-effects or random-effects? Standardised mean differences in nine trials</span></a></li><li><a href="../analyses/p3-tau2-estimators.html"><span class="docs-label">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</span></a></li><li><a href="../analyses/p4-knha-prediction.html"><span class="docs-label">Knapp-Hartung adjustment and prediction intervals</span></a></li><li><a href="../analyses/binary.html"><span class="docs-label">Binary data: Mantel-Haenszel and Peto against inverse variance</span></a></li><li><a href="../analyses/multilevel.html"><span class="docs-label">Multilevel model: schools nested in districts</span></a></li><li><a href="../analyses/multilevel-vcalc.html"><span class="docs-label">Multilevel meta-analysis with a known sampling covariance matrix</span></a></li><li><a href="../analyses/multivariate.html"><span class="docs-label">Multivariate model with a given sampling covariance matrix</span></a></li><li><a href="../analyses/heterogeneity.html"><span class="docs-label">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</span></a></li><li><a href="../analyses/pubbias.html"><span class="docs-label">Is the pooled effect inflated by publication bias?</span></a></li><li><a href="../analyses/influence.html"><span class="docs-label">Outliers and influential studies: residuals, leave-one-out, Cook's distance and DFBETAS</span></a></li><li><a href="../analyses/yusuf1985.html"><span class="docs-label">Peto's method for sparse trials: beta blockers after a heart attack</span></a></li><li><a href="../analyses/raudenbush1985.html"><span class="docs-label">Teacher expectancy: random effects, a moderator, predictions and BLUPs</span></a></li><li><a href="../analyses/raudenbush2009.html"><span class="docs-label">Estimators of between-study variance, Knapp-Hartung and robust inference</span></a></li><li><a href="../analyses/miller1978.html"><span class="docs-label">Pooling proportions with the Freeman-Tukey double arcsine transformation</span></a></li><li><a href="../analyses/morris2008.html"><span class="docs-label">Standardized mean change in pre-post studies</span></a></li><li><a href="../analyses/normand1999.html"><span class="docs-label">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</span></a></li><li><a href="../analyses/berkey1995.html"><span class="docs-label">Random-effects meta-regression of the BCG vaccine trials</span></a></li><li><a href="../analyses/dersimonian2007.html"><span class="docs-label">Comparing estimators of the between-study variance</span></a></li><li><a href="../analyses/gleser2009.html"><span class="docs-label">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</span></a></li><li><a href="../analyses/rothman2008.html"><span class="docs-label">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</span></a></li><li><a href="../analyses/viechtbauer2005.html"><span class="docs-label">Eight estimators of the between-study variance in the random-effects model</span></a></li><li><a href="../analyses/viechtbauer2007a.html"><span class="docs-label">Confidence intervals for the between-study variance</span></a></li><li><a href="../analyses/viechtbauer2007b.html"><span class="docs-label">Random-effects models and moderators: St. John's wort for depression</span></a></li><li><a href="../analyses/stijnen2010.html"><span class="docs-label">Sparse event data: exact likelihoods in place of the normal approximation</span></a></li><li><a href="../analyses/vanhouwelingen1993.html"><span class="docs-label">Odds ratios from 2x2 tables: the exact conditional likelihood</span></a></li><li><a href="../analyses/vanhouwelingen2002.html"><span class="docs-label">From one effect size per trial to a bivariate model of the two arms</span></a></li><li><a href="../analyses/henmi2010.html"><span class="docs-label">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</span></a></li><li><a href="../analyses/konstantopoulos2011.html"><span class="docs-label">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</span></a></li><li><a href="../analyses/lipsey2001.html"><span class="docs-label">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</span></a></li><li><a href="../analyses/cumulative-lau1992.html"><span class="docs-label">Cumulative meta-analysis over time</span></a></li><li><a href="../analyses/cluster-robust.html"><span class="docs-label">Cluster-robust inference for dependent effect sizes</span></a></li><li><a href="../analyses/funnel-asymmetry-magnesium.html"><span class="docs-label">Funnel asymmetry tests and their options: the magnesium trials</span></a></li><li><a href="../analyses/network-senn2013.html"><span class="docs-label">Network meta-analysis from contrasts: glucose-lowering drugs</span></a></li><li><a href="../analyses/matreg-craft2003.html"><span class="docs-label">Regression from pooled correlation matrices</span></a></li><li><a href="../analyses/proportions-glmm.html"><span class="docs-label">Pooling single proportions: transformations against a binomial model</span></a></li><li><a href="../analyses/network-hasselblad1998.html"><span class="docs-label">Network meta-analysis from arm-level counts: smoking cessation</span></a></li><li><a href="../analyses/kalaian1996.html"><span class="docs-label">Two outcomes per study with missing outcomes: coaching for the SAT</span></a></li><li><a href="../analyses/ishak2007.html"><span class="docs-label">Repeated measurements over time: autoregressive structures</span></a></li><li><a href="../analyses/phylogenetic-lim2014.html"><span class="docs-label">Phylogenetic meta-analysis: a known correlation matrix among species</span></a></li><li><a href="../analyses/spatial-maire2019.html"><span class="docs-label">Spatially correlated effects: distance-based structures</span></a></li><li><a href="../analyses/rare-events-nissen2007.html"><span class="docs-label">Rare events: Mantel-Haenszel, Peto and exact models compared</span></a></li><li><a href="../analyses/crede2010.html"><span class="docs-label">Crede et al. (2010): class attendance and grades</span></a></li><li><a href="../analyses/selection-models.html"><span class="docs-label">Selection models: step functions and smooth weight functions</span></a></li><li><a href="../analyses/location-scale.html"><span class="docs-label">Location-scale models: predictors of heterogeneity</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../plots.html">Plots</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Plots"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../plots/forest.html"><span class="docs-label">Forest plot</span></a></li><li><a href="../plots/funnel.html"><span class="docs-label">Funnel plot</span></a></li><li><a href="../plots/radial.html"><span class="docs-label">Radial (Galbraith) plot</span></a></li><li><a href="../plots/labbe.html"><span class="docs-label">L'Abbe plot</span></a></li><li><a href="../plots/baujat.html"><span class="docs-label">Baujat plot</span></a></li><li><a href="../plots/qqnorm.html"><span class="docs-label">Normal quantile-quantile plot</span></a></li><li><a href="../plots/regplot.html"><span class="docs-label">Meta-regression plot</span></a></li><li><a href="../plots/cumul.html"><span class="docs-label">Cumulative meta-analysis plots</span></a></li><li><a href="../plots/influence.html"><span class="docs-label">Influence diagnostics plot</span></a></li><li><a href="../plots/profile.html"><span class="docs-label">Profile likelihood plot</span></a></li><li><a href="../plots/gosh.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/plotrma.html"><span class="docs-label">Default plot of a fitted model</span></a></li><li><a href="../plots/forest-het.html"><span class="docs-label">Forest plot with counts and heterogeneity</span></a></li><li><a href="../plots/forest-subgroups.html"><span class="docs-label">Forest plot by subgroup</span></a></li><li><a href="../plots/forest-multici.html"><span class="docs-label">Forest plot with two interval levels</span></a></li><li><a href="../plots/forest-textpos.html"><span class="docs-label">Forest plot with a moved text column</span></a></li><li><a href="../plots/forest-superscript.html"><span class="docs-label">Forest plot with superscript labels</span></a></li><li><a href="../plots/forest-grouped.html"><span class="docs-label">Forest plot of many estimates per study</span></a></li><li><a href="../plots/orchard.html"><span class="docs-label">Orchard-style forest plot</span></a></li><li><a href="../plots/caterpillar.html"><span class="docs-label">Caterpillar plot</span></a></li><li><a href="../plots/exact-ci.html"><span class="docs-label">Wald and exact confidence intervals</span></a></li><li><a href="../plots/aggregated.html"><span class="docs-label">Forest plot of aggregated estimates</span></a></li><li><a href="../plots/missing.html"><span class="docs-label">Forest plot that keeps missing data</span></a></li><li><a href="../plots/labbe-plot.html"><span class="docs-label">The L'Abbe plot for binary outcomes</span></a></li><li><a href="../plots/forest-plot-revman.html"><span class="docs-label">Forest plot in a RevMan-like layout</span></a></li><li><a href="../plots/funnel-plot-with-limit-estimate.html"><span class="docs-label">Funnel plot with a limit estimate</span></a></li><li><a href="../plots/contour-enhanced-funnel-plot-2.html"><span class="docs-label">Contour-enhanced funnel plot with precision on the vertical axis</span></a></li><li><a href="../plots/forest-plot-bmj.html"><span class="docs-label">Forest plot in the style of a journal figure</span></a></li><li><a href="../plots/forest-plot-orchard-style.html"><span class="docs-label">Forest plot in orchard style</span></a></li><li><a href="../plots/gosh-plot.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/permutation-distribution.html"><span class="docs-label">Plot of a permutation distribution</span></a></li><li><a href="../plots/profile-likelihood-multilevel.html"><span class="docs-label">Profile likelihood plots for multilevel models</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../function-map.html">Function map</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../tips.html">Tips</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../notes/index.html">Tips and notes</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Tips and notes"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../notes/assembling-data-or.html"><span class="docs-label">Assembling data for a meta-analysis of odds ratios</span></a></li><li><a href="../notes/assembling-data-smd.html"><span class="docs-label">Assembling data for a meta-analysis of standardized mean differences</span></a></li><li><a href="../notes/input-to-rma-function.html"><span class="docs-label">Giving effect sizes to rma(): variances or standard errors</span></a></li><li><a href="../notes/regression-with-rma.html"><span class="docs-label">Linear regression and the mixed-effects meta-regression model</span></a></li><li><a href="../notes/rma-uni-vs-rma-mv.html"><span class="docs-label">A comparison of rma() and rma.mv()</span></a></li><li><a href="../notes/rma-vs-lm-lme-lmer.html"><span class="docs-label">A comparison of rma() with lm(), lme() and lmer()</span></a></li><li><a href="../notes/two-stage-analysis.html"><span class="docs-label">Two-stage analysis versus linear mixed-effects models</span></a></li><li><a href="../notes/comp-mh-different-software.html"><span class="docs-label">Comparing the Mantel-Haenszel method across programs</span></a></li><li><a href="../notes/random-effects-mh-method.html"><span class="docs-label">The random-effects Mantel-Haenszel method</span></a></li><li><a href="../notes/hunter-schmidt-method.html"><span class="docs-label">Hunter and Schmidt estimator for correlations</span></a></li><li><a href="../notes/clogit-paired-binary-data.html"><span class="docs-label">Matched-pair binary data: conditional logistic regression in a meta-analysis</span></a></li><li><a href="../notes/models-with-or-without-intercept.html"><span class="docs-label">Meta-regression models with or without an intercept</span></a></li><li><a href="../notes/meta-regression-with-log-rr.html"><span class="docs-label">Reading meta-regression coefficients when the outcome is a log risk ratio</span></a></li><li><a href="../notes/testing-factors-lincoms.html"><span class="docs-label">Testing factors and linear combinations of coefficients</span></a></li><li><a href="../notes/multiple-factors-interactions.html"><span class="docs-label">Models with multiple factors and their interactions</span></a></li><li><a href="../notes/computing-adjusted-effects.html"><span class="docs-label">Computing adjusted effects from a meta-regression</span></a></li><li><a href="../notes/diff-omnibus-vs-individual-tests.html"><span class="docs-label">Why the omnibus test and the tests of single coefficients can disagree</span></a></li><li><a href="../notes/increasing-tau2-when-adding-moderators.html"><span class="docs-label">When tau^2 goes up after adding a moderator</span></a></li><li><a href="../notes/ci-for-r2.html"><span class="docs-label">Confidence intervals for R2 in a meta-regression</span></a></li><li><a href="../notes/comp-two-independent-estimates.html"><span class="docs-label">Comparing estimates of independent meta-analyses</span></a></li><li><a href="../notes/different-tau2-across-subgroups.html"><span class="docs-label">Letting tau^2 differ across subgroups</span></a></li><li><a href="../notes/non-linear-meta-regression.html"><span class="docs-label">Curved relationships in meta-regression</span></a></li><li><a href="../notes/bootstrapping-with-ma.html"><span class="docs-label">Bootstrapping with meta-analytic models</span></a></li><li><a href="../notes/model-selection-with-glmulti-and-mumin.html"><span class="docs-label">Model selection and multimodel inference for a meta-regression</span></a></li><li><a href="../notes/multiple-imputation-with-mice-and-metafor.html"><span class="docs-label">Multiple imputation for missing moderators</span></a></li><li><a href="../notes/i2-multilevel-multivariate.html"><span class="docs-label">I^2 for multilevel and multivariate models</span></a></li><li><a href="../notes/weights-in-rma-mv-models.html"><span class="docs-label">Weights in models fitted with rma.mv()</span></a></li><li><a href="../notes/speeding-up-model-fitting.html"><span class="docs-label">Speeding up model fitting</span></a></li><li><a href="../notes/convergence-problems-rma.html"><span class="docs-label">Convergence problems with the rma() function</span></a></li><li><a href="../notes/convergence-problems-rma-mv.html"><span class="docs-label">Convergence problems with rma.mv()</span></a></li><li><a href="../notes/model-selection-with-glmulti.html"><span class="docs-label">Model selection with an all-subsets search (replaces the glmulti page)</span></a></li><li><a href="../notes/rma-vs-lm-and-lme.html"><span class="docs-label">A comparison of rma() with lm() and lme() (superseded)</span></a></li><li><a href="../notes/deltamethod.html"><span class="docs-label">Standard errors of transformed estimates: the delta method</span></a></li><li><a href="../notes/blup-ranef-multilevel.html"><span class="docs-label">Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a></li><li><a href="../notes/effect-size-conversion.html"><span class="docs-label">Recovering effect sizes from incomplete reports</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../recipes.html">Recipes</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../datasets.html">Datasets</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../help.html">Help</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../faq.html">FAQ</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../features.html">Features</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../compared-with-r.html">Compared with R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../match-r.html">How closely we match R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../three-way.html">R, Python and Julia compared</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../verification.html">Verification</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../limitations.html">Limitations</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../news.html">News</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../updates.html">Updates</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../credits-and-links.html">Credits and links</a></div></li>
+  </ul>
+</nav>
+  </div>
+</aside>
+<div class="docs-main">
+  <header class="docs-navbar">
+    <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html" aria-current="page">R checks</a></li></ol></nav>
+    <div class="docs-right">
+      <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
+      <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
+        <p class="docs-settings-title">Settings</p>
+        <label for="docs-theme-select">Theme</label>
+        <select id="docs-theme-select">
+          <option value="auto">Automatic (follow the system)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="docs-settings-note">Generated on 2026-12-02 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="content">
+<p class="notice">Preview built 2026-12-02, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<h1>R checks</h1><p class="lead">Every lesson page of this site shows Julia only. For each lesson, the page below sets the Julia numbers beside R metafor 5.3-4 with the difference and a check against the tolerance. Each lesson has a badge under its title that links here. For the overall picture see <a href="../match-r.html">How closely we match R</a> and <a href="../verification.html">Verification</a>.</p>
+<h2 id="analyses">Analyses (45 pages)</h2><table class="ref wrap-first"><thead><tr><th>Lesson</th><th>Values compared</th><th>Largest difference</th><th>Above tolerance</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../analyses/p1-bcg-metaregression.html">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</a></td><td>57</td><td>7.4e-10</td><td>0</td><td><a href="../r-check/analyses/p1-bcg-metaregression.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/binary.html">Binary data: Mantel-Haenszel and Peto against inverse variance</a></td><td>44</td><td>3.4e-13</td><td>0</td><td><a href="../r-check/analyses/binary.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/cluster-robust.html">Cluster-robust inference for dependent effect sizes</a></td><td>124</td><td>2.8e-2</td><td>4</td><td><a href="../r-check/analyses/cluster-robust.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/dersimonian2007.html">Comparing estimators of the between-study variance</a></td><td>90</td><td>5.0e-14</td><td>0</td><td><a href="../r-check/analyses/dersimonian2007.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/viechtbauer2007a.html">Confidence intervals for the between-study variance</a></td><td>82</td><td>1.2e-11</td><td>0</td><td><a href="../r-check/analyses/viechtbauer2007a.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/crede2010.html">Crede et al. (2010): class attendance and grades</a></td><td>71</td><td>2.4e-8</td><td>0</td><td><a href="../r-check/analyses/crede2010.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/cumulative-lau1992.html">Cumulative meta-analysis over time</a></td><td>18</td><td>5.0e-14</td><td>0</td><td><a href="../r-check/analyses/cumulative-lau1992.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/viechtbauer2005.html">Eight estimators of the between-study variance in the random-effects model</a></td><td>47</td><td>1.8e-14</td><td>0</td><td><a href="../r-check/analyses/viechtbauer2005.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/p2-ee-vs-re-smd.html">Equal-effects or random-effects? Standardised mean differences in nine trials</a></td><td>28</td><td>3.0e-12</td><td>0</td><td><a href="../r-check/analyses/p2-ee-vs-re-smd.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/normand1999.html">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</a></td><td>66</td><td>4.5e-13</td><td>0</td><td><a href="../r-check/analyses/normand1999.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/raudenbush2009.html">Estimators of between-study variance, Knapp-Hartung and robust inference</a></td><td>95</td><td>5.7e-14</td><td>0</td><td><a href="../r-check/analyses/raudenbush2009.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/vanhouwelingen2002.html">From one effect size per trial to a bivariate model of the two arms</a></td><td>62</td><td>8.0e-7</td><td>0</td><td><a href="../r-check/analyses/vanhouwelingen2002.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/funnel-asymmetry-magnesium.html">Funnel asymmetry tests and their options: the magnesium trials</a></td><td>239</td><td>1.1e-12</td><td>0</td><td><a href="../r-check/analyses/funnel-asymmetry-magnesium.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/henmi2010.html">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</a></td><td>33</td><td>3.6e-14</td><td>0</td><td><a href="../r-check/analyses/henmi2010.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/heterogeneity.html">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</a></td><td>98</td><td>3.6e-13</td><td>0</td><td><a href="../r-check/analyses/heterogeneity.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/pubbias.html">Is the pooled effect inflated by publication bias?</a></td><td>71</td><td>1.3e-6</td><td>1</td><td><a href="../r-check/analyses/pubbias.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/p4-knha-prediction.html">Knapp-Hartung adjustment and prediction intervals</a></td><td>72</td><td>5.3e-14</td><td>0</td><td><a href="../r-check/analyses/p4-knha-prediction.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/konstantopoulos2011.html">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</a></td><td>58</td><td>3.9e-9</td><td>0</td><td><a href="../r-check/analyses/konstantopoulos2011.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/lipsey2001.html">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</a></td><td>39</td><td>2.4e-12</td><td>0</td><td><a href="../r-check/analyses/lipsey2001.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/location-scale.html">Location-scale models: predictors of heterogeneity</a></td><td>104</td><td>2.4e-4</td><td>4</td><td><a href="../r-check/analyses/location-scale.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/multilevel-vcalc.html">Multilevel meta-analysis with a known sampling covariance matrix</a></td><td>25</td><td>2.2e-10</td><td>0</td><td><a href="../r-check/analyses/multilevel-vcalc.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/multilevel.html">Multilevel model: schools nested in districts</a></td><td>41</td><td>2.0e-9</td><td>0</td><td><a href="../r-check/analyses/multilevel.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/multivariate.html">Multivariate model with a given sampling covariance matrix</a></td><td>62</td><td>8.0e-7</td><td>0</td><td><a href="../r-check/analyses/multivariate.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/network-hasselblad1998.html">Network meta-analysis from arm-level counts: smoking cessation</a></td><td>68</td><td>2.4e-10</td><td>0</td><td><a href="../r-check/analyses/network-hasselblad1998.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/network-senn2013.html">Network meta-analysis from contrasts: glucose-lowering drugs</a></td><td>86</td><td>4.7e-8</td><td>0</td><td><a href="../r-check/analyses/network-senn2013.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/vanhouwelingen1993.html">Odds ratios from 2x2 tables: the exact conditional likelihood</a></td><td>61</td><td>2.6e-4</td><td>10</td><td><a href="../r-check/analyses/vanhouwelingen1993.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/influence.html">Outliers and influential studies: residuals, leave-one-out, Cook's distance and DFBETAS</a></td><td>16</td><td>3.0e-12</td><td>0</td><td><a href="../r-check/analyses/influence.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/yusuf1985.html">Peto's method for sparse trials: beta blockers after a heart attack</a></td><td>48</td><td>9.0e-13</td><td>0</td><td><a href="../r-check/analyses/yusuf1985.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/phylogenetic-lim2014.html">Phylogenetic meta-analysis: a known correlation matrix among species</a></td><td>69</td><td>8.3e-8</td><td>0</td><td><a href="../r-check/analyses/phylogenetic-lim2014.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/miller1978.html">Pooling proportions with the Freeman-Tukey double arcsine transformation</a></td><td>16</td><td>4.3e-14</td><td>0</td><td><a href="../r-check/analyses/miller1978.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/proportions-glmm.html">Pooling single proportions: transformations against a binomial model</a></td><td>116</td><td>1.4e-7</td><td>0</td><td><a href="../r-check/analyses/proportions-glmm.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/berkey1995.html">Random-effects meta-regression of the BCG vaccine trials</a></td><td>63</td><td>2.8e-13</td><td>0</td><td><a href="../r-check/analyses/berkey1995.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/viechtbauer2007b.html">Random-effects models and moderators: St. John's wort for depression</a></td><td>64</td><td>2.0e-13</td><td>0</td><td><a href="../r-check/analyses/viechtbauer2007b.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/rare-events-nissen2007.html">Rare events: Mantel-Haenszel, Peto and exact models compared</a></td><td>153</td><td>1.0e+0</td><td>9</td><td><a href="../r-check/analyses/rare-events-nissen2007.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/matreg-craft2003.html">Regression from pooled correlation matrices</a></td><td>164</td><td>2.4e-7</td><td>0</td><td><a href="../r-check/analyses/matreg-craft2003.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/ishak2007.html">Repeated measurements over time: autoregressive structures</a></td><td>128</td><td>8.3e-5</td><td>17</td><td><a href="../r-check/analyses/ishak2007.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/selection-models.html">Selection models: step functions and smooth weight functions</a></td><td>169</td><td>2.2e-2</td><td>0</td><td><a href="../r-check/analyses/selection-models.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/p3-tau2-estimators.html">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</a></td><td>82</td><td>8.5e-14</td><td>0</td><td><a href="../r-check/analyses/p3-tau2-estimators.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/gleser2009.html">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</a></td><td>76</td><td>3.7e-14</td><td>0</td><td><a href="../r-check/analyses/gleser2009.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/stijnen2010.html">Sparse event data: exact likelihoods in place of the normal approximation</a></td><td>143</td><td>1.9e-3</td><td>24</td><td><a href="../r-check/analyses/stijnen2010.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/spatial-maire2019.html">Spatially correlated effects: distance-based structures</a></td><td>70</td><td>9.7e-9</td><td>0</td><td><a href="../r-check/analyses/spatial-maire2019.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/morris2008.html">Standardized mean change in pre-post studies</a></td><td>20</td><td>9.0e-13</td><td>0</td><td><a href="../r-check/analyses/morris2008.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/rothman2008.html">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</a></td><td>80</td><td>3.0e-7</td><td>0</td><td><a href="../r-check/analyses/rothman2008.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/raudenbush1985.html">Teacher expectancy: random effects, a moderator, predictions and BLUPs</a></td><td>76</td><td>3.6e-14</td><td>0</td><td><a href="../r-check/analyses/raudenbush1985.html">numbers checked</a></td></tr>
+<tr><td><a href="../analyses/kalaian1996.html">Two outcomes per study with missing outcomes: coaching for the SAT</a></td><td>132</td><td>2.9e-8</td><td>0</td><td><a href="../r-check/analyses/kalaian1996.html">numbers checked</a></td></tr>
+</tbody></table>
+<h2 id="notes">Tips and notes (32 pages)</h2><table class="ref wrap-first"><thead><tr><th>Lesson</th><th>Values compared</th><th>Largest difference</th><th>Above tolerance</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../notes/rma-uni-vs-rma-mv.html">A comparison of rma() and rma.mv()</a></td><td>81</td><td>2.2e-9</td><td>0</td><td><a href="../r-check/notes/rma-uni-vs-rma-mv.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/assembling-data-or.html">Assembling data for a meta-analysis of odds ratios</a></td><td>21</td><td>4.5e-13</td><td>0</td><td><a href="../r-check/notes/assembling-data-or.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/assembling-data-smd.html">Assembling data for a meta-analysis of standardized mean differences</a></td><td>17</td><td>3.9e-12</td><td>0</td><td><a href="../r-check/notes/assembling-data-smd.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/bootstrapping-with-ma.html">Bootstrapping with meta-analytic models</a></td><td>17</td><td>3.6e-15</td><td>0</td><td><a href="../r-check/notes/bootstrapping-with-ma.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/comp-two-independent-estimates.html">Comparing estimates of independent meta-analyses</a></td><td>38</td><td>1.6e-10</td><td>0</td><td><a href="../r-check/notes/comp-two-independent-estimates.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/comp-mh-different-software.html">Comparing the Mantel-Haenszel method across programs</a></td><td>68</td><td>5.0e-14</td><td>0</td><td><a href="../r-check/notes/comp-mh-different-software.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/computing-adjusted-effects.html">Computing adjusted effects from a meta-regression</a></td><td>46</td><td>2.4e-13</td><td>0</td><td><a href="../r-check/notes/computing-adjusted-effects.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/ci-for-r2.html">Confidence intervals for R2 in a meta-regression</a></td><td>23</td><td>6.6e-13</td><td>0</td><td><a href="../r-check/notes/ci-for-r2.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/convergence-problems-rma-mv.html">Convergence problems with rma.mv()</a></td><td>43</td><td>4.9e-6</td><td>3</td><td><a href="../r-check/notes/convergence-problems-rma-mv.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/convergence-problems-rma.html">Convergence problems with the rma() function</a></td><td>25</td><td>8.1e-12</td><td>0</td><td><a href="../r-check/notes/convergence-problems-rma.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/non-linear-meta-regression.html">Curved relationships in meta-regression</a></td><td>26</td><td>1.2e-10</td><td>0</td><td><a href="../r-check/notes/non-linear-meta-regression.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/input-to-rma-function.html">Giving effect sizes to rma(): variances or standard errors</a></td><td>32</td><td>2.1e-14</td><td>0</td><td><a href="../r-check/notes/input-to-rma-function.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/hunter-schmidt-method.html">Hunter and Schmidt estimator for correlations</a></td><td>35</td><td>2.8e-14</td><td>0</td><td><a href="../r-check/notes/hunter-schmidt-method.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/i2-multilevel-multivariate.html">I^2 for multilevel and multivariate models</a></td><td>35</td><td>1.4e-5</td><td>1</td><td><a href="../r-check/notes/i2-multilevel-multivariate.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/different-tau2-across-subgroups.html">Letting tau^2 differ across subgroups</a></td><td>70</td><td>1.3e-4</td><td>4</td><td><a href="../r-check/notes/different-tau2-across-subgroups.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/clogit-paired-binary-data.html">Matched-pair binary data: conditional logistic regression in a meta-analysis</a></td><td>24</td><td>8.9e-8</td><td>0</td><td><a href="../r-check/notes/clogit-paired-binary-data.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/models-with-or-without-intercept.html">Meta-regression models with or without an intercept</a></td><td>59</td><td>4.0e-13</td><td>0</td><td><a href="../r-check/notes/models-with-or-without-intercept.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/model-selection-with-glmulti-and-mumin.html">Model selection and multimodel inference for a meta-regression</a></td><td>63</td><td>9.2e-14</td><td>0</td><td><a href="../r-check/notes/model-selection-with-glmulti-and-mumin.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/model-selection-with-glmulti.html">Model selection with an all-subsets search (replaces the glmulti page)</a></td><td>43</td><td>5.0e-14</td><td>0</td><td><a href="../r-check/notes/model-selection-with-glmulti.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/multiple-factors-interactions.html">Models with multiple factors and their interactions</a></td><td>80</td><td>7.1e-14</td><td>0</td><td><a href="../r-check/notes/multiple-factors-interactions.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/multiple-imputation-with-mice-and-metafor.html">Multiple imputation for missing moderators</a></td><td>41</td><td>4.4e-15</td><td>0</td><td><a href="../r-check/notes/multiple-imputation-with-mice-and-metafor.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/meta-regression-with-log-rr.html">Reading meta-regression coefficients when the outcome is a log risk ratio</a></td><td>97</td><td>3.7e-13</td><td>0</td><td><a href="../r-check/notes/meta-regression-with-log-rr.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/effect-size-conversion.html">Recovering effect sizes from incomplete reports</a></td><td>10</td><td>4.3e-15</td><td>0</td><td><a href="../r-check/notes/effect-size-conversion.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/speeding-up-model-fitting.html">Speeding up model fitting</a></td><td>25</td><td>2.1e-7</td><td>0</td><td><a href="../r-check/notes/speeding-up-model-fitting.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/deltamethod.html">Standard errors of transformed estimates: the delta method</a></td><td>59</td><td>5.2e-5</td><td>4</td><td><a href="../r-check/notes/deltamethod.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/blup-ranef-multilevel.html">Study-level predictions from multilevel models: ranef(), blup() and predict()</a></td><td>46</td><td>2.3e-10</td><td>0</td><td><a href="../r-check/notes/blup-ranef-multilevel.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/testing-factors-lincoms.html">Testing factors and linear combinations of coefficients</a></td><td>70</td><td>3.7e-13</td><td>0</td><td><a href="../r-check/notes/testing-factors-lincoms.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/random-effects-mh-method.html">The random-effects Mantel-Haenszel method</a></td><td>27</td><td>5.7e-14</td><td>0</td><td><a href="../r-check/notes/random-effects-mh-method.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/two-stage-analysis.html">Two-stage analysis versus linear mixed-effects models</a></td><td>25</td><td>1.7e-5</td><td>5</td><td><a href="../r-check/notes/two-stage-analysis.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/weights-in-rma-mv-models.html">Weights in models fitted with rma.mv()</a></td><td>19</td><td>1.1e-7</td><td>0</td><td><a href="../r-check/notes/weights-in-rma-mv-models.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/increasing-tau2-when-adding-moderators.html">When tau^2 goes up after adding a moderator</a></td><td>29</td><td>1.8e-13</td><td>0</td><td><a href="../r-check/notes/increasing-tau2-when-adding-moderators.html">numbers checked</a></td></tr>
+<tr><td><a href="../notes/diff-omnibus-vs-individual-tests.html">Why the omnibus test and the tests of single coefficients can disagree</a></td><td>41</td><td>1.8e-11</td><td>0</td><td><a href="../r-check/notes/diff-omnibus-vs-individual-tests.html">numbers checked</a></td></tr>
+</tbody></table>
+<h2 id="pages">The Tips and Cheat sheet pages (2 pages)</h2><table class="ref wrap-first"><thead><tr><th>Lesson</th><th>Values compared</th><th>Largest difference</th><th>Above tolerance</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../cheat-sheet.html">Cheat sheet</a></td><td></td><td></td><td></td><td><a href="../r-check/cheat-sheet.html">R names and values</a></td></tr>
+<tr><td><a href="../tips.html">Tips</a></td><td>44</td><td>6.0e-6</td><td>2</td><td><a href="../r-check/tips.html">numbers checked</a></td></tr>
+</tbody></table>
+<h2 id="help">Help, Datasets, FAQ and Recipes (4 pages)</h2><table class="ref wrap-first"><thead><tr><th>Lesson</th><th>Values compared</th><th>Largest difference</th><th>Above tolerance</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../datasets.html">Datasets: the metadat data in Julia</a></td><td>27</td><td>2.9e-11</td><td>0</td><td><a href="../r-check/datasets.html">numbers checked</a></td></tr>
+<tr><td><a href="../help.html">Documentation and help</a></td><td>6</td><td>2.8e-13</td><td>0</td><td><a href="../r-check/help.html">numbers checked</a></td></tr>
+<tr><td><a href="../faq.html">Frequently asked questions</a></td><td>31</td><td>5.7e-14</td><td>0</td><td><a href="../r-check/faq.html">numbers checked</a></td></tr>
+<tr><td><a href="../recipes.html">Frequently needed recipes</a></td><td>115</td><td>3.2e-11</td><td>0</td><td><a href="../r-check/recipes.html">numbers checked</a></td></tr>
+</tbody></table>
+<h2 id="plots">Plots (32 pages)</h2><table class="ref wrap-first"><thead><tr><th>Lesson</th><th>Values compared</th><th>Largest difference</th><th>Above tolerance</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../plots/baujat.html">Baujat plot</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/baujat.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/caterpillar.html">Caterpillar plot</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/caterpillar.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/contour-enhanced-funnel-plot-2.html">Contour-enhanced funnel plot with precision on the vertical axis</a></td><td>17</td><td>4.3e-14</td><td>0</td><td><a href="../r-check/plots/contour-enhanced-funnel-plot-2.html">numbers checked</a></td></tr>
+<tr><td><a href="../plots/cumul.html">Cumulative meta-analysis plots</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/cumul.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/plotrma.html">Default plot of a fitted model</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/plotrma.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/forest.html">Forest plot</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/forest.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/forest-subgroups.html">Forest plot by subgroup</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/forest-subgroups.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/forest-plot-revman.html">Forest plot in a RevMan-like layout</a></td><td>35</td><td>4.3e-14</td><td>0</td><td><a href="../r-check/plots/forest-plot-revman.html">numbers checked</a></td></tr>
+<tr><td><a href="../plots/forest-plot-orchard-style.html">Forest plot in orchard style</a></td><td>52</td><td>1.1e-9</td><td>0</td><td><a href="../r-check/plots/forest-plot-orchard-style.html">numbers checked</a></td></tr>
+<tr><td><a href="../plots/forest-plot-bmj.html">Forest plot in the style of a journal figure</a></td><td>29</td><td>4.6e-14</td><td>0</td><td><a href="../r-check/plots/forest-plot-bmj.html">numbers checked</a></td></tr>
+<tr><td><a href="../plots/aggregated.html">Forest plot of aggregated estimates</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/aggregated.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/forest-grouped.html">Forest plot of many estimates per study</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/forest-grouped.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/missing.html">Forest plot that keeps missing data</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/missing.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/forest-textpos.html">Forest plot with a moved text column</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/forest-textpos.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/forest-het.html">Forest plot with counts and heterogeneity</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/forest-het.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/forest-superscript.html">Forest plot with superscript labels</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/forest-superscript.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/forest-multici.html">Forest plot with two interval levels</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/forest-multici.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/funnel.html">Funnel plot</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/funnel.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/funnel-plot-with-limit-estimate.html">Funnel plot with a limit estimate</a></td><td>25</td><td>3.6e-14</td><td>0</td><td><a href="../r-check/plots/funnel-plot-with-limit-estimate.html">numbers checked</a></td></tr>
+<tr><td><a href="../plots/gosh.html">GOSH plot</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/gosh.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/gosh-plot.html">GOSH plot</a></td><td>50</td><td>2.8e-12</td><td>0</td><td><a href="../r-check/plots/gosh-plot.html">numbers checked</a></td></tr>
+<tr><td><a href="../plots/influence.html">Influence diagnostics plot</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/influence.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/labbe.html">L'Abbe plot</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/labbe.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/regplot.html">Meta-regression plot</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/regplot.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/qqnorm.html">Normal quantile-quantile plot</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/qqnorm.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/orchard.html">Orchard-style forest plot</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/orchard.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/permutation-distribution.html">Plot of a permutation distribution</a></td><td>58</td><td>2.2e-14</td><td>0</td><td><a href="../r-check/plots/permutation-distribution.html">numbers checked</a></td></tr>
+<tr><td><a href="../plots/profile.html">Profile likelihood plot</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/profile.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/profile-likelihood-multilevel.html">Profile likelihood plots for multilevel models</a></td><td>99</td><td>1.0e+0</td><td>1</td><td><a href="../r-check/plots/profile-likelihood-multilevel.html">numbers checked</a></td></tr>
+<tr><td><a href="../plots/radial.html">Radial (Galbraith) plot</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/radial.html">figures checked</a></td></tr>
+<tr><td><a href="../plots/labbe-plot.html">The L'Abbe plot for binary outcomes</a></td><td>54</td><td>5.0e-14</td><td>0</td><td><a href="../r-check/plots/labbe-plot.html">numbers checked</a></td></tr>
+<tr><td><a href="../plots/exact-ci.html">Wald and exact confidence intervals</a></td><td></td><td></td><td></td><td><a href="../r-check/plots/exact-ci.html">figures checked</a></td></tr>
+</tbody></table>
+<h2 id="examples">Examples (6 pages)</h2><table class="ref wrap-first"><thead><tr><th>Lesson</th><th>Values compared</th><th>Largest difference</th><th>Above tolerance</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../examples/regtest-ranktest-bcg.html">Checking for funnel-plot asymmetry (a possible sign of publication bias) with two tests</a></td><td></td><td></td><td></td><td><a href="../r-check/examples/regtest-ranktest-bcg.html">figures checked</a></td></tr>
+<tr><td><a href="../examples/escalc-smd-normand.html">Comparing treatment and control group means across nine studies, then pooling them</a></td><td></td><td></td><td></td><td><a href="../r-check/examples/escalc-smd-normand.html">figures checked</a></td></tr>
+<tr><td><a href="../examples/leave1out-bcg.html">Does any single trial drive the pooled result? (leave-one-out analysis)</a></td><td></td><td></td><td></td><td><a href="../r-check/examples/leave1out-bcg.html">figures checked</a></td></tr>
+<tr><td><a href="../examples/rma-moderators-bcg.html">Does the vaccine's effect change with latitude and year?</a></td><td></td><td></td><td></td><td><a href="../r-check/examples/rma-moderators-bcg.html">figures checked</a></td></tr>
+<tr><td><a href="../examples/rma-reml-confint-predict-bcg.html">Pooling the 13 BCG trials into one average effect, and how much trials differ</a></td><td></td><td></td><td></td><td><a href="../r-check/examples/rma-reml-confint-predict-bcg.html">figures checked</a></td></tr>
+<tr><td><a href="../examples/escalc-rr-bcg.html">Turning the 13 BCG vaccine trials' 2x2 counts into one effect size per trial</a></td><td></td><td></td><td></td><td><a href="../r-check/examples/escalc-rr-bcg.html">figures checked</a></td></tr>
+</tbody></table>
+<h2 id="reference">Reference pages (R example and call counts) (156 pages)</h2><table class="ref wrap-first"><thead><tr><th>Lesson</th><th>Values compared</th><th>Largest difference</th><th>Above tolerance</th><th>Evidence</th></tr></thead><tbody>
+<tr><td><a href="../reference/addpoly_default.html">addpoly_default</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/addpoly_default.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/addpoly_predict.html">addpoly_predict</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/addpoly_predict.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/addpoly_rma.html">addpoly_rma</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/addpoly_rma.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/aggregate.html">aggregate</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/aggregate.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/AIC.html">AIC</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/AIC.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/anova.html">anova</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/anova.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/anova_list.html">anova_list</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/anova_list.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/as_data_frame.html">as_data_frame</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/as_data_frame.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/as_data_frame_anova.html">as_data_frame_anova</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/as_data_frame_anova.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/as_data_frame_confint.html">as_data_frame_confint</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/as_data_frame_confint.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/as_data_frame_list_anova.html">as_data_frame_list_anova</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/as_data_frame_list_anova.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/as_data_frame_list_confint.html">as_data_frame_list_confint</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/as_data_frame_list_confint.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/as_data_frame_list_rma.html">as_data_frame_list_rma</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/as_data_frame_list_rma.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/as_data_frame_vif.html">as_data_frame_vif</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/as_data_frame_vif.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/as_matrix_list_rma.html">as_matrix_list_rma</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/as_matrix_list_rma.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/baujat.html">baujat</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/baujat.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/BIC.html">BIC</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/BIC.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/bldiag.html">bldiag</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/bldiag.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/blsplit.html">blsplit</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/blsplit.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/blup.html">blup</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/blup.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/cbind.html">cbind</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/cbind.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/cmicalc.html">cmicalc</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/cmicalc.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/coef.html">coef</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/coef.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/topic-coef.permutest.rma.uni.html">coef.permutest.rma.uni</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/topic-coef.permutest.rma.uni.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/confint.html">confint</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/confint.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/confint_rma_mv.html">confint_rma_mv</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/confint_rma_mv.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/confint_selmodel.html">confint_selmodel</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/confint_selmodel.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/contrmat.html">contrmat</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/contrmat.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/conv_2x2.html">conv_2x2</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/conv_2x2.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/conv_delta.html">conv_delta</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/conv_delta.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/conv_fivenum.html">conv_fivenum</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/conv_fivenum.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/conv_wald.html">conv_wald</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/conv_wald.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/cooks_distance.html">cooks_distance</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/cooks_distance.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/cumul.html">cumul</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/cumul.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/deltamethod.html">deltamethod</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/deltamethod.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/deviance.html">deviance</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/deviance.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/df_residual.html">df_residual</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/df_residual.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/dfbetas.html">dfbetas</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/dfbetas.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/dfround.html">dfround</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/dfround.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/emmprep.html">emmprep</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/emmprep.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/emmprep_args.html">emmprep_args</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/emmprep_args.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/escalc.html">escalc</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/escalc.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/fit_call.html">fit_call</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/fit_call.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/fitstats.html">fitstats</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/fitstats.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/fitted.html">fitted</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/fitted.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/fmtp.html">fmtp</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/fmtp.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/fmtp2.html">fmtp2</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/fmtp2.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/fmtt.html">fmtt</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/fmtt.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/fmtx.html">fmtx</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/fmtx.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/forest.html">forest</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/forest.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/forest_cumul_trace.html">forest_cumul_trace</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/forest_cumul_trace.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/forest_default_trace.html">forest_default_trace</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/forest_default_trace.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/forest_trace.html">forest_trace</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/forest_trace.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/formula_rma.html">formula_rma</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/formula_rma.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/fsn.html">fsn</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/fsn.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/funnel.html">funnel</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/funnel.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/funnel_default_trace.html">funnel_default_trace</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/funnel_default_trace.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/funnel_trace.html">funnel_trace</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/funnel_trace.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/getmfopt.html">getmfopt</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/getmfopt.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/gosh.html">gosh</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/gosh.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/hatvalues.html">hatvalues</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/hatvalues.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/hc.html">hc</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/hc.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/head.html">head</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/head.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/head_list_rma.html">head_list_rma</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/head_list_rma.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/hettest.html">hettest</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/hettest.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/influence.html">influence</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/influence.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/topic-influence.rma.mv.html">influence.rma.mv</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/topic-influence.rma.mv.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/labbe.html">labbe</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/labbe.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/leave1out.html">leave1out</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/leave1out.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/llplot.html">llplot</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/llplot.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/logLik.html">logLik</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/logLik.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/matreg.html">matreg</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/matreg.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/matreg_AIC.html">matreg_AIC</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/matreg_AIC.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/matreg_BIC.html">matreg_BIC</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/matreg_BIC.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/matreg_coef.html">matreg_coef</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/matreg_coef.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/matreg_confint.html">matreg_confint</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/matreg_confint.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/matreg_predict.html">matreg_predict</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/matreg_predict.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/matreg_sigma.html">matreg_sigma</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/matreg_sigma.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/matreg_vcov.html">matreg_vcov</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/matreg_vcov.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/topic-metafor.news.html">metafor.news</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/topic-metafor.news.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/model_matrix.html">model_matrix</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/model_matrix.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/model_matrix_rma.html">model_matrix_rma</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/model_matrix_rma.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/nobs.html">nobs</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/nobs.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/pairmat.html">pairmat</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/pairmat.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/permutest.html">permutest</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/permutest.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/permutest_ls.html">permutest_ls</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/permutest_ls.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/plot_cumul.html">plot_cumul</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/plot_cumul.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/plot_gosh.html">plot_gosh</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/plot_gosh.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/plot_infl.html">plot_infl</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/plot_infl.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/plot_permutest.html">plot_permutest</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/plot_permutest.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/plot_profile.html">plot_profile</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/plot_profile.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/plot_rma.html">plot_rma</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/plot_rma.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/plot_rma_glmm.html">plot_rma_glmm</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/plot_rma_glmm.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/plot_rma_mv.html">plot_rma_mv</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/plot_rma_mv.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/plot_selmodel.html">plot_selmodel</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/plot_selmodel.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/plot_vif.html">plot_vif</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/plot_vif.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/points_regplot.html">points_regplot</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/points_regplot.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/predict.html">predict</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/predict.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/print_escalc.html">print_escalc</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/print_escalc.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/profile.html">profile</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/profile.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/profile_rma_ls.html">profile_rma_ls</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/profile_rma_ls.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/profile_rma_mv.html">profile_rma_mv</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/profile_rma_mv.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/profile_rma_uni.html">profile_rma_uni</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/profile_rma_uni.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/profile_selmodel.html">profile_selmodel</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/profile_selmodel.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/qqnorm.html">qqnorm</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/qqnorm.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/qqnorm_rma_glmm.html">qqnorm_rma_glmm</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/qqnorm_rma_glmm.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/qqnorm_rma_mv.html">qqnorm_rma_mv</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/qqnorm_rma_mv.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/radial.html">radial</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/radial.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/ranef.html">ranef</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/ranef.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/ranktest.html">ranktest</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/ranktest.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/rbind.html">rbind</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/rbind.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/rcalc.html">rcalc</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/rcalc.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/regplot.html">regplot</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/regplot.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/regtest.html">regtest</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/regtest.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/replmiss.html">replmiss</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/replmiss.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/reporter.html">reporter</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/reporter.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/reset_mfopt.html">reset_mfopt</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/reset_mfopt.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/residuals.html">residuals</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/residuals.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/rma.html">rma</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/rma.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/rma_glmm.html">rma_glmm</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/rma_glmm.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/rma_mh.html">rma_mh</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/rma_mh.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/rma_mv.html">rma_mv</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/rma_mv.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/rma_peto.html">rma_peto</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/rma_peto.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/rma_uni.html">rma_uni</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/rma_uni.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/robust.html">robust</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/robust.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/rstandard.html">rstandard</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/rstandard.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/rstudent.html">rstudent</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/rstudent.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/rsubset.html">rsubset</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/rsubset.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/rtext_hettest.html">rtext_hettest</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/rtext_hettest.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/rtext_infl.html">rtext_infl</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/rtext_infl.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/rtext_profile.html">rtext_profile</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/rtext_profile.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/rtext_tes.html">rtext_tes</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/rtext_tes.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/rtext_vif.html">rtext_vif</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/rtext_vif.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/se.html">se</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/se.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/se_rma.html">se_rma</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/se_rma.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/selmodel.html">selmodel</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/selmodel.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/set_list_rma.html">set_list_rma</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/set_list_rma.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/set_mfopt_raw.html">set_mfopt_raw</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/set_mfopt_raw.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/setmfopt.html">setmfopt</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/setmfopt.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/simulate.html">simulate</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/simulate.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/simulate_rma.html">simulate_rma</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/simulate_rma.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/subset_list_rma.html">subset_list_rma</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/subset_list_rma.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/tail_list_rma.html">tail_list_rma</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/tail_list_rma.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/tes.html">tes</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/tes.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/to_long.html">to_long</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/to_long.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/to_table.html">to_table</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/to_table.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/to_wide.html">to_wide</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/to_wide.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/transf.html">transf</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/transf.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/trimfill.html">trimfill</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/trimfill.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/update.html">update</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/update.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/update_rma.html">update_rma</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/update_rma.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/vcalc.html">vcalc</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/vcalc.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/vcov.html">vcov</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/vcov.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/vec2mat.html">vec2mat</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/vec2mat.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/vif.html">vif</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/vif.html">R example and calls</a></td></tr>
+<tr><td><a href="../reference/weights.html">weights</a></td><td></td><td></td><td></td><td><a href="../r-check/reference/weights.html">R example and calls</a></td></tr>
+</tbody></table>
+<h2 id="aboutr">Pages about the differences from R (5 pages)</h2><p>These pages are about R itself or about how R and Julia differ, so they keep both languages. They are not lessons and have no separate evidence page.</p><table class="ref wrap-first"><thead><tr><th>Page</th><th>What it is about</th></tr></thead><tbody>
+<tr><td><a href="../notes/rma-vs-lm-and-lme.html">A comparison of rma() with lm() and lme() (superseded)</a></td><td>the older note on rma() against lm() and lme() in R (superseded by the lmer page)</td></tr>
+<tr><td><a href="../notes/rma-vs-lm-lme-lmer.html">A comparison of rma() with lm(), lme() and lmer()</a></td><td>rma() compared with lm(), lme() and lmer() in R, and the closest Julia tools</td></tr>
+<tr><td><a href="../base-functions.html">Base functions (for developers)</a></td><td>R's built-in functions that metafor uses, and the Julia function used for each. A developer page, not part of the learning path.</td></tr>
+<tr><td><a href="../notes/regression-with-rma.html">Linear regression and the mixed-effects meta-regression model</a></td><td>how lm() with weights in R relates to rma(), and where the standard errors differ</td></tr>
+<tr><td><a href="../updates.html">Updates (change history with Julia minus R tables)</a></td><td>The change history by date; its small tables set Julia beside R and show the difference.</td></tr>
+</tbody></table>
+<h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>
+  </main>
+  
+  <footer class="site-footer"><p>Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Julia version). GPL-2.0-only.</p>
+<p>Metafor.jl (metafor for Julia), by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer, is translated from the R package <strong>metafor</strong> by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, pinned commit 0031b3e), licensed under GPL (>= 2). The code is derived from metafor, Copyright (C) Wolfgang Viechtbauer, and modified here (translated to Julia, 2026); see the provenance notes in the repository. Metafor.jl itself is licensed under <strong>GPL-2.0-only</strong>.</p><p class="docs-powered">Powered by a documentation generator written in Julia for this site and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></footer>
+</div>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var sb = doc.getElementById("docs-sidebar"), btn = doc.getElementById("docs-sidebar-button");
+  function closeSidebar() { sb.classList.remove("is-open"); doc.body.classList.remove("sidebar-open"); btn.setAttribute("aria-expanded", "false"); }
+  if (btn && sb) {
+    btn.addEventListener("click", function () {
+      var open = sb.classList.toggle("is-open"); doc.body.classList.toggle("sidebar-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
+    doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
+  }
+  // collapsible sections of the page tree
+  doc.querySelectorAll(".docs-chevron").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var li = b.closest("li"), open = li.classList.toggle("is-expanded");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  var act = sb && sb.querySelector("a[aria-current=page]");
+  if (act && act.scrollIntoView) { var sc = sb.querySelector(".docs-menu-scroll"); if (sc) sc.scrollTop = Math.max(0, act.offsetTop - sc.clientHeight / 3); }
+  // settings menu: theme choice
+  var gear = doc.getElementById("docs-settings-button"), panel = doc.getElementById("docs-settings");
+  if (gear && panel) {
+    gear.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden = !panel.hidden; gear.setAttribute("aria-expanded", panel.hidden ? "false" : "true"); });
+    doc.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); } });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); gear.focus(); } });
+  }
+  var sel = doc.getElementById("docs-theme-select");
+  if (sel) {
+    var cur = root.getAttribute("data-theme"); sel.value = cur === "light" || cur === "dark" ? cur : "auto";
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      if (v === "auto") { root.removeAttribute("data-theme"); try { localStorage.removeItem("mf-theme"); } catch (e) {} }
+      else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
+    });
+  }
+  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
+  if (q && res && menu) {
+    var base = q.getAttribute("data-root") || "";
+    function run() {
+      var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
+      if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
+      var words = s.split(/\s+/), hits = [];
+      for (var i = 0; i < pages.length; i++) {
+        var t = pages[i][1].toLowerCase(), ok = true;
+        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
+        if (ok) hits.push(pages[i]);
+      }
+      hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
+      res.textContent = "";
+      var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      var ul = doc.createElement("ul");
+      hits.slice(0, 60).forEach(function (p) {
+        var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
+        a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
+        a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);
+      });
+      res.appendChild(cnt); res.appendChild(ul); res.hidden = false; menu.hidden = true;
+    }
+    q.addEventListener("input", run);
+    q.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return; e.preventDefault();
+      var first = res.querySelector("a"); if (first) window.location.href = first.getAttribute("href");
+    });
+  }
+  // syntax colouring
+  var KW = {
+    julia: "function end if elseif else for while in return let do begin true false nothing missing const struct mutable module using import export try catch finally break continue where isa abstract type macro quote local global",
+    r: "function if else for while in return TRUE FALSE NULL NA Inf NaN library require repeat break next",
+    python: "def return if elif else for while in import from as True False None and or not with try except finally lambda class pass"
+  };
+  function langOf(pre) {
+    var c = pre.querySelector("code"), cls = (c ? c.className : "") + " " + pre.className;
+    if (/\bshell\b|language-(sh|bash)/.test(cls)) return null;
+    if (/language-julia/.test(cls)) return "julia";
+    if (/language-r\b|\br-code\b|\br-example\b/.test(cls)) return "r";
+    if (/language-python/.test(cls)) return "python";
+    if (pre.closest(".pane-jl")) return "julia";
+    if (pre.closest(".pane-r") || pre.closest("details.r-example")) return "r";
+    if (pre.closest(".pane-py")) return "python";
+    if (/\bsig\b/.test(pre.className) || pre.id === "julia-example" || pre.id === "julia-example-not-run") return "julia";
+    if (/\bcode\b/.test(pre.className)) return "julia";
+    return null;
+  }
+  function colour(text, lang) {
+    var kw = {}; KW[lang].split(" ").forEach(function (w) { kw[w] = 1; });
+    var out = "", i = 0, n = text.length, prev = "";
+    function span(c, s) { return '<span class="hl-' + c + '">' + esc2(s) + "</span>"; }
+    function esc2(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    while (i < n) {
+      var ch = text[i], rest = text.slice(i), m;
+      if ((i === 0 || text[i - 1] === "\n") && (m = /^(julia>|>>>|> )/.exec(rest)) && (lang === "julia" ? m[1] === "julia>" : m[1] !== "julia>")) { out += span("prompt", m[1]); i += m[1].length; prev = " "; continue; }
+      if (ch === "#") { var e = text.indexOf("\n", i); if (e === -1) e = n; out += span("comment", text.slice(i, e)); i = e; continue; }
+      if (ch === '"' || (ch === "'" && lang !== "julia")) {
+        var q3 = rest.slice(0, 3) === '\x22\x22\x22' ? '\x22\x22\x22' : ch, j = i + q3.length;
+        while (j < n && text.slice(j, j + q3.length) !== q3) { if (text[j] === "\x5c") j++; j++; }
+        j = Math.min(n, j + q3.length); out += span("string", text.slice(i, j)); i = j; prev = '"'; continue;
+      }
+      if (lang === "julia" && ch === "'" && (m = /^'(\\.|[^'\\\n])'/.exec(rest)) && !/[\w)\]]/.test(prev)) { out += span("string", m[0]); i += m[0].length; prev = "'"; continue; }
+      if (lang === "julia" && ch === ":" && /[\s(,=\[{]/.test(prev || " ") && (m = /^:[A-Za-z_][A-Za-z0-9_!]*/.exec(rest))) { out += span("symbol", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (lang === "julia" && ch === "@" && (m = /^@[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) { out += span("macro", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (/[0-9]/.test(ch) && !/[A-Za-z_0-9.]/.test(prev) && (m = /^(0x[0-9a-fA-F]+|[0-9][0-9_]*(\.[0-9]+)?([eE][-+]?[0-9]+)?)/.exec(rest))) { out += span("number", m[0]); i += m[0].length; prev = "0"; continue; }
+      if (/[A-Za-z_]/.test(ch) && (m = /^[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) {
+        if (kw[m[0]]) out += span("keyword", m[0]);
+        else if (text[i + m[0].length] === "(") out += span("call", m[0]);
+        else out += esc2(m[0]);
+        i += m[0].length; prev = "a"; continue;
+      }
+      out += esc2(ch); if (!/\s/.test(ch)) prev = ch; else prev = " "; i++;
+    }
+    return out;
+  }
+  doc.querySelectorAll("main pre").forEach(function (pre) {
+    var lang = langOf(pre); if (!lang) return;
+    var target = pre.querySelector("code") || pre;
+    if (target.children.length) return;
+    target.innerHTML = colour(target.textContent, lang);
+    pre.classList.add("hl", "hl-" + lang);
+  });
+})();
+</script>
+</body>
+</html>

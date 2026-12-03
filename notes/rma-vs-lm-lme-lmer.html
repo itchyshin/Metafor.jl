@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A comparison of rma() with lm(), lme() and lmer() · Metafor.jl</title>
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
+<link rel="stylesheet" type="text/css" href="../assets/documenter-like.css" />
+<script defer src="../assets/search-index.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="docs-backdrop" aria-hidden="true"></div>
+<aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
+  <div class="docs-sidebar-head">
+    <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
+    <p class="docs-version">early preview &middot; not registered</p>
+    <form class="docs-search" role="search" onsubmit="return false">
+      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+    </form>
+  </div>
+  <div class="docs-search-results" id="docs-search-results" hidden></div>
+  <div class="docs-menu-scroll">
+    <ul class="docs-menu docs-menu-home"><li><div class="docs-tocrow"><a class="tocitem" href="../index.html">Home</a></div></li></ul>
+    <nav class="nav" aria-label="Main">
+  <ul class="docs-menu">
+    <li><div class="docs-tocrow"><a class="tocitem" href="../getting-started.html">Getting started</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../reference/index.html">Reference</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Reference"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../reference/index.html#effect-sizes-outcome-measures-data-prep"><span class="docs-label">Effect Sizes / Outcome Measures / Data Prep</span></a></li><li><a href="../reference/index.html#model-fitting"><span class="docs-label">Model Fitting</span></a></li><li><a href="../reference/index.html#plots-figures"><span class="docs-label">Plots / Figures</span></a></li><li><a href="../reference/index.html#publication-bias"><span class="docs-label">Publication Bias</span></a></li><li><a href="../reference/index.html#inference-methods"><span class="docs-label">Inference Methods</span></a></li><li><a href="../reference/index.html#model-diagnostics"><span class="docs-label">Model Diagnostics</span></a></li><li><a href="../reference/index.html#print-methods"><span class="docs-label">Print Methods</span></a></li><li><a href="../reference/index.html#extractor-functions"><span class="docs-label">Extractor Functions</span></a></li><li><a href="../reference/index.html#convenience-functions"><span class="docs-label">Convenience Functions</span></a></li><li><a href="../reference/index.html#other-methods"><span class="docs-label">Other Methods</span></a></li><li><a href="../reference/index.html#julia-side-types-and-helpers"><span class="docs-label">Julia-side types and helpers</span></a></li><li><a href="../reference/index.html#data-types"><span class="docs-label">Data types</span></a></li><li><a href="../reference/index.html#r-help-topics"><span class="docs-label">R help topics</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../analyses/index.html">Analysis examples</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Analysis examples"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../analyses/p1-bcg-metaregression.html"><span class="docs-label">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</span></a></li><li><a href="../analyses/p2-ee-vs-re-smd.html"><span class="docs-label">Equal-effects or random-effects? Standardised mean differences in nine trials</span></a></li><li><a href="../analyses/p3-tau2-estimators.html"><span class="docs-label">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</span></a></li><li><a href="../analyses/p4-knha-prediction.html"><span class="docs-label">Knapp-Hartung adjustment and prediction intervals</span></a></li><li><a href="../analyses/binary.html"><span class="docs-label">Binary data: Mantel-Haenszel and Peto against inverse variance</span></a></li><li><a href="../analyses/multilevel.html"><span class="docs-label">Multilevel model: schools nested in districts</span></a></li><li><a href="../analyses/multilevel-vcalc.html"><span class="docs-label">Multilevel meta-analysis with a known sampling covariance matrix</span></a></li><li><a href="../analyses/multivariate.html"><span class="docs-label">Multivariate model with a given sampling covariance matrix</span></a></li><li><a href="../analyses/heterogeneity.html"><span class="docs-label">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</span></a></li><li><a href="../analyses/pubbias.html"><span class="docs-label">Is the pooled effect inflated by publication bias?</span></a></li><li><a href="../analyses/influence.html"><span class="docs-label">Outliers and influential studies: residuals, leave-one-out, Cook's distance and DFBETAS</span></a></li><li><a href="../analyses/yusuf1985.html"><span class="docs-label">Peto's method for sparse trials: beta blockers after a heart attack</span></a></li><li><a href="../analyses/raudenbush1985.html"><span class="docs-label">Teacher expectancy: random effects, a moderator, predictions and BLUPs</span></a></li><li><a href="../analyses/raudenbush2009.html"><span class="docs-label">Estimators of between-study variance, Knapp-Hartung and robust inference</span></a></li><li><a href="../analyses/miller1978.html"><span class="docs-label">Pooling proportions with the Freeman-Tukey double arcsine transformation</span></a></li><li><a href="../analyses/morris2008.html"><span class="docs-label">Standardized mean change in pre-post studies</span></a></li><li><a href="../analyses/normand1999.html"><span class="docs-label">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</span></a></li><li><a href="../analyses/berkey1995.html"><span class="docs-label">Random-effects meta-regression of the BCG vaccine trials</span></a></li><li><a href="../analyses/dersimonian2007.html"><span class="docs-label">Comparing estimators of the between-study variance</span></a></li><li><a href="../analyses/gleser2009.html"><span class="docs-label">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</span></a></li><li><a href="../analyses/rothman2008.html"><span class="docs-label">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</span></a></li><li><a href="../analyses/viechtbauer2005.html"><span class="docs-label">Eight estimators of the between-study variance in the random-effects model</span></a></li><li><a href="../analyses/viechtbauer2007a.html"><span class="docs-label">Confidence intervals for the between-study variance</span></a></li><li><a href="../analyses/viechtbauer2007b.html"><span class="docs-label">Random-effects models and moderators: St. John's wort for depression</span></a></li><li><a href="../analyses/stijnen2010.html"><span class="docs-label">Sparse event data: exact likelihoods in place of the normal approximation</span></a></li><li><a href="../analyses/vanhouwelingen1993.html"><span class="docs-label">Odds ratios from 2x2 tables: the exact conditional likelihood</span></a></li><li><a href="../analyses/vanhouwelingen2002.html"><span class="docs-label">From one effect size per trial to a bivariate model of the two arms</span></a></li><li><a href="../analyses/henmi2010.html"><span class="docs-label">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</span></a></li><li><a href="../analyses/konstantopoulos2011.html"><span class="docs-label">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</span></a></li><li><a href="../analyses/lipsey2001.html"><span class="docs-label">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</span></a></li><li><a href="../analyses/cumulative-lau1992.html"><span class="docs-label">Cumulative meta-analysis over time</span></a></li><li><a href="../analyses/cluster-robust.html"><span class="docs-label">Cluster-robust inference for dependent effect sizes</span></a></li><li><a href="../analyses/funnel-asymmetry-magnesium.html"><span class="docs-label">Funnel asymmetry tests and their options: the magnesium trials</span></a></li><li><a href="../analyses/network-senn2013.html"><span class="docs-label">Network meta-analysis from contrasts: glucose-lowering drugs</span></a></li><li><a href="../analyses/matreg-craft2003.html"><span class="docs-label">Regression from pooled correlation matrices</span></a></li><li><a href="../analyses/proportions-glmm.html"><span class="docs-label">Pooling single proportions: transformations against a binomial model</span></a></li><li><a href="../analyses/network-hasselblad1998.html"><span class="docs-label">Network meta-analysis from arm-level counts: smoking cessation</span></a></li><li><a href="../analyses/kalaian1996.html"><span class="docs-label">Two outcomes per study with missing outcomes: coaching for the SAT</span></a></li><li><a href="../analyses/ishak2007.html"><span class="docs-label">Repeated measurements over time: autoregressive structures</span></a></li><li><a href="../analyses/phylogenetic-lim2014.html"><span class="docs-label">Phylogenetic meta-analysis: a known correlation matrix among species</span></a></li><li><a href="../analyses/spatial-maire2019.html"><span class="docs-label">Spatially correlated effects: distance-based structures</span></a></li><li><a href="../analyses/rare-events-nissen2007.html"><span class="docs-label">Rare events: Mantel-Haenszel, Peto and exact models compared</span></a></li><li><a href="../analyses/crede2010.html"><span class="docs-label">Crede et al. (2010): class attendance and grades</span></a></li><li><a href="../analyses/selection-models.html"><span class="docs-label">Selection models: step functions and smooth weight functions</span></a></li><li><a href="../analyses/location-scale.html"><span class="docs-label">Location-scale models: predictors of heterogeneity</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../plots.html">Plots</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Plots"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../plots/forest.html"><span class="docs-label">Forest plot</span></a></li><li><a href="../plots/funnel.html"><span class="docs-label">Funnel plot</span></a></li><li><a href="../plots/radial.html"><span class="docs-label">Radial (Galbraith) plot</span></a></li><li><a href="../plots/labbe.html"><span class="docs-label">L'Abbe plot</span></a></li><li><a href="../plots/baujat.html"><span class="docs-label">Baujat plot</span></a></li><li><a href="../plots/qqnorm.html"><span class="docs-label">Normal quantile-quantile plot</span></a></li><li><a href="../plots/regplot.html"><span class="docs-label">Meta-regression plot</span></a></li><li><a href="../plots/cumul.html"><span class="docs-label">Cumulative meta-analysis plots</span></a></li><li><a href="../plots/influence.html"><span class="docs-label">Influence diagnostics plot</span></a></li><li><a href="../plots/profile.html"><span class="docs-label">Profile likelihood plot</span></a></li><li><a href="../plots/gosh.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/plotrma.html"><span class="docs-label">Default plot of a fitted model</span></a></li><li><a href="../plots/forest-het.html"><span class="docs-label">Forest plot with counts and heterogeneity</span></a></li><li><a href="../plots/forest-subgroups.html"><span class="docs-label">Forest plot by subgroup</span></a></li><li><a href="../plots/forest-multici.html"><span class="docs-label">Forest plot with two interval levels</span></a></li><li><a href="../plots/forest-textpos.html"><span class="docs-label">Forest plot with a moved text column</span></a></li><li><a href="../plots/forest-superscript.html"><span class="docs-label">Forest plot with superscript labels</span></a></li><li><a href="../plots/forest-grouped.html"><span class="docs-label">Forest plot of many estimates per study</span></a></li><li><a href="../plots/orchard.html"><span class="docs-label">Orchard-style forest plot</span></a></li><li><a href="../plots/caterpillar.html"><span class="docs-label">Caterpillar plot</span></a></li><li><a href="../plots/exact-ci.html"><span class="docs-label">Wald and exact confidence intervals</span></a></li><li><a href="../plots/aggregated.html"><span class="docs-label">Forest plot of aggregated estimates</span></a></li><li><a href="../plots/missing.html"><span class="docs-label">Forest plot that keeps missing data</span></a></li><li><a href="../plots/labbe-plot.html"><span class="docs-label">The L'Abbe plot for binary outcomes</span></a></li><li><a href="../plots/forest-plot-revman.html"><span class="docs-label">Forest plot in a RevMan-like layout</span></a></li><li><a href="../plots/funnel-plot-with-limit-estimate.html"><span class="docs-label">Funnel plot with a limit estimate</span></a></li><li><a href="../plots/contour-enhanced-funnel-plot-2.html"><span class="docs-label">Contour-enhanced funnel plot with precision on the vertical axis</span></a></li><li><a href="../plots/forest-plot-bmj.html"><span class="docs-label">Forest plot in the style of a journal figure</span></a></li><li><a href="../plots/forest-plot-orchard-style.html"><span class="docs-label">Forest plot in orchard style</span></a></li><li><a href="../plots/gosh-plot.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/permutation-distribution.html"><span class="docs-label">Plot of a permutation distribution</span></a></li><li><a href="../plots/profile-likelihood-multilevel.html"><span class="docs-label">Profile likelihood plots for multilevel models</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../function-map.html">Function map</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../tips.html">Tips</a></div></li>
+        <li class="is-open has-children is-expanded"><div class="docs-tocrow"><a class="tocitem" href="../notes/index.html">Tips and notes</a><button class="docs-chevron" type="button" aria-expanded="true" aria-label="Show or hide the pages under Tips and notes"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../notes/assembling-data-or.html"><span class="docs-label">Assembling data for a meta-analysis of odds ratios</span></a></li><li><a href="../notes/assembling-data-smd.html"><span class="docs-label">Assembling data for a meta-analysis of standardized mean differences</span></a></li><li><a href="../notes/input-to-rma-function.html"><span class="docs-label">Giving effect sizes to rma(): variances or standard errors</span></a></li><li><a href="../notes/regression-with-rma.html"><span class="docs-label">Linear regression and the mixed-effects meta-regression model</span></a></li><li><a href="../notes/rma-uni-vs-rma-mv.html"><span class="docs-label">A comparison of rma() and rma.mv()</span></a></li><li class="is-active"><a href="../notes/rma-vs-lm-lme-lmer.html" aria-current="page"><span class="docs-label">A comparison of rma() with lm(), lme() and lmer()</span></a><ul class="docs-pagetoc"><li><a href="#description"><span class="docs-label">Description</span></a></li><li><a href="#steps"><span class="docs-label">Steps</span></a></li><li><a href="#results"><span class="docs-label">Results</span></a></li><li><a href="#notes"><span class="docs-label">Notes</span></a></li><li><a href="#source-of-the-idea"><span class="docs-label">Source of the idea</span></a></li><li><a href="#licence-and-credit"><span class="docs-label">Licence and credit</span></a></li></ul></li><li><a href="../notes/two-stage-analysis.html"><span class="docs-label">Two-stage analysis versus linear mixed-effects models</span></a></li><li><a href="../notes/comp-mh-different-software.html"><span class="docs-label">Comparing the Mantel-Haenszel method across programs</span></a></li><li><a href="../notes/random-effects-mh-method.html"><span class="docs-label">The random-effects Mantel-Haenszel method</span></a></li><li><a href="../notes/hunter-schmidt-method.html"><span class="docs-label">Hunter and Schmidt estimator for correlations</span></a></li><li><a href="../notes/clogit-paired-binary-data.html"><span class="docs-label">Matched-pair binary data: conditional logistic regression in a meta-analysis</span></a></li><li><a href="../notes/models-with-or-without-intercept.html"><span class="docs-label">Meta-regression models with or without an intercept</span></a></li><li><a href="../notes/meta-regression-with-log-rr.html"><span class="docs-label">Reading meta-regression coefficients when the outcome is a log risk ratio</span></a></li><li><a href="../notes/testing-factors-lincoms.html"><span class="docs-label">Testing factors and linear combinations of coefficients</span></a></li><li><a href="../notes/multiple-factors-interactions.html"><span class="docs-label">Models with multiple factors and their interactions</span></a></li><li><a href="../notes/computing-adjusted-effects.html"><span class="docs-label">Computing adjusted effects from a meta-regression</span></a></li><li><a href="../notes/diff-omnibus-vs-individual-tests.html"><span class="docs-label">Why the omnibus test and the tests of single coefficients can disagree</span></a></li><li><a href="../notes/increasing-tau2-when-adding-moderators.html"><span class="docs-label">When tau^2 goes up after adding a moderator</span></a></li><li><a href="../notes/ci-for-r2.html"><span class="docs-label">Confidence intervals for R2 in a meta-regression</span></a></li><li><a href="../notes/comp-two-independent-estimates.html"><span class="docs-label">Comparing estimates of independent meta-analyses</span></a></li><li><a href="../notes/different-tau2-across-subgroups.html"><span class="docs-label">Letting tau^2 differ across subgroups</span></a></li><li><a href="../notes/non-linear-meta-regression.html"><span class="docs-label">Curved relationships in meta-regression</span></a></li><li><a href="../notes/bootstrapping-with-ma.html"><span class="docs-label">Bootstrapping with meta-analytic models</span></a></li><li><a href="../notes/model-selection-with-glmulti-and-mumin.html"><span class="docs-label">Model selection and multimodel inference for a meta-regression</span></a></li><li><a href="../notes/multiple-imputation-with-mice-and-metafor.html"><span class="docs-label">Multiple imputation for missing moderators</span></a></li><li><a href="../notes/i2-multilevel-multivariate.html"><span class="docs-label">I^2 for multilevel and multivariate models</span></a></li><li><a href="../notes/weights-in-rma-mv-models.html"><span class="docs-label">Weights in models fitted with rma.mv()</span></a></li><li><a href="../notes/speeding-up-model-fitting.html"><span class="docs-label">Speeding up model fitting</span></a></li><li><a href="../notes/convergence-problems-rma.html"><span class="docs-label">Convergence problems with the rma() function</span></a></li><li><a href="../notes/convergence-problems-rma-mv.html"><span class="docs-label">Convergence problems with rma.mv()</span></a></li><li><a href="../notes/model-selection-with-glmulti.html"><span class="docs-label">Model selection with an all-subsets search (replaces the glmulti page)</span></a></li><li><a href="../notes/rma-vs-lm-and-lme.html"><span class="docs-label">A comparison of rma() with lm() and lme() (superseded)</span></a></li><li><a href="../notes/deltamethod.html"><span class="docs-label">Standard errors of transformed estimates: the delta method</span></a></li><li><a href="../notes/blup-ranef-multilevel.html"><span class="docs-label">Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a></li><li><a href="../notes/effect-size-conversion.html"><span class="docs-label">Recovering effect sizes from incomplete reports</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../recipes.html">Recipes</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../datasets.html">Datasets</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../help.html">Help</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../faq.html">FAQ</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../features.html">Features</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../compared-with-r.html">Compared with R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../match-r.html">How closely we match R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../three-way.html">R, Python and Julia compared</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../verification.html">Verification</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../limitations.html">Limitations</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../news.html">News</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../updates.html">Updates</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../credits-and-links.html">Credits and links</a></div></li>
+  </ul>
+</nav>
+  </div>
+</aside>
+<div class="docs-main">
+  <header class="docs-navbar">
+    <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../notes/index.html">Tips and notes</a></li><li><a href="rma-vs-lm-lme-lmer.html" aria-current="page">A comparison of rma() with lm(), lme() and lmer()</a></li></ol></nav>
+    <div class="docs-right">
+      <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
+      <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
+        <p class="docs-settings-title">Settings</p>
+        <label for="docs-theme-select">Theme</label>
+        <select id="docs-theme-select">
+          <option value="auto">Automatic (follow the system)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="docs-settings-note">Generated on 2026-12-02 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="content">
+<p class="notice">Preview built 2026-12-02, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Tips and notes</a> / A comparison of rma() with lm(), lme() and lmer()</p><h1>A comparison of rma() with lm(), lme() and lmer()</h1><p class="check-badge">This is an evidence-style page, not a lesson: it is about the differences between R and Julia, so it keeps the R code, the Julia code and the Julia minus R columns side by side. It is listed under &quot;Pages about the differences from R&quot; in the <a href="../r-check/index.html#aboutr">R checks</a>.</p><h2 id="description">Description</h2>
+<p>The studies in a meta-analysis differ in precision, and the precision of each estimate is known from the data before any model is fitted. Can a general mixed-model function use that knowledge and return what <code>rma&#40;&#41;</code> returns? This page fits one intercept-only model with <code>rma&#40;&#41;</code> and then with the tools that are sometimes proposed instead: <code>lm&#40;&#41;</code> with weights, <code>lme&#40;&#41;</code> from the nlme package and <code>lmer&#40;&#41;</code> from the lme4 package in R, and the closest equivalent in Julia. For each tool the question is how it treats the known sampling variances and whether the answer agrees with <code>rma&#40;&#41;</code>.</p>
+<p>The data are the 16 correlations between conscientiousness and medication adherence in the <code>dat.molloy2014</code> data set of the metadat package, transformed to Fisher z with <code>escalc&#40;measure &#61; &quot;ZCOR&quot;&#41;</code>. Everything is run in R metafor 5.3-4 and metafor for Julia. The regression part uses weighted least squares &#40;<code>lm&#40;&#41;</code> in R, a short function in Julia&#41;. For the mixed-model part R has <code>lme&#40;&#41;</code> and <code>lmer&#40;&#41;</code>, and Julia has MixedModels.jl &#40;see the notes at the end&#41;. Where a tool exists in only one language, its numbers are shown from that language only.</p>
+<p>Versions: R metafor 5.3-4 &#40;R 4.6.0, nlme 3.1.169, lme4 2.0.1&#41;, Julia Metafor with MixedModels.jl 4.36.0.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li><p>Transform the correlations to Fisher z and fit the random-effects model with <code>rma&#40;&#41;</code>, by REML and ML.</p>
+</li>
+<li><p>Fit the same model with <code>rma.mv&#40;&#41;</code> as a random intercept per study with known sampling variances.</p>
+</li>
+<li><p>Fit <code>lm&#40;&#41;</code> with weights <code>1/&#40;vi &#43; tau^2&#41;</code> and compare standard errors with <code>rma&#40;&#41;</code> and with the Knapp-Hartung adjustment.</p>
+</li>
+<li><p>In R, fit <code>lme&#40;&#41;</code> with the residual standard deviation fixed at 1 and the sampling variance as a variance function, and <code>lmer&#40;&#41;</code> with weights <code>1/vi</code>.  In Julia, fit the same fixed-variance model with MixedModels.jl.</p>
+</li>
+<li><p>Add a moderator &#40;mean age&#41; to the <code>rma&#40;&#41;</code> and weighted regression fits.</p>
+</li>
+<li><p>Compare the numbers across languages, and refit twice to see whether anything changes from run to run.</p>
+</li>
+</ol>
+<div class="tabs"><input type="radio" name="codetab" id="tab-jl" class="tab-jl" checked><label for="tab-jl">Julia</label><input type="radio" name="codetab" id="tab-r" class="tab-r"><label for="tab-r">R</label><div class="pane pane-jl"><h3 class="tabhead">Julia</h3><pre class="code"><code class="language-julia"># rma&#40;&#41; compared with weighted least squares and a mixed-model formulation: correlations between conscientiousness and medication adherence &#40;16 studies&#41;
+using Metafor, Metadat, LinearAlgebra, MixedModels, DataFrames
+
+# Fisher&#39;s z transformed correlations and their sampling variances; one row per study, so the study number is an id
+raw &#61; Metadat.dat_molloy2014&#40;&#41;
+es &#61; escalc&#40;&quot;ZCOR&quot;; ri &#61; raw.ri, ni &#61; raw.ni, data &#61; raw&#41;
+dat &#61; &#40;yi &#61; es.yi, vi &#61; es.vi, meanage &#61; Float64.&#40;raw.meanage&#41;, study &#61; collect&#40;1:length&#40;es.yi&#41;&#41;&#41;
+
+# Random-effects model by REML and ML
+res &#61; rma&#40;dat.yi, dat.vi; data &#61; dat, method &#61; &quot;REML&quot;&#41;
+res_ml &#61; rma&#40;dat.yi, dat.vi; data &#61; dat, method &#61; &quot;ML&quot;&#41;
+println&#40;res&#41;
+println&#40;logLik&#40;res&#41;, &quot; &quot;, logLik&#40;res_ml&#41;&#41;
+
+# The same model as a mixed model with a random intercept per study and known sampling variances
+res_mv &#61; rma_mv&#40;dat.yi, dat.vi; random &#61; &#91;&quot;~ 1 | study&quot;&#93;, data &#61; dat, method &#61; &quot;REML&quot;&#41;
+println&#40;res_mv.sigma2&#41;
+
+# Weighted least squares written out &#40;the standard errors are the ones lm&#40;&#41; reports&#41;
+function wls&#40;y, X, w&#41;
+    k, p &#61; size&#40;X&#41;
+    XtWX &#61; X&#39; * Diagonal&#40;w&#41; * X
+    b &#61; XtWX \ &#40;X&#39; * Diagonal&#40;w&#41; * y&#41;
+    s2 &#61; sum&#40;w .* &#40;y .- X * b&#41; .^ 2&#41; / &#40;k - p&#41;
+    &#40;coef &#61; b, se &#61; sqrt.&#40;diag&#40;inv&#40;XtWX&#41;&#41; .* s2&#41;, sigma &#61; sqrt&#40;s2&#41;&#41;
+end
+X &#61; ones&#40;length&#40;dat.yi&#41;, 1&#41;
+fit_lm &#61; wls&#40;dat.yi, X, 1 ./ &#40;dat.vi .&#43; res.tau2&#41;&#41;
+println&#40;fit_lm.coef, &quot; &quot;, fit_lm.se, &quot; &quot;, fit_lm.se ./ fit_lm.sigma&#41;
+res_kh &#61; rma&#40;dat.yi, dat.vi; data &#61; dat, method &#61; &quot;REML&quot;, test &#61; &quot;knha&quot;&#41;
+println&#40;res_kh.se&#41;
+
+# A second mixed-model route: MixedModels.jl with the residual sd fixed at 1 &#40;keyword σ&#41; and weights 1/vi
+dmm &#61; DataFrame&#40;yi &#61; dat.yi, vi &#61; dat.vi, study &#61; string.&#40;dat.study&#41;&#41;
+fit_mm_reml &#61; fit&#33;&#40;LinearMixedModel&#40;@formula&#40;yi ~ 1 &#43; &#40;1 | study&#41;&#41;, dmm; wts &#61; 1 ./ dmm.vi, σ &#61; 1.0&#41;; REML &#61; true, progress &#61; false&#41;
+fit_mm_ml &#61; fit&#33;&#40;LinearMixedModel&#40;@formula&#40;yi ~ 1 &#43; &#40;1 | study&#41;&#41;, dmm; wts &#61; 1 ./ dmm.vi, σ &#61; 1.0&#41;; REML &#61; false, progress &#61; false&#41;
+println&#40;fixef&#40;fit_mm_reml&#41;, &quot; &quot;, only&#40;fit_mm_reml.σs.study&#41;^2, &quot; &quot;, stderror&#40;fit_mm_reml&#41;&#41;
+println&#40;fixef&#40;fit_mm_ml&#41;, &quot; &quot;, only&#40;fit_mm_ml.σs.study&#41;^2, &quot; &quot;, stderror&#40;fit_mm_ml&#41;&#41;
+
+# With a moderator &#40;mean age of the sample&#41;
+res_age &#61; rma&#40;dat.yi, dat.vi; mods &#61; &quot;~ meanage&quot;, data &#61; dat, method &#61; &quot;REML&quot;&#41;
+Xa &#61; hcat&#40;ones&#40;length&#40;dat.yi&#41;&#41;, dat.meanage&#41;
+lm_age &#61; wls&#40;dat.yi, Xa, 1 ./ &#40;dat.vi .&#43; res_age.tau2&#41;&#41;
+println&#40;res_age.beta, &quot; &quot;, lm_age.coef&#41;</code></pre></div><div class="pane pane-r"><h3 class="tabhead">R</h3><pre class="code"><code class="language-r"># rma&#40;&#41; compared with lm&#40;&#41;, lme&#40;&#41; and lmer&#40;&#41;: correlations between conscientiousness and medication adherence &#40;16 studies&#41;
+library&#40;metafor&#41;
+library&#40;nlme&#41;
+library&#40;lme4&#41;
+
+# Fisher&#39;s z transformed correlations and their sampling variances; one row per study, so the study number is an id
+dat &lt;- escalc&#40;measure &#61; &quot;ZCOR&quot;, ri &#61; ri, ni &#61; ni, data &#61; dat.molloy2014&#41;
+dat&#36;study &lt;- seq_len&#40;nrow&#40;dat&#41;&#41;
+
+# Random-effects model by REML and ML
+res    &lt;- rma&#40;yi, vi, data &#61; dat, method &#61; &quot;REML&quot;&#41;
+res_ml &lt;- rma&#40;yi, vi, data &#61; dat, method &#61; &quot;ML&quot;&#41;
+res
+logLik&#40;res&#41;; logLik&#40;res_ml&#41;
+
+# The same model as a mixed model with a random intercept per study and known sampling variances
+res_mv &lt;- rma.mv&#40;yi, vi, random &#61; ~ 1 | study, data &#61; dat, method &#61; &quot;REML&quot;&#41;
+res_mv&#36;sigma2
+
+# lm&#40;&#41; with weights 1/&#40;vi &#43; tau^2&#41;, tau^2 taken from rma&#40;&#41;
+fit_lm &lt;- lm&#40;yi ~ 1, weights &#61; 1/&#40;vi &#43; res&#36;tau2&#41;, data &#61; dat&#41;
+s_lm &lt;- summary&#40;fit_lm&#41;
+coef&#40;fit_lm&#41;; s_lm&#36;coefficients&#91;, &quot;Std. Error&quot;&#93;; s_lm&#36;coefficients&#91;, &quot;Std. Error&quot;&#93; / s_lm&#36;sigma
+res_kh &lt;- rma&#40;yi, vi, data &#61; dat, method &#61; &quot;REML&quot;, test &#61; &quot;knha&quot;&#41;
+res_kh&#36;se
+
+# lme&#40;&#41;: the sampling variances go in as a fixed variance function and the residual sd is pinned at 1
+fit_lme &lt;- lapply&#40;c&#40;REML &#61; &quot;REML&quot;, ML &#61; &quot;ML&quot;&#41;, function&#40;m&#41;
+  lme&#40;fixed &#61; yi ~ 1, data &#61; dat, random &#61; list&#40;study &#61; ~ 1&#41;, weights &#61; varFixed&#40;value &#61; ~ vi&#41;,
+      method &#61; m, control &#61; list&#40;sigma &#61; 1&#41;&#41;&#41;
+fit_lme_reml &lt;- fit_lme&#36;REML; fit_lme_ml &lt;- fit_lme&#36;ML
+sapply&#40;fit_lme, fixef&#41;; sapply&#40;fit_lme, function&#40;f&#41; as.numeric&#40;VarCorr&#40;f&#41;&#91;1, 1&#93;&#41;&#41;
+# restricted log-likelihood of rma&#40;&#41; with tau^2 held at the value lme&#40;&#41; reports &#40;compare with logLik&#40;res&#41;&#41;
+res_at_lme &lt;- rma&#40;yi, vi, data &#61; dat, method &#61; &quot;REML&quot;, tau2 &#61; as.numeric&#40;VarCorr&#40;fit_lme_reml&#41;&#91;1, 1&#93;&#41;&#41;
+logLik&#40;res_at_lme&#41;
+
+# lmer&#40;&#41;: there is no argument for a fixed residual variance, so it is estimated next to the random-intercept variance
+dat&#36;w &lt;- 1 / dat&#36;vi
+lmer_opts &lt;- list&#40;check.nobs.vs.nlev &#61; &quot;ignore&quot;, check.nobs.vs.nRE &#61; &quot;ignore&quot;&#41;
+fit_lmer &lt;- lapply&#40;c&#40;REML &#61; TRUE, ML &#61; FALSE&#41;, function&#40;r&#41;
+  lmer&#40;yi ~ 1 &#43; &#40;1 | study&#41;, data &#61; dat, weights &#61; w, REML &#61; r, control &#61; do.call&#40;lmerControl, lmer_opts&#41;&#41;&#41;
+sapply&#40;fit_lmer, fixef&#41;; sapply&#40;fit_lmer, function&#40;f&#41; as.numeric&#40;VarCorr&#40;f&#41;&#36;study&#41;&#41;; sapply&#40;fit_lmer, sigma&#41;^2
+
+# With a moderator &#40;mean age of the sample&#41;
+res_age &lt;- rma&#40;yi, vi, mods &#61; ~ meanage, data &#61; dat, method &#61; &quot;REML&quot;&#41;
+lm_age  &lt;- lm&#40;yi ~ meanage, weights &#61; 1/&#40;vi &#43; res_age&#36;tau2&#41;, data &#61; dat&#41;
+coef&#40;res_age&#41;; coef&#40;lm_age&#41;</code></pre></div></div>
+<p>Run these snippets from a clone of the repository, as described in Getting started. The scripts that produced the saved results &#40;<code>tips-rma-vs-lm-lme-lmer.R</code>, <code>tips-rma-vs-lm-lme-lmer.jl</code>&#41; run these snippets and additionally write the numbers to a results file.</p>
+<h2 id="results">Results</h2>
+<p>The REML random-effects model gives a mean Fisher z of 0.1499 &#40;standard error 0.0316&#41; with tau^2 &#61; 0.00811; these are the R 5.3-4 values.</p>
+<h3>Random-effects model with rma&#40;&#41;</h3>
+<table class="ref"><tr><th align="right">Random-effects model with rma&#40;&#41;</th><th align="right">Julia</th><th align="right">R</th><th align="right">Julia minus R</th><th align="right">Check</th></tr><tr><td align="right">tau^2, REML</td><td align="right">0.0081105</td><td align="right">0.0081105</td><td align="right">1.7e-18</td><td align="right">ok</td></tr><tr><td align="right">Mean &#40;Fisher z&#41;, REML</td><td align="right">0.149918</td><td align="right">0.149918</td><td align="right">4.2e-16</td><td align="right">ok</td></tr><tr><td align="right">Standard error of the mean, REML</td><td align="right">0.031561</td><td align="right">0.031561</td><td align="right">3.5e-17</td><td align="right">ok</td></tr><tr><td align="right">Log-likelihood, REML</td><td align="right">8.60956</td><td align="right">8.60956</td><td align="right">5.3e-15</td><td align="right">ok</td></tr><tr><td align="right">tau^2, ML</td><td align="right">0.00692678</td><td align="right">0.00692678</td><td align="right">1.0e-17</td><td align="right">ok</td></tr><tr><td align="right">Mean &#40;Fisher z&#41;, ML</td><td align="right">0.148742</td><td align="right">0.148742</td><td align="right">3.1e-16</td><td align="right">ok</td></tr><tr><td align="right">Standard error of the mean, ML</td><td align="right">0.0301674</td><td align="right">0.0301674</td><td align="right">1.0e-17</td><td align="right">ok</td></tr><tr><td align="right">Log-likelihood, ML</td><td align="right">9.7829</td><td align="right">9.7829</td><td align="right">5.3e-15</td><td align="right">ok</td></tr></table>
+<h3>The same model as a mixed model with rma.mv&#40;&#41; &#40;random intercept per study, known sampling variances&#41;</h3>
+<table class="ref"><tr><th align="right">The same model as a mixed model with rma.mv&#40;&#41; &#40;random intercept per study, known sampling variances&#41;</th><th align="right">Julia</th><th align="right">R</th><th align="right">Julia minus R</th><th align="right">Check</th></tr><tr><td align="right">Variance of the random intercept</td><td align="right">0.00810957</td><td align="right">0.00810957</td><td align="right">8.7e-12</td><td align="right">ok</td></tr><tr><td align="right">Mean &#40;Fisher z&#41;</td><td align="right">0.149917</td><td align="right">0.149917</td><td align="right">7.7e-12</td><td align="right">ok</td></tr><tr><td align="right">Standard error of the mean</td><td align="right">0.03156</td><td align="right">0.03156</td><td align="right">9.9e-12</td><td align="right">ok</td></tr></table>
+<p>The mixed-model formulation is the same model. The small difference in tau^2 between <code>rma&#40;&#41;</code> and <code>rma.mv&#40;&#41;</code> &#40;9.3e-07 in R&#41; comes from the different search routines &#40;Fisher scoring in <code>rma&#40;&#41;</code>, a general optimiser in <code>rma.mv&#40;&#41;</code>&#41;, and it is already there in R.</p>
+<h3>Weighted regression with weights 1/&#40;vi &#43; tau^2&#41; and the Knapp-Hartung adjustment</h3>
+<table class="ref"><tr><th align="right">Weighted regression with weights 1/&#40;vi &#43; tau^2&#41; and the Knapp-Hartung adjustment</th><th align="right">Julia</th><th align="right">R</th><th align="right">Julia minus R</th><th align="right">Check</th></tr><tr><td align="right">Mean from the weighted regression</td><td align="right">0.149918</td><td align="right">0.149918</td><td align="right">≤ 4.2e-16</td><td align="right">ok</td></tr><tr><td align="right">Standard error from the regression</td><td align="right">0.03277</td><td align="right">0.03277</td><td align="right">4.9e-17</td><td align="right">ok</td></tr><tr><td align="right">Residual standard error of the regression</td><td align="right">1.03831</td><td align="right">1.03831</td><td align="right">4.7e-15</td><td align="right">ok</td></tr><tr><td align="right">Regression standard error divided by the residual standard error</td><td align="right">0.031561</td><td align="right">0.031561</td><td align="right">2.1e-17</td><td align="right">ok</td></tr><tr><td align="right">Standard error from rma&#40;&#41; with test &#61; knha</td><td align="right">0.03277</td><td align="right">0.03277</td><td align="right">3.5e-17</td><td align="right">ok</td></tr></table>
+<p>With the <code>rma&#40;&#41;</code> estimate of tau^2 as plug-in, <code>lm&#40;&#41;</code> returns the same mean. Its standard error is 0.03277 against 0.03156 for <code>rma&#40;&#41;</code>, because <code>lm&#40;&#41;</code> estimates a residual variance &#40;residual standard error 1.0383&#41; instead of taking the weights as exact. Dividing by that value gives the <code>rma&#40;&#41;</code> standard error, and the Knapp-Hartung adjustment of <code>rma&#40;&#41;</code> reproduces the <code>lm&#40;&#41;</code> one.</p>
+<h3>With the moderator mean age</h3>
+<table class="ref"><tr><th align="right">With the moderator mean age</th><th align="right">Julia</th><th align="right">R</th><th align="right">Julia minus R</th><th align="right">Check</th></tr><tr><td align="right">tau^2 &#40;residual&#41;</td><td align="right">0.00715676</td><td align="right">0.00715676</td><td align="right">4.3e-18</td><td align="right">ok</td></tr><tr><td align="right">Coefficient, intercept: rma&#40;&#41;</td><td align="right">0.274074</td><td align="right">0.274074</td><td align="right">3.3e-16</td><td align="right">ok</td></tr><tr><td align="right">Coefficient, intercept: weighted regression</td><td align="right">0.274074</td><td align="right">0.274074</td><td align="right">1.7e-16</td><td align="right">ok</td></tr><tr><td align="right">Coefficient, slope for mean age: rma&#40;&#41;</td><td align="right">-0.00240273</td><td align="right">-0.00240273</td><td align="right">8.2e-18</td><td align="right">ok</td></tr><tr><td align="right">Coefficient, slope for mean age: weighted regression</td><td align="right">-0.00240273</td><td align="right">-0.00240273</td><td align="right">6.5e-18</td><td align="right">ok</td></tr></table>
+<h3>Mixed-model functions with the known variances</h3>
+<table class="ref"><tr><th align="right">REML</th><th align="right">rma&#40;&#41;</th><th align="right">rma.mv&#40;&#41;</th><th align="right">lme&#40;&#41;</th><th align="right">lmer&#40;&#41;</th><th align="right">MixedModels.jl</th></tr><tr><td align="right">Language</td><td align="right">R</td><td align="right">R</td><td align="right">R</td><td align="right">R</td><td align="right">Julia</td></tr><tr><td align="right">Mean &#40;Fisher z&#41;</td><td align="right">0.149918</td><td align="right">0.149917</td><td align="right">0.150772</td><td align="right">0.141556</td><td align="right">0.149917</td></tr><tr><td align="right">Standard error of the mean</td><td align="right">0.031561</td><td align="right">0.031560</td><td align="right">0.032720</td><td align="right">0.030719</td><td align="right">0.031560</td></tr><tr><td align="right">tau^2 &#40;variance of the random intercept&#41;</td><td align="right">0.008111</td><td align="right">0.008110</td><td align="right">0.009156</td><td align="right">0.004649</td><td align="right">0.008110</td></tr><tr><td align="right">Residual variance</td><td align="right">known vi</td><td align="right">known vi</td><td align="right">fixed at 1 times vi</td><td align="right">1.5865 times vi &#40;estimated&#41;</td><td align="right">fixed at 1 times vi</td></tr></table>
+<table class="ref"><tr><th align="right">ML</th><th align="right">rma&#40;&#41;</th><th align="right">lme&#40;&#41;</th><th align="right">lmer&#40;&#41;</th><th align="right">MixedModels.jl</th></tr><tr><td align="right">Language</td><td align="right">R</td><td align="right">R</td><td align="right">R</td><td align="right">Julia</td></tr><tr><td align="right">Mean &#40;Fisher z&#41;</td><td align="right">0.148742</td><td align="right">0.148742</td><td align="right">0.139546</td><td align="right">0.148742</td></tr><tr><td align="right">Standard error of the mean</td><td align="right">0.030167</td><td align="right">0.030167</td><td align="right">0.029297</td><td align="right">0.030167</td></tr><tr><td align="right">tau^2 &#40;variance of the random intercept&#41;</td><td align="right">0.006927</td><td align="right">0.006926</td><td align="right">0.003675</td><td align="right">0.006926</td></tr><tr><td align="right">Residual variance</td><td align="right">known vi</td><td align="right">fixed at 1 times vi</td><td align="right">1.5912 times vi &#40;estimated&#41;</td><td align="right">fixed at 1 times vi</td></tr></table>
+<ul>
+<li><p><code>lme&#40;&#41;</code> with <code>weights &#61; varFixed&#40;~ vi&#41;</code> and the residual standard deviation fixed at 1 is meant to be the same model as <code>rma&#40;&#41;</code>. With ML it is: mean 0.148742 against 0.148742, tau^2 0.006926 against 0.006927; the last digits differ by the optimiser tolerance.</p>
+</li>
+<li><p>With REML <code>lme&#40;&#41;</code> does not agree with <code>rma&#40;&#41;</code> on these data: tau^2 &#61; 0.009156 against 0.008111, and a mean of 0.1508 against 0.1499. The restricted log-likelihood of <code>rma&#40;&#41;</code> evaluated at the <code>lme&#40;&#41;</code> value of tau^2 is 8.5955, below its maximum 8.6096, so the <code>rma&#40;&#41;</code> value is the maximiser of the restricted likelihood as <code>rma&#40;&#41;</code> defines it. The same model fitted by REML with a different program, MixedModels.jl with the residual standard deviation fixed at 1 &#40;last column&#41;, lands on the <code>rma.mv&#40;&#41;</code> values &#40;tau^2 0.008110 against 0.008110&#41; and close to <code>rma&#40;&#41;</code>. So the REML difference is specific to <code>lme&#40;&#41;</code> under a fixed residual standard deviation and is not a general feature of fixed-variance REML. We did not trace why <code>lme&#40;&#41;</code> behaves this way; the log-likelihoods that <code>lme&#40;&#41;</code> and <code>rma&#40;&#41;</code> report are not on the same scale and should not be compared with each other.</p>
+</li>
+<li><p><code>lmer&#40;&#41;</code> has no argument that fixes the residual variance. With one row per study the random intercept and the residual can only be separated through the weights, <code>lmer&#40;&#41;</code> refuses to fit unless its checks on the number of levels are switched off, and the fit then estimates a residual variance of 1.586 next to tau^2 &#61; 0.00465 &#40;REML&#41; or 1.591 next to tau^2 &#61; 0.00367 &#40;ML&#41;. This is a different model, with variances <code>sigma^2 * vi &#43; tau^2</code>, and its REML mean 0.1416 differs from the <code>rma&#40;&#41;</code> mean 0.1499. For a random-effects meta-analysis <code>lmer&#40;&#41;</code> is not a substitute for <code>rma&#40;&#41;</code>.</p>
+</li>
+<li><p>In Julia, <code>LinearMixedModel&#40;@formula&#40;yi ~ 1 &#43; &#40;1 | study&#41;&#41;, data; wts &#61; 1 ./ vi, σ &#61; 1.0&#41;</code> in MixedModels.jl 4.36.0 holds the residual standard deviation at 1, so the weights are taken as exact. Against <code>rma.mv&#40;&#41;</code> under REML the largest absolute difference is 9.3e-09 &#40;mean, tau^2 and standard error&#41;, and against <code>rma&#40;&#41;</code> under ML it is 5.3e-07. It is therefore an independent mixed-model check of the metafor numbers that does not use metafor code.</p>
+</li>
+</ul>
+<h3>Run-to-run stability</h3>
+<p>The R and Julia scripts were each run twice in a row from scratch. The results files came out byte for byte identical every time, so none of the numbers above, including the <code>lme&#40;&#41;</code>, <code>lmer&#40;&#41;</code> and MixedModels.jl ones, varies from run to run.</p>
+<h3>Agreement across languages</h3>
+<p>The tables above set the R 5.3-4 value beside the Julia value for 21 quantities. The largest absolute difference from R in any of them is at most 9.9e-12; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder and written to <code>results_R.json</code> and <code>results_Julia.json</code>. The lme&#40;&#41;, lmer&#40;&#41; and MixedModels.jl results are from one language each and are not part of this count; the MixedModels.jl values are compared with <code>rma.mv&#40;&#41;</code> and <code>rma&#40;&#41;</code> in the table above.</p>
+<h2 id="notes">Notes</h2>
+<ul>
+<li><p>Julia: MixedModels.jl 4.36.0 does offer this model, through the <code>σ</code> keyword of <code>LinearMixedModel</code> together with <code>wts</code> &#40;spelled with the Greek letter in this version; other versions were not tested&#41;. The Julia run uses it as an independent check next to <code>rma_mv&#40;&#41;</code>.</p>
+</li>
+<li><p>Nothing is faked: the <code>lme&#40;&#41;</code> and <code>lmer&#40;&#41;</code> numbers come from R only, the MixedModels.jl numbers from Julia only, and each is marked as such.</p>
+</li>
+<li><p>The comparison covers an intercept-only model with one row per study. With several rows per study, <code>rma.mv&#40;&#41;</code> is the tool that takes known sampling covariances, and mixed-model functions need the same care about the residual variance.</p>
+</li>
+</ul>
+<h2 id="source-of-the-idea">Source of the idea</h2>
+<p>Inspired by the metafor project page comparing rma&#40;&#41; with lm&#40;&#41;, lme&#40;&#41; and lmer&#40;&#41; &#40;<a href="https://www.metafor-project.org/doku.php/tips:rma_vs_lm_lme_lmer">https://www.metafor-project.org/doku.php/tips:rma<em>vs</em>lm<em>lme</em>lmer</a>&#41;; see the original for the R version. The code, text and checks here are our own.</p>
+<h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>
+  </main>
+  <nav class="docs-footer" aria-label="Previous and next page"><a class="docs-prev" href="../notes/rma-uni-vs-rma-mv.html" rel="prev"><span class="docs-dir">&laquo; Previous</span><span class="docs-pn-title">A comparison of rma() and rma.mv()</span></a><a class="docs-next" href="../notes/two-stage-analysis.html" rel="next"><span class="docs-dir">Next &raquo;</span><span class="docs-pn-title">Two-stage analysis versus linear mixed-effects models</span></a></nav>
+  <footer class="site-footer"><p>Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Julia version). GPL-2.0-only.</p>
+<p>Metafor.jl (metafor for Julia), by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer, is translated from the R package <strong>metafor</strong> by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, pinned commit 0031b3e), licensed under GPL (>= 2). The code is derived from metafor, Copyright (C) Wolfgang Viechtbauer, and modified here (translated to Julia, 2026); see the provenance notes in the repository. Metafor.jl itself is licensed under <strong>GPL-2.0-only</strong>.</p><p class="docs-powered">Powered by a documentation generator written in Julia for this site and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></footer>
+</div>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var sb = doc.getElementById("docs-sidebar"), btn = doc.getElementById("docs-sidebar-button");
+  function closeSidebar() { sb.classList.remove("is-open"); doc.body.classList.remove("sidebar-open"); btn.setAttribute("aria-expanded", "false"); }
+  if (btn && sb) {
+    btn.addEventListener("click", function () {
+      var open = sb.classList.toggle("is-open"); doc.body.classList.toggle("sidebar-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
+    doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
+  }
+  // collapsible sections of the page tree
+  doc.querySelectorAll(".docs-chevron").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var li = b.closest("li"), open = li.classList.toggle("is-expanded");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  var act = sb && sb.querySelector("a[aria-current=page]");
+  if (act && act.scrollIntoView) { var sc = sb.querySelector(".docs-menu-scroll"); if (sc) sc.scrollTop = Math.max(0, act.offsetTop - sc.clientHeight / 3); }
+  // settings menu: theme choice
+  var gear = doc.getElementById("docs-settings-button"), panel = doc.getElementById("docs-settings");
+  if (gear && panel) {
+    gear.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden = !panel.hidden; gear.setAttribute("aria-expanded", panel.hidden ? "false" : "true"); });
+    doc.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); } });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); gear.focus(); } });
+  }
+  var sel = doc.getElementById("docs-theme-select");
+  if (sel) {
+    var cur = root.getAttribute("data-theme"); sel.value = cur === "light" || cur === "dark" ? cur : "auto";
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      if (v === "auto") { root.removeAttribute("data-theme"); try { localStorage.removeItem("mf-theme"); } catch (e) {} }
+      else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
+    });
+  }
+  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
+  if (q && res && menu) {
+    var base = q.getAttribute("data-root") || "";
+    function run() {
+      var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
+      if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
+      var words = s.split(/\s+/), hits = [];
+      for (var i = 0; i < pages.length; i++) {
+        var t = pages[i][1].toLowerCase(), ok = true;
+        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
+        if (ok) hits.push(pages[i]);
+      }
+      hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
+      res.textContent = "";
+      var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      var ul = doc.createElement("ul");
+      hits.slice(0, 60).forEach(function (p) {
+        var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
+        a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
+        a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);
+      });
+      res.appendChild(cnt); res.appendChild(ul); res.hidden = false; menu.hidden = true;
+    }
+    q.addEventListener("input", run);
+    q.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return; e.preventDefault();
+      var first = res.querySelector("a"); if (first) window.location.href = first.getAttribute("href");
+    });
+  }
+  // syntax colouring
+  var KW = {
+    julia: "function end if elseif else for while in return let do begin true false nothing missing const struct mutable module using import export try catch finally break continue where isa abstract type macro quote local global",
+    r: "function if else for while in return TRUE FALSE NULL NA Inf NaN library require repeat break next",
+    python: "def return if elif else for while in import from as True False None and or not with try except finally lambda class pass"
+  };
+  function langOf(pre) {
+    var c = pre.querySelector("code"), cls = (c ? c.className : "") + " " + pre.className;
+    if (/\bshell\b|language-(sh|bash)/.test(cls)) return null;
+    if (/language-julia/.test(cls)) return "julia";
+    if (/language-r\b|\br-code\b|\br-example\b/.test(cls)) return "r";
+    if (/language-python/.test(cls)) return "python";
+    if (pre.closest(".pane-jl")) return "julia";
+    if (pre.closest(".pane-r") || pre.closest("details.r-example")) return "r";
+    if (pre.closest(".pane-py")) return "python";
+    if (/\bsig\b/.test(pre.className) || pre.id === "julia-example" || pre.id === "julia-example-not-run") return "julia";
+    if (/\bcode\b/.test(pre.className)) return "julia";
+    return null;
+  }
+  function colour(text, lang) {
+    var kw = {}; KW[lang].split(" ").forEach(function (w) { kw[w] = 1; });
+    var out = "", i = 0, n = text.length, prev = "";
+    function span(c, s) { return '<span class="hl-' + c + '">' + esc2(s) + "</span>"; }
+    function esc2(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    while (i < n) {
+      var ch = text[i], rest = text.slice(i), m;
+      if ((i === 0 || text[i - 1] === "\n") && (m = /^(julia>|>>>|> )/.exec(rest)) && (lang === "julia" ? m[1] === "julia>" : m[1] !== "julia>")) { out += span("prompt", m[1]); i += m[1].length; prev = " "; continue; }
+      if (ch === "#") { var e = text.indexOf("\n", i); if (e === -1) e = n; out += span("comment", text.slice(i, e)); i = e; continue; }
+      if (ch === '"' || (ch === "'" && lang !== "julia")) {
+        var q3 = rest.slice(0, 3) === '\x22\x22\x22' ? '\x22\x22\x22' : ch, j = i + q3.length;
+        while (j < n && text.slice(j, j + q3.length) !== q3) { if (text[j] === "\x5c") j++; j++; }
+        j = Math.min(n, j + q3.length); out += span("string", text.slice(i, j)); i = j; prev = '"'; continue;
+      }
+      if (lang === "julia" && ch === "'" && (m = /^'(\\.|[^'\\\n])'/.exec(rest)) && !/[\w)\]]/.test(prev)) { out += span("string", m[0]); i += m[0].length; prev = "'"; continue; }
+      if (lang === "julia" && ch === ":" && /[\s(,=\[{]/.test(prev || " ") && (m = /^:[A-Za-z_][A-Za-z0-9_!]*/.exec(rest))) { out += span("symbol", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (lang === "julia" && ch === "@" && (m = /^@[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) { out += span("macro", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (/[0-9]/.test(ch) && !/[A-Za-z_0-9.]/.test(prev) && (m = /^(0x[0-9a-fA-F]+|[0-9][0-9_]*(\.[0-9]+)?([eE][-+]?[0-9]+)?)/.exec(rest))) { out += span("number", m[0]); i += m[0].length; prev = "0"; continue; }
+      if (/[A-Za-z_]/.test(ch) && (m = /^[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) {
+        if (kw[m[0]]) out += span("keyword", m[0]);
+        else if (text[i + m[0].length] === "(") out += span("call", m[0]);
+        else out += esc2(m[0]);
+        i += m[0].length; prev = "a"; continue;
+      }
+      out += esc2(ch); if (!/\s/.test(ch)) prev = ch; else prev = " "; i++;
+    }
+    return out;
+  }
+  doc.querySelectorAll("main pre").forEach(function (pre) {
+    var lang = langOf(pre); if (!lang) return;
+    var target = pre.querySelector("code") || pre;
+    if (target.children.length) return;
+    target.innerHTML = colour(target.textContent, lang);
+    pre.classList.add("hl", "hl-" + lang);
+  });
+})();
+</script>
+</body>
+</html>

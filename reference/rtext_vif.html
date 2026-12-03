@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rtext_vif · Metafor.jl</title>
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false})"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
+<link rel="stylesheet" type="text/css" href="../assets/documenter-like.css" />
+<script defer src="../assets/search-index.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="docs-backdrop" aria-hidden="true"></div>
+<aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
+  <div class="docs-sidebar-head">
+    <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
+    <p class="docs-version">early preview &middot; not registered</p>
+    <form class="docs-search" role="search" onsubmit="return false">
+      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+    </form>
+  </div>
+  <div class="docs-search-results" id="docs-search-results" hidden></div>
+  <div class="docs-menu-scroll">
+    <ul class="docs-menu docs-menu-home"><li><div class="docs-tocrow"><a class="tocitem" href="../index.html">Home</a></div></li></ul>
+    <nav class="nav" aria-label="Main">
+  <ul class="docs-menu">
+    <li><div class="docs-tocrow"><a class="tocitem" href="../getting-started.html">Getting started</a></div></li>
+        <li class="is-open has-children is-expanded"><div class="docs-tocrow"><a class="tocitem" href="../reference/index.html">Reference</a><button class="docs-chevron" type="button" aria-expanded="true" aria-label="Show or hide the pages under Reference"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../reference/index.html#effect-sizes-outcome-measures-data-prep"><span class="docs-label">Effect Sizes / Outcome Measures / Data Prep</span></a></li><li><a href="../reference/index.html#model-fitting"><span class="docs-label">Model Fitting</span></a></li><li><a href="../reference/index.html#plots-figures"><span class="docs-label">Plots / Figures</span></a></li><li><a href="../reference/index.html#publication-bias"><span class="docs-label">Publication Bias</span></a></li><li><a href="../reference/index.html#inference-methods"><span class="docs-label">Inference Methods</span></a></li><li><a href="../reference/index.html#model-diagnostics"><span class="docs-label">Model Diagnostics</span></a></li><li><a href="../reference/index.html#print-methods"><span class="docs-label">Print Methods</span></a></li><li><a href="../reference/index.html#extractor-functions"><span class="docs-label">Extractor Functions</span></a></li><li><a href="../reference/index.html#convenience-functions"><span class="docs-label">Convenience Functions</span></a></li><li><a href="../reference/index.html#other-methods"><span class="docs-label">Other Methods</span></a></li><li><a href="../reference/index.html#julia-side-types-and-helpers"><span class="docs-label">Julia-side types and helpers</span></a></li><li><a href="../reference/index.html#data-types"><span class="docs-label">Data types</span></a></li><li><a href="../reference/index.html#r-help-topics"><span class="docs-label">R help topics</span></a></li><li class="is-active is-extra"><a href="rtext_vif.html" aria-current="page"><span class="docs-label">rtext_vif</span></a><ul class="docs-pagetoc"><li><a href="#description"><span class="docs-label">Description</span></a></li><li><a href="#usage"><span class="docs-label">Usage</span></a></li><li><a href="#arguments"><span class="docs-label">Arguments</span></a></li><li><a href="#details"><span class="docs-label">Details</span></a></li><li><a href="#value"><span class="docs-label">Value</span></a></li><li><a href="#note"><span class="docs-label">Note</span></a></li><li><a href="#author"><span class="docs-label">Author</span></a></li><li><a href="#references"><span class="docs-label">References</span></a></li><li><a href="#see-also"><span class="docs-label">See also</span></a></li><li><a href="#examples"><span class="docs-label">Examples</span></a></li><li><a href="#notes-for-julia-users"><span class="docs-label">Notes for Julia users</span></a></li></ul></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../analyses/index.html">Analysis examples</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Analysis examples"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../analyses/p1-bcg-metaregression.html"><span class="docs-label">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</span></a></li><li><a href="../analyses/p2-ee-vs-re-smd.html"><span class="docs-label">Equal-effects or random-effects? Standardised mean differences in nine trials</span></a></li><li><a href="../analyses/p3-tau2-estimators.html"><span class="docs-label">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</span></a></li><li><a href="../analyses/p4-knha-prediction.html"><span class="docs-label">Knapp-Hartung adjustment and prediction intervals</span></a></li><li><a href="../analyses/binary.html"><span class="docs-label">Binary data: Mantel-Haenszel and Peto against inverse variance</span></a></li><li><a href="../analyses/multilevel.html"><span class="docs-label">Multilevel model: schools nested in districts</span></a></li><li><a href="../analyses/multilevel-vcalc.html"><span class="docs-label">Multilevel meta-analysis with a known sampling covariance matrix</span></a></li><li><a href="../analyses/multivariate.html"><span class="docs-label">Multivariate model with a given sampling covariance matrix</span></a></li><li><a href="../analyses/heterogeneity.html"><span class="docs-label">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</span></a></li><li><a href="../analyses/pubbias.html"><span class="docs-label">Is the pooled effect inflated by publication bias?</span></a></li><li><a href="../analyses/influence.html"><span class="docs-label">Outliers and influential studies: residuals, leave-one-out, Cook's distance and DFBETAS</span></a></li><li><a href="../analyses/yusuf1985.html"><span class="docs-label">Peto's method for sparse trials: beta blockers after a heart attack</span></a></li><li><a href="../analyses/raudenbush1985.html"><span class="docs-label">Teacher expectancy: random effects, a moderator, predictions and BLUPs</span></a></li><li><a href="../analyses/raudenbush2009.html"><span class="docs-label">Estimators of between-study variance, Knapp-Hartung and robust inference</span></a></li><li><a href="../analyses/miller1978.html"><span class="docs-label">Pooling proportions with the Freeman-Tukey double arcsine transformation</span></a></li><li><a href="../analyses/morris2008.html"><span class="docs-label">Standardized mean change in pre-post studies</span></a></li><li><a href="../analyses/normand1999.html"><span class="docs-label">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</span></a></li><li><a href="../analyses/berkey1995.html"><span class="docs-label">Random-effects meta-regression of the BCG vaccine trials</span></a></li><li><a href="../analyses/dersimonian2007.html"><span class="docs-label">Comparing estimators of the between-study variance</span></a></li><li><a href="../analyses/gleser2009.html"><span class="docs-label">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</span></a></li><li><a href="../analyses/rothman2008.html"><span class="docs-label">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</span></a></li><li><a href="../analyses/viechtbauer2005.html"><span class="docs-label">Eight estimators of the between-study variance in the random-effects model</span></a></li><li><a href="../analyses/viechtbauer2007a.html"><span class="docs-label">Confidence intervals for the between-study variance</span></a></li><li><a href="../analyses/viechtbauer2007b.html"><span class="docs-label">Random-effects models and moderators: St. John's wort for depression</span></a></li><li><a href="../analyses/stijnen2010.html"><span class="docs-label">Sparse event data: exact likelihoods in place of the normal approximation</span></a></li><li><a href="../analyses/vanhouwelingen1993.html"><span class="docs-label">Odds ratios from 2x2 tables: the exact conditional likelihood</span></a></li><li><a href="../analyses/vanhouwelingen2002.html"><span class="docs-label">From one effect size per trial to a bivariate model of the two arms</span></a></li><li><a href="../analyses/henmi2010.html"><span class="docs-label">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</span></a></li><li><a href="../analyses/konstantopoulos2011.html"><span class="docs-label">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</span></a></li><li><a href="../analyses/lipsey2001.html"><span class="docs-label">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</span></a></li><li><a href="../analyses/cumulative-lau1992.html"><span class="docs-label">Cumulative meta-analysis over time</span></a></li><li><a href="../analyses/cluster-robust.html"><span class="docs-label">Cluster-robust inference for dependent effect sizes</span></a></li><li><a href="../analyses/funnel-asymmetry-magnesium.html"><span class="docs-label">Funnel asymmetry tests and their options: the magnesium trials</span></a></li><li><a href="../analyses/network-senn2013.html"><span class="docs-label">Network meta-analysis from contrasts: glucose-lowering drugs</span></a></li><li><a href="../analyses/matreg-craft2003.html"><span class="docs-label">Regression from pooled correlation matrices</span></a></li><li><a href="../analyses/proportions-glmm.html"><span class="docs-label">Pooling single proportions: transformations against a binomial model</span></a></li><li><a href="../analyses/network-hasselblad1998.html"><span class="docs-label">Network meta-analysis from arm-level counts: smoking cessation</span></a></li><li><a href="../analyses/kalaian1996.html"><span class="docs-label">Two outcomes per study with missing outcomes: coaching for the SAT</span></a></li><li><a href="../analyses/ishak2007.html"><span class="docs-label">Repeated measurements over time: autoregressive structures</span></a></li><li><a href="../analyses/phylogenetic-lim2014.html"><span class="docs-label">Phylogenetic meta-analysis: a known correlation matrix among species</span></a></li><li><a href="../analyses/spatial-maire2019.html"><span class="docs-label">Spatially correlated effects: distance-based structures</span></a></li><li><a href="../analyses/rare-events-nissen2007.html"><span class="docs-label">Rare events: Mantel-Haenszel, Peto and exact models compared</span></a></li><li><a href="../analyses/crede2010.html"><span class="docs-label">Crede et al. (2010): class attendance and grades</span></a></li><li><a href="../analyses/selection-models.html"><span class="docs-label">Selection models: step functions and smooth weight functions</span></a></li><li><a href="../analyses/location-scale.html"><span class="docs-label">Location-scale models: predictors of heterogeneity</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../plots.html">Plots</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Plots"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../plots/forest.html"><span class="docs-label">Forest plot</span></a></li><li><a href="../plots/funnel.html"><span class="docs-label">Funnel plot</span></a></li><li><a href="../plots/radial.html"><span class="docs-label">Radial (Galbraith) plot</span></a></li><li><a href="../plots/labbe.html"><span class="docs-label">L'Abbe plot</span></a></li><li><a href="../plots/baujat.html"><span class="docs-label">Baujat plot</span></a></li><li><a href="../plots/qqnorm.html"><span class="docs-label">Normal quantile-quantile plot</span></a></li><li><a href="../plots/regplot.html"><span class="docs-label">Meta-regression plot</span></a></li><li><a href="../plots/cumul.html"><span class="docs-label">Cumulative meta-analysis plots</span></a></li><li><a href="../plots/influence.html"><span class="docs-label">Influence diagnostics plot</span></a></li><li><a href="../plots/profile.html"><span class="docs-label">Profile likelihood plot</span></a></li><li><a href="../plots/gosh.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/plotrma.html"><span class="docs-label">Default plot of a fitted model</span></a></li><li><a href="../plots/forest-het.html"><span class="docs-label">Forest plot with counts and heterogeneity</span></a></li><li><a href="../plots/forest-subgroups.html"><span class="docs-label">Forest plot by subgroup</span></a></li><li><a href="../plots/forest-multici.html"><span class="docs-label">Forest plot with two interval levels</span></a></li><li><a href="../plots/forest-textpos.html"><span class="docs-label">Forest plot with a moved text column</span></a></li><li><a href="../plots/forest-superscript.html"><span class="docs-label">Forest plot with superscript labels</span></a></li><li><a href="../plots/forest-grouped.html"><span class="docs-label">Forest plot of many estimates per study</span></a></li><li><a href="../plots/orchard.html"><span class="docs-label">Orchard-style forest plot</span></a></li><li><a href="../plots/caterpillar.html"><span class="docs-label">Caterpillar plot</span></a></li><li><a href="../plots/exact-ci.html"><span class="docs-label">Wald and exact confidence intervals</span></a></li><li><a href="../plots/aggregated.html"><span class="docs-label">Forest plot of aggregated estimates</span></a></li><li><a href="../plots/missing.html"><span class="docs-label">Forest plot that keeps missing data</span></a></li><li><a href="../plots/labbe-plot.html"><span class="docs-label">The L'Abbe plot for binary outcomes</span></a></li><li><a href="../plots/forest-plot-revman.html"><span class="docs-label">Forest plot in a RevMan-like layout</span></a></li><li><a href="../plots/funnel-plot-with-limit-estimate.html"><span class="docs-label">Funnel plot with a limit estimate</span></a></li><li><a href="../plots/contour-enhanced-funnel-plot-2.html"><span class="docs-label">Contour-enhanced funnel plot with precision on the vertical axis</span></a></li><li><a href="../plots/forest-plot-bmj.html"><span class="docs-label">Forest plot in the style of a journal figure</span></a></li><li><a href="../plots/forest-plot-orchard-style.html"><span class="docs-label">Forest plot in orchard style</span></a></li><li><a href="../plots/gosh-plot.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/permutation-distribution.html"><span class="docs-label">Plot of a permutation distribution</span></a></li><li><a href="../plots/profile-likelihood-multilevel.html"><span class="docs-label">Profile likelihood plots for multilevel models</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../function-map.html">Function map</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../tips.html">Tips</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../notes/index.html">Tips and notes</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Tips and notes"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../notes/assembling-data-or.html"><span class="docs-label">Assembling data for a meta-analysis of odds ratios</span></a></li><li><a href="../notes/assembling-data-smd.html"><span class="docs-label">Assembling data for a meta-analysis of standardized mean differences</span></a></li><li><a href="../notes/input-to-rma-function.html"><span class="docs-label">Giving effect sizes to rma(): variances or standard errors</span></a></li><li><a href="../notes/regression-with-rma.html"><span class="docs-label">Linear regression and the mixed-effects meta-regression model</span></a></li><li><a href="../notes/rma-uni-vs-rma-mv.html"><span class="docs-label">A comparison of rma() and rma.mv()</span></a></li><li><a href="../notes/rma-vs-lm-lme-lmer.html"><span class="docs-label">A comparison of rma() with lm(), lme() and lmer()</span></a></li><li><a href="../notes/two-stage-analysis.html"><span class="docs-label">Two-stage analysis versus linear mixed-effects models</span></a></li><li><a href="../notes/comp-mh-different-software.html"><span class="docs-label">Comparing the Mantel-Haenszel method across programs</span></a></li><li><a href="../notes/random-effects-mh-method.html"><span class="docs-label">The random-effects Mantel-Haenszel method</span></a></li><li><a href="../notes/hunter-schmidt-method.html"><span class="docs-label">Hunter and Schmidt estimator for correlations</span></a></li><li><a href="../notes/clogit-paired-binary-data.html"><span class="docs-label">Matched-pair binary data: conditional logistic regression in a meta-analysis</span></a></li><li><a href="../notes/models-with-or-without-intercept.html"><span class="docs-label">Meta-regression models with or without an intercept</span></a></li><li><a href="../notes/meta-regression-with-log-rr.html"><span class="docs-label">Reading meta-regression coefficients when the outcome is a log risk ratio</span></a></li><li><a href="../notes/testing-factors-lincoms.html"><span class="docs-label">Testing factors and linear combinations of coefficients</span></a></li><li><a href="../notes/multiple-factors-interactions.html"><span class="docs-label">Models with multiple factors and their interactions</span></a></li><li><a href="../notes/computing-adjusted-effects.html"><span class="docs-label">Computing adjusted effects from a meta-regression</span></a></li><li><a href="../notes/diff-omnibus-vs-individual-tests.html"><span class="docs-label">Why the omnibus test and the tests of single coefficients can disagree</span></a></li><li><a href="../notes/increasing-tau2-when-adding-moderators.html"><span class="docs-label">When tau^2 goes up after adding a moderator</span></a></li><li><a href="../notes/ci-for-r2.html"><span class="docs-label">Confidence intervals for R2 in a meta-regression</span></a></li><li><a href="../notes/comp-two-independent-estimates.html"><span class="docs-label">Comparing estimates of independent meta-analyses</span></a></li><li><a href="../notes/different-tau2-across-subgroups.html"><span class="docs-label">Letting tau^2 differ across subgroups</span></a></li><li><a href="../notes/non-linear-meta-regression.html"><span class="docs-label">Curved relationships in meta-regression</span></a></li><li><a href="../notes/bootstrapping-with-ma.html"><span class="docs-label">Bootstrapping with meta-analytic models</span></a></li><li><a href="../notes/model-selection-with-glmulti-and-mumin.html"><span class="docs-label">Model selection and multimodel inference for a meta-regression</span></a></li><li><a href="../notes/multiple-imputation-with-mice-and-metafor.html"><span class="docs-label">Multiple imputation for missing moderators</span></a></li><li><a href="../notes/i2-multilevel-multivariate.html"><span class="docs-label">I^2 for multilevel and multivariate models</span></a></li><li><a href="../notes/weights-in-rma-mv-models.html"><span class="docs-label">Weights in models fitted with rma.mv()</span></a></li><li><a href="../notes/speeding-up-model-fitting.html"><span class="docs-label">Speeding up model fitting</span></a></li><li><a href="../notes/convergence-problems-rma.html"><span class="docs-label">Convergence problems with the rma() function</span></a></li><li><a href="../notes/convergence-problems-rma-mv.html"><span class="docs-label">Convergence problems with rma.mv()</span></a></li><li><a href="../notes/model-selection-with-glmulti.html"><span class="docs-label">Model selection with an all-subsets search (replaces the glmulti page)</span></a></li><li><a href="../notes/rma-vs-lm-and-lme.html"><span class="docs-label">A comparison of rma() with lm() and lme() (superseded)</span></a></li><li><a href="../notes/deltamethod.html"><span class="docs-label">Standard errors of transformed estimates: the delta method</span></a></li><li><a href="../notes/blup-ranef-multilevel.html"><span class="docs-label">Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a></li><li><a href="../notes/effect-size-conversion.html"><span class="docs-label">Recovering effect sizes from incomplete reports</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../recipes.html">Recipes</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../datasets.html">Datasets</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../help.html">Help</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../faq.html">FAQ</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../features.html">Features</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../compared-with-r.html">Compared with R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../match-r.html">How closely we match R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../three-way.html">R, Python and Julia compared</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../verification.html">Verification</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../limitations.html">Limitations</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../news.html">News</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../updates.html">Updates</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../credits-and-links.html">Credits and links</a></div></li>
+  </ul>
+</nav>
+  </div>
+</aside>
+<div class="docs-main">
+  <header class="docs-navbar">
+    <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../reference/index.html">Reference</a></li><li><a href="rtext_vif.html" aria-current="page">rtext_vif</a></li></ol></nav>
+    <div class="docs-right">
+      <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
+      <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
+        <p class="docs-settings-title">Settings</p>
+        <label for="docs-theme-select">Theme</label>
+        <select id="docs-theme-select">
+          <option value="auto">Automatic (follow the system)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="docs-settings-note">Generated on 2026-12-02 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="content">
+<p class="notice">Preview built 2026-12-02, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Reference</a> / Function</p>
+<h1><code>rtext_vif</code></h1>
+<p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/vif.html">vif on the metafor reference site</a>.</p>
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.rtext_vif" href="#Metafor.rtext_vif"><code>Metafor.rtext_vif</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 350 to 434</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">rtext_vif(x; digits=nothing, num=false)</pre><p class="lead docstring-summary">Variance Inflation Factors for 'rma' Objects</p></div></article>
+<h2 id="description">Description</h2><p>Calculates variance inflation factors (VIFs), including generalized ones, for fitted models.</p>
+<h2 id="usage">Usage</h2><p class="small">The Julia signature is at the top of this page. R's own usage is on <a id="r-usage" href="https://wviechtb.github.io/metafor/reference/vif.html#ref-usage">R's reference page</a>.</p>
+<h2 id="arguments">Arguments</h2><table class="ref args" id="arguments-table"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th><th>Description</th></tr></thead><tbody><tr><td class="argname"><code>x</code></td><td class="rname"><code>x</code></td><td class="default">(required)</td><td>a fitted model (from rma / rma_uni, rma_glmm or rma_mv) for vif, or the result of vif for rtext_vif.</td></tr><tr><td class="argname"><code>btt</code> <span class="small">(argument of <a href="vif.html"><code>vif</code></a>)</span></td><td class="rname"><code>btt</code></td><td class="default"><code>nothing</code></td><td>optional vector of indices (or a list of such vectors) to specify a set of coefficients for which a generalized variance inflation factor (GVIF) should be computed. Can also be a string to search for in the coefficient names (regular expression).<br><span class="small">In Julia this argument belongs to <a href="vif.html"><code>vif</code></a>, not to <a href="rtext_vif.html"><code>rtext_vif</code></a>.</span></td></tr><tr><td class="argname"><code>att</code> <span class="small">(argument of <a href="vif.html"><code>vif</code></a>)</span></td><td class="rname"><code>att</code></td><td class="default"><code>nothing</code></td><td>optional vector of indices (or a list of such vectors) to specify a set of scale coefficients for which a GVIF should be computed. Can also be a string to search for. Only relevant for location-scale models (see rma_uni).<br><span class="small">In Julia this argument belongs to <a href="vif.html"><code>vif</code></a>, not to <a href="rtext_vif.html"><code>rtext_vif</code></a>.</span></td></tr><tr><td class="argname"><code>table</code> <span class="small">(argument of <a href="vif.html"><code>vif</code></a>)</span></td><td class="rname"><code>table</code></td><td class="default"><code>false</code></td><td>whether the VIFs should be added to the model coefficient table. Only relevant when btt (or att) is not specified.<br><span class="small">In Julia this argument belongs to <a href="vif.html"><code>vif</code></a>, not to <a href="rtext_vif.html"><code>rtext_vif</code></a>.</span></td></tr><tr><td class="argname"><code>reestimate</code> <span class="small">(argument of <a href="vif.html"><code>vif</code></a>)</span></td><td class="rname"><code>reestimate</code></td><td class="default"><code>false</code></td><td>whether the model should be re-estimated when removing moderator variables from the model for computing a (G)VIF.<br><span class="small">In Julia this argument belongs to <a href="vif.html"><code>vif</code></a>, not to <a href="rtext_vif.html"><code>rtext_vif</code></a>.</span></td></tr><tr><td class="argname"><code>sim</code> <span class="small">(argument of <a href="vif.html"><code>vif</code></a>)</span></td><td class="rname"><code>sim</code></td><td class="default"><code>false</code></td><td>set to true (1000 draws) or to a number of draws to simulate each (G)VIF under no relation among the predictors, by reshuffling the rows of the model matrix.<br><span class="small">In Julia this argument belongs to <a href="vif.html"><code>vif</code></a>, not to <a href="rtext_vif.html"><code>rtext_vif</code></a>.</span></td></tr><tr><td class="argname"><code>progbar</code> <span class="small">(argument of <a href="vif.html"><code>vif</code></a>)</span></td><td class="rname"><code>progbar</code></td><td class="default"><code>false</code></td><td><strong>Accepted, with no effect in Julia.</strong> whether a progress bar should be shown when sim=true.<br><span class="small">In Julia this argument belongs to <a href="vif.html"><code>vif</code></a>, not to <a href="rtext_vif.html"><code>rtext_vif</code></a>.</span></td></tr><tr><td class="argname"><code>seed</code> <span class="small">(argument of <a href="vif.html"><code>vif</code></a>)</span></td><td class="rname"><code>seed</code></td><td class="default"><code>nothing</code></td><td>integer seed for the draws made when sim is used.<br><span class="small">In Julia this argument belongs to <a href="vif.html"><code>vif</code></a>, not to <a href="rtext_vif.html"><code>rtext_vif</code></a>.</span></td></tr><tr><td class="argname"><code>parallel</code> <span class="small">(argument of <a href="vif.html"><code>vif</code></a>)</span></td><td class="rname"><code>parallel</code></td><td class="default"><code>&quot;no&quot;</code></td><td><strong>Accepted, with no effect in Julia.</strong> string to specify whether parallel processing should be used (&quot;no&quot;, &quot;snow&quot; or &quot;multicore&quot;); only used with sim.<br><span class="small">In Julia this argument belongs to <a href="vif.html"><code>vif</code></a>, not to <a href="rtext_vif.html"><code>rtext_vif</code></a>.</span></td></tr><tr><td class="argname"><code>ncpus</code> <span class="small">(argument of <a href="vif.html"><code>vif</code></a>)</span></td><td class="rname"><code>ncpus</code></td><td class="default"><code>1</code></td><td><strong>Accepted, with no effect in Julia.</strong> number of processes to use in the parallel processing.<br><span class="small">In Julia this argument belongs to <a href="vif.html"><code>vif</code></a>, not to <a href="rtext_vif.html"><code>rtext_vif</code></a>.</span></td></tr><tr><td class="argname"><code>cl</code> <span class="small">(argument of <a href="vif.html"><code>vif</code></a>)</span></td><td class="rname"><code>cl</code></td><td class="default"><code>nothing</code></td><td><strong>Accepted, with no effect in Julia.</strong> optional cluster to use if parallel=&quot;snow&quot;.<br><span class="small">In Julia this argument belongs to <a href="vif.html"><code>vif</code></a>, not to <a href="rtext_vif.html"><code>rtext_vif</code></a>.</span></td></tr><tr><td class="argname"><code>digits</code></td><td class="rname"><code>digits</code></td><td class="default"><code>nothing</code></td><td>optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the value is taken from the object (for rtext_vif, the value stored by vif is used).</td></tr><tr><td class="argname"><em>(no Julia argument)</em></td><td class="rname"><code>...</code></td><td class="default"><em>(not applicable)</em></td><td>other arguments.<br><span class="small">In Julia: The Julia function takes no further keyword arguments.</span></td></tr><tr><td class="argname"><code>num</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>false</code></td><td>Printing only (rtext_vif): whether to number the rows of the printed table. (R accepts this through the dots of its print method.)</td></tr></tbody></table>
+<h2 id="details">Details</h2><p>VIFs, including generalized ones, are computed by this function for meta-regression models. The model passed via x therefore needs to contain moderator variables, and to be useful it needs more than one, since with only one moderator the VIF always equals 1.</p>
+<h3>VIFs for Individual Coefficients</h3><p>Without a btt specification, VIFs are computed by default for each individual model coefficient.</p><p>Take the $j$th coefficient of a given meta-regression model. Its estimate is $b_j$ and its variance is $\text{Var}[b_j]$, which can be read from the diagonal of the matrix returned by vcov. Now imagine the other moderator variables were left out of the model. The same coefficient would then have estimate $b'_j$ and variance $\text{Var}[b'_j]$. The VIF of the coefficient is $\text{VIF}[b_j] = \text{Var}[b_j] / \text{Var}[b'_j]$. It shows how much the estimated coefficient's variance is inflated by possible collinearity between the $j$th moderator and the remaining moderators of the model. The SIF (standard error inflation factor) belonging to a VIF is its square root.</p>
+<h3>GVIFs for Sets of Coefficients</h3><p>A model may contain factors (coded as several dummy variables) or other groups of moderators that belong together, such as polynomials or cubic splines. For such a set, one may want to know how strongly collinearity with the remaining moderators jointly affects the variance of all its coefficients. A generalized variance inflation factor (GVIF) (Fox &amp; Monette, 1992) answers this, and it is obtained with btt set to the indices of that set's coefficients. A GVIF's square root shows how much the confidence ellipse/(hyper)ellipsoid of the set of coefficients is inflated by collinearity. SIFs are based on single coefficients, and to make the GVIF comparable to them directly, the function reports the GSIF (generalized standard error inflation factor), which is the GVIF raised to the power $1/(2m)$, with $m$ standing for the size of the set. A list of indices/strings can also be given, and GVIFs/GSIFs are then computed for every list element. See Examples.</p><p>In an analogous way for location-scale models fitted with rma_uni, the att argument serves to list, by their indices, the scale coefficients whose GVIF should be calculated.</p>
+<h3>Re-Estimating the Model</h3><p>The standard computation of a coefficient's VIF (or of a GVIF for a set) relies on some linear algebra, which makes it unnecessary to refit the model after dropping the other moderators. This is much faster. It assumes, though, that the other moderators have no influence on any other part of the model. The amount of residual heterogeneity is the main example, and in more complex models, such as those fitted with rma_mv, any variance/correlation components are another.</p><p>Setting reestimate=true computes each (G)VIF more accurately, but more slowly. The model is then refitted, so that what removing the other moderators does to every aspect of the model is accounted for. If refitting fails, the matching (G)VIF is then missing.</p>
+<h3>Interpreting the Size of (G)VIFs</h3><p>A large (G)VIF indicates that multicollinearity among the moderators harms the precision of the estimate of a coefficient, or of a set of coefficients in the case of a GVIF. No specific cutoff exists to decide whether a (G)VIF counts as 'large'. Common rules of thumb propose 5 or 10, but cutoffs of this kind are essentially arbitrary.</p>
+<h3>Simulating the Distribution of (G)VIFs Under Independence</h3><p>R offers a more principled approach: build up the distribution of a (G)VIF by simulation under independence, and judge the observed value by how extreme it is within that distribution. To simulate it, the model matrix's columns are randomly reshuffled, so that no dependence remains among the moderators, and the (G)VIF is recomputed. This is repeated 1000 times by default (another integer can be given via sim). If the model was specified through a formula in mods and the data through data, each data column is permuted and the formula is then evaluated inside the permuted data. Derived terms (interactions, polynomials, splines) and factor/character variables then come out right, so this approach is the recommended one. Where a model matrix was passed straight to mods, the columns get reshuffled as they are. This cannot respect relationships that are inherent to the variables (an interaction term, for instance, should not be reshuffled on its own). The function then computes the proportion of simulated values below the observed (G)VIF, and a proportion near 1 marks an extreme observed value. The same principle underlies Horn's (1965) parallel analysis, used to decide how many components or factors to keep in a principal component or factor analysis.</p><p><span class="jl-note">Julia does not offer this simulation approach yet.</span></p>
+
+<h2 id="value">Value</h2><p><span class="jl-note">An object of class &quot;vif.rma&quot; in R; here a Dict{String,Any} keyed by R's element names.</span> Print it with print(rtext_vif(v)). When x is a location-scale model and (G)VIFs can be computed for both the location and the scale coefficients, the Dict has the keys &quot;beta&quot; and &quot;alpha&quot;, each a Dict as described here.</p><table class="ref"><thead><tr><th>Julia field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>v[&quot;vif&quot;]</code></td><td><code>vif</code></td><td>Vector of Dicts (one per coefficient or set) with &quot;coefs&quot;, &quot;coefname&quot;, &quot;m&quot;, &quot;vif&quot;, &quot;sif&quot; and &quot;spec&quot;: the (G)VIFs, (G)SIFs and some additional information.</td></tr><tr><td><code>v[&quot;vifs&quot;]</code></td><td><code>vifs</code></td><td>Vector with the (G)VIFs.</td></tr><tr><td><code>v[&quot;table&quot;]</code></td><td><code>table</code></td><td>The model coefficient table (only when table=true); it holds the estimates and standard errors.</td></tr><tr><td><span class="small">(other fields)</span></td><td><code>sim</code></td><td>Matrix with the simulated (G)VIF values (only when sim=TRUE). <span class="jl-note">Not available yet in Julia.</span></td></tr><tr><td><span class="small">(other fields)</span></td><td><code>prop</code></td><td>Proportions of simulated values smaller than the observed (G)VIFs (only when sim=TRUE). <span class="jl-note">Not available yet in Julia.</span></td></tr><tr><td><code>other keys</code></td><td><code>...</code></td><td>Some additional elements.</td></tr></tbody></table>
+<h2 id="note">Note</h2><p>The simulation (sim) cannot be used when the fitted model had redundant predictors that were dropped. Take the redundant terms out of the model first, then call the function.</p><p>With sim=true the model is refitted 1000 times by default. If reestimate=true is set as well, that count is multiplied by the number of (G)VIFs the function computes. The two together are therefore costly, above all for models that are slow to fit.</p><p>A refit that fails leaves a missing value among the simulated (G)VIFs. After reshuffling, the model matrix can also contain redundancies, so that one or more coefficients cannot be estimated; the simulated value is then Inf, which is the value a (G)VIF approaches under perfect multicollinearity.</p><p>R can hand the refits to several worker processes on a machine with more than one core (parallel=&quot;snow&quot; or parallel=&quot;multicore&quot;, with ncpus above 1; it uses the parallel package for this, and &quot;multicore&quot; works on Unix-like systems only). <span class="jl-note">In Julia the keywords parallel, ncpus and cl are accepted so that calls written for R still run, but they have no effect: the refits run one after the other.</span> With the same seed, the simulated values are the ones R gives.</p>
+<h2 id="author">Author</h2><p>Wolfgang Viechtbauer (wvb@metafor-project.org, https://www.metafor-project.org).</p><p><span class="jl-note">Julia version (metafor for Julia): Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</span></p><p class="small">Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).</p>
+<h2 id="references">References</h2><ul class="refs"><li>Belsley, D. A., Kuh, E., &amp; Welsch, R. E. (1980). Regression diagnostics. New York: Wiley.</li><li>Fox, J., &amp; Monette, G. (1992). Generalized collinearity diagnostics. Journal of the American Statistical Association, 87(417), 178-183. <a href="https://doi.org/10.2307/2290467">https://doi.org/10.2307/2290467</a></li><li>Horn, J. L. (1965). A rationale and test for the number of factors in factor analysis. Psychometrika, 30(2), 179-185. <a href="https://doi.org/10.1007/BF02289447">https://doi.org/10.1007/BF02289447</a></li><li>Stewart, G. W. (1987). Collinearity and least squares regression. Statistical Science, 2(1), 68-84. <a href="https://doi.org/10.1214/ss/1177013439">https://doi.org/10.1214/ss/1177013439</a></li><li>Wax, Y. (1992). Collinearity diagnosis for a relative risk regression-analysis: An application to assessment of diet cancer relationship in epidemiologic studies. Statistics in Medicine, 11(10), 1273-1287. <a href="https://doi.org/10.1002/sim.4780111003">https://doi.org/10.1002/sim.4780111003</a></li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li><li>Viechtbauer, W., &amp; López-López, J. A. (2022). Location-scale models for meta-analysis. Research Synthesis Methods. 13(6), 697-715. <a href="https://doi.org/10.1002/jrsm.1562">https://doi.org/10.1002/jrsm.1562</a></li></ul>
+<h2 id="see-also">See also</h2><p><a href="rma_uni.html"><code>rma.uni</code></a>, <a href="rma_glmm.html"><code>rma.glmm</code></a>, and <a href="rma_mv.html"><code>rma.mv</code></a> for functions to fit models for which variance inflation factors can be computed.</p><p><a href="plot_vif.html"><code>plot</code></a> for the plot method and <code>as.data.frame</code> for the method to format the results as a data frame.</p>
+<h2 id="examples">Examples</h2><p class="small">A worked example in Julia (the file <code>examples/rd/vif.jl</code> in the repository, without the lines that record its output), with all of its comments. The script below was run when this page was built: a statement that raised an error in Julia is commented out, with that error, so the script runs as printed.</p>
+<pre class="code" id="julia-example"># Examples of R help page vif (metafor 5.3-4), translated to Julia.
+using Metafor
+
+
+### copy data from Bangert-Drowns et al. (2004) into 'dat'
+dat = load_dataset(&quot;dat.bangertdrowns2004&quot;)
+
+### fit mixed-effects meta-regression model
+res = rma(dat.yi, dat.vi; mods=&quot;~ length + wic + feedback + info + pers + imag + meta&quot;, data=dat)
+
+### get variance inflation factors
+vif(res)
+
+### use the simulation approach to analyze the size of the VIFs
+# Julia: vif(res; sim=true, seed=1234) is in the not-run block below (not run by default, as in R)
+
+### get variance inflation factors using the re-estimation approach
+vif(res; reestimate=true)
+
+### show that VIFs are not influenced by scaling of the predictors
+### to standardize the predictors (R: u &lt;- scale)
+# this package's formula parser does not support scale() (or user functions), so the standardized predictors are made by hand
+# (R's scale(): mean and sd over the non-missing values) and the coefficient names are mapped back to &quot;u(&lt;var&gt;)&quot;
+function scl(x)
+    v = collect(skipmissing(x)); m = sum(v) / length(v); sd = sqrt(sum((v .- m) .^ 2) / (length(v) - 1))
+    [ismissing(z) ? missing : (z - m) / sd for z in x]
+end
+for n in (:length, :wic, :feedback, :info, :pers, :imag, :meta)
+    dat[!, Symbol(&quot;u_&quot;, n)] = scl(dat[!, n])
+end
+res = rma(dat.yi, dat.vi; mods=&quot;~ u_length + u_wic + u_feedback + u_info + u_pers + u_imag + u_meta&quot;, data=dat)
+vif(res; reestimate=true)
+
+### get full table
+vif(res; reestimate=true, table=true)
+
+############################################################################
+### an example where the VIFs are close to 1, but actually reflect considerable
+### multicollinearity as can be seen based on the simulation approach
+dat0 = load_dataset(&quot;dat.mcdaniel1994&quot;)
+es = escalc(&quot;ZCOR&quot;; ri=:ri, ni=:ni, data=dat0)
+# Julia: escalc() returns a new object; its yi and vi are merged back into dat
+dat = copy(dat0)
+dat.yi = es.yi
+dat.vi = es.vi
+res = rma(dat.yi, dat.vi; mods=&quot;~ factor(type) + factor(struct)&quot;, data=dat)
+res
+vif(res)
+
+### use the simulation approach to analyze the size of the VIFs
+### an example for a location-scale model
+res = rma(dat.yi, dat.vi; mods=&quot;~ factor(type) + factor(struct)&quot;, scale=&quot;~ factor(type) + factor(struct)&quot;, data=dat)
+res
+v = vif(res)
+v
+
+############################################################################
+### calculate log risk ratios and corresponding sampling variances
+dat_bcg = load_dataset(&quot;dat.bcg&quot;)
+es = escalc(&quot;RR&quot;; ai=:tpos, bi=:tneg, ci=:cpos, di=:cneg, data=dat_bcg)
+dat = copy(dat_bcg)
+dat.yi = es.yi
+dat.vi = es.vi
+
+### fit meta-regression model where one predictor (alloc) is a three-level factor
+res = rma(dat.yi, dat.vi; mods=&quot;~ ablat + alloc + year&quot;, data=dat)
+
+### get variance inflation factors for all individual coefficients
+vif(res; table=true)
+
+### generalized variance inflation factor for the 'alloc' factor
+vif(res; btt=3:4)
+
+### can also specify a string to grep for
+vif(res; btt=&quot;alloc&quot;)
+
+### can also specify a list for the 'btt' argument (and use the simulation approach)</pre>
+<h3 id="example-output">Output</h3><p class="small">What Julia prints when the script above is run: the first line of each statement, then what it prints. Nothing is edited.</p><details><summary>Show the output (121 lines)</summary><pre class="code output" id="julia-example-output"># vif(res)
+
+length     wic  feedback    info    pers    imag    meta 
+1.5371  1.3860    1.6490  1.8340  5.6780  1.1554  4.5333
+
+# vif(res; reestimate=true)
+
+length     wic  feedback    info    pers    imag    meta 
+1.3877  1.2043    1.5060  1.4980  5.2195  1.4386  4.3244
+
+# vif(res; reestimate=true)
+
+u_length   u_wic  u_feedback  u_info  u_pers  u_imag  u_meta 
+  1.3877  1.2043      1.5060  1.4980  5.2195  1.4386  4.3244
+
+# vif(res; reestimate=true, table=true)
+
+           estimate     se    zval   pval   ci.lb  ci.ub    vif    sif 
+intrcpt      0.1825 0.0406  4.4898 &lt;.0001  0.1028 0.2621     NA     NA 
+u_length     0.0458 0.0496  0.9240 0.3555 -0.0514 0.1431 1.3877 1.1780 
+u_wic       -0.0210 0.0487 -0.4308 0.6666 -0.1164 0.0744 1.2043 1.0974 
+u_feedback   0.0329 0.0524  0.6265 0.5310 -0.0699 0.1357 1.5060 1.2272 
+u_info      -0.0460 0.0418 -1.1006 0.2711 -0.1280 0.0360 1.4980 1.2239 
+u_pers      -0.0573 0.0956 -0.5992 0.5490 -0.2446 0.1301 5.2195 2.2846 
+u_imag       0.1004 0.0452  2.2233 0.0262  0.0119 0.1890 1.4386 1.1994 
+u_meta       0.0981 0.0850  1.1537 0.2486 -0.0685 0.2647 4.3244 2.0795
+
+# res
+
+Mixed-Effects Model (k = 145; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0302 (SE = 0.0054)
+tau (square root of estimated tau^2 value):             0.1737
+I^2 (residual heterogeneity / unaccounted variability): 80.11%
+H^2 (unaccounted variability / sampling variability):   5.03
+R^2 (amount of heterogeneity accounted for):            0.82%
+
+Test for Residual Heterogeneity:
+QE(df = 141) = 699.1018, p-val &lt; .0001
+
+Test of Moderators (coefficients 2:4):
+QM(df = 3) = 4.8181, p-val = 0.1856
+
+Model Results:
+
+                 estimate      se     zval    pval    ci.lb   ci.ub      
+intrcpt            0.2652  0.0228  11.6339  &lt;.0001   0.2206  0.3099  *** 
+factor(type)p     -0.0688  0.0916  -0.7506  0.4529  -0.2483  0.1108      
+factor(type)s      0.0402  0.0622   0.6455  0.5186  -0.0818  0.1622      
+factor(struct)u   -0.0653  0.0424  -1.5394  0.1237  -0.1485  0.0179      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# vif(res)
+
+factor(type)p  factor(type)s  factor(struct)u 
+       1.0703         1.0431           1.1107
+
+# res
+
+Location-Scale Model (k = 145; tau^2 estimator: REML)
+
+Test for Residual Heterogeneity:
+QE(df = 141) = 699.1018, p-val &lt; .0001
+
+Test of Location Coefficients (coefficients 2:4):
+QM(df = 3) = 8.7224, p-val = 0.0332
+
+Model Results (Location):
+
+                 estimate      se     zval    pval    ci.lb   ci.ub      
+intrcpt            0.2646  0.0260  10.1919  &lt;.0001   0.2137  0.3154  *** 
+factor(type)p     -0.0707  0.0543  -1.3029  0.1926  -0.1770  0.0356      
+factor(type)s      0.0287  0.0499   0.5756  0.5649  -0.0691  0.1266      
+factor(struct)u   -0.0656  0.0357  -1.8385  0.0660  -0.1356  0.0043    . 
+
+Test of Scale Coefficients (coefficients 2:4):
+QM(df = 3) = 10.0588, p-val = 0.0181
+
+Model Results (Scale):
+
+                 estimate      se      zval    pval     ci.lb    ci.ub      
+intrcpt           -3.1082  0.2150  -14.4600  &lt;.0001   -3.5295  -2.6869  *** 
+factor(type)p     -3.1571  9.5670   -0.3300  0.7414  -21.9081  15.5940      
+factor(type)s     -1.6582  1.0660   -1.5556  0.1198   -3.7474   0.4311      
+factor(struct)u   -1.4484  0.5121   -2.8285  0.0047   -2.4520  -0.4447   ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# v
+
+Location Coefficients:
+
+factor(type)p  factor(type)s  factor(struct)u 
+       1.0585         1.1737           1.2137 
+
+Scale Coefficients:
+
+factor(type)p  factor(type)s  factor(struct)u 
+       1.0069         1.0073           1.0142
+
+# vif(res; table=true)
+
+                estimate      se    zval   pval    ci.lb   ci.ub    vif    sif 
+intrcpt         -14.4984 38.3943 -0.3776 0.7057 -89.7498 60.7531     NA     NA 
+ablat            -0.0236  0.0132 -1.7816 0.0748  -0.0495  0.0024 1.7697 1.3303 
+allocrandom      -0.3421  0.4180 -0.8183 0.4132  -1.1613  0.4772 2.0858 1.4442 
+allocsystematic   0.0101  0.4467  0.0226 0.9820  -0.8654  0.8856 2.0193 1.4210 
+year              0.0075  0.0194  0.3849 0.7003  -0.0306  0.0456 1.9148 1.3838
+
+# vif(res; btt=3:4)
+
+Collinearity Diagnostics (coefficients 3:4):
+GVIF = 1.2339, GSIF = 1.0540
+
+# vif(res; btt=&quot;alloc&quot;)
+
+Collinearity Diagnostics (coefficients 3:4):
+GVIF = 1.2339, GSIF = 1.0540</pre></details>
+<p class="small">The R examples translated line by line. The calls with sim=true are in R's not-run block; with seed=1234 the simulated values are the ones R gives.</p>
+<p class="small"><strong>Not run by default (as in R).</strong> R's example marks this code so that R does not run it when the examples are run. Julia translation of that code, not run when this page is built:</p><pre class="code not-run" id="julia-example-not-run">## Not run:
+vif(res; sim=true, seed=1234)
+## End(Not run)
+
+## Not run:
+vifs = vif(res; sim=true, seed=1234)
+vifs
+plot_vif(vifs; lwd=[2, 2], breaks=1:0.0015:2, xlim=(1, 1.08))
+## End(Not run)
+
+## Not run:
+vif(res; btt=[2, 3:4, 5], sim=true, seed=1234)
+## End(Not run)</pre>
+<p class="small r-example-link">Wolfgang Viechtbauer's version of this example, in R: <a href="https://wviechtb.github.io/metafor/reference/vif.html#ref-examples">vif in the metafor reference</a>. <a href="../r-check/reference/rtext_vif.html">R code of the example and the calls it makes</a>.</p>
+
+
+<section class="julia-notes"><h2 id="notes-for-julia-users">Notes for Julia users</h2><p class="small">R help topic <code>vif</code> (R metafor 5.3-4), translated for Julia; R name(s): <code>print.vif.rma</code>. R's own page: <a href="https://wviechtb.github.io/metafor/reference/vif.html">wviechtb.github.io/metafor</a> (an outside website, not checked automatically). Section: <a href="index.html#model-diagnostics">Model Diagnostics</a>. The same help topic also describes <a href="vif.html"><code>vif</code></a>.</p>
+<h3>Help text in the Julia package</h3>
+<p class="small">The docstring of the Julia function, which you get with <code>?rtext_vif</code> in Julia.</p><article class="docstring"><header class="docstring-header"><a class="docstring-binding" href="#Metafor.rtext_vif"><code>Metafor.rtext_vif</code></a><span class="docstring-category">Function</span></header><div class="docstring-body"><pre><code>rtext_vif&#40;x; digits&#61;nothing, num&#61;false&#41; -&gt; String</code></pre>
+<p>The text R&#39;s <code>print.vif.rma&#40;&#41;</code> writes for a result of <a href="vif.html"><code>vif</code></a>.</p>
+</div></article>
+<h3>Compared with R</h3>
+<div class="status-nv"><p><strong>Status: <span class="badge nv">Not verified</span></strong>. No comparison with R is on record for this name. It does not mean the function is wrong; it means nobody has checked.</p></div>
+<h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/vif.html"><code>vif</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/vif.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/render_vif.html"><code>render_vif</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> print.vif.rma(): p-values of a location-scale model print with one digit when table=TRUE</p><p class="note-on-r"><strong>Note on R:</strong> print.vif.rma() shows the p-values of a location-scale model with one digit when table=TRUE</p></div></section>
+
+  </main>
+  
+  <footer class="site-footer"><p>Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Julia version). GPL-2.0-only.</p>
+<p>Metafor.jl (metafor for Julia), by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer, is translated from the R package <strong>metafor</strong> by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, pinned commit 0031b3e), licensed under GPL (>= 2). The code is derived from metafor, Copyright (C) Wolfgang Viechtbauer, and modified here (translated to Julia, 2026); see the provenance notes in the repository. Metafor.jl itself is licensed under <strong>GPL-2.0-only</strong>.</p><p class="docs-powered">Powered by a documentation generator written in Julia for this site and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></footer>
+</div>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var sb = doc.getElementById("docs-sidebar"), btn = doc.getElementById("docs-sidebar-button");
+  function closeSidebar() { sb.classList.remove("is-open"); doc.body.classList.remove("sidebar-open"); btn.setAttribute("aria-expanded", "false"); }
+  if (btn && sb) {
+    btn.addEventListener("click", function () {
+      var open = sb.classList.toggle("is-open"); doc.body.classList.toggle("sidebar-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
+    doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
+  }
+  // collapsible sections of the page tree
+  doc.querySelectorAll(".docs-chevron").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var li = b.closest("li"), open = li.classList.toggle("is-expanded");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  var act = sb && sb.querySelector("a[aria-current=page]");
+  if (act && act.scrollIntoView) { var sc = sb.querySelector(".docs-menu-scroll"); if (sc) sc.scrollTop = Math.max(0, act.offsetTop - sc.clientHeight / 3); }
+  // settings menu: theme choice
+  var gear = doc.getElementById("docs-settings-button"), panel = doc.getElementById("docs-settings");
+  if (gear && panel) {
+    gear.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden = !panel.hidden; gear.setAttribute("aria-expanded", panel.hidden ? "false" : "true"); });
+    doc.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); } });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); gear.focus(); } });
+  }
+  var sel = doc.getElementById("docs-theme-select");
+  if (sel) {
+    var cur = root.getAttribute("data-theme"); sel.value = cur === "light" || cur === "dark" ? cur : "auto";
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      if (v === "auto") { root.removeAttribute("data-theme"); try { localStorage.removeItem("mf-theme"); } catch (e) {} }
+      else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
+    });
+  }
+  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
+  if (q && res && menu) {
+    var base = q.getAttribute("data-root") || "";
+    function run() {
+      var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
+      if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
+      var words = s.split(/\s+/), hits = [];
+      for (var i = 0; i < pages.length; i++) {
+        var t = pages[i][1].toLowerCase(), ok = true;
+        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
+        if (ok) hits.push(pages[i]);
+      }
+      hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
+      res.textContent = "";
+      var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      var ul = doc.createElement("ul");
+      hits.slice(0, 60).forEach(function (p) {
+        var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
+        a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
+        a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);
+      });
+      res.appendChild(cnt); res.appendChild(ul); res.hidden = false; menu.hidden = true;
+    }
+    q.addEventListener("input", run);
+    q.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return; e.preventDefault();
+      var first = res.querySelector("a"); if (first) window.location.href = first.getAttribute("href");
+    });
+  }
+  // syntax colouring
+  var KW = {
+    julia: "function end if elseif else for while in return let do begin true false nothing missing const struct mutable module using import export try catch finally break continue where isa abstract type macro quote local global",
+    r: "function if else for while in return TRUE FALSE NULL NA Inf NaN library require repeat break next",
+    python: "def return if elif else for while in import from as True False None and or not with try except finally lambda class pass"
+  };
+  function langOf(pre) {
+    var c = pre.querySelector("code"), cls = (c ? c.className : "") + " " + pre.className;
+    if (/\bshell\b|language-(sh|bash)/.test(cls)) return null;
+    if (/language-julia/.test(cls)) return "julia";
+    if (/language-r\b|\br-code\b|\br-example\b/.test(cls)) return "r";
+    if (/language-python/.test(cls)) return "python";
+    if (pre.closest(".pane-jl")) return "julia";
+    if (pre.closest(".pane-r") || pre.closest("details.r-example")) return "r";
+    if (pre.closest(".pane-py")) return "python";
+    if (/\bsig\b/.test(pre.className) || pre.id === "julia-example" || pre.id === "julia-example-not-run") return "julia";
+    if (/\bcode\b/.test(pre.className)) return "julia";
+    return null;
+  }
+  function colour(text, lang) {
+    var kw = {}; KW[lang].split(" ").forEach(function (w) { kw[w] = 1; });
+    var out = "", i = 0, n = text.length, prev = "";
+    function span(c, s) { return '<span class="hl-' + c + '">' + esc2(s) + "</span>"; }
+    function esc2(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    while (i < n) {
+      var ch = text[i], rest = text.slice(i), m;
+      if ((i === 0 || text[i - 1] === "\n") && (m = /^(julia>|>>>|> )/.exec(rest)) && (lang === "julia" ? m[1] === "julia>" : m[1] !== "julia>")) { out += span("prompt", m[1]); i += m[1].length; prev = " "; continue; }
+      if (ch === "#") { var e = text.indexOf("\n", i); if (e === -1) e = n; out += span("comment", text.slice(i, e)); i = e; continue; }
+      if (ch === '"' || (ch === "'" && lang !== "julia")) {
+        var q3 = rest.slice(0, 3) === '\x22\x22\x22' ? '\x22\x22\x22' : ch, j = i + q3.length;
+        while (j < n && text.slice(j, j + q3.length) !== q3) { if (text[j] === "\x5c") j++; j++; }
+        j = Math.min(n, j + q3.length); out += span("string", text.slice(i, j)); i = j; prev = '"'; continue;
+      }
+      if (lang === "julia" && ch === "'" && (m = /^'(\\.|[^'\\\n])'/.exec(rest)) && !/[\w)\]]/.test(prev)) { out += span("string", m[0]); i += m[0].length; prev = "'"; continue; }
+      if (lang === "julia" && ch === ":" && /[\s(,=\[{]/.test(prev || " ") && (m = /^:[A-Za-z_][A-Za-z0-9_!]*/.exec(rest))) { out += span("symbol", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (lang === "julia" && ch === "@" && (m = /^@[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) { out += span("macro", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (/[0-9]/.test(ch) && !/[A-Za-z_0-9.]/.test(prev) && (m = /^(0x[0-9a-fA-F]+|[0-9][0-9_]*(\.[0-9]+)?([eE][-+]?[0-9]+)?)/.exec(rest))) { out += span("number", m[0]); i += m[0].length; prev = "0"; continue; }
+      if (/[A-Za-z_]/.test(ch) && (m = /^[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) {
+        if (kw[m[0]]) out += span("keyword", m[0]);
+        else if (text[i + m[0].length] === "(") out += span("call", m[0]);
+        else out += esc2(m[0]);
+        i += m[0].length; prev = "a"; continue;
+      }
+      out += esc2(ch); if (!/\s/.test(ch)) prev = ch; else prev = " "; i++;
+    }
+    return out;
+  }
+  doc.querySelectorAll("main pre").forEach(function (pre) {
+    var lang = langOf(pre); if (!lang) return;
+    var target = pre.querySelector("code") || pre;
+    if (target.children.length) return;
+    target.innerHTML = colour(target.textContent, lang);
+    pre.classList.add("hl", "hl-" + lang);
+  });
+})();
+</script>
+</body>
+</html>

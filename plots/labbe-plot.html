@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The L'Abbe plot for binary outcomes · Metafor.jl</title>
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
+<link rel="stylesheet" type="text/css" href="../assets/documenter-like.css" />
+<script defer src="../assets/search-index.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="docs-backdrop" aria-hidden="true"></div>
+<aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
+  <div class="docs-sidebar-head">
+    <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
+    <p class="docs-version">early preview &middot; not registered</p>
+    <form class="docs-search" role="search" onsubmit="return false">
+      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+    </form>
+  </div>
+  <div class="docs-search-results" id="docs-search-results" hidden></div>
+  <div class="docs-menu-scroll">
+    <ul class="docs-menu docs-menu-home"><li><div class="docs-tocrow"><a class="tocitem" href="../index.html">Home</a></div></li></ul>
+    <nav class="nav" aria-label="Main">
+  <ul class="docs-menu">
+    <li><div class="docs-tocrow"><a class="tocitem" href="../getting-started.html">Getting started</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../reference/index.html">Reference</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Reference"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../reference/index.html#effect-sizes-outcome-measures-data-prep"><span class="docs-label">Effect Sizes / Outcome Measures / Data Prep</span></a></li><li><a href="../reference/index.html#model-fitting"><span class="docs-label">Model Fitting</span></a></li><li><a href="../reference/index.html#plots-figures"><span class="docs-label">Plots / Figures</span></a></li><li><a href="../reference/index.html#publication-bias"><span class="docs-label">Publication Bias</span></a></li><li><a href="../reference/index.html#inference-methods"><span class="docs-label">Inference Methods</span></a></li><li><a href="../reference/index.html#model-diagnostics"><span class="docs-label">Model Diagnostics</span></a></li><li><a href="../reference/index.html#print-methods"><span class="docs-label">Print Methods</span></a></li><li><a href="../reference/index.html#extractor-functions"><span class="docs-label">Extractor Functions</span></a></li><li><a href="../reference/index.html#convenience-functions"><span class="docs-label">Convenience Functions</span></a></li><li><a href="../reference/index.html#other-methods"><span class="docs-label">Other Methods</span></a></li><li><a href="../reference/index.html#julia-side-types-and-helpers"><span class="docs-label">Julia-side types and helpers</span></a></li><li><a href="../reference/index.html#data-types"><span class="docs-label">Data types</span></a></li><li><a href="../reference/index.html#r-help-topics"><span class="docs-label">R help topics</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../analyses/index.html">Analysis examples</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Analysis examples"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../analyses/p1-bcg-metaregression.html"><span class="docs-label">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</span></a></li><li><a href="../analyses/p2-ee-vs-re-smd.html"><span class="docs-label">Equal-effects or random-effects? Standardised mean differences in nine trials</span></a></li><li><a href="../analyses/p3-tau2-estimators.html"><span class="docs-label">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</span></a></li><li><a href="../analyses/p4-knha-prediction.html"><span class="docs-label">Knapp-Hartung adjustment and prediction intervals</span></a></li><li><a href="../analyses/binary.html"><span class="docs-label">Binary data: Mantel-Haenszel and Peto against inverse variance</span></a></li><li><a href="../analyses/multilevel.html"><span class="docs-label">Multilevel model: schools nested in districts</span></a></li><li><a href="../analyses/multilevel-vcalc.html"><span class="docs-label">Multilevel meta-analysis with a known sampling covariance matrix</span></a></li><li><a href="../analyses/multivariate.html"><span class="docs-label">Multivariate model with a given sampling covariance matrix</span></a></li><li><a href="../analyses/heterogeneity.html"><span class="docs-label">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</span></a></li><li><a href="../analyses/pubbias.html"><span class="docs-label">Is the pooled effect inflated by publication bias?</span></a></li><li><a href="../analyses/influence.html"><span class="docs-label">Outliers and influential studies: residuals, leave-one-out, Cook's distance and DFBETAS</span></a></li><li><a href="../analyses/yusuf1985.html"><span class="docs-label">Peto's method for sparse trials: beta blockers after a heart attack</span></a></li><li><a href="../analyses/raudenbush1985.html"><span class="docs-label">Teacher expectancy: random effects, a moderator, predictions and BLUPs</span></a></li><li><a href="../analyses/raudenbush2009.html"><span class="docs-label">Estimators of between-study variance, Knapp-Hartung and robust inference</span></a></li><li><a href="../analyses/miller1978.html"><span class="docs-label">Pooling proportions with the Freeman-Tukey double arcsine transformation</span></a></li><li><a href="../analyses/morris2008.html"><span class="docs-label">Standardized mean change in pre-post studies</span></a></li><li><a href="../analyses/normand1999.html"><span class="docs-label">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</span></a></li><li><a href="../analyses/berkey1995.html"><span class="docs-label">Random-effects meta-regression of the BCG vaccine trials</span></a></li><li><a href="../analyses/dersimonian2007.html"><span class="docs-label">Comparing estimators of the between-study variance</span></a></li><li><a href="../analyses/gleser2009.html"><span class="docs-label">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</span></a></li><li><a href="../analyses/rothman2008.html"><span class="docs-label">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</span></a></li><li><a href="../analyses/viechtbauer2005.html"><span class="docs-label">Eight estimators of the between-study variance in the random-effects model</span></a></li><li><a href="../analyses/viechtbauer2007a.html"><span class="docs-label">Confidence intervals for the between-study variance</span></a></li><li><a href="../analyses/viechtbauer2007b.html"><span class="docs-label">Random-effects models and moderators: St. John's wort for depression</span></a></li><li><a href="../analyses/stijnen2010.html"><span class="docs-label">Sparse event data: exact likelihoods in place of the normal approximation</span></a></li><li><a href="../analyses/vanhouwelingen1993.html"><span class="docs-label">Odds ratios from 2x2 tables: the exact conditional likelihood</span></a></li><li><a href="../analyses/vanhouwelingen2002.html"><span class="docs-label">From one effect size per trial to a bivariate model of the two arms</span></a></li><li><a href="../analyses/henmi2010.html"><span class="docs-label">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</span></a></li><li><a href="../analyses/konstantopoulos2011.html"><span class="docs-label">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</span></a></li><li><a href="../analyses/lipsey2001.html"><span class="docs-label">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</span></a></li><li><a href="../analyses/cumulative-lau1992.html"><span class="docs-label">Cumulative meta-analysis over time</span></a></li><li><a href="../analyses/cluster-robust.html"><span class="docs-label">Cluster-robust inference for dependent effect sizes</span></a></li><li><a href="../analyses/funnel-asymmetry-magnesium.html"><span class="docs-label">Funnel asymmetry tests and their options: the magnesium trials</span></a></li><li><a href="../analyses/network-senn2013.html"><span class="docs-label">Network meta-analysis from contrasts: glucose-lowering drugs</span></a></li><li><a href="../analyses/matreg-craft2003.html"><span class="docs-label">Regression from pooled correlation matrices</span></a></li><li><a href="../analyses/proportions-glmm.html"><span class="docs-label">Pooling single proportions: transformations against a binomial model</span></a></li><li><a href="../analyses/network-hasselblad1998.html"><span class="docs-label">Network meta-analysis from arm-level counts: smoking cessation</span></a></li><li><a href="../analyses/kalaian1996.html"><span class="docs-label">Two outcomes per study with missing outcomes: coaching for the SAT</span></a></li><li><a href="../analyses/ishak2007.html"><span class="docs-label">Repeated measurements over time: autoregressive structures</span></a></li><li><a href="../analyses/phylogenetic-lim2014.html"><span class="docs-label">Phylogenetic meta-analysis: a known correlation matrix among species</span></a></li><li><a href="../analyses/spatial-maire2019.html"><span class="docs-label">Spatially correlated effects: distance-based structures</span></a></li><li><a href="../analyses/rare-events-nissen2007.html"><span class="docs-label">Rare events: Mantel-Haenszel, Peto and exact models compared</span></a></li><li><a href="../analyses/crede2010.html"><span class="docs-label">Crede et al. (2010): class attendance and grades</span></a></li><li><a href="../analyses/selection-models.html"><span class="docs-label">Selection models: step functions and smooth weight functions</span></a></li><li><a href="../analyses/location-scale.html"><span class="docs-label">Location-scale models: predictors of heterogeneity</span></a></li></ul></li>
+        <li class="is-open has-children is-expanded"><div class="docs-tocrow"><a class="tocitem" href="../plots.html">Plots</a><button class="docs-chevron" type="button" aria-expanded="true" aria-label="Show or hide the pages under Plots"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../plots/forest.html"><span class="docs-label">Forest plot</span></a></li><li><a href="../plots/funnel.html"><span class="docs-label">Funnel plot</span></a></li><li><a href="../plots/radial.html"><span class="docs-label">Radial (Galbraith) plot</span></a></li><li><a href="../plots/labbe.html"><span class="docs-label">L'Abbe plot</span></a></li><li><a href="../plots/baujat.html"><span class="docs-label">Baujat plot</span></a></li><li><a href="../plots/qqnorm.html"><span class="docs-label">Normal quantile-quantile plot</span></a></li><li><a href="../plots/regplot.html"><span class="docs-label">Meta-regression plot</span></a></li><li><a href="../plots/cumul.html"><span class="docs-label">Cumulative meta-analysis plots</span></a></li><li><a href="../plots/influence.html"><span class="docs-label">Influence diagnostics plot</span></a></li><li><a href="../plots/profile.html"><span class="docs-label">Profile likelihood plot</span></a></li><li><a href="../plots/gosh.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/plotrma.html"><span class="docs-label">Default plot of a fitted model</span></a></li><li><a href="../plots/forest-het.html"><span class="docs-label">Forest plot with counts and heterogeneity</span></a></li><li><a href="../plots/forest-subgroups.html"><span class="docs-label">Forest plot by subgroup</span></a></li><li><a href="../plots/forest-multici.html"><span class="docs-label">Forest plot with two interval levels</span></a></li><li><a href="../plots/forest-textpos.html"><span class="docs-label">Forest plot with a moved text column</span></a></li><li><a href="../plots/forest-superscript.html"><span class="docs-label">Forest plot with superscript labels</span></a></li><li><a href="../plots/forest-grouped.html"><span class="docs-label">Forest plot of many estimates per study</span></a></li><li><a href="../plots/orchard.html"><span class="docs-label">Orchard-style forest plot</span></a></li><li><a href="../plots/caterpillar.html"><span class="docs-label">Caterpillar plot</span></a></li><li><a href="../plots/exact-ci.html"><span class="docs-label">Wald and exact confidence intervals</span></a></li><li><a href="../plots/aggregated.html"><span class="docs-label">Forest plot of aggregated estimates</span></a></li><li><a href="../plots/missing.html"><span class="docs-label">Forest plot that keeps missing data</span></a></li><li class="is-active"><a href="../plots/labbe-plot.html" aria-current="page"><span class="docs-label">The L'Abbe plot for binary outcomes</span></a><ul class="docs-pagetoc"><li><a href="#description"><span class="docs-label">Description</span></a></li><li><a href="#steps"><span class="docs-label">Steps</span></a></li><li><a href="#results"><span class="docs-label">Results</span></a></li><li><a href="#not-yet-available"><span class="docs-label">Not yet available</span></a></li><li><a href="#licence-and-credit"><span class="docs-label">Licence and credit</span></a></li></ul></li><li><a href="../plots/forest-plot-revman.html"><span class="docs-label">Forest plot in a RevMan-like layout</span></a></li><li><a href="../plots/funnel-plot-with-limit-estimate.html"><span class="docs-label">Funnel plot with a limit estimate</span></a></li><li><a href="../plots/contour-enhanced-funnel-plot-2.html"><span class="docs-label">Contour-enhanced funnel plot with precision on the vertical axis</span></a></li><li><a href="../plots/forest-plot-bmj.html"><span class="docs-label">Forest plot in the style of a journal figure</span></a></li><li><a href="../plots/forest-plot-orchard-style.html"><span class="docs-label">Forest plot in orchard style</span></a></li><li><a href="../plots/gosh-plot.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/permutation-distribution.html"><span class="docs-label">Plot of a permutation distribution</span></a></li><li><a href="../plots/profile-likelihood-multilevel.html"><span class="docs-label">Profile likelihood plots for multilevel models</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../function-map.html">Function map</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../tips.html">Tips</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../notes/index.html">Tips and notes</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Tips and notes"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../notes/assembling-data-or.html"><span class="docs-label">Assembling data for a meta-analysis of odds ratios</span></a></li><li><a href="../notes/assembling-data-smd.html"><span class="docs-label">Assembling data for a meta-analysis of standardized mean differences</span></a></li><li><a href="../notes/input-to-rma-function.html"><span class="docs-label">Giving effect sizes to rma(): variances or standard errors</span></a></li><li><a href="../notes/regression-with-rma.html"><span class="docs-label">Linear regression and the mixed-effects meta-regression model</span></a></li><li><a href="../notes/rma-uni-vs-rma-mv.html"><span class="docs-label">A comparison of rma() and rma.mv()</span></a></li><li><a href="../notes/rma-vs-lm-lme-lmer.html"><span class="docs-label">A comparison of rma() with lm(), lme() and lmer()</span></a></li><li><a href="../notes/two-stage-analysis.html"><span class="docs-label">Two-stage analysis versus linear mixed-effects models</span></a></li><li><a href="../notes/comp-mh-different-software.html"><span class="docs-label">Comparing the Mantel-Haenszel method across programs</span></a></li><li><a href="../notes/random-effects-mh-method.html"><span class="docs-label">The random-effects Mantel-Haenszel method</span></a></li><li><a href="../notes/hunter-schmidt-method.html"><span class="docs-label">Hunter and Schmidt estimator for correlations</span></a></li><li><a href="../notes/clogit-paired-binary-data.html"><span class="docs-label">Matched-pair binary data: conditional logistic regression in a meta-analysis</span></a></li><li><a href="../notes/models-with-or-without-intercept.html"><span class="docs-label">Meta-regression models with or without an intercept</span></a></li><li><a href="../notes/meta-regression-with-log-rr.html"><span class="docs-label">Reading meta-regression coefficients when the outcome is a log risk ratio</span></a></li><li><a href="../notes/testing-factors-lincoms.html"><span class="docs-label">Testing factors and linear combinations of coefficients</span></a></li><li><a href="../notes/multiple-factors-interactions.html"><span class="docs-label">Models with multiple factors and their interactions</span></a></li><li><a href="../notes/computing-adjusted-effects.html"><span class="docs-label">Computing adjusted effects from a meta-regression</span></a></li><li><a href="../notes/diff-omnibus-vs-individual-tests.html"><span class="docs-label">Why the omnibus test and the tests of single coefficients can disagree</span></a></li><li><a href="../notes/increasing-tau2-when-adding-moderators.html"><span class="docs-label">When tau^2 goes up after adding a moderator</span></a></li><li><a href="../notes/ci-for-r2.html"><span class="docs-label">Confidence intervals for R2 in a meta-regression</span></a></li><li><a href="../notes/comp-two-independent-estimates.html"><span class="docs-label">Comparing estimates of independent meta-analyses</span></a></li><li><a href="../notes/different-tau2-across-subgroups.html"><span class="docs-label">Letting tau^2 differ across subgroups</span></a></li><li><a href="../notes/non-linear-meta-regression.html"><span class="docs-label">Curved relationships in meta-regression</span></a></li><li><a href="../notes/bootstrapping-with-ma.html"><span class="docs-label">Bootstrapping with meta-analytic models</span></a></li><li><a href="../notes/model-selection-with-glmulti-and-mumin.html"><span class="docs-label">Model selection and multimodel inference for a meta-regression</span></a></li><li><a href="../notes/multiple-imputation-with-mice-and-metafor.html"><span class="docs-label">Multiple imputation for missing moderators</span></a></li><li><a href="../notes/i2-multilevel-multivariate.html"><span class="docs-label">I^2 for multilevel and multivariate models</span></a></li><li><a href="../notes/weights-in-rma-mv-models.html"><span class="docs-label">Weights in models fitted with rma.mv()</span></a></li><li><a href="../notes/speeding-up-model-fitting.html"><span class="docs-label">Speeding up model fitting</span></a></li><li><a href="../notes/convergence-problems-rma.html"><span class="docs-label">Convergence problems with the rma() function</span></a></li><li><a href="../notes/convergence-problems-rma-mv.html"><span class="docs-label">Convergence problems with rma.mv()</span></a></li><li><a href="../notes/model-selection-with-glmulti.html"><span class="docs-label">Model selection with an all-subsets search (replaces the glmulti page)</span></a></li><li><a href="../notes/rma-vs-lm-and-lme.html"><span class="docs-label">A comparison of rma() with lm() and lme() (superseded)</span></a></li><li><a href="../notes/deltamethod.html"><span class="docs-label">Standard errors of transformed estimates: the delta method</span></a></li><li><a href="../notes/blup-ranef-multilevel.html"><span class="docs-label">Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a></li><li><a href="../notes/effect-size-conversion.html"><span class="docs-label">Recovering effect sizes from incomplete reports</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../recipes.html">Recipes</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../datasets.html">Datasets</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../help.html">Help</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../faq.html">FAQ</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../features.html">Features</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../compared-with-r.html">Compared with R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../match-r.html">How closely we match R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../three-way.html">R, Python and Julia compared</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../verification.html">Verification</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../limitations.html">Limitations</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../news.html">News</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../updates.html">Updates</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../credits-and-links.html">Credits and links</a></div></li>
+  </ul>
+</nav>
+  </div>
+</aside>
+<div class="docs-main">
+  <header class="docs-navbar">
+    <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../plots.html">Plots</a></li><li><a href="labbe-plot.html" aria-current="page">The L'Abbe plot for binary outcomes</a></li></ol></nav>
+    <div class="docs-right">
+      <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
+      <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
+        <p class="docs-settings-title">Settings</p>
+        <label for="docs-theme-select">Theme</label>
+        <select id="docs-theme-select">
+          <option value="auto">Automatic (follow the system)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="docs-settings-note">Generated on 2026-12-02 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="content">
+<p class="notice">Preview built 2026-12-02, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="../plots.html">Plots</a> / The L'Abbe plot for binary outcomes</p><h1>The L'Abbe plot for binary outcomes</h1><p class="small see-also">See also the other page on this topic: <a href="labbe.html">L'Abbe plot</a>.</p><p class="check-badge">Checked against R metafor 5.3-4: 54 values, largest difference 5.0e-14 (tolerance 1.0e-6). <a href="../r-check/plots/labbe-plot.html">Details</a></p><p class="small r-link-line">Wolfgang Viechtbauer's page for this plot: <a href="https://www.metafor-project.org/doku.php/plots:labbe_plot">metafor project site</a>.</p><h2 id="description">Description</h2>
+<p>A L&#39;Abbe plot compares, study by study, the outcome in the two arms of a trial with a binary &#40;or event-rate&#41; outcome. Every study contributes one point: the control-arm value is its horizontal position and the treated-arm value its vertical position &#40;<code>flip</code> reverses this&#41;. The values are risks, or a transformation of them such as log risks, log odds or log rates. A study without any difference between the arms falls on the 45-degree line. When the vertical axis is the treated arm and the event is harmful, a point under that line means the treated arm fared better in that study. Larger symbols mark more precise studies. Reading the cloud of points tells you how heterogeneous the studies are and whether the benefit depends on the baseline risk.</p>
+<p>In metafor, <code>labbe&#40;&#41;</code> takes a fitted model and needs the original counts, so the model must be fitted from the counts of each study &#40;<code>ai</code>, <code>bi</code>, <code>ci</code>, <code>di</code>, or the event counts and person-times <code>x1i</code>, <code>t1i</code>, <code>x2i</code>, <code>t2i</code>&#41;, not from effect sizes. The summary effect is drawn as a dashed line. <code>ci</code> adds a confidence band around that line and <code>pi</code> a prediction band, <code>transf</code> back-transforms the axes &#40;for example log risks to risks&#41;, <code>lim</code> fixes the axis range and <code>flip</code> swaps the roles of the axes.</p>
+<p>This page uses 16 trials of selective decontamination of the digestive tract, the data set <code>dat.damico2009</code> from the metadat companion packages &#40;the first three rows are shown only to illustrate the structure; the other rows are not reproduced here&#41;:</p>
+<table class="ref"><tr><th align="right">study</th><th align="right">year</th><th align="right">xt</th><th align="right">nt</th><th align="right">xc</th><th align="right">nc</th><th align="right">conceal</th><th align="right">blind</th></tr><tr><td align="right">Abele-Horn</td><td align="right">1997</td><td align="right">13</td><td align="right">58</td><td align="right">23</td><td align="right">30</td><td align="right">0</td><td align="right">0</td></tr><tr><td align="right">Aerdts</td><td align="right">1991</td><td align="right">1</td><td align="right">28</td><td align="right">29</td><td align="right">60</td><td align="right">1</td><td align="right">0</td></tr><tr><td align="right">Blair</td><td align="right">1991</td><td align="right">12</td><td align="right">161</td><td align="right">38</td><td align="right">170</td><td align="right">1</td><td align="right">0</td></tr></table>
+<p>Here <code>xt</code> of <code>nt</code> treated patients and <code>xc</code> of <code>nc</code> control patients had the event. The person-time example loads <code>dat.hart1999</code> in the same way; its columns <code>x1i</code>, <code>t1i</code>, <code>x2i</code>, <code>t2i</code> are events and person-time in the treated and control groups. We fit a random-effects model for the log risk ratio &#40;REML&#41; and a second one for the log odds ratio, then draw three figures: the default plot, a plot on the risk scale with both bands, and an odds-ratio plot with the axes swapped. A fourth figure uses a person-time outcome &#40;the six anticoagulant trials of <code>dat.hart1999</code>, incidence rate ratio&#41;, and a last check tries the Mantel-Haenszel and Peto fits.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li><p>Load <code>dat.damico2009</code> from the metadat package of each language.</p>
+</li>
+<li><p>Fit the random-effects model for the log risk ratio from the counts &#40;<code>ai</code>, <code>bi</code>, <code>ci</code>, <code>di</code>&#41;, with REML. The cell counts are needed because the plot is drawn from the original risks, not from the effect sizes.</p>
+</li>
+<li><p>Draw the default plot with the reference line, the line for the estimated effect, a grid and a legend.</p>
+</li>
+<li><p>Redraw on the risk scale &#40;<code>transf &#61; exp</code>&#41; with the 95&#37; confidence band and the prediction band, with both axes running from 0 to 1.</p>
+</li>
+<li><p>Fit the odds-ratio model and draw its plot with <code>flip</code> so that the treated group is on the horizontal axis.</p>
+</li>
+<li><p>Fit the incidence rate ratio model to <code>dat.hart1999</code> and draw it with both bands &#40;plot 4&#41;.</p>
+</li>
+<li><p>Try <code>labbe&#40;&#41;</code> on a Mantel-Haenszel fit and a Peto fit, and compare what each language reports.</p>
+</li>
+</ol>
+<h3>Code</h3>
+<pre class="code"><code class="language-julia"># L&#39;Abbe plot of treated against control event risks &#40;16 trials, selective decontamination of the digestive tract&#41;
+using Metafor, CairoMakie   # CairoMakie draws the figure
+using Metafor: render_trace
+
+dat &#61; load_dataset&#40;&quot;dat.damico2009&quot;&#41;   # columns: study, year, xt, nt, xc, nc, conceal, blind
+
+# Random-effects model for the log risk ratio, fitted straight from the counts
+# &#40;the L&#39;Abbe plot needs the counts, so we give ai, bi, ci, di rather than yi and vi&#41;
+ai, bi, ci, di &#61; dat.xt, dat.nt .- dat.xt, dat.xc, dat.nc .- dat.xc
+tables &#61; &#40;ai &#61; ai, bi &#61; bi, ci &#61; ci, di &#61; di&#41;
+res &#61; rma&#40;; measure &#61; &quot;RR&quot;, ai &#61; ai, bi &#61; bi, ci &#61; ci, di &#61; di, method &#61; &quot;REML&quot;&#41;
+
+# draw &#61; false returns the plot recipe in r.trace; render_trace&#40;&#41; draws it with CairoMakie &#40;6 x 6 in at 150 dpi&#41;
+save&#40;r, name&#41; &#61; render_trace&#40;r.trace; file &#61; name, size &#61; &#40;450, 450&#41;&#41;
+
+# Plot 1: default plot &#40;diagonal of no effect, dashed line for the pooled effect&#41;
+d1 &#61; labbe&#40;res; tables &#61; tables, grid &#61; true, legend &#61; true, xlab &#61; &quot;Log risk, control&quot;, ylab &#61; &quot;Log risk, treated&quot;, draw &#61; false&#41;
+save&#40;d1, &quot;labbe_default_Julia.png&quot;&#41;
+
+# Plot 2: back-transform the axes to risks with transf &#61; exp, add the 95&#37; confidence band and the prediction band
+d2 &#61; labbe&#40;res; tables &#61; tables, transf &#61; exp, ci &#61; true, pi &#61; true, lim &#61; &#40;0, 1&#41;, grid &#61; true,
+           xlab &#61; &quot;Risk, control&quot;, ylab &#61; &quot;Risk, treated&quot;, draw &#61; false&#41;
+save&#40;d2, &quot;labbe_bands_Julia.png&quot;&#41;
+
+# Plot 3: same model for the odds ratio, with the plot swapped &#40;flip &#61; true&#41;
+res_or &#61; rma&#40;; measure &#61; &quot;OR&quot;, ai &#61; ai, bi &#61; bi, ci &#61; ci, di &#61; di, method &#61; &quot;REML&quot;&#41;
+d3 &#61; labbe&#40;res_or; tables &#61; tables, flip &#61; true, grid &#61; true, xlab &#61; &quot;Log odds, treated&quot;, ylab &#61; &quot;Log odds, control&quot;, draw &#61; false&#41;
+save&#40;d3, &quot;labbe_or_flip_Julia.png&quot;&#41;
+
+# Plot 4: person-time outcome. Six trials of anticoagulants against placebo or control for stroke prevention
+# &#40;dat.hart1999: x1i events and t1i person-years in the treated group, x2i and t2i in the control group&#41;
+dat_ir &#61; load_dataset&#40;&quot;dat.hart1999&quot;&#41;
+tables_ir &#61; &#40;x1i &#61; dat_ir.x1i, t1i &#61; dat_ir.t1i, x2i &#61; dat_ir.x2i, t2i &#61; dat_ir.t2i&#41;
+res_ir &#61; rma&#40;; measure &#61; &quot;IRR&quot;, x1i &#61; dat_ir.x1i, t1i &#61; dat_ir.t1i, x2i &#61; dat_ir.x2i, t2i &#61; dat_ir.t2i, method &#61; &quot;REML&quot;&#41;
+d4 &#61; labbe&#40;res_ir; tables &#61; tables_ir, ci &#61; true, pi &#61; true, grid &#61; true, xlab &#61; &quot;Log rate, control&quot;, ylab &#61; &quot;Log rate, treated&quot;, draw &#61; false&#41;
+save&#40;d4, &quot;labbe_irr_Julia.png&quot;&#41;
+
+# Other fit types, using the damico2009 counts: the confidence band works for a Mantel-Haenszel fit,
+# the prediction band does not &#40;there is no prediction interval for such a fit&#41;, and a Peto fit is refused
+res_mh &#61; rma_mh&#40;; measure &#61; &quot;RR&quot;, ai &#61; ai, bi &#61; bi, ci &#61; ci, di &#61; di&#41;
+d5 &#61; labbe&#40;res_mh; ci &#61; true, draw &#61; false&#41;
+function attempt&#40;fit; args...&#41;
+    try
+        labbe&#40;fit; draw &#61; false, args...&#41;
+        return &quot;drawn&quot;
+    catch e
+        return e isa ArgumentError ? e.msg : sprint&#40;showerror, e&#41;
+    end
+end
+mh_pi &#61; attempt&#40;res_mh; ci &#61; true, pi &#61; true&#41;
+res_peto &#61; rma_peto&#40;; ai &#61; ai, bi &#61; bi, ci &#61; ci, di &#61; di&#41;
+peto &#61; attempt&#40;res_peto; ci &#61; true&#41;
+
+# The other two person-time measures, IRD and IRSD, on the same trials &#40;only the plotted coordinates are kept&#41;
+ird &#61; Dict&#123;String,Float64&#125;&#40;&#41;
+for m in &#40;&quot;IRD&quot;, &quot;IRSD&quot;&#41;
+    r &#61; rma&#40;; measure &#61; m, x1i &#61; dat_ir.x1i, t1i &#61; dat_ir.t1i, x2i &#61; dat_ir.x2i, t2i &#61; dat_ir.t2i, method &#61; &quot;REML&quot;&#41;
+    d &#61; labbe&#40;r; tables &#61; tables_ir, draw &#61; false&#41;
+    ird&#91;m&#93; &#61; sum&#40;Float64.&#40;d.x&#41;&#41; &#43; sum&#40;Float64.&#40;d.y&#41;&#41;
+end</code></pre>
+<p>The snippets run on their own once the packages are installed. To run the Julia script you need an environment holding Metafor, Metadat and CairoMakie &#40;<code>&#93; add Metafor Metadat CairoMakie</code>&#41;, and <code>labbe_plot.jl</code> also reads the small helper <code>jsonlite_min.jl</code> that sits in this folder. In Julia, drawing needs CairoMakie, and the cell counts are passed again as <code>tables</code> because the fitted object does not keep them. The scripts <code>labbe_plot.R</code> and <code>labbe_plot.jl</code> run these snippets and also write the numbers compared below to a results file; the page&#39;s build script rebuilds this page from those files.</p>
+<h2 id="results">Results</h2>
+<p>R metafor 5.3-4 gives a pooled log risk ratio of -0.8644 &#40;standard error 0.1228&#41;, that is a risk ratio of 0.421, with tau^2 &#61; 0.1183, Q &#61; 35.88 on 15 degrees of freedom and I^2 &#61; 64.7&#37;. For the odds ratio the pooled log odds ratio is -1.3001 &#40;standard error 0.1700&#41;, tau^2 &#61; 0.2337. In the figures the points lie below the diagonal: the treated group had a lower risk in nearly every trial. The dashed line is the pooled effect, and the prediction band is much wider than the confidence band because the trials differ more than sampling error alone explains.</p>
+<h3>Figures</h3>
+<p>Plot 1, default plot, log risks &#40;x is the control group, y the treated group; the horizontal axis shows the control group because <code>flip</code> is off&#41;.</p>
+<p><img style="max-width: 100%; height: auto;" src="../assets/mirror/plots-labbe-plot/labbe_default_Julia.png" alt="Julia default plot" /></p>
+<p>Plot 2, risk scale &#40;<code>transf &#61; exp</code>&#41; with confidence band &#40;dark grey&#41; and prediction band &#40;light grey&#41;.</p>
+<p><img style="max-width: 100%; height: auto;" src="../assets/mirror/plots-labbe-plot/labbe_bands_Julia.png" alt="Julia bands plot" /></p>
+<p>Plot 3, log odds ratio model with <code>flip</code> &#40;treated group on the horizontal axis&#41;.</p>
+<p><img style="max-width: 100%; height: auto;" src="../assets/mirror/plots-labbe-plot/labbe_or_flip_Julia.png" alt="Julia flipped plot" /></p>
+<p>Plot 4, person-time outcome &#40;incidence rate ratio, six trials&#41; with confidence band and prediction band.</p>
+<p><img style="max-width: 100%; height: auto;" src="../assets/mirror/plots-labbe-plot/labbe_irr_Julia.png" alt="Julia rate plot" /></p>
+<p>The three drawing systems differ in fonts, line widths and the legend frame, so the figures are not identical pixel by pixel. The coordinates behind them are compared numerically below.</p>
+<h3>Fitted models and plotted coordinates</h3>
+<p><code>labbe&#40;&#41;</code> returns the coordinates and point sizes it plotted. The comparison uses their sums and a few individual values, so that a change of any point shows up.</p>
+<table class="ref"><tr><th align="right">Log risk ratio, plots 1 and 2</th><th align="right">Julia</th></tr><tr><td align="right">Pooled estimate &#40;log scale&#41;</td><td align="right">-0.864355</td></tr><tr><td align="right">Standard error</td><td align="right">0.122768</td></tr><tr><td align="right">tau^2</td><td align="right">0.118259</td></tr><tr><td align="right">Q statistic</td><td align="right">35.8826</td></tr><tr><td align="right">I^2 &#40;&#37;&#41;</td><td align="right">64.7122</td></tr><tr><td align="right">Log-likelihood</td><td align="right">-12.902</td></tr><tr><td align="right">Sum of the x coordinates</td><td align="right">-16.5996</td></tr><tr><td align="right">Sum of the y coordinates</td><td align="right">-34.4092</td></tr><tr><td align="right">x of study 1</td><td align="right">-0.265703</td></tr><tr><td align="right">y of study 1</td><td align="right">-1.49549</td></tr><tr><td align="right">x of the last study</td><td align="right">-0.564398</td></tr><tr><td align="right">y of the last study</td><td align="right">-1.06887</td></tr><tr><td align="right">Smallest point size</td><td align="right">0.5</td></tr><tr><td align="right">Largest point size</td><td align="right">3.5</td></tr><tr><td align="right">Sum of the point sizes</td><td align="right">22.6009</td></tr></table>
+<table class="ref"><tr><th align="right">Log odds ratio, plot 3</th><th align="right">Julia</th></tr><tr><td align="right">Pooled estimate &#40;log scale&#41;</td><td align="right">-1.30012</td></tr><tr><td align="right">Standard error</td><td align="right">0.169987</td></tr><tr><td align="right">tau^2</td><td align="right">0.23373</td></tr><tr><td align="right">Q statistic</td><td align="right">33.5329</td></tr><tr><td align="right">I^2 &#40;&#37;&#41;</td><td align="right">61.8122</td></tr><tr><td align="right">Log-likelihood</td><td align="right">-17.3845</td></tr><tr><td align="right">Sum of the x coordinates</td><td align="right">-31.325</td></tr><tr><td align="right">Sum of the y coordinates</td><td align="right">-7.29941</td></tr><tr><td align="right">x of study 1</td><td align="right">-1.24171</td></tr><tr><td align="right">y of study 1</td><td align="right">1.18958</td></tr><tr><td align="right">x of the last study</td><td align="right">-0.648196</td></tr><tr><td align="right">y of the last study</td><td align="right">0.276558</td></tr><tr><td align="right">Smallest point size</td><td align="right">0.5</td></tr><tr><td align="right">Largest point size</td><td align="right">3.5</td></tr><tr><td align="right">Sum of the point sizes</td><td align="right">25.1455</td></tr></table>
+<table class="ref"><tr><th align="right">Plot 2 &#40;transf &#61; exp&#41;: coordinates returned</th><th align="right">Julia</th></tr><tr><td align="right">Sum of the x coordinates</td><td align="right">6.53056</td></tr><tr><td align="right">Sum of the y coordinates</td><td align="right">2.65742</td></tr><tr><td align="right">x of study 1</td><td align="right">0.766667</td></tr><tr><td align="right">y of study 1</td><td align="right">0.224138</td></tr><tr><td align="right">x of the last study</td><td align="right">0.568702</td></tr><tr><td align="right">y of the last study</td><td align="right">0.343396</td></tr><tr><td align="right">Smallest point size</td><td align="right">0.5</td></tr><tr><td align="right">Largest point size</td><td align="right">3.5</td></tr><tr><td align="right">Sum of the point sizes</td><td align="right">22.6009</td></tr></table>
+<table class="ref"><tr><th align="right">Log incidence rate ratio, plot 4</th><th align="right">Julia</th></tr><tr><td align="right">Pooled estimate &#40;log scale&#41;</td><td align="right">-1.01682</td></tr><tr><td align="right">Standard error</td><td align="right">0.163459</td></tr><tr><td align="right">tau^2</td><td align="right">0</td></tr><tr><td align="right">Q statistic</td><td align="right">2.96246</td></tr><tr><td align="right">I^2 &#40;&#37;&#41;</td><td align="right">0</td></tr><tr><td align="right">Log-likelihood</td><td align="right">-1.96679</td></tr><tr><td align="right">Sum of the x coordinates</td><td align="right">-17.5332</td></tr><tr><td align="right">Sum of the y coordinates</td><td align="right">-23.5641</td></tr><tr><td align="right">x of study 1</td><td align="right">-3.04201</td></tr><tr><td align="right">y of study 1</td><td align="right">-3.82622</td></tr><tr><td align="right">x of the last study</td><td align="right">-2.09186</td></tr><tr><td align="right">y of the last study</td><td align="right">-3.23278</td></tr><tr><td align="right">Smallest point size</td><td align="right">0.5</td></tr><tr><td align="right">Largest point size</td><td align="right">3.5</td></tr><tr><td align="right">Sum of the point sizes</td><td align="right">9.804</td></tr></table>
+<table class="ref"><tr><th align="right">Other fit types</th><th align="right">Result in R and Julia</th></tr><tr><td align="right">IRD fit &#40;dat.hart1999&#41;, sum of all plotted coordinates</td><td align="right">0.501044 &#40;largest difference between languages 1.1e-16&#41;</td></tr><tr><td align="right">IRSD fit &#40;dat.hart1999&#41;, sum of all plotted coordinates</td><td align="right">2.31056 &#40;largest difference between languages 1.3e-15&#41;</td></tr><tr><td align="right"><code>rma.mh&#40;&#41;</code> fit &#40;damico2009 counts&#41;, risk ratio, <code>ci &#61; TRUE</code>: sum of the x coordinates</td><td align="right">-16.5996 &#40;largest difference between languages 4.6e-14&#41;</td></tr><tr><td align="right"><code>rma.mh&#40;&#41;</code> fit, <code>ci &#61; TRUE, pi &#61; TRUE</code></td><td align="right">error: &#39;x&#39; and &#39;y&#39; lengths differ</td></tr><tr><td align="right"><code>rma.peto&#40;&#41;</code> fit, <code>ci &#61; TRUE</code></td><td align="right">error: Argument &#39;measure&#39; must have been set to one of the following: &#39;RR&#39;,&#39;OR&#39;,&#39;RD&#39;,&#39;AS&#39;,&#39;IRR&#39;,&#39;IRD&#39;,&#39;IRSD&#39;.</td></tr></table>
+<h3>Agreement</h3>
+<p>The largest difference between R and Julia over all 54 compared quantities is 5.7e-14, below the 1e-6 tolerance.</p>
+<h3>Notes on reading the plot</h3>
+<ul>
+<li><p>The reference line is the line of equal risk. The dashed line is the pooled effect: for the risk ratio it is a straight line through the origin of the risk scale &#40;slope 0.421&#41;; on the log-risk scale it is parallel to the diagonal.</p>
+</li>
+<li><p>With <code>transf &#61; exp</code> the axes show risks. The bands then fan out from the origin, which shows that the same relative effect gives a larger absolute difference at a higher control risk.</p>
+</li>
+<li><p>Plot 3 is drawn on the log-odds scale, where the pooled effect is again a line parallel to the diagonal, shifted by the pooled log odds ratio. With <code>flip</code> the line lies on the other side, because the treated group is now on the horizontal axis.</p>
+</li>
+<li><p>Plot 4 uses six trials, so the prediction band is based on very little information about heterogeneity &#40;the estimated tau^2 is 0 for this model, so the two bands coincide&#41;.</p>
+</li>
+<li><p><code>labbe&#40;&#41;</code> only works for models without moderators. Models fitted from <code>yi</code> and <code>vi</code> alone cannot be used, since the original counts are not stored.</p>
+</li>
+</ul>
+<h2 id="not-yet-available">Not yet available</h2>
+<p>Some options of these functions are not available yet in Julia. The list, with what R does beside it, is under &quot;Not yet available&quot; on the <a href="../r-check/plots/labbe-plot.html#not-yet-available">R check page</a>.</p>
+<h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>
+  </main>
+  <nav class="docs-footer" aria-label="Previous and next page"><a class="docs-prev" href="../plots/missing.html" rel="prev"><span class="docs-dir">&laquo; Previous</span><span class="docs-pn-title">Forest plot that keeps missing data</span></a><a class="docs-next" href="../plots/forest-plot-revman.html" rel="next"><span class="docs-dir">Next &raquo;</span><span class="docs-pn-title">Forest plot in a RevMan-like layout</span></a></nav>
+  <footer class="site-footer"><p>Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Julia version). GPL-2.0-only.</p>
+<p>Metafor.jl (metafor for Julia), by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer, is translated from the R package <strong>metafor</strong> by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, pinned commit 0031b3e), licensed under GPL (>= 2). The code is derived from metafor, Copyright (C) Wolfgang Viechtbauer, and modified here (translated to Julia, 2026); see the provenance notes in the repository. Metafor.jl itself is licensed under <strong>GPL-2.0-only</strong>.</p><p class="docs-powered">Powered by a documentation generator written in Julia for this site and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></footer>
+</div>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var sb = doc.getElementById("docs-sidebar"), btn = doc.getElementById("docs-sidebar-button");
+  function closeSidebar() { sb.classList.remove("is-open"); doc.body.classList.remove("sidebar-open"); btn.setAttribute("aria-expanded", "false"); }
+  if (btn && sb) {
+    btn.addEventListener("click", function () {
+      var open = sb.classList.toggle("is-open"); doc.body.classList.toggle("sidebar-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
+    doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
+  }
+  // collapsible sections of the page tree
+  doc.querySelectorAll(".docs-chevron").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var li = b.closest("li"), open = li.classList.toggle("is-expanded");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  var act = sb && sb.querySelector("a[aria-current=page]");
+  if (act && act.scrollIntoView) { var sc = sb.querySelector(".docs-menu-scroll"); if (sc) sc.scrollTop = Math.max(0, act.offsetTop - sc.clientHeight / 3); }
+  // settings menu: theme choice
+  var gear = doc.getElementById("docs-settings-button"), panel = doc.getElementById("docs-settings");
+  if (gear && panel) {
+    gear.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden = !panel.hidden; gear.setAttribute("aria-expanded", panel.hidden ? "false" : "true"); });
+    doc.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); } });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); gear.focus(); } });
+  }
+  var sel = doc.getElementById("docs-theme-select");
+  if (sel) {
+    var cur = root.getAttribute("data-theme"); sel.value = cur === "light" || cur === "dark" ? cur : "auto";
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      if (v === "auto") { root.removeAttribute("data-theme"); try { localStorage.removeItem("mf-theme"); } catch (e) {} }
+      else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
+    });
+  }
+  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
+  if (q && res && menu) {
+    var base = q.getAttribute("data-root") || "";
+    function run() {
+      var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
+      if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
+      var words = s.split(/\s+/), hits = [];
+      for (var i = 0; i < pages.length; i++) {
+        var t = pages[i][1].toLowerCase(), ok = true;
+        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
+        if (ok) hits.push(pages[i]);
+      }
+      hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
+      res.textContent = "";
+      var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      var ul = doc.createElement("ul");
+      hits.slice(0, 60).forEach(function (p) {
+        var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
+        a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
+        a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);
+      });
+      res.appendChild(cnt); res.appendChild(ul); res.hidden = false; menu.hidden = true;
+    }
+    q.addEventListener("input", run);
+    q.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return; e.preventDefault();
+      var first = res.querySelector("a"); if (first) window.location.href = first.getAttribute("href");
+    });
+  }
+  // syntax colouring
+  var KW = {
+    julia: "function end if elseif else for while in return let do begin true false nothing missing const struct mutable module using import export try catch finally break continue where isa abstract type macro quote local global",
+    r: "function if else for while in return TRUE FALSE NULL NA Inf NaN library require repeat break next",
+    python: "def return if elif else for while in import from as True False None and or not with try except finally lambda class pass"
+  };
+  function langOf(pre) {
+    var c = pre.querySelector("code"), cls = (c ? c.className : "") + " " + pre.className;
+    if (/\bshell\b|language-(sh|bash)/.test(cls)) return null;
+    if (/language-julia/.test(cls)) return "julia";
+    if (/language-r\b|\br-code\b|\br-example\b/.test(cls)) return "r";
+    if (/language-python/.test(cls)) return "python";
+    if (pre.closest(".pane-jl")) return "julia";
+    if (pre.closest(".pane-r") || pre.closest("details.r-example")) return "r";
+    if (pre.closest(".pane-py")) return "python";
+    if (/\bsig\b/.test(pre.className) || pre.id === "julia-example" || pre.id === "julia-example-not-run") return "julia";
+    if (/\bcode\b/.test(pre.className)) return "julia";
+    return null;
+  }
+  function colour(text, lang) {
+    var kw = {}; KW[lang].split(" ").forEach(function (w) { kw[w] = 1; });
+    var out = "", i = 0, n = text.length, prev = "";
+    function span(c, s) { return '<span class="hl-' + c + '">' + esc2(s) + "</span>"; }
+    function esc2(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    while (i < n) {
+      var ch = text[i], rest = text.slice(i), m;
+      if ((i === 0 || text[i - 1] === "\n") && (m = /^(julia>|>>>|> )/.exec(rest)) && (lang === "julia" ? m[1] === "julia>" : m[1] !== "julia>")) { out += span("prompt", m[1]); i += m[1].length; prev = " "; continue; }
+      if (ch === "#") { var e = text.indexOf("\n", i); if (e === -1) e = n; out += span("comment", text.slice(i, e)); i = e; continue; }
+      if (ch === '"' || (ch === "'" && lang !== "julia")) {
+        var q3 = rest.slice(0, 3) === '\x22\x22\x22' ? '\x22\x22\x22' : ch, j = i + q3.length;
+        while (j < n && text.slice(j, j + q3.length) !== q3) { if (text[j] === "\x5c") j++; j++; }
+        j = Math.min(n, j + q3.length); out += span("string", text.slice(i, j)); i = j; prev = '"'; continue;
+      }
+      if (lang === "julia" && ch === "'" && (m = /^'(\\.|[^'\\\n])'/.exec(rest)) && !/[\w)\]]/.test(prev)) { out += span("string", m[0]); i += m[0].length; prev = "'"; continue; }
+      if (lang === "julia" && ch === ":" && /[\s(,=\[{]/.test(prev || " ") && (m = /^:[A-Za-z_][A-Za-z0-9_!]*/.exec(rest))) { out += span("symbol", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (lang === "julia" && ch === "@" && (m = /^@[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) { out += span("macro", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (/[0-9]/.test(ch) && !/[A-Za-z_0-9.]/.test(prev) && (m = /^(0x[0-9a-fA-F]+|[0-9][0-9_]*(\.[0-9]+)?([eE][-+]?[0-9]+)?)/.exec(rest))) { out += span("number", m[0]); i += m[0].length; prev = "0"; continue; }
+      if (/[A-Za-z_]/.test(ch) && (m = /^[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) {
+        if (kw[m[0]]) out += span("keyword", m[0]);
+        else if (text[i + m[0].length] === "(") out += span("call", m[0]);
+        else out += esc2(m[0]);
+        i += m[0].length; prev = "a"; continue;
+      }
+      out += esc2(ch); if (!/\s/.test(ch)) prev = ch; else prev = " "; i++;
+    }
+    return out;
+  }
+  doc.querySelectorAll("main pre").forEach(function (pre) {
+    var lang = langOf(pre); if (!lang) return;
+    var target = pre.querySelector("code") || pre;
+    if (target.children.length) return;
+    target.innerHTML = colour(target.textContent, lang);
+    pre.classList.add("hl", "hl-" + lang);
+  });
+})();
+</script>
+</body>
+</html>

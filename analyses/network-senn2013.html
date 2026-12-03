@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network meta-analysis from contrasts: glucose-lowering drugs · Metafor.jl</title>
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
+<link rel="stylesheet" type="text/css" href="../assets/documenter-like.css" />
+<script defer src="../assets/search-index.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="docs-backdrop" aria-hidden="true"></div>
+<aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
+  <div class="docs-sidebar-head">
+    <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
+    <p class="docs-version">early preview &middot; not registered</p>
+    <form class="docs-search" role="search" onsubmit="return false">
+      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+    </form>
+  </div>
+  <div class="docs-search-results" id="docs-search-results" hidden></div>
+  <div class="docs-menu-scroll">
+    <ul class="docs-menu docs-menu-home"><li><div class="docs-tocrow"><a class="tocitem" href="../index.html">Home</a></div></li></ul>
+    <nav class="nav" aria-label="Main">
+  <ul class="docs-menu">
+    <li><div class="docs-tocrow"><a class="tocitem" href="../getting-started.html">Getting started</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../reference/index.html">Reference</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Reference"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../reference/index.html#effect-sizes-outcome-measures-data-prep"><span class="docs-label">Effect Sizes / Outcome Measures / Data Prep</span></a></li><li><a href="../reference/index.html#model-fitting"><span class="docs-label">Model Fitting</span></a></li><li><a href="../reference/index.html#plots-figures"><span class="docs-label">Plots / Figures</span></a></li><li><a href="../reference/index.html#publication-bias"><span class="docs-label">Publication Bias</span></a></li><li><a href="../reference/index.html#inference-methods"><span class="docs-label">Inference Methods</span></a></li><li><a href="../reference/index.html#model-diagnostics"><span class="docs-label">Model Diagnostics</span></a></li><li><a href="../reference/index.html#print-methods"><span class="docs-label">Print Methods</span></a></li><li><a href="../reference/index.html#extractor-functions"><span class="docs-label">Extractor Functions</span></a></li><li><a href="../reference/index.html#convenience-functions"><span class="docs-label">Convenience Functions</span></a></li><li><a href="../reference/index.html#other-methods"><span class="docs-label">Other Methods</span></a></li><li><a href="../reference/index.html#julia-side-types-and-helpers"><span class="docs-label">Julia-side types and helpers</span></a></li><li><a href="../reference/index.html#data-types"><span class="docs-label">Data types</span></a></li><li><a href="../reference/index.html#r-help-topics"><span class="docs-label">R help topics</span></a></li></ul></li>
+        <li class="is-open has-children is-expanded"><div class="docs-tocrow"><a class="tocitem" href="../analyses/index.html">Analysis examples</a><button class="docs-chevron" type="button" aria-expanded="true" aria-label="Show or hide the pages under Analysis examples"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../analyses/p1-bcg-metaregression.html"><span class="docs-label">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</span></a></li><li><a href="../analyses/p2-ee-vs-re-smd.html"><span class="docs-label">Equal-effects or random-effects? Standardised mean differences in nine trials</span></a></li><li><a href="../analyses/p3-tau2-estimators.html"><span class="docs-label">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</span></a></li><li><a href="../analyses/p4-knha-prediction.html"><span class="docs-label">Knapp-Hartung adjustment and prediction intervals</span></a></li><li><a href="../analyses/binary.html"><span class="docs-label">Binary data: Mantel-Haenszel and Peto against inverse variance</span></a></li><li><a href="../analyses/multilevel.html"><span class="docs-label">Multilevel model: schools nested in districts</span></a></li><li><a href="../analyses/multilevel-vcalc.html"><span class="docs-label">Multilevel meta-analysis with a known sampling covariance matrix</span></a></li><li><a href="../analyses/multivariate.html"><span class="docs-label">Multivariate model with a given sampling covariance matrix</span></a></li><li><a href="../analyses/heterogeneity.html"><span class="docs-label">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</span></a></li><li><a href="../analyses/pubbias.html"><span class="docs-label">Is the pooled effect inflated by publication bias?</span></a></li><li><a href="../analyses/influence.html"><span class="docs-label">Outliers and influential studies: residuals, leave-one-out, Cook's distance and DFBETAS</span></a></li><li><a href="../analyses/yusuf1985.html"><span class="docs-label">Peto's method for sparse trials: beta blockers after a heart attack</span></a></li><li><a href="../analyses/raudenbush1985.html"><span class="docs-label">Teacher expectancy: random effects, a moderator, predictions and BLUPs</span></a></li><li><a href="../analyses/raudenbush2009.html"><span class="docs-label">Estimators of between-study variance, Knapp-Hartung and robust inference</span></a></li><li><a href="../analyses/miller1978.html"><span class="docs-label">Pooling proportions with the Freeman-Tukey double arcsine transformation</span></a></li><li><a href="../analyses/morris2008.html"><span class="docs-label">Standardized mean change in pre-post studies</span></a></li><li><a href="../analyses/normand1999.html"><span class="docs-label">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</span></a></li><li><a href="../analyses/berkey1995.html"><span class="docs-label">Random-effects meta-regression of the BCG vaccine trials</span></a></li><li><a href="../analyses/dersimonian2007.html"><span class="docs-label">Comparing estimators of the between-study variance</span></a></li><li><a href="../analyses/gleser2009.html"><span class="docs-label">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</span></a></li><li><a href="../analyses/rothman2008.html"><span class="docs-label">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</span></a></li><li><a href="../analyses/viechtbauer2005.html"><span class="docs-label">Eight estimators of the between-study variance in the random-effects model</span></a></li><li><a href="../analyses/viechtbauer2007a.html"><span class="docs-label">Confidence intervals for the between-study variance</span></a></li><li><a href="../analyses/viechtbauer2007b.html"><span class="docs-label">Random-effects models and moderators: St. John's wort for depression</span></a></li><li><a href="../analyses/stijnen2010.html"><span class="docs-label">Sparse event data: exact likelihoods in place of the normal approximation</span></a></li><li><a href="../analyses/vanhouwelingen1993.html"><span class="docs-label">Odds ratios from 2x2 tables: the exact conditional likelihood</span></a></li><li><a href="../analyses/vanhouwelingen2002.html"><span class="docs-label">From one effect size per trial to a bivariate model of the two arms</span></a></li><li><a href="../analyses/henmi2010.html"><span class="docs-label">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</span></a></li><li><a href="../analyses/konstantopoulos2011.html"><span class="docs-label">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</span></a></li><li><a href="../analyses/lipsey2001.html"><span class="docs-label">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</span></a></li><li><a href="../analyses/cumulative-lau1992.html"><span class="docs-label">Cumulative meta-analysis over time</span></a></li><li><a href="../analyses/cluster-robust.html"><span class="docs-label">Cluster-robust inference for dependent effect sizes</span></a></li><li><a href="../analyses/funnel-asymmetry-magnesium.html"><span class="docs-label">Funnel asymmetry tests and their options: the magnesium trials</span></a></li><li class="is-active"><a href="../analyses/network-senn2013.html" aria-current="page"><span class="docs-label">Network meta-analysis from contrasts: glucose-lowering drugs</span></a><ul class="docs-pagetoc"><li><a href="#description"><span class="docs-label">Description</span></a></li><li><a href="#steps"><span class="docs-label">Steps</span></a></li><li><a href="#results"><span class="docs-label">Results</span></a></li><li><a href="#how-to-read-this"><span class="docs-label">How to read this</span></a></li><li><a href="#not-yet-available"><span class="docs-label">Not yet available</span></a></li><li><a href="#credit"><span class="docs-label">Credit</span></a></li><li><a href="#licence-and-credit"><span class="docs-label">Licence and credit</span></a></li></ul></li><li><a href="../analyses/matreg-craft2003.html"><span class="docs-label">Regression from pooled correlation matrices</span></a></li><li><a href="../analyses/proportions-glmm.html"><span class="docs-label">Pooling single proportions: transformations against a binomial model</span></a></li><li><a href="../analyses/network-hasselblad1998.html"><span class="docs-label">Network meta-analysis from arm-level counts: smoking cessation</span></a></li><li><a href="../analyses/kalaian1996.html"><span class="docs-label">Two outcomes per study with missing outcomes: coaching for the SAT</span></a></li><li><a href="../analyses/ishak2007.html"><span class="docs-label">Repeated measurements over time: autoregressive structures</span></a></li><li><a href="../analyses/phylogenetic-lim2014.html"><span class="docs-label">Phylogenetic meta-analysis: a known correlation matrix among species</span></a></li><li><a href="../analyses/spatial-maire2019.html"><span class="docs-label">Spatially correlated effects: distance-based structures</span></a></li><li><a href="../analyses/rare-events-nissen2007.html"><span class="docs-label">Rare events: Mantel-Haenszel, Peto and exact models compared</span></a></li><li><a href="../analyses/crede2010.html"><span class="docs-label">Crede et al. (2010): class attendance and grades</span></a></li><li><a href="../analyses/selection-models.html"><span class="docs-label">Selection models: step functions and smooth weight functions</span></a></li><li><a href="../analyses/location-scale.html"><span class="docs-label">Location-scale models: predictors of heterogeneity</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../plots.html">Plots</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Plots"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../plots/forest.html"><span class="docs-label">Forest plot</span></a></li><li><a href="../plots/funnel.html"><span class="docs-label">Funnel plot</span></a></li><li><a href="../plots/radial.html"><span class="docs-label">Radial (Galbraith) plot</span></a></li><li><a href="../plots/labbe.html"><span class="docs-label">L'Abbe plot</span></a></li><li><a href="../plots/baujat.html"><span class="docs-label">Baujat plot</span></a></li><li><a href="../plots/qqnorm.html"><span class="docs-label">Normal quantile-quantile plot</span></a></li><li><a href="../plots/regplot.html"><span class="docs-label">Meta-regression plot</span></a></li><li><a href="../plots/cumul.html"><span class="docs-label">Cumulative meta-analysis plots</span></a></li><li><a href="../plots/influence.html"><span class="docs-label">Influence diagnostics plot</span></a></li><li><a href="../plots/profile.html"><span class="docs-label">Profile likelihood plot</span></a></li><li><a href="../plots/gosh.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/plotrma.html"><span class="docs-label">Default plot of a fitted model</span></a></li><li><a href="../plots/forest-het.html"><span class="docs-label">Forest plot with counts and heterogeneity</span></a></li><li><a href="../plots/forest-subgroups.html"><span class="docs-label">Forest plot by subgroup</span></a></li><li><a href="../plots/forest-multici.html"><span class="docs-label">Forest plot with two interval levels</span></a></li><li><a href="../plots/forest-textpos.html"><span class="docs-label">Forest plot with a moved text column</span></a></li><li><a href="../plots/forest-superscript.html"><span class="docs-label">Forest plot with superscript labels</span></a></li><li><a href="../plots/forest-grouped.html"><span class="docs-label">Forest plot of many estimates per study</span></a></li><li><a href="../plots/orchard.html"><span class="docs-label">Orchard-style forest plot</span></a></li><li><a href="../plots/caterpillar.html"><span class="docs-label">Caterpillar plot</span></a></li><li><a href="../plots/exact-ci.html"><span class="docs-label">Wald and exact confidence intervals</span></a></li><li><a href="../plots/aggregated.html"><span class="docs-label">Forest plot of aggregated estimates</span></a></li><li><a href="../plots/missing.html"><span class="docs-label">Forest plot that keeps missing data</span></a></li><li><a href="../plots/labbe-plot.html"><span class="docs-label">The L'Abbe plot for binary outcomes</span></a></li><li><a href="../plots/forest-plot-revman.html"><span class="docs-label">Forest plot in a RevMan-like layout</span></a></li><li><a href="../plots/funnel-plot-with-limit-estimate.html"><span class="docs-label">Funnel plot with a limit estimate</span></a></li><li><a href="../plots/contour-enhanced-funnel-plot-2.html"><span class="docs-label">Contour-enhanced funnel plot with precision on the vertical axis</span></a></li><li><a href="../plots/forest-plot-bmj.html"><span class="docs-label">Forest plot in the style of a journal figure</span></a></li><li><a href="../plots/forest-plot-orchard-style.html"><span class="docs-label">Forest plot in orchard style</span></a></li><li><a href="../plots/gosh-plot.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/permutation-distribution.html"><span class="docs-label">Plot of a permutation distribution</span></a></li><li><a href="../plots/profile-likelihood-multilevel.html"><span class="docs-label">Profile likelihood plots for multilevel models</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../function-map.html">Function map</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../tips.html">Tips</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../notes/index.html">Tips and notes</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Tips and notes"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../notes/assembling-data-or.html"><span class="docs-label">Assembling data for a meta-analysis of odds ratios</span></a></li><li><a href="../notes/assembling-data-smd.html"><span class="docs-label">Assembling data for a meta-analysis of standardized mean differences</span></a></li><li><a href="../notes/input-to-rma-function.html"><span class="docs-label">Giving effect sizes to rma(): variances or standard errors</span></a></li><li><a href="../notes/regression-with-rma.html"><span class="docs-label">Linear regression and the mixed-effects meta-regression model</span></a></li><li><a href="../notes/rma-uni-vs-rma-mv.html"><span class="docs-label">A comparison of rma() and rma.mv()</span></a></li><li><a href="../notes/rma-vs-lm-lme-lmer.html"><span class="docs-label">A comparison of rma() with lm(), lme() and lmer()</span></a></li><li><a href="../notes/two-stage-analysis.html"><span class="docs-label">Two-stage analysis versus linear mixed-effects models</span></a></li><li><a href="../notes/comp-mh-different-software.html"><span class="docs-label">Comparing the Mantel-Haenszel method across programs</span></a></li><li><a href="../notes/random-effects-mh-method.html"><span class="docs-label">The random-effects Mantel-Haenszel method</span></a></li><li><a href="../notes/hunter-schmidt-method.html"><span class="docs-label">Hunter and Schmidt estimator for correlations</span></a></li><li><a href="../notes/clogit-paired-binary-data.html"><span class="docs-label">Matched-pair binary data: conditional logistic regression in a meta-analysis</span></a></li><li><a href="../notes/models-with-or-without-intercept.html"><span class="docs-label">Meta-regression models with or without an intercept</span></a></li><li><a href="../notes/meta-regression-with-log-rr.html"><span class="docs-label">Reading meta-regression coefficients when the outcome is a log risk ratio</span></a></li><li><a href="../notes/testing-factors-lincoms.html"><span class="docs-label">Testing factors and linear combinations of coefficients</span></a></li><li><a href="../notes/multiple-factors-interactions.html"><span class="docs-label">Models with multiple factors and their interactions</span></a></li><li><a href="../notes/computing-adjusted-effects.html"><span class="docs-label">Computing adjusted effects from a meta-regression</span></a></li><li><a href="../notes/diff-omnibus-vs-individual-tests.html"><span class="docs-label">Why the omnibus test and the tests of single coefficients can disagree</span></a></li><li><a href="../notes/increasing-tau2-when-adding-moderators.html"><span class="docs-label">When tau^2 goes up after adding a moderator</span></a></li><li><a href="../notes/ci-for-r2.html"><span class="docs-label">Confidence intervals for R2 in a meta-regression</span></a></li><li><a href="../notes/comp-two-independent-estimates.html"><span class="docs-label">Comparing estimates of independent meta-analyses</span></a></li><li><a href="../notes/different-tau2-across-subgroups.html"><span class="docs-label">Letting tau^2 differ across subgroups</span></a></li><li><a href="../notes/non-linear-meta-regression.html"><span class="docs-label">Curved relationships in meta-regression</span></a></li><li><a href="../notes/bootstrapping-with-ma.html"><span class="docs-label">Bootstrapping with meta-analytic models</span></a></li><li><a href="../notes/model-selection-with-glmulti-and-mumin.html"><span class="docs-label">Model selection and multimodel inference for a meta-regression</span></a></li><li><a href="../notes/multiple-imputation-with-mice-and-metafor.html"><span class="docs-label">Multiple imputation for missing moderators</span></a></li><li><a href="../notes/i2-multilevel-multivariate.html"><span class="docs-label">I^2 for multilevel and multivariate models</span></a></li><li><a href="../notes/weights-in-rma-mv-models.html"><span class="docs-label">Weights in models fitted with rma.mv()</span></a></li><li><a href="../notes/speeding-up-model-fitting.html"><span class="docs-label">Speeding up model fitting</span></a></li><li><a href="../notes/convergence-problems-rma.html"><span class="docs-label">Convergence problems with the rma() function</span></a></li><li><a href="../notes/convergence-problems-rma-mv.html"><span class="docs-label">Convergence problems with rma.mv()</span></a></li><li><a href="../notes/model-selection-with-glmulti.html"><span class="docs-label">Model selection with an all-subsets search (replaces the glmulti page)</span></a></li><li><a href="../notes/rma-vs-lm-and-lme.html"><span class="docs-label">A comparison of rma() with lm() and lme() (superseded)</span></a></li><li><a href="../notes/deltamethod.html"><span class="docs-label">Standard errors of transformed estimates: the delta method</span></a></li><li><a href="../notes/blup-ranef-multilevel.html"><span class="docs-label">Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a></li><li><a href="../notes/effect-size-conversion.html"><span class="docs-label">Recovering effect sizes from incomplete reports</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../recipes.html">Recipes</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../datasets.html">Datasets</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../help.html">Help</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../faq.html">FAQ</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../features.html">Features</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../compared-with-r.html">Compared with R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../match-r.html">How closely we match R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../three-way.html">R, Python and Julia compared</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../verification.html">Verification</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../limitations.html">Limitations</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../news.html">News</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../updates.html">Updates</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../credits-and-links.html">Credits and links</a></div></li>
+  </ul>
+</nav>
+  </div>
+</aside>
+<div class="docs-main">
+  <header class="docs-navbar">
+    <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../analyses/index.html">Analysis examples</a></li><li><a href="network-senn2013.html" aria-current="page">Network meta-analysis from contrasts: glucose-lowering drugs</a></li></ol></nav>
+    <div class="docs-right">
+      <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
+      <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
+        <p class="docs-settings-title">Settings</p>
+        <label for="docs-theme-select">Theme</label>
+        <select id="docs-theme-select">
+          <option value="auto">Automatic (follow the system)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="docs-settings-note">Generated on 2026-12-02 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="content">
+<p class="notice">Preview built 2026-12-02, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Network meta-analysis from contrasts: glucose-lowering drugs</p><h1>Network meta-analysis from contrasts: glucose-lowering drugs</h1><p class="check-badge">Checked against R metafor 5.3-4: 86 values, largest difference 4.7e-8 (tolerance 1.0e-6). <a href="../r-check/analyses/network-senn2013.html">Details</a></p><h2 id="description">Description</h2>
+<p>A network meta-analysis compares more than two treatments at once. Trials that compare A with B and trials that compare B with C together say something about A against C, even if no trial compared them directly. The contrast-based form of the model needs three things: one row per comparison within a trial, a sampling covariance matrix that knows which rows share a trial arm, and a design matrix with &#43;1 and -1 marking the two treatments of each row &#40;<code>contrmat</code>&#41;. The model is then an ordinary <code>rma.mv</code> meta-regression without an intercept, with one coefficient per treatment against a common reference.</p>
+<p>This page uses <code>dat.senn2013</code> from the metadat companion packages: 26 trials of 10 treatments &#40;9 drugs and placebo&#41; in people with type 2 diabetes, with the change in HbA1c &#40;in percentage points; lower is better&#41; as the outcome. One trial has three arms, so there are 27 contrasts and 15 different designs &#40;sets of treatments compared within a trial&#41;. The page builds the contrasts from the arm-level means, fits the consistency model, derives all pairwise comparisons from it, and asks in two ways whether direct and indirect evidence agree.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li><p>Load the arm-level data &#40;columns <code>study</code>, <code>treatment</code>, <code>mi</code>, <code>sdi</code>, <code>ni</code>&#41;.</p>
+</li>
+<li><p>Reshape to one row per contrast with <code>to.wide</code> &#40;placebo as the reference arm where a trial has one&#41; and compute mean differences with <code>escalc</code>.</p>
+</li>
+<li><p>Build the sampling covariance matrix <code>V</code> block by block with <code>bldiag</code>: within the three-arm trial the two contrasts share the reference arm, and their covariance is the squared SD of that arm divided by its sample size.</p>
+</li>
+<li><p>Add the contrast columns with <code>contrmat</code>, placebo last.</p>
+</li>
+<li><p>Fit the consistency model with <code>rma.mv</code>: no intercept, one coefficient per drug, a random effect for each contrast within a trial with correlation 1/2.</p>
+</li>
+<li><p>Get every pairwise comparison with <code>predict</code> and a matrix of differences between coefficients.</p>
+</li>
+<li><p>Check consistency: compare the consistency model with a design model that gives each design its own parameters, first without and then with heterogeneity &#40;<code>anova</code>&#41;.</p>
+</li>
+<li><p>Draw the estimates against placebo with <code>forest</code>.</p>
+</li>
+</ol>
+<h3>Code</h3>
+<pre class="code"><code class="language-julia"># Network meta-analysis from contrasts: 10 glucose-lowering treatments, 26 trials, outcome HbA1c &#40;percentage points&#41;
+using Metafor, DataFrames, LinearAlgebra, CairoMakie
+
+arms &#61; load_dataset&#40;&quot;dat.senn2013&quot;&#41;&#91;:, &#91;:study, :treatment, :mi, :sdi, :ni&#93;&#93;   # one row per trial arm: mean, SD, sample size
+
+# One row per contrast: every arm of a trial against its reference arm &#40;placebo when the trial has one&#41;
+wide &#61; to_wide&#40;arms; study &#61; &quot;study&quot;, grp &#61; &quot;treatment&quot;, ref &#61; &quot;placebo&quot;, grpvars &#61; &#91;&quot;mi&quot;, &quot;sdi&quot;, &quot;ni&quot;&#93;&#41;
+dat &#61; DataFrame&#40;wide.columns, wide.names&#41;
+es &#61; escalc&#40;&quot;MD&quot;; m1i &#61; dat&#91;&#33;, &quot;mi.1&quot;&#93;, sd1i &#61; dat&#91;&#33;, &quot;sdi.1&quot;&#93;, n1i &#61; dat&#91;&#33;, &quot;ni.1&quot;&#93;,
+                  m2i &#61; dat&#91;&#33;, &quot;mi.2&quot;&#93;, sd2i &#61; dat&#91;&#33;, &quot;sdi.2&quot;&#93;, n2i &#61; dat&#91;&#33;, &quot;ni.2&quot;&#93;&#41;
+dat.yi &#61; es.yi
+dat.vi &#61; es.vi
+
+# Sampling covariance matrix: two contrasts of a multi-arm trial share the reference arm, so they covary by sd^2 / n of that arm
+function block&#40;s&#41;
+    b &#61; fill&#40;s&#91;1, &quot;sdi.2&quot;&#93;^2 / s&#91;1, &quot;ni.2&quot;&#93;, size&#40;s, 1&#41;, size&#40;s, 1&#41;&#41;
+    b&#91;diagind&#40;b&#41;&#93; .&#61; s.vi
+    return b
+end
+V &#61; bldiag&#40;&#91;block&#40;s&#41; for s in groupby&#40;dat, :study; sort &#61; false&#41;&#93;...&#41;   # one block per trial, in row order
+V_approx &#61; vcalc&#40;dat.vi; cluster &#61; dat.study, grp1 &#61; dat&#91;&#33;, &quot;treatment.1&quot;&#93;, grp2 &#61; dat&#91;&#33;, &quot;treatment.2&quot;&#93;,
+                 w1 &#61; dat&#91;&#33;, &quot;ni.1&quot;&#93;, w2 &#61; dat&#91;&#33;, &quot;ni.2&quot;&#93;&#41;              # the shortcut, for comparison
+
+# Contrast columns: &#43;1 for the first treatment of a row, -1 for the second, placebo last &#40;the reference of the network&#41;
+X &#61; contrmat&#40;dat; grp1 &#61; &quot;treatment.1&quot;, grp2 &#61; &quot;treatment.2&quot;, last &#61; &quot;placebo&quot;, append &#61; false&#41;
+dat &#61; hcat&#40;dat, DataFrame&#40;Matrix&#40;X&#41;, X.dimnames&#91;2&#93;&#41;&#41;
+trts &#61; filter&#40;&#33;&#61;&#40;&quot;placebo&quot;&#41;, String.&#40;X.dimnames&#91;2&#93;&#41;&#41;
+cons &#61; &quot;~ 0 &#43; &quot; * join&#40;trts, &quot; &#43; &quot;&#41;                  # ~ 0 &#43; acarbose &#43; benfluorex &#43; ...
+
+# Consistency model with one heterogeneity variance &#40;correlation 1/2 between contrasts of the same trial&#41;
+res &#61; rma_mv&#40;dat.yi, V; mods &#61; cons, random &#61; &quot;~ comp | study&quot;, rho &#61; 0.5, data &#61; dat&#41;
+res
+
+# League table: all 45 pairwise differences from the 9 basic parameters
+all_trts &#61; &#91;trts; &quot;placebo&quot;&#93;
+pairs &#61; &#91;&#40;a, b&#41; for &#40;i, a&#41; in enumerate&#40;all_trts&#41; for b in all_trts&#91;i&#43;1:end&#93;&#93;
+L &#61; &#91;Float64&#40;&#40;t &#61;&#61; a&#41; - &#40;t &#61;&#61; b&#41;&#41; for &#40;a, b&#41; in pairs, t in trts&#93;
+league &#61; predict&#40;res; newmods &#61; L&#41;
+league_tab &#61; DataFrame&#40;first &#61; first.&#40;pairs&#41;, second &#61; last.&#40;pairs&#41;, diff &#61; vec&#40;league.pred&#41;,
+                       ci_lb &#61; vec&#40;league.ci_lb&#41;, ci_ub &#61; vec&#40;league.ci_ub&#41;&#41;
+
+# Inconsistency, common-effect version: split the total Q into heterogeneity within designs and inconsistency between designs
+dat.dpar &#61; dat.design .* &quot;:&quot; .* dat.comp             # one parameter per design and contrast
+fe_cons &#61; rma_mv&#40;dat.yi, V; mods &#61; cons, data &#61; dat, method &#61; &quot;ML&quot;&#41;
+fe_des &#61; rma_mv&#40;dat.yi, V; mods &#61; &quot;~ 0 &#43; dpar&quot;, data &#61; dat, method &#61; &quot;ML&quot;&#41;
+q_split &#61; anova&#40;fe_des, fe_cons&#41;                     # LRT equals Q&#40;total&#41; - Q&#40;within designs&#41;
+q_split
+
+# Inconsistency, random-effects version: likelihood-ratio test of the design model against the consistency model
+re_cons &#61; rma_mv&#40;dat.yi, V; mods &#61; cons, random &#61; &quot;~ comp | study&quot;, rho &#61; 0.5, data &#61; dat, method &#61; &quot;ML&quot;&#41;
+re_des &#61; rma_mv&#40;dat.yi, V; mods &#61; &quot;~ 0 &#43; dpar&quot;, random &#61; &quot;~ comp | study&quot;, rho &#61; 0.5, data &#61; dat, method &#61; &quot;ML&quot;&#41;
+lrt_inc &#61; anova&#40;re_des, re_cons&#41;
+lrt_inc
+
+# Forest plot of every treatment against placebo, best &#40;most negative&#41; first
+o &#61; sortperm&#40;vec&#40;res.beta&#41;&#41;
+forest&#40;vec&#40;res.beta&#41;&#91;o&#93;; sei &#61; vec&#40;res.se&#41;&#91;o&#93;, slab &#61; trts&#91;o&#93;, header &#61; &#91;&quot;Treatment&quot;, &quot;Difference from placebo &#91;95&#37; CI&#93;&quot;&#93;,
+       xlab &#61; &quot;Mean difference in HbA1c &#40;percentage points&#41;&quot;, file &#61; &quot;forest_Julia.png&quot;&#41;</code></pre>
+<h2 id="results">Results</h2>
+<p>Every drug lowers HbA1c compared with placebo. The largest average reduction is for rosiglitazone &#40;-1.23 percentage points, 95&#37; interval -1.48 to -0.99&#41;, followed closely by pioglitazone &#40;-1.13&#41;. The heterogeneity variance is 0.0999 &#40;a standard deviation of 0.32 percentage points between trials of the same comparison&#41;.</p>
+<h3>Output</h3>
+<p>The code above stores its results without printing them. The output below is what <code>show</code> prints for each fitted model and result object it creates, in order.</p>
+<pre class="code"><code># res
+
+Multivariate Meta-Analysis Model &#40;k &#61; 27; method: REML&#41;
+
+Variance Components:
+
+outer factor: study &#40;nlvls &#61; 26&#41;
+inner factor: comp  &#40;nlvls &#61; 14&#41;
+
+            estim    sqrt  fixed 
+tau^2      0.0999  0.3161     no 
+rho        0.5000            yes 
+
+Test for Residual Heterogeneity:
+QE&#40;df &#61; 18&#41; &#61; 96.9841, p-val &lt; .0001
+
+Test of Moderators &#40;coefficients 1:9&#41;:
+QM&#40;df &#61; 9&#41; &#61; 167.9616, p-val &lt; .0001
+
+Model Results:
+
+               estimate      se     zval    pval    ci.lb    ci.ub      
+acarbose        -0.8414  0.2384  -3.5288  0.0004  -1.3087  -0.3741  *** 
+benfluorex      -0.7369  0.2776  -2.6545  0.0079  -1.2810  -0.1928   ** 
+metformin       -1.1284  0.1494  -7.5528  &lt;.0001  -1.4212  -0.8356  *** 
+miglitol        -0.9499  0.2253  -4.2170  &lt;.0001  -1.3914  -0.5084  *** 
+pioglitazone    -1.1294  0.2119  -5.3295  &lt;.0001  -1.5448  -0.7141  *** 
+rosiglitazone   -1.2337  0.1235  -9.9933  &lt;.0001  -1.4757  -0.9918  *** 
+sitagliptin     -0.5700  0.3414  -1.6694  0.0950  -1.2392   0.0992    . 
+sulfonylurea    -0.4175  0.2326  -1.7950  0.0727  -0.8734   0.0384    . 
+vildagliptin    -0.7000  0.3408  -2.0543  0.0400  -1.3679  -0.0321    * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# league
+
+      pred     se   ci.lb   ci.ub   pi.lb   pi.ub 
+1  -0.1045 0.3659 -0.8217  0.6128 -1.0522  0.8433 
+2   0.2870 0.2504 -0.2037  0.7778 -0.5033  1.0774 
+3   0.1085 0.3280 -0.5344  0.7514 -0.7843  1.0013 
+4   0.2880 0.3054 -0.3105  0.8866 -0.5734  1.1495 
+5   0.3924 0.2526 -0.1026  0.8874 -0.4006  1.1854 
+6  -0.2714 0.4165 -1.0876  0.5449 -1.2961  0.7534 
+7  -0.4238 0.2568 -0.9273  0.0796 -1.2221  0.3744 
+8  -0.1414 0.4159 -0.9565  0.6738 -1.1652  0.8825 
+9  -0.8414 0.2384 -1.3087 -0.3741 -1.6174 -0.0654 
+10  0.3915 0.3153 -0.2264  1.0094 -0.4835  1.2665 
+11  0.2130 0.3575 -0.4877  0.9137 -0.7223  1.1483 
+12  0.3925 0.3492 -0.2920  1.0770 -0.5307  1.3157 
+13  0.4968 0.3038 -0.0986  1.0923 -0.3625  1.3561 
+14 -0.1669 0.4401 -1.0294  0.6956 -1.2288  0.8950 
+15 -0.3194 0.3622 -1.0292  0.3905 -1.2616  0.6228 
+16 -0.0369 0.4395 -0.8983  0.8245 -1.0980  1.0242 
+17 -0.7369 0.2776 -1.2810 -0.1928 -1.5614  0.0876 
+18 -0.1785 0.2703 -0.7083  0.3513 -0.9937  0.6366 
+19  0.0010 0.2176 -0.4254  0.4274 -0.7511  0.7531 
+20  0.1053 0.1600 -0.2082  0.4189 -0.5890  0.7997 
+21 -0.5584 0.3727 -1.2889  0.1721 -1.5162  0.3994 
+22 -0.7109 0.2272 -1.1561 -0.2656 -1.4738  0.0521 
+23 -0.4284 0.3721 -1.1576  0.3008 -1.3853  0.5285 
+24 -1.1284 0.1494 -1.4212 -0.8356 -1.8137 -0.4432 
+25  0.1795 0.3093 -0.4266  0.7857 -0.6872  1.0463 
+26  0.2839 0.2569 -0.2196  0.7873 -0.5144  1.0822 
+27 -0.3799 0.4091 -1.1816  0.4218 -1.3931  0.6333 
+28 -0.5324 0.3238 -1.1670  0.1023 -1.4193  0.3545 
+29 -0.2499 0.4085 -1.0505  0.5507 -1.2622  0.7624 
+30 -0.9499 0.2253 -1.3914 -0.5084 -1.7106 -0.1891 
+31  0.1043 0.2163 -0.3196  0.5283 -0.6464  0.8550 
+32 -0.5594 0.4019 -1.3470  0.2282 -1.5615  0.4427 
+33 -0.7119 0.2914 -1.2831 -0.1407 -1.5545  0.1308 
+34 -0.4294 0.4013 -1.2159  0.3571 -1.4306  0.5718 
+35 -1.1294 0.2119 -1.5448 -0.7141 -1.8753 -0.3835 
+36 -0.6637 0.3631 -1.3754  0.0479 -1.6073  0.2798 
+37 -0.8162 0.2290 -1.2651 -0.3674 -1.5813 -0.0512 
+38 -0.5337 0.3624 -1.2441  0.1766 -1.4763  0.4088 
+39 -1.2337 0.1235 -1.4757 -0.9918 -1.8988 -0.5686 
+40 -0.1525 0.4132 -0.9622  0.6573 -1.1720  0.8671 
+41  0.1300 0.4824 -0.8155  1.0755 -1.0004  1.2604 
+42 -0.5700 0.3414 -1.2392  0.0992 -1.4820  0.3420 
+43  0.2825 0.4126 -0.5262  1.0911 -0.7362  1.3012 
+44 -0.4175 0.2326 -0.8734  0.0384 -1.1867  0.3517 
+45 -0.7000 0.3408 -1.3679 -0.0321 -1.6110  0.2110 
+
+# fe_cons
+
+Multivariate Meta-Analysis Model &#40;k &#61; 27; method: ML&#41;
+
+Variance Components: none
+
+Test for Residual Heterogeneity:
+QE&#40;df &#61; 18&#41; &#61; 96.9841, p-val &lt; .0001
+
+Test of Moderators &#40;coefficients 1:9&#41;:
+QM&#40;df &#61; 9&#41; &#61; 1060.3371, p-val &lt; .0001
+
+Model Results:
+
+               estimate      se      zval    pval    ci.lb    ci.ub      
+acarbose        -0.8273  0.1085   -7.6252  &lt;.0001  -1.0400  -0.6147  *** 
+benfluorex      -0.9051  0.1271   -7.1211  &lt;.0001  -1.1543  -0.6560  *** 
+metformin       -1.1140  0.0596  -18.6892  &lt;.0001  -1.2309  -0.9972  *** 
+miglitol        -0.9438  0.1269   -7.4375  &lt;.0001  -1.1926  -0.6951  *** 
+pioglitazone    -1.0663  0.0758  -14.0590  &lt;.0001  -1.2149  -0.9176  *** 
+rosiglitazone   -1.2019  0.0477  -25.2158  &lt;.0001  -1.2953  -1.1084  *** 
+sitagliptin     -0.5700  0.1291   -4.4145  &lt;.0001  -0.8231  -0.3169  *** 
+sulfonylurea    -0.4394  0.0915   -4.8041  &lt;.0001  -0.6187  -0.2601  *** 
+vildagliptin    -0.7000  0.1273   -5.4998  &lt;.0001  -0.9495  -0.4505  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# fe_des
+
+Multivariate Meta-Analysis Model &#40;k &#61; 27; method: ML&#41;
+
+Variance Components: none
+
+Test for Residual Heterogeneity:
+QE&#40;df &#61; 11&#41; &#61; 74.4498, p-val &lt; .0001
+
+Test of Moderators &#40;coefficients 1:16&#41;:
+QM&#40;df &#61; 16&#41; &#61; 1082.8713, p-val &lt; .0001
+
+Model Results:
+
+                    estimate      se      zval    pval    ci.lb    ci.ub      
+dparac-me-pl:ac-pl   -1.0000  0.4669   -2.1416  0.0322  -1.9152  -0.0848    * 
+dparac-me-pl:me-pl   -1.2000  0.3758   -3.1932  0.0014  -1.9366  -0.4634   ** 
+dparac-pl:ac-pl      -0.8000  0.1432   -5.5879  &lt;.0001  -1.0806  -0.5194  *** 
+dparac-su:ac-su      -0.4000  0.1549   -2.5830  0.0098  -0.7035  -0.0965   ** 
+dparbe-pl:be-pl      -0.9051  0.1271   -7.1211  &lt;.0001  -1.1543  -0.6560  *** 
+dparme-pi:me-pi      -0.1600  0.0849   -1.8856  0.0594  -0.3263   0.0063    . 
+dparme-pl:me-pl      -1.1500  0.0798  -14.4064  &lt;.0001  -1.3065  -0.9936  *** 
+dparme-ro:me-ro       0.0731  0.1617    0.4517  0.6515  -0.2439   0.3901      
+dparme-su:me-su      -0.3700  0.1184   -3.1253  0.0018  -0.6020  -0.1380   ** 
+dparmi-pl:mi-pl      -0.9438  0.1269   -7.4375  &lt;.0001  -1.1926  -0.6951  *** 
+dparpi-pl:pi-pl      -1.3000  0.1268  -10.2484  &lt;.0001  -1.5486  -1.0514  *** 
+dparpi-ro:pi-ro       0.1000  0.1831    0.5463  0.5849  -0.2588   0.4588      
+dparro-pl:ro-pl      -1.1483  0.0523  -21.9714  &lt;.0001  -1.2507  -1.0459  *** 
+dparro-su:ro-su      -1.2000  0.1436   -8.3590  &lt;.0001  -1.4814  -0.9186  *** 
+dparsi-pl:si-pl      -0.5700  0.1291   -4.4145  &lt;.0001  -0.8231  -0.3169  *** 
+dparvi-pl:vi-pl      -0.7000  0.1273   -5.4998  &lt;.0001  -0.9495  -0.4505  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# re_cons
+
+Multivariate Meta-Analysis Model &#40;k &#61; 27; method: ML&#41;
+
+Variance Components:
+
+outer factor: study &#40;nlvls &#61; 26&#41;
+inner factor: comp  &#40;nlvls &#61; 14&#41;
+
+            estim    sqrt  fixed 
+tau^2      0.0564  0.2375     no 
+rho        0.5000            yes 
+
+Test for Residual Heterogeneity:
+QE&#40;df &#61; 18&#41; &#61; 96.9841, p-val &lt; .0001
+
+Test of Moderators &#40;coefficients 1:9&#41;:
+QM&#40;df &#61; 9&#41; &#61; 260.6368, p-val &lt; .0001
+
+Model Results:
+
+               estimate      se      zval    pval    ci.lb    ci.ub      
+acarbose        -0.8386  0.1963   -4.2721  &lt;.0001  -1.2233  -0.4538  *** 
+benfluorex      -0.7773  0.2295   -3.3873  0.0007  -1.2271  -0.3276  *** 
+metformin       -1.1374  0.1217   -9.3476  &lt;.0001  -1.3759  -0.8990  *** 
+miglitol        -0.9506  0.1896   -5.0142  &lt;.0001  -1.3222  -0.5790  *** 
+pioglitazone    -1.1299  0.1684   -6.7112  &lt;.0001  -1.4599  -0.7999  *** 
+rosiglitazone   -1.2344  0.0990  -12.4732  &lt;.0001  -1.4284  -1.0404  *** 
+sitagliptin     -0.5700  0.2703   -2.1089  0.0350  -1.0998  -0.0402    * 
+sulfonylurea    -0.4240  0.1860   -2.2795  0.0226  -0.7885  -0.0594    * 
+vildagliptin    -0.7000  0.2694   -2.5983  0.0094  -1.2280  -0.1720   ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# re_des
+
+Multivariate Meta-Analysis Model &#40;k &#61; 27; method: ML&#41;
+
+Variance Components:
+
+outer factor: study &#40;nlvls &#61; 26&#41;
+inner factor: comp  &#40;nlvls &#61; 14&#41;
+
+            estim    sqrt  fixed 
+tau^2      0.0381  0.1952     no 
+rho        0.5000            yes 
+
+Test for Residual Heterogeneity:
+QE&#40;df &#61; 11&#41; &#61; 74.4498, p-val &lt; .0001
+
+Test of Moderators &#40;coefficients 1:16&#41;:
+QM&#40;df &#61; 16&#41; &#61; 347.7659, p-val &lt; .0001
+
+Model Results:
+
+                    estimate      se      zval    pval    ci.lb    ci.ub      
+dparac-me-pl:ac-pl   -1.0000  0.5061   -1.9759  0.0482  -1.9919  -0.0081    * 
+dparac-me-pl:me-pl   -1.2000  0.4235   -2.8338  0.0046  -2.0300  -0.3700   ** 
+dparac-pl:ac-pl      -0.8000  0.2420   -3.3053  0.0009  -1.2744  -0.3256  *** 
+dparac-su:ac-su      -0.4000  0.2491   -1.6056  0.1084  -0.8883   0.0883      
+dparbe-pl:be-pl      -0.8041  0.2044   -3.9345  &lt;.0001  -1.2047  -0.4036  *** 
+dparme-pi:me-pi      -0.1600  0.2128   -0.7519  0.4521  -0.5771   0.2571      
+dparme-pl:me-pl      -1.2144  0.1534   -7.9143  &lt;.0001  -1.5151  -0.9136  *** 
+dparme-ro:me-ro       0.0718  0.2127    0.3375  0.7357  -0.3450   0.4886      
+dparme-su:me-su      -0.3700  0.2283   -1.6210  0.1050  -0.8174   0.0774      
+dparmi-pl:mi-pl      -0.9505  0.1722   -5.5206  &lt;.0001  -1.2879  -0.6130  *** 
+dparpi-pl:pi-pl      -1.3000  0.2328   -5.5852  &lt;.0001  -1.7562  -0.8438  *** 
+dparpi-ro:pi-ro       0.1000  0.2676    0.3737  0.7086  -0.4244   0.6244      
+dparro-pl:ro-pl      -1.1738  0.0980  -11.9767  &lt;.0001  -1.3658  -0.9817  *** 
+dparro-su:ro-su      -1.2000  0.2423   -4.9532  &lt;.0001  -1.6748  -0.7252  *** 
+dparsi-pl:si-pl      -0.5700  0.2340   -2.4359  0.0149  -1.0286  -0.1114    * 
+dparvi-pl:vi-pl      -0.7000  0.2330   -3.0044  0.0027  -1.1567  -0.2433   ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</code></pre>
+<h3>Figure</h3>
+<p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-network-senn2013/forest_Julia.png" alt="Each treatment against placebo, Julia" /></p>
+<p>The figure is drawn by the <code>forest</code> function from the nine coefficients and their standard errors, sorted from the largest to the smallest reduction.</p>
+<h2 id="how-to-read-this">How to read this</h2>
+<p>Coefficients are differences from placebo, and the difference between two drugs is the difference of their coefficients with its standard error from the full covariance matrix. Of the 45 comparisons, 10 have an interval that excludes zero and only 3 of those compare two active drugs. The intervals of the first few drugs overlap almost completely &#40;rosiglitazone against pioglitazone: -0.10, interval -0.53 to 0.32&#41;, so the order is not a firm ranking. The two contrasts of the multi-arm trial share the placebo arm, with covariance 0.1156.</p>
+<p>For Wolfgang Viechtbauer&#39;s own explanations, see the <a href="https://wviechtb.github.io/metafor/reference/index.html">R metafor function reference</a>.</p>
+<h2 id="not-yet-available">Not yet available</h2>
+<p>Nothing that this page needs is missing from the Julia version. Notes on R-only parts are on the <a href="../r-check/analyses/network-senn2013.html#not-yet-available">R check page</a>.</p>
+<h2 id="credit">Credit</h2>
+<p>Inspired by the worked analyses of the metafor project &#40;<a href="https://www.metafor-project.org/doku.php/analyses">https://www.metafor-project.org/doku.php/analyses</a>&#41; and the documentation of this data set &#40;<a href="https://wviechtb.github.io/metadat/reference/dat.senn2013.html">https://wviechtb.github.io/metadat/reference/dat.senn2013.html</a>&#41;; see the original for the R version. References: Senn, S., Gavini, F., Magrez, D., and Scheen, A. &#40;2013&#41;. Issues in performing a network meta-analysis. Statistical Methods in Medical Research, 22, 169-189. Higgins, J. P. T., Jackson, D., Barrett, J. K., Lu, G., Ades, A. E., and White, I. R. &#40;2012&#41;. Consistency and inconsistency in network meta-analysis: Concepts and models for multi-arm studies. Research Synthesis Methods, 3, 98-110.</p>
+<h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>
+  </main>
+  <nav class="docs-footer" aria-label="Previous and next page"><a class="docs-prev" href="../analyses/funnel-asymmetry-magnesium.html" rel="prev"><span class="docs-dir">&laquo; Previous</span><span class="docs-pn-title">Funnel asymmetry tests and their options: the magnesium trials</span></a><a class="docs-next" href="../analyses/matreg-craft2003.html" rel="next"><span class="docs-dir">Next &raquo;</span><span class="docs-pn-title">Regression from pooled correlation matrices</span></a></nav>
+  <footer class="site-footer"><p>Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Julia version). GPL-2.0-only.</p>
+<p>Metafor.jl (metafor for Julia), by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer, is translated from the R package <strong>metafor</strong> by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, pinned commit 0031b3e), licensed under GPL (>= 2). The code is derived from metafor, Copyright (C) Wolfgang Viechtbauer, and modified here (translated to Julia, 2026); see the provenance notes in the repository. Metafor.jl itself is licensed under <strong>GPL-2.0-only</strong>.</p><p class="docs-powered">Powered by a documentation generator written in Julia for this site and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></footer>
+</div>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var sb = doc.getElementById("docs-sidebar"), btn = doc.getElementById("docs-sidebar-button");
+  function closeSidebar() { sb.classList.remove("is-open"); doc.body.classList.remove("sidebar-open"); btn.setAttribute("aria-expanded", "false"); }
+  if (btn && sb) {
+    btn.addEventListener("click", function () {
+      var open = sb.classList.toggle("is-open"); doc.body.classList.toggle("sidebar-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
+    doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
+  }
+  // collapsible sections of the page tree
+  doc.querySelectorAll(".docs-chevron").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var li = b.closest("li"), open = li.classList.toggle("is-expanded");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  var act = sb && sb.querySelector("a[aria-current=page]");
+  if (act && act.scrollIntoView) { var sc = sb.querySelector(".docs-menu-scroll"); if (sc) sc.scrollTop = Math.max(0, act.offsetTop - sc.clientHeight / 3); }
+  // settings menu: theme choice
+  var gear = doc.getElementById("docs-settings-button"), panel = doc.getElementById("docs-settings");
+  if (gear && panel) {
+    gear.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden = !panel.hidden; gear.setAttribute("aria-expanded", panel.hidden ? "false" : "true"); });
+    doc.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); } });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); gear.focus(); } });
+  }
+  var sel = doc.getElementById("docs-theme-select");
+  if (sel) {
+    var cur = root.getAttribute("data-theme"); sel.value = cur === "light" || cur === "dark" ? cur : "auto";
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      if (v === "auto") { root.removeAttribute("data-theme"); try { localStorage.removeItem("mf-theme"); } catch (e) {} }
+      else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
+    });
+  }
+  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
+  if (q && res && menu) {
+    var base = q.getAttribute("data-root") || "";
+    function run() {
+      var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
+      if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
+      var words = s.split(/\s+/), hits = [];
+      for (var i = 0; i < pages.length; i++) {
+        var t = pages[i][1].toLowerCase(), ok = true;
+        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
+        if (ok) hits.push(pages[i]);
+      }
+      hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
+      res.textContent = "";
+      var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      var ul = doc.createElement("ul");
+      hits.slice(0, 60).forEach(function (p) {
+        var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
+        a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
+        a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);
+      });
+      res.appendChild(cnt); res.appendChild(ul); res.hidden = false; menu.hidden = true;
+    }
+    q.addEventListener("input", run);
+    q.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return; e.preventDefault();
+      var first = res.querySelector("a"); if (first) window.location.href = first.getAttribute("href");
+    });
+  }
+  // syntax colouring
+  var KW = {
+    julia: "function end if elseif else for while in return let do begin true false nothing missing const struct mutable module using import export try catch finally break continue where isa abstract type macro quote local global",
+    r: "function if else for while in return TRUE FALSE NULL NA Inf NaN library require repeat break next",
+    python: "def return if elif else for while in import from as True False None and or not with try except finally lambda class pass"
+  };
+  function langOf(pre) {
+    var c = pre.querySelector("code"), cls = (c ? c.className : "") + " " + pre.className;
+    if (/\bshell\b|language-(sh|bash)/.test(cls)) return null;
+    if (/language-julia/.test(cls)) return "julia";
+    if (/language-r\b|\br-code\b|\br-example\b/.test(cls)) return "r";
+    if (/language-python/.test(cls)) return "python";
+    if (pre.closest(".pane-jl")) return "julia";
+    if (pre.closest(".pane-r") || pre.closest("details.r-example")) return "r";
+    if (pre.closest(".pane-py")) return "python";
+    if (/\bsig\b/.test(pre.className) || pre.id === "julia-example" || pre.id === "julia-example-not-run") return "julia";
+    if (/\bcode\b/.test(pre.className)) return "julia";
+    return null;
+  }
+  function colour(text, lang) {
+    var kw = {}; KW[lang].split(" ").forEach(function (w) { kw[w] = 1; });
+    var out = "", i = 0, n = text.length, prev = "";
+    function span(c, s) { return '<span class="hl-' + c + '">' + esc2(s) + "</span>"; }
+    function esc2(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    while (i < n) {
+      var ch = text[i], rest = text.slice(i), m;
+      if ((i === 0 || text[i - 1] === "\n") && (m = /^(julia>|>>>|> )/.exec(rest)) && (lang === "julia" ? m[1] === "julia>" : m[1] !== "julia>")) { out += span("prompt", m[1]); i += m[1].length; prev = " "; continue; }
+      if (ch === "#") { var e = text.indexOf("\n", i); if (e === -1) e = n; out += span("comment", text.slice(i, e)); i = e; continue; }
+      if (ch === '"' || (ch === "'" && lang !== "julia")) {
+        var q3 = rest.slice(0, 3) === '\x22\x22\x22' ? '\x22\x22\x22' : ch, j = i + q3.length;
+        while (j < n && text.slice(j, j + q3.length) !== q3) { if (text[j] === "\x5c") j++; j++; }
+        j = Math.min(n, j + q3.length); out += span("string", text.slice(i, j)); i = j; prev = '"'; continue;
+      }
+      if (lang === "julia" && ch === "'" && (m = /^'(\\.|[^'\\\n])'/.exec(rest)) && !/[\w)\]]/.test(prev)) { out += span("string", m[0]); i += m[0].length; prev = "'"; continue; }
+      if (lang === "julia" && ch === ":" && /[\s(,=\[{]/.test(prev || " ") && (m = /^:[A-Za-z_][A-Za-z0-9_!]*/.exec(rest))) { out += span("symbol", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (lang === "julia" && ch === "@" && (m = /^@[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) { out += span("macro", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (/[0-9]/.test(ch) && !/[A-Za-z_0-9.]/.test(prev) && (m = /^(0x[0-9a-fA-F]+|[0-9][0-9_]*(\.[0-9]+)?([eE][-+]?[0-9]+)?)/.exec(rest))) { out += span("number", m[0]); i += m[0].length; prev = "0"; continue; }
+      if (/[A-Za-z_]/.test(ch) && (m = /^[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) {
+        if (kw[m[0]]) out += span("keyword", m[0]);
+        else if (text[i + m[0].length] === "(") out += span("call", m[0]);
+        else out += esc2(m[0]);
+        i += m[0].length; prev = "a"; continue;
+      }
+      out += esc2(ch); if (!/\s/.test(ch)) prev = ch; else prev = " "; i++;
+    }
+    return out;
+  }
+  doc.querySelectorAll("main pre").forEach(function (pre) {
+    var lang = langOf(pre); if (!lang) return;
+    var target = pre.querySelector("code") || pre;
+    if (target.children.length) return;
+    target.innerHTML = colour(target.textContent, lang);
+    pre.classList.add("hl", "hl-" + lang);
+  });
+})();
+</script>
+</body>
+</html>

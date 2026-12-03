@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>confint_selmodel · Metafor.jl</title>
+<script>
+(function () {
+  try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false})"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
+<link rel="stylesheet" type="text/css" href="../assets/documenter-like.css" />
+<script defer src="../assets/search-index.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="docs-backdrop" aria-hidden="true"></div>
+<aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
+  <div class="docs-sidebar-head">
+    <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
+    <p class="docs-version">early preview &middot; not registered</p>
+    <form class="docs-search" role="search" onsubmit="return false">
+      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+    </form>
+  </div>
+  <div class="docs-search-results" id="docs-search-results" hidden></div>
+  <div class="docs-menu-scroll">
+    <ul class="docs-menu docs-menu-home"><li><div class="docs-tocrow"><a class="tocitem" href="../index.html">Home</a></div></li></ul>
+    <nav class="nav" aria-label="Main">
+  <ul class="docs-menu">
+    <li><div class="docs-tocrow"><a class="tocitem" href="../getting-started.html">Getting started</a></div></li>
+        <li class="is-open has-children is-expanded"><div class="docs-tocrow"><a class="tocitem" href="../reference/index.html">Reference</a><button class="docs-chevron" type="button" aria-expanded="true" aria-label="Show or hide the pages under Reference"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../reference/index.html#effect-sizes-outcome-measures-data-prep"><span class="docs-label">Effect Sizes / Outcome Measures / Data Prep</span></a></li><li><a href="../reference/index.html#model-fitting"><span class="docs-label">Model Fitting</span></a></li><li><a href="../reference/index.html#plots-figures"><span class="docs-label">Plots / Figures</span></a></li><li><a href="../reference/index.html#publication-bias"><span class="docs-label">Publication Bias</span></a></li><li><a href="../reference/index.html#inference-methods"><span class="docs-label">Inference Methods</span></a></li><li><a href="../reference/index.html#model-diagnostics"><span class="docs-label">Model Diagnostics</span></a></li><li><a href="../reference/index.html#print-methods"><span class="docs-label">Print Methods</span></a></li><li><a href="../reference/index.html#extractor-functions"><span class="docs-label">Extractor Functions</span></a></li><li><a href="../reference/index.html#convenience-functions"><span class="docs-label">Convenience Functions</span></a></li><li><a href="../reference/index.html#other-methods"><span class="docs-label">Other Methods</span></a></li><li><a href="../reference/index.html#julia-side-types-and-helpers"><span class="docs-label">Julia-side types and helpers</span></a></li><li><a href="../reference/index.html#data-types"><span class="docs-label">Data types</span></a></li><li><a href="../reference/index.html#r-help-topics"><span class="docs-label">R help topics</span></a></li><li class="is-active is-extra"><a href="confint_selmodel.html" aria-current="page"><span class="docs-label">confint_selmodel</span></a><ul class="docs-pagetoc"><li><a href="#description"><span class="docs-label">Description</span></a></li><li><a href="#usage"><span class="docs-label">Usage</span></a></li><li><a href="#arguments"><span class="docs-label">Arguments</span></a></li><li><a href="#details"><span class="docs-label">Details</span></a></li><li><a href="#value"><span class="docs-label">Value</span></a></li><li><a href="#note"><span class="docs-label">Note</span></a></li><li><a href="#author"><span class="docs-label">Author</span></a></li><li><a href="#references"><span class="docs-label">References</span></a></li><li><a href="#see-also"><span class="docs-label">See also</span></a></li><li><a href="#examples"><span class="docs-label">Examples</span></a></li><li><a href="#notes-for-julia-users"><span class="docs-label">Notes for Julia users</span></a></li></ul></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../analyses/index.html">Analysis examples</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Analysis examples"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../analyses/p1-bcg-metaregression.html"><span class="docs-label">BCG vaccine trials: a random-effects model and meta-regression on latitude and year</span></a></li><li><a href="../analyses/p2-ee-vs-re-smd.html"><span class="docs-label">Equal-effects or random-effects? Standardised mean differences in nine trials</span></a></li><li><a href="../analyses/p3-tau2-estimators.html"><span class="docs-label">Seven ways to estimate between-trial variance, with confidence intervals for tau^2</span></a></li><li><a href="../analyses/p4-knha-prediction.html"><span class="docs-label">Knapp-Hartung adjustment and prediction intervals</span></a></li><li><a href="../analyses/binary.html"><span class="docs-label">Binary data: Mantel-Haenszel and Peto against inverse variance</span></a></li><li><a href="../analyses/multilevel.html"><span class="docs-label">Multilevel model: schools nested in districts</span></a></li><li><a href="../analyses/multilevel-vcalc.html"><span class="docs-label">Multilevel meta-analysis with a known sampling covariance matrix</span></a></li><li><a href="../analyses/multivariate.html"><span class="docs-label">Multivariate model with a given sampling covariance matrix</span></a></li><li><a href="../analyses/heterogeneity.html"><span class="docs-label">Heterogeneity: Q, tau^2, I^2, H^2, confidence intervals and prediction intervals</span></a></li><li><a href="../analyses/pubbias.html"><span class="docs-label">Is the pooled effect inflated by publication bias?</span></a></li><li><a href="../analyses/influence.html"><span class="docs-label">Outliers and influential studies: residuals, leave-one-out, Cook's distance and DFBETAS</span></a></li><li><a href="../analyses/yusuf1985.html"><span class="docs-label">Peto's method for sparse trials: beta blockers after a heart attack</span></a></li><li><a href="../analyses/raudenbush1985.html"><span class="docs-label">Teacher expectancy: random effects, a moderator, predictions and BLUPs</span></a></li><li><a href="../analyses/raudenbush2009.html"><span class="docs-label">Estimators of between-study variance, Knapp-Hartung and robust inference</span></a></li><li><a href="../analyses/miller1978.html"><span class="docs-label">Pooling proportions with the Freeman-Tukey double arcsine transformation</span></a></li><li><a href="../analyses/morris2008.html"><span class="docs-label">Standardized mean change in pre-post studies</span></a></li><li><a href="../analyses/normand1999.html"><span class="docs-label">Equal-effects, DerSimonian-Laird and REML models compared on two small data sets</span></a></li><li><a href="../analyses/berkey1995.html"><span class="docs-label">Random-effects meta-regression of the BCG vaccine trials</span></a></li><li><a href="../analyses/dersimonian2007.html"><span class="docs-label">Comparing estimators of the between-study variance</span></a></li><li><a href="../analyses/gleser2009.html"><span class="docs-label">Several treatments against one control: correlated effects and a block-diagonal covariance matrix</span></a></li><li><a href="../analyses/rothman2008.html"><span class="docs-label">Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</span></a></li><li><a href="../analyses/viechtbauer2005.html"><span class="docs-label">Eight estimators of the between-study variance in the random-effects model</span></a></li><li><a href="../analyses/viechtbauer2007a.html"><span class="docs-label">Confidence intervals for the between-study variance</span></a></li><li><a href="../analyses/viechtbauer2007b.html"><span class="docs-label">Random-effects models and moderators: St. John's wort for depression</span></a></li><li><a href="../analyses/stijnen2010.html"><span class="docs-label">Sparse event data: exact likelihoods in place of the normal approximation</span></a></li><li><a href="../analyses/vanhouwelingen1993.html"><span class="docs-label">Odds ratios from 2x2 tables: the exact conditional likelihood</span></a></li><li><a href="../analyses/vanhouwelingen2002.html"><span class="docs-label">From one effect size per trial to a bivariate model of the two arms</span></a></li><li><a href="../analyses/henmi2010.html"><span class="docs-label">Henmi and Copas (2010): a confidence interval that allows for the estimated weights</span></a></li><li><a href="../analyses/konstantopoulos2011.html"><span class="docs-label">Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</span></a></li><li><a href="../analyses/lipsey2001.html"><span class="docs-label">Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</span></a></li><li><a href="../analyses/cumulative-lau1992.html"><span class="docs-label">Cumulative meta-analysis over time</span></a></li><li><a href="../analyses/cluster-robust.html"><span class="docs-label">Cluster-robust inference for dependent effect sizes</span></a></li><li><a href="../analyses/funnel-asymmetry-magnesium.html"><span class="docs-label">Funnel asymmetry tests and their options: the magnesium trials</span></a></li><li><a href="../analyses/network-senn2013.html"><span class="docs-label">Network meta-analysis from contrasts: glucose-lowering drugs</span></a></li><li><a href="../analyses/matreg-craft2003.html"><span class="docs-label">Regression from pooled correlation matrices</span></a></li><li><a href="../analyses/proportions-glmm.html"><span class="docs-label">Pooling single proportions: transformations against a binomial model</span></a></li><li><a href="../analyses/network-hasselblad1998.html"><span class="docs-label">Network meta-analysis from arm-level counts: smoking cessation</span></a></li><li><a href="../analyses/kalaian1996.html"><span class="docs-label">Two outcomes per study with missing outcomes: coaching for the SAT</span></a></li><li><a href="../analyses/ishak2007.html"><span class="docs-label">Repeated measurements over time: autoregressive structures</span></a></li><li><a href="../analyses/phylogenetic-lim2014.html"><span class="docs-label">Phylogenetic meta-analysis: a known correlation matrix among species</span></a></li><li><a href="../analyses/spatial-maire2019.html"><span class="docs-label">Spatially correlated effects: distance-based structures</span></a></li><li><a href="../analyses/rare-events-nissen2007.html"><span class="docs-label">Rare events: Mantel-Haenszel, Peto and exact models compared</span></a></li><li><a href="../analyses/crede2010.html"><span class="docs-label">Crede et al. (2010): class attendance and grades</span></a></li><li><a href="../analyses/selection-models.html"><span class="docs-label">Selection models: step functions and smooth weight functions</span></a></li><li><a href="../analyses/location-scale.html"><span class="docs-label">Location-scale models: predictors of heterogeneity</span></a></li></ul></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../plots.html">Plots</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Plots"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../plots/forest.html"><span class="docs-label">Forest plot</span></a></li><li><a href="../plots/funnel.html"><span class="docs-label">Funnel plot</span></a></li><li><a href="../plots/radial.html"><span class="docs-label">Radial (Galbraith) plot</span></a></li><li><a href="../plots/labbe.html"><span class="docs-label">L'Abbe plot</span></a></li><li><a href="../plots/baujat.html"><span class="docs-label">Baujat plot</span></a></li><li><a href="../plots/qqnorm.html"><span class="docs-label">Normal quantile-quantile plot</span></a></li><li><a href="../plots/regplot.html"><span class="docs-label">Meta-regression plot</span></a></li><li><a href="../plots/cumul.html"><span class="docs-label">Cumulative meta-analysis plots</span></a></li><li><a href="../plots/influence.html"><span class="docs-label">Influence diagnostics plot</span></a></li><li><a href="../plots/profile.html"><span class="docs-label">Profile likelihood plot</span></a></li><li><a href="../plots/gosh.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/plotrma.html"><span class="docs-label">Default plot of a fitted model</span></a></li><li><a href="../plots/forest-het.html"><span class="docs-label">Forest plot with counts and heterogeneity</span></a></li><li><a href="../plots/forest-subgroups.html"><span class="docs-label">Forest plot by subgroup</span></a></li><li><a href="../plots/forest-multici.html"><span class="docs-label">Forest plot with two interval levels</span></a></li><li><a href="../plots/forest-textpos.html"><span class="docs-label">Forest plot with a moved text column</span></a></li><li><a href="../plots/forest-superscript.html"><span class="docs-label">Forest plot with superscript labels</span></a></li><li><a href="../plots/forest-grouped.html"><span class="docs-label">Forest plot of many estimates per study</span></a></li><li><a href="../plots/orchard.html"><span class="docs-label">Orchard-style forest plot</span></a></li><li><a href="../plots/caterpillar.html"><span class="docs-label">Caterpillar plot</span></a></li><li><a href="../plots/exact-ci.html"><span class="docs-label">Wald and exact confidence intervals</span></a></li><li><a href="../plots/aggregated.html"><span class="docs-label">Forest plot of aggregated estimates</span></a></li><li><a href="../plots/missing.html"><span class="docs-label">Forest plot that keeps missing data</span></a></li><li><a href="../plots/labbe-plot.html"><span class="docs-label">The L'Abbe plot for binary outcomes</span></a></li><li><a href="../plots/forest-plot-revman.html"><span class="docs-label">Forest plot in a RevMan-like layout</span></a></li><li><a href="../plots/funnel-plot-with-limit-estimate.html"><span class="docs-label">Funnel plot with a limit estimate</span></a></li><li><a href="../plots/contour-enhanced-funnel-plot-2.html"><span class="docs-label">Contour-enhanced funnel plot with precision on the vertical axis</span></a></li><li><a href="../plots/forest-plot-bmj.html"><span class="docs-label">Forest plot in the style of a journal figure</span></a></li><li><a href="../plots/forest-plot-orchard-style.html"><span class="docs-label">Forest plot in orchard style</span></a></li><li><a href="../plots/gosh-plot.html"><span class="docs-label">GOSH plot</span></a></li><li><a href="../plots/permutation-distribution.html"><span class="docs-label">Plot of a permutation distribution</span></a></li><li><a href="../plots/profile-likelihood-multilevel.html"><span class="docs-label">Profile likelihood plots for multilevel models</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../function-map.html">Function map</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../tips.html">Tips</a></div></li>
+        <li class="has-children"><div class="docs-tocrow"><a class="tocitem" href="../notes/index.html">Tips and notes</a><button class="docs-chevron" type="button" aria-expanded="false" aria-label="Show or hide the pages under Tips and notes"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="docs-children"><li><a href="../notes/assembling-data-or.html"><span class="docs-label">Assembling data for a meta-analysis of odds ratios</span></a></li><li><a href="../notes/assembling-data-smd.html"><span class="docs-label">Assembling data for a meta-analysis of standardized mean differences</span></a></li><li><a href="../notes/input-to-rma-function.html"><span class="docs-label">Giving effect sizes to rma(): variances or standard errors</span></a></li><li><a href="../notes/regression-with-rma.html"><span class="docs-label">Linear regression and the mixed-effects meta-regression model</span></a></li><li><a href="../notes/rma-uni-vs-rma-mv.html"><span class="docs-label">A comparison of rma() and rma.mv()</span></a></li><li><a href="../notes/rma-vs-lm-lme-lmer.html"><span class="docs-label">A comparison of rma() with lm(), lme() and lmer()</span></a></li><li><a href="../notes/two-stage-analysis.html"><span class="docs-label">Two-stage analysis versus linear mixed-effects models</span></a></li><li><a href="../notes/comp-mh-different-software.html"><span class="docs-label">Comparing the Mantel-Haenszel method across programs</span></a></li><li><a href="../notes/random-effects-mh-method.html"><span class="docs-label">The random-effects Mantel-Haenszel method</span></a></li><li><a href="../notes/hunter-schmidt-method.html"><span class="docs-label">Hunter and Schmidt estimator for correlations</span></a></li><li><a href="../notes/clogit-paired-binary-data.html"><span class="docs-label">Matched-pair binary data: conditional logistic regression in a meta-analysis</span></a></li><li><a href="../notes/models-with-or-without-intercept.html"><span class="docs-label">Meta-regression models with or without an intercept</span></a></li><li><a href="../notes/meta-regression-with-log-rr.html"><span class="docs-label">Reading meta-regression coefficients when the outcome is a log risk ratio</span></a></li><li><a href="../notes/testing-factors-lincoms.html"><span class="docs-label">Testing factors and linear combinations of coefficients</span></a></li><li><a href="../notes/multiple-factors-interactions.html"><span class="docs-label">Models with multiple factors and their interactions</span></a></li><li><a href="../notes/computing-adjusted-effects.html"><span class="docs-label">Computing adjusted effects from a meta-regression</span></a></li><li><a href="../notes/diff-omnibus-vs-individual-tests.html"><span class="docs-label">Why the omnibus test and the tests of single coefficients can disagree</span></a></li><li><a href="../notes/increasing-tau2-when-adding-moderators.html"><span class="docs-label">When tau^2 goes up after adding a moderator</span></a></li><li><a href="../notes/ci-for-r2.html"><span class="docs-label">Confidence intervals for R2 in a meta-regression</span></a></li><li><a href="../notes/comp-two-independent-estimates.html"><span class="docs-label">Comparing estimates of independent meta-analyses</span></a></li><li><a href="../notes/different-tau2-across-subgroups.html"><span class="docs-label">Letting tau^2 differ across subgroups</span></a></li><li><a href="../notes/non-linear-meta-regression.html"><span class="docs-label">Curved relationships in meta-regression</span></a></li><li><a href="../notes/bootstrapping-with-ma.html"><span class="docs-label">Bootstrapping with meta-analytic models</span></a></li><li><a href="../notes/model-selection-with-glmulti-and-mumin.html"><span class="docs-label">Model selection and multimodel inference for a meta-regression</span></a></li><li><a href="../notes/multiple-imputation-with-mice-and-metafor.html"><span class="docs-label">Multiple imputation for missing moderators</span></a></li><li><a href="../notes/i2-multilevel-multivariate.html"><span class="docs-label">I^2 for multilevel and multivariate models</span></a></li><li><a href="../notes/weights-in-rma-mv-models.html"><span class="docs-label">Weights in models fitted with rma.mv()</span></a></li><li><a href="../notes/speeding-up-model-fitting.html"><span class="docs-label">Speeding up model fitting</span></a></li><li><a href="../notes/convergence-problems-rma.html"><span class="docs-label">Convergence problems with the rma() function</span></a></li><li><a href="../notes/convergence-problems-rma-mv.html"><span class="docs-label">Convergence problems with rma.mv()</span></a></li><li><a href="../notes/model-selection-with-glmulti.html"><span class="docs-label">Model selection with an all-subsets search (replaces the glmulti page)</span></a></li><li><a href="../notes/rma-vs-lm-and-lme.html"><span class="docs-label">A comparison of rma() with lm() and lme() (superseded)</span></a></li><li><a href="../notes/deltamethod.html"><span class="docs-label">Standard errors of transformed estimates: the delta method</span></a></li><li><a href="../notes/blup-ranef-multilevel.html"><span class="docs-label">Study-level predictions from multilevel models: ranef(), blup() and predict()</span></a></li><li><a href="../notes/effect-size-conversion.html"><span class="docs-label">Recovering effect sizes from incomplete reports</span></a></li></ul></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../recipes.html">Recipes</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../datasets.html">Datasets</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../help.html">Help</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../faq.html">FAQ</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../features.html">Features</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../compared-with-r.html">Compared with R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../match-r.html">How closely we match R</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../three-way.html">R, Python and Julia compared</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../verification.html">Verification</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../limitations.html">Limitations</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../news.html">News</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../updates.html">Updates</a></div></li>
+        <li><div class="docs-tocrow"><a class="tocitem" href="../credits-and-links.html">Credits and links</a></div></li>
+  </ul>
+</nav>
+  </div>
+</aside>
+<div class="docs-main">
+  <header class="docs-navbar">
+    <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../reference/index.html">Reference</a></li><li><a href="confint_selmodel.html" aria-current="page">confint_selmodel</a></li></ol></nav>
+    <div class="docs-right">
+      <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
+      <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
+        <p class="docs-settings-title">Settings</p>
+        <label for="docs-theme-select">Theme</label>
+        <select id="docs-theme-select">
+          <option value="auto">Automatic (follow the system)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <p class="docs-settings-note">Generated on 2026-12-02 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="content">
+<p class="notice">Preview built 2026-12-02, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Reference</a> / Function</p>
+<h1><code>confint_selmodel</code></h1>
+<p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/confint.rma.html">confint.rma on the metafor reference site</a>.</p>
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.confint_selmodel" href="#Metafor.confint_selmodel"><code>Metafor.confint_selmodel</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 88 to 255</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">confint_selmodel(f::RmaUniSelmodel; parm=nothing, level=nothing,
+    fixed=false, tau2=nothing, delta=nothing, digits=nothing,
+    transf=nothing, targs=nothing, verbose=false, control=nothing,
+    xlim=nothing, extint=false)</pre><p class="lead docstring-summary">Confidence Intervals for 'rma' Objects</p></div></article>
+<h2 id="description">Description</h2><p>Functions that calculate confidence intervals for the coefficients, the variance components, and other parameters of meta-analytic models.</p>
+<h2 id="usage">Usage</h2><p class="small">The Julia signature is at the top of this page. R's own usage is on <a id="r-usage" href="https://wviechtb.github.io/metafor/reference/confint.rma.html#ref-usage">R's reference page</a>.</p>
+<h2 id="arguments">Arguments</h2><table class="ref args" id="arguments-table"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th><th>Description</th></tr></thead><tbody><tr><td class="argname"><code>f</code></td><td class="rname"><code>object</code></td><td class="default">(required)</td><td>a fitted model: an RmaUni, RmaMh, RmaPeto or RmaLs object for confint, an RmaMv object for confint_rma_mv, or an RmaUniSelmodel object for confint_selmodel. The method is not (yet) implemented for RmaGlmm objects (an error is thrown).</td></tr><tr><td class="argname"><code>parm</code></td><td class="rname"><code>parm</code></td><td class="default"><code>nothing</code></td><td>this argument is here for compatibility with the generic confint function, but is (currently) ignored (a warning is issued when it is set).</td></tr><tr><td class="argname"><code>fixed</code></td><td class="rname"><code>fixed</code></td><td class="default"><code>false</code></td><td>logical to specify whether confidence intervals for the model coefficients should be returned.</td></tr><tr><td class="argname"><code>random</code> <span class="small">(argument of <a href="confint.html"><code>confint</code></a>)</span></td><td class="rname"><code>random</code></td><td class="default"><code>true</code></td><td>logical to specify whether a confidence interval for the amount of (residual) heterogeneity should be returned (rma_uni fits).<br><span class="small">In Julia this argument belongs to <a href="confint.html"><code>confint</code></a>, not to <a href="confint_selmodel.html"><code>confint_selmodel</code></a>.</span></td></tr><tr><td class="argname"><code>type</code> <span class="small">(argument of <a href="confint.html"><code>confint</code></a>)</span></td><td class="rname"><code>type</code></td><td class="default"><code>nothing</code></td><td>optional character string to specify the method for computing the confidence interval for the amount of (residual) heterogeneity (either &quot;QP&quot;, &quot;GENQ&quot;, &quot;PL&quot;, or &quot;HT&quot;; lower case also works). The values &quot;wald&quot;, &quot;wald.log&quot; and &quot;wald.sqrt&quot; are also accepted.<br><span class="small">In Julia this argument belongs to <a href="confint.html"><code>confint</code></a>, not to <a href="confint_selmodel.html"><code>confint_selmodel</code></a>.</span></td></tr><tr><td class="argname"><code>sigma2</code> <span class="small">(argument of <a href="confint.html"><code>confint</code></a>, <a href="confint_rma_mv.html"><code>confint_rma_mv</code></a>)</span></td><td class="rname"><code>sigma2</code></td><td class="default"><code>nothing</code></td><td>integer to specify for which $\sigma^2$ parameter a confidence interval should be obtained (confint_rma_mv).<br><span class="small">In Julia this argument belongs to <a href="confint.html"><code>confint</code></a>, <a href="confint_rma_mv.html"><code>confint_rma_mv</code></a>, not to <a href="confint_selmodel.html"><code>confint_selmodel</code></a>.</span></td></tr><tr><td class="argname"><code>tau2</code></td><td class="rname"><code>tau2</code></td><td class="default"><code>nothing</code></td><td>integer to specify for which $\tau^2$ parameter a confidence interval should be obtained (confint_rma_mv); for confint_selmodel, true requests the interval for $\tau^2$ only.</td></tr><tr><td class="argname"><code>rho</code> <span class="small">(argument of <a href="confint.html"><code>confint</code></a>, <a href="confint_rma_mv.html"><code>confint_rma_mv</code></a>)</span></td><td class="rname"><code>rho</code></td><td class="default"><code>nothing</code></td><td>integer to specify for which $\rho$ parameter the confidence interval should be obtained (confint_rma_mv).<br><span class="small">In Julia this argument belongs to <a href="confint.html"><code>confint</code></a>, <a href="confint_rma_mv.html"><code>confint_rma_mv</code></a>, not to <a href="confint_selmodel.html"><code>confint_selmodel</code></a>.</span></td></tr><tr><td class="argname"><code>gamma2</code> <span class="small">(argument of <a href="confint.html"><code>confint</code></a>, <a href="confint_rma_mv.html"><code>confint_rma_mv</code></a>)</span></td><td class="rname"><code>gamma2</code></td><td class="default"><code>nothing</code></td><td>integer to specify for which $\gamma^2$ parameter a confidence interval should be obtained (confint_rma_mv).<br><span class="small">In Julia this argument belongs to <a href="confint.html"><code>confint</code></a>, <a href="confint_rma_mv.html"><code>confint_rma_mv</code></a>, not to <a href="confint_selmodel.html"><code>confint_selmodel</code></a>.</span></td></tr><tr><td class="argname"><code>phi</code> <span class="small">(argument of <a href="confint.html"><code>confint</code></a>, <a href="confint_rma_mv.html"><code>confint_rma_mv</code></a>)</span></td><td class="rname"><code>phi</code></td><td class="default"><code>nothing</code></td><td>integer to specify for which $\phi$ parameter a confidence interval should be obtained (confint_rma_mv).<br><span class="small">In Julia this argument belongs to <a href="confint.html"><code>confint</code></a>, <a href="confint_rma_mv.html"><code>confint_rma_mv</code></a>, not to <a href="confint_selmodel.html"><code>confint_selmodel</code></a>.</span></td></tr><tr><td class="argname"><code>delta</code></td><td class="rname"><code>delta</code></td><td class="default"><code>nothing</code></td><td>integer to specify for which $\delta$ parameter a confidence interval should be obtained (confint_selmodel).</td></tr><tr><td class="argname"><code>alpha</code> <span class="small">(argument of <a href="confint.html"><code>confint</code></a>)</span></td><td class="rname"><code>alpha</code></td><td class="default"><code>nothing</code></td><td>integer to specify for which $\alpha$ parameter a confidence interval should be obtained (location-scale fits, through confint).<br><span class="small">In Julia this argument belongs to <a href="confint.html"><code>confint</code></a>, not to <a href="confint_selmodel.html"><code>confint_selmodel</code></a>.</span></td></tr><tr><td class="argname"><code>level</code></td><td class="rname"><code>level</code></td><td class="default"><code>nothing</code></td><td>numeric value between 0 and 100 to specify the confidence interval level. If unspecified, the default is to take the value from the object.</td></tr><tr><td class="argname"><code>digits</code></td><td class="rname"><code>digits</code></td><td class="default"><code>nothing</code></td><td>optional integer to specify the number of decimal places to which the results should be rounded. If unspecified, the default is to take the value from the object.</td></tr><tr><td class="argname"><code>transf</code></td><td class="rname"><code>transf</code></td><td class="default"><code>nothing</code></td><td>optional argument to specify a function to transform the model coefficients and interval bounds (e.g., transf=exp). If unspecified, no transformation is used.</td></tr><tr><td class="argname"><code>targs</code></td><td class="rname"><code>targs</code></td><td class="default"><code>nothing</code></td><td>optional arguments needed by the function specified under transf.</td></tr><tr><td class="argname"><code>verbose</code></td><td class="rname"><code>verbose</code></td><td class="default"><code>false</code></td><td>logical to specify whether output should be generated on the progress of the iterative algorithms used to obtain the confidence intervals. See Details.</td></tr><tr><td class="argname"><code>control</code></td><td class="rname"><code>control</code></td><td class="default"><code>nothing</code></td><td>control values for the iterative algorithms (a NamedTuple or Dict). If unspecified, default values are used. See Note.</td></tr><tr><td class="argname"><em>(no Julia argument)</em></td><td class="rname"><code>...</code></td><td class="default"><em>(not applicable)</em></td><td>other arguments passed on for location-scale fits.<br><span class="small">In Julia: The Julia function takes no further keyword arguments.</span></td></tr><tr><td class="argname"><code>xlim</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>nothing</code></td><td>optional two-element vector with the interval to be searched for the confidence interval bounds (for $\tau^2$ in rma_uni fits, or for the profiled component).<br><span class="small">In Julia: Julia only; R accepts it through '...'.</span></td></tr><tr><td class="argname"><code>extint</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>false</code></td><td>for confint_rma_mv and confint_selmodel: whether the search interval may be extended automatically when a bound is not found.<br><span class="small">In Julia: Julia only; R accepts it through '...'.</span></td></tr></tbody></table>
+<h2 id="details">Details</h2><p>Setting fixed=true returns confidence intervals for the coefficients of the model. They are simply the usual Wald-type intervals, which the printed fitted object also displays.</p>
+<p>For models fitted with rma_uni, setting random=true (the default) yields an interval for the (residual) heterogeneity, i.e., $\tau^2$. It is found iteratively, either by the Q-profile method or by the generalized Q-statistic method (Hartung and Knapp, 2005; Viechtbauer, 2007; Jackson, 2013; Jackson et al., 2014). The generalized Q-statistic method is used automatically for models fitted with method=&quot;GENQ&quot; or method=&quot;GENQM&quot;, and the Q-profile method in all other cases. Both give an exact confidence interval for $\tau^2$ in random- and mixed-effects models. For easier interpretation, the square roots of the interval bounds are returned as well. Confidence intervals for $I^2$ and $H^2$ are provided too (Higgins &amp; Thompson, 2002). $I^2$ and $H^2$ are monotonic transformations of $\tau^2$, so their confidence intervals are exact as well. Setting type=&quot;PL&quot; gives a profile likelihood confidence interval for $\tau^2$ (with corresponding CIs for $I^2$ and $H^2$). It fits better with ML/REML estimation, but it is not exact (see Note). For models without moderators (i.e., random-effects models), type=&quot;HT&quot; is also possible. It applies the 'test-based method' (method III in Higgins &amp; Thompson, 2002) to build confidence intervals for $\tau^2$, $I^2$, and $H^2$ (see also Borenstein et al., 2009, chapter 16). This method, however, tends to give confidence intervals that are too narrow when the amount of heterogeneity is large.</p>
+<p>For rma_mv models (use confint_rma_mv), the default is to compute confidence intervals for every variance and correlation component of the model. To restrict this to one variance/correlation parameter, use one of the sigma2, tau2, rho, gamma2, or phi arguments, of which only one can be used at a time. The parameter is selected by a single integer giving its number. Profile likelihood confidence intervals are provided for these parameters. Inspecting the corresponding profile likelihood plots (via the profile function) is a good idea, to make sure the bounds make sense.</p>
+<p>For selection models from the selmodel function (use confint_selmodel), the default is confidence intervals for $\tau^2$ (in models where it is an estimated parameter) and for all selection model parameters. To get an interval only for $\tau^2$, set tau2=true. For a single selection model parameter, the delta argument takes its number. Profile likelihood confidence intervals are provided for these parameters. It is a good idea to look at the profile likelihood plots that go with them (see the profile function), so as to be sure that the bounds are sensible.</p>
+<p>For location-scale models fitted with rma_uni, the default is confidence intervals for all scale parameters. To obtain an interval for just one scale parameter, give its number via the alpha argument. These parameters get profile likelihood confidence intervals. It is a good idea to look at the profile likelihood plots that go with them (see the profile function), so as to confirm that the bounds are sensible.</p>
+<p><span class="jl-note">These parameters' confidence intervals are found iteratively, with a root-finding algorithm (a translation of R's uniroot function).</span> The desired accuracy (tol) defaults to the machine epsilon raised to the power 0.25, and the maximum number of iterations (maxiter) defaults to 1000. Both can be changed via control=(tol=value, maxiter=value), though the defaults should suffice for most purposes. With verbose=true, the progress of the iterative algorithms is printed. This helps most when model fitting is slow, since finding the interval bounds can then take a considerable amount of time too.</p>
+<p>The root-finding algorithm also needs end points for the interval that is searched for the bounds of the confidence interval. The function chooses sensible defaults for these end points. Sometimes it can only establish that a bound lies below/above a certain limit, and the output then marks this with &lt; or &gt; signs. It may also happen that the model cannot be fitted or does not converge, especially at the extremes of the searched interval. This gives missing (NaN) bounds and corresponding warnings. Adjusting the end points manually may then be needed (see Note).</p>
+<p>Finally, a variance component can have a lower and an upper confidence bound that are both below zero. Both bounds then lie outside the parameter space, so the confidence interval is the null/empty set. One could alternatively read it as a confidence interval with bounds [0,0], or as a sign of 'highly/overly homogeneous' data.</p>
+
+<h2 id="value">Value</h2><p>A Confint object with the fields fixed and random (tables with the columns estimate, ci.lb and ci.ub). When obtaining confidence intervals for multiple components, the result is an RmaList of type &quot;list.confint.rma&quot;, where each element is a confint result as described above. Printing the object shows the formatted results; as_data_frame_confint (and as_data_frame_list_confint) turn the results into a data frame.</p><table class="ref"><thead><tr><th>Julia field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>estimate</code></td><td><code>estimate</code></td><td>estimate of the model coefficient, variance/correlation component, or selection model parameter.</td></tr><tr><td><code>ci.lb</code></td><td><code>ci.lb</code></td><td>lower bound of the confidence interval.</td></tr><tr><td><code>ci.ub</code></td><td><code>ci.ub</code></td><td>upper bound of the confidence interval.</td></tr></tbody></table>
+<h2 id="note">Note</h2><pre class="preformatted">When computing a CI for $\tau^2$ for rma_uni fits, the estimate of $\tau^2$ will usually fall within the CI bounds provided by the Q-profile method. However, this is not guaranteed. Depending on the method used to estimate $\tau^2$ and the width of the CI, it can happen that the CI does not actually contain the estimate. Using the empirical Bayes or Paule-Mandel estimator of $\tau^2$ when fitting the model (i.e., using method=&quot;EB&quot; or method=&quot;PM&quot;) usually ensures that the estimate of $\tau^2$ falls within the CI (for method=&quot;PMM&quot;, this is guaranteed). When method=&quot;GENQ&quot; was used to fit the model, the corresponding CI obtained via the generalized Q-statistic method also usually contains the estimate of $\tau^2$ (for method=&quot;GENQM&quot;, this is guaranteed). When using ML/REML estimation, the profile likelihood CI (obtained when setting type=&quot;PL&quot;) is guaranteed to contain the estimate of $\tau^2$.
+
+When computing a CI for $\tau^2$ for rma_uni fits, the end points of the interval to be searched for the CI bounds are [0,100] (or, for the upper bound, ten times the estimate of $\tau^2$, whichever is greater). The upper bound should be large enough for most cases, but can be adjusted with control=(tau2_max=value,) and control=(tau2_min=value,) (the latter adjusts the lower end point). You should only play around with this value if you know what you are doing.
+
+For rma_mv fits, the function provides profile likelihood CIs for the variance/correlation parameters in the model. For variance components, the lower end point of the interval to be searched is set to 0 and the upper end point to the larger of 10 and 100 times the value of the component. For correlations, the function sets the lower end point to a sensible default depending on the type of variance structure chosen, while the upper end point is set to 1. One can adjust the lower and/or upper end points with control with keys &quot;vc.min&quot; and &quot;vc.max&quot;. Also, the function adjusts the lower/upper end points when the model does not converge at these extremes (the end points are then moved closer to the estimated value of the component). The total number of tries for setting/adjusting the end points in this manner is determined via control with key &quot;eptries&quot;, with the default being 10 tries.
+
+For selection models or location-scale models, the function also sets some sensible defaults for the end points of the interval to be searched for the CI bounds (of the $\tau^2$, $\delta$, and $\alpha$ parameter(s)). One can again adjust the end points and the number of retries (as described above) with control with keys &quot;vc.min&quot;, &quot;vc.max&quot; and &quot;eptries&quot;.
+
+The Q-profile and generalized Q-statistic methods are both exact under the assumptions of the random- and mixed-effects models (i.e., normally distributed observed and true effects and known sampling variances). In practice, these assumptions are usually only approximately true, turning CIs for $\tau^2$ also into approximations. Profile likelihood CIs are not exact by construction and rely on the asymptotic behavior of the likelihood ratio statistic, so they may be inaccurate in small samples, but they are inherently consistent with the use of ML/REML estimation.</pre>
+<h2 id="author">Author</h2><p>Wolfgang Viechtbauer (wvb@metafor-project.org, https://www.metafor-project.org).</p><p><span class="jl-note">Julia version (metafor for Julia): Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</span></p><p class="small">Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).</p>
+<h2 id="references">References</h2><ul class="refs"><li>Borenstein, M., Hedges, L. V., Higgins, J. P. T., &amp; Rothstein, H. (2009). Introduction to meta-analysis. Chichester, UK: Wiley.</li><li>Hardy, R. J., &amp; Thompson, S. G. (1996). A likelihood approach to meta-analysis with random effects. Statistics in Medicine, 15(6), 619–629. <a href="https://doi.org/10.1002/(sici)1097-0258(19960330)15:6%3C619::aid-sim188%3E3.0.co;2-a">https://doi.org/10.1002/(sici)1097-0258(19960330)15:6%3C619::aid-sim188%3E3.0.co;2-a</a></li><li>Hartung, J., &amp; Knapp, G. (2005). On confidence intervals for the among-group variance in the one-way random effects model with unequal error variances. Journal of Statistical Planning and Inference, 127(1-2), 157–177. <a href="https://doi.org/10.1016/j.jspi.2003.09.032">https://doi.org/10.1016/j.jspi.2003.09.032</a></li><li>Higgins, J. P. T., &amp; Thompson, S. G. (2002). Quantifying heterogeneity in a meta-analysis. Statistics in Medicine, 21(11), 1539–1558. <a href="https://doi.org/10.1002/sim.1186">https://doi.org/10.1002/sim.1186</a></li><li>Jackson, D. (2013). Confidence intervals for the between-study variance in random effects meta-analysis using generalised Cochran heterogeneity statistics. Research Synthesis Methods, 4(3), 220–229. <a href="https://doi.org/10.1186/s12874-016-0219-y">https://doi.org/10.1186/s12874-016-0219-y</a></li><li>Jackson, D., Turner, R., Rhodes, K., &amp; Viechtbauer, W. (2014). Methods for calculating confidence and credible intervals for the residual between-study variance in random effects meta-regression models. BMC Medical Research Methodology, 14, 103. <a href="https://doi.org/10.1186/1471-2288-14-103">https://doi.org/10.1186/1471-2288-14-103</a></li><li>Viechtbauer, W. (2007). Confidence intervals for the amount of heterogeneity in meta-analysis. Statistics in Medicine, 26(1), 37–52. <a href="https://doi.org/10.1002/sim.2514">https://doi.org/10.1002/sim.2514</a></li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li><li>Viechtbauer, W., &amp; López-López, J. A. (2022). Location-scale models for meta-analysis. Research Synthesis Methods. 13(6), 697–715. <a href="https://doi.org/10.1002/jrsm.1562">https://doi.org/10.1002/jrsm.1562</a></li></ul>
+<h2 id="see-also">See also</h2><p><a href="rma_uni.html"><code>rma.uni</code></a>, <a href="rma_mh.html"><code>rma.mh</code></a>, <a href="rma_peto.html"><code>rma.peto</code></a>, <a href="rma_glmm.html"><code>rma.glmm</code></a>, <a href="rma_mv.html"><code>rma.mv</code></a>, and <a href="selmodel.html"><code>selmodel</code></a> for functions to fit models for which confidence intervals can be computed.</p><p><a href="profile.html"><code>profile</code></a> for functions to create profile likelihood plots corresponding to profile likelihood confidence intervals.</p>
+<h2 id="examples">Examples</h2><p class="small">A worked example in Julia (the file <code>examples/rd/confint.rma.jl</code> in the repository, without the lines that record its output), with all of its comments. The script below was run when this page was built: a statement that raised an error in Julia is commented out, with that error, so the script runs as printed.</p>
+<pre class="code" id="julia-example"># Examples of R help page confint.rma (metafor 5.3-4), translated to Julia.
+using Metafor
+
+dat0 = load_dataset(&quot;dat.bcg&quot;)
+
+### calculate log risk ratios and corresponding sampling variances
+es = escalc(&quot;RR&quot;; ai=:tpos, bi=:tneg, ci=:cpos, di=:cneg, data=dat0)
+# Julia: escalc() returns a new object; its yi and vi are merged back into dat
+dat = copy(dat0)
+dat.yi = es.yi
+dat.vi = es.vi
+
+### meta-analysis of the log risk ratios using a random-effects model
+res = rma(dat.yi, dat.vi; data=dat, method=&quot;REML&quot;)
+
+### confidence interval for the total amount of heterogeneity
+confint(res)
+
+### mixed-effects model with absolute latitude in the model
+res = rma(dat.yi, dat.vi; mods=&quot;~ ablat&quot;, data=dat)
+
+### confidence interval for the residual amount of heterogeneity
+confint(res)
+
+### multilevel random-effects model
+dk = load_dataset(&quot;dat.konstantopoulos2011&quot;)
+rma_mv(dk.yi, dk.vi; random=&quot;~ 1 | district/school&quot;, data=dk)
+
+### profile plots and confidence intervals for the variance components
+# (profile()/confint(res, sigma2=...) lines are in R's not-run block in R; translated in the not-run block below (not run by default, as in R))
+
+### multivariate parameterization of the model
+rma_mv(dk.yi, dk.vi; random=&quot;~ school | district&quot;, data=dk)
+
+### profile plots and confidence intervals for the variance component and correlation
+# (profile()/confint(...) lines are in R's not-run block in R; translated in the not-run block below (not run by default, as in R))</pre>
+<h3 id="example-output">Output</h3><p class="small">What Julia prints when the script above is run: the first line of each statement, then what it prints. Nothing is edited.</p><pre class="code output" id="julia-example-output"># confint(res)
+
+       estimate   ci.lb   ci.ub 
+tau^2    0.3132  0.1197  1.1115 
+tau      0.5597  0.3460  1.0543 
+I^2(%)  92.2214 81.9177 97.6781 
+H^2     12.8558  5.5303 43.0680
+
+# confint(res)
+
+       estimate   ci.lb   ci.ub 
+tau^2    0.0764  0.0167  0.7849 
+tau      0.2763  0.1292  0.8859 
+I^2(%)  68.3931 32.1080 95.6976 
+H^2      3.1639  1.4729 23.2428
+
+# rma_mv(dk.yi, dk.vi; random=&quot;~ 1 | district/school&quot;, data=dk)
+
+Multivariate Meta-Analysis Model (k = 56; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed           factor 
+sigma^2.1  0.0651  0.2551     11     no         district 
+sigma^2.2  0.0327  0.1809     56     no  district/school 
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.1847  0.0846  2.1845  0.0289  0.0190  0.3504  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+# rma_mv(dk.yi, dk.vi; random=&quot;~ school | district&quot;, data=dk)
+
+Multivariate Meta-Analysis Model (k = 56; method: REML)
+
+Variance Components:
+
+outer factor: district (nlvls = 11)
+inner factor: school   (nlvls = 11)
+
+            estim    sqrt  fixed 
+tau^2      0.0978  0.3127     no 
+rho        0.6653             no 
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val &lt; .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.1847  0.0846  2.1845  0.0289  0.0190  0.3504  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre>
+<p class="small">The examples of the R help page, translated line by line. The profile plots with profile(res; sigma2=...) and the matching confint() calls are in R's not-run block.</p>
+<p class="small"><strong>Not run by default (as in R).</strong> R's example marks this code so that R does not run it when the examples are run. Julia translation of that code, not run when this page is built:</p><pre class="code not-run" id="julia-example-not-run">## Not run:
+# R: par(mfrow=c(2,1)) puts the two plots on one page (base R graphics, nothing to translate)
+profile(res; sigma2=1, steps=40)   # R adds cline=TRUE (a reference line at the cutoff of the interval); this drawing option is not available here yet
+sav = confint(res; sigma2=1)
+sav
+# R: abline(v=sav$random[1,2:3], lty=&quot;dotted&quot;) marks the interval bounds (base R graphics, nothing to translate)
+profile(res; sigma2=2, steps=40)   # R adds cline=TRUE (a reference line at the cutoff of the interval); this drawing option is not available here yet
+sav = confint(res; sigma2=2)
+sav
+# R: abline(v=sav$random[1,2:3], lty=&quot;dotted&quot;) marks the interval bounds (base R graphics, nothing to translate)
+## End(Not run)
+
+## Not run:
+# R: par(mfrow=c(2,1)) puts the two plots on one page (base R graphics, nothing to translate)
+profile(res; tau2=1, steps=40)   # R adds cline=TRUE (a reference line at the cutoff of the interval); this drawing option is not available here yet
+sav = confint(res; tau2=1)
+sav
+# R: abline(v=sav$random[1,2:3], lty=&quot;dotted&quot;) marks the interval bounds (base R graphics, nothing to translate)
+profile(res; rho=1, steps=40)   # R adds cline=TRUE (a reference line at the cutoff of the interval); this drawing option is not available here yet
+sav = confint(res; rho=1)
+sav
+# R: abline(v=sav$random[1,2:3], lty=&quot;dotted&quot;) marks the interval bounds (base R graphics, nothing to translate)
+## End(Not run)</pre>
+<p class="small r-example-link">Wolfgang Viechtbauer's version of this example, in R: <a href="https://wviechtb.github.io/metafor/reference/confint.rma.html#ref-examples">confint.rma in the metafor reference</a>. <a href="../r-check/reference/confint_selmodel.html">R code of the example and the calls it makes</a>.</p>
+
+
+<section class="julia-notes"><h2 id="notes-for-julia-users">Notes for Julia users</h2><p class="small">R help topic <code>confint.rma</code> (R metafor 5.3-4), translated for Julia; R name(s): <code>confint.rma.uni.selmodel</code>. R's own page: <a href="https://wviechtb.github.io/metafor/reference/confint.rma.html">wviechtb.github.io/metafor</a> (an outside website, not checked automatically). Section: <a href="index.html#inference-methods">Inference Methods</a>. The same help topic also describes <a href="confint.html"><code>confint</code></a>, <a href="confint_rma_mv.html"><code>confint_rma_mv</code></a>.</p>
+<h3>Help text in the Julia package</h3>
+<p class="small">The docstring of the Julia function, which you get with <code>?confint_selmodel</code> in Julia.</p><article class="docstring"><header class="docstring-header"><a class="docstring-binding" href="#Metafor.confint_selmodel"><code>Metafor.confint_selmodel</code></a><span class="docstring-category">Function</span></header><div class="docstring-body"><pre><code>confint_selmodel&#40;f::RmaUniSelmodel; level, fixed&#61;false, tau2&#61;nothing, delta&#61;nothing, digits&#61;nothing,
+                 transf&#61;nothing, targs&#61;nothing, control&#61;nothing, xlim&#61;nothing, extint&#61;false, parm&#61;nothing&#41;</code></pre>
+<p>Confidence intervals for a selection model fitted with <code>selmodel</code>. The interval for tau^2 &#40;<code>tau2&#61;true</code>&#41; or for one selection parameter &#40;<code>delta&#61;j</code>&#41; is a profile-likelihood interval: the bounds are where the likelihood-ratio statistic, refitting the model with that parameter fixed, equals the chi-square&#40;1&#41; critical value. With neither <code>tau2</code> nor <code>delta</code> &#40;and <code>fixed&#61;false</code>&#41; every estimated component is done &#40;a <code>ListSelmodelConfint</code> when there are several&#41;. <code>fixed&#61;true</code> adds Wald-type intervals for the model coefficients, optionally transformed by <code>transf</code>.</p>
+<h1>Arguments</h1>
+<ul>
+<li><p><code>level</code>: confidence level &#40;default: the model&#39;s&#41;.</p>
+</li>
+<li><p><code>control</code>: search settings <code>tol</code>, <code>maxiter</code>, <code>eptries</code>, <code>vc.min</code>, <code>vc.max</code> &#40;R names; partial names allowed&#41;.</p>
+</li>
+<li><p><code>xlim</code>: two numbers, the interval searched &#40;sets <code>vc.min</code> and <code>vc.max</code>&#41;.</p>
+</li>
+<li><p><code>extint</code>: if <code>true</code>, the search interval is extended when needed &#40;R&#39;s undocumented <code>extint</code>&#41;.</p>
+</li>
+</ul>
+<p>Not available when a <code>beta</code> value was fixed, for decreasing selection functions, or for <code>type&#61;&quot;stepcon&quot;</code>.</p>
+<h1>Example</h1>
+<pre><code class="language-julia">using Metafor
+yi &#61; &#91;0.12, 0.45, -0.20, 0.31, 0.58, 0.05, 0.40, -0.10, 0.22, 0.35, 0.60, 0.15, 0.28, 0.50&#93;  # made-up data
+vi &#61; &#91;0.04, 0.06, 0.03, 0.08, 0.05, 0.07, 0.04, 0.09, 0.05, 0.06, 0.03, 0.08, 0.05, 0.04&#93;
+sel &#61; selmodel&#40;rma_uni&#40;yi, vi; method&#61;&quot;ML&quot;&#41;; type&#61;&quot;stepfun&quot;, steps&#61;&#91;0.025, 1&#93;&#41;
+confint_selmodel&#40;sel; delta&#61;2&#41;.random</code></pre>
+<p>Adapted from the R help page for <code>confint.rma</code> &#40;metafor 5.3-4, pinned commit 0031b3e&#41;.</p>
+</div></article>
+<h3>Compared with R</h3>
+<div class="notice"><p><strong>Status: <span class="badge tr">Translation test against R: 466 of 466 assertions passed</span></strong>. This label follows from the figures of the group below. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>Translation tests: Selection_model_confint_and_plot and selmodel_confint_plot</dd>
+<dt>R reference cases</dt><dd>no R case count recorded (the test files count assertions, not R cases)</dd>
+<dt>Matched by Julia</dt><dd>233 pass, 0 fail, 0 error, 0 broken (Selection_model_confint_and_plot; exit 0); 233 pass, 0 fail, 0 error, 0 broken (selmodel_confint_plot; exit 0) (one run on 2026-11-28, working copy)</dd>
+<dt>Unmatched, measured gap</dt><dd>none recorded in the report</dd>
+<dt>Tolerance recorded</dt><dd>not recorded</dd>
+<dt>Source</dt><dd><code>runtests_tr_Selection_model_confint_and_plot.jl, runtests_tr_selmodel_confint_plot.jl</code></dd>
+</dl>
+<p class="note">From the test file header (folder names shortened): Plot values are closed-form given the deltas, so R's deltas / vd / Wald bounds / pvals are put into the Julia fit and compared at rtol 1e-8. Profile CI bounds come from uniroot (tol = eps^0.25) over refitted (BFGS) selection models, so they are compared at 1e-4 absolute (R's own root tolerance). Fixed (Wald) CIs use R's beta and se (rtol 1e-8). METAFOR_SLOW=1 also runs the three slowest profile cases. Reference tests: confint.rma.uni.selmodel / plot.rma.uni.selmodel (metafor 5.3-4) vs the Julia source file Golden: test/reference_tr/Selection_model_confint_and_plot.json (make_Selection_model_confint_and_plot.R; simulated data). Plot values are closed-form given the deltas, so R's deltas / vd / Wald bounds / pvals are put into the Julia fit and compared at rtol 1e-8. Profile CI bounds come from uniroot (tol = eps^0.25) over refitted (BFGS) selection models, so they are compared at 1e-4 absolute (R's own root tolerance). Fixed (Wald) CIs use R's beta and se (rtol 1e-8). METAFOR_SLOW=1 also runs the three slowest profile cases.</p>
+<p class="note">These figures are for the whole group of 2 names tested together (the Group line above); they are not a count for this function alone. See <a href="../verification.html#tr-runtests-tr-selection-model-confint-and-plot-jl-runtests-tr-">this group on the Verification page</a>.</p>
+<h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor help page: <a href="https://wviechtb.github.io/metafor/reference/confint.rma.html"><code>confint.rma</code></a> (<a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/index.html">the reference index of the Python version</a></li></ul></div></section>
+
+  </main>
+  
+  <footer class="site-footer"><p>Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Julia version). GPL-2.0-only.</p>
+<p>Metafor.jl (metafor for Julia), by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer, is translated from the R package <strong>metafor</strong> by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, pinned commit 0031b3e), licensed under GPL (>= 2). The code is derived from metafor, Copyright (C) Wolfgang Viechtbauer, and modified here (translated to Julia, 2026); see the provenance notes in the repository. Metafor.jl itself is licensed under <strong>GPL-2.0-only</strong>.</p><p class="docs-powered">Powered by a documentation generator written in Julia for this site and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></footer>
+</div>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var sb = doc.getElementById("docs-sidebar"), btn = doc.getElementById("docs-sidebar-button");
+  function closeSidebar() { sb.classList.remove("is-open"); doc.body.classList.remove("sidebar-open"); btn.setAttribute("aria-expanded", "false"); }
+  if (btn && sb) {
+    btn.addEventListener("click", function () {
+      var open = sb.classList.toggle("is-open"); doc.body.classList.toggle("sidebar-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
+    doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
+  }
+  // collapsible sections of the page tree
+  doc.querySelectorAll(".docs-chevron").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var li = b.closest("li"), open = li.classList.toggle("is-expanded");
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  var act = sb && sb.querySelector("a[aria-current=page]");
+  if (act && act.scrollIntoView) { var sc = sb.querySelector(".docs-menu-scroll"); if (sc) sc.scrollTop = Math.max(0, act.offsetTop - sc.clientHeight / 3); }
+  // settings menu: theme choice
+  var gear = doc.getElementById("docs-settings-button"), panel = doc.getElementById("docs-settings");
+  if (gear && panel) {
+    gear.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden = !panel.hidden; gear.setAttribute("aria-expanded", panel.hidden ? "false" : "true"); });
+    doc.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); } });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; gear.setAttribute("aria-expanded", "false"); gear.focus(); } });
+  }
+  var sel = doc.getElementById("docs-theme-select");
+  if (sel) {
+    var cur = root.getAttribute("data-theme"); sel.value = cur === "light" || cur === "dark" ? cur : "auto";
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      if (v === "auto") { root.removeAttribute("data-theme"); try { localStorage.removeItem("mf-theme"); } catch (e) {} }
+      else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
+    });
+  }
+  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
+  if (q && res && menu) {
+    var base = q.getAttribute("data-root") || "";
+    function run() {
+      var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
+      if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
+      var words = s.split(/\s+/), hits = [];
+      for (var i = 0; i < pages.length; i++) {
+        var t = pages[i][1].toLowerCase(), ok = true;
+        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
+        if (ok) hits.push(pages[i]);
+      }
+      hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
+      res.textContent = "";
+      var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      var ul = doc.createElement("ul");
+      hits.slice(0, 60).forEach(function (p) {
+        var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
+        a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
+        a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);
+      });
+      res.appendChild(cnt); res.appendChild(ul); res.hidden = false; menu.hidden = true;
+    }
+    q.addEventListener("input", run);
+    q.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return; e.preventDefault();
+      var first = res.querySelector("a"); if (first) window.location.href = first.getAttribute("href");
+    });
+  }
+  // syntax colouring
+  var KW = {
+    julia: "function end if elseif else for while in return let do begin true false nothing missing const struct mutable module using import export try catch finally break continue where isa abstract type macro quote local global",
+    r: "function if else for while in return TRUE FALSE NULL NA Inf NaN library require repeat break next",
+    python: "def return if elif else for while in import from as True False None and or not with try except finally lambda class pass"
+  };
+  function langOf(pre) {
+    var c = pre.querySelector("code"), cls = (c ? c.className : "") + " " + pre.className;
+    if (/\bshell\b|language-(sh|bash)/.test(cls)) return null;
+    if (/language-julia/.test(cls)) return "julia";
+    if (/language-r\b|\br-code\b|\br-example\b/.test(cls)) return "r";
+    if (/language-python/.test(cls)) return "python";
+    if (pre.closest(".pane-jl")) return "julia";
+    if (pre.closest(".pane-r") || pre.closest("details.r-example")) return "r";
+    if (pre.closest(".pane-py")) return "python";
+    if (/\bsig\b/.test(pre.className) || pre.id === "julia-example" || pre.id === "julia-example-not-run") return "julia";
+    if (/\bcode\b/.test(pre.className)) return "julia";
+    return null;
+  }
+  function colour(text, lang) {
+    var kw = {}; KW[lang].split(" ").forEach(function (w) { kw[w] = 1; });
+    var out = "", i = 0, n = text.length, prev = "";
+    function span(c, s) { return '<span class="hl-' + c + '">' + esc2(s) + "</span>"; }
+    function esc2(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    while (i < n) {
+      var ch = text[i], rest = text.slice(i), m;
+      if ((i === 0 || text[i - 1] === "\n") && (m = /^(julia>|>>>|> )/.exec(rest)) && (lang === "julia" ? m[1] === "julia>" : m[1] !== "julia>")) { out += span("prompt", m[1]); i += m[1].length; prev = " "; continue; }
+      if (ch === "#") { var e = text.indexOf("\n", i); if (e === -1) e = n; out += span("comment", text.slice(i, e)); i = e; continue; }
+      if (ch === '"' || (ch === "'" && lang !== "julia")) {
+        var q3 = rest.slice(0, 3) === '\x22\x22\x22' ? '\x22\x22\x22' : ch, j = i + q3.length;
+        while (j < n && text.slice(j, j + q3.length) !== q3) { if (text[j] === "\x5c") j++; j++; }
+        j = Math.min(n, j + q3.length); out += span("string", text.slice(i, j)); i = j; prev = '"'; continue;
+      }
+      if (lang === "julia" && ch === "'" && (m = /^'(\\.|[^'\\\n])'/.exec(rest)) && !/[\w)\]]/.test(prev)) { out += span("string", m[0]); i += m[0].length; prev = "'"; continue; }
+      if (lang === "julia" && ch === ":" && /[\s(,=\[{]/.test(prev || " ") && (m = /^:[A-Za-z_][A-Za-z0-9_!]*/.exec(rest))) { out += span("symbol", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (lang === "julia" && ch === "@" && (m = /^@[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) { out += span("macro", m[0]); i += m[0].length; prev = "a"; continue; }
+      if (/[0-9]/.test(ch) && !/[A-Za-z_0-9.]/.test(prev) && (m = /^(0x[0-9a-fA-F]+|[0-9][0-9_]*(\.[0-9]+)?([eE][-+]?[0-9]+)?)/.exec(rest))) { out += span("number", m[0]); i += m[0].length; prev = "0"; continue; }
+      if (/[A-Za-z_]/.test(ch) && (m = /^[A-Za-z_][A-Za-z0-9_.!]*/.exec(rest))) {
+        if (kw[m[0]]) out += span("keyword", m[0]);
+        else if (text[i + m[0].length] === "(") out += span("call", m[0]);
+        else out += esc2(m[0]);
+        i += m[0].length; prev = "a"; continue;
+      }
+      out += esc2(ch); if (!/\s/.test(ch)) prev = ch; else prev = " "; i++;
+    }
+    return out;
+  }
+  doc.querySelectorAll("main pre").forEach(function (pre) {
+    var lang = langOf(pre); if (!lang) return;
+    var target = pre.querySelector("code") || pre;
+    if (target.children.length) return;
+    target.innerHTML = colour(target.textContent, lang);
+    pre.classList.add("hl", "hl-" + lang);
+  });
+})();
+</script>
+</body>
+</html>
