@@ -74,12 +74,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Hunter and Schmidt estimator for correlations</p><h1>Hunter and Schmidt estimator for correlations</h1><p class="check-badge">Checked against R metafor 5.3-4: 35 values, largest difference 2.8e-14 (tolerance 1.0e-6). <a href="../r-check/notes/hunter-schmidt-method.html">Details</a></p><h2 id="description">Description</h2>
 <p>Hunter and Schmidt proposed a way to meta-analyse correlations that predates most of the random-effects machinery used today. It has three ingredients: the raw correlation is the effect size &#40;no Fisher transformation&#41;, studies are weighted by their sample size, and the between-study variance is what is left of the observed variance of the correlations after the variance expected from sampling error alone is taken away. metafor contains a moment estimator of τ² named <code>HS</code> &#40;a Hunter-Schmidt type estimator&#41; and an option to supply your own weights, so the pieces can be assembled in <code>rma&#40;&#41;</code>.</p>
 <p>This page uses the validity data of a meta-analysis of employment interviews, 160 correlations between interview scores and job performance, with the sample size of each correlation. The data come from Metadat.jl, data set <code>dat.mcdaniel1994</code>; the rows are not shown here. We fit the model and check that the two agree.</p>

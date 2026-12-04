@@ -74,16 +74,16 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>dfround</code></h1>
 <p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/dfround.html">dfround on the metafor reference site</a>.</p>
-<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.dfround" href="#Metafor.dfround"><code>Metafor.dfround</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 624 to 654</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">dfround(x; digits=0, drop0=true)</pre><p class="lead docstring-summary">Round Variables in a Data Frame</p></div></article>
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.dfround" href="#Metafor.dfround"><code>Metafor.dfround</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 667 to 697</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">dfround(x; digits=0, drop0=true)</pre><p class="lead docstring-summary">Round Variables in a Data Frame</p></div></article>
 <h2 id="description">Description</h2><p>Function that rounds the numeric variables of a data frame.</p>
 <h2 id="usage">Usage</h2><p class="small">The Julia signature is at the top of this page. R's own usage is on <a id="r-usage" href="https://wviechtb.github.io/metafor/reference/dfround.html#ref-usage">R's reference page</a>.</p>
 <h2 id="arguments">Arguments</h2><table class="ref args" id="arguments-table"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th><th>Description</th></tr></thead><tbody><tr><td class="argname"><code>x</code></td><td class="rname"><code>x</code></td><td class="default">(required)</td><td>a data frame (a HelperFrame; a matrix of the package's HMatrix type is also accepted).</td></tr><tr><td class="argname"><code>digits</code></td><td class="rname"><code>digits</code></td><td class="default"><code>0</code></td><td>either a single integer or a numeric vector of the same length as there are columns in x.<br><span class="small">In Julia: R has no default for digits. In Julia this is a keyword argument.</span></td></tr><tr><td class="argname"><code>drop0</code></td><td class="rname"><code>drop0</code></td><td class="default"><code>true</code></td><td>logical (or a vector thereof) to specify whether trailing zeros after the decimal mark should be removed.<br><span class="small">In Julia: In Julia this is a keyword argument (after the semicolon).</span></td></tr></tbody></table>

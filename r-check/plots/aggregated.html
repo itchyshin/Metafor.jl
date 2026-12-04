@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="../../r-check/index.html">R checks</a> / Forest plot of aggregated estimates</p>
 <h1>Figures checked against R: Forest plot of aggregated estimates</h1><p>This page is for readers who want to see the Julia figure beside R's. The lesson <a href="../../plots/aggregated.html">Forest plot of aggregated estimates</a> shows the Julia figure, the Julia code and how to read the plot. Here both figures, both scripts and the known differences are shown.</p>
 <h2 id="what-it-shows">What it shows</h2><p>Standardised mean differences from 17 studies that contributed 1 to 22 estimates each (100 in all). A multilevel model with a random effect for study and for estimate was fitted, assuming a correlation of 0.6 between sampling errors within a study. The estimates of each study were then combined into one using the model's marginal covariance matrix, and the 17 aggregated estimates are drawn in a plain forest plot, with the number of estimates per study in the middle column. The equal-effects pooled estimate of the aggregated data (diamond) equals the pooled estimate of the multilevel model.</p><p><strong>What to look for.</strong> The spread of the study estimates around the pooled value, the wide intervals of several small studies, for example Studies 4, 5 and 8 (one estimate each) and Study 15 (three estimates), and that the pooled value matches the multilevel result.</p><p>R function: <code>aggregate(), rma.mv() and forest()</code>.</p>
@@ -186,7 +186,7 @@ dev.off()
 </div>
 </div>
 <h2 id="parity-note">Parity note</h2><ul>
-<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-30, R 2026-11-30; this page was built on 2026-12-03.</li>
+<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-30, R 2026-11-30; this page was built on 2026-12-04.</li>
 <li>Julia: metafor for Julia (Metafor 0.1.0), Julia 1.13.4, CairoMakie 0.15.17.</li>
 <li>Julia redraws the list of drawing steps that R makes, so fonts and marker sizes differ a little even when the content agrees.</li>
 <li><strong>Known differences.</strong> The aggregated estimates, their intervals and the pooled value (0.37, 95% CI 0.18 to 0.56) agree in Julia and R. Real differences: fonts, line weights and margins. The column headers are bold in both. The Julia axis title is placed under the axis by a helper in the script (<code>xlab_under_axis.jl</code>, shown under the Julia tab), because the Julia renderer centres it on the whole panel; the same helper scales the Julia tick labels by <code>cex</code> as R does. Both take the marginal covariance with <code>vcov(res, type=&quot;obs&quot;)</code>; the multilevel model is written as a formula in R and as the string <code>&quot;~ 1 | study/esid&quot;</code> in Julia.</li>

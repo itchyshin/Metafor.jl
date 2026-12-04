@@ -76,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>residuals</code></h1>
 <p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/residuals.rma.html">residuals.rma on the metafor reference site</a>.</p>
@@ -153,20 +153,38 @@ res = rma(dat.yi, dat.vi; mods=&quot;~ ablat&quot;, data=dat)
 ### compute the studentized residuals
 rstudent(res)</pre>
 <h3 id="example-output">Output</h3><p class="small">What Julia prints when the script above is run: the first line of each statement, then what it prints. Nothing is edited.</p><pre class="code output" id="julia-example-output"># rstudent(res)
-Dict{String, Any} with 5 entries:
-  &quot;digits&quot; =&gt; [4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0]
-  &quot;se&quot;     =&gt; [0.8353602224252561, 0.7209819898578596, 0.8778341671659815, 0.5603236923530994, 0.64…
-  &quot;resid&quot;  =&gt; [-0.18222754588876877, -0.9313574568036166, -0.6625187303268614, -0.8131417821588001,…
-  &quot;z&quot;      =&gt; [-0.21814247434444198, -1.291790183257188, -0.7547196897857723, -1.4512000710588946, …
-  &quot;slab&quot;   =&gt; [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;, &quot;7&quot;, &quot;8&quot;, &quot;9&quot;, &quot;10&quot;, &quot;11&quot;, &quot;12&quot;, &quot;13&quot;]
+
+     resid     se       z 
+1  -0.1822 0.8354 -0.2181 
+2  -0.9314 0.7210 -1.2918 
+3  -0.6625 0.8778 -0.7547 
+4  -0.8131 0.5603 -1.4512 
+5   0.5466 0.6448  0.8477 
+6  -0.0752 0.6376 -0.1180 
+7  -0.9657 0.7407 -1.3037 
+8   0.8067 0.5563  1.4501 
+9   0.2718 0.6668  0.4076 
+10 -0.7183 0.6369 -1.1277 
+11  0.4185 0.6255  0.6691 
+12  1.2057 0.9348  1.2898 
+13  0.7602 0.6400  1.1879
 
 # rstudent(res)
-Dict{String, Any} with 5 entries:
-  &quot;digits&quot; =&gt; [4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0]
-  &quot;se&quot;     =&gt; [0.6587001823162896, 0.5811495342262865, 0.7177213102988343, 0.40775514485718906, 0.4…
-  &quot;resid&quot;  =&gt; [0.14878300491882013, -0.28006964071607854, -0.3905733865214437, -0.27092330376589113…
-  &quot;z&quot;      =&gt; [0.22587363555241685, -0.48192353984925634, -0.5441852999443787, -0.6644264509790023,…
-  &quot;slab&quot;   =&gt; [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;, &quot;7&quot;, &quot;8&quot;, &quot;9&quot;, &quot;10&quot;, &quot;11&quot;, &quot;12&quot;, &quot;13&quot;]</pre>
+
+     resid     se       z 
+1   0.1488 0.6587  0.2259 
+2  -0.2801 0.5811 -0.4819 
+3  -0.3906 0.7177 -0.5442 
+4  -0.2709 0.4078 -0.6644 
+5  -0.1044 0.4489 -0.2325 
+6   0.3183 0.3296  0.9657 
+7  -1.4026 0.5256 -2.6687 
+8   0.2270 0.4082  0.5560 
+9   0.0804 0.4226  0.1903 
+10 -0.4538 0.4002 -1.1338 
+11 -0.0704 0.3993 -0.1764 
+12  1.1763 0.7867  1.4954 
+13  0.7315 0.3529  2.0730</pre>
 <p class="small">The R examples of this help page, translated line by line.</p>
 <p class="small r-example-link">Wolfgang Viechtbauer's version of this example, in R: <a href="https://wviechtb.github.io/metafor/reference/residuals.rma.html#ref-examples">residuals.rma in the metafor reference</a>. <a href="../r-check/reference/residuals.html">R code of the example and the calls it makes</a>.</p>
 
@@ -191,7 +209,7 @@ Dict{String, Any} with 5 entries:
 <dt>Tolerance recorded</dt><dd>rtol 1e-8; rtol 1e-6</dd>
 <dt>Source</dt><dd><code>fresh run 3 Dec 2026: results-jl-mh-methods.json</code></dd>
 </dl>
-<p class="note">Covers the methods named, on rma.uni and rma.mv. Not covered: the influence generics (leave1out, hatvalues, rstandard, rstudent, cooks_distance, dfbetas, influence; they stay in the old group), rma.ls fits, selmodel fits, confint type GENQ, confint for rma.mv with several variance components beyond the two nested-effects case, Julia versions of the methods on rma.uni with a scale model. The 31 fit-element cases (the fit's own beta, se, zval, pval, ci, tau2, I2, QE, QM and so on) are counted here. R's na.action is read from options(na.action=); the reference sets it, metafor for Julia takes it as a keyword. Run on arm64 only.</p>
+<p class="note">Covers the methods named, on rma.uni and rma.mv. Not covered: the influence generics (leave1out, hatvalues, rstandard, rstudent, cooks_distance, dfbetas, influence; they stay in the old group), rma.ls fits, selmodel fits, confint type GENQ, confint for rma.mv with several variance components beyond the two nested-effects case, Julia versions of the methods on rma.uni with a scale model. The 31 fit-element cases (the fit's own beta, se, zval, pval, ci, tau2, I2, QE, QM and so on) are counted here. R's na.action is read from options(na.action=); the reference sets it, metafor for Julia takes it as a keyword. Run on arm64 only. A second fresh record of the same function from another test own suite (December 2026), predict, confint, anova, fitstats, vcov, residuals and print options on rma.uni fits: R cases 107 (fresh R 5.3-4 cases: 10 fits (REML, DL, with moderators, knha, NA rows, intercept off), variants: level, transf = exp, newmods (matrix, no intercept, wrong columns), confint fixed, vcov type obs and resid, rstandard and pearson residuals, weights matrix, na.pass, anova btt and X and rhs, LRT between fits, fitstats of several fits, print and summary digits; 2 of them are R errors); rtol 1e-8 (plus atol 1e-10) for every numeric element Result: 107 of 107 matched (fresh run, same inputs both sides). 5351 of 5351 numeric values within the tolerance in the cases compared (largest relative gap among the cases that matched, where the R value is at least 1e-3: 1.1e-10); text and logical elements exact in the matching cases. 2 of 2 R errors are also errors in metafor for Julia, 2 with R's exact message. Unmatched: none found in the cases run (no case fails). Not covered: pi.type, newslab, predict with vcov = TRUE, anova of more than two models, transf functions other than exp.</p>
 <p class="note">These figures are for the whole group of 22 names tested together (the Group line above); they are not a count for this function alone. See <a href="../verification.html#methods_fresh">this group on the Verification page</a>.</p>
 <h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/residuals.rma.html"><code>residuals.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/residuals.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/residuals.html"><code>residuals</code></a></li></ul></div></section>
 

@@ -76,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>head_list_rma</code></h1>
 <p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/methods.list.rma.html">methods.list.rma on the metafor reference site</a>.</p>
@@ -118,12 +118,28 @@ subset_list_rma(sav, sel)
 subset_list_rma(sav, x -&gt; abs.(x.z) .&gt; 1.96)
 ### note: this behavior is specific to 'rma.list' objects; this doesn't work for regular data frames</pre>
 <h3 id="example-output">Output</h3><p class="small">What Julia prints when the script above is run: the first line of each statement, then what it prints. Nothing is edited.</p><pre class="code output" id="julia-example-output"># sav
-Dict{String, Any} with 5 entries:
-  &quot;digits&quot; =&gt; [4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0]
-  &quot;se&quot;     =&gt; [0.484910059226471, 0.5162601825998074, 0.48153445704051884, 0.41766641243676084, 0.4…
-  &quot;resid&quot;  =&gt; [0.5344269594120916, -0.365285097777981, -0.04681360322254391, -0.31417754028604095, …
-  &quot;z&quot;      =&gt; [1.1021156382373465, -0.7075600832480651, -0.09721755637230498, -0.7522212247162938, …
-  &quot;slab&quot;   =&gt; [&quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;, &quot;7&quot;, &quot;8&quot;, &quot;9&quot;, &quot;10&quot;, &quot;11&quot;, &quot;12&quot;, &quot;13&quot;, &quot;14&quot;, &quot;15&quot;, &quot;16…
+
+     resid     se       z 
+1   0.5344 0.4849  1.1021 
+2  -0.3653 0.5163 -0.7076 
+3  -0.0468 0.4815 -0.0972 
+4  -0.3142 0.4177 -0.7522 
+5   0.1743 0.4262  0.4089 
+6  -0.9963 0.3195 -3.1187 
+7   0.0250 0.3723  0.0672 
+8   0.9197 0.7572  1.2147 
+9   0.7779 0.3678  2.1149 
+10  0.3078 0.4548  0.6768 
+11 -0.2261 0.3995 -0.5661 
+12 -0.2763 0.4113 -0.6718 
+13 -0.6072 0.4468 -1.3590 
+14  0.9350 0.7213  1.2964 
+15  0.2894 0.4754  0.6087 
+16 -0.1011 0.5738 -0.1762 
+17  0.2310 0.6001  0.3849 
+18  0.0103 0.4944  0.0207 
+19  0.3425 0.3941  0.8690 
+20 -0.3079 0.4618 -0.6667
 
 # subset_list_rma(sav, sel)
 

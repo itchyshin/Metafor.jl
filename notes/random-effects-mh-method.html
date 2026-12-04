@@ -74,12 +74,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / The random-effects Mantel-Haenszel method</p><h1>The random-effects Mantel-Haenszel method</h1><p class="check-badge">Checked against R metafor 5.3-4: 27 values, largest difference 5.7e-14 (tolerance 1.0e-6). <a href="../r-check/notes/random-effects-mh-method.html">Details</a></p><h2 id="description">Description</h2>
 <p>Review software that follows the Cochrane conventions offers, for binary outcomes, an analysis labelled as a random-effects Mantel-Haenszel method. The name suggests a random-effects version of the Mantel-Haenszel estimator. It is something simpler: an ordinary inverse-variance random-effects model in which the heterogeneity variance tau2 comes from the DerSimonian-Laird formula, with one change. The Q statistic that enters the formula measures the spread of the study estimates around the Mantel-Haenszel pooled estimate, not around the inverse-variance pooled estimate. Everything after that step &#40;the weights, the pooled estimate, its standard error and interval&#41; is the standard random-effects calculation.</p>
 <p>This page rebuilds that calculation step by step with <code>escalc</code>, <code>rma</code>, <code>rma.mh</code> and <code>predict</code>, so that the result of such software can be reproduced and understood. The data are five invented two-arm trials with a binary outcome &#40;events and group sizes typed into the scripts&#41;; they do not come from any published review. The effect size is the log risk ratio.</p>

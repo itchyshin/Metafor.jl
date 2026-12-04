@@ -74,12 +74,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Crede et al. (2010): class attendance and grades</p><h1>Crede et al. (2010): class attendance and grades</h1><p class="check-badge">Checked against R metafor 5.3-4: 71 values, largest difference 2.4e-8 (tolerance 1.0e-6). <a href="../r-check/analyses/crede2010.html">Details</a></p><h2 id="description">Description</h2>
 <p>Do students who attend class more often get better grades? Crede, Roch and Kieszczynka &#40;2010&#41; collected correlations between class attendance and two outcomes in college students: the grade in the class concerned, and the grade point average &#40;GPA&#41;. The data set <code>dat.crede2010</code> &#40;in Metadat.jl&#41; has 97 correlations, one per sample: 67 with a class grade &#40;54 studies&#41; and 30 with GPA &#40;24 studies&#41;.</p>
 <p>Two things make this more than a one-line meta-analysis. First, the effect size is a correlation, so there is a choice of scale: Fisher&#39;s z &#40;variance stabilising, back-transformed at the end&#41; or the raw correlation with sample-size weights, which is the Hunter and Schmidt tradition the original authors worked in. Second, some studies report several samples, and samples from one study tend to resemble each other. A model with samples nested in studies allows for that.</p>

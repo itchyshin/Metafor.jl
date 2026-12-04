@@ -76,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>rma_glmm</code></h1>
 <p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/rma.glmm.html">rma.glmm on the metafor reference site</a>.</p>
@@ -206,7 +206,8 @@ predict(res)
 <dt>Tolerance recorded</dt><dd>rtol 1e-6</dd>
 <dt>Source</dt><dd><code>fresh run 3 Dec 2026: results-jl-mh-methods.json</code></dd>
 </dl>
-<p class="note">Only OR on dat.bcg; no RR, RD, PR, IRR, IRLN, PLO or MH-type data. CM.EL used R's default control. Run on arm64 only.</p>
+<p class="notice">A second fresh record covers this function too: rma.glmm fits and the result methods applied to them (243 of 284 matched; label Partly matches R). Its figures are in the note below. The most cautious label of the records is the one shown for this function.</p>
+<p class="note">Only OR on dat.bcg; no RR, RD, PR, IRR, IRLN, PLO or MH-type data. CM.EL used R's default control. Run on arm64 only. A second fresh record of the same function from another test own suite (December 2026), rma.glmm fits and the result methods applied to them: R cases 284 (fresh R 5.3-4 cases: 15 fits (UM.FS, UM.RS, CM.AL, CM.EL on bcg OR; with moderators; FE; test t; level 90; zero cells; IRR on hart1999 with UM.FS, UM.RS, CM.EL; 2 error paths) with fit elements, coef, vcov, fitted, residuals, logLik, AIC, BIC, deviance, fitstats, predict, confint, anova, print, summary; 61 of them are R errors); rtol 1e-6 (plus atol 1e-8) for every numeric element Result: 243 of 284 matched (fresh run, same inputs both sides). 1192 of 1380 numeric values within the tolerance in the cases compared (largest relative gap among the cases that matched, where the R value is at least 1e-3: 9.5e-07); text and logical elements exact in the matching cases. 61 of 61 R errors are also errors in metafor for Julia, 61 with R's exact message. Unmatched: 41 cases do not match. (1) 32 cases, UM.FS on bcg OR (also with level 90 and test t): beta -0.7450010 against R -0.7450233 (3.0e-5 relative); deviance 3.59331 against 3.59337; printed values differ in the last digit. R fits this model with lme4, and R's own beta moves by 9e-5 with another lme4 optimiser setting. (2) 4 cases, UM.RS: se differs by 2.2e-6, vcov by 4.5e-6. (3) 5 cases, CM.EL: se 0.180072 against R 0.180066 (3.5e-5); the Wald-type heterogeneity statistic is 163.0895 in metafor for Julia and 268.4537 in R's default output. R's value is a fault in R and is not copied: R takes the Hessian from numDeriv with r = 16, whose step for a coefficient near zero is about 5e-8; R's value changes with the order of the studies (177.6 to 275.0); the exact value is 163.0895, and R with hessianCtrl = list(r = 4) gives 163.0902, with r = 2 163.0895. Not covered: nAGQ, control, CM.AL with moderators beyond one, measures other than OR and IRR.</p>
 <p class="note">These figures are for the whole group of 2 names tested together (the Group line above); they are not a count for this function alone. See <a href="../verification.html#glmm_fresh">this group on the Verification page</a>.</p>
 <h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/rma.glmm.html"><code>rma.glmm</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/rma.glmm.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/rma_glmm.html"><code>rma_glmm</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> rma.glmm(): experimental measures and the glmer() search</p><p class="note-on-r"><strong>Note on R:</strong> rma.glmm(): what the lme4 results depend on</p><p class="note-on-r"><strong>Note on R:</strong> rma.glmm(model=&quot;CM.EL&quot;): standard errors, se.tau2 and QE.Wld are not reproducible in R itself</p></div></section>
 

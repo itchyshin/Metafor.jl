@@ -74,12 +74,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Matched-pair binary data: conditional logistic regression in a meta-analysis</p><h1>Matched-pair binary data: conditional logistic regression in a meta-analysis</h1><p class="check-badge">Checked against R metafor 5.3-4: 24 values, largest difference 8.9e-8 (tolerance 1.0e-6). <a href="../r-check/notes/clogit-paired-binary-data.html">Details</a></p><h2 id="description">Description</h2>
 <p>In a matched-pair design each case is paired with a control &#40;or each person is measured twice&#41; and a binary exposure is recorded for both members. Within a study the data reduce to four counts of pairs: both exposed &#40;n11&#41;, only the case exposed &#40;n10&#41;, only the control exposed &#40;n01&#41; and neither &#40;n00&#41;. Only the discordant pairs, n10 and n01, carry information about the odds ratio. Conditional on the number of discordant pairs m &#61; n10 &#43; n01, n10 is binomial with probability p &#61; OR / &#40;1 &#43; OR&#41;, so logit&#40;p&#41; is the log odds ratio. A conditional logistic regression with one stratum per pair is therefore the same as a binomial logit model for n10 out of m, and a meta-analysis of matched-pair studies can be fitted as a binomial model with the study as a random intercept.</p>
 <p>In metafor this is <code>rma.glmm</code> with <code>measure &#61; &quot;PLO&quot;</code> &#40;the logit of a proportion&#41;, <code>xi &#61; n10</code> and <code>ni &#61; n10 &#43; n01</code>; the intercept is the pooled log odds ratio. The common-effect version &#40;<code>method &#61; &quot;FE&quot;</code>&#41; reproduces the pooled conditional logistic regression, which in closed form is log&#40;sum of n10 / sum of n01&#41;. The random-effects version &#40;<code>method &#61; &quot;ML&quot;</code>&#41; is the mixed-effects logistic regression that <code>lme4::glmer</code> fits. This page fits both, adds a two-stage analysis for comparison, and checks them against implementations outside metafor.</p>

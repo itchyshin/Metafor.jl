@@ -76,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>matreg_print</code></h1>
 <p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/print.matreg.html">print.matreg on the metafor reference site</a>.</p>
@@ -123,7 +123,7 @@ matreg_print(io::IO, x::MatregPredict; digits=nothing)</pre><p class="lead docst
 <tr><td class="argname"><code>digits</code></td><td class="rname"><code>digits</code></td><td class="default"><code>nothing</code></td></tr>
 </tbody></table>
 
-<h2 id="details">Details</h2><p>The output is a table of the estimated coefficients with their standard errors, test statistics, p-values, and confidence interval bounds. With matreg_summary, the output has further statistics, among them $R²$ and an omnibus test on the model coefficients (which is an F test or a chi-square test).</p>
+<h2 id="details">Details</h2><p>The output is a table of the estimated coefficients with their standard errors, test statistics, p-values, and confidence interval bounds. With matreg_summary, the output has further statistics, among them $R^2$ and an omnibus test on the model coefficients (which is an F test or a chi-square test).</p>
 
 <h2 id="value">Value</h2><p>matreg_print writes the text and returns nothing; matreg_summary returns a MatregSummary object that prints with the additional statistics.</p>
 <h2 id="author">Author</h2><p>Wolfgang Viechtbauer (wvb@metafor-project.org, https://www.metafor-project.org).</p><p><span class="jl-note">Julia version (metafor for Julia): Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</span></p><p class="small">Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).</p>

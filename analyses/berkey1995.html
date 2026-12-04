@@ -74,12 +74,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Random-effects meta-regression of the BCG vaccine trials</p><h1>Random-effects meta-regression of the BCG vaccine trials</h1><p class="check-badge">Checked against R metafor 5.3-4: 63 values, largest difference 2.8e-13 (tolerance 1.0e-6). <a href="../r-check/analyses/berkey1995.html">Details</a></p><h2 id="description">Description</h2>
 <p>The BCG vaccine is used to prevent tuberculosis. Thirteen trials compared vaccinated and unvaccinated groups, and the log risk ratio of tuberculosis differs a lot between them &#40;the Q test is far beyond chance&#41;. One candidate explanation is the absolute latitude of the trial site, which stands in for how common other mycobacteria are. This page walks through a random-effects meta-regression of the log risk ratio on latitude, using the empirical Bayes &#40;EB&#41; estimator of the between-trial variance, and compares it with the same regression under a fixed-effects assumption. Berkey, Hoaglin, Mosteller and Colditz &#40;1995&#41; proposed a random-effects regression model for meta-analysis and used trials of this kind as an example; this page is an independent worked example written for this project.</p>
 <p>The data are the <code>dat.bcg</code> data set of Metadat.jl &#40;13 trials&#41;. The columns used are the counts of tuberculosis cases and non-cases in the vaccinated and control groups &#40;<code>tpos</code>, <code>tneg</code>, <code>cpos</code>, <code>cneg</code>&#41; and the absolute latitude <code>ablat</code>. The first rows show the structure:</p>

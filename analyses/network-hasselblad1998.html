@@ -74,12 +74,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Network meta-analysis from arm-level counts: smoking cessation</p><h1>Network meta-analysis from arm-level counts: smoking cessation</h1><p class="check-badge">Checked against R metafor 5.3-4: 68 values, largest difference 2.4e-10 (tolerance 1.0e-6). <a href="../r-check/analyses/network-hasselblad1998.html">Details</a></p><h2 id="description">Description</h2>
 <p>Many networks of trials report counts: how many people in each arm had the event. This page starts from such arm-level data and shows two ways to fit the same network meta-analysis with <code>rma.mv</code>. The <em>arm-based</em> route keeps one row per arm, models the log odds of each arm, and gives every trial its own fixed intercept, so that only differences within trials inform the treatment effects. The <em>contrast-based</em> route first turns each trial into log odds ratios against a reference arm &#40;the route of the page &quot;Network meta-analysis from contrasts: glucose-lowering drugs&quot;, whose helper code is reused here&#41;. With REML estimation the two routes are the same model, and the page checks that they give the same numbers.</p>
 <p>The data are <code>dat.hasselblad1998</code> from Metadat.jl: 24 trials &#40;50 arms, two trials with three arms&#41; of four smoking cessation strategies: no contact, self-help, individual counselling and group counselling. The outcome is the number of participants who had stopped smoking at follow-up.</p>

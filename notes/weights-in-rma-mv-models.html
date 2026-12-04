@@ -74,12 +74,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Weights in models fitted with rma.mv()</p><h1>Weights in models fitted with rma.mv()</h1><p class="check-badge">Checked against R metafor 5.3-4: 19 values, largest difference 1.1e-7 (tolerance 1.0e-6). <a href="../r-check/notes/weights-in-rma-mv-models.html">Details</a></p><h2 id="description">Description</h2>
 <p>Meta-analysis rests on weighting: precise estimates count for more than imprecise ones. For a set of independent estimates, as handled by <code>rma&#40;&#41;</code>, the rule is simple and every textbook gives it. In the more general models fitted by <code>rma.mv&#40;&#41;</code>, with several random effects or correlated sampling errors, an estimate no longer has a weight of its own: the model produces a whole weight matrix, and the &quot;weight&quot; of one estimate is a row sum of it. This page works through both cases and shows that the matrix route reproduces the model estimate exactly. It runs.</p>
 <p>Part 1 uses the 13 BCG vaccine trials &#40;<code>dat.bcg</code>, log risk ratios&#41; and compares the weights of an equal-effects and a random-effects model in a forest plot. Part 2 uses the 56 effect sizes from schools nested in districts &#40;<code>dat.konstantopoulos2011</code>&#41; and a multilevel model with random effects for districts and for schools within districts.</p>

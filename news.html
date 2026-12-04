@@ -74,17 +74,17 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
 <h1>News</h1><p class="small see-also">See also the other page on this topic: <a href="updates.html">Updates: what changed in the Julia version, by date</a>.</p>
 <h2 id="changelog">Changelog</h2><p>This package has not been released yet; these are development notes, dated from the project's records. What you can do now: fit random- and mixed-effects models, compute effect sizes, get forest-plot layouts, fit multilevel models and run bias tests (see <a href="getting-started.html">Getting started</a>). What does not work yet is on the <a href="limitations.html">Limitations</a> page.</p>
 <ul>
 <li><strong>2026-11-26 (night).</strong> The first five groups of work wrote the Julia code and reference test suites: effect sizes and reshape, univariate models and result methods, plots, diagnostics, bias, robust, profile, selmodel and permutest, rma.mv, vcalc and matreg.</li>
-<li><strong>2026-11-27.</strong> The second to sixth groups of work were merged into <code>Metafor.jl</code>, giving 205 exported names at the time of the merge (the current build has 326). The sixth group added rma.glmm methods, utilities and the dataset loader.</li>
+<li><strong>2026-11-27.</strong> The second to sixth groups of work were merged into <code>Metafor.jl</code>, giving 205 exported names at the time of the merge (the current build has 327). The sixth group added rma.glmm methods, utilities and the dataset loader.</li>
 <li><strong>2026-11-27.</strong> Plots: the plot notes say the Julia renderer now lays out multi-panel plots and that the radial plot was fixed except for stacked fractions. A later project summary still lists the multi-panel figures and the radial plot as not ready to ship. The two statements conflict, and this site cannot settle which is right; treat these plots as unconfirmed (see <a href="plots.html">Plots</a>).</li>
 <li><strong>2026-11-27.</strong> Univariate models: switching the exported influence functions to the newer set was tried and rolled back, and a broken test of an exact multivariate-normal probability calculation (pmvnorm) was replaced. A finding for later work: a root-finding step used in one p-value calculation (uniroot) should clamp its end values to plus or minus the largest representable number (DBL_MAX), as R does; this moved saddlepoint p-values by about 1e-6.</li>
 </ul>

@@ -74,12 +74,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Estimators of between-study variance, Knapp-Hartung and robust inference</p><h1>Estimators of between-study variance, Knapp-Hartung and robust inference</h1><p class="check-badge">Checked against R metafor 5.3-4: 95 values, largest difference 5.7e-14 (tolerance 1.0e-6). <a href="../r-check/analyses/raudenbush2009.html">Details</a></p><h2 id="description">Description</h2>
 <p>A random-effects meta-analysis needs an estimate of the between-study variance τ², and the choice of estimator changes the pooled effect and its standard error. This page puts five estimators side by side on one data set, the 19 teacher-expectancy experiments in <code>dat.raudenbush1985</code> &#40;standardised mean differences <code>yi</code>, sampling variances <code>vi</code>, and the weeks of prior contact <code>weeks</code>&#41;, and then looks at three ways to test the effect of a moderator: the usual z-test, the Knapp-Hartung adjustment &#40;a t- or F-test with an adjusted variance&#41; and cluster-robust &#40;sandwich&#41; standard errors. It finishes with prediction intervals and BLUPs.</p>
 <p>The page is an original write-up, inspired by the treatment of these data in the metafor project&#39;s worked examples &#40;see the credit line at the end&#41;. A companion page covers the REML fit, predictions and plot in more detail.</p>

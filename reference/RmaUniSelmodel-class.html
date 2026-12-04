@@ -74,12 +74,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Type</p>
 <h1><code>RmaUniSelmodel</code></h1>
 <article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.RmaUniSelmodel" href="#Metafor.RmaUniSelmodel"><code>Metafor.RmaUniSelmodel</code></a><span class="docstring-category">Type</span><span class="docstring-source">Defined in the package source, lines 24 to 106</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">struct RmaUniSelmodel
@@ -163,17 +163,16 @@ end</pre></div></article>
 <p>Julia type for the R class <code>rma.uni.selmodel</code>. There is no R function of this name.</p>
 <p>R metafor is by Wolfgang Viechtbauer, GPL (>= 2). The Julia version translates it and may differ in defaults and options; see Limitations.</p>
 <h2 id="compared-with-r">Compared with R</h2>
-<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (208 of 212 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 208 of 212 recorded cases matched. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (142 of 156 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 142 of 156 recorded cases matched. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>selmodel (17 BFGS types)</dd>
-<dt>R reference cases</dt><dd>212 (35 are R errors)</dd>
-<dt>Matched by Julia</dt><dd>208 matched (project notes).</dd>
-<dt>Unmatched, measured gap</dt><dd>4 not implemented: Nelder-Mead, nlminb and stepcon (Rsolnp/nloptr) optimisers. Since this record Nelder-Mead, nlminb and stepcon (a translation of Rsolnp) are available; the 2 stepcon cases of the old reference were made without Rsolnp and are stale (stepcon now fits). the later check (26 new R cases): stepcon interior fits agree with R to 4.5e-7, fits with deltas on the bound to 1.6e-4 (R itself is not reproducible there), LRT.tau2 of stepcon is decided by rounding in R; nloptr, alabama and constrOptim.nl are not available.</dd>
-<dt>Tolerance recorded</dt><dd>not recorded</dd>
-<dt>Source</dt><dd><code>The project notes section 4; project notes</code></dd>
+<dt>Group</dt><dd>selmodel() on rma.uni fits and the result methods</dd>
+<dt>R reference cases</dt><dd>156 (fresh R 5.3-4 cases: 20 fits (types beta, halfnorm, negexp, logistic, power, negexppow, stepfun with 1 to 3 steps, alternative greater, less, two.sided, base fits REML, ML, DL, FE, with moderators, level 90, k = 8; 2 error paths, 1 R convergence error) with fit elements, coef, vcov, predict, confint, anova, print, summary; 9 of them are R errors); rtol 1e-6 (plus atol 1e-8) for every numeric element</dd>
+<dt>Matched by Julia</dt><dd>142 of 156 matched (fresh run, same inputs both sides). 1267 of 1299 numeric values within the tolerance in the cases compared (largest relative gap among the cases that matched, where the R value is at least 1e-3: 5.8e-07); text and logical elements exact in the matching cases. 9 of 9 R errors are also errors in metafor for Julia, 9 with R's exact message.</dd>
+<dt>Unmatched, measured gap</dt><dd>14 cases do not match; the estimates agree and the differences are in standard errors that come from a numerical Hessian. (1) 6 cases, beta model on k = 8 (tau2 and delta.2 at their bounds): relative gaps 1.1e-6 to 5.5e-5 (printed se of delta.2 1.8522 against R 1.8521). (2) 4 cases, step function on an FE fit: se.delta 1516.6046 against R 1516.6065 (1.3e-6 relative). (3) 4 print and summary cases of two other step-function fits: the numbers are inside the tolerance and one printed value differs in the fourth decimal (614.5307 against R 614.5308; 1813.5928 against R 1813.5933). R against itself with one outcome changed by 1e-12 moves these standard errors by 9e-8 to 2.7e-4. Not covered: confint of types other than those run; plot.</dd>
+<dt>Tolerance recorded</dt><dd>rtol 1e-6</dd>
+<dt>Source</dt><dd><code>fresh run 2026-12-04 (R 5.3-4)</code></dd>
 </dl>
-<p class="notice">The number 4 in the gap text counts R test cases, not optimisers: 212 R cases were recorded and 208 matched, so 4 did not. The record names three optimisers (Nelder-Mead, nlminb and stepcon) for these cases and does not say which case needs which. Since then Nelder-Mead and nlminb are available and stepcon is fitted (a translation of Rsolnp); in the 1 December check 210 of the 212 cases match and the 2 that do not are stale stepcon cases, because the old reference was made without Rsolnp (an independent reviewer compared stepcon with new R runs, see the Limitations page). The Base functions page lists a Julia translation of R's general Nelder-Mead routine (optim); that row is about the routine that rma.mv can use, not about selmodel, so the two statements refer to different things.</p>
-<p class="note">These figures are for the whole group of 2 names tested together (the Group line above); they are not a count for this function alone. See <a href="../verification.html#selmodel">this group on the Verification page</a>.</p>
+<p class="note">These figures are for the whole group of 2 names tested together (the Group line above); they are not a count for this function alone. See <a href="../verification.html#selmodel_fresh">this group on the Verification page</a>.</p>
 <h2 id="same-function-elsewhere">Same function elsewhere</h2><div class="same-elsewhere"><ul><li>R metafor has no function of this name: it is a Julia-side type. R metafor: <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>.</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/index.html">the reference index of the Python version</a></li></ul></div>
   </main>
   

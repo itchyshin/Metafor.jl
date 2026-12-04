@@ -74,12 +74,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Type</p>
 <h1><code>RmaMv</code></h1>
 <article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.RmaMv" href="#Metafor.RmaMv"><code>Metafor.RmaMv</code></a><span class="docstring-category">Type</span><span class="docstring-source">Defined in the package source, lines 18 to 125</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">struct RmaMv
@@ -182,16 +182,16 @@ end</pre></div></article>
 <p>Julia type for the R class <code>rma.mv</code>. There is no R function of this name.</p>
 <p>R metafor is by Wolfgang Viechtbauer, GPL (>= 2). The Julia version translates it and may differ in defaults and options; see Limitations.</p>
 <h2 id="compared-with-r">Compared with R</h2>
-<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (97 of 101 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 97 of 101 recorded cases matched. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (720 of 742 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 720 of 742 recorded cases matched. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>rma.mv</dd>
-<dt>R reference cases</dt><dd>101 full fits (without R error); 94 likelihood checks at R's estimates that can be fixed</dd>
-<dt>Matched by Julia</dt><dd>Full fits: 97 of 101 matched (project notes). Likelihood at R's estimates: 93 of 94 (project notes).</dd>
-<dt>Unmatched, measured gap</dt><dd>Older record, before the nlminb translation of 30 November: R's nlminb stops short: 1e-6 to 1e-4 in p-values and tau2 (berkey and kon optimizer cases up to 9e-4 in p-values). sp-SPGAU and two-UN-HCS differ because R stops at a worse optimum; two-UN-HCS makes metafor for Julia raise a convergence error; sp-SPLIN: R's nlminb fails and Julia errors like R; R's ucminf routine is not translated (the rma_mv help says the name is accepted and run through a BFGS substitute, so results can differ from R's). Likelihood check two-UN-HCS QM 3.6e-7.</dd>
-<dt>Tolerance recorded</dt><dd>not recorded</dd>
-<dt>Source</dt><dd><code>The project notes section 4; project notes</code></dd>
+<dt>Group</dt><dd>rma.mv fits and the result methods applied to them</dd>
+<dt>R reference cases</dt><dd>742 (fresh R 5.3-4 cases: 37 fits (nested, crossed, observation level, random slope with struct GEN, FE, W, fixed sigma2, V matrix with struct UN, CS, HCS, AR, HAR, ID, DIAG on berkey1998 with REML and ML, two random terms, test z, t, knha, NA rows, subset, slab, 5 error paths) with the same operations as rma.uni (ranef, blup, predict, confint, anova, profile excluded); 62 of them are R errors); rtol 1e-6 (plus atol 1e-8) for every numeric element</dd>
+<dt>Matched by Julia</dt><dd>720 of 742 matched (fresh run, same inputs both sides). 32978 of 33237 numeric values within the tolerance in the cases compared (largest relative gap among the cases that matched, where the R value is at least 1e-3: 1.9e-06); text and logical elements exact in the matching cases. 62 of 62 R errors are also errors in metafor for Julia, 62 with R's exact message.</dd>
+<dt>Unmatched, measured gap</dt><dd>22 cases do not match. (1) 17 cases, random slope (random = ~ year | district, struct = GEN, konstantopoulos2011, year not centred): the two programs stop in different basins, logLik -32.2046 in metafor for Julia against -31.8685 in R (AIC 72.409 against 71.737). R lands on metafor for Julia's answer when one outcome is changed by 1e-12, and with year measured from 1976 both give logLik -31.8685. (2) confint of one struct UN fit on berkey1998, lower limit of rho: -0.599644 against R -0.599619 (4.2e-5 relative), 1 case. (3) 2 predict cases (nested with year, test z and test t): confidence limits near zero differ by 2.3e-6 to 1.7e-5 relative. (4) predict on a fit with NA rows: metafor for Julia returns 11 values for pi.se where R returns 13 (1 case). (5) ranef on an FE fit: the reference holds no comparable element, harness limit (1 case). Not covered: struct SP*, GDIAG, R matrices, Rscale, phylogenetic structures, confint of the two-term UN + ID fit (R used more than 8 GB and was stopped).</dd>
+<dt>Tolerance recorded</dt><dd>rtol 1e-6</dd>
+<dt>Source</dt><dd><code>fresh run 2026-12-04 (R 5.3-4)</code></dd>
 </dl>
-<p class="note">These figures are for the whole group of 2 names tested together (the Group line above); they are not a count for this function alone. See <a href="../verification.html#rma_mv">this group on the Verification page</a>.</p>
+<p class="note">These figures are for the whole group of 2 names tested together (the Group line above); they are not a count for this function alone. See <a href="../verification.html#rma_mv_fits_fresh">this group on the Verification page</a>.</p>
 <h2 id="same-function-elsewhere">Same function elsewhere</h2><div class="same-elsewhere"><ul><li>R metafor has no function of this name: it is a Julia-side type. R metafor: <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>.</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/index.html">the reference index of the Python version</a></li></ul></div>
   </main>
   

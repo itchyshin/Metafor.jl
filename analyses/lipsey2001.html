@@ -74,12 +74,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</p><h1>Lipsey and Wilson (2001): meta-analysis of standardised mean differences with moderators</h1><p class="check-badge">Checked against R metafor 5.3-4: 39 values, largest difference 2.4e-12 (tolerance 1.0e-6). <a href="../r-check/analyses/lipsey2001.html">Details</a></p><h2 id="description">Description</h2>
 <p>The wiki entry that carries this name is an old page that says it is outdated and points to a newer version. This page is a current replacement for the topic the name stands for: the analysis workflow taught in Lipsey and Wilson&#39;s textbook <em>Practical Meta-Analysis</em> &#40;2001&#41; for studies that compare two groups on a continuous outcome. The workflow is: convert each study to a standardised mean difference with the small-sample correction &#40;Hedges&#39; g&#41;; combine the studies with a random-effects model whose between-study variance is estimated by the method of moments; judge heterogeneity with the Q statistic; and explain heterogeneity with moderators, either a categorical moderator &#40;the textbook&#39;s &quot;analogue to the ANOVA&quot;&#41; or a continuous one &#40;a weighted regression&#41;. In metafor all of it is <code>escalc</code> followed by <code>rma</code>, with the <code>mods</code> argument for the moderators.</p>
 <p>The data are invented for this page: ten two-group studies with a post-test mean, standard deviation and sample size per group, a setting &#40;school or clinic&#41; and the hours of treatment. The file <code>studies.csv</code> and the script <code>make_data.R</code> that wrote it are in this folder; no real data are used.</p>

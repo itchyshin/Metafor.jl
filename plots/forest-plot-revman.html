@@ -74,12 +74,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="../plots.html">Plots</a> / Forest plot in a RevMan-like layout</p><h1>Forest plot in a RevMan-like layout</h1><p class="check-badge">Checked against R metafor 5.3-4: 35 values, largest difference 4.3e-14 (tolerance 1.0e-6). <a href="../r-check/plots/forest-plot-revman.html">Details</a></p><p class="small r-link-line">Wolfgang Viechtbauer's page for this plot: <a href="https://www.metafor-project.org/doku.php/plots:forest_plot_revman">metafor project site</a>.</p><h2 id="description">Description</h2>
 <p>Systematic reviews written with the Cochrane software RevMan usually show each trial on one row: the number of events and participants in each arm, a square sized by the trial&#39;s weight, the odds ratio with its confidence interval, and a diamond for the pooled result. This page builds that kind of figure with <code>forest</code>, from one small made-up data set: eight trials of a binary outcome &#40;events out of group size, treatment and control arm&#41;. The data are invented for this page, describe no real trial, and are stored in <code>trials.csv</code> &#40;written by <code>make_data.R</code>&#41;. Trial E has no events in either arm; such a trial carries no information about an odds ratio, so <code>escalc&#40;..., drop00 &#61; TRUE&#41;</code> sets its effect size to missing and the model is fitted to the other seven.</p>
 <p>The pooled result is a random-effects model with the DerSimonian-Laird estimator of the between-trial variance, as in many RevMan reviews. The layout uses only options of <code>forest</code>: count columns through <code>ilab</code>, weights through <code>showweights</code>, a log-scaled axis labelled in odds ratios through <code>atransf</code> and <code>at</code>, and column headings through <code>header</code>.</p>

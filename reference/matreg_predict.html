@@ -76,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>matreg_predict</code></h1>
 <p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/predict.matreg.html">predict.matreg on the metafor reference site</a>.</p>
@@ -96,9 +96,7 @@
 <p>With several predicted values, setting adjust to true yields confidence intervals with a Bonferroni-corrected width. For example, the function gives (100-5/$k_{new}$)% CIs instead of 95% CIs, where $k_{new}$ counts the predicted values that were computed.</p>
 
 <h2 id="value">Value</h2><p>A MatregPredict struct (R class c(&quot;predict.matreg&quot;,&quot;list.rma&quot;)) with fields pred, se, ci_lb, ci_ub and, with addx=true, X. If vcov=true (and no transf), a NamedTuple (pred=MatregPredict, vcov=Matrix, vcov_names=Vector{String}) is returned instead. <span class="jl-note">The object prints like R's print.list.rma; as_data_frame gives a data frame.</span></p><table class="ref"><thead><tr><th>Julia field</th><th>R name</th><th>Description</th></tr></thead><tbody><tr><td><code>pred</code></td><td><code>pred</code></td><td>predicted value(s).</td></tr><tr><td><code>se</code></td><td><code>se</code></td><td>corresponding standard error(s).</td></tr><tr><td><code>ci_lb</code></td><td><code>ci.lb</code></td><td>lower bound of the confidence interval(s).</td></tr><tr><td><code>ci_ub</code></td><td><code>ci.ub</code></td><td>upper bound of the confidence interval(s).</td></tr><tr><td><code>X</code></td><td><code>X</code></td><td>the moderator/predictor value(s) used to calculate the predicted values (only when addx is true).</td></tr><tr><td><span class="small">(other fields)</span></td><td><code>...</code></td><td>some additional elements/values.</td></tr></tbody></table>
-<h2 id="note">Note</h2><pre class="preformatted">Under the 'Regular R Matrix' case (see matreg), confidence intervals are constructed based on the critical values from a t-distribution with $k-p$ degrees of freedom, where $p$ denotes the total number of coefficients (i.e., including the intercept term if the model includes one). Otherwise, critical values from a standard normal distribution (i.e., $\pm 1.96$ for level=95) are used.
-
-When using the transf option, the transformation is applied to the predicted values and the corresponding interval bounds. The standard errors are omitted from the printed output. Also, vcov is ignored when using the transf option.</pre>
+<h2 id="note">Note</h2><p>Under the 'Regular R Matrix' case (see matreg), confidence intervals are constructed based on the critical values from a t-distribution with $k-p$ degrees of freedom, where $p$ denotes the total number of coefficients (i.e., including the intercept term if the model includes one). Otherwise, critical values from a standard normal distribution (i.e., $\pm 1.96$ for level=95) are used.</p><p>When using the transf option, the transformation is applied to the predicted values and the corresponding interval bounds. The standard errors are omitted from the printed output. Also, vcov is ignored when using the transf option.</p>
 <h2 id="author">Author</h2><p>Wolfgang Viechtbauer (wvb@metafor-project.org, https://www.metafor-project.org).</p><p><span class="jl-note">Julia version (metafor for Julia): Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</span></p><p class="small">Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).</p>
 <h2 id="references">References</h2><ul class="refs"><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li></ul>
 <h2 id="examples">Examples</h2><p class="small">A worked example in Julia (the file <code>examples/rd/predict.matreg.jl</code> in the repository, without the lines that record its output), with all of its comments. The script below was run when this page was built: a statement that raised an error in Julia is commented out, with that error, so the script runs as printed.</p>

@@ -9,7 +9,9 @@
   try { var t = localStorage.getItem("mf-theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
 })();
 </script>
-
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false})"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
@@ -74,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / R help topic</p>
 <h1><code>influence.rma.mv</code></h1>
 <p class="lead">Model Diagnostics for 'rma.mv' Objects</p>
@@ -194,15 +196,7 @@ hatvalues(x::Rma; type=&quot;diagonal&quot;, na_action=&quot;na.omit&quot;)</pre
 <p>Roughly, the DFBETAS value(s) give the number of standard deviations by which the estimated coefficient(s) move(s) when the $i$th case is excluded from the model fitting.</p>
 
 <h2 id="value">Value</h2><p>cooks_distance returns a Vector (one value per case). dfbetas returns a table with one column per model coefficient (one row per case). hatvalues returns either a Vector with the diagonal elements of the hat matrix or the entire hat matrix (a Matrix).</p>
-<h2 id="note">Note</h2><pre class="preformatted">The variable specified via cluster is assumed to be of the same length as the data originally passed to the rma_mv function. Any subsetting and removal of studies with missing values that was applied during the model fitting is also automatically applied to the variable specified via the cluster argument.
-
-Leave-one-out diagnostics are calculated by refitting the model $k$ times (where $k$ denotes the number of cases). Depending on how large $k$ is, it may take a few moments to finish the calculations. For complex models fitted with rma_mv, this can become computationally expensive.
-
-In R, one can speed things up on machines with multiple cores by setting parallel=&quot;snow&quot; or parallel=&quot;multicore&quot; and ncpus to some value larger than 1. Parallel processing is not available yet in Julia; the refits run one after the other.
-
-Alternatively, one can also set reestimate=false, in which case any variance/correlation components in the model are not re-estimated after deleting the $i$th case from the dataset. Doing so only yields an approximation to the Cook's distances and DFBETAS values that ignores the influence of the $i$th case on the variance/correlation components, but is considerably faster (and often yields similar results).
-
-It may not be possible to fit the model after deletion of the $i$th case from the dataset. This will result in NaN values for that case.</pre>
+<h2 id="note">Note</h2><p>The variable specified via cluster is assumed to be of the same length as the data originally passed to the rma_mv function. Any subsetting and removal of studies with missing values that was applied during the model fitting is also automatically applied to the variable specified via the cluster argument.</p><p>Leave-one-out diagnostics are calculated by refitting the model $k$ times (where $k$ denotes the number of cases). Depending on how large $k$ is, it may take a few moments to finish the calculations. For complex models fitted with rma_mv, this can become computationally expensive.</p><p><span class="jl-note">In R, one can speed things up on machines with multiple cores by setting parallel=&quot;snow&quot; or parallel=&quot;multicore&quot; and ncpus to some value larger than 1.</span> <span class="jl-note">Parallel processing is not available yet in Julia; the refits run one after the other.</span></p><p>Alternatively, one can also set reestimate=false, in which case any variance/correlation components in the model are not re-estimated after deleting the $i$th case from the dataset. Doing so only yields an approximation to the Cook's distances and DFBETAS values that ignores the influence of the $i$th case on the variance/correlation components, but is considerably faster (and often yields similar results).</p><p>It may not be possible to fit the model after deletion of the $i$th case from the dataset. This will result in NaN values for that case.</p>
 <h2 id="author">Author</h2><p>Wolfgang Viechtbauer (wvb@metafor-project.org, https://www.metafor-project.org).</p><p><span class="jl-note">Julia version (metafor for Julia): Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</span></p><p class="small">Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).</p>
 <h2 id="references">References</h2><ul class="refs"><li>Belsley, D. A., Kuh, E., &amp; Welsch, R. E. (1980). Regression diagnostics. New York: Wiley.</li><li>Cook, R. D., &amp; Weisberg, S. (1982). Residuals and influence in regression. London: Chapman and Hall.</li><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li><li>Viechtbauer, W. (2021). Model checking in meta-analysis. In C. H. Schmid, T. Stijnen, &amp; I. R. White (Eds.), Handbook of meta-analysis (pp. 219–254). Boca Raton, FL: CRC Press. <a href="https://doi.org/10.1201/9781315119403">https://doi.org/10.1201/9781315119403</a></li><li>Viechtbauer, W., &amp; Cheung, M. W.-L. (2010). Outlier and influence diagnostics for meta-analysis. Research Synthesis Methods, 1(2), 112–125. <a href="https://doi.org/10.1002/jrsm.11">https://doi.org/10.1002/jrsm.11</a></li></ul>
 <h2 id="see-also">See also</h2><p><a href="rstudent.html"><code>rstudent</code></a> for externally standardized residuals and <a href="weights.html"><code>weights</code></a> for model fitting weights.</p>

@@ -658,6 +658,7 @@ window.MF_PAGES = [
 ["reference/selmodel.html","selmodel","Reference"],
 ["reference/set_list_rma.html","set_list_rma","Reference"],
 ["reference/set_mfopt_raw.html","set_mfopt_raw","Reference"],
+["reference/set_seed.html","set_seed","Reference"],
 ["reference/setattr_bang.html","setattr!","Reference"],
 ["reference/setmfopt.html","setmfopt","Reference"],
 ["reference/sigma.html","sigma","Reference"],

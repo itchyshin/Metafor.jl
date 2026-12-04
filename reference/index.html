@@ -74,15 +74,15 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <h1>Reference</h1>
 <p class="small r-link-line">R's own documentation: <a href="https://wviechtb.github.io/metafor/reference/index.html">every R function, one page each</a> (Wolfgang Viechtbauer's site).</p>
-<p>Every function and result type in the package (326 in all: 259 functions and 67 types, of which 17 are data types listed last), grouped as in R's metafor documentation. Click a name to see how to call it. Each name is listed once, in the section of its main R topic; a section near the end holds names that have no R counterpart, and the last section, Data types, holds the building blocks that hold your data.</p>
+<p>Every function and result type in the package (327 in all: 260 functions and 67 types, of which 17 are data types listed last), grouped as in R's metafor documentation. Click a name to see how to call it. Each name is listed once, in the section of its main R topic; a section near the end holds names that have no R counterpart, and the last section, Data types, holds the building blocks that hold your data.</p>
 <p class="small">The Status column uses one rule on every page; it is explained on the <a href="../verification.html">Verification</a> page.</p>
 <p>The section counts below can differ from those on the <a href="../compared-with-r.html">Compared with R</a> page because the two pages count different things: this page counts Julia names, once each, in the section of their main R topic; that page has one entry per R function, and methods for one result type, such as <code>forest.rma</code>, are separate entries.</p>
 <ul class="toc-list"><li><a href="#effect-sizes-outcome-measures-data-prep">Effect Sizes / Outcome Measures / Data Prep</a> (7)</li>
@@ -95,7 +95,7 @@
 <li><a href="#extractor-functions">Extractor Functions</a> (18)</li>
 <li><a href="#convenience-functions">Convenience Functions</a> (84)</li>
 <li><a href="#other-methods">Other Methods</a> (18)</li>
-<li><a href="#julia-side-types-and-helpers">Julia-side types and helpers</a> (82)</li>
+<li><a href="#julia-side-types-and-helpers">Julia-side types and helpers</a> (83)</li>
 <li><a href="#data-types">Data types</a> (17)</li></ul>
 <h2 id="effect-sizes-outcome-measures-data-prep">Effect Sizes / Outcome Measures / Data Prep</h2><p>Functions to compute various types of effect sizes / outcome measures and for data preparation.</p>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
@@ -122,16 +122,16 @@
 <tr><td><a href="addpoly_default.html"><code>addpoly_default</code></a></td><td>addpoly.default</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="addpoly_predict.html"><code>addpoly_predict</code></a></td><td>addpoly.predict.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="addpoly_rma.html"><code>addpoly_rma</code></a></td><td>addpoly.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="baujat.html"><code>baujat</code></a></td><td>baujat, baujat.rma</td><td><span class="badge match">Matches R, tolerance not recorded</span></td></tr>
+<tr><td><a href="baujat.html"><code>baujat</code></a></td><td>baujat, baujat.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="forest.html"><code>forest</code></a></td><td>forest, forest.cumul.rma, forest.default, ...</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="forest_cumul_trace.html"><code>forest_cumul_trace</code></a></td><td>forest.cumul.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="forest_cumul_trace.html"><code>forest_cumul_trace</code></a></td><td>forest.cumul.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="forest_default_trace.html"><code>forest_default_trace</code></a></td><td>forest.default</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="forest_trace.html"><code>forest_trace</code></a></td><td>forest.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="funnel.html"><code>funnel</code></a></td><td>funnel, funnel.default, funnel.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="funnel_default_trace.html"><code>funnel_default_trace</code></a></td><td>funnel.default</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="funnel_trace.html"><code>funnel_trace</code></a></td><td>funnel.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="gosh.html"><code>gosh</code></a></td><td>gosh, gosh.rma</td><td><span class="badge caution">Group result only; this function itself not verified</span></td></tr>
-<tr><td><a href="labbe.html"><code>labbe</code></a></td><td>labbe, labbe.rma</td><td><span class="badge match">Matches R, tolerance not recorded</span></td></tr>
+<tr><td><a href="labbe.html"><code>labbe</code></a></td><td>labbe, labbe.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="llplot.html"><code>llplot</code></a></td><td>llplot</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="plot_cumul.html"><code>plot_cumul</code></a></td><td>plot.cumul.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="plot_gosh.html"><code>plot_gosh</code></a></td><td>plot.gosh.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
@@ -144,7 +144,7 @@
 <tr><td><a href="plot_selmodel.html"><code>plot_selmodel</code></a></td><td>plot.rma.uni.selmodel</td><td><span class="badge caution">Group result only; this function itself not verified</span></td></tr>
 <tr><td><a href="plot_vif.html"><code>plot_vif</code></a></td><td>plot.vif.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="points_regplot.html"><code>points_regplot</code></a></td><td>points.regplot</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="profile.html"><code>profile</code></a></td><td>profile.rma.uni, profile.rma.mv</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="profile.html"><code>profile</code></a></td><td>profile.rma.uni, profile.rma.mv</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="profile_rma_ls.html"><code>profile_rma_ls</code></a></td><td>profile.rma.ls</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="profile_rma_mv.html"><code>profile_rma_mv</code></a></td><td>profile.rma.mv</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="profile_rma_uni.html"><code>profile_rma_uni</code></a></td><td>profile.rma.uni</td><td><span class="badge ok">Measured</span></td></tr>
@@ -153,7 +153,7 @@
 <tr><td><a href="qqnorm_rma_glmm.html"><code>qqnorm_rma_glmm</code></a></td><td>qqnorm.rma.glmm</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></td><td>qqnorm.rma.mv</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="radial.html"><code>radial</code></a></td><td>radial, radial.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="regplot.html"><code>regplot</code></a></td><td>regplot, regplot.rma</td><td><span class="badge match">Matches R, tolerance not recorded</span></td></tr>
+<tr><td><a href="regplot.html"><code>regplot</code></a></td><td>regplot, regplot.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="rtext_profile.html"><code>rtext_profile</code></a></td><td>print.profile.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 </tbody></table>
 <h2 id="publication-bias">Publication Bias</h2><p>Functions for detecting, assessing the impact of, and correcting for publication bias (funnel plot asymmetry / small-study effects).</p>
@@ -355,7 +355,7 @@
 <tr><td><a href="tail_list_rma.html"><code>tail_list_rma</code></a></td><td>tail.list.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 </tbody></table>
 <h2 id="julia-side-types-and-helpers">Julia-side types and helpers</h2><p>Names with no R function of the same name: result containers (the objects that functions return), plot-layout functions and data-frame helpers. For example, the not-implemented error is raised when an R option is not available yet in Julia.</p>
-<details><summary>Show the 82 helpers and result types (you rarely call these directly)</summary>
+<details><summary>Show the 83 helpers and result types (you rarely call these directly)</summary>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
 <tr><td><a href="AnovaLRT-class.html"><code>AnovaLRT</code></a> <span class="tag">type</span></td><td>class anova.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="AnovaWald-class.html"><code>AnovaWald</code></a> <span class="tag">type</span></td><td>class anova.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
@@ -394,7 +394,7 @@
 <tr><td><a href="ncol.html"><code>ncol</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="NotImplementedInPort-class.html"><code>NotImplementedInPort</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="nrow.html"><code>nrow</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="PermutestRmaUni-class.html"><code>PermutestRmaUni</code></a> <span class="tag">type</span></td><td>class permutest.rma.uni</td><td><span class="badge match">Matches R, tolerance not recorded</span></td></tr>
+<tr><td><a href="PermutestRmaUni-class.html"><code>PermutestRmaUni</code></a> <span class="tag">type</span></td><td>class permutest.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="plot.html"><code>plot</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="points.html"><code>points</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="PredictRma-class.html"><code>PredictRma</code></a> <span class="tag">type</span></td><td>class predict.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
@@ -405,7 +405,7 @@
 <tr><td><a href="rcall.html"><code>rcall</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="rclass.html"><code>rclass</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="read_metadat.html"><code>read_metadat</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="RegtestResult-class.html"><code>RegtestResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="RegtestResult-class.html"><code>RegtestResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="RFormula-class.html"><code>RFormula</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="RFun-class.html"><code>RFun</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="Rma-class.html"><code>Rma</code></a> <span class="tag">type</span></td><td>class rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
@@ -419,13 +419,14 @@
 <tr><td><a href="RmaUni-class.html"><code>RmaUni</code></a> <span class="tag">type</span></td><td>class rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="RmaUniSelmodel-class.html"><code>RmaUniSelmodel</code></a> <span class="tag">type</span></td><td>class rma.uni.selmodel</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="rnorm_r.html"><code>rnorm_r</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="RobustRma-class.html"><code>RobustRma</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="RobustRma-class.html"><code>RobustRma</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="rownames.html"><code>rownames</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="RResult-class.html"><code>RResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="rtext_selmodel.html"><code>rtext_selmodel</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="rwidth.html"><code>rwidth</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="SelmodelCIError-class.html"><code>SelmodelCIError</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="SelmodelConfint-class.html"><code>SelmodelConfint</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="set_seed.html"><code>set_seed</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="setattr_bang.html"><code>setattr!</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="sigma.html"><code>sigma</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="SummaryGlmm-class.html"><code>SummaryGlmm</code></a> <span class="tag">type</span></td><td>class summary.rma (glmm)</td><td><span class="badge caution">Group member, not itemised</span></td></tr>

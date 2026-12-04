@@ -74,12 +74,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>regplot</code></h1>
 <p class="small">Worked figures drawn with this function, in Julia and in R: <a href="../plots/regplot.html">the regplot page of the Plots gallery</a>.</p>
@@ -465,17 +465,17 @@ regplot&#40;x::RmaUniSelmodel; kwargs...&#41;</code></pre>
 <p>Translation of R&#39;s <code>regplot.rma&#40;&#41;</code> for <code>RmaUni</code> fits with moderators. Returns R&#39;s <code>regplot</code> data frame as columns <code>slab</code>, <code>ids</code>, <code>xi</code>, <code>yi</code>, <code>pch</code>, <code>psize</code>, <code>col</code>, <code>bg</code>, <code>label</code>, <code>order</code> &#40;and <code>pred</code>&#41;, plus <code>offset</code>, <code>labsize</code>, <code>trace</code> and <code>fig</code>. Not translated: an object from <code>predict&#40;&#41;</code> passed to <code>pred</code> is accepted only as a <code>predict</code> result with <code>xvals</code>; <code>rma.glmm</code> objects. For <code>rma_mv</code> and <code>selmodel</code> fits see the methods in forest<em>regplot</em>mv_selmodel.jl.</p>
 </div></article>
 <h3>Compared with R</h3>
-<div class="notice"><p><strong>Status: <span class="badge match">Matches R, tolerance not recorded</span></strong>. This label follows from the figures of the group below. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (23 of 24 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 23 of 24 recorded cases matched. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>regplot</dd>
-<dt>R reference cases</dt><dd>8</dd>
-<dt>Matched by Julia</dt><dd>8 matched (project notes).</dd>
-<dt>Unmatched, measured gap</dt><dd>none</dd>
-<dt>Tolerance recorded</dt><dd>not recorded</dd>
-<dt>Source</dt><dd><code>project notes</code></dd>
+<dt>R reference cases</dt><dd>24 (fresh R 5.3-4 calls; 4 of them are R errors); rtol 1e-9 (plus atol 1e-12) for closed-form fits; rtol 1e-6 (plus atol 1e-9) for REML fits</dd>
+<dt>Matched by Julia</dt><dd>23 of 24 matched (fresh run): 19 of 20 value cases within tolerance; 4 of 4 R errors reproduced with R's exact message.</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case. rma(mods = ~ ablat + year) with mod = &quot;ablat&quot;, pi = TRUE (year uncentred, ill-conditioned): prediction-band polygon y, element 1569: R -0.0564119291333809, Julia -0.05641192907557446 (absolute 5.8e-11, relative 1.02e-9, just above rtol 1e-9).</dd>
+<dt>Tolerance recorded</dt><dd>rtol 1e-9; rtol 1e-6</dd>
+<dt>Source</dt><dd><code>fresh run 4 Dec 2026: results-jl-plots.json</code></dd>
 </dl>
-<p class="note">Trace-level comparison; not pixel identical.</p>
-<p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#regplot">this group on the Verification page</a>.</p>
+<p class="note">Trace-level comparison with real R 5.3-4 (every graphics primitive R's own plot function calls is recorded with its arguments; metafor for Julia's recorder is compared with it); not pixel identical. Compared: sequence of primitives; x, y, x0, y0, x1, y1, xleft, ybottom, xright, ytop, a, b, h, v, at, side, mat, xlim, ylim, usr, col, border, bg, lty, pch, lwd, adj, pos, font, labels, text, legend, cex, xlab, ylab, main; the returned list or data frame. Largest gap among passing value cases: kind A relative 5.5e-10 (absolute 5.5e-11, regplot on an uncentred year moderator), kind B within 6.3e-13 absolute. Models: bcg (k = 13; DL, REML, FE, one and two moderators, OR and RR, MH, Peto), NA rows, k = 1, 2, 3, ties, a zero sampling variance, zero cells in 2x2 tables. Not covered: drawing (render_trace), qqnorm envelope (R random numbers), rma.mv, rma.glmm, rma.ls and selmodel inputs, forest addpoly and the other forest.default options, warnings, arm64 only.</p>
+<p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#regplot_fresh">this group on the Verification page</a>.</p>
 <h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/regplot.html"><code>regplot</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/regplot.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/regplot.html"><code>regplot</code></a></li></ul></div></section>
 
   </main>

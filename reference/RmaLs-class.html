@@ -74,12 +74,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Type</p>
 <h1><code>RmaLs</code></h1>
 <article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.RmaLs" href="#Metafor.RmaLs"><code>Metafor.RmaLs</code></a><span class="docstring-category">Type</span><span class="docstring-source">Defined in the package source, lines 108 to 147</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">struct RmaLs
@@ -122,18 +122,16 @@ end</pre></div></article>
 <p>Julia type for the R class <code>rma.ls</code>. There is no R function of this name.</p>
 <p>R metafor is by Wolfgang Viechtbauer, GPL (>= 2). The Julia version translates it and may differ in defaults and options; see Limitations.</p>
 <h2 id="compared-with-r">Compared with R</h2>
-<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (403 of 409 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); the record reports failed or broken tests (the Matched line); 403 of 409 recorded cases matched. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (318 of 338 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 318 of 338 recorded cases matched. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>rma.uni and rma.ls</dd>
-<dt>R reference cases</dt><dd>409</dd>
-<dt>Matched by Julia</dt><dd>403 matched (re-run: 403 pass, 6 fail).</dd>
-<dt>Unmatched, measured gap</dt><dd>ls-norm flat likelihood: alpha2 -37.2 vs R -24.2 (relative 0.54), because R's nlminb stops on a flat likelihood. measure=GEN (R reads a yi attribute JSON cannot carry). At the time of this record rma.ls link=identity, optbeta and randhet and GENQM (CompQuadForm farebrother) were not implemented; link=identity, optbeta and randhet have been translated since and were checked against fresh R output (the 1 December check); GENQM is translated too but could not be compared with R, because CompQuadForm is not installed in the R used.</dd>
-<dt>Tolerance recorded</dt><dd>not recorded</dd>
-<dt>Source</dt><dd><code>The project notes sections 3, 4; project notes</code></dd>
+<dt>Group</dt><dd>rma.uni with a scale model (location-scale) and the result methods</dd>
+<dt>R reference cases</dt><dd>338 (fresh R 5.3-4 cases: 15 fits (ML and REML, with and without moderators, scale = ~ ablat, ~ year, ~ 1, link log and identity, test t and knha, NA rows, level 90, k = 1) with the same operations as rma.uni plus predict newscale and anova att; 25 of them are R errors); rtol 1e-6 (plus atol 1e-8) for every numeric element</dd>
+<dt>Matched by Julia</dt><dd>318 of 338 matched (fresh run, same inputs both sides). 5935 of 6096 numeric values within the tolerance in the cases compared (largest relative gap among the cases that matched, where the R value is at least 1e-3: 1.2e-06); text and logical elements exact in the matching cases. 25 of 25 R errors are also errors in metafor for Julia, 25 with R's exact message.</dd>
+<dt>Unmatched, measured gap</dt><dd>20 cases do not match; the estimates agree and the differences sit in standard errors and limits that come from a numerical Hessian (numDeriv) or from a flat optimum. (1) 12 cases, mods = ~ ablat + year with scale = ~ ablat + year (alpha about -190, a flat optimum): relative gaps 1e-6 to 2.3e-4 (largest in vcov); a printed coefficient differs in the last digit (-48.6445 against R -48.6446). (2) 4 cases, ML with mods = ~ ablat and scale = ~ year (tau2 goes to 0): se.alpha 893.07 against R 893.16 (1.1e-4 relative). (3) predict with newscale (2 cases, 1.2e-6 and 3.3e-6) and vcov of the REML scale fit (1 case, 1.2e-6). (4) scale = ~ quality on molloy2014, lower confidence limit of alpha: -19.460 against R -19.515 (2.8e-3 relative), 1 case. R against itself with one outcome changed by 1e-12 moves se.alpha by 3.7e-7 to 9.9e-5 on these fits and that confidence limit by 4e-3.</dd>
+<dt>Tolerance recorded</dt><dd>rtol 1e-6</dd>
+<dt>Source</dt><dd><code>fresh run 2026-12-04 (R 5.3-4)</code></dd>
 </dl>
-<p class="notice">The causes named in the gap text (for example an optimiser stopping early, an exact Hessian, or Julia being closer to the exact value) are the report's own explanations. This site shows no check of them, so read them as unconfirmed.</p>
-<p class="notice">Of the 409 R cases, 403 matched, so 6 are unmatched. The gaps listed name several causes (a flat likelihood, measure GEN, and options that were not yet translated when the record was made: the identity link, optbeta, randhet and GENQM, which exist now) but do not say how many of the unmatched cases each one covers.</p>
-<p class="note">These figures are for the whole group of 5 names tested together (the Group line above); they are not a count for this function alone. See <a href="../verification.html#rma_uni">this group on the Verification page</a>.</p>
+<p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#rma_ls_fresh">this group on the Verification page</a>.</p>
 <h2 id="same-function-elsewhere">Same function elsewhere</h2><div class="same-elsewhere"><ul><li>R metafor has no function of this name: it is a Julia-side type. R metafor: <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>.</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/index.html">the reference index of the Python version</a></li></ul></div>
   </main>
   

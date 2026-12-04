@@ -74,12 +74,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-03 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-03, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Type</p>
 <h1><code>PermutestRmaUni</code></h1>
 <article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.PermutestRmaUni" href="#Metafor.PermutestRmaUni"><code>Metafor.PermutestRmaUni</code></a><span class="docstring-category">Type</span><span class="docstring-source">Defined in the package source, lines 17 to 54</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">struct PermutestRmaUni
@@ -119,16 +119,16 @@ end</pre></div></article>
 <p>Julia type for the R class <code>permutest.rma.uni</code>. There is no R function of this name.</p>
 <p>R metafor is by Wolfgang Viechtbauer, GPL (>= 2). The Julia version translates it and may differ in defaults and options; see Limitations.</p>
 <h2 id="compared-with-r">Compared with R</h2>
-<div class="notice"><p><strong>Status: <span class="badge match">Matches R, tolerance not recorded</span></strong>. This label follows from the figures of the group below. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (33 of 40 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 33 of 40 recorded cases matched. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
 <dl class="ev">
-<dt>Group</dt><dd>permutest.rma.uni</dd>
-<dt>R reference cases</dt><dd>50</dd>
-<dt>Matched by Julia</dt><dd>50 matched (project notes). Random draws use R's own generator.</dd>
-<dt>Unmatched, measured gap</dt><dd>none</dd>
-<dt>Tolerance recorded</dt><dd>not recorded</dd>
-<dt>Source</dt><dd><code>The project notes section 4; project notes</code></dd>
+<dt>Group</dt><dd>permutest() on rma.uni and rma.ls fits</dd>
+<dt>R reference cases</dt><dd>40 (fresh R 5.3-4 cases: 22 fits (seeded random permutations with iter 200 and 300, exact permutations, btt, att, intercept off, NA rows, test knha, unweighted, k = 1, 2; rma.ls; rma.mv as error path) with the returned elements and print; 3 of them are R errors); rtol 1e-8 (plus atol 1e-10) for every numeric element</dd>
+<dt>Matched by Julia</dt><dd>33 of 40 matched (fresh run, same inputs both sides). 246650 of 249927 numeric values within the tolerance in the cases compared (largest relative gap among the cases that matched, where the R value is at least 1e-3: 4.9e-10); text and logical elements exact in the matching cases. 1 of 3 R errors are also errors in metafor for Julia, 1 with R's exact message.</dd>
+<dt>Unmatched, measured gap</dt><dd>7 cases do not match. (1) 5 cases on rma.ls fits (seeded draws): permutation p-values differ, mostly those of the scale part (for example pval.alpha 0.635 against R 0.695, QMp 0.04 against R 0.035 on one fit). The record passes the data with 15 significant digits, and on these fits whether one refit inside the loop stops depends on the last bit of the data; the scale statistics also rest on a numerical Hessian. R against itself with one outcome changed by 1e-12 moves pval.alpha from 0.695 to 0.70. (2) 2 cases, permutest on a fit without intercept and with one covariate: R stops with &quot;incorrect number of dimensions&quot;; metafor for Julia returns a result (R's own fault, not copied). Seeds: R runs set.seed(s) and then permutest(x); metafor for Julia runs set_seed(s) and then permutest(x). exact = TRUE with moderators at k = 13 was not run (R used more than 18 GB).</dd>
+<dt>Tolerance recorded</dt><dd>rtol 1e-8</dd>
+<dt>Source</dt><dd><code>fresh run 2026-12-04 (R 5.3-4)</code></dd>
 </dl>
-<p class="note">These figures are for the whole group of 2 names tested together (the Group line above); they are not a count for this function alone. See <a href="../verification.html#permutest">this group on the Verification page</a>.</p>
+<p class="note">These figures are for the whole group of 2 names tested together (the Group line above); they are not a count for this function alone. See <a href="../verification.html#permutest_fresh">this group on the Verification page</a>.</p>
 <h2 id="same-function-elsewhere">Same function elsewhere</h2><div class="same-elsewhere"><ul><li>R metafor has no function of this name: it is a Julia-side type. R metafor: <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>.</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/index.html">the reference index of the Python version</a></li></ul></div>
   </main>
   
