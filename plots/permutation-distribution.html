@@ -134,7 +134,7 @@ res3 &#61; rma&#40;dat3.yi, dat3.vi; mods &#61; reshape&#40;Float64.&#40;dat3.ab
 permr3 &#61; permutest&#40;res3; iter &#61; 2000, seed &#61; 1234, progbar &#61; false&#41;
 permr3
 plot_permutest&#40;permr3; lwd &#61; &#91;2, 2, 0, 4&#93;, legend &#61; true, draw &#61; true, file &#61; &quot;perm_bcg_Julia.png&quot;&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started. In Julia the arguments are <code>permutest&#40;res; exact &#61; true&#41;</code> and <code>plot_permutest&#40;perm; draw &#61; true, file &#61; &quot;...&quot;&#41;</code>, with the figure drawn by CairoMakie.</p>
+<p>Run these snippets from the project folder, as described in Getting started. In Julia the arguments are <code>permutest&#40;res; exact &#61; true&#41;</code> and <code>plot_permutest&#40;perm; draw &#61; true, file &#61; &quot;...&quot;&#41;</code>, with the figure drawn by CairoMakie.</p>
 <h2 id="figures">Figures</h2>
 <p>The permutation distribution of the z value, intercept-only model, drawn with 16 bins; the dashed lines mark the observed value and its mirror image, the solid line is zero and the curve is the standard normal distribution that normal theory would use.</p>
 <p><img style="max-width: 100%; height: auto;" src="../assets/mirror/plots-permutation-distribution/perm_Julia.png" alt="Permutation distribution, intercept-only model, Julia" /></p>

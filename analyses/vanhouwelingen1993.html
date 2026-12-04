@@ -149,7 +149,7 @@ mix_ll &#61; sum&#40;log.&#40;L * w&#41;&#41;
 mix_mean &#61; sum&#40;w .* grid&#41;
 mix_var &#61; sum&#40;w .* &#40;grid .- mix_mean&#41; .^ 2&#41;
 ll_common &#61; sum&#40;log&#40;condlik&#40;cell..., el_ee.beta&#91;1&#93;&#41;&#41; for cell in cells&#41;   # check against el_ee</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started.</p>
+<p>Run these snippets from the project folder, as described in Getting started.</p>
 <h2 id="results">Results</h2>
 <p>Summary of the results as odds ratios &#40;H2 antagonist against control, values below 1 favour the treatment&#41;:</p>
 <p>The exact-likelihood fits use one trial fewer than the other methods. One trial has no bleeding in either arm. Its table says nothing about the odds ratio, and <code>rma.glmm</code> leaves it out &#40;<code>drop00 &#61; TRUE</code>&#41;; the two-step analysis keeps it, with a continuity correction.</p>

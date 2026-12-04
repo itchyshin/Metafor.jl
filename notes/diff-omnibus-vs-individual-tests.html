@@ -118,7 +118,7 @@ v &#61; vif&#40;fit2&#41;                                   # variance inflation
 v_al &#61; vif&#40;fit2; btt &#61; &#91;4, 5&#93;&#41;                  # generalised VIF for the allocation block
 r_ya &#61; cor&#40;dat.year, dat.ablat&#41;
 fit_lat &#61; rma&#40;dat.yi, dat.vi; mods &#61; &quot;~ ablat&quot;, data &#61; dat, method &#61; &quot;REML&quot;&#41;   # latitude on its own</code></pre>
-<p>The data come from Metadat.jl &#40;<code>dat.bangertdrowns2004</code> and <code>dat.bcg</code>&#41;; no rows are shown here. Run these snippets from a clone of the repository, as described in Getting started.</p>
+<p>The data come from Metadat.jl &#40;<code>dat.bangertdrowns2004</code> and <code>dat.bcg</code>&#41;; no rows are shown here. Run these snippets from the project folder, as described in Getting started.</p>
 <h2 id="results">Results</h2>
 <h3>Output</h3>
 <p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>

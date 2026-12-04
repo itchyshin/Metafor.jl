@@ -144,7 +144,7 @@ points&#33;&#40;rec, pred.pred, rws; pch &#61; 21, bg &#61; cols, cex &#61; 1.5&
 text&#33;&#40;rec, &#91;1.2&#93;, &#91;p &#43; 1.5&#93;, &#91;&quot;k&quot;&#93;; pos &#61; 2, font &#61; 2&#41;
 text&#33;&#40;rec, fill&#40;1.2, p&#41;, rws, &#91;string&#40;count&#40;&#61;&#61;&#40;l&#41;, dat.subphylum&#41;&#41; for l in lv&#93;; pos &#61; 2, cex &#61; 0.8&#41;
 render_trace&#40;rec.calls; file &#61; &quot;forest_orchard_Julia.png&quot;, size &#61; &#40;800, 550&#41;&#41;   # Makie writes 2 px per unit</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started. The first subphylum is drawn at the top. Julia spells the <code>struct</code> argument <code>struct_</code>, because <code>struct</code> is a reserved word in Julia. The vertical offsets use a fixed sequence rather than random numbers so that the positions are the same every time.</p>
+<p>Run these snippets from the project folder, as described in Getting started. The first subphylum is drawn at the top. Julia spells the <code>struct</code> argument <code>struct_</code>, because <code>struct</code> is a reserved word in Julia. The vertical offsets use a fixed sequence rather than random numbers so that the positions are the same every time.</p>
 <h2 id="results">Results</h2>
 <h3>The figures</h3>
 <p><img style="max-width: 100%; height: auto;" src="../assets/mirror/plots-forest-plot-orchard-style/forest_orchard_Julia.png" alt="Orchard-style forest plot drawn in Julia" /></p>

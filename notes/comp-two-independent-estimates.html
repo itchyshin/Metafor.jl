@@ -133,7 +133,7 @@ fit_common &#61; rma_mv&#40;dat.yi, dat.vi; mods &#61; &quot;~ 0 &#43; lat&quot;
 fit_sep &#61; rma_mv&#40;dat.yi, dat.vi; mods &#61; &quot;~ 0 &#43; lat&quot;, random &#61; &quot;~ lat | trial&quot;, struct_ &#61; &quot;DIAG&quot;, data &#61; dat, method &#61; &quot;ML&quot;&#41;
 an_lrt &#61; anova&#40;fit_common, fit_sep&#41;
 println&#40;an_lrt.LRT, &quot; &quot;, an_lrt.pval&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started.</p>
+<p>Run these snippets from the project folder, as described in Getting started.</p>
 <h2 id="results">Results</h2>
 <p>The estimated heterogeneity variance tau2 is 0.1269 for the low group and 0.2879 for the high group.</p>
 <h3>Output</h3>

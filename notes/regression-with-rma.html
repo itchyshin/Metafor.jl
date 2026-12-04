@@ -175,7 +175,7 @@ kh&#36;pval; s_re&#36;coefficients&#91;, &quot;Pr&#40;&gt;|t|&#41;&quot;&#93;
 # 4. Ordinary least squares ignores the sampling variances
 lm_ols &lt;- lm&#40;yi ~ x, data &#61; dat&#41;
 coef&#40;lm_ols&#41;; summary&#40;lm_ols&#41;&#36;coefficients&#91;, &quot;Std. Error&quot;&#93;</code></pre></div></div>
-<p>Run these snippets from a clone of the repository, as described in Getting started. The scripts that produced the saved results &#40;<code>tips-regression-with-rma.R</code>, <code>tips-regression-with-rma.jl</code>&#41; run these snippets and additionally write the numbers to a results file.</p>
+<p>Run these snippets from the project folder, as described in Getting started. The scripts that produced the saved results &#40;<code>tips-regression-with-rma.R</code>, <code>tips-regression-with-rma.jl</code>&#41; run these snippets and additionally write the numbers to a results file.</p>
 <h2 id="results">Results</h2>
 <p>With the invented data, the fixed-effects slope for <code>x</code> is 0.0351 &#40;standard error 0.0114 from <code>rma&#40;&#41;</code>, 0.0197 from <code>lm&#40;&#41;</code>&#41;. The REML estimate of <code>tau^2</code> is 0.0914, and the mixed-effects slope is 0.0395 &#40;standard error 0.0203&#41;. These are R 5.3-4 values.</p>
 <h3>Fixed-effects model: rma&#40;&#41; against lm&#40;&#41; with weights 1/vi</h3>

@@ -137,7 +137,7 @@ res_w &#61; yi - X * b_wls
 se_wls_fixed &#61; sqrt.&#40;diag&#40;inv&#40;X&#39; * W * X&#41;&#41;&#41;                                      # sampling variances taken as known
 se_wls_lm &#61; se_wls_fixed * sqrt&#40;sum&#40;res_w .^ 2 ./ vi&#41; / &#40;length&#40;yi&#41; - 2&#41;&#41;        # what weighted lm&#40;&#41; reports
 fit_fe_mod &#61; rma_uni&#40;yi, vi; mods &#61; reshape&#40;ablat, :, 1&#41;, method &#61; &quot;FE&quot;&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started. Two of the calls warn that some tables have no events in either arm &#40;the double-zero table of the Mantel-Haenszel example&#41;; that is expected and is explained below.</p>
+<p>Run these snippets from the project folder, as described in Getting started. Two of the calls warn that some tables have no events in either arm &#40;the double-zero table of the Mantel-Haenszel example&#41;; that is expected and is explained below.</p>
 <h2 id="results">Results</h2>
 <h3>Output</h3>
 <p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>

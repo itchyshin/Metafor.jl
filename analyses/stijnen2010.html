@@ -146,7 +146,7 @@ irr_fs &#61; rma_glmm&#40;; measure &#61; &quot;IRR&quot;, model &#61; &quot;UM.
 irr_rs &#61; rma_glmm&#40;; measure &#61; &quot;IRR&quot;, model &#61; &quot;UM.RS&quot;, rates...&#41;
 irr_el &#61; rma_glmm&#40;; measure &#61; &quot;IRR&quot;, model &#61; &quot;CM.EL&quot;, rates...&#41;
 println&#40;predict&#40;irr_el; transf &#61; exp&#41;&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started.</p>
+<p>Run these snippets from the project folder, as described in Getting started.</p>
 <h2 id="results">Results</h2>
 <p>One trial in part 1 has no infection in either arm. It carries no information about the odds ratio and is left out of all five odds ratio models &#40;<code>drop00 &#61; TRUE</code>&#41;, so these use 17 of the 18 trials. The single-arm models use all 18. Part 2 uses all 9 trials.</p>
 <p>Summary of the results, back-transformed to the natural scale, with 95&#37; confidence intervals:</p>

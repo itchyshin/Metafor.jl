@@ -152,7 +152,7 @@ vlines&#33;&#40;ax, ci_pct; color &#61; :firebrick, linestyle &#61; :dash, linew
 vlines&#33;&#40;ax, ci_bca; color &#61; :steelblue, linestyle &#61; :dot, linewidth &#61; 2, label &#61; &quot;BCa 95&#37;&quot;&#41;
 axislegend&#40;ax; position &#61; :rt, framevisible &#61; false, merge &#61; true, unique &#61; true&#41;
 save&#40;&quot;ci-for-r2-Julia.png&quot;, fig; px_per_unit &#61; 2&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started.</p>
+<p>Run these snippets from the project folder, as described in Getting started.</p>
 <h2 id="results">Results</h2>
 <p>With the two moderators the estimated R2 is 11.5 percent &#40;τ² falls from 0.0467 to 0.0413&#41;. The interval is very wide: the percentile interval runs from 0.0 to 69.6 percent, and the BCa interval from 0.0 to 52.7 percent. About 22 percent of the resamples give R2 &#61; 0, because in those resamples the moderators do not reduce the variance at all. The mean of the bootstrap R2 &#40;21.1&#41; is far above the estimate &#40;11.5&#41;, a sign of upward bias from the truncation at zero.</p>
 <h3>Output</h3>

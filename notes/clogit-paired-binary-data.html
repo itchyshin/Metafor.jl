@@ -123,7 +123,7 @@ println&#40;fit_fe.beta, &quot; &quot;, fit_fe.se, &quot; &quot;, fit_re.beta, &
 # The common-effect estimate by hand: log of &#40;all type-10 pairs&#41; / &#40;all type-01 pairs&#41;
 hand &#61; &#40;log&#40;sum&#40;n10&#41; / sum&#40;n01&#41;&#41;, sqrt&#40;1 / sum&#40;n10&#41; &#43; 1 / sum&#40;n01&#41;&#41;&#41;
 println&#40;hand&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started.</p>
+<p>Run these snippets from the project folder, as described in Getting started.</p>
 <h2 id="results">Results</h2>
 <p>The pooled odds ratio under the random-effects model is 1.65 &#40;95&#37; interval 1.12 to 2.43&#41;; the common-effect log odds ratio is 0.482 &#40;standard error 0.089&#41;, and the estimated among-study variance is 0.337. Allowing the odds ratio to vary between studies roughly doubles the standard error &#40;0.089 to 0.198&#41;, because the simulated studies differ substantially.</p>
 <h3>Output</h3>

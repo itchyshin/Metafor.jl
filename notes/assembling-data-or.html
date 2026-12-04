@@ -133,7 +133,7 @@ println&#40;pr.pred, &quot; &quot;, pr.ci_lb, &quot; &quot;, pr.ci_ub, &quot; &q
 full &#61; escalc&#40;&quot;OR&quot;; ai &#61; dat.tpos, bi &#61; dat.tneg, ci &#61; dat.cpos, di &#61; dat.cneg&#41;
 res_full &#61; rma&#40;Float64.&#40;full.yi&#41;, Float64.&#40;full.vi&#41;; method &#61; &quot;REML&quot;&#41;
 println&#40;res.beta, &quot; &quot;, res.tau2, &quot; &quot;, res_full.beta, &quot; &quot;, res_full.tau2&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started.</p>
+<p>Run these snippets from the project folder, as described in Getting started.</p>
 <p>In Julia the transformation is passed as a function &#40;<code>log</code>&#41;.</p>
 <h2 id="results">Results</h2>
 <h3>Output</h3>

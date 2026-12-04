@@ -131,7 +131,7 @@ using CairoMakie
 using Metafor: render_trace
 r &#61; regplot&#40;res_lat; mod &#61; &quot;ablat&quot;, xlab &#61; &quot;Absolute latitude&quot;, ylab &#61; &quot;Log risk ratio&quot;, refline &#61; 0, draw &#61; false&#41;
 render_trace&#40;hasproperty&#40;r, :trace&#41; ? r.trace : r.calls; file &#61; &quot;fig-regplot-Julia.png&quot;, size &#61; &#40;700, 550&#41;&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started. </p>
+<p>Run these snippets from the project folder, as described in Getting started. </p>
 <h2 id="results">Results</h2>
 <h3>Output</h3>
 <p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>

@@ -126,7 +126,7 @@ transf_ipft&#40;yi; ni &#61; ni&#41;
 back&#40;x&#41; &#61; transf_ipft_hm&#40;x; targs &#61; &#40;ni &#61; ni,&#41;&#41;   # in Julia, targs is a keyword, so wrap it in a small function
 fp &#61; forest_trace&#40;res; transf &#61; back, refline &#61; nothing, xlab &#61; &quot;Proportion&quot;, header &#61; true&#41;
 Metafor.render_trace&#40;fp.trace; file &#61; &quot;forest-jl.png&quot;, size &#61; &#40;500, 350&#41;&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started.</p>
+<p>Run these snippets from the project folder, as described in Getting started.</p>
 <p>Note that in Julia <code>predict</code> takes <code>targs</code> too, but the forest function applies the transformation to one value at a time without the extra arguments, so the snippet wraps <code>transf_ipft_hm</code> in a small function &#40;<code>back</code>&#41; that already holds the sample sizes.</p>
 <h2 id="results">Results</h2>
 <p>On the transformed scale the pooled value is 0.4794. Back-transformed with the harmonic mean sample size, the pooled proportion is 0.2006 with a 95&#37; confidence interval of 0.1104 to 0.3072 and a 95&#37; prediction interval of 0.0157 to 0.4909.</p>

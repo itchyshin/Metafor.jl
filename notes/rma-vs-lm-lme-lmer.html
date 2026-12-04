@@ -190,7 +190,7 @@ sapply&#40;fit_lmer, fixef&#41;; sapply&#40;fit_lmer, function&#40;f&#41; as.num
 res_age &lt;- rma&#40;yi, vi, mods &#61; ~ meanage, data &#61; dat, method &#61; &quot;REML&quot;&#41;
 lm_age  &lt;- lm&#40;yi ~ meanage, weights &#61; 1/&#40;vi &#43; res_age&#36;tau2&#41;, data &#61; dat&#41;
 coef&#40;res_age&#41;; coef&#40;lm_age&#41;</code></pre></div></div>
-<p>Run these snippets from a clone of the repository, as described in Getting started. The scripts that produced the saved results &#40;<code>tips-rma-vs-lm-lme-lmer.R</code>, <code>tips-rma-vs-lm-lme-lmer.jl</code>&#41; run these snippets and additionally write the numbers to a results file.</p>
+<p>Run these snippets from the project folder, as described in Getting started. The scripts that produced the saved results &#40;<code>tips-rma-vs-lm-lme-lmer.R</code>, <code>tips-rma-vs-lm-lme-lmer.jl</code>&#41; run these snippets and additionally write the numbers to a results file.</p>
 <h2 id="results">Results</h2>
 <p>The REML random-effects model gives a mean Fisher z of 0.1499 &#40;standard error 0.0316&#41; with τ² &#61; 0.00811; these are the R 5.3-4 values.</p>
 <h3>Random-effects model with rma&#40;&#41;</h3>

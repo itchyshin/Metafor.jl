@@ -151,7 +151,7 @@ cv_mh   &#61; rma_mh&#40;; cv...&#41;
 cv_peto &#61; rma_peto&#40;; cv...&#41;
 cv_el   &#61; rma_glmm&#40;; measure &#61; &quot;OR&quot;, model &#61; &quot;CM.EL&quot;, method &#61; &quot;EE&quot;, cv...&#41;
 display&#40;predict&#40;cv_peto; transf &#61; exp&#41;&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started.</p>
+<p>Run these snippets from the project folder, as described in Getting started.</p>
 <p>Two remarks on the code.</p>
 <ul>
 <li><p>The data set has column names with a dot &#40;<code>treat.infarction</code>&#41;. Julia uses <code>select</code> with <code>&quot;old&quot; &#61;&gt; :new</code> pairs and splats a named tuple.</p>

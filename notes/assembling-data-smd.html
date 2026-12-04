@@ -130,7 +130,7 @@ println&#40;res.beta, &quot; &quot;, res.se, &quot; &quot;, res.tau2&#41;
 dat_orig &#61; escalc&#40;&quot;SMD&quot;; m1i &#61; m1o, sd1i &#61; s1o, n1i &#61; n1, m2i &#61; m2o, sd2i &#61; s2o, n2i &#61; n2&#41;
 res_orig &#61; rma&#40;Float64.&#40;dat_orig.yi&#41;, Float64.&#40;dat_orig.vi&#41;; method &#61; &quot;REML&quot;&#41;
 println&#40;res.beta, &quot; &quot;, res.tau2, &quot; &quot;, res_orig.beta, &quot; &quot;, res_orig.tau2&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started. Julia indexes from 1, so studies 2, 5 and 7 sit at positions 2, 5, 7 in Julia.</p>
+<p>Run these snippets from the project folder, as described in Getting started. Julia indexes from 1, so studies 2, 5 and 7 sit at positions 2, 5, 7 in Julia.</p>
 <h2 id="results">Results</h2>
 <h3>Output</h3>
 <p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>

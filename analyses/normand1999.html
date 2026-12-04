@@ -128,7 +128,7 @@ end
 # Forest plot of the length-of-stay data with the REML model
 fp &#61; forest_trace&#40;reml2; xlab &#61; &quot;Mean difference in length of stay &#40;days&#41;&quot;, header &#61; true&#41;
 Metafor.render_trace&#40;fp.trace; file &#61; &quot;forest-jl.png&quot;, size &#61; &#40;550, 375&#41;&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started. Julia reads the data with <code>Metadat.dat_hine1989&#40;&#41;</code>.</p>
+<p>Run these snippets from the project folder, as described in Getting started. Julia reads the data with <code>Metadat.dat_hine1989&#40;&#41;</code>.</p>
 <h2 id="results">Results</h2>
 <p><strong>Part 1, risk differences.</strong> The six trials are homogeneous &#40;Q &#61; 0.8597 on 5 df, p &#61; 0.9731&#41;, so all three methods estimate τ² as 0.0000 and give the same pooled risk difference of 0.0294 &#40;standard error 0.0131, 95&#37; interval 0.0038 to 0.0551&#41;.</p>
 <p><strong>Part 2, mean differences.</strong> The nine trials are extremely heterogeneous &#40;Q &#61; 238.9 on 8 df, I² &#61; 96.7 percent&#41;, and the choice of method now matters a great deal:</p>

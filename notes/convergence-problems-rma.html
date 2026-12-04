@@ -128,7 +128,7 @@ fit_nm &#61; rma_mv&#40;dat.yi, dat.vi; random &#61; &#91;&quot;~ 1 | id&quot;&#
 grid &#61; &#91;0, 0.01, 0.02, 0.05, 0.1&#93;
 ll_grid &#61; &#91;Float64&#40;logLik&#40;rma&#40;yi, vi; method &#61; &quot;REML&quot;, tau2 &#61; t&#41;&#41;&#41; for t in grid&#93;
 prof &#61; profile&#40;fit; xlim &#61; &#40;0, 0.1&#41;, steps &#61; 11&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started.</p>
+<p>Run these snippets from the project folder, as described in Getting started.</p>
 <h2 id="results">Results</h2>
 <h3>Output</h3>
 <p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>

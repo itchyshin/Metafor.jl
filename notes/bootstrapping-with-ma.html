@@ -141,7 +141,7 @@ boot_p &#61; reduce&#40;hcat, &#91;fit1&#40;res2.beta&#91;1&#93; .&#43; sqrt.&#4
 
 println&#40;&#91;quantile&#40;okcol&#40;boot_p, j&#41;, &#91;0.025, 0.975&#93;&#41; for j in 1:2&#93;&#41;
 println&#40;confint&#40;res2&#41;.random&#91;1, :&#93;&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started. The REML fits in the loop are run with warnings silenced and with a fit that fails counted as a missing replicate.</p>
+<p>Run these snippets from the project folder, as described in Getting started. The REML fits in the loop are run with warnings silenced and with a fit that fails counted as a missing replicate.</p>
 <h2 id="results">Results</h2>
 <h3>Output</h3>
 <p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>

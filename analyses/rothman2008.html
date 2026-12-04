@@ -132,7 +132,7 @@ g_fs_ml &#61; rma_glmm&#40;; measure &#61; &quot;OR&quot;, model &#61; &quot;UM.
 g_rs_ml &#61; rma_glmm&#40;; measure &#61; &quot;OR&quot;, model &#61; &quot;UM.RS&quot;, method &#61; &quot;ML&quot;, ai &#61; ai, bi &#61; bi, ci &#61; ci, di &#61; di&#41;
 g_al_ml &#61; rma_glmm&#40;; measure &#61; &quot;OR&quot;, model &#61; &quot;CM.AL&quot;, method &#61; &quot;ML&quot;, ai &#61; ai, bi &#61; bi, ci &#61; ci, di &#61; di&#41;
 println&#40;g_fs_ml.beta, &quot; &quot;, g_fs_ml.se, &quot; &quot;, g_fs_ml.tau2&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started. In Julia the measure of <code>to_table</code> and <code>escalc</code> is the first positional argument, and <code>rma_mh</code> and <code>rma_glmm</code> take keyword arguments only.</p>
+<p>Run these snippets from the project folder, as described in Getting started. In Julia the measure of <code>to_table</code> and <code>escalc</code> is the first positional argument, and <code>rma_mh</code> and <code>rma_glmm</code> take keyword arguments only.</p>
 <h2 id="results">Results</h2>
 <p> The odds ratios are on the log scale unless the label says otherwise.</p>
 <h3>Output</h3>

@@ -124,7 +124,7 @@ end
 # Importance of each term: the summed weight of the models that contain it
 importance &#61; Dict&#40;t &#61;&gt; sum&#40;w&#91;i&#93; for &#40;i, s&#41; in enumerate&#40;subsets&#41; if t in s&#41; for t in terms&#41;
 println&#40;importance&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started.</p>
+<p>Run these snippets from the project folder, as described in Getting started.</p>
 <h2 id="results">Results</h2>
 <p>Ranked by AICc, the best model has <code>ablat</code> as its only moderator &#40;AICc 24.0380, weight 0.8306&#41;; the runner-up has <code>ablat &#43; year</code> &#40;AICc 28.2922, weight 0.0990&#41;. The summed weights are 0.9414 for <code>ablat</code>, 0.1238 for <code>year</code> and 0.0142 for <code>alloc</code>.</p>
 <h3>Output</h3>

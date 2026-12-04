@@ -140,7 +140,7 @@ biv_reg &#61; rma_mv&#40;long.yi, long.vi; mods &#61; &quot;~ 0 &#43; arm &#43; 
 
 ## Part 4: the same idea with binomial likelihoods &#40;random study intercepts, random treatment effect&#41;
 glmm &#61; rma_glmm&#40;; measure &#61; &quot;OR&quot;, model &#61; &quot;UM.RS&quot;, nAGQ &#61; 1, tabs...&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started.</p>
+<p>Run these snippets from the project folder, as described in Getting started.</p>
 <p>The long data set has this structure &#40;first three rows of the columns used; <code>group</code> 1 is the vaccinated arm, <code>out1</code> the number with tuberculosis, <code>out2</code> the number without&#41;:</p>
 <table class="ref"><tr><th align="right">study</th><th align="right">group</th><th align="right">out1</th><th align="right">out2</th><th align="right">ablat</th><th align="right">arm</th></tr><tr><td align="right">1</td><td align="right">1</td><td align="right">4</td><td align="right">119</td><td align="right">44</td><td align="right">vaccinated</td></tr><tr><td align="right">1</td><td align="right">2</td><td align="right">11</td><td align="right">128</td><td align="right">44</td><td align="right">control</td></tr><tr><td align="right">2</td><td align="right">1</td><td align="right">6</td><td align="right">300</td><td align="right">55</td><td align="right">vaccinated</td></tr></table>
 <h2 id="results">Results</h2>

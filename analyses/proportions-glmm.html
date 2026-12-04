@@ -138,7 +138,7 @@ display&#40;predict&#40;fit_glmm; transf &#61; transf_ilogit&#41;&#41;
 # Two variations: Laplace approximation in place of 7 quadrature points, and a model without heterogeneity
 glmm_laplace &#61; rma_glmm&#40;; measure &#61; &quot;PLO&quot;, nAGQ &#61; 1, counts...&#41;
 glmm_ee      &#61; rma_glmm&#40;; measure &#61; &quot;PLO&quot;, method &#61; &quot;EE&quot;, counts...&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started.</p>
+<p>Run these snippets from the project folder, as described in Getting started.</p>
 <p> The Julia snippet holds the four results in a <code>Dict</code>; the counts travel as keyword arguments by splatting a named tuple &#40;<code>counts...</code>&#41;.</p>
 <h2 id="results">Results</h2>
 <h3>Output</h3>

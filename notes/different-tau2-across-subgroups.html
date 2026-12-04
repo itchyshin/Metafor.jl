@@ -124,7 +124,7 @@ tau2_by_grade &#61; exp.&#40;fit_ls.alpha&#41;                 # tau^2 in each g
 
 # Permutation test &#40;200 permutations, fixed seed&#41; for the scale coefficients
 fit_perm &#61; permutest&#40;fit_lsd; iter &#61; 200, seed &#61; 1&#41;</code></pre>
-<p>The data come from Metadat.jl; no rows are shown here. Run these snippets from a clone of the repository, as described in Getting started.</p>
+<p>The data come from Metadat.jl; no rows are shown here. Run these snippets from the project folder, as described in Getting started.</p>
 <h2 id="results">Results</h2>
 <p>The estimated τ² is 0.0412 &#40;grade 1&#41;, 0.0421 &#40;grade 2&#41;, 0.1150 &#40;grade 3&#41; and 0.0434 &#40;grade 4&#41;, against 0.0539 when one value is shared. Grade 3 is about 2.8 times the smallest, but it rests on 10 studies and has a large standard error &#40;0.079&#41;. The likelihood ratio test of one τ² against four gives 1.116 on 3 df, p &#61; 0.7733: no evidence that the heterogeneity differs by grade.</p>
 <h3>Output</h3>

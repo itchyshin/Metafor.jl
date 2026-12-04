@@ -134,7 +134,7 @@ pred &#61; predict&#40;res_int; newmods &#61; &#91;0.0 0 0; 0 1 0; 1 0 0; 1 1 1&
 # A factor crossed with a continuous moderator: separate slopes of weeks for each tester type
 res_wt &#61; rma&#40;dat.yi, dat.vi; mods &#61; &quot;~ weeks * tester&quot;, data &#61; dat, method &#61; &quot;REML&quot;&#41;
 println&#40;res_wt&#41;</code></pre>
-<p>Run these snippets from a clone of the repository, as described in Getting started.</p>
+<p>Run these snippets from the project folder, as described in Getting started.</p>
 <h2 id="results">Results</h2>
 <p>Factor levels are ordered alphabetically, so the reference cell is long contact with an aware tester.</p>
 <h3>Output</h3>
