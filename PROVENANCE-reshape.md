@@ -1,12 +1,12 @@
-# PROVENANCE: W1 reshape group (Julia)
+# PROVENANCE: reshape group (Julia)
 
-Port of R metafor 5.3-4 `to.long`, `to.table`, `to.wide`, `rcalc`, `blsplit`, `bldiag` (R/to.long.r, to.table.r,
+Translation of R metafor 5.3-4 `to.long`, `to.table`, `to.wide`, `rcalc`, `blsplit`, `bldiag` (R/to.long.r, to.table.r,
 to.wide.r, rcalc.r, blsplit.r, bldiag.r) and the helpers they use (`.make.unique`, `.shorten`, `.psort`,
 `.chksubset`, `.getsubset`, `.diag`, `isSymmetric` tolerance, `as.character(<double>)`). GPL-2.0-or-later;
 author of the R code: Wolfgang Viechtbauer.
 
-Files: `src/port/reshape.jl` (self-contained `module Reshape`), `test/port/runtests_w1_reshape.jl`,
-`W1-EXPORTS-reshape.txt`.
+Files: `src/port/reshape.jl` (self-contained `module Reshape`), `test/port/runtests_reshape.jl`,
+`EXPORTS-reshape.txt`.
 
 ## Result (final run)
 978 / 978 oracle cases pass (176 expected R errors all raise; 0 error-message differences, one case
@@ -30,11 +30,11 @@ factor levels, class (vcovmat, sparse) exact.
 - Test harness evaluates the oracle's R call text with a small R-expression interpreter (in the test file).
 
 ## Warnings
-The port emits `@warn` wherever R warns (587 oracle cases carry warnings): checked as presence per case,
+This package emits `@warn` wherever R warns (587 oracle cases carry warnings): checked as presence per case,
 0 missed, 0 extra. Texts are close to R's but not compared. `rcalc` list branch warns "Extra argument
 ('upper')" per element when `upper=TRUE` to mirror R.
 
-## Representation / dependency notes for the lead
+## Representation and dependency notes
 - Data frames: `RFrame` (names, columns, rownames); factors `RFactor`; arrays `RArray` (dimnames, `vcovmat`
   flag, may hold sparse data); lists `RList`; formulas `RFormula`. These are local to `Reshape`; not the pilot's
   escalc types (the pilot has none for factors/arrays).

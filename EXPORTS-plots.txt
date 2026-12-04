@@ -1,0 +1,44 @@
+# plots, round 1 (Julia). Files: src/port/plot_trace.jl plot_render.jl radial.jl labbe.jl baujat.jl llplot.jl qqnorm_plot.jl regplot.jl
+# Include order (after plot_utils.jl, forest.jl, funnel.jl and rma_*.jl): plot_trace, plot_render, then the others.
+# Public names to export from src/Metafor.jl :
+radial
+labbe
+baujat
+llplot
+qqnorm
+regplot
+Recorder
+TraceCall
+render_trace
+trace_json
+plot_usr
+
+# plots, round 2 (Julia, group B). Files: src/port/plot_r_helpers.jl forest_trace.jl funnel_trace.jl plot_rma.jl
+# (and edits: plot_trace.jl `plot!` handles log = "y"/"x"; radial.jl gets `rec` and `par_cex` keywords).
+# Include order: plot_trace, plot_r_helpers, plot_render, radial, forest_trace, funnel_trace, plot_rma.
+# Public names to export from src/Metafor.jl :
+forest_trace
+forest_cumul_trace
+addpoly_default
+addpoly_rma
+addpoly_predict
+funnel_trace
+plot_rma
+plot_infl
+gosh_data
+plot_gosh
+cumul_plot_data
+plot_cumul
+plot_profile
+r_hist
+r_density
+r_fmtx
+hist!
+density!
+
+# plots, round 3 (Julia, group C). Files: src/port/forest_default.jl funnel_extras.jl (and edits: forest_trace.jl gets
+# showweights, predstyle shade/dist, order_call, predtail; funnel_trace.jl gets legend, ni, several levels, rma.mv input).
+# Include order: plot_trace, plot_r_helpers, plot_render, radial, forest_trace, forest_default, funnel_trace, funnel_extras, plot_rma.
+# Public names to export from src/Metafor.jl :
+forest_default_trace
+funnel_default_trace

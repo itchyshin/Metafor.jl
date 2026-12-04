@@ -1,0 +1,11 @@
+# group "robust" public names (api-contract name | python callable | julia callable | file)
+robust | metafor_port.robust.robust (dispatches to robust_methods.robust_dict) | Metafor.robust (robust.jl methods for RmaUni and RmaMv) | robust.py / robust.jl
+robust.rma.uni | metafor_port.w4_robust.robust_w4 (RmaUni -> RobustRmaUni copy) | robust(::RmaUni, cluster; ...) -> Dict{String,Any} | robust_methods.py / robust.jl + robust_methods.jl
+robust.rma.mv | metafor_port.w4_robust.robust_w4 (RmaMv -> RobustRmaMv copy) | robust(::RmaMv, cluster; ...) -> RmaMv (robust.wrapfit = Dict) | robust_methods.py / robust.jl + robust_methods.jl
+(core, on R-named dicts) | metafor_port.w4_robust.robust_fit, fit_from_rma, RobustError | Metafor.W4Robust.robust_fit, fit_dict, robust_dict, RobustError | robust_methods.py / robust_methods.jl
+profile.rma.uni | metafor_port.w4_profile.profile_rma_uni (also profile.profile) | ProfileLikelihood.profile_rma_uni | profile.py / profile.jl
+profile.rma.mv | metafor_port.w4_profile.profile_rma_mv (also profile.profile) | ProfileLikelihood.profile_rma_mv(x; refit=...) | profile.py / profile.jl
+(errors) | metafor_port.w4_profile.ProfileError | ProfileLikelihood.ProfileError | profile.py / profile.jl
+# Julia: robust.jl already includes robust_methods.jl (submodule RobustCore); profile.jl is NOT included yet:
+#   add  include("profile.jl")  to src/Metafor.jl (after robust.jl) to make ProfileLikelihood available.
+# Python: __init__ already exports robust; to export profile add  from .w4_profile import profile  (name clash: none).

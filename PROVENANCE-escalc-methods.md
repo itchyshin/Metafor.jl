@@ -1,17 +1,17 @@
-# PROVENANCE: W1 escalc methods (Julia)
+# PROVENANCE: escalc methods (Julia)
 
-Port of the methods of the R `escalc` class from metafor 5.3-4 (GPL-2.0-or-later):
+Translation of the methods of the R `escalc` class from metafor 5.3-4 (GPL-2.0-or-later):
 `[.escalc`, `$<-.escalc`, `cbind.escalc`, `rbind.escalc`, `summary.escalc`, `aggregate.escalc`,
 `print.escalc` (and `head` on such objects). R sources read: `methods.escalc.r`, `summary.escalc.r`,
 `aggregate.escalc.r`, `print.escalc.r`, `misc.func.hidden.r`.
 
 ## Files
-- `src/port/escalc_methods.jl` : submodule `MetaforPort.EscalcMethods`. Inclusion: add
-  `include("escalc_methods.jl")` inside `module MetaforPort` after `include("print_s5.jl")`, then
+- `src/port/escalc_methods.jl` : submodule `Metafor.EscalcMethods`. Inclusion: add
+  `include("escalc_methods.jl")` inside `module Metafor` after `include("print_s5.jl")`, then
   `using .EscalcMethods` if the names should be exported. The file imports `Escalc`, `head`, `_rfmtx`, `_rfmtp`,
   `_rformat_num`, `_rline`, `_RDIGITS`, `_rnum`, `_make_unique` from the parent. `src/port/escalc.jl` is not edited.
-- `test/port/runtests_w1_escalc_methods.jl` : runs the 244 oracle cases (G-methods 141, H-aggregate 103).
-- `W1-EXPORTS-escalc-methods.txt` : public names. `head` and `summary` are existing generics that this file extends.
+- `test/port/runtests_escalc_methods.jl` : runs the 244 oracle cases (G-methods 141, H-aggregate 103).
+- `EXPORTS-escalc-methods.txt` : public names. `head` and `summary` are existing generics that this file extends.
 
 ## Design
 The pilot `Escalc` struct cannot hold R's attributes (`ni`, `slab`, `measure` on yi; `yi.names`, `digits`, ...). The
@@ -24,14 +24,14 @@ underscores (`var_names`, `out_names`, `na_rm`).
 ## Test results (final run)
 244 oracle cases: 191 compared and passed, 45 recorded R error cases raised an error with the same message, 1 known
 mismatch (below), 7 not run. 296 passed, 0 failed, 1 broken (the known mismatch). All R warnings recorded in the
-oracle (5 cases) are also emitted by the port. Numerics at rtol 1e-10, atol 0.
+oracle (5 cases) are also emitted by this package. Numerics at rtol 1e-10, atol 0.
 
 ## Unmatched cases
 1. `G-summary-GEN-no-attrs` : all values, names, attributes match; only `row_names_auto` differs. R reports FALSE
-   (non-compact integer row names created by the `[[<-` calls on a 2-row hand-built data frame); the port reports
+   (non-compact integer row names created by the `[[<-` calls on a 2-row hand-built data frame); this package reports
    TRUE. The R internal that causes this was not derived, no numeric gap. Marked `@test_broken`.
 
-## Not run (7 cases that exercise `escalc()` itself, which another lane owns)
+## Not run (7 cases that exercise `escalc()` itself, which another group owns)
 `G-attr-escalc-from-escalc-yi.names-union`, `G-attr-escalc-from-escalc-new-names-union`,
 `G-attr-escalc-from-summary-keeps-out.names`, `G-attr-ni-values-after-drop00`, `G-attr-ni-values-after-add`,
 `G-attr-ni-after-subset`, `G-attr-ni-after-include`. They need the extended `escalc()` (attribute union, ni handling).

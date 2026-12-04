@@ -1,13 +1,13 @@
-# PROVENANCE-W1-escalc: escalc() core (src/port/escalc.jl)
+# PROVENANCE-escalc: escalc() core (src/port/escalc.jl)
 
-Faithful port of metafor 5.3-4 (pinned commit 0031b3e) `R/escalc.r`, `R/cmicalc.r`, `R/replmiss.r` and the helpers in
+Faithful translation of metafor 5.3-4 (pinned commit 0031b3e) `R/escalc.r`, `R/cmicalc.r`, `R/replmiss.r` and the helpers in
 `R/misc.func.hidden.r` / `misc.func.hidden.escalc.r` (`.getx`, `.chksubset`, `.getsubset`, `.expand1`, `.chkdots`,
 `.set.digits`, `.chkyisize`, `.Fcalc`, `.convp2t`, `.convp2f`, `.wmean`, `.make.unique`, `.trapezoid`). Copyright (C)
 Wolfgang Viechtbauer; GPL-2.0-or-later. `.rtet` is in the pilot file `tetrachoric.jl` (unchanged).
 
-Files: `src/port/escalc.jl` (rewritten, extends the pilot), `test/port/runtests_w1_escalc.jl`, `W1-EXPORTS-escalc.txt`.
+Files: `src/port/escalc.jl` (rewritten, extends the pilot), `test/port/runtests_escalc.jl`, `EXPORTS-escalc.txt`.
 The pilot tests `runtests_s1.jl` (288 pass, 1 broken as before) and `runtests_s5.jl` (18 pass) still pass, and so does the
-escalc-methods test of the other W1 agent (296 pass, 1 broken).
+escalc-methods test of the other group (296 pass, 1 broken).
 
 ## Coverage
 All 90 measure codes of `escalc()` plus `GEN` (and `HR`/`HD`, which fail exactly as in R), every vtype code, `add`/`to`/
@@ -18,12 +18,12 @@ sixth field `frame` (the full R data frame, `EsFrame`) with `ni`/`slab`/`measure
 `yi.names`, `vi.names`. Keyword names: `var.names` is `var_names`, `add.measure` is `add_measure`.
 
 ## Test run (final)
-`julia --project=test/port test/port/runtests_w1_escalc.jl`: all 2253 `escalc(...)` calls of the oracle are executed
+`julia --project=test/port test/port/runtests_escalc.jl`: all 2253 `escalc(...)` calls of the oracle are executed
 (612 of them are recorded R errors). Result: 2195 pass, 58 known-broken, 0 fail.
-* R errors: all 612 raise an error in the port and the message equals R's text (0 message differences).
-* Warnings: R warned in 137 cases; the port warned in 135 of them (text is mostly R's). Missing: D-RTET-drop00 and
+* R errors: all 612 raise an error in this package and the message equals R's text (0 message differences).
+* Warnings: R warned in 137 cases; this package warned in 135 of them (text is mostly R's). Missing: D-RTET-drop00 and
   D-RTET-drop00-to-all (R: "Could not estimate sampling variance of tetrachoric correlation coefficient"; see below).
-  The port never warns where R does not.
+  This package never warns where R does not.
 * Cases that call methods on escalc objects (`[`, `$<-`, cbind, rbind, summary, aggregate, `attr`) are skipped (238
   cases); the 6 `kind = print` cases that call escalc() are run through the existing show().
 
@@ -33,7 +33,7 @@ sixth field `frame` (the full R data frame, `EsFrame`) with `ni`/`slab`/`measure
    function) agrees to a measured maximum relative gap of 7.7e-10 (RTET/ZTET to=all/if0all add=1), 6.3e-10 (add=0.5),
    3.2e-10 (A-ZTET, default). Tolerance 1e-10 is not met, so these are `@test_broken` (the harness requires gap < 1e-8
    and no other issue). In the cases without added 0.5 for zero cells (A-RTET, C-RTET-*, D-RTET-to-none/add-0/drop00)
-   row 4 has a flat likelihood: R's Hessian is singular (vi = NA, warning), the port's is positive definite (finite vi),
+   row 4 has a flat likelihood: R's Hessian is singular (vi = NA, warning), this package's is positive definite (finite vi),
    so NA positions differ (this is why those two warnings are not emitted). ZTET with the same rows hides this because R
    returns a finite vi after the z transformation of the other rows; only the 3.2e-10 gap shows. The cause is in
    `tetrachoric.jl` (pilot, not owned by this task).
@@ -55,7 +55,7 @@ sixth field `frame` (the full R data frame, `EsFrame`) with `ni`/`slab`/`measure
 * `vtype` NA or unknown anywhere is an error ("Unknown 'vtype' argument specified."); a vtype vector shorter than k
   fails with "missing value where TRUE/FALSE needed".
 * NA versus NaN: R recodes the pair (yi, vi) to NA only for NaN (`is.nan`), never for NA, so `yi = NA` keeps a finite
-  `vi` (e.g. MD, ABT, ZCOR, GEN). The port reproduces this with R's NA payload (NaN with low word 1954, `_ES_NA`) that
+  `vi` (e.g. MD, ABT, ZCOR, GEN). This package reproduces this with R's NA payload (NaN with low word 1954, `_ES_NA`) that
   survives arithmetic and `_log`/`_sqrt`/`_asin`/`_qnorm`; Inf in either is recoded with a warning.
 * `ni` column attribute: for GEN without `ni` no `ni` attribute exists; with `include`/`replace = FALSE` it is updated
   only at the replaced rows (NA elsewhere). `slab` NA is an error; duplicates are made unique; a numeric `slab`
@@ -63,10 +63,12 @@ sixth field `frame` (the full R data frame, `EsFrame`) with `ni`/`slab`/`measure
 * Extra arguments (`...`) only warn ("Extra argument ('x') disregarded."), `formula=`/`weights=` fail.
 * `flip`: logical NA is FALSE; numeric flip multiplies yi and squares into vi.
 * The `to="only0"` zero test ignores NA cells; `drop00` applies before adding.
-* R2F/ZR2F evaluate 1e5 noncentral-F densities per row; `dnbeta` is ported from R's nmath (series, 1e-15) using
+* R2F/ZR2F evaluate 1e5 noncentral-F densities per row; `dnbeta` is translated from R's nmath (series, 1e-15) using
   Distributions' accurate `logpdf(Beta/Poisson)`; agreement with R is within 1e-10 on all oracle cases.
-* UCOR and the SMCR UB/H0 variances need gsl's 2F1: the port sums the Gauss series (closed form at x = 1); all oracle
-  cases agree to 1e-10.
+* UCOR and the SMCR UB/H0 variances need gsl's 2F1: `_Fcalc` sums the Gauss series for x up to 0.9 and uses the
+  connection formulas to 1 - x above that (closed form at x = 1); all oracle cases agree to 1e-10. Limit: a sample size
+  that is not a whole number and lies within 0.002 of an even number, with `abs(ri)` below 0.001, falls back to the
+  Gauss series cut at 2e7 terms (error at most 2e-8, relative). Tests: `test/port/runtests_jlfix6.jl`.
 
 ## Test inputs the JSON oracle cannot carry (case-specific, in the harness)
 JSON loses: the R class of an input (factor vs character: `E-data-factor-char-columns-kept` column `f` compares by value
@@ -80,5 +82,5 @@ Column storage types (integer vs double) of carried-along data columns cannot be
 
 ## Not covered
 Timing: the full test takes about 80 s (R2F/ZR2F dominate). `ICC`/`ZICC` are not valid `measure` values in 5.3-4's list
-(they are unreachable code in R) and are not ported. The R deprecation message for the formula interface is reproduced
+(they are unreachable code in R) and are not translated. The R deprecation message for the formula interface is reproduced
 only for `formula=`/`weights=` keywords and for a `~` argument value (`_ES_Formula`).

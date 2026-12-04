@@ -1,10 +1,10 @@
-# PROVENANCE: W2 group "mhpeto" (rma.mh, rma.peto and their methods)
+# PROVENANCE: group "mhpeto" (rma.mh, rma.peto and their methods)
 
-Files: `src/port/rma_mh_peto.jl`; tests `test/port/runtests_w2_mhpeto.jl`. Oracle `planning/w2/oracle-w2-mhpeto.json`
-(137 cases, real R, metafor 5.3-4, pinned commit 0031b3e). Ported line by line from `rma.mh.r` and `rma.peto.r`.
+Files: `src/port/rma_mh_peto.jl`; tests `test/port/runtests_rma_mh_peto.jl`. Oracle `oracle-w2-mhpeto.json`
+(137 cases, real R, metafor 5.3-4, pinned commit 0031b3e). Translated line by line from `rma.mh.r` and `rma.peto.r`.
 Original R code Copyright (C) Wolfgang Viechtbauer, GPL-2.0-or-later.
 
-## Added in W2
+## Added
 
 * Full argument handling of both functions: `ai/bi/ci/di` and `x1i/x2i/t1i/t2i` (IRR, IRD), `data`, `slab`, numeric and
   logical `subset`, `add` and `to` as vectors (first and second value, as in R), `drop00`, `level`, `digits`, `correct`,
@@ -13,7 +13,7 @@ Original R code Copyright (C) Wolfgang Viechtbauer, GPL-2.0-or-later.
   yi.f, vi.f, ni, ni.f, outdat, outdat.f, not.na, ids, slab, slab.null, tau2 = 0, I2, H2, int.only, int.incl, test, method,
   measure, add, to, drop00, correct, fit.stats, ...`. Extra fields are kept in the struct `RmaMh` / `RmaPeto`.
 * Methods that accept these fits: coef, vcov, fitted, residuals, weights, rstandard, rstudent, hatvalues, leave1out, confint
-  (fixed part only), logLik, deviance, AIC, BIC, fitstats, nobs, df.residual, print and summary (see PROVENANCE-W2-print.md).
+  (fixed part only), logLik, deviance, AIC, BIC, fitstats, nobs, df.residual, print and summary (see PROVENANCE-print-rma.md).
 
 ## R quirks reproduced
 
@@ -27,4 +27,4 @@ Default rtol 1e-8, atol 1e-10. No overrides, no measured gaps: no optimiser is i
 
 ## Not covered
 
-`transf` on `confint` for the random part (rma.mh has none), `cumul`, plots (other lanes), `time`.
+`transf` on `confint` for the random part (rma.mh has none), `cumul`, plots (other groups), `time`.

@@ -1,0 +1,24 @@
+# api-contract name | python callable (metafor_port.w4_influence) | julia callable (Metafor.W4Influence) | file
+leave1out.rma.uni | leave1out | InfluenceFamily.leave1out(::RmaUni) | influence.py / influence.jl
+leave1out.rma.mh | leave1out (fit with rma_mh_with_data) | InfluenceFamily.leave1out(::MhPetoRefit) | influence.py / influence.jl
+leave1out.rma.peto | leave1out (fit with rma_peto_with_data) | InfluenceFamily.leave1out(::MhPetoRefit) | influence.py / influence.jl
+cumul.rma.uni | cumul | InfluenceFamily.cumul(::RmaUni) | influence.py / influence.jl
+cumul.rma.mh | cumul (fit with rma_mh_with_data) | InfluenceFamily.cumul(::MhPetoRefit) | influence.py / influence.jl
+cumul.rma.peto | cumul (fit with rma_peto_with_data) | InfluenceFamily.cumul(::MhPetoRefit) | influence.py / influence.jl
+hatvalues.rma.uni | hatvalues | InfluenceFamily.hatvalues(::RmaUni) | influence.py / influence.jl
+hatvalues.rma.mv | hatvalues | InfluenceFamily.hatvalues(::Union{RmaMv,MvRefit}) | influence.py / influence.jl
+weights.rma.uni | weights | InfluenceFamily.weights(::RmaUni) | influence.py / influence.jl
+rstandard.rma.uni | rstandard | InfluenceFamily.rstandard(::RmaUni) | influence.py / influence.jl
+rstandard.rma.mh | rstandard | InfluenceFamily.rstandard(::MhPetoRefit) | influence.py / influence.jl
+rstandard.rma.peto | rstandard | InfluenceFamily.rstandard(::MhPetoRefit) | influence.py / influence.jl
+rstandard.rma.mv | rstandard | InfluenceFamily.rstandard(::Union{RmaMv,MvRefit}) | influence.py / influence.jl
+rstudent.rma.uni | rstudent | InfluenceFamily.rstudent(::RmaUni) | influence.py / influence.jl
+rstudent.rma.mh | rstudent | InfluenceFamily.rstudent(::MhPetoRefit) | influence.py / influence.jl
+rstudent.rma.peto | rstudent | InfluenceFamily.rstudent(::MhPetoRefit) | influence.py / influence.jl
+rstudent.rma.mv | rstudent | InfluenceFamily.rstudent(::MvRefit) | influence.py / influence.jl
+influence.rma.uni | influence | InfluenceFamily.influence(::RmaUni) | influence.py / influence.jl
+cooks.distance.rma.uni | cooks_distance | InfluenceFamily.cooks_distance(::RmaUni) | influence.py / influence.jl
+cooks.distance.rma.mv | cooks_distance | InfluenceFamily.cooks_distance(::MvRefit) | influence.py / influence.jl
+dfbetas.rma.uni | dfbetas | InfluenceFamily.dfbetas(::RmaUni) | influence.py / influence.jl
+dfbetas.rma.mv | dfbetas | InfluenceFamily.dfbetas(::MvRefit) | influence.py / influence.jl
+(helper) | rma_mh_with_data, rma_peto_with_data | InfluenceFamily.rma_mh_with_data, rma_peto_with_data, rma_mv_with_data, MhPetoRefit, MvRefit | influence.py / influence.jl
