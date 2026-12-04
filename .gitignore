@@ -5,3 +5,13 @@
 /docs/src/assets/generated/
 /examples/generated/
 .ignore
+
+# Local build output, backups, logs and coverage output (added 2026-12-04)
+/docs-port/_build/
+html-backup-*/
+*.log
+*.cov
+*.mem
+lcov*.info
+__pycache__/
+*.pyc

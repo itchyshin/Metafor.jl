@@ -1,0 +1,45 @@
+name: Coverage
+
+# Prepared for review, never run. Pull requests and manual runs only (no push trigger), Linux only.
+# The full Julia suite is long (about 4.6 h run one after another on one core), so run it by hand
+# (workflow_dispatch) when needed; on pull requests it is capped by timeout-minutes.
+# The upload needs the repository secret CODECOV_TOKEN: the owner adds it in
+# Settings > Secrets and variables > Actions. The token value is a secret and must never be written into a file.
+on: [pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coverage-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      JULIA_NUM_THREADS: "2"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Set up Julia
+        uses: julia-actions/setup-julia@v2
+        with:
+          version: "1"
+      - name: Cache packages
+        uses: julia-actions/cache@v2
+      - name: Build package
+        uses: julia-actions/julia-buildpkg@v1
+      - name: Run all suites with coverage
+        # test/port/run_all.jl starts one Julia process per suite; --code-coverage=user makes each write .cov files.
+        run: julia --project=. --code-coverage=user test/port/run_all.jl --jobs 2
+      - name: Process coverage
+        uses: julia-actions/julia-processcoverage@v1
+      - name: Upload to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          files: lcov.info
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
