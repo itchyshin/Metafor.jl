@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
 <link rel="stylesheet" type="text/css" href="../assets/documenter-like.css" />
 <script defer src="../assets/search-index.js"></script>
+<script defer src="../assets/copy-code.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -87,15 +88,15 @@
 <p>The section counts below can differ from those on the <a href="../compared-with-r.html">Compared with R</a> page because the two pages count different things: this page counts Julia names, once each, in the section of their main R topic; that page has one entry per R function, and methods for one result type, such as <code>forest.rma</code>, are separate entries.</p>
 <ul class="toc-list"><li><a href="#effect-sizes-outcome-measures-data-prep">Effect Sizes / Outcome Measures / Data Prep</a> (7)</li>
 <li><a href="#model-fitting">Model Fitting</a> (6)</li>
-<li><a href="#plots-figures">Plots / Figures</a> (37)</li>
+<li><a href="#plots-figures">Plots / Figures</a> (38)</li>
 <li><a href="#publication-bias">Publication Bias</a> (8)</li>
 <li><a href="#inference-methods">Inference Methods</a> (23)</li>
 <li><a href="#model-diagnostics">Model Diagnostics</a> (12)</li>
 <li><a href="#print-methods">Print Methods</a> (14)</li>
-<li><a href="#extractor-functions">Extractor Functions</a> (18)</li>
+<li><a href="#extractor-functions">Extractor Functions</a> (20)</li>
 <li><a href="#convenience-functions">Convenience Functions</a> (84)</li>
-<li><a href="#other-methods">Other Methods</a> (18)</li>
-<li><a href="#julia-side-types-and-helpers">Julia-side types and helpers</a> (83)</li>
+<li><a href="#other-methods">Other Methods</a> (20)</li>
+<li><a href="#julia-side-types-and-helpers">Julia-side types and helpers</a> (78)</li>
 <li><a href="#data-types">Data types</a> (17)</li></ul>
 <h2 id="effect-sizes-outcome-measures-data-prep">Effect Sizes / Outcome Measures / Data Prep</h2><p>Functions to compute various types of effect sizes / outcome measures and for data preparation.</p>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
@@ -143,6 +144,7 @@
 <tr><td><a href="plot_rma_mv.html"><code>plot_rma_mv</code></a></td><td>plot.rma.mv</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="plot_selmodel.html"><code>plot_selmodel</code></a></td><td>plot.rma.uni.selmodel</td><td><span class="badge caution">Group result only; this function itself not verified</span></td></tr>
 <tr><td><a href="plot_vif.html"><code>plot_vif</code></a></td><td>plot.vif.rma</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="points.html"><code>points</code></a></td><td>points.regplot</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="points_regplot.html"><code>points_regplot</code></a></td><td>points.regplot</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="profile.html"><code>profile</code></a></td><td>profile.rma.uni, profile.rma.mv</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="profile_rma_ls.html"><code>profile_rma_ls</code></a></td><td>profile.rma.ls</td><td><span class="badge partial">Partly matches R</span></td></tr>
@@ -231,6 +233,7 @@
 <tr><td><a href="BIC.html"><code>BIC</code></a></td><td>BIC.matreg, BIC.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="coef.html"><code>coef</code></a></td><td>coef.deltamethod, coef.matreg, coef.permutest.rma.uni, ...</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="coef_deltamethod.html"><code>coef_deltamethod</code></a></td><td>coef.deltamethod</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="formula.html"><code>formula</code></a></td><td>formula.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="formula_rma.html"><code>formula_rma</code></a></td><td>formula.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="logLik.html"><code>logLik</code></a></td><td>logLik.matreg, logLik.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="matreg_AIC.html"><code>matreg_AIC</code></a></td><td>AIC.matreg</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
@@ -243,6 +246,7 @@
 <tr><td><a href="model_matrix_rma.html"><code>model_matrix_rma</code></a></td><td>model.matrix.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="se.html"><code>se</code></a></td><td>se</td><td><span class="badge caution">Group result only; this function itself not verified</span></td></tr>
 <tr><td><a href="se_rma.html"><code>se_rma</code></a></td><td>se.rma</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="sigma.html"><code>sigma</code></a></td><td>sigma.matreg</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="vcov.html"><code>vcov</code></a></td><td>vcov.deltamethod, vcov.matreg, vcov.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="vcov_deltamethod.html"><code>vcov_deltamethod</code></a></td><td>vcov.deltamethod</td><td><span class="badge nv">Not verified</span></td></tr>
 </tbody></table>
@@ -335,13 +339,14 @@
 </tbody></table>
 <h2 id="other-methods">Other Methods</h2><p>Other method functions.</p>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
-<tr><td><a href="as_data_frame.html"><code>as_data_frame</code></a></td><td>as.data.frame</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="as_data_frame.html"><code>as_data_frame</code></a></td><td>as.data.frame.anova.rma, as.data.frame.confint.rma, as.data.frame.list.anova.rma, ...</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="as_data_frame_anova.html"><code>as_data_frame_anova</code></a></td><td>as.data.frame.anova.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="as_data_frame_confint.html"><code>as_data_frame_confint</code></a></td><td>as.data.frame.confint.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a></td><td>as.data.frame.list.anova.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="as_data_frame_list_confint.html"><code>as_data_frame_list_confint</code></a></td><td>as.data.frame.list.confint.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></td><td>as.data.frame.list.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="as_data_frame_vif.html"><code>as_data_frame_vif</code></a></td><td>as.data.frame.vif.rma</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="as_matrix.html"><code>as_matrix</code></a></td><td>as.matrix.list.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="as_matrix_list_rma.html"><code>as_matrix_list_rma</code></a></td><td>as.matrix.list.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="cbind.html"><code>cbind</code></a></td><td>cbind.escalc</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="format_vcovmat.html"><code>format_vcovmat</code></a></td><td>print.vcovmat</td><td><span class="badge nv">Not verified</span></td></tr>
@@ -352,14 +357,14 @@
 <tr><td><a href="set_list_rma.html"><code>set_list_rma</code></a></td><td>$&lt;-.list.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="subset_list_rma.html"><code>subset_list_rma</code></a></td><td>[.list.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="subset_vcovmat.html"><code>subset_vcovmat</code></a></td><td>[.vcovmat</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="tail.html"><code>tail</code></a></td><td>tail.list.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="tail_list_rma.html"><code>tail_list_rma</code></a></td><td>tail.list.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 </tbody></table>
 <h2 id="julia-side-types-and-helpers">Julia-side types and helpers</h2><p>Names with no R function of the same name: result containers (the objects that functions return), plot-layout functions and data-frame helpers. For example, the not-implemented error is raised when an R option is not available yet in Julia.</p>
-<details><summary>Show the 83 helpers and result types (you rarely call these directly)</summary>
+<details><summary>Show the 78 helpers and result types (you rarely call these directly)</summary>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
 <tr><td><a href="AnovaLRT-class.html"><code>AnovaLRT</code></a> <span class="tag">type</span></td><td>class anova.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="AnovaWald-class.html"><code>AnovaWald</code></a> <span class="tag">type</span></td><td>class anova.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
-<tr><td><a href="as_matrix.html"><code>as_matrix</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="as_vcovmat.html"><code>as_vcovmat</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="attr.html"><code>attr</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="colattrs.html"><code>colattrs</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
@@ -375,7 +380,6 @@
 <tr><td><a href="fit_call.html"><code>fit_call</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="FitStats-class.html"><code>FitStats</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="format_real.html"><code>format_real</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="formula.html"><code>formula</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="FsnResult-class.html"><code>FsnResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="HcResult-class.html"><code>HcResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="HettestResult-class.html"><code>HettestResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
@@ -396,7 +400,6 @@
 <tr><td><a href="nrow.html"><code>nrow</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="PermutestRmaUni-class.html"><code>PermutestRmaUni</code></a> <span class="tag">type</span></td><td>class permutest.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="plot.html"><code>plot</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="points.html"><code>points</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="PredictRma-class.html"><code>PredictRma</code></a> <span class="tag">type</span></td><td>class predict.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="ProfileRma-class.html"><code>ProfileRma</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="r_abbreviate.html"><code>r_abbreviate</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
@@ -428,13 +431,11 @@
 <tr><td><a href="SelmodelConfint-class.html"><code>SelmodelConfint</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="set_seed.html"><code>set_seed</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="setattr_bang.html"><code>setattr!</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="sigma.html"><code>sigma</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="SummaryGlmm-class.html"><code>SummaryGlmm</code></a> <span class="tag">type</span></td><td>class summary.rma (glmm)</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="SummaryRma-class.html"><code>SummaryRma</code></a> <span class="tag">type</span></td><td>class summary.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="SummaryRmaMv-class.html"><code>SummaryRmaMv</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="SummaryRmaX-class.html"><code>SummaryRmaX</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="SummarySelmodel-class.html"><code>SummarySelmodel</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="tail.html"><code>tail</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="TesResult-class.html"><code>TesResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="TrimfillRma-class.html"><code>TrimfillRma</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="update_formula.html"><code>update_formula</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
@@ -554,7 +555,7 @@
 <tr><td class="topic"><a href="ranef.html">ranef</a></td><td>Best Linear Unbiased Predictions for 'rma.uni' and 'rma.mv' Objects</td><td><code>ranef</code></td></tr>
 <tr><td class="topic"><a href="ranktest.html">ranktest</a></td><td>Rank Correlation Test for Funnel Plot Asymmetry</td><td><code>ranktest</code></td></tr>
 <tr><td class="topic"><a href="rcalc.html">rcalc</a></td><td>Calculate the Variance-Covariance of Dependent Correlation Coefficients</td><td><code>rcalc</code></td></tr>
-<tr><td class="topic"><a href="regplot.html">regplot</a></td><td>Scatter Plots / Bubble Plots</td><td><code>regplot</code></td></tr>
+<tr><td class="topic"><a href="points.html">regplot</a></td><td>Scatter Plots / Bubble Plots</td><td><code>points</code></td></tr>
 <tr><td class="topic"><a href="regtest.html">regtest</a></td><td>Regression Test for Funnel Plot Asymmetry</td><td><code>regtest</code></td></tr>
 <tr><td class="topic"><a href="replmiss.html">replmiss</a></td><td>Replace Missing Values in a Vector</td><td><code>replmiss</code></td></tr>
 <tr><td class="topic"><a href="reporter.html">reporter</a></td><td>Dynamically Generated Analysis Reports for 'rma.uni' Objects</td><td><code>reporter</code></td></tr>

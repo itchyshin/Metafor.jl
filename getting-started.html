@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
 <link rel="stylesheet" type="text/css" href="assets/documenter-like.css" />
 <script defer src="assets/search-index.js"></script>
+<script defer src="assets/copy-code.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -82,17 +83,41 @@
 <p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
 <h1>Getting started</h1>
 <p class="small r-link-line">R's own documentation: <a href="https://wviechtb.github.io/metafor/reference/index.html">every R function, one page each</a> (Wolfgang Viechtbauer's site).</p>
-<div class="notice has-title"><header class="admonition-header">This is an early local preview</header><p>The package is not on Julia's package registry yet, so <code>Pkg.add("Metafor")</code> does not work, and there is no one-line install. You run it from a copy of the project folder, cloned from <a href="https://github.com/itchyshin/Metafor.jl">github.com/itchyshin/Metafor.jl</a> (the folder that contains <code>Project.toml</code> and <code>src/</code>). The page was built with Julia 1.13.4.</p></div>
+<div class="notice has-title"><header class="admonition-header">This is an early preview, and the source code is not published yet</header><p>Publication is pending. A clone or download of the public repository does not contain the code this site describes, so the commands on this page do not work there. The package is also not on Julia's package registry, so <code>Pkg.add("Metafor")</code> does not work, and there is no one-line install.</p><p>The commands below show what a reader who has a copy of the project folder (the folder that contains <code>Project.toml</code> and <code>src/Metafor.jl</code>) would run. The outputs shown on this page were produced from the developers' working copy, with Julia 1.13.4.</p></div>
 <h2 id="before-you-start-run-it-from-a-terminal">Before you start: run it from a terminal</h2>
+<p>Every command on this page is run in a terminal that is <strong>inside the project folder</strong>. From any other folder the commands fail.</p>
 <ol>
 <li>Install Julia (from julialang.org) so that the command <code>julia</code> works in your terminal.</li>
-<li>Get a copy of the project folder. The code is public on GitHub, so you can clone it: <code>git clone https://github.com/itchyshin/Metafor.jl.git</code>, then <code>cd Metafor.jl</code> (or download the repository as a zip file from that page and open a terminal in the unzipped folder).</li>
+<li>Go into the project folder. Replace <code>path/to/Metafor.jl</code> with the place where your copy of the folder is:
+<pre class="code shell">cd path/to/Metafor.jl</pre>
+Then check that the terminal is in the right folder:
+<pre class="code shell">julia --project=. -e 'println(isfile("src/Metafor.jl"))'</pre>
+<p class="small">Expected output:</p><pre class="out">true</pre>
+<p class="small">If this prints <code>false</code>, or if a later command stops with <code>No such file or directory</code> and a path that ends in <code>src/Metafor.jl</code>, the terminal is in the wrong folder. Go into the project folder with <code>cd</code> and run the check again.</p></li>
 <li>One-time set-up: download the packages that Metafor depends on.
 <pre class="code shell">julia --project=. -e 'using Pkg; Pkg.instantiate()'</pre></li>
 <li>Run a first model. This loads the package from your folder, fits a random-effects model to six invented studies and prints it in metafor's layout:
-<pre class="code shell">julia --project=. -e 'include("src/Metafor.jl"); using .Metafor; display(rma_uni([-0.5, -0.9, -1.2, -0.3, -0.7, -0.4], [0.05, 0.08, 0.1, 0.06, 0.04, 0.07]; method="REML"))'</pre></li>
+<pre class="code shell">julia --project=. -e 'include("src/Metafor.jl"); using .Metafor; display(rma_uni([-0.5, -0.9, -1.2, -0.3, -0.7, -0.4], [0.05, 0.08, 0.1, 0.06, 0.04, 0.07]; method=&quot;REML&quot;))'</pre>
+<p class="small">Output (of the same call, run when this page was built):</p><pre class="out">
+Random-Effects Model (k = 6; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0164 (SE = 0.0491)
+tau (square root of estimated tau^2 value):      0.1279
+I^2 (total heterogeneity / total variability):   20.85%
+H^2 (total variability / sampling variability):  1.26
+
+Test for Heterogeneity:
+Q(df = 5) = 7.1883, p-val = 0.2070
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.6300  0.1144  -5.5088  &lt;.0001  -0.8541  -0.4058  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre></li>
 </ol>
-<p class="small">To work interactively, start <code>julia --project=.</code> and type the lines of the sections below one after another. In these pages <code>include("src/Metafor.jl")</code> reads the package source from your folder, and <code>using .Metafor</code> (with the dot in front of Metafor) makes its functions available. The Examples and Reference pages write <code>using Metafor</code> (no dot) instead. That works only when Julia was started with <code>julia --project=.</code> inside the project folder (Metafor loaded that way on the build machine); from any other folder it fails, because the package is not installed. Both forms load the same code.</p>
+<p class="small">To work interactively, start <code>julia --project=.</code> in the project folder and type the lines of the sections below one after another. In these pages <code>include("src/Metafor.jl")</code> reads the package source from your folder, and <code>using .Metafor</code> (with the dot in front of Metafor) makes its functions available. The Examples and Reference pages write <code>using Metafor</code> (no dot) instead. That works only when Julia was started with <code>julia --project=.</code> inside the project folder (Metafor loaded that way on the build machine); from any other folder it fails, because the package is not installed. Both forms load the same code.</p>
 <p>Every block below, apart from loading the package, was run when this page was built, so the output is the package's real output on the day of the build. These are invented numbers, so no comparison is recorded for them; the comparisons are on the <a href="verification.html">Verification</a> page and in the <a href="examples/index.html">Examples</a>.</p>
 <h2 id="load-the-package">Load the package</h2><p>This loads the package from your own copy of the project folder. The dot in <code>using .Metafor</code> means "use the module I just loaded from my own files", not one installed from Julia's package list.</p><pre class="code">include(&quot;src/Metafor.jl&quot;)
 using .Metafor</pre>

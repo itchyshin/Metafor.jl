@@ -542,3 +542,28 @@ table, pre {
   .docs-breadcrumb a, .content > p.small a, .docs-footer a { display: inline-block; padding: .2rem 0; }
   .docs-menu-scroll a { padding-top: .55rem; padding-bottom: .55rem; }
 }
+
+/* ---------------------------------------------------------------- copy buttons on code blocks (assets/copy-code.js)
+   The button sits in a zero-height holder placed in front of the <pre>, at the top right corner of the block.
+   Colours come from the theme tokens, so it follows light and dark. */
+.copy-holder { position: relative; height: 0; z-index: 2; }
+.copybtn {
+  position: absolute; top: .35rem; right: .35rem; min-height: 1.75rem; padding: 0 .45rem; gap: .3rem;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  font-family: var(--font-sans, inherit); font-size: .75rem; line-height: 1;
+  background: var(--bg); color: var(--muted); border: 1px solid var(--border); border-radius: 4px;
+}
+.copybtn:hover { color: var(--link); border-color: var(--link); }
+.copybtn.copied { color: var(--ok-head-fg); background: var(--ok-head); border-color: var(--ok-bd); }
+.copybtn.failed { color: var(--fg); border-color: var(--fg); }
+details.r-example > .copy-holder { top: .5rem; }
+/* terminal commands: wrap a long line inside the box (the wrap is only visual; the copied text is still one line),
+   and keep the text clear of the button */
+pre.shell { white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 5.2rem; }
+@media (max-width: 40rem) {
+  .copybtn { min-height: 2rem; min-width: 2rem; }
+  .copybtn .copybtn-text { display: none; }
+  .copybtn.copied .copybtn-text, .copybtn.failed .copybtn-text { display: inline; }
+  pre.shell { padding-right: 2.9rem; }
+}
+@media print { .copy-holder { display: none; } }

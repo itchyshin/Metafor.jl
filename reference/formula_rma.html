@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
 <link rel="stylesheet" type="text/css" href="../assets/documenter-like.css" />
 <script defer src="../assets/search-index.js"></script>
+<script defer src="../assets/copy-code.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -120,7 +121,7 @@ formula_rma(res; type=&quot;yi&quot;)
 <p class="small r-example-link">Wolfgang Viechtbauer's version of this example, in R: <a href="https://wviechtb.github.io/metafor/reference/formula.rma.html#ref-examples">formula.rma in the metafor reference</a>. <a href="../r-check/reference/formula_rma.html">R code of the example and the calls it makes</a>.</p>
 
 
-<section class="julia-notes"><h2 id="notes-for-julia-users">Notes for Julia users</h2><p class="small">R help topic <code>formula.rma</code> (R metafor 5.3-4), translated for Julia; R name(s): <code>formula.rma</code>. R's own page: <a href="https://wviechtb.github.io/metafor/reference/formula.rma.html">wviechtb.github.io/metafor</a> (an outside website, not checked automatically). Section: <a href="index.html#extractor-functions">Extractor Functions</a>. The same help topic also describes <a href="fit_call.html"><code>fit_call</code></a>.</p>
+<section class="julia-notes"><h2 id="notes-for-julia-users">Notes for Julia users</h2><p class="small">R help topic <code>formula.rma</code> (R metafor 5.3-4), translated for Julia; R name(s): <code>formula.rma</code>. R's own page: <a href="https://wviechtb.github.io/metafor/reference/formula.rma.html">wviechtb.github.io/metafor</a> (an outside website, not checked automatically). Section: <a href="index.html#extractor-functions">Extractor Functions</a>. The same help topic also describes <a href="formula.html"><code>formula</code></a>, <a href="fit_call.html"><code>fit_call</code></a>.</p>
 <h3>Help text in the Julia package</h3>
 <p class="small">The docstring of the Julia function, which you get with <code>?formula_rma</code> in Julia.</p><article class="docstring"><header class="docstring-header"><a class="docstring-binding" href="#Metafor.formula_rma"><code>Metafor.formula_rma</code></a><span class="docstring-category">Function</span></header><div class="docstring-body"><pre><code>formula_rma&#40;x; type&#61;&quot;mods&quot;&#41;</code></pre>
 <p>R: <code>formula&#40;x, type &#61; c&#40;&quot;mods&quot;, &quot;yi&quot;, &quot;scale&quot;&#41;&#41;</code>; the formula string, or <code>nothing</code> &#40;R: NULL&#41;. The Julia fits do not store formulas, so they are taken from the call registered by <a href="fit_call.html"><code>fit_call</code></a> &#40;as R stores <code>formula.mods</code> / <code>formula.yi</code> / <code>formula.scale</code> from the arguments&#41;.</p>

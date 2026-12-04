@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
 <link rel="stylesheet" type="text/css" href="../assets/documenter-like.css" />
 <script defer src="../assets/search-index.js"></script>
+<script defer src="../assets/copy-code.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -419,7 +420,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <p class="small r-example-link">Wolfgang Viechtbauer's version of this example, in R: <a href="https://wviechtb.github.io/metafor/reference/regplot.html#ref-examples">regplot in the metafor reference</a>. <a href="../r-check/reference/points_regplot.html">R code of the example and the calls it makes</a>.</p>
 
 
-<section class="julia-notes"><h2 id="notes-for-julia-users">Notes for Julia users</h2><p class="small">R help topic <code>regplot</code> (R metafor 5.3-4), translated for Julia; R name(s): <code>points.regplot</code>. R's own page: <a href="https://wviechtb.github.io/metafor/reference/regplot.html">wviechtb.github.io/metafor</a> (an outside website, not checked automatically). Section: <a href="index.html#plots-figures">Plots / Figures</a>. The same help topic also describes <a href="regplot.html"><code>regplot</code></a>.</p>
+<section class="julia-notes"><h2 id="notes-for-julia-users">Notes for Julia users</h2><p class="small">R help topic <code>regplot</code> (R metafor 5.3-4), translated for Julia; R name(s): <code>points.regplot</code>. R's own page: <a href="https://wviechtb.github.io/metafor/reference/regplot.html">wviechtb.github.io/metafor</a> (an outside website, not checked automatically). Section: <a href="index.html#plots-figures">Plots / Figures</a>. The same help topic also describes <a href="points.html"><code>points</code></a>, <a href="regplot.html"><code>regplot</code></a>.</p>
 <h3>Help text in the Julia package</h3>
 <p class="small">The docstring of the Julia function, which you get with <code>?points_regplot</code> in Julia.</p><article class="docstring"><header class="docstring-header"><a class="docstring-binding" href="#Metafor.points_regplot"><code>Metafor.points_regplot</code></a><span class="docstring-category">Function</span></header><div class="docstring-body"><pre><code>points_regplot&#40;x; rec&#61;nothing, ddd...&#41; -&gt; &#40;trace, rec&#41;</code></pre>
 <p>Translation of R&#39;s <code>points.regplot&#40;&#41;</code>: adds the points of a <a href="regplot.html"><code>regplot</code></a> result &#40;in R&#39;s order, largest first, with their symbols, sizes and colours&#41; and the labels of the studies selected by <code>label</code>, to <code>rec</code> &#40;e.g. <code>x.rec</code>&#41; or a new recorder. <code>x</code> may also be a <code>Dict</code> with R&#39;s element names &#40;<code>xi</code>, <code>yi</code>, <code>pch</code>, <code>psize</code>, <code>col</code>, <code>bg</code>, <code>order</code>, <code>label</code>, <code>slab</code>, <code>pred</code>, <code>offset</code>, <code>labsize</code>, <code>class</code> &#61; &quot;regplot&quot;&#41;.</p>

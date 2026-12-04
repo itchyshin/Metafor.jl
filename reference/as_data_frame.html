@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;display=swap">
 <link rel="stylesheet" type="text/css" href="../assets/documenter-like.css" />
 <script defer src="../assets/search-index.js"></script>
+<script defer src="../assets/copy-code.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -207,7 +208,7 @@ Reduced 0.28002817 89.49674</pre>
 <p class="small r-example-link">Wolfgang Viechtbauer's version of this example, in R: <a href="https://wviechtb.github.io/metafor/reference/methods.anova.rma.html#ref-examples">methods.anova.rma in the metafor reference</a>. <a href="../r-check/reference/as_data_frame.html">R code of the example and the calls it makes</a>.</p>
 
 
-<section class="julia-notes"><h2 id="notes-for-julia-users">Notes for Julia users</h2><p class="small">R help topic <code>methods.anova.rma</code> (R metafor 5.3-4), translated for Julia; R name(s): <code>as.data.frame</code>. R's own page: <a href="https://wviechtb.github.io/metafor/reference/methods.anova.rma.html">wviechtb.github.io/metafor</a> (an outside website, not checked automatically). Section: <a href="index.html#other-methods">Other Methods</a>. The same help topic also describes <a href="as_data_frame_anova.html"><code>as_data_frame_anova</code></a>, <a href="as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a>. This function is also described on R's help topic <a href="as_data_frame_vif.html"><code>methods.vif.rma</code></a>.</p>
+<section class="julia-notes"><h2 id="notes-for-julia-users">Notes for Julia users</h2><p class="small">R help topic <code>methods.anova.rma</code> (R metafor 5.3-4), translated for Julia; R name(s): <code>as.data.frame.anova.rma</code>, <code>as.data.frame.confint.rma</code>, <code>as.data.frame.list.anova.rma</code>, <code>as.data.frame.list.confint.rma</code>, <code>as.data.frame.list.rma</code>, <code>as.data.frame.vif.rma</code>. R's own page: <a href="https://wviechtb.github.io/metafor/reference/methods.anova.rma.html">wviechtb.github.io/metafor</a> (an outside website, not checked automatically). Section: <a href="index.html#other-methods">Other Methods</a>. The same help topic also describes <a href="as_data_frame_anova.html"><code>as_data_frame_anova</code></a>, <a href="as_data_frame_list_anova.html"><code>as_data_frame_list_anova</code></a>. This function is also described on R's help topic <a href="as_data_frame_vif.html"><code>methods.vif.rma</code></a>.</p>
 <h3>What the Julia function returns</h3><p>A data frame (RFrame) with one row per test: for Wald tests of coefficients the columns are coefs, QM (or QS), df and pval (Fval, df1, df2, pval for t- and F-tests); for tests of linear combinations one row per combination; for likelihood ratio tests one row per model with the fit statistics, LRT and pval. as_data_frame(x) dispatches to the right method.</p>
 <h3>See also</h3><p><a href="anova.html"><code>anova</code></a>, <a href="as_data_frame.html"><code>as_data_frame</code></a></p>
 <h3>Help text in the Julia package</h3>
