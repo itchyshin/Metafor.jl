@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # R 5.0-1 cross-check: RFrame, RList, RArray, RFactor, NamedVec, head, ncol, nrow, rownames, colattrs,
 # attr, setattr!, rclass, rwidth against test/port/oracle_r50/r_style_frame_and_vector_containers.json
 # (made by make_r_style_frame_and_vector_containers.R; R 4.6.0, metafor 5.0.1, seed 20260101).
@@ -16,7 +16,7 @@ using .Metafor.EscalcMethods: EscalcFrame, EFactor
 const MP = Metafor
 const RS = Metafor.Reshape
 
-const O = JSON.parsefile(joinpath(@__DIR__, "oracle_r50", "r_style_frame_and_vector_containers.json"))
+const O = JSON.parsefile(joinpath(@__DIR__, "oracle_r50", "r_style_frame_and_vector_containers" * get(ENV, "METAFOR_ORACLE_SUFFIX", "") * ".json"))
 const IN = O["inputs"]
 const OUT = O["outputs"]
 const RTOL = 1e-8
@@ -24,7 +24,9 @@ const RTOL = 1e-8
 struct Err; e; end
 ev(f) = try f() catch e; Err(sprint(showerror, e)) end
 txt(x) = sprint(show, MIME("text/plain"), x)
-lines(s) = split(rstrip(s, '\n'), '\n')
+# capture.output() splits the printed text at newlines and drops only the final one, so trailing blank lines
+# (list and array prints end in one) are kept; chomp() removes exactly that final newline.
+lines(s) = split(chomp(s), '\n')
 num(v) = Float64[x === nothing ? NaN : Float64(x) for x in v]
 strs(v) = String[string(x) for x in v]
 function numeq(a, b)

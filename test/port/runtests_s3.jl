@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Slice S3 (dependent effects: vcalc, rma_mv, robust): compare Metafor against the golden oracle
 # generated from R metafor 5.3-4 (planning/p5/oracle-s3.json; generator make-s3.R beside it).
 # Data: test/port/data/*.csv, exported once from R (metadat 1.7-2, GPL >= 2; see src/port/PROVENANCE.md).
@@ -143,7 +143,7 @@ end
     @test isapprox(sum(V5), vc["phi_sum"]; rtol=1e-10)
     @test isapprox([V5[i, i] for i in 1:100], Float64.(vc["phi_diag"]); rtol=1e-10)
     @test isapprox(V3, V3'; rtol=1e-14) && isapprox(V5, V5'; rtol=1e-14)   # S %*% R %*% S is symmetric up to round-off
-    @test vcalc(d3.vi, d3.study; sparse=true) == vcalc(d3.vi, d3.study)   # W5: sparse accepted, same dense values
+    @test vcalc(d3.vi, d3.study; sparse=true) == vcalc(d3.vi, d3.study)   # sparse accepted, same dense values
 end
 
 @testset "rma_mv / robust vs R oracle" begin
@@ -195,11 +195,20 @@ end
     end
 end
 
-@testset "HCS and UN agree for two inner levels (the optimiser reaches the true optimum)" begin
+@testset "HCS and UN agree for two inner levels" begin
+    # Default optimizer nlminb (R's algorithm, the PORT routine DRMNF): the fits stop where R's stop, and R's own UN and
+    # HCS fits of this model differ by 3e-6 in tau2 (see the note above TOL).
     un = quiet(fits["berkey-UN"]); hcs = quiet(fits["berkey-HCS"])
-    @test isapprox(un.tau2, hcs.tau2; rtol=1e-8) && isapprox(un.rho, hcs.rho; rtol=1e-8)
-    @test isapprox(logLik(un), logLik(hcs); atol=1e-10)
-    @test un.opt_res.gradnorm < 1e-8 && hcs.opt_res.gradnorm < 1e-8
+    @test isapprox(un.tau2, hcs.tau2; rtol=1e-5) && isapprox(un.rho, hcs.rho; rtol=1e-5)
+    @test isapprox(logLik(un), logLik(hcs); atol=1e-9)
+    # The stand-in optimizer (used for the optimizers that are not translated, here "nlm") reaches the true optimum: this
+    # is the check the test made before nlminb was translated, at the same tolerances.
+    standin(st) = quiet(() -> rma_mv(d2.yi, V2; mods="~ outcome - 1", random="~ outcome | trial", struct_=st, data=d2,
+                                 control=Dict("optimizer" => "nlm")))
+    un2 = standin("UN"); hcs2 = standin("HCS")
+    @test isapprox(un2.tau2, hcs2.tau2; rtol=1e-8) && isapprox(un2.rho, hcs2.rho; rtol=1e-8)
+    @test isapprox(logLik(un2), logLik(hcs2); atol=1e-10)
+    @test un2.opt_res.gradnorm < 1e-8 && hcs2.opt_res.gradnorm < 1e-8
 end
 
 @testset "predict" begin
@@ -222,7 +231,7 @@ end
     @test r.g_nlevels == [2, 5] && r.g_levels_f == ["AL", "PD"] && r.coefnames == ["outcomeAL", "outcomePD"]
     @test size(r.G) == (2, 2) && r.G[1, 1] ≈ r.tau2[1] && r.G[1, 2] ≈ r.rho[1] * sqrt(r.tau2[1] * r.tau2[2])
     @test fitstats(r).REML == r.fit_stats.REML
-    # robust(clubSandwich=true) is implemented (src/port/robust.jl, W4Robust): small made-up input, 4 clusters
+    # robust(clubSandwich=true) is implemented (src/port/robust.jl, RobustCore): small made-up input, 4 clusters
     let yi = [0.1, 0.3, 0.25, 0.5, 0.4, 0.6, 0.2, 0.35], vi = [0.04, 0.05, 0.03, 0.06, 0.04, 0.05, 0.04, 0.03],
         cl = [1, 1, 2, 2, 3, 3, 4, 4]
         fm = quiet(() -> rma_mv(yi, vi; random="~ 1 | cl/id", data=(yi=yi, vi=vi, cl=cl, id=1:8)))
@@ -234,8 +243,8 @@ end
         @test rc.ddf[1] != rk.ddf[1] && 0 < rc.ddf[1] < rk.ddf[1]   # Satterthwaite df, not n - p
         @test rc.se[1] != rk.se[1]                   # CR2 differs from the classical CR1 sandwich
     end
-    # W5: W= and struct AR are now implemented (checked in runtests_w5_mv.jl); optbeta stays unported
-    @test_throws NotImplementedInPort rma_mv(d1.yi, d1.vi; random="~ 1 | district", data=d1, optbeta=true)
+    # W= and struct AR are now implemented (checked in runtests_rma_mv.jl); optbeta since JLFIX12 (runtests_jlfix12.jl)
+    @test quiet(() -> rma_mv(d1.yi, d1.vi; random="~ 1 | district", data=d1, optbeta=true)) isa Metafor.RmaMv
     @test_throws ArgumentError robust(f3, d3.study[1:10])
 end
 

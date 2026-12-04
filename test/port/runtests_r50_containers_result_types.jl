@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # R 5.0-1 cross-check: ListRma-type results (cumul, leave1out, permutest names, list.rma structure)
 # against test/port/oracle_r50/containers_result_types.json (metafor 5.0-1; generator make_containers_result_types.R; simulated data only).
 # Tolerance: rtol 1e-8 (atol 1e-10 for values near zero). Failures are recorded, never loosened.
@@ -13,7 +13,7 @@ include(joinpath(@__DIR__, "..", "..", "src", "Metafor.jl"))
 using .Metafor
 const MP = Metafor
 
-const O = JSON.parsefile(joinpath(@__DIR__, "oracle_r50", "containers_result_types.json"))
+const O = JSON.parsefile(joinpath(@__DIR__, "oracle_r50", "containers_result_types" * get(ENV, "METAFOR_ORACLE_SUFFIX", "") * ".json"))
 const IN = O["inputs"]; const L = O["outputs"]["ListRma"]
 colf(k) = Float64.(IN["dat"][k])
 const D = (yi=colf("yi"), vi=colf("vi"), mod1=colf("mod1"), study=Int.(colf("study")), grp=Int.(colf("grp")))

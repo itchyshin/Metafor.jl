@@ -1,9 +1,9 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # R 5.0-1 cross-check: model.matrix of rma.uni / rma.mv fits and reporter() behaviour
 # against test/port/oracle_r50/design_matrix_and_reporter_text.json (metafor 5.0-1, R 4.6.0; generator make_design_matrix_and_reporter_text.R; simulated data only).
 # Tolerance: rtol 1e-8 (atol 1e-10 for values near zero). Failures are recorded, never loosened. Column names and nrow are compared exactly.
-# reporter(): the Julia port runs R's argument/model checks only; it does not render the R Markdown report, so the
-# 133-line rendered-HTML text of the intercept-only case cannot be compared (recorded as NOT PORTED, not as pass).
+# reporter(): the Julia port runs R's argument/model checks and writes the R Markdown file; it does not render it (needs
+# R, rmarkdown, pandoc), so for the intercept-only case the numbers of the rendered-HTML text are compared.
 # Run: julia --project=test/port test/port/runtests_r50_design_matrix_and_reporter_text.jl   (from the repository root)
 using Test, Logging
 push!(LOAD_PATH, @__DIR__)
@@ -12,7 +12,7 @@ include(joinpath(@__DIR__, "..", "..", "src", "Metafor.jl"))
 using .Metafor
 const MP = Metafor
 
-const O = JSON.parsefile(joinpath(@__DIR__, "oracle_r50", "design_matrix_and_reporter_text.json"))
+const O = JSON.parsefile(joinpath(@__DIR__, "oracle_r50", "design_matrix_and_reporter_text" * get(ENV, "METAFOR_ORACLE_SUFFIX", "") * ".json"))
 const IN = O["inputs"]; const OUT = O["outputs"]
 const D = (yi=Float64.(IN["data"]["yi"]), vi=Float64.(IN["data"]["vi"]), x1=Float64.(IN["data"]["x1"]),
            x2=String.(IN["x2"]), study=Int.(IN["study"]))
@@ -57,20 +57,28 @@ let r = OUT["reporter_rmd"], id = "reporter_mods_x1"
     record(id, "message", msg == exp, "got \"$msg\" expected \"$exp\"")
 end
 
-# reporter(): intercept-only case -- rendering is not ported
+# reporter(): intercept-only case. The port writes the R Markdown file; rendering it needs R, rmarkdown and pandoc, so the
+# rendered-HTML text of the oracle is compared through the numbers in the Methods and Results sections (in order).
+# The exact text of the .rmd file is compared with R's .rmd in runtests_jlgap4_reporter_rmd.jl.
 let id = "reporter_intercept_only"
-    global nnotported
     fit = quiet(() -> MP.rma_uni(D.yi, D.vi; data=D, method="REML"))
-    r = try
-        quiet(() -> MP.reporter(fit; open=false)); "rendered"
+    path = try
+        quiet(() -> MP.reporter(fit; open=false, verbose=false, dir=mktempdir(), name="res0"))
     catch e
-        e isa MP.NotImplementedInPort ? "notported" : "error: " * first(split(sprint(showerror, e), '\n'))
+        "error: " * first(split(sprint(showerror, e), '\n'))
     end
-    if r == "notported"
-        nnotported += 1
-        println(rpad("NOTP", 5), rpad(id, 22), "text (", length(OUT["reporter_rmd"]["intercept_only"]), " lines) not comparable: reporter() does not render")
+    if !(path isa AbstractString && isfile(path))
+        record(id, "text", false, "reporter() returned: $path")
     else
-        record(id, "text", false, "reporter() returned: $r (rendered text comparison not implemented in this test)")
+        txt = read(path, String)
+        a = split(split(txt, "## Methods")[2], "## Notes")[1]
+        a = replace(a, r"The analysis was carried out using Julia.*?\[@viechtbauer2010a\]\. ?" => "")
+        ex = join(OUT["reporter_rmd"]["intercept_only"], "\n")
+        b = split(split(ex, "Methods\n")[2], "\nNotes\n")[1]
+        b = replace(b, r"The analysis was\s+carried out using R \(version[^)]*\).*?\(Viechtbauer, 2010\)\.\s*" => "")
+        # drop the reference-style numbers (dates in citations, the confidence level) and compare the decimals
+        nums(t) = [m.match for m in eachmatch(r"-?\d+\.\d{4}", t)]
+        record(id, "numbers", nums(a) == nums(b) && length(nums(a)) >= 12, "got $(nums(a)) expected $(nums(b))")
     end
 end
 

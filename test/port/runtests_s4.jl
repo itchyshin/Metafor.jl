@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Slice S4 (funnel, forest): compare the plot DATA returned by Metafor against the golden oracle generated from
 # R metafor 5.3-4 (planning/p5/oracle-s4s7.json; generator make-s4s7.R beside it). No pixels are compared.
 # Run: julia --project=. test/port/runtests_s4.jl   (from the repository root)
@@ -47,7 +47,7 @@ pd = oracle["plotdata"]
     @test close_(f.xlim, [lo - 0.1 * (hi - lo), hi + 0.1 * (hi - lo)])
     @test f.refline == res.beta[1]
     @test pd["funnel.args"]["ci.lb"] ≈ res.beta[1] - 1.96 * sqrt(VI[1])          # oracle sanity check
-    @test_throws NotImplementedInPort funnel(res; yaxis="ni", draw=false)
+    @test_throws ErrorException funnel(res; yaxis="ni", draw=false)      # R: "No sample size information stored in model object."
 end
 
 @testset "S4 forest layout" begin

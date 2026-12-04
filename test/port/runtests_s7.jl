@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Slice S7 (permutest, selmodel): compare Metafor against the golden oracle generated from R metafor
 # 5.3-4 (planning/p5/oracle-s4s7.json; generator make-s4s7.R beside it).
 # Run: julia --project=. test/port/runtests_s7.jl   (from the repository root)
@@ -143,7 +143,9 @@ end
     fr = with_logger(NullLogger()) do; selmodel(reml; type="halfnorm"); end
     fm = with_logger(NullLogger()) do; selmodel(ml; type="halfnorm"); end
     @test fr.ll ≈ fm.ll rtol=1e-8
-    @test_throws NotImplementedInPort selmodel(ml; type="stepcon", steps=[0.5, 1])
+    # type="stepcon" is fitted since JLFIX15 (solnp translation; checked against R in runtests_jlfix15.jl)
+    sc = with_logger(NullLogger()) do; selmodel(ml; type="stepcon", steps=[0.5, 1]); end
+    @test sc.type == "stepcon" && sc.delta[1] == 1.0 && sc.delta[2] <= 1.0
 end
 
 # ======================================================================= QUADPACK integrate port

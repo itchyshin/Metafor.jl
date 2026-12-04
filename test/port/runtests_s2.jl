@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Slice S2 (univariate meta-analysis): compare Metafor against the golden oracle generated from
 # R metafor 5.3-4 (planning/p5/oracle-s2.json; generator make-s2.R beside it).
 # Run: julia --project=. test/port/runtests_s2.jl   (from the repository root)
@@ -269,7 +269,7 @@ end
 
 @testset "formerly unported options (GENQM, rma_mh IRR with 2x2 cells) now follow R" begin
     @test rma_uni(YI, VI; method="GENQM", weights=1 ./ VI) isa RmaUni   # ported in W2 (was unported in the pilot)
-    @test_throws ArgumentError rma_mh(; ai=TPOS, bi=TNEG, ci=CPOS, di=CNEG, measure="IRR")   # W2: R stops on 2x2 cells with IRR
+    @test_throws ArgumentError rma_mh(; ai=TPOS, bi=TNEG, ci=CPOS, di=CNEG, measure="IRR")   # R stops on 2x2 cells with IRR
 end
 
 @testset "slab with subset (regression: slab is already subset, ids index the original)" begin

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # R 5.0-1 cross-check: fit statistics (AIC, BIC, logLik, deviance, nobs, df_residual, fitted, matreg_AIC, matreg_BIC)
 # against test/port/oracle_r50/fit_statistics.json (metafor 5.0-1, R 4.6.0; generator make_fit_statistics.R; simulated data only).
 # Tolerance: rtol 1e-8 (atol 1e-10 for values near zero). Failures are recorded, never loosened. nobs is compared exactly.
@@ -11,7 +11,7 @@ include(joinpath(@__DIR__, "..", "..", "src", "Metafor.jl"))
 using .Metafor
 const MP = Metafor
 
-const O = JSON.parsefile(joinpath(@__DIR__, "oracle_r50", "fit_statistics.json"))
+const O = JSON.parsefile(joinpath(@__DIR__, "oracle_r50", "fit_statistics" * get(ENV, "METAFOR_ORACLE_SUFFIX", "") * ".json"))
 const IN = O["inputs"]; const OUT = O["outputs"]
 col(rows, k) = [Float64(r[k]) for r in rows]
 const D = (yi=col(IN["dat"], "yi"), vi=col(IN["dat"], "vi"), mod1=col(IN["dat"], "mod1"), mod2=col(IN["dat"], "mod2"),

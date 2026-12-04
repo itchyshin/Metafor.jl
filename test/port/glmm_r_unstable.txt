@@ -1,0 +1,21 @@
+# rma.glmm cases (ids of planning/w6/oracle-w6-glmm.json) whose agreement with the stored R values rests on
+# Hessian-derived fields of CM.EL fits with a random effect (standard errors, se.tau2 and its interval). R does not
+# reproduce these fields itself: numDeriv's Hessian (16 Richardson steps) differences the rounding and integration
+# noise of the objective. Measured with R 4.6.0, metafor 5.3-4 on arm64 macOS (control = list(dnchgcalc =
+# "dnoncenhypergeom"), test/port/oracle_glmm_cmel_dnch): the same script with Apple's Accelerate BLAS and with R's
+# reference BLAS gives estimates equal to 3e-9, but standard errors up to 1.2 percent apart (mods = ~ factor(alloc)),
+# se.tau2 up to 1.2 percent apart, and the two-study fit converges in one run and stops in the other; R's two density
+# routines differ by 0.54 percent in se.tau2 for dat.nielweise2007. The tolerance class of these fields in
+# runtests_rma_glmm.jl is 0.2 to 0.3 percent, so a match or a miss of these cases is a rounding-level draw. They are
+# run and reported by runtests_rma_glmm.jl but are not part of the must-match assertion.
+# Which cases the evidence covers: the BLAS comparison above shows R to be unstable for four of the six (mods-alloc, btt-2,
+# nw07.sparse.mods, bcg.k2). For the two dat.nielweise2007 cases (nw07.CM.EL.ML, ctrl.tau2tol-on-nw07) a BLAS change moves
+# nothing in R; the support is the sensitivity of numDeriv's Hessian: se.tau2 at points shifted by a relative 1e-10 spreads
+# by 0.74 percent with r = 16 and not at all with r = 4. Only these two nw07 cases were in glmm_must_match.txt (both match);
+# the other four were never in it.
+OR.nw07.CM.EL.ML
+ctrl.tau2tol-on-nw07.CM.EL.ML
+OR.bcg.mods-alloc.CM.EL.ML
+OR.bcg.btt-2.CM.EL
+OR.nw07.sparse.CM.EL.ML.mods
+OR.bcg.k2.CM.EL.ML

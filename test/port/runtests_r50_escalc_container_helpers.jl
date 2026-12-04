@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # R 5.0-1 cross-check: escalc container (new_escalc, copy_escalc, default_digits sections) against the golden
 # oracle test/port/oracle_r50/escalc_container_helpers.json (R 4.6.0, metafor 5.0.1, seed 50, k = 6, measure RR).
 # The oracle report listed no Julia-specific functions, so the Julia side is Metafor.escalc() and its frame.
@@ -13,7 +13,7 @@ include(joinpath(@__DIR__, "..", "..", "src", "Metafor.jl"))
 using .Metafor
 
 const RTOL = 1e-8
-const O = JSON.parsefile(joinpath(@__DIR__, "oracle_r50", "escalc_container_helpers.json"))
+const O = JSON.parsefile(joinpath(@__DIR__, "oracle_r50", "escalc_container_helpers" * get(ENV, "METAFOR_ORACLE_SUFFIX", "") * ".json"))
 const D = O["inputs"]["data"]
 const dat = (ai = Int.(D["ai"]), bi = Int.(D["bi"]), ci = Int.(D["ci"]), di = Int.(D["di"]),
              study = String.(D["study"]), cl = Int.(D["cl"]), n1 = Int.(D["n1"]), n2 = Int.(D["n2"]))

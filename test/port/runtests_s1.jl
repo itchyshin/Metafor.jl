@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Slice S1 (effect sizes): compare Metafor against the golden oracle generated from R metafor 5.3-4.
 # Run: julia --project=. test/port/runtests_s1.jl   (from the repository root)
 
@@ -61,7 +61,7 @@ end
                 got_v, mask = copy(res.vi), trues(length(want_v))
                 if haskey(KNOWN_BROKEN, c["id"])
                     rows = KNOWN_BROKEN[c["id"]][2]
-                    @test got_v[rows[1]] === want_v[rows[1]]   # now matches R since the exact pmvnorm port (W1 clean-up)
+                    @test got_v[rows[1]] === want_v[rows[1]]   # now matches R since the exact pmvnorm port (clean-up)
                     mask[rows] .= false
                 end
                 @test samevec(res.yi, want_y; rtol=tol)

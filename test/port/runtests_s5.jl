@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Slice S5 (text output): the BCG example of metafor's `rma` help page (escalc RR, rma REML, mods ablat + year, FE,
 # predict(transf=exp), confint, anova btt, leave1out) compared with the console text produced by real R
 # (planning/p5/oracle-s5.json; generator make-s5.R beside it). The comparison is exact, character for character.

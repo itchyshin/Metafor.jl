@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # R 5.0-1 cross-check: conv_fivenum (mean/SD from five-number summaries) against
 # test/port/oracle_r50/conv_fivenum_helper.json (metafor 5.0-1; generator make_conv_fivenum_helper.R; hand-made data).
 # The oracle was generated with test=FALSE (skewness test off); NA (NaN) must match NA.
@@ -13,8 +13,9 @@ using JSON
 include(joinpath(@__DIR__, "..", "..", "src", "Metafor.jl"))
 using .Metafor
 const MP = Metafor
+include(joinpath(@__DIR__, "load_estmeansd_addon.jl"))   # the optional add-on MetaforEstmeansd (qe, bc, mln)
 
-const O = JSON.parsefile(joinpath(@__DIR__, "oracle_r50", "conv_fivenum_helper.json"))
+const O = JSON.parsefile(joinpath(@__DIR__, "oracle_r50", "conv_fivenum_helper" * get(ENV, "METAFOR_ORACLE_SUFFIX", "") * ".json"))
 const IN = O["inputs"]; const OUT = O["outputs"]
 const GRID = IN["grid"]
 quiet(f) = with_logger(f, NullLogger())
@@ -40,6 +41,15 @@ end
                                               max=col("max"), n=col("n"), method=String(meth), dist=dist, test=false))
         catch ex
             err = first(first(split(sprint(showerror, ex), '\n')), 200)
+        end
+        # this 5.0-1 oracle was made without estmeansd / metaBLUE installed; the methods are translated since JLFIX15
+        # and checked against R with the packages in runtests_jlfix15.jl (with the packages, R stops for bc/mln on this
+        # grid, which has a non-positive value in row 3, with "Cannot use method with non-positive values ...")
+        if !e["ok"] && occursin("Please install the", string(e["error"]))
+            ok = meth in ("bc", "mln") ? (err !== nothing && occursin("Cannot use method with non-positive values (found in row 3).", err)) :
+                 err === nothing
+            record(key, ok, "Julia error: $err"); @test ok
+            continue
         end
         if !e["ok"]
             ok = err !== nothing

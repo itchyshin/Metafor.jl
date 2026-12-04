@@ -1,0 +1,6548 @@
+{
+  "version": "5.3.4",
+  "data": {
+    "yi": [
+      0.41,
+      -0.12,
+      0.77,
+      0.05,
+      null,
+      0.93,
+      0.28,
+      -0.36,
+      0.6,
+      0.19,
+      0.48
+    ],
+    "vi": [
+      0.09,
+      0.031,
+      0.21,
+      0.054,
+      0.12,
+      0.33,
+      0.047,
+      0.16,
+      0.075,
+      0.028,
+      0.14
+    ],
+    "ni": [
+      44,
+      130,
+      19,
+      74,
+      33,
+      12,
+      85,
+      25,
+      53,
+      143,
+      29
+    ],
+    "ai": [
+      6,
+      0,
+      11,
+      4,
+      9,
+      2,
+      14,
+      0,
+      7,
+      5,
+      3
+    ],
+    "n1i": [
+      40,
+      22,
+      61,
+      35,
+      48,
+      18,
+      90,
+      27,
+      44,
+      52,
+      31
+    ],
+    "ci": [
+      9,
+      0,
+      7,
+      8,
+      12,
+      5,
+      10,
+      3,
+      4,
+      11,
+      6
+    ],
+    "n2i": [
+      42,
+      25,
+      58,
+      33,
+      50,
+      20,
+      88,
+      26,
+      47,
+      49,
+      30
+    ],
+    "x1i": [
+      5,
+      9,
+      2,
+      14,
+      7,
+      3,
+      11,
+      6,
+      1,
+      8,
+      4
+    ],
+    "t1i": [
+      210,
+      480,
+      95,
+      520,
+      300,
+      160,
+      610,
+      250,
+      88,
+      400,
+      175
+    ],
+    "x2i": [
+      8,
+      6,
+      5,
+      9,
+      10,
+      1,
+      15,
+      9,
+      3,
+      12,
+      2
+    ],
+    "t2i": [
+      190,
+      510,
+      100,
+      495,
+      310,
+      150,
+      590,
+      260,
+      92,
+      380,
+      180
+    ],
+    "lab": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11"]
+  },
+  "sub": {
+    "L_na": {
+      "fun_sei": {
+        "ok": true,
+        "x": [
+          0.41,
+          -0.12,
+          0.93,
+          -0.36,
+          0.6,
+          0.48
+        ],
+        "y": [
+          0.3,
+          0.17606816861659,
+          0.574456264653803,
+          0.4,
+          0.273861278752583,
+          0.374165738677394
+        ],
+        "slab": ["1", "2", "6", "8", "9", "11"]
+      },
+      "fun_ni": {
+        "ok": true,
+        "x": [
+          0.41,
+          -0.12,
+          0.93,
+          -0.36,
+          0.6,
+          0.48
+        ],
+        "y": [
+          44,
+          130,
+          12,
+          25,
+          53,
+          29
+        ],
+        "slab": ["S1", "S2", "S6", "S8", "S9", "S11"]
+      },
+      "fun_wi": {
+        "ok": true,
+        "x": [
+          0.41,
+          -0.12,
+          0.93,
+          -0.36,
+          0.6,
+          0.48
+        ],
+        "y": [
+          15.1945428229736,
+          44.113188840891,
+          4.14396622444733,
+          8.54693033792262,
+          18.2334513875683,
+          9.76792038619728
+        ],
+        "slab": ["1", "2", "6", "8", "9", "11"]
+      },
+      "uni": {
+        "ok": true,
+        "k": 6,
+        "rows": [1, 2, 6, 8, 9, 11],
+        "beta": [
+          0.255470852890215
+        ],
+        "se": [
+          0.182703591097143
+        ],
+        "vc": [
+          0.0937824317903207
+        ]
+      },
+      "mh_or": {
+        "ok": true,
+        "k": 7,
+        "rows": [1, 2, 5, 6, 8, 9, 11],
+        "beta": [
+          -0.390349167388375
+        ],
+        "se": [
+          0.272879373455618
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "mh_irr": {
+        "ok": true,
+        "k": 7,
+        "rows": [1, 2, 5, 6, 8, 9, 11],
+        "beta": [
+          -0.0967176614534855
+        ],
+        "se": [
+          0.232502867151602
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "peto": {
+        "ok": true,
+        "k": 7,
+        "rows": [1, 2, 5, 6, 8, 9, 11],
+        "beta": [
+          -0.385786659430189
+        ],
+        "se": [
+          0.268800576326285
+        ],
+        "vc": [
+          0
+        ]
+      }
+    },
+    "L_long": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (12) is not of length k = 11."
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (12) is not of length k = 11."
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (12) is not of length k = 11."
+      },
+      "uni": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (12) is not of length k = 11."
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (12) is not of length k = 11."
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (12) is not of length k = 11."
+      },
+      "peto": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (12) is not of length k = 11."
+      }
+    },
+    "L_short": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (4) is not of length k = 11."
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (4) is not of length k = 11."
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (4) is not of length k = 11."
+      },
+      "uni": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (4) is not of length k = 11."
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (4) is not of length k = 11."
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (4) is not of length k = 11."
+      },
+      "peto": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (4) is not of length k = 11."
+      }
+    },
+    "L_one": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (1) is not of length k = 11."
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (1) is not of length k = 11."
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (1) is not of length k = 11."
+      },
+      "uni": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (1) is not of length k = 11."
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (1) is not of length k = 11."
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (1) is not of length k = 11."
+      },
+      "peto": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (1) is not of length k = 11."
+      }
+    },
+    "L_oneNA": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (1) is not of length k = 11."
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (1) is not of length k = 11."
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (1) is not of length k = 11."
+      },
+      "uni": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (1) is not of length k = 11."
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (1) is not of length k = 11."
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (1) is not of length k = 11."
+      },
+      "peto": {
+        "ok": false,
+        "msg": "Length of the 'subset' argument (1) is not of length k = 11."
+      }
+    },
+    "L_allNA": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "uni": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "peto": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      }
+    },
+    "L_allF": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "uni": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "peto": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      }
+    },
+    "N_order": {
+      "fun_sei": {
+        "ok": true,
+        "x": [
+          0.41,
+          -0.12,
+          0.05,
+          0.28,
+          0.6,
+          0.19,
+          0.48
+        ],
+        "y": [
+          0.3,
+          0.17606816861659,
+          0.232379000772445,
+          0.216794833886788,
+          0.273861278752583,
+          0.167332005306815,
+          0.374165738677394
+        ],
+        "slab": ["1", "2", "4", "7", "9", "10", "11"]
+      },
+      "fun_ni": {
+        "ok": true,
+        "x": [
+          0.41,
+          -0.12,
+          0.05,
+          0.28,
+          0.6,
+          0.19,
+          0.48
+        ],
+        "y": [
+          44,
+          130,
+          74,
+          85,
+          53,
+          143,
+          29
+        ],
+        "slab": ["S1", "S2", "S4", "S7", "S9", "S10", "S11"]
+      },
+      "fun_wi": {
+        "ok": true,
+        "x": [
+          0.41,
+          -0.12,
+          0.05,
+          0.28,
+          0.6,
+          0.19,
+          0.48
+        ],
+        "y": [
+          7.97325518429667,
+          23.1481602124742,
+          13.2887586404945,
+          15.2679354592915,
+          9.56790622115601,
+          25.6283202352393,
+          5.12566404704786
+        ],
+        "slab": ["1", "2", "4", "7", "9", "10", "11"]
+      },
+      "uni": {
+        "ok": true,
+        "k": 7,
+        "rows": [1, 2, 4, 7, 9, 10, 11],
+        "beta": [
+          0.195806023723468
+        ],
+        "se": [
+          0.0933155408569113
+        ],
+        "vc": [
+          0.0088356596891181
+        ]
+      },
+      "mh_or": {
+        "ok": true,
+        "k": 7,
+        "rows": [1, 2, 4, 7, 9, 10, 11],
+        "beta": [
+          -0.254905391269766
+        ],
+        "se": [
+          0.232086572870028
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "mh_irr": {
+        "ok": true,
+        "k": 7,
+        "rows": [1, 2, 4, 7, 9, 10, 11],
+        "beta": [
+          -0.0845975385238699
+        ],
+        "se": [
+          0.192956345075187
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "peto": {
+        "ok": true,
+        "k": 7,
+        "rows": [1, 2, 4, 7, 9, 10, 11],
+        "beta": [
+          -0.255648652933132
+        ],
+        "se": [
+          0.231786940523009
+        ],
+        "vc": [
+          0
+        ]
+      }
+    },
+    "N_dup": {
+      "fun_sei": {
+        "ok": true,
+        "x": [
+          0.41,
+          0.77,
+          0.93,
+          -0.36
+        ],
+        "y": [
+          0.3,
+          0.458257569495584,
+          0.574456264653803,
+          0.4
+        ],
+        "slab": ["1", "3", "6", "8"]
+      },
+      "fun_ni": {
+        "ok": true,
+        "x": [
+          0.41,
+          0.77,
+          0.93,
+          -0.36
+        ],
+        "y": [
+          44,
+          19,
+          12,
+          25
+        ],
+        "slab": ["S1", "S3", "S6", "S8"]
+      },
+      "fun_wi": {
+        "ok": true,
+        "x": [
+          0.41,
+          0.77,
+          0.93,
+          -0.36
+        ],
+        "y": [
+          44.1735389028326,
+          18.9315166726425,
+          12.0473287916816,
+          24.8476156328433
+        ],
+        "slab": ["1", "3", "6", "8"]
+      },
+      "uni": {
+        "ok": true,
+        "k": 4,
+        "rows": [1, 3, 6, 8],
+        "beta": [
+          0.372568785829947
+        ],
+        "se": [
+          0.270135173741263
+        ],
+        "vc": [
+          0.117643689986283
+        ]
+      },
+      "mh_or": {
+        "ok": true,
+        "k": 4,
+        "rows": [1, 3, 6, 8],
+        "beta": [
+          -0.263581449539915
+        ],
+        "se": [
+          0.333635703977835
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "mh_irr": {
+        "ok": true,
+        "k": 4,
+        "rows": [1, 3, 6, 8],
+        "beta": [
+          -0.379614778506605
+        ],
+        "se": [
+          0.326266395638597
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "peto": {
+        "ok": true,
+        "k": 4,
+        "rows": [1, 3, 6, 8],
+        "beta": [
+          -0.261495338635537
+        ],
+        "se": [
+          0.330909920448188
+        ],
+        "vc": [
+          0
+        ]
+      }
+    },
+    "N_half": {
+      "fun_sei": {
+        "ok": true,
+        "x": [
+          -0.12,
+          0.05,
+          0.93,
+          -0.36,
+          0.19
+        ],
+        "y": [
+          0.17606816861659,
+          0.232379000772445,
+          0.574456264653803,
+          0.4,
+          0.167332005306815
+        ],
+        "slab": ["2", "4", "6", "8", "10"]
+      },
+      "fun_ni": {
+        "ok": true,
+        "x": [
+          -0.12,
+          0.05,
+          0.93,
+          -0.36,
+          0.19
+        ],
+        "y": [
+          130,
+          74,
+          12,
+          25,
+          143
+        ],
+        "slab": ["S2", "S4", "S6", "S8", "S10"]
+      },
+      "fun_wi": {
+        "ok": true,
+        "x": [
+          -0.12,
+          0.05,
+          0.93,
+          -0.36,
+          0.19
+        ],
+        "y": [
+          33.6824369137799,
+          19.3362137838366,
+          3.16410771008235,
+          6.52597215204485,
+          37.2912694402563
+        ],
+        "slab": ["2", "4", "6", "8", "10"]
+      },
+      "uni": {
+        "ok": true,
+        "k": 5,
+        "rows": [2, 4, 6, 8, 10],
+        "beta": [
+          0.0466151059273878
+        ],
+        "se": [
+          0.121436184682433
+        ],
+        "vc": [
+          0.0152296040167346
+        ]
+      },
+      "mh_or": {
+        "ok": true,
+        "k": 5,
+        "rows": [2, 4, 6, 8, 10],
+        "beta": [
+          -1.09665328361101
+        ],
+        "se": [
+          0.387123705314665
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "mh_irr": {
+        "ok": true,
+        "k": 5,
+        "rows": [2, 4, 6, 8, 10],
+        "beta": [
+          0.0660514901136631
+        ],
+        "se": [
+          0.228127293871631
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "peto": {
+        "ok": true,
+        "k": 5,
+        "rows": [2, 4, 6, 8, 10],
+        "beta": [
+          -1.0213769491901
+        ],
+        "se": [
+          0.351682455933141
+        ],
+        "vc": [
+          0
+        ]
+      }
+    },
+    "N_neg": {
+      "fun_sei": {
+        "ok": true,
+        "x": [
+          -0.12,
+          0.77,
+          0.93,
+          0.28,
+          -0.36,
+          0.19,
+          0.48
+        ],
+        "y": [
+          0.17606816861659,
+          0.458257569495584,
+          0.574456264653803,
+          0.216794833886788,
+          0.4,
+          0.167332005306815,
+          0.374165738677394
+        ],
+        "slab": ["2", "3", "6", "7", "8", "10", "11"]
+      },
+      "fun_ni": {
+        "ok": true,
+        "x": [
+          -0.12,
+          0.77,
+          0.93,
+          0.28,
+          -0.36,
+          0.19,
+          0.48
+        ],
+        "y": [
+          130,
+          19,
+          12,
+          85,
+          25,
+          143,
+          29
+        ],
+        "slab": ["S2", "S3", "S6", "S7", "S8", "S10", "S11"]
+      },
+      "fun_wi": {
+        "ok": true,
+        "x": [
+          -0.12,
+          0.77,
+          0.93,
+          0.28,
+          -0.36,
+          0.19,
+          0.48
+        ],
+        "y": [
+          29.2102625362139,
+          4.31199113629825,
+          2.74399435946252,
+          19.2663433749496,
+          5.65948836639145,
+          32.3399335222369,
+          6.46798670444737
+        ],
+        "slab": ["2", "3", "6", "7", "8", "10", "11"]
+      },
+      "uni": {
+        "ok": true,
+        "k": 7,
+        "rows": [2, 3, 6, 7, 8, 10, 11],
+        "beta": [
+          0.18307801062094
+        ],
+        "se": [
+          0.127235041360455
+        ],
+        "vc": [
+          0.0337762452878487
+        ]
+      },
+      "mh_or": {
+        "ok": true,
+        "k": 8,
+        "rows": [2, 3, 5, 6, 7, 8, 10, 11],
+        "beta": [
+          -0.255828403375028
+        ],
+        "se": [
+          0.220323046537508
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "mh_irr": {
+        "ok": true,
+        "k": 8,
+        "rows": [2, 3, 5, 6, 7, 8, 10, 11],
+        "beta": [
+          -0.178296005686308
+        ],
+        "se": [
+          0.191335789865733
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "peto": {
+        "ok": true,
+        "k": 8,
+        "rows": [2, 3, 5, 6, 7, 8, 10, 11],
+        "beta": [
+          -0.255387187204409
+        ],
+        "se": [
+          0.219453205087423
+        ],
+        "vc": [
+          0
+        ]
+      }
+    },
+    "N_neghalf": {
+      "fun_sei": {
+        "ok": true,
+        "x": [
+          0.41,
+          0.77,
+          0.05,
+          0.93,
+          0.28,
+          -0.36,
+          0.6,
+          0.19
+        ],
+        "y": [
+          0.3,
+          0.458257569495584,
+          0.232379000772445,
+          0.574456264653803,
+          0.216794833886788,
+          0.4,
+          0.273861278752583,
+          0.167332005306815
+        ],
+        "slab": ["1", "3", "4", "6", "7", "8", "9", "10"]
+      },
+      "fun_ni": {
+        "ok": true,
+        "x": [
+          0.41,
+          0.77,
+          0.05,
+          0.93,
+          0.28,
+          -0.36,
+          0.6,
+          0.19
+        ],
+        "y": [
+          44,
+          19,
+          74,
+          12,
+          85,
+          25,
+          53,
+          143
+        ],
+        "slab": ["S1", "S3", "S4", "S6", "S7", "S8", "S9", "S10"]
+      },
+      "fun_wi": {
+        "ok": true,
+        "x": [
+          0.41,
+          0.77,
+          0.05,
+          0.93,
+          0.28,
+          -0.36,
+          0.6,
+          0.19
+        ],
+        "y": [
+          9.74692622709364,
+          4.17725409732584,
+          16.2448770451561,
+          2.65825260738917,
+          18.6643268178389,
+          5.48264600274017,
+          11.6963114725124,
+          31.3294057299438
+        ],
+        "slab": ["1", "3", "4", "6", "7", "8", "9", "10"]
+      },
+      "uni": {
+        "ok": true,
+        "k": 8,
+        "rows": [1, 3, 4, 6, 7, 8, 9, 10],
+        "beta": [
+          0.273517018312014
+        ],
+        "se": [
+          0.101531609927484
+        ],
+        "vc": [
+          0.00850210186507221
+        ]
+      },
+      "mh_or": {
+        "ok": true,
+        "k": 9,
+        "rows": [1, 3, 4, 5, 6, 7, 8, 9, 10],
+        "beta": [
+          -0.206167432258029
+        ],
+        "se": [
+          0.193268610195746
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "mh_irr": {
+        "ok": true,
+        "k": 9,
+        "rows": [1, 3, 4, 5, 6, 7, 8, 9, 10],
+        "beta": [
+          -0.256639525376621
+        ],
+        "se": [
+          0.177616090888829
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "peto": {
+        "ok": true,
+        "k": 9,
+        "rows": [1, 3, 4, 5, 6, 7, 8, 9, 10],
+        "beta": [
+          -0.206291646343271
+        ],
+        "se": [
+          0.192944313581189
+        ],
+        "vc": [
+          0
+        ]
+      }
+    },
+    "N_zero": {
+      "fun_sei": {
+        "ok": true,
+        "x": [
+          -0.12,
+          0.77,
+          0.93,
+          -0.36,
+          0.48
+        ],
+        "y": [
+          0.17606816861659,
+          0.458257569495584,
+          0.574456264653803,
+          0.4,
+          0.374165738677394
+        ],
+        "slab": ["2", "3", "6", "8", "11"]
+      },
+      "fun_ni": {
+        "ok": true,
+        "x": [
+          -0.12,
+          0.77,
+          0.93,
+          -0.36,
+          0.48
+        ],
+        "y": [
+          130,
+          19,
+          12,
+          25,
+          29
+        ],
+        "slab": ["S2", "S3", "S6", "S8", "S11"]
+      },
+      "fun_wi": {
+        "ok": true,
+        "x": [
+          -0.12,
+          0.77,
+          0.93,
+          -0.36,
+          0.48
+        ],
+        "y": [
+          60.359610014208,
+          8.91022814495452,
+          5.67014518315288,
+          11.6946744402528,
+          13.3653422174318
+        ],
+        "slab": ["2", "3", "6", "8", "11"]
+      },
+      "uni": {
+        "ok": true,
+        "k": 5,
+        "rows": [2, 3, 6, 8, 11],
+        "beta": [
+          0.220314048277701
+        ],
+        "se": [
+          0.23225531469222
+        ],
+        "vc": [
+          0.129229280969407
+        ]
+      },
+      "mh_or": {
+        "ok": true,
+        "k": 5,
+        "rows": [2, 3, 6, 8, 11],
+        "beta": [
+          -0.333380996908016
+        ],
+        "se": [
+          0.357308265114958
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "mh_irr": {
+        "ok": true,
+        "k": 5,
+        "rows": [2, 3, 6, 8, 11],
+        "beta": [
+          0.0803361295951349
+        ],
+        "se": [
+          0.292378770154427
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "peto": {
+        "ok": true,
+        "k": 5,
+        "rows": [2, 3, 6, 8, 11],
+        "beta": [
+          -0.331348942138504
+        ],
+        "se": [
+          0.353956805688872
+        ],
+        "vc": [
+          0
+        ]
+      }
+    },
+    "N_zeroNA": {
+      "fun_sei": {
+        "ok": true,
+        "x": [
+          0.41,
+          0.93,
+          0.28,
+          0.6
+        ],
+        "y": [
+          0.3,
+          0.574456264653803,
+          0.216794833886788,
+          0.273861278752583
+        ],
+        "slab": ["1", "6", "7", "9"]
+      },
+      "fun_ni": {
+        "ok": true,
+        "x": [
+          0.41,
+          0.93,
+          0.28,
+          0.6
+        ],
+        "y": [
+          44,
+          12,
+          85,
+          53
+        ],
+        "slab": ["S1", "S6", "S7", "S9"]
+      },
+      "fun_wi": {
+        "ok": true,
+        "x": [
+          0.41,
+          0.93,
+          0.28,
+          0.6
+        ],
+        "y": [
+          22.7913948157291,
+          6.21583494974431,
+          43.6430964556516,
+          27.349673778875
+        ],
+        "slab": ["1", "6", "7", "9"]
+      },
+      "uni": {
+        "ok": true,
+        "k": 4,
+        "rows": [1, 6, 7, 9],
+        "beta": [
+          0.437550696526186
+        ],
+        "se": [
+          0.143221001721662
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "mh_or": {
+        "ok": true,
+        "k": 5,
+        "rows": [1, 5, 6, 7, 9],
+        "beta": [
+          -0.0227971483583689
+        ],
+        "se": [
+          0.247529996338842
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "mh_irr": {
+        "ok": true,
+        "k": 5,
+        "rows": [1, 5, 6, 7, 9],
+        "beta": [
+          -0.341881546107178
+        ],
+        "se": [
+          0.253329879678581
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "peto": {
+        "ok": true,
+        "k": 5,
+        "rows": [1, 5, 6, 7, 9],
+        "beta": [
+          -0.0227030445287571
+        ],
+        "se": [
+          0.247012095970207
+        ],
+        "vc": [
+          0
+        ]
+      }
+    },
+    "N_allzero": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "uni": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "peto": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      }
+    },
+    "N_above": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "Argument 'subset' includes values larger than k = 11."
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "Argument 'subset' includes values larger than k = 11."
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "Argument 'subset' includes values larger than k = 11."
+      },
+      "uni": {
+        "ok": false,
+        "msg": "Argument 'subset' includes values larger than k = 11."
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "Argument 'subset' includes values larger than k = 11."
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "Argument 'subset' includes values larger than k = 11."
+      },
+      "peto": {
+        "ok": false,
+        "msg": "Argument 'subset' includes values larger than k = 11."
+      }
+    },
+    "N_negabove": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "Argument 'subset' includes values larger than k = 11."
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "Argument 'subset' includes values larger than k = 11."
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "Argument 'subset' includes values larger than k = 11."
+      },
+      "uni": {
+        "ok": false,
+        "msg": "Argument 'subset' includes values larger than k = 11."
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "Argument 'subset' includes values larger than k = 11."
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "Argument 'subset' includes values larger than k = 11."
+      },
+      "peto": {
+        "ok": false,
+        "msg": "Argument 'subset' includes values larger than k = 11."
+      }
+    },
+    "N_mixed": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "Cannot mix positive and negative values in 'subset' argument."
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "Cannot mix positive and negative values in 'subset' argument."
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "Cannot mix positive and negative values in 'subset' argument."
+      },
+      "uni": {
+        "ok": false,
+        "msg": "Cannot mix positive and negative values in 'subset' argument."
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "Cannot mix positive and negative values in 'subset' argument."
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "Cannot mix positive and negative values in 'subset' argument."
+      },
+      "peto": {
+        "ok": false,
+        "msg": "Cannot mix positive and negative values in 'subset' argument."
+      }
+    },
+    "N_none": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "uni": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "peto": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      }
+    },
+    "N_small": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "uni": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "peto": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      }
+    },
+    "N_boolnum": {
+      "fun_sei": {
+        "ok": true,
+        "x": [
+          0.41,
+          0.77,
+          0.93,
+          -0.36,
+          0.19,
+          0.48
+        ],
+        "y": [
+          0.3,
+          0.458257569495584,
+          0.574456264653803,
+          0.4,
+          0.167332005306815,
+          0.374165738677394
+        ],
+        "slab": ["1", "3", "6", "8", "10", "11"]
+      },
+      "fun_ni": {
+        "ok": true,
+        "x": [
+          0.41,
+          0.77,
+          0.93,
+          -0.36,
+          0.19,
+          0.48
+        ],
+        "y": [
+          44,
+          19,
+          12,
+          25,
+          143,
+          29
+        ],
+        "slab": ["S1", "S3", "S6", "S8", "S10", "S11"]
+      },
+      "fun_wi": {
+        "ok": true,
+        "x": [
+          0.41,
+          0.77,
+          0.93,
+          -0.36,
+          0.19,
+          0.48
+        ],
+        "y": [
+          16.337355788357,
+          7.00172390929585,
+          4.45564248773372,
+          9.1897626309508,
+          52.5129293197189,
+          10.5025858639438
+        ],
+        "slab": ["1", "3", "6", "8", "10", "11"]
+      },
+      "uni": {
+        "ok": true,
+        "k": 6,
+        "rows": [1, 3, 6, 8, 10, 11],
+        "beta": [
+          0.297237222122251
+        ],
+        "se": [
+          0.139588535917645
+        ],
+        "vc": [
+          0.0163511903773794
+        ]
+      },
+      "mh_or": {
+        "ok": true,
+        "k": 6,
+        "rows": [1, 3, 6, 8, 10, 11],
+        "beta": [
+          -0.504219636934118
+        ],
+        "se": [
+          0.268189481137599
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "mh_irr": {
+        "ok": true,
+        "k": 6,
+        "rows": [1, 3, 6, 8, 10, 11],
+        "beta": [
+          -0.301390287945074
+        ],
+        "se": [
+          0.250462966933824
+        ],
+        "vc": [
+          0
+        ]
+      },
+      "peto": {
+        "ok": true,
+        "k": 6,
+        "rows": [1, 3, 6, 8, 10, 11],
+        "beta": [
+          -0.49724139299938
+        ],
+        "se": [
+          0.262805222359258
+        ],
+        "vc": [
+          0
+        ]
+      }
+    },
+    "N_NAreal": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "uni": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "peto": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      }
+    },
+    "N_NAint": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "uni": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "peto": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      }
+    },
+    "N_NaN": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "uni": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      },
+      "peto": {
+        "ok": false,
+        "msg": "Stopped because k = 0 after subsetting."
+      }
+    },
+    "N_inf": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "uni": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "peto": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      }
+    },
+    "N_ninf": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "uni": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "peto": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      }
+    },
+    "N_infonly": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "uni": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "peto": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      }
+    },
+    "N_infneg": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "uni": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "peto": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      }
+    },
+    "N_infmix": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "Cannot mix positive and negative values in 'subset' argument."
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "Cannot mix positive and negative values in 'subset' argument."
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "Cannot mix positive and negative values in 'subset' argument."
+      },
+      "uni": {
+        "ok": false,
+        "msg": "Cannot mix positive and negative values in 'subset' argument."
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "Cannot mix positive and negative values in 'subset' argument."
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "Cannot mix positive and negative values in 'subset' argument."
+      },
+      "peto": {
+        "ok": false,
+        "msg": "Cannot mix positive and negative values in 'subset' argument."
+      }
+    },
+    "N_infNA": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "uni": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "peto": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      }
+    },
+    "N_big": {
+      "fun_sei": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "fun_ni": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "fun_wi": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "uni": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "mh_or": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "mh_irr": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "peto": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      }
+    }
+  },
+  "inf": {
+    "cases": {
+      "p3": {
+        "yi": [
+          0.2,
+          0.7,
+          "Inf",
+          -0.1,
+          0.4,
+          0.9
+        ],
+        "vi": [
+          0.08,
+          0.15,
+          0.3,
+          0.06,
+          0.2,
+          0.11
+        ],
+        "x": [
+          2,
+          5,
+          1,
+          4,
+          3,
+          6
+        ]
+      },
+      "n1": {
+        "yi": [
+          "-Inf",
+          0.3,
+          0.5,
+          0.8,
+          0.1,
+          0.6,
+          0.2,
+          0.9
+        ],
+        "vi": [
+          0.2,
+          0.05,
+          0.09,
+          0.3,
+          0.12,
+          0.07,
+          0.16,
+          0.1
+        ],
+        "x": [
+          0.5,
+          1.5,
+          1,
+          3.5,
+          2,
+          2.5,
+          4,
+          3
+        ]
+      },
+      "pp": {
+        "yi": [
+          "Inf",
+          0.3,
+          0.5,
+          0.8,
+          "Inf"
+        ],
+        "vi": [
+          0.2,
+          0.05,
+          0.09,
+          0.3,
+          0.12
+        ],
+        "x": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "pn": {
+        "yi": [
+          0.3,
+          "Inf",
+          0.5,
+          "-Inf",
+          0.8,
+          0.4,
+          0.2
+        ],
+        "vi": [
+          0.2,
+          0.05,
+          0.09,
+          0.3,
+          0.12,
+          0.1,
+          0.07
+        ],
+        "x": [
+          3,
+          1,
+          4,
+          1.5,
+          5,
+          9,
+          2
+        ]
+      },
+      "fin": {
+        "yi": [
+          0.2,
+          0.7,
+          0.35,
+          -0.1,
+          0.4,
+          0.9
+        ],
+        "vi": [
+          0.08,
+          0.15,
+          0.3,
+          0.06,
+          0.2,
+          0.11
+        ],
+        "x": [
+          2,
+          5,
+          1,
+          4,
+          3,
+          6
+        ]
+      }
+    },
+    "res": {
+      "p3|EE": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "p3|FE": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "p3|DL": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "p3|HE": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "p3|HS": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "p3|HSk": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "p3|SJ": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "p3|SJIT": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "p3|DLIT": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "p3|PM": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "p3|MP": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "p3|PMM": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "p3|ML": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "p3|REML": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "p3|EB": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "p3|GENQ": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          "Inf",
+          "-Inf"
+        ],
+        "se": [
+          "NaN",
+          "NaN"
+        ],
+        "tau2": [
+          "NaN"
+        ],
+        "zval": [
+          "NaN",
+          "NaN"
+        ],
+        "pval": [
+          "NaN",
+          "NaN"
+        ],
+        "ci.lb": [
+          "NaN",
+          "NaN"
+        ],
+        "ci.ub": [
+          "NaN",
+          "NaN"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          null
+        ],
+        "QMp": [
+          null
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          "NaN"
+        ]
+      },
+      "p3|EE|noint": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          "Inf"
+        ],
+        "se": [
+          0.0341207633996172
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          "Inf"
+        ],
+        "pval": [
+          0
+        ],
+        "ci.lb": [
+          "Inf"
+        ],
+        "ci.ub": [
+          "Inf"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          "Inf"
+        ],
+        "QMp": [
+          0
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "p3|EE|wts": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "p3|EE|unw": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "p3|EE|knha": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "p3|EE|noint_wts": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          "Inf",
+          "-Inf"
+        ],
+        "se": [
+          0.141481793505309,
+          0.0286566511940078
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          "Inf",
+          "-Inf"
+        ],
+        "pval": [
+          0,
+          0
+        ],
+        "ci.lb": [
+          "Inf",
+          "-Inf"
+        ],
+        "ci.ub": [
+          "Inf",
+          "-Inf"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          "NaN"
+        ],
+        "QMp": [
+          "NaN"
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "p3|FE|noint": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          "Inf"
+        ],
+        "se": [
+          0.0341207633996172
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          "Inf"
+        ],
+        "pval": [
+          0
+        ],
+        "ci.lb": [
+          "Inf"
+        ],
+        "ci.ub": [
+          "Inf"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          "Inf"
+        ],
+        "QMp": [
+          0
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "p3|FE|wts": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "p3|FE|unw": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "p3|FE|knha": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "p3|FE|noint_wts": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          "Inf",
+          "-Inf"
+        ],
+        "se": [
+          0.141481793505309,
+          0.0286566511940078
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          "Inf",
+          "-Inf"
+        ],
+        "pval": [
+          0,
+          0
+        ],
+        "ci.lb": [
+          "Inf",
+          "-Inf"
+        ],
+        "ci.ub": [
+          "Inf",
+          "-Inf"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          "NaN"
+        ],
+        "QMp": [
+          "NaN"
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "p3|GENQ|noint": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          "Inf"
+        ],
+        "se": [
+          "NaN"
+        ],
+        "tau2": [
+          "NaN"
+        ],
+        "zval": [
+          "NaN"
+        ],
+        "pval": [
+          "NaN"
+        ],
+        "ci.lb": [
+          "NaN"
+        ],
+        "ci.ub": [
+          "NaN"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          null
+        ],
+        "QMp": [
+          null
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "n1|EE": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "n1|FE": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "n1|DL": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "n1|HE": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "n1|HS": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "n1|HSk": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "n1|SJ": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "n1|SJIT": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "n1|DLIT": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "n1|PM": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "n1|MP": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "n1|PMM": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "n1|ML": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "n1|REML": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "n1|EB": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "n1|GENQ": {
+        "ok": true,
+        "k": 8,
+        "beta": [
+          "-Inf",
+          "Inf"
+        ],
+        "se": [
+          "NaN",
+          "NaN"
+        ],
+        "tau2": [
+          "NaN"
+        ],
+        "zval": [
+          "NaN",
+          "NaN"
+        ],
+        "pval": [
+          "NaN",
+          "NaN"
+        ],
+        "ci.lb": [
+          "NaN",
+          "NaN"
+        ],
+        "ci.ub": [
+          "NaN",
+          "NaN"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          null
+        ],
+        "QMp": [
+          null
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          "NaN"
+        ]
+      },
+      "n1|EE|noint": {
+        "ok": true,
+        "k": 8,
+        "beta": [
+          "-Inf"
+        ],
+        "se": [
+          0.0493375580970126
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          "-Inf"
+        ],
+        "pval": [
+          0
+        ],
+        "ci.lb": [
+          "-Inf"
+        ],
+        "ci.ub": [
+          "-Inf"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          "Inf"
+        ],
+        "QMp": [
+          0
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "n1|EE|wts": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "n1|EE|unw": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "n1|EE|knha": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "n1|EE|noint_wts": {
+        "ok": true,
+        "k": 8,
+        "beta": [
+          "-Inf",
+          "Inf"
+        ],
+        "se": [
+          0.171748625762941,
+          0.0570439742164932
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          "-Inf",
+          "Inf"
+        ],
+        "pval": [
+          0,
+          0
+        ],
+        "ci.lb": [
+          "-Inf",
+          "Inf"
+        ],
+        "ci.ub": [
+          "-Inf",
+          "Inf"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          "NaN"
+        ],
+        "QMp": [
+          "NaN"
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "n1|FE|noint": {
+        "ok": true,
+        "k": 8,
+        "beta": [
+          "-Inf"
+        ],
+        "se": [
+          0.0493375580970126
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          "-Inf"
+        ],
+        "pval": [
+          0
+        ],
+        "ci.lb": [
+          "-Inf"
+        ],
+        "ci.ub": [
+          "-Inf"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          "Inf"
+        ],
+        "QMp": [
+          0
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "n1|FE|wts": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "n1|FE|unw": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "n1|FE|knha": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "n1|FE|noint_wts": {
+        "ok": true,
+        "k": 8,
+        "beta": [
+          "-Inf",
+          "Inf"
+        ],
+        "se": [
+          0.171748625762941,
+          0.0570439742164932
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          "-Inf",
+          "Inf"
+        ],
+        "pval": [
+          0,
+          0
+        ],
+        "ci.lb": [
+          "-Inf",
+          "Inf"
+        ],
+        "ci.ub": [
+          "-Inf",
+          "Inf"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          "NaN"
+        ],
+        "QMp": [
+          "NaN"
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "n1|GENQ|noint": {
+        "ok": true,
+        "k": 8,
+        "beta": [
+          "-Inf"
+        ],
+        "se": [
+          "NaN"
+        ],
+        "tau2": [
+          "NaN"
+        ],
+        "zval": [
+          "NaN"
+        ],
+        "pval": [
+          "NaN"
+        ],
+        "ci.lb": [
+          "NaN"
+        ],
+        "ci.ub": [
+          "NaN"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          null
+        ],
+        "QMp": [
+          null
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "pp|EE": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "pp|FE": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "pp|DL": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "pp|HE": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "pp|HS": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "pp|HSk": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "pp|SJ": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "pp|SJIT": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "pp|DLIT": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pp|PM": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pp|MP": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pp|PMM": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pp|ML": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pp|REML": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pp|EB": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pp|GENQ": {
+        "ok": true,
+        "k": 5,
+        "beta": [
+          "NaN",
+          "NaN"
+        ],
+        "se": [
+          "NaN",
+          "NaN"
+        ],
+        "tau2": [
+          "NaN"
+        ],
+        "zval": [
+          "NaN",
+          "NaN"
+        ],
+        "pval": [
+          "NaN",
+          "NaN"
+        ],
+        "ci.lb": [
+          "NaN",
+          "NaN"
+        ],
+        "ci.ub": [
+          "NaN",
+          "NaN"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          null
+        ],
+        "QMp": [
+          null
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          "NaN"
+        ]
+      },
+      "pp|EE|noint": {
+        "ok": true,
+        "k": 5,
+        "beta": [
+          "Inf"
+        ],
+        "se": [
+          0.0473160223407384
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          "Inf"
+        ],
+        "pval": [
+          0
+        ],
+        "ci.lb": [
+          "Inf"
+        ],
+        "ci.ub": [
+          "Inf"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          "Inf"
+        ],
+        "QMp": [
+          0
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "pp|EE|wts": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "pp|EE|unw": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "pp|EE|knha": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pp|EE|noint_wts": {
+        "ok": true,
+        "k": 5,
+        "beta": [
+          "NaN",
+          "NaN"
+        ],
+        "se": [
+          0.159004326179607,
+          0.0392228582071311
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          "NaN",
+          "NaN"
+        ],
+        "pval": [
+          "NaN",
+          "NaN"
+        ],
+        "ci.lb": [
+          "NaN",
+          "NaN"
+        ],
+        "ci.ub": [
+          "NaN",
+          "NaN"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          "NaN"
+        ],
+        "QMp": [
+          "NaN"
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "pp|FE|noint": {
+        "ok": true,
+        "k": 5,
+        "beta": [
+          "Inf"
+        ],
+        "se": [
+          0.0473160223407384
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          "Inf"
+        ],
+        "pval": [
+          0
+        ],
+        "ci.lb": [
+          "Inf"
+        ],
+        "ci.ub": [
+          "Inf"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          "Inf"
+        ],
+        "QMp": [
+          0
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "pp|FE|wts": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "pp|FE|unw": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "pp|FE|knha": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pp|FE|noint_wts": {
+        "ok": true,
+        "k": 5,
+        "beta": [
+          "NaN",
+          "NaN"
+        ],
+        "se": [
+          0.159004326179607,
+          0.0392228582071311
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          "NaN",
+          "NaN"
+        ],
+        "pval": [
+          "NaN",
+          "NaN"
+        ],
+        "ci.lb": [
+          "NaN",
+          "NaN"
+        ],
+        "ci.ub": [
+          "NaN",
+          "NaN"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          "NaN"
+        ],
+        "QMp": [
+          "NaN"
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "pp|GENQ|noint": {
+        "ok": true,
+        "k": 5,
+        "beta": [
+          "Inf"
+        ],
+        "se": [
+          "NaN"
+        ],
+        "tau2": [
+          "NaN"
+        ],
+        "zval": [
+          "NaN"
+        ],
+        "pval": [
+          "NaN"
+        ],
+        "ci.lb": [
+          "NaN"
+        ],
+        "ci.ub": [
+          "NaN"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          null
+        ],
+        "QMp": [
+          null
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "pn|EE": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "pn|FE": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "pn|DL": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "pn|HE": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "pn|HS": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "pn|HSk": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "pn|SJ": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "pn|SJIT": {
+        "ok": false,
+        "msg": "NA/NaN/Inf in foreign function call (arg 1)"
+      },
+      "pn|DLIT": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pn|PM": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pn|MP": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pn|PMM": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pn|ML": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pn|REML": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pn|EB": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pn|GENQ": {
+        "ok": true,
+        "k": 7,
+        "beta": [
+          "NaN",
+          "NaN"
+        ],
+        "se": [
+          "NaN",
+          "NaN"
+        ],
+        "tau2": [
+          "NaN"
+        ],
+        "zval": [
+          "NaN",
+          "NaN"
+        ],
+        "pval": [
+          "NaN",
+          "NaN"
+        ],
+        "ci.lb": [
+          "NaN",
+          "NaN"
+        ],
+        "ci.ub": [
+          "NaN",
+          "NaN"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          null
+        ],
+        "QMp": [
+          null
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          "NaN"
+        ]
+      },
+      "pn|EE|noint": {
+        "ok": true,
+        "k": 7,
+        "beta": [
+          "NaN"
+        ],
+        "se": [
+          0.0274642998594436
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          "NaN"
+        ],
+        "pval": [
+          "NaN"
+        ],
+        "ci.lb": [
+          "NaN"
+        ],
+        "ci.ub": [
+          "NaN"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          "NaN"
+        ],
+        "QMp": [
+          "NaN"
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "pn|EE|wts": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "pn|EE|unw": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "pn|EE|knha": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pn|EE|noint_wts": {
+        "ok": true,
+        "k": 7,
+        "beta": [
+          "NaN",
+          "NaN"
+        ],
+        "se": [
+          0.0806720914819134,
+          0.0107545373921936
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          "NaN",
+          "NaN"
+        ],
+        "pval": [
+          "NaN",
+          "NaN"
+        ],
+        "ci.lb": [
+          "NaN",
+          "NaN"
+        ],
+        "ci.ub": [
+          "NaN",
+          "NaN"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          "NaN"
+        ],
+        "QMp": [
+          "NaN"
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "pn|FE|noint": {
+        "ok": true,
+        "k": 7,
+        "beta": [
+          "NaN"
+        ],
+        "se": [
+          0.0274642998594436
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          "NaN"
+        ],
+        "pval": [
+          "NaN"
+        ],
+        "ci.lb": [
+          "NaN"
+        ],
+        "ci.ub": [
+          "NaN"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          "NaN"
+        ],
+        "QMp": [
+          "NaN"
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "pn|FE|wts": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "pn|FE|unw": {
+        "ok": false,
+        "msg": "error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"
+      },
+      "pn|FE|knha": {
+        "ok": false,
+        "msg": "missing value where TRUE/FALSE needed"
+      },
+      "pn|FE|noint_wts": {
+        "ok": true,
+        "k": 7,
+        "beta": [
+          "NaN",
+          "NaN"
+        ],
+        "se": [
+          0.0806720914819134,
+          0.0107545373921936
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          "NaN",
+          "NaN"
+        ],
+        "pval": [
+          "NaN",
+          "NaN"
+        ],
+        "ci.lb": [
+          "NaN",
+          "NaN"
+        ],
+        "ci.ub": [
+          "NaN",
+          "NaN"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          "NaN"
+        ],
+        "QMp": [
+          "NaN"
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "pn|GENQ|noint": {
+        "ok": true,
+        "k": 7,
+        "beta": [
+          "NaN"
+        ],
+        "se": [
+          "NaN"
+        ],
+        "tau2": [
+          "NaN"
+        ],
+        "zval": [
+          "NaN"
+        ],
+        "pval": [
+          "NaN"
+        ],
+        "ci.lb": [
+          "NaN"
+        ],
+        "ci.ub": [
+          "NaN"
+        ],
+        "QE": [
+          "NaN"
+        ],
+        "QEp": [
+          "NaN"
+        ],
+        "QM": [
+          null
+        ],
+        "QMp": [
+          null
+        ],
+        "I2": [
+          "NaN"
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "fin|EE": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.143834435182524,
+          0.123857430296062
+        ],
+        "se": [
+          0.361053041323622,
+          0.089904295830278
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          -0.398374805693995,
+          1.37765864414178
+        ],
+        "pval": [
+          0.69035392648503,
+          0.168308705503494
+        ],
+        "ci.lb": [
+          -0.851485392685474,
+          -0.0523517515867172
+        ],
+        "ci.ub": [
+          0.563816522320427,
+          0.300066612178841
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.89794333977856
+        ],
+        "QMp": [
+          0.168308705503494
+        ],
+        "I2": [
+          24.2022127659575
+        ],
+        "R2": [
+          8.0645594593792
+        ]
+      },
+      "fin|FE": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.143834435182524,
+          0.123857430296062
+        ],
+        "se": [
+          0.361053041323622,
+          0.089904295830278
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          -0.398374805693995,
+          1.37765864414178
+        ],
+        "pval": [
+          0.69035392648503,
+          0.168308705503494
+        ],
+        "ci.lb": [
+          -0.851485392685474,
+          -0.0523517515867172
+        ],
+        "ci.ub": [
+          0.563816522320427,
+          0.300066612178841
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.89794333977856
+        ],
+        "QMp": [
+          0.168308705503494
+        ],
+        "I2": [
+          24.2022127659575
+        ],
+        "R2": [
+          8.0645594593792
+        ]
+      },
+      "fin|DL": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.110207566779597,
+          0.123743914807305
+        ],
+        "se": [
+          0.416084219844758,
+          0.103381976582712
+        ],
+        "tau2": [
+          0.0383537440345575
+        ],
+        "zval": [
+          -0.264868412507247,
+          1.19695829870599
+        ],
+        "pval": [
+          0.791110832662853,
+          0.231322809110607
+        ],
+        "ci.lb": [
+          -0.925717652210769,
+          -0.0788810359453734
+        ],
+        "ci.ub": [
+          0.705302518651575,
+          0.326368865559983
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.43270916884113
+        ],
+        "QMp": [
+          0.231322809110607
+        ],
+        "I2": [
+          24.2022127659575
+        ],
+        "R2": [
+          25.865522580033
+        ]
+      },
+      "fin|HE": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.143834435182524,
+          0.123857430296062
+        ],
+        "se": [
+          0.361053041323622,
+          0.089904295830278
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          -0.398374805693995,
+          1.37765864414178
+        ],
+        "pval": [
+          0.69035392648503,
+          0.168308705503494
+        ],
+        "ci.lb": [
+          -0.851485392685474,
+          -0.0523517515867172
+        ],
+        "ci.ub": [
+          0.563816522320427,
+          0.300066612178841
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.89794333977856
+        ],
+        "QMp": [
+          0.168308705503494
+        ],
+        "I2": [
+          0
+        ],
+        "R2": [
+          0
+        ]
+      },
+      "fin|HS": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.143834435182524,
+          0.123857430296062
+        ],
+        "se": [
+          0.361053041323622,
+          0.089904295830278
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          -0.398374805693995,
+          1.37765864414178
+        ],
+        "pval": [
+          0.69035392648503,
+          0.168308705503494
+        ],
+        "ci.lb": [
+          -0.851485392685474,
+          -0.0523517515867172
+        ],
+        "ci.ub": [
+          0.563816522320427,
+          0.300066612178841
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.89794333977856
+        ],
+        "QMp": [
+          0.168308705503494
+        ],
+        "I2": [
+          0
+        ],
+        "R2": [
+          100
+        ]
+      },
+      "fin|HSk": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.111921346246101,
+          0.123813534786323
+        ],
+        "se": [
+          0.413014572892961,
+          0.102620410884303
+        ],
+        "tau2": [
+          0.0359723163201932
+        ],
+        "zval": [
+          -0.270986433873622,
+          1.20651957753233
+        ],
+        "pval": [
+          0.786401466220059,
+          0.227617215042693
+        ],
+        "ci.lb": [
+          -0.921415034206497,
+          -0.0773187746256125
+        ],
+        "ci.ub": [
+          0.697572341714295,
+          0.324945844198259
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.45568949096879
+        ],
+        "QMp": [
+          0.227617215042693
+        ],
+        "I2": [
+          23.0457887459803
+        ],
+        "R2": [
+          26.602564200468
+        ]
+      },
+      "fin|SJ": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.0968516536148581,
+          0.123028382730204
+        ],
+        "se": [
+          0.441385093626904,
+          0.109696545976023
+        ],
+        "tau2": [
+          0.0590699791146206
+        ],
+        "zval": [
+          -0.219426652628929,
+          1.12153378791978
+        ],
+        "pval": [
+          0.826317710084787,
+          0.262060717649144
+        ],
+        "ci.lb": [
+          -0.961950540436429,
+          -0.0919728966112421
+        ],
+        "ci.ub": [
+          0.768247233206713,
+          0.338029662071651
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.25783803744568
+        ],
+        "QMp": [
+          0.262060717649144
+        ],
+        "I2": [
+          32.9653120412807
+        ],
+        "R2": [
+          13.1114940534435
+        ]
+      },
+      "fin|SJIT": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.120908897714572,
+          0.124083339781316
+        ],
+        "se": [
+          0.397466113047548,
+          0.0987795686484681
+        ],
+        "tau2": [
+          0.0243499233068002
+        ],
+        "zval": [
+          -0.304199260630069,
+          1.25616401730704
+        ],
+        "pval": [
+          0.760976088097259,
+          0.209056509741734
+        ],
+        "ci.lb": [
+          -0.899928164362892,
+          -0.0695210571780835
+        ],
+        "ci.ub": [
+          0.658110368933748,
+          0.317687736740715
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.57794803837695
+        ],
+        "QMp": [
+          0.209056509741734
+        ],
+        "I2": [
+          16.8548631840363
+        ],
+        "R2": [
+          34.3603987761982
+        ]
+      },
+      "fin|DLIT": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.120932798946031,
+          0.124083829067589
+        ],
+        "se": [
+          0.397425898781972,
+          0.0987696721810215
+        ],
+        "tau2": [
+          0.0243208165605484
+        ],
+        "zval": [
+          -0.30429018168334,
+          1.25629483552576
+        ],
+        "pval": [
+          0.760906824615721,
+          0.209009093672811
+        ],
+        "ci.lb": [
+          -0.899873247082158,
+          -0.0695011711720406
+        ],
+        "ci.ub": [
+          0.658007649190095,
+          0.317668829307219
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.57827671376869
+        ],
+        "QMp": [
+          0.209009093672812
+        ],
+        "I2": [
+          16.8381081368874
+        ],
+        "R2": [
+          34.4077282591192
+        ]
+      },
+      "fin|PM": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.120919072268558,
+          0.124083548223047
+        ],
+        "se": [
+          0.397448993485418,
+          0.0987753556120408
+        ],
+        "tau2": [
+          0.0243375317111002
+        ],
+        "zval": [
+          -0.304237963236896,
+          1.2562197063649
+        ],
+        "pval": [
+          0.760946604292452,
+          0.209036323862128
+        ],
+        "ci.lb": [
+          -0.899904785191671,
+          -0.0695125913366896
+        ],
+        "ci.ub": [
+          0.658066640654555,
+          0.317679687782783
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.57808795065952
+        ],
+        "QMp": [
+          0.209036323862128
+        ],
+        "I2": [
+          16.8477308943514
+        ],
+        "R2": [
+          34.3601789718245
+        ]
+      },
+      "fin|MP": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.120919072268558,
+          0.124083548223047
+        ],
+        "se": [
+          0.397448993485418,
+          0.0987753556120408
+        ],
+        "tau2": [
+          0.0243375317111002
+        ],
+        "zval": [
+          -0.304237963236896,
+          1.2562197063649
+        ],
+        "pval": [
+          0.760946604292452,
+          0.209036323862128
+        ],
+        "ci.lb": [
+          -0.899904785191671,
+          -0.0695125913366896
+        ],
+        "ci.ub": [
+          0.658066640654555,
+          0.317679687782783
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.57808795065952
+        ],
+        "QMp": [
+          0.209036323862128
+        ],
+        "I2": [
+          16.8477308943514
+        ],
+        "R2": [
+          34.3601789718245
+        ]
+      },
+      "fin|PMM": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.106375131947558,
+          0.123568958044651
+        ],
+        "se": [
+          0.423083984233598,
+          0.105122429644976
+        ],
+        "tau2": [
+          0.0438911720553432
+        ],
+        "zval": [
+          -0.25142793372397,
+          1.17547661771111
+        ],
+        "pval": [
+          0.801483273201496,
+          0.239804086473141
+        ],
+        "ci.lb": [
+          -0.935604503481123,
+          -0.0824672180268477
+        ],
+        "ci.ub": [
+          0.722854239586006,
+          0.32960513411615
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.38174527878556
+        ],
+        "QMp": [
+          0.239804086473141
+        ],
+        "I2": [
+          26.761362286226
+        ],
+        "R2": [
+          20.9250336431864
+        ]
+      },
+      "fin|ML": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.125513394600901,
+          0.124153203545959
+        ],
+        "se": [
+          0.38981897803642,
+          0.0969012775264359
+        ],
+        "tau2": [
+          0.0189033828126321
+        ],
+        "zval": [
+          -0.321978666182781,
+          1.28123391884166
+        ],
+        "pval": [
+          0.747468856526735,
+          0.20011151562753
+        ],
+        "ci.lb": [
+          -0.889544552042495,
+          -0.0657698104617759
+        ],
+        "ci.ub": [
+          0.638517762840692,
+          0.314076217553694
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.64156035479036
+        ],
+        "QMp": [
+          0.20011151562753
+        ],
+        "I2": [
+          13.5974337801127
+        ],
+        "R2": [
+          56.8757063617793
+        ]
+      },
+      "fin|REML": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.0964088012585105,
+          0.122999847196958
+        ],
+        "se": [
+          0.442270969308738,
+          0.109918772416752
+        ],
+        "tau2": [
+          0.0598303611306487
+        ],
+        "zval": [
+          -0.217985823055933,
+          1.11900674009176
+        ],
+        "pval": [
+          0.827440157390478,
+          0.263137263616892
+        ],
+        "ci.lb": [
+          -0.963243972511256,
+          -0.092436987964731
+        ],
+        "ci.ub": [
+          0.770426369994235,
+          0.338436682358647
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.25217608437079
+        ],
+        "QMp": [
+          0.263137263616892
+        ],
+        "I2": [
+          33.2485704307576
+        ],
+        "R2": [
+          14.2069515805212
+        ]
+      },
+      "fin|EB": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.120929660320418,
+          0.124083764889341
+        ],
+        "se": [
+          0.397431179257676,
+          0.0987709716601881
+        ],
+        "tau2": [
+          0.0243246382439116
+        ],
+        "zval": [
+          -0.304278241446206,
+          1.2562776573287
+        ],
+        "pval": [
+          0.760915920555855,
+          0.209015319597946
+        ],
+        "ci.lb": [
+          -0.899880457998745,
+          -0.069503782282654
+        ],
+        "ci.ub": [
+          0.65802113735791,
+          0.317671312061336
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.5782335523033
+        ],
+        "QMp": [
+          0.209015319597946
+        ],
+        "I2": [
+          16.8403084410168
+        ],
+        "R2": [
+          34.3926282674339
+        ]
+      },
+      "fin|GENQ": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.102378699791074,
+          0.123359680927912
+        ],
+        "se": [
+          0.385185433929577,
+          0.0956495777334674
+        ],
+        "tau2": [
+          0.0145341432922326
+        ],
+        "zval": [
+          -0.265790683584862,
+          1.28970439651767
+        ],
+        "pval": [
+          0.790400418647254,
+          0.197153312526801
+        ],
+        "ci.lb": [
+          -0.857328277662477,
+          -0.0641100465661487
+        ],
+        "ci.ub": [
+          0.652570878080329,
+          0.310829408421972
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.66333743039701
+        ],
+        "QMp": [
+          0.197153312526801
+        ],
+        "I2": [
+          10.7938197813047
+        ],
+        "R2": [
+          56.3116495792407
+        ]
+      },
+      "fin|EE|noint": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          0.0907214676309755
+        ],
+        "se": [
+          0.0341207633996172
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          2.65883463885199
+        ],
+        "pval": [
+          0.00784114378544275
+        ],
+        "ci.lb": [
+          0.0238460002427133
+        ],
+        "ci.ub": [
+          0.157596935019238
+        ],
+        "QE": [
+          7.61603662585014
+        ],
+        "QEp": [
+          0.178704814805906
+        ],
+        "QM": [
+          7.0694016367592
+        ],
+        "QMp": [
+          0.00784114378544277
+        ],
+        "I2": [
+          34.3490552155548
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "fin|EE|wts": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.102378699791074,
+          0.123359680927912
+        ],
+        "se": [
+          0.364946715816342,
+          0.0905900200554051
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          -0.280530541457443,
+          1.36173588274365
+        ],
+        "pval": [
+          0.779070497056436,
+          0.173281252709883
+        ],
+        "ci.lb": [
+          -0.817661119067278,
+          -0.0541934957394435
+        ],
+        "ci.ub": [
+          0.61290371948513,
+          0.300912857595267
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.85432461435162
+        ],
+        "QMp": [
+          0.173281252709883
+        ],
+        "I2": [
+          24.2022127659575
+        ],
+        "R2": [
+          11.707463459471
+        ]
+      },
+      "fin|EE|unw": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          0.0333333333333348,
+          0.107142857142857
+        ],
+        "se": [
+          0.424421174463921,
+          0.101337987719818
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          0.0785383372435118,
+          1.05728226456488
+        ],
+        "pval": [
+          0.937399835677933,
+          0.290382784991831
+        ],
+        "ci.lb": [
+          -0.798516882892141,
+          -0.0914759490537491
+        ],
+        "ci.ub": [
+          0.86518354955881,
+          0.305761663339463
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.11784578696343
+        ],
+        "QMp": [
+          0.290382784991831
+        ],
+        "I2": [
+          24.2022127659575
+        ],
+        "R2": [
+          14.7283171673416
+        ]
+      },
+      "fin|EE|knha": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.143834435182524,
+          0.123857430296062
+        ],
+        "se": [
+          0.41470831570015,
+          0.103264769523334
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          -0.346832773149698,
+          1.1994161306686
+        ],
+        "pval": [
+          0.746194988048478,
+          0.296554474404469
+        ],
+        "ci.lb": [
+          -1.29524930839303,
+          -0.162851533586377
+        ],
+        "ci.ub": [
+          1.00758043802798,
+          0.410566394178501
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.43859905450804
+        ],
+        "QMp": [
+          0.296554474404469
+        ],
+        "I2": [
+          24.2022127659575
+        ],
+        "R2": [
+          8.0645594593792
+        ]
+      },
+      "fin|EE|noint_wts": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.0422770286774434,
+          0.0294518890633081
+        ],
+        "se": [
+          0.141481793505309,
+          0.0286566511940078
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          -0.298816035830483,
+          1.02775055130889
+        ],
+        "pval": [
+          0.765080414831962,
+          0.304067182053775
+        ],
+        "ci.lb": [
+          -0.319576248415981,
+          -0.026714115194474
+        ],
+        "ci.ub": [
+          0.235022191061095,
+          0.0856178933210902
+        ],
+        "QE": [
+          2.84701462475653
+        ],
+        "QEp": [
+          0.583744717786655
+        ],
+        "QM": [
+          9.30783076040892
+        ],
+        "QMp": [
+          0.00952423781870692
+        ],
+        "I2": [
+          0
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "fin|FE|noint": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          0.0907214676309755
+        ],
+        "se": [
+          0.0341207633996172
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          2.65883463885199
+        ],
+        "pval": [
+          0.00784114378544275
+        ],
+        "ci.lb": [
+          0.0238460002427133
+        ],
+        "ci.ub": [
+          0.157596935019238
+        ],
+        "QE": [
+          7.61603662585014
+        ],
+        "QEp": [
+          0.178704814805906
+        ],
+        "QM": [
+          7.0694016367592
+        ],
+        "QMp": [
+          0.00784114378544277
+        ],
+        "I2": [
+          34.3490552155548
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "fin|FE|wts": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.102378699791074,
+          0.123359680927912
+        ],
+        "se": [
+          0.364946715816342,
+          0.0905900200554051
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          -0.280530541457443,
+          1.36173588274365
+        ],
+        "pval": [
+          0.779070497056436,
+          0.173281252709883
+        ],
+        "ci.lb": [
+          -0.817661119067278,
+          -0.0541934957394435
+        ],
+        "ci.ub": [
+          0.61290371948513,
+          0.300912857595267
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.85432461435162
+        ],
+        "QMp": [
+          0.173281252709883
+        ],
+        "I2": [
+          24.2022127659575
+        ],
+        "R2": [
+          11.707463459471
+        ]
+      },
+      "fin|FE|unw": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          0.0333333333333348,
+          0.107142857142857
+        ],
+        "se": [
+          0.424421174463921,
+          0.101337987719818
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          0.0785383372435118,
+          1.05728226456488
+        ],
+        "pval": [
+          0.937399835677933,
+          0.290382784991831
+        ],
+        "ci.lb": [
+          -0.798516882892141,
+          -0.0914759490537491
+        ],
+        "ci.ub": [
+          0.86518354955881,
+          0.305761663339463
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.11784578696343
+        ],
+        "QMp": [
+          0.290382784991831
+        ],
+        "I2": [
+          24.2022127659575
+        ],
+        "R2": [
+          14.7283171673416
+        ]
+      },
+      "fin|FE|knha": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.143834435182524,
+          0.123857430296062
+        ],
+        "se": [
+          0.41470831570015,
+          0.103264769523334
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          -0.346832773149698,
+          1.1994161306686
+        ],
+        "pval": [
+          0.746194988048478,
+          0.296554474404469
+        ],
+        "ci.lb": [
+          -1.29524930839303,
+          -0.162851533586377
+        ],
+        "ci.ub": [
+          1.00758043802798,
+          0.410566394178501
+        ],
+        "QE": [
+          5.27719890773211
+        ],
+        "QEp": [
+          0.260018990127987
+        ],
+        "QM": [
+          1.43859905450804
+        ],
+        "QMp": [
+          0.296554474404469
+        ],
+        "I2": [
+          24.2022127659575
+        ],
+        "R2": [
+          8.0645594593792
+        ]
+      },
+      "fin|FE|noint_wts": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          -0.0422770286774434,
+          0.0294518890633081
+        ],
+        "se": [
+          0.141481793505309,
+          0.0286566511940078
+        ],
+        "tau2": [
+          0
+        ],
+        "zval": [
+          -0.298816035830483,
+          1.02775055130889
+        ],
+        "pval": [
+          0.765080414831962,
+          0.304067182053775
+        ],
+        "ci.lb": [
+          -0.319576248415981,
+          -0.026714115194474
+        ],
+        "ci.ub": [
+          0.235022191061095,
+          0.0856178933210902
+        ],
+        "QE": [
+          2.84701462475653
+        ],
+        "QEp": [
+          0.583744717786655
+        ],
+        "QM": [
+          9.30783076040892
+        ],
+        "QMp": [
+          0.00952423781870692
+        ],
+        "I2": [
+          0
+        ],
+        "R2": [
+          null
+        ]
+      },
+      "fin|GENQ|noint": {
+        "ok": true,
+        "k": 6,
+        "beta": [
+          0.0999689735276127
+        ],
+        "se": [
+          0.0400683159433705
+        ],
+        "tau2": [
+          0.0359908688812608
+        ],
+        "zval": [
+          2.49496319408336
+        ],
+        "pval": [
+          0.0125970195808532
+        ],
+        "ci.lb": [
+          0.0214365173574345
+        ],
+        "ci.ub": [
+          0.178501429697791
+        ],
+        "QE": [
+          7.61603662585014
+        ],
+        "QEp": [
+          0.178704814805906
+        ],
+        "QM": [
+          6.22484133983062
+        ],
+        "QMp": [
+          0.0125970195808532
+        ],
+        "I2": [
+          23.3511212409838
+        ],
+        "R2": [
+          null
+        ]
+      }
+    }
+  },
+  "gsl": {
+    "ri": ["9.9999999999999995e-08", "1.9999999999999999e-07", "2.8999999999999998e-07", "2.9999999999999999e-07", "3.4999999999999998e-07", "3.9999999999999998e-07", "4.4999999999999998e-07", "4.7e-07", "4.7100000000000002e-07", "4.7199999999999999e-07", "4.7999999999999996e-07", "4.8999999999999997e-07", "5.9999999999999997e-07", "7.9999999999999996e-07", "9.9999999999999995e-07", "-9.9999999999999995e-08", "-1.9999999999999999e-07", "-2.8999999999999998e-07", "-2.9999999999999999e-07", "-3.4999999999999998e-07", "-3.9999999999999998e-07", "-4.4999999999999998e-07", "-4.7e-07", "-4.7100000000000002e-07", "-4.7199999999999999e-07", "-4.7999999999999996e-07", "-4.8999999999999997e-07", "-5.9999999999999997e-07", "-7.9999999999999996e-07", "-9.9999999999999995e-07", "9.9999999999999995e-08", "1.9999999999999999e-07", "2.8999999999999998e-07", "2.9999999999999999e-07", "3.4999999999999998e-07", "3.9999999999999998e-07", "4.4999999999999998e-07", "4.7e-07", "4.7100000000000002e-07", "4.7199999999999999e-07", "4.7999999999999996e-07", "4.8999999999999997e-07", "5.9999999999999997e-07", "7.9999999999999996e-07", "9.9999999999999995e-07", "-9.9999999999999995e-08", "-1.9999999999999999e-07", "-2.8999999999999998e-07", "-2.9999999999999999e-07", "-3.4999999999999998e-07", "-3.9999999999999998e-07", "-4.4999999999999998e-07", "-4.7e-07", "-4.7100000000000002e-07", "-4.7199999999999999e-07", "-4.7999999999999996e-07", "-4.8999999999999997e-07", "-5.9999999999999997e-07", "-7.9999999999999996e-07", "-9.9999999999999995e-07", "9.9999999999999995e-08", "1.9999999999999999e-07", "2.8999999999999998e-07", "2.9999999999999999e-07", "3.4999999999999998e-07", "3.9999999999999998e-07", "4.4999999999999998e-07", "4.7e-07", "4.7100000000000002e-07", "4.7199999999999999e-07", "4.7999999999999996e-07", "4.8999999999999997e-07", "5.9999999999999997e-07", "7.9999999999999996e-07", "9.9999999999999995e-07", "-9.9999999999999995e-08", "-1.9999999999999999e-07", "-2.8999999999999998e-07", "-2.9999999999999999e-07", "-3.4999999999999998e-07", "-3.9999999999999998e-07", "-4.4999999999999998e-07", "-4.7e-07", "-4.7100000000000002e-07", "-4.7199999999999999e-07", "-4.7999999999999996e-07", "-4.8999999999999997e-07", "-5.9999999999999997e-07", "-7.9999999999999996e-07", "-9.9999999999999995e-07", "9.9999999999999995e-08", "1.9999999999999999e-07", "2.8999999999999998e-07", "2.9999999999999999e-07", "3.4999999999999998e-07", "3.9999999999999998e-07", "4.4999999999999998e-07", "4.7e-07", "4.7100000000000002e-07", "4.7199999999999999e-07", "4.7999999999999996e-07", "4.8999999999999997e-07", "5.9999999999999997e-07", "7.9999999999999996e-07", "9.9999999999999995e-07", "-9.9999999999999995e-08", "-1.9999999999999999e-07", "-2.8999999999999998e-07", "-2.9999999999999999e-07", "-3.4999999999999998e-07", "-3.9999999999999998e-07", "-4.4999999999999998e-07", "-4.7e-07", "-4.7100000000000002e-07", "-4.7199999999999999e-07", "-4.7999999999999996e-07", "-4.8999999999999997e-07", "-5.9999999999999997e-07", "-7.9999999999999996e-07", "-9.9999999999999995e-07"],
+    "ni": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9],
+    "yi": ["1.5707963267948985e-07", "3.1415926535897969e-07", "4.5553093477052057e-07", "4.7123889803846954e-07", "5.4977871437821449e-07", "6.2831853071795939e-07", "7.0685834705770428e-07", "7.3827427359360233e-07", "7.3984506992039723e-07", "7.4141564344439499e-07", "7.5398200647599975e-07", "7.6968996000897349e-07", "9.4247743605444608e-07", "1.2566364214145344e-06", "1.5707953268067449e-06", "-1.5707963267948985e-07", "-3.1415926535897969e-07", "-4.5553093477052057e-07", "-4.7123889803846954e-07", "-5.4977871437821449e-07", "-6.2831853071795939e-07", "-7.0685834705770428e-07", "-7.3827427359360233e-07", "-7.3984506992039723e-07", "-7.4141564344439499e-07", "-7.5398200647599975e-07", "-7.6968996000897349e-07", "-9.4247743605444608e-07", "-1.2566364214145344e-06", "-1.5707953268067449e-06", "1.2732395447351604e-07", "2.5464790894703207e-07", "3.6923946797319646e-07", "3.8197186342054805e-07", "4.456338406573061e-07", "5.0929581789406414e-07", "5.7295779513082208e-07", "5.9842258602552538e-07", "5.9969582557026054e-07", "6.0096906511402796e-07", "6.1115498147186059e-07", "6.2388737691914861e-07", "7.6394372683914158e-07", "1.018591635783589e-06", "1.2732395447264377e-06", "-1.2732395447351604e-07", "-2.5464790894703207e-07", "-3.6923946797319646e-07", "-3.8197186342054805e-07", "-4.456338406573061e-07", "-5.0929581789406414e-07", "-5.7295779513082208e-07", "-5.9842258602552538e-07", "-5.9969582557026054e-07", "-6.0096906511402796e-07", "-6.1115498147186059e-07", "-6.2388737691914861e-07", "-7.6394372683914158e-07", "-1.018591635783589e-06", "-1.2732395447264377e-06", "1.1780972450961746e-07", "2.3561944901923493e-07", "3.4164820107789064e-07", "3.5342917352885235e-07", "4.1233403578366113e-07", "4.7123889803846986e-07", "5.3014376029327853e-07", "5.5370570519520206e-07", "5.5488380244029829e-07", "5.5606189968533248e-07", "5.6548667764609861e-07", "5.7726765009705624e-07", "7.0685834705757754e-07", "9.4247779607663806e-07", "1.1780972450955854e-06", "-1.1780972450961746e-07", "-2.3561944901923493e-07", "-3.4164820107789064e-07", "-3.5342917352885235e-07", "-4.1233403578366113e-07", "-4.7123889803846986e-07", "-5.3014376029327853e-07", "-5.5370570519520206e-07", "-5.5488380244029829e-07", "-5.5606189968533248e-07", "-5.6548667764609861e-07", "-5.7726765009705624e-07", "-7.0685834705757754e-07", "-9.4247779607663806e-07", "-1.1780972450955854e-06", "1.104466167277661e-07", "2.2089323345553219e-07", "3.2029518851052168e-07", "3.3133985018329829e-07", "3.8656315854718133e-07", "4.4178646691106438e-07", "4.9700977527494738e-07", "5.190990986205007e-07", "5.2020356478777836e-07", "5.2130803095503674e-07", "5.3014376029325693e-07", "5.4118842196603222e-07", "6.6267970036655687e-07", "8.8357293382203443e-07", "1.1044661672774769e-06", "-1.104466167277661e-07", "-2.2089323345553219e-07", "-3.2029518851052168e-07", "-3.3133985018329829e-07", "-3.8656315854718133e-07", "-4.4178646691106438e-07", "-4.9700977527494738e-07", "-5.190990986205007e-07", "-5.2020356478777836e-07", "-5.2130803095503674e-07", "-5.3014376029325693e-07", "-5.4118842196603222e-07", "-6.6267970036655687e-07", "-8.8357293382203443e-07", "-1.1044661672774769e-06"],
+    "vi": ["0.24999999999998768", "0.24999999999995065", "0.24999999999989625", "0.24999999999988898", "0.2499999999998489", "0.2499999999998026", "0.2499999999997502", "0.2499999999997275", "0.24999999999972633", "0.24999999999972516", "0.24999999999971578", "0.24999999999970379", "0.24999999999955586", "0.24999999999921041", "0.24999999999876632", "0.24999999999998768", "0.24999999999995065", "0.24999999999989625", "0.24999999999988898", "0.2499999999998489", "0.2499999999998026", "0.2499999999997502", "0.2499999999997275", "0.24999999999972633", "0.24999999999972516", "0.24999999999971578", "0.24999999999970379", "0.24999999999955586", "0.24999999999921041", "0.24999999999876632", "0.19999999999999352", "0.19999999999997406", "0.19999999999994547", "0.19999999999994164", "0.19999999999992055", "0.19999999999989626", "0.19999999999986867", "0.19999999999985674", "0.19999999999985615", "0.19999999999985554", "0.1999999999998506", "0.1999999999998443", "0.19999999999976653", "0.19999999999958501", "0.19999999999935153", "0.19999999999999352", "0.19999999999997406", "0.19999999999994547", "0.19999999999994164", "0.19999999999992055", "0.19999999999989626", "0.19999999999986867", "0.19999999999985674", "0.19999999999985615", "0.19999999999985554", "0.1999999999998506", "0.1999999999998443", "0.19999999999976653", "0.19999999999958501", "0.19999999999935153", "0.16666666666666205", "0.16666666666664817", "0.16666666666662777", "0.16666666666662502", "0.16666666666661001", "0.16666666666659266", "0.16666666666657301", "0.16666666666656446", "0.16666666666656405", "0.1666666666665636", "0.16666666666656008", "0.16666666666655558", "0.16666666666650012", "0.16666666666637056", "0.16666666666620403", "0.16666666666666205", "0.16666666666664817", "0.16666666666662777", "0.16666666666662502", "0.16666666666661001", "0.16666666666659266", "0.16666666666657301", "0.16666666666656446", "0.16666666666656405", "0.1666666666665636", "0.16666666666656008", "0.16666666666655558", "0.16666666666650012", "0.16666666666637056", "0.16666666666620403", "0.12499999999999695", "0.12499999999998782", "0.12499999999997435", "0.12499999999997255", "0.12499999999996264", "0.12499999999995121", "0.12499999999993824", "0.12499999999993264", "0.12499999999993236", "0.12499999999993205", "0.12499999999992975", "0.12499999999992678", "0.12499999999989023", "0.12499999999980482", "0.12499999999969505", "0.12499999999999695", "0.12499999999998782", "0.12499999999997435", "0.12499999999997255", "0.12499999999996264", "0.12499999999995121", "0.12499999999993824", "0.12499999999993264", "0.12499999999993236", "0.12499999999993205", "0.12499999999992975", "0.12499999999992678", "0.12499999999989023", "0.12499999999980482", "0.12499999999969505"],
+    "vi_ub": ["1.0000000000000033", "1.0000000000000173", "1.0000000000000382", "1.0000000000000406", "1.0000000000000562", "1.0000000000000735", "1.0000000000000933", "1.0000000000001019", "1.0000000000001024", "0.99999851704359977", "0.99999849213055114", "0.99999846048847263", "0.99999811492735324", "0.99999748664318", "0.99999685844656128", "1.0000000000000033", "1.0000000000000173", "1.0000000000000382", "1.0000000000000406", "1.0000000000000562", "1.0000000000000735", "1.0000000000000933", "1.0000000000001019", "1.0000000000001024", "0.99999851704359977", "0.99999849213055114", "0.99999846048847263", "0.99999811492735324", "0.99999748664318", "0.99999685844656128", "0.50000000000000244", "0.50000000000000622", "0.50000000000001155", "0.50000000000001221", "0.50000000000001632", "0.50000000000002065", "0.50000000000002587", "0.5000000000000282", "0.50000000000002831", "0.49999999999062561", "0.49999999999031958", "0.49999999998992384", "0.49999999998511063", "0.49999999997408284", "0.49999999996017697", "0.50000000000000244", "0.50000000000000622", "0.50000000000001155", "0.50000000000001221", "0.50000000000001632", "0.50000000000002065", "0.50000000000002587", "0.5000000000000282", "0.50000000000002831", "0.49999999999062561", "0.49999999999031958", "0.49999999998992384", "0.49999999998511063", "0.49999999997408284", "0.49999999996017697", "0.33333333333333359", "0.33333333333333526", "0.33333333333333764", "0.33333333333333781", "0.33333333333333987", "0.3333333333333417", "0.33333333333334408", "0.33333333333334497", "0.33333333333334519", "0.33333333333275073", "0.33333333333273135", "0.33333333333270571", "0.33333333333239251", "0.33333333333166115", "0.33333333333072079", "0.33333333333333359", "0.33333333333333526", "0.33333333333333764", "0.33333333333333781", "0.33333333333333987", "0.3333333333333417", "0.33333333333334408", "0.33333333333334497", "0.33333333333334519", "0.33333333333275073", "0.33333333333273135", "0.33333333333270571", "0.33333333333239251", "0.33333333333166115", "0.33333333333072079", "0.20000000000000059", "0.20000000000000123", "0.20000000000000195", "0.20000000000000226", "0.20000000000000306", "0.20000000000000373", "0.20000000000000451", "0.20000000000000473", "0.20000000000000479", "0.19999999999982651", "0.19999999999982071", "0.19999999999981299", "0.19999999999971946", "0.19999999999950124", "0.1999999999992203", "0.20000000000000059", "0.20000000000000123", "0.20000000000000195", "0.20000000000000226", "0.20000000000000306", "0.20000000000000373", "0.20000000000000451", "0.20000000000000473", "0.20000000000000479", "0.19999999999982651", "0.19999999999982071", "0.19999999999981299", "0.19999999999971946", "0.19999999999950124", "0.1999999999992203"],
+    "F1": ["1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707958547550742", "1.5707958468249996", "1.5707958367530073", "1.5707957267574102", "1.5707955267681681", "1.5707953268067449", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707958547550742", "1.5707958468249996", "1.5707958367530073", "1.5707957267574102", "1.5707955267681681", "1.5707953268067449", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447331102", "1.2732395447330431", "1.2732395447329565", "1.2732395447319027", "1.2732395447294864", "1.2732395447264377", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447331102", "1.2732395447330431", "1.2732395447329565", "1.2732395447319027", "1.2732395447294864", "1.2732395447264377", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450960434", "1.178097245096039", "1.1780972450960332", "1.1780972450959626", "1.1780972450957976", "1.1780972450955856", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450960434", "1.178097245096039", "1.1780972450960332", "1.1780972450959626", "1.1780972450957976", "1.1780972450955856", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.1044661672776201", "1.1044661672776186", "1.1044661672776168", "1.1044661672775948", "1.1044661672775431", "1.1044661672774769", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.1044661672776201", "1.1044661672776186", "1.1044661672776168", "1.1044661672775948", "1.1044661672775431", "1.1044661672774769"],
+    "F1at1": ["1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.5707963267948986", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.2732395447351603", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.1780972450961746", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661", "1.104466167277661"],
+    "gsl": "2.1.9"
+  },
+  "audit": {
+    "yi": [
+      -0.889311333920205,
+      -1.58538865720143,
+      -1.34807314829969,
+      -1.44155119002131,
+      -0.217547322211296,
+      -0.786115585818864,
+      -1.62089822359839,
+      0.0119523335238405,
+      -0.469417648738149,
+      -1.37134480347278,
+      -0.339358828338391,
+      0.445913400571379,
+      -0.0173139482168798
+    ],
+    "vi": [
+      0.325584765003961,
+      0.194581121398144,
+      0.415367965367965,
+      0.0200100319022476,
+      0.0512101721696309,
+      0.00690561845590876,
+      0.223017247572315,
+      0.00396157929781773,
+      0.056434210463249,
+      0.0730247936130289,
+      0.0124122139715597,
+      0.532505845200153,
+      0.0714046596839863
+    ],
+    "cumul": {
+      "logical": {
+        "ok": true,
+        "k": 12,
+        "estimate": [
+          -0.889311333920205,
+          -1.32500344224488,
+          -1.33023414924278,
+          -0.912079908445691,
+          -0.835811817837889,
+          -0.957448046635479,
+          -0.793394576585138,
+          -0.726991824436215,
+          -0.811730062316504,
+          -0.742546277835504,
+          -0.691417852121255,
+          -0.628409407862505
+        ],
+        "se": [
+          0.570600354892951,
+          0.348988772287383,
+          0.30688500311038,
+          0.365080332018349,
+          0.247844678311886,
+          0.247412232527906,
+          0.260109610085795,
+          0.22036281666857,
+          0.212085369904182,
+          0.18943588629804,
+          0.185611037917725,
+          0.176618945949925
+        ],
+        "zval": [
+          -1.55855376936638,
+          -3.79669361154625,
+          -4.3346339370136,
+          -2.49829921925197,
+          -3.37232101786793,
+          -3.86984926675962,
+          -3.0502316939518,
+          -3.29906758057837,
+          -3.82737414977391,
+          -3.91977619629711,
+          -3.72509016639266,
+          -3.55799546012846
+        ],
+        "pval": [
+          0.119102032291586,
+          0.000146638843311682,
+          1.46002873193447e-05,
+          0.0124790811529354,
+          0.000745375149857393,
+          0.000108902663835904,
+          0.00228664888801612,
+          0.000970065544960317,
+          0.000129517566839354,
+          8.8631235779739e-05,
+          0.000195245421547189,
+          0.000373695770852647
+        ],
+        "ci.lb": [
+          -2.00766747907616,
+          -2.009008866937,
+          -1.93171770273458,
+          -1.62762421066558,
+          -1.3215784610891,
+          -1.44236711172482,
+          -1.30320004438605,
+          -1.15889500863842,
+          -1.22740974897655,
+          -1.11383379235909,
+          -1.05520880157309,
+          -0.974576180911784
+        ],
+        "ci.ub": [
+          0.229044811235751,
+          -0.640998017552754,
+          -0.72875059575097,
+          -0.196535606225802,
+          -0.350045174586677,
+          -0.472528981546133,
+          -0.283589108784222,
+          -0.295088640234014,
+          -0.396050375656452,
+          -0.37125876331192,
+          -0.327626902669415,
+          -0.282242634813226
+        ],
+        "Q": [
+          0,
+          0.931479077449156,
+          0.93246986272599,
+          9.44807678322906,
+          10.2266611241714,
+          13.4994947824116,
+          78.8325610542778,
+          79.2332900146005,
+          93.8655521307876,
+          93.8784081685909,
+          95.0669658836714,
+          96.5625949713915
+        ],
+        "Qp": [
+          1,
+          0.334478882442814,
+          0.627359880221379,
+          0.0238902003416294,
+          0.0367778750074522,
+          0.0191215916608407,
+          6.22408264792887e-15,
+          1.9741989016104e-14,
+          7.61509652181789e-17,
+          2.70507733486417e-16,
+          5.26697315177146e-16,
+          8.53820954599923e-16
+        ],
+        "tau2": [
+          0,
+          0,
+          0,
+          0.322848934266875,
+          0.17556161181948,
+          0.21670153983256,
+          0.341143668528796,
+          0.272794064561092,
+          0.292763261973607,
+          0.262058567973455,
+          0.263206768532873,
+          0.262758356241501
+        ],
+        "I2": [
+          0,
+          0,
+          0,
+          63.4266068313271,
+          69.8078176961325,
+          72.2610885521258,
+          93.0297127186969,
+          91.0023548926693,
+          91.0630504386882,
+          91.5988188143271,
+          90.8428045602724,
+          90.4124708002877
+        ],
+        "H2": [
+          1,
+          1,
+          1,
+          2.73422811875316,
+          3.31211566602095,
+          3.60504413404671,
+          14.3466109737309,
+          11.1140191469128,
+          11.1895003226717,
+          11.9030881241481,
+          10.9203741099769,
+          10.4302159520933
+        ],
+        "slab": ["1", "2", "3", "5", "6", "7", "8", "9", "10", "11", "12", "13"],
+        "text": ["", "    k estimate     se    zval   pval   ci.lb   ci.ub       Q     Qp   tau2 ", "1   1  -0.8893 0.5706 -1.5586 0.1191 -2.0077  0.2290  0.0000 1.0000 0.0000 ", "2   2  -1.3250 0.3490 -3.7967 0.0001 -2.0090 -0.6410  0.9315 0.3345 0.0000 ", "3   3  -1.3302 0.3069 -4.3346 0.0000 -1.9317 -0.7288  0.9325 0.6274 0.0000 ", "5   4  -0.9121 0.3651 -2.4983 0.0125 -1.6276 -0.1965  9.4481 0.0239 0.3228 ", "6   5  -0.8358 0.2478 -3.3723 0.0007 -1.3216 -0.3500 10.2267 0.0368 0.1756 ", "7   6  -0.9574 0.2474 -3.8698 0.0001 -1.4424 -0.4725 13.4995 0.0191 0.2167 ", "8   7  -0.7934 0.2601 -3.0502 0.0023 -1.3032 -0.2836 78.8326 0.0000 0.3411 ", "9   8  -0.7270 0.2204 -3.2991 0.0010 -1.1589 -0.2951 79.2333 0.0000 0.2728 ", "10  9  -0.8117 0.2121 -3.8274 0.0001 -1.2274 -0.3961 93.8656 0.0000 0.2928 ", "11 10  -0.7425 0.1894 -3.9198 0.0001 -1.1138 -0.3713 93.8784 0.0000 0.2621 ", "12 11  -0.6914 0.1856 -3.7251 0.0002 -1.0552 -0.3276 95.0670 0.0000 0.2632 ", "13 12  -0.6284 0.1766 -3.5580 0.0004 -0.9746 -0.2822 96.5626 0.0000 0.2628 ", "        I2      H2 ", "1   0.0000  1.0000 ", "2   0.0000  1.0000 ", "3   0.0000  1.0000 ", "5  63.4266  2.7342 ", "6  69.8078  3.3121 ", "7  72.2611  3.6050 ", "8  93.0297 14.3466 ", "9  91.0024 11.1140 ", "10 91.0631 11.1895 ", "11 91.5988 11.9031 ", "12 90.8428 10.9204 ", "13 90.4125 10.4302 ", ""]
+      },
+      "integer": {
+        "ok": true,
+        "k": 12,
+        "estimate": [
+          -0.889311333920205,
+          -1.32500344224488,
+          -1.33023414924278,
+          -0.912079908445691,
+          -0.835811817837889,
+          -0.957448046635479,
+          -0.793394576585138,
+          -0.726991824436215,
+          -0.811730062316504,
+          -0.742546277835504,
+          -0.691417852121255,
+          -0.628409407862505
+        ],
+        "se": [
+          0.570600354892951,
+          0.348988772287383,
+          0.30688500311038,
+          0.365080332018349,
+          0.247844678311886,
+          0.247412232527906,
+          0.260109610085795,
+          0.22036281666857,
+          0.212085369904182,
+          0.18943588629804,
+          0.185611037917725,
+          0.176618945949925
+        ],
+        "zval": [
+          -1.55855376936638,
+          -3.79669361154625,
+          -4.3346339370136,
+          -2.49829921925197,
+          -3.37232101786793,
+          -3.86984926675962,
+          -3.0502316939518,
+          -3.29906758057837,
+          -3.82737414977391,
+          -3.91977619629711,
+          -3.72509016639266,
+          -3.55799546012846
+        ],
+        "pval": [
+          0.119102032291586,
+          0.000146638843311682,
+          1.46002873193447e-05,
+          0.0124790811529354,
+          0.000745375149857393,
+          0.000108902663835904,
+          0.00228664888801612,
+          0.000970065544960317,
+          0.000129517566839354,
+          8.8631235779739e-05,
+          0.000195245421547189,
+          0.000373695770852647
+        ],
+        "ci.lb": [
+          -2.00766747907616,
+          -2.009008866937,
+          -1.93171770273458,
+          -1.62762421066558,
+          -1.3215784610891,
+          -1.44236711172482,
+          -1.30320004438605,
+          -1.15889500863842,
+          -1.22740974897655,
+          -1.11383379235909,
+          -1.05520880157309,
+          -0.974576180911784
+        ],
+        "ci.ub": [
+          0.229044811235751,
+          -0.640998017552754,
+          -0.72875059575097,
+          -0.196535606225802,
+          -0.350045174586677,
+          -0.472528981546133,
+          -0.283589108784222,
+          -0.295088640234014,
+          -0.396050375656452,
+          -0.37125876331192,
+          -0.327626902669415,
+          -0.282242634813226
+        ],
+        "Q": [
+          0,
+          0.931479077449156,
+          0.93246986272599,
+          9.44807678322906,
+          10.2266611241714,
+          13.4994947824116,
+          78.8325610542778,
+          79.2332900146005,
+          93.8655521307876,
+          93.8784081685909,
+          95.0669658836714,
+          96.5625949713915
+        ],
+        "Qp": [
+          1,
+          0.334478882442814,
+          0.627359880221379,
+          0.0238902003416294,
+          0.0367778750074522,
+          0.0191215916608407,
+          6.22408264792887e-15,
+          1.9741989016104e-14,
+          7.61509652181789e-17,
+          2.70507733486417e-16,
+          5.26697315177146e-16,
+          8.53820954599923e-16
+        ],
+        "tau2": [
+          0,
+          0,
+          0,
+          0.322848934266875,
+          0.17556161181948,
+          0.21670153983256,
+          0.341143668528796,
+          0.272794064561092,
+          0.292763261973607,
+          0.262058567973455,
+          0.263206768532873,
+          0.262758356241501
+        ],
+        "I2": [
+          0,
+          0,
+          0,
+          63.4266068313271,
+          69.8078176961325,
+          72.2610885521258,
+          93.0297127186969,
+          91.0023548926693,
+          91.0630504386882,
+          91.5988188143271,
+          90.8428045602724,
+          90.4124708002877
+        ],
+        "H2": [
+          1,
+          1,
+          1,
+          2.73422811875316,
+          3.31211566602095,
+          3.60504413404671,
+          14.3466109737309,
+          11.1140191469128,
+          11.1895003226717,
+          11.9030881241481,
+          10.9203741099769,
+          10.4302159520933
+        ],
+        "slab": ["1", "2", "3", "5", "6", "7", "8", "9", "10", "11", "12", "13"],
+        "text": ["", "    k estimate     se    zval   pval   ci.lb   ci.ub       Q     Qp   tau2 ", "1   1  -0.8893 0.5706 -1.5586 0.1191 -2.0077  0.2290  0.0000 1.0000 0.0000 ", "2   2  -1.3250 0.3490 -3.7967 0.0001 -2.0090 -0.6410  0.9315 0.3345 0.0000 ", "3   3  -1.3302 0.3069 -4.3346 0.0000 -1.9317 -0.7288  0.9325 0.6274 0.0000 ", "5   4  -0.9121 0.3651 -2.4983 0.0125 -1.6276 -0.1965  9.4481 0.0239 0.3228 ", "6   5  -0.8358 0.2478 -3.3723 0.0007 -1.3216 -0.3500 10.2267 0.0368 0.1756 ", "7   6  -0.9574 0.2474 -3.8698 0.0001 -1.4424 -0.4725 13.4995 0.0191 0.2167 ", "8   7  -0.7934 0.2601 -3.0502 0.0023 -1.3032 -0.2836 78.8326 0.0000 0.3411 ", "9   8  -0.7270 0.2204 -3.2991 0.0010 -1.1589 -0.2951 79.2333 0.0000 0.2728 ", "10  9  -0.8117 0.2121 -3.8274 0.0001 -1.2274 -0.3961 93.8656 0.0000 0.2928 ", "11 10  -0.7425 0.1894 -3.9198 0.0001 -1.1138 -0.3713 93.8784 0.0000 0.2621 ", "12 11  -0.6914 0.1856 -3.7251 0.0002 -1.0552 -0.3276 95.0670 0.0000 0.2632 ", "13 12  -0.6284 0.1766 -3.5580 0.0004 -0.9746 -0.2822 96.5626 0.0000 0.2628 ", "        I2      H2 ", "1   0.0000  1.0000 ", "2   0.0000  1.0000 ", "3   0.0000  1.0000 ", "5  63.4266  2.7342 ", "6  69.8078  3.3121 ", "7  72.2611  3.6050 ", "8  93.0297 14.3466 ", "9  91.0024 11.1140 ", "10 91.0631 11.1895 ", "11 91.5988 11.9031 ", "12 90.8428 10.9204 ", "13 90.4125 10.4302 ", ""]
+      },
+      "order": {
+        "ok": true,
+        "k": 12,
+        "estimate": [
+          -0.889311333920205,
+          -1.32500344224488,
+          -0.972079557781193,
+          -1.00109369559613,
+          -1.10142355005877,
+          -0.973463876140063,
+          -0.901251436421002,
+          -0.788565567147329,
+          -0.865607471697204,
+          -0.78521054378687,
+          -0.70820625658299,
+          -0.628409407862505
+        ],
+        "se": [
+          0.570600354892951,
+          0.348988772287383,
+          0.245462906967682,
+          0.222282759765743,
+          0.199663593803464,
+          0.187655280974414,
+          0.190739848478992,
+          0.196951328043346,
+          0.196253289029854,
+          0.180143412464768,
+          0.178384888417551,
+          0.176618945949925
+        ],
+        "zval": [
+          -1.55855376936638,
+          -3.79669361154625,
+          -3.96018921876932,
+          -4.50369473840953,
+          -5.51639650011981,
+          -5.18751122316025,
+          -4.72502963385895,
+          -4.00386011600683,
+          -4.4106647892435,
+          -4.35880797995008,
+          -3.97010230443551,
+          -3.55799546012846
+        ],
+        "pval": [
+          0.119102032291586,
+          0.000146638843311682,
+          7.48903990755982e-05,
+          6.67821149116007e-06,
+          3.46021113304687e-08,
+          2.13123085036617e-07,
+          2.30081801868748e-06,
+          6.2317221460102e-05,
+          1.0305374536997e-05,
+          1.3077279073303e-05,
+          7.184177788329e-05,
+          0.000373695770852649
+        ],
+        "ci.lb": [
+          -2.00766747907616,
+          -2.009008866937,
+          -1.45317801497836,
+          -1.43675989912115,
+          -1.4927570029374,
+          -1.34126146835866,
+          -1.27509466985645,
+          -1.17458307681962,
+          -1.25025685004325,
+          -1.13828514426996,
+          -1.05783421326759,
+          -0.974576180911784
+        ],
+        "ci.ub": [
+          0.229044811235751,
+          -0.640998017552754,
+          -0.490981100584029,
+          -0.565427492071101,
+          -0.710090097180149,
+          -0.605666283921467,
+          -0.527408202985551,
+          -0.402548057475038,
+          -0.480958093351161,
+          -0.432135943303781,
+          -0.358578299898394,
+          -0.282242634813226
+        ],
+        "Q": [
+          0,
+          0.931479077449156,
+          3.18791164119306,
+          3.86137000488346,
+          7.64153655127283,
+          10.1853645892414,
+          13.2116048412621,
+          19.5748888402785,
+          22.8207789507784,
+          34.1203009592417,
+          39.6121545405399,
+          96.5625949713915
+        ],
+        "Qp": [
+          1,
+          0.334478882442814,
+          0.203120512063968,
+          0.276828015496162,
+          0.105627664563098,
+          0.0701501990511168,
+          0.0397960412962358,
+          0.00656495604060289,
+          0.00360212916576873,
+          8.50874929579583e-05,
+          1.9827067035503e-05,
+          8.53820954599929e-16
+        ],
+        "tau2": [
+          0,
+          0,
+          0.0872063416234463,
+          0.0762600663931824,
+          0.0857523854290569,
+          0.104604144891931,
+          0.120462691859899,
+          0.178028085926412,
+          0.202335332494471,
+          0.200546697624915,
+          0.228093569782522,
+          0.262758356241501
+        ],
+        "I2": [
+          0,
+          0,
+          40.7089802126882,
+          33.9749765963673,
+          48.4120157706099,
+          60.0007806584621,
+          59.9981531992109,
+          72.3904456420017,
+          73.5064805563479,
+          81.4029013146655,
+          83.0109690198781,
+          90.4124708002877
+        ],
+        "H2": [
+          1,
+          1,
+          1.68659605381589,
+          1.51457727456857,
+          1.93843588761565,
+          2.50004879210613,
+          2.49988458027961,
+          3.62193459203845,
+          3.77450795892503,
+          5.37718284405614,
+          5.88615090036657,
+          10.4302159520933
+        ],
+        "slab": ["1", "2", "6", "3", "10", "9", "12", "5", "7", "11", "13", "8"],
+        "text": ["", "    k estimate     se    zval   pval   ci.lb   ci.ub       Q     Qp   tau2 ", "1   1  -0.8893 0.5706 -1.5586 0.1191 -2.0077  0.2290  0.0000 1.0000 0.0000 ", "2   2  -1.3250 0.3490 -3.7967 0.0001 -2.0090 -0.6410  0.9315 0.3345 0.0000 ", "6   3  -0.9721 0.2455 -3.9602 0.0001 -1.4532 -0.4910  3.1879 0.2031 0.0872 ", "3   4  -1.0011 0.2223 -4.5037 0.0000 -1.4368 -0.5654  3.8614 0.2768 0.0763 ", "10  5  -1.1014 0.1997 -5.5164 0.0000 -1.4928 -0.7101  7.6415 0.1056 0.0858 ", "9   6  -0.9735 0.1877 -5.1875 0.0000 -1.3413 -0.6057 10.1854 0.0702 0.1046 ", "12  7  -0.9013 0.1907 -4.7250 0.0000 -1.2751 -0.5274 13.2116 0.0398 0.1205 ", "5   8  -0.7886 0.1970 -4.0039 0.0001 -1.1746 -0.4025 19.5749 0.0066 0.1780 ", "7   9  -0.8656 0.1963 -4.4107 0.0000 -1.2503 -0.4810 22.8208 0.0036 0.2023 ", "11 10  -0.7852 0.1801 -4.3588 0.0000 -1.1383 -0.4321 34.1203 0.0001 0.2005 ", "13 11  -0.7082 0.1784 -3.9701 0.0001 -1.0578 -0.3586 39.6122 0.0000 0.2281 ", "8  12  -0.6284 0.1766 -3.5580 0.0004 -0.9746 -0.2822 96.5626 0.0000 0.2628 ", "        I2      H2 ", "1   0.0000  1.0000 ", "2   0.0000  1.0000 ", "6  40.7090  1.6866 ", "3  33.9750  1.5146 ", "10 48.4120  1.9384 ", "9  60.0008  2.5000 ", "12 59.9982  2.4999 ", "5  72.3904  3.6219 ", "7  73.5065  3.7745 ", "11 81.4029  5.3772 ", "13 83.0110  5.8862 ", "8  90.4125 10.4302 ", ""]
+      },
+      "orderdec": {
+        "ok": true,
+        "k": 6,
+        "estimate": [
+          -1.58538865720143,
+          -1.06834825188046,
+          -0.724645953767638,
+          -0.641972882294462,
+          -0.558039841261253,
+          -0.501381817253728
+        ],
+        "se": [
+          0.441113501718258,
+          0.382002214725656,
+          0.33802445319885,
+          0.23178160987884,
+          0.175841910125726,
+          0.157538232269223
+        ],
+        "zval": [
+          -3.59406060124187,
+          -2.79670695796285,
+          -2.14376784552137,
+          -2.76973174286797,
+          -3.17353150259946,
+          -3.18260405764169
+        ],
+        "pval": [
+          0.00032556406147767,
+          0.0051626334772179,
+          0.0320514929413707,
+          0.00561024779409951,
+          0.00150596558013781,
+          0.00145957058195753
+        ],
+        "ci.lb": [
+          -2.44995523366356,
+          -1.81705883475728,
+          -1.38716170793123,
+          -1.0962564899357,
+          -0.902683652080404,
+          -0.81015107868951
+        ],
+        "ci.ub": [
+          -0.720822080739297,
+          -0.31963766900364,
+          -0.062130199604048,
+          -0.187689274653224,
+          -0.213396030442102,
+          -0.192612555817945
+        ],
+        "Q": [
+          0,
+          3.17061779400503,
+          11.2902264430582,
+          12.5091113166544,
+          20.5353091127649,
+          23.2224650303804
+        ],
+        "Qp": [
+          1,
+          0.0749740815701878,
+          0.00353474816887004,
+          0.00582790571451675,
+          0.000391424322005659,
+          0.000306058709015739
+        ],
+        "tau2": [
+          0,
+          0.218675351391634,
+          0.267767046903801,
+          0.150237170497216,
+          0.106352145136918,
+          0.100648796894264
+        ],
+        "I2": [
+          0,
+          68.4604053540988,
+          82.2855634465179,
+          76.0174809859925,
+          80.5213548136289,
+          78.4691246452139
+        ],
+        "H2": [
+          1,
+          3.17061779400503,
+          5.64511322152908,
+          4.16970377221813,
+          5.13382727819123,
+          4.64449300607608
+        ],
+        "slab": ["2", "6", "13", "9", "11", "5"],
+        "text": ["", "   k estimate     se    zval   pval   ci.lb   ci.ub       Q     Qp   tau2 ", "2  1  -1.5854 0.4411 -3.5941 0.0003 -2.4500 -0.7208  0.0000 1.0000 0.0000 ", "6  2  -1.0683 0.3820 -2.7967 0.0052 -1.8171 -0.3196  3.1706 0.0750 0.2187 ", "13 3  -0.7246 0.3380 -2.1438 0.0321 -1.3872 -0.0621 11.2902 0.0035 0.2678 ", "9  4  -0.6420 0.2318 -2.7697 0.0056 -1.0963 -0.1877 12.5091 0.0058 0.1502 ", "11 5  -0.5580 0.1758 -3.1735 0.0015 -0.9027 -0.2134 20.5353 0.0004 0.1064 ", "5  6  -0.5014 0.1575 -3.1826 0.0015 -0.8102 -0.1926 23.2225 0.0003 0.1006 ", "        I2     H2 ", "2   0.0000 1.0000 ", "6  68.4604 3.1706 ", "13 82.2856 5.6451 ", "9  76.0175 4.1697 ", "11 80.5214 5.1338 ", "5  78.4691 4.6445 ", ""]
+      },
+      "mh": {
+        "ok": true,
+        "k": 12,
+        "estimate": [
+          -0.889311333920205,
+          -1.35173915748599,
+          -1.35092384209196,
+          -0.669926711201968,
+          -0.762024687976541,
+          -0.780920924011271,
+          -0.305896682812117,
+          -0.312553978488327,
+          -0.352354414290691,
+          -0.350495738352353,
+          -0.347578067247102,
+          -0.339240918607825
+        ],
+        "se": [
+          0.570600354892951,
+          0.345500582670565,
+          0.304505577814897,
+          0.17549542860427,
+          0.0752307430659669,
+          0.0741662381866465,
+          0.0471330775413665,
+          0.0462308383355277,
+          0.045391037920413,
+          0.0420360315528053,
+          0.0419549110692256,
+          0.0414343147286065
+        ],
+        "zval": [
+          -1.55855376936638,
+          -3.91240775062563,
+          -4.43645023446222,
+          -3.81734565127965,
+          -10.1291660419777,
+          -10.5293317162185,
+          -6.49006385258092,
+          -6.76072486983508,
+          -7.76264281307021,
+          -8.33798352044872,
+          -8.28456212607858,
+          -8.18743886148094
+        ],
+        "pval": [
+          0.119102032291586,
+          9.13804495508966e-05,
+          9.14544655556489e-06,
+          0.000134895124173426,
+          4.10132360037007e-24,
+          6.32821409401986e-26,
+          8.58000023525974e-11,
+          1.37303042536844e-11,
+          8.31776254927663e-15,
+          7.55681022652081e-17,
+          1.1854442105249e-16,
+          2.66843707497e-16
+        ],
+        "ci.lb": [
+          -2.00766747907616,
+          -2.0289078561579,
+          -1.94774380770071,
+          -1.01389143071776,
+          -0.909474234916023,
+          -0.926284079725918,
+          -0.398275817273729,
+          -0.403164756601055,
+          -0.441319213835592,
+          -0.432884846248841,
+          -0.429808181917365,
+          -0.420450683199992
+        ],
+        "ci.ub": [
+          0.229044811235751,
+          -0.674570458814078,
+          -0.754103876483199,
+          -0.325961991686179,
+          -0.61457514103706,
+          -0.635557768296625,
+          -0.213517548350505,
+          -0.221943200375599,
+          -0.26338961474579,
+          -0.268106630455865,
+          -0.265347952576839,
+          -0.258031154015659
+        ],
+        "Q": [
+          0,
+          0.937348031426333,
+          0.937015102046873,
+          9.55826399119683,
+          10.2337071392803,
+          13.5018483075952,
+          78.8764809357465,
+          79.2736496696355,
+          93.8657733241017,
+          93.8785564174022,
+          95.0672313113884,
+          96.5629129266544
+        ],
+        "Qp": [
+          1,
+          0.33296079459281,
+          0.625935748691019,
+          0.0227195396670649,
+          0.0366696541657172,
+          0.0191034194755864,
+          6.09550645740947e-15,
+          1.93716102244085e-14,
+          7.61430702327318e-17,
+          2.70489145181778e-16,
+          5.26633172387394e-16,
+          8.53697600930918e-16
+        ],
+        "tau2": [
+          null
+        ],
+        "I2": [
+          0,
+          0,
+          0,
+          68.6135473684028,
+          60.913479880163,
+          62.9680330715362,
+          92.3931697651577,
+          91.1698275162406,
+          91.4771916144797,
+          90.4131461502409,
+          89.4811283950771,
+          88.6084629526916
+        ],
+        "H2": [
+          1,
+          0.937348031426333,
+          0.468507551023437,
+          3.18608799706561,
+          2.55842678482008,
+          2.70036966151904,
+          13.1460801559578,
+          11.3248070956622,
+          11.7332216655127,
+          10.4309507130447,
+          9.50672313113884,
+          8.77844662969586
+        ],
+        "slab": ["1", "2", "3", "5", "6", "7", "8", "9", "10", "11", "12", "13"],
+        "text": ["", "    k estimate     se     zval   pval   ci.lb   ci.ub       Q     Qp      I2 ", "1   1  -0.8893 0.5706  -1.5586 0.1191 -2.0077  0.2290  0.0000 1.0000  0.0000 ", "2   2  -1.3517 0.3455  -3.9124 0.0001 -2.0289 -0.6746  0.9373 0.3330  0.0000 ", "3   3  -1.3509 0.3045  -4.4365 0.0000 -1.9477 -0.7541  0.9370 0.6259  0.0000 ", "5   4  -0.6699 0.1755  -3.8173 0.0001 -1.0139 -0.3260  9.5583 0.0227 68.6135 ", "6   5  -0.7620 0.0752 -10.1292 0.0000 -0.9095 -0.6146 10.2337 0.0367 60.9135 ", "7   6  -0.7809 0.0742 -10.5293 0.0000 -0.9263 -0.6356 13.5018 0.0191 62.9680 ", "8   7  -0.3059 0.0471  -6.4901 0.0000 -0.3983 -0.2135 78.8765 0.0000 92.3932 ", "9   8  -0.3126 0.0462  -6.7607 0.0000 -0.4032 -0.2219 79.2736 0.0000 91.1698 ", "10  9  -0.3524 0.0454  -7.7626 0.0000 -0.4413 -0.2634 93.8658 0.0000 91.4772 ", "11 10  -0.3505 0.0420  -8.3380 0.0000 -0.4329 -0.2681 93.8786 0.0000 90.4131 ", "12 11  -0.3476 0.0420  -8.2846 0.0000 -0.4298 -0.2653 95.0672 0.0000 89.4811 ", "13 12  -0.3392 0.0414  -8.1874 0.0000 -0.4205 -0.2580 96.5629 0.0000 88.6085 ", "        H2 ", "1   1.0000 ", "2   0.9373 ", "3   0.4685 ", "5   3.1861 ", "6   2.5584 ", "7   2.7004 ", "8  13.1461 ", "9  11.3248 ", "10 11.7332 ", "11 10.4310 ", "12  9.5067 ", "13  8.7784 ", ""]
+      },
+      "mh_order": {
+        "ok": true,
+        "k": 12,
+        "estimate": [
+          -0.938694140870392,
+          -1.42150284010415,
+          -0.996795275085693,
+          -1.00608288586757,
+          -1.05424923483919,
+          -0.984640657122747,
+          -0.965225552829654,
+          -0.880472282020085,
+          -0.895652102539682,
+          -0.728557443299229,
+          -0.691442618237296,
+          -0.355470214477682
+        ],
+        "se": [
+          0.597599324174341,
+          0.359516246959719,
+          0.0957198957488763,
+          0.0946825262385044,
+          0.0893280551501456,
+          0.0834596151322716,
+          0.082685581728155,
+          0.0774764365009204,
+          0.0765742768537053,
+          0.0623687215039327,
+          0.0606625414820622,
+          0.0434293353053904
+        ],
+        "zval": [
+          -1.57077510448546,
+          -3.95393212998081,
+          -10.4136686243455,
+          -10.6258559613551,
+          -11.8019947156263,
+          -11.7978097018807,
+          -11.673444543246,
+          -11.3643879582617,
+          -11.6965140167216,
+          -11.6814554752944,
+          -11.3981808434741,
+          -8.18502544370191
+        ],
+        "pval": [
+          0.116234896743934,
+          7.68772248462954e-05,
+          2.1478166647323e-25,
+          2.25929918397379e-26,
+          3.81167424770937e-32,
+          4.00603119876114e-32,
+          1.74223330688068e-31,
+          6.2903799919953e-30,
+          1.3279748452016e-31,
+          1.58557043041191e-31,
+          4.26947149320876e-30,
+          2.722461250246e-16
+        ],
+        "ci.lb": [
+          -2.10996729343758,
+          -2.12614173600221,
+          -1.18440282335742,
+          -1.19165722726031,
+          -1.22932900574249,
+          -1.14821849694557,
+          -1.12728631505758,
+          -1.03232330721239,
+          -1.04573492731514,
+          -0.850797891208746,
+          -0.810339014752805,
+          -0.440590147548761
+        ],
+        "ci.ub": [
+          0.232579011696792,
+          -0.716863944206093,
+          -0.809187726813966,
+          -0.820508544474836,
+          -0.8791694639359,
+          -0.821062817299921,
+          -0.803164790601727,
+          -0.728621256827776,
+          -0.745569277764221,
+          -0.606316995389712,
+          -0.572546221721787,
+          -0.270350281406603
+        ],
+        "Q": [
+          0,
+          0.940388432753776,
+          2.31335469215065,
+          2.67206336785973,
+          4.61997641120455,
+          9.598686185702,
+          13.302933812553,
+          22.4177583477146,
+          24.932367311436,
+          41.0143340500869,
+          47.3436767428265,
+          107.138682803147
+        ],
+        "Qp": [
+          1,
+          0.332177966713342,
+          0.314529519338279,
+          0.444995727787079,
+          0.328557447050101,
+          0.087438430702576,
+          0.0384697651284708,
+          0.00215143903180918,
+          0.00159611210250979,
+          4.97198565650584e-06,
+          8.17608519906509e-07,
+          6.81908565548966e-18
+        ],
+        "tau2": [
+          null
+        ],
+        "I2": [
+          0,
+          0,
+          13.5454668155248,
+          0,
+          13.4194713570606,
+          47.9095377922877,
+          54.897167162192,
+          68.7747548553906,
+          67.9131953252969,
+          78.0564521930085,
+          78.8778551055074,
+          89.7329333232414
+        ],
+        "H2": [
+          1,
+          0.940388432753776,
+          1.15667734607533,
+          0.890687789286576,
+          1.15499410280114,
+          1.9197372371404,
+          2.21715563542549,
+          3.20253690681637,
+          3.1165459139295,
+          4.55714822778743,
+          4.73436767428265,
+          9.73988025483155
+        ],
+        "slab": ["1", "2", "6", "3", "10", "9", "12", "5", "7", "11", "13", "8"],
+        "text": ["", "    k estimate     se     zval   pval   ci.lb   ci.ub        Q     Qp      I2 ", "1   1  -0.9387 0.5976  -1.5708 0.1162 -2.1100  0.2326   0.0000 1.0000  0.0000 ", "2   2  -1.4215 0.3595  -3.9539 0.0001 -2.1261 -0.7169   0.9404 0.3322  0.0000 ", "6   3  -0.9968 0.0957 -10.4137 0.0000 -1.1844 -0.8092   2.3134 0.3145 13.5455 ", "3   4  -1.0061 0.0947 -10.6259 0.0000 -1.1917 -0.8205   2.6721 0.4450  0.0000 ", "10  5  -1.0542 0.0893 -11.8020 0.0000 -1.2293 -0.8792   4.6200 0.3286 13.4195 ", "9   6  -0.9846 0.0835 -11.7978 0.0000 -1.1482 -0.8211   9.5987 0.0874 47.9095 ", "12  7  -0.9652 0.0827 -11.6734 0.0000 -1.1273 -0.8032  13.3029 0.0385 54.8972 ", "5   8  -0.8805 0.0775 -11.3644 0.0000 -1.0323 -0.7286  22.4178 0.0022 68.7748 ", "7   9  -0.8957 0.0766 -11.6965 0.0000 -1.0457 -0.7456  24.9324 0.0016 67.9132 ", "11 10  -0.7286 0.0624 -11.6815 0.0000 -0.8508 -0.6063  41.0143 0.0000 78.0565 ", "13 11  -0.6914 0.0607 -11.3982 0.0000 -0.8103 -0.5725  47.3437 0.0000 78.8779 ", "8  12  -0.3555 0.0434  -8.1850 0.0000 -0.4406 -0.2704 107.1387 0.0000 89.7329 ", "       H2 ", "1  1.0000 ", "2  0.9404 ", "6  1.1567 ", "3  0.8907 ", "10 1.1550 ", "9  1.9197 ", "12 2.2172 ", "5  3.2025 ", "7  3.1165 ", "11 4.5571 ", "13 4.7344 ", "8  9.7399 ", ""]
+      },
+      "peto": {
+        "ok": true,
+        "k": 11,
+        "estimate": [
+          -0.216683828640964,
+          -0.0047610593875315,
+          -0.0804467739474403,
+          -0.0983606676102486,
+          -0.116855546461953,
+          -0.113846889275435,
+          -0.124070586100441,
+          -0.180812639977871,
+          -0.347873600070814,
+          -0.469875992525204,
+          -0.48299281123475
+        ],
+        "se": [
+          0.224943130236724,
+          0.0609326960185655,
+          0.0539571673165003,
+          0.0537350952962748,
+          0.0523617963915676,
+          0.0522191764682827,
+          0.0519789978911067,
+          0.0506288181492061,
+          0.0446054714182681,
+          0.0415536265107349,
+          0.041260411072395
+        ],
+        "zval": [
+          -0.96328271244795,
+          -0.0781363651803763,
+          -1.49093768165326,
+          -1.83047349349481,
+          -2.23169475676682,
+          -2.18017397008518,
+          -2.38693686169869,
+          -3.57133835210227,
+          -7.79889975399616,
+          -11.3077012039808,
+          -11.7059621724877
+        ],
+        "pval": [
+          0.335405666438703,
+          0.937719580376977,
+          0.135977857053888,
+          0.0671791668303048,
+          0.0256351440273952,
+          0.0292445683218019,
+          0.0169894087768625,
+          0.000355161722413924,
+          6.24492468547763e-15,
+          1.20197445835186e-29,
+          1.18803885327306e-31
+        ],
+        "ci.lb": [
+          -0.657564262474645,
+          -0.124186949064847,
+          -0.186200878595583,
+          -0.203679519096775,
+          -0.219482781555245,
+          -0.21619459445561,
+          -0.225947549919494,
+          -0.280043300130143,
+          -0.43529871756405,
+          -0.551319603913273,
+          -0.563861730923962
+        ],
+        "ci.ub": [
+          0.224196605192717,
+          0.114664830289784,
+          0.025307330700702,
+          0.00695818387627768,
+          -0.0142283113686615,
+          -0.0114991840952591,
+          -0.0221936222813883,
+          -0.0815819798255993,
+          -0.260448482577577,
+          -0.388432381137135,
+          -0.402123891545538
+        ],
+        "Q": [
+          0,
+          0.957869466041417,
+          8.10561344187347,
+          21.5240413984939,
+          23.8717016528863,
+          24.4785952226527,
+          28.6551823653145,
+          51.8952866264265,
+          100.54930733966,
+          157.156692191215,
+          164.24212265304
+        ],
+        "Qp": [
+          1,
+          0.32772424863618,
+          0.0173735434556347,
+          8.19302646042823e-05,
+          8.47463198796874e-05,
+          0.000175634226313725,
+          7.0691741543625e-05,
+          6.1226711008593e-09,
+          3.29650702738247e-18,
+          2.89267437039601e-29,
+          4.30816578786646e-30
+        ],
+        "tau2": [
+          null
+        ],
+        "I2": [
+          0,
+          0,
+          75.325741668508,
+          86.0620970548314,
+          83.2437584125203,
+          79.5739912583997,
+          79.0613791128314,
+          86.5112990888937,
+          92.0437045150638,
+          94.2732314643976,
+          93.9114279342791
+        ],
+        "H2": [
+          1,
+          0.957869466041417,
+          4.05280672093673,
+          7.17468046616464,
+          5.96792541322157,
+          4.89571904453055,
+          4.77586372755242,
+          7.41361237520379,
+          12.5686634174575,
+          17.4618546879128,
+          16.424212265304
+        ],
+        "slab": ["5", "8", "11", "7", "9", "12", "3", "10", "6", "4", "2"],
+        "text": ["", "    k estimate     se     zval   pval   ci.lb   ci.ub        Q     Qp      I2 ", "5   1  -0.2167 0.2249  -0.9633 0.3354 -0.6576  0.2242   0.0000 1.0000  0.0000 ", "8   2  -0.0048 0.0609  -0.0781 0.9377 -0.1242  0.1147   0.9579 0.3277  0.0000 ", "11  3  -0.0804 0.0540  -1.4909 0.1360 -0.1862  0.0253   8.1056 0.0174 75.3257 ", "7   4  -0.0984 0.0537  -1.8305 0.0672 -0.2037  0.0070  21.5240 0.0001 86.0621 ", "9   5  -0.1169 0.0524  -2.2317 0.0256 -0.2195 -0.0142  23.8717 0.0001 83.2438 ", "12  6  -0.1138 0.0522  -2.1802 0.0292 -0.2162 -0.0115  24.4786 0.0002 79.5740 ", "3   7  -0.1241 0.0520  -2.3869 0.0170 -0.2259 -0.0222  28.6552 0.0001 79.0614 ", "10  8  -0.1808 0.0506  -3.5713 0.0004 -0.2800 -0.0816  51.8953 0.0000 86.5113 ", "6   9  -0.3479 0.0446  -7.7989 0.0000 -0.4353 -0.2604 100.5493 0.0000 92.0437 ", "4  10  -0.4699 0.0416 -11.3077 0.0000 -0.5513 -0.3884 157.1567 0.0000 94.2732 ", "2  11  -0.4830 0.0413 -11.7060 0.0000 -0.5639 -0.4021 164.2421 0.0000 93.9114 ", "        H2 ", "5   1.0000 ", "8   0.9579 ", "11  4.0528 ", "7   7.1747 ", "9   5.9679 ", "12  4.8957 ", "3   4.7759 ", "10  7.4136 ", "6  12.5687 ", "4  17.4619 ", "2  16.4242 ", ""]
+      },
+      "badlen": {
+        "ok": false,
+        "msg": "Length of the 'order' argument (12) does not correspond to the size of the original dataset (13)."
+      }
+    },
+    "digits": {
+      "cumul": ["", "    k estimate    se    zval  pval  ci.lb  ci.ub       Q    Qp  tau2     I2 ", "1   1   -0.889 0.571  -1.559 0.119 -2.008  0.229   0.000 1.000 0.000  0.000 ", "2   2   -1.325 0.349  -3.797 0.000 -2.009 -0.641   0.931 0.334 0.000  0.000 ", "3   3   -1.330 0.307  -4.335 0.000 -1.932 -0.729   0.932 0.627 0.000  0.000 ", "4   4   -1.422 0.128 -11.069 0.000 -1.674 -1.170   1.041 0.791 0.000  0.000 ", "5   5   -1.059 0.301  -3.516 0.000 -1.649 -0.469  22.467 0.000 0.298 76.513 ", "6   6   -0.988 0.237  -4.173 0.000 -1.452 -0.524  28.513 0.000 0.224 84.155 ", "7   7   -1.058 0.222  -4.760 0.000 -1.493 -0.622  30.747 0.000 0.221 82.204 ", "8   8   -0.899 0.244  -3.686 0.000 -1.377 -0.421 135.579 0.000 0.360 93.909 ", "9   9   -0.838 0.217  -3.864 0.000 -1.263 -0.413 135.602 0.000 0.318 92.778 ", "10 10   -0.894 0.203  -4.404 0.000 -1.292 -0.496 147.313 0.000 0.311 92.178 ", "11 11   -0.829 0.188  -4.418 0.000 -1.196 -0.461 148.310 0.000 0.296 92.791 ", "12 12   -0.778 0.186  -4.191 0.000 -1.141 -0.414 149.788 0.000 0.304 92.344 ", "13 13   -0.715 0.180  -3.974 0.000 -1.067 -0.362 152.233 0.000 0.313 92.221 ", "       H2 ", "1   1.000 ", "2   1.000 ", "3   1.000 ", "4   1.000 ", "5   4.258 ", "6   6.311 ", "7   5.619 ", "8  16.417 ", "9  13.847 ", "10 12.784 ", "11 13.871 ", "12 13.062 ", "13 12.856 ", ""],
+      "leave1out": ["", "    estimate    se   zval  pval  ci.lb  ci.ub       Q    Qp  tau2     I2     H2 ", "-1    -0.707 0.190 -3.722 0.000 -1.079 -0.335 151.583 0.000 0.336 93.226 14.762 ", "-2    -0.654 0.181 -3.620 0.000 -1.008 -0.300 145.318 0.000 0.293 92.254 12.910 ", "-3    -0.686 0.186 -3.692 0.000 -1.050 -0.322 150.197 0.000 0.321 92.935 14.155 ", "-4    -0.628 0.177 -3.558 0.000 -0.975 -0.282  96.563 0.000 0.263 90.412 10.430 ", "-5    -0.764 0.192 -3.984 0.000 -1.140 -0.388 151.320 0.000 0.328 92.763 13.819 ", "-6    -0.711 0.200 -3.550 0.000 -1.103 -0.318 128.187 0.000 0.360 90.912 11.003 ", "-7    -0.655 0.180 -3.631 0.000 -1.009 -0.302 145.830 0.000 0.293 92.278 12.950 ", "-8    -0.795 0.180 -4.418 0.000 -1.147 -0.442  67.986 0.000 0.273 87.031  7.711 ", "-9    -0.741 0.197 -3.769 0.000 -1.127 -0.356 152.205 0.000 0.349 93.213 14.735 ", "-10   -0.653 0.184 -3.544 0.000 -1.014 -0.292 139.827 0.000 0.299 92.232 12.874 ", "-11   -0.758 0.196 -3.871 0.000 -1.142 -0.374 151.466 0.000 0.340 91.811 12.211 ", "-12   -0.760 0.182 -4.173 0.000 -1.117 -0.403 150.787 0.000 0.308 92.678 13.658 ", "-13   -0.778 0.186 -4.191 0.000 -1.141 -0.414 149.788 0.000 0.304 92.344 13.062 ", ""],
+      "confint": ["", "       estimate  ci.lb  ci.ub ", "tau^2     0.313  0.120  1.111 ", "tau       0.560  0.346  1.054 ", "I^2(%)   92.221 81.918 97.678 ", "H^2      12.856  5.530 43.068 ", ""],
+      "regtest": ["", "Regression Test for Funnel Plot Asymmetry", "", "Model:     mixed-effects meta-regression model", "Predictor: standard error", "", "Test for Funnel Plot Asymmetry: z = -0.803, p = 0.422", "Limit Estimate (as sei -> 0):   b = -0.510 (CI: -1.118, 0.097)", ""],
+      "ranktest": ["", "Rank Correlation Test for Funnel Plot Asymmetry", "", "Kendall's tau = 0.026, p = 0.952", ""],
+      "blup": ["", "     pred    se  pi.lb  pi.ub ", "1  -0.800 0.410 -1.604  0.003 ", "2  -1.252 0.353 -1.944 -0.559 ", "3  -0.987 0.435 -1.839 -0.135 ", "4  -1.398 0.138 -1.668 -1.128 ", "5  -0.287 0.211 -0.702  0.127 ", "6  -0.785 0.082 -0.946 -0.623 ", "7  -1.244 0.369 -1.966 -0.522 ", "8   0.003 0.063 -0.120  0.126 ", "9  -0.507 0.220 -0.939 -0.075 ", "10 -1.247 0.246 -1.729 -0.766 ", "11 -0.354 0.109 -0.568 -0.139 ", "12 -0.285 0.458 -1.183  0.614 ", "13 -0.147 0.243 -0.624  0.330 ", ""],
+      "selmodel": ["", "Random-Effects Model (k = 13; tau^2 estimator: ML)", "", "tau^2 (estimated amount of total heterogeneity): 0.279 (SE = 0.238)", "tau (square root of estimated tau^2 value):      0.528", "", "Test for Heterogeneity:", "LRT(df = 1) = 115.084, p-val < .001", "", "Model Results:", "", "estimate     se    zval   pval   ci.lb  ci.ub    ", "  -0.714  0.402  -1.774  0.076  -1.502  0.075  . ", "", "Test for Selection Model Parameters:", "LRT(df = 1) = 0.000, p-val = 1.000", "", "Selection Model Results:", "", "estimate     se   zval   pval  ci.lb   ci.ub    ", "   0.042  6.133  0.007  0.995  0.000  12.063    ", "", "---", "Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1", ""],
+      "predsel": ["", "   pred    se  ci.lb ci.ub  pi.lb pi.ub ", " -0.714 0.402 -1.502 0.075 -2.015 0.587 ", ""],
+      "mh2": ["", "Equal-Effects Model (k = 13)", "", "I^2 (total heterogeneity / total variability):  92.13%", "H^2 (total variability / sampling variability): 12.71", "", "Test for Heterogeneity: ", "Q(df = 12) = 152.57, p-val < .01", "", "Model Results (log scale):", "", "estimate    se    zval  pval  ci.lb  ci.ub ", "   -0.45  0.04  -11.53  <.01  -0.53  -0.38 ", "", "Model Results (RR scale):", "", "estimate  ci.lb  ci.ub ", "    0.64   0.59   0.69 ", ""],
+      "peto1": ["", "Equal-Effects Model (k = 13)", "", "I^2 (total heterogeneity / total variability):  92.85%", "H^2 (total variability / sampling variability): 13.98", "", "Test for Heterogeneity: ", "Q(df = 12) = 167.7, p-val < .01", "", "Model Results (log scale):", "", "estimate   se   zval  pval  ci.lb  ci.ub ", "    -0.5  0.0  -11.7  <.01   -0.6   -0.4 ", "", "Model Results (OR scale):", "", "estimate  ci.lb  ci.ub ", "     0.6    0.6    0.7 ", ""],
+      "cumul_mh2": ["", "    k estimate   se   zval pval ci.lb ci.ub      Q   Qp    I2    H2 ", "1   1    -0.89 0.57  -1.56 0.12 -2.01  0.23   0.00 1.00  0.00  1.00 ", "2   2    -1.35 0.35  -3.91 0.00 -2.03 -0.67   0.94 0.33  0.00  0.94 ", "3   3    -1.35 0.30  -4.44 0.00 -1.95 -0.75   0.94 0.63  0.00  0.47 ", "4   4    -1.43 0.13 -11.12 0.00 -1.68 -1.17   1.04 0.79  0.00  0.35 ", "5   5    -1.17 0.11 -10.75 0.00 -1.38 -0.95  22.59 0.00 82.29  5.65 ", "6   6    -0.95 0.07 -14.35 0.00 -1.08 -0.82  28.91 0.00 82.71  5.78 ", "7   7    -0.96 0.07 -14.65 0.00 -1.09 -0.83  31.09 0.00 80.70  5.18 ", "8   8    -0.46 0.04 -10.32 0.00 -0.54 -0.37 135.82 0.00 94.85 19.40 ", "9   9    -0.46 0.04 -10.51 0.00 -0.54 -0.37 135.84 0.00 94.11 16.98 ", "10 10    -0.49 0.04 -11.36 0.00 -0.57 -0.40 147.66 0.00 93.91 16.41 ", "11 11    -0.47 0.04 -11.71 0.00 -0.54 -0.39 148.65 0.00 93.27 14.87 ", "12 12    -0.46 0.04 -11.65 0.00 -0.54 -0.39 150.12 0.00 92.67 13.65 ", "13 13    -0.45 0.04 -11.53 0.00 -0.53 -0.38 152.57 0.00 92.13 12.71 ", ""],
+      "l1o_arg5": ["", "    estimate      se     zval    pval    ci.lb    ci.ub         Q      Qp ", "-1  -0.70708 0.18996 -3.72226 0.00020 -1.07940 -0.33477 151.58257 0.00000 ", "-2  -0.65403 0.18070 -3.61952 0.00030 -1.00819 -0.29987 145.31761 0.00000 ", "-3  -0.68555 0.18571 -3.69161 0.00022 -1.04953 -0.32158 150.19704 0.00000 ", "-4  -0.62841 0.17662 -3.55800 0.00037 -0.97458 -0.28224  96.56259 0.00000 ", "-5  -0.76417 0.19179 -3.98446 0.00007 -1.14007 -0.38827 151.32001 0.00000 ", "-6  -0.71088 0.20025 -3.54987 0.00039 -1.10337 -0.31839 128.18666 0.00000 ", "-7  -0.65525 0.18047 -3.63072 0.00028 -1.00897 -0.30153 145.82964 0.00000 ", "-8  -0.79477 0.17988 -4.41838 0.00001 -1.14732 -0.44221  67.98581 0.00000 ", "-9  -0.74120 0.19667 -3.76864 0.00016 -1.12667 -0.35572 152.20506 0.00000 ", "-10 -0.65303 0.18427 -3.54394 0.00039 -1.01419 -0.29188 139.82707 0.00000 ", "-11 -0.75786 0.19579 -3.87083 0.00011 -1.14159 -0.37412 151.46550 0.00000 ", "-12 -0.75981 0.18209 -4.17271 0.00003 -1.11670 -0.40292 150.78683 0.00000 ", "-13 -0.77754 0.18554 -4.19076 0.00003 -1.14118 -0.41389 149.78842 0.00000 ", "       tau2       I2       H2 ", "-1  0.33616 93.22593 14.76218 ", "-2  0.29258 92.25396 12.90981 ", "-3  0.32074 92.93541 14.15511 ", "-4  0.26276 90.41247 10.43022 ", "-5  0.32780 92.76344 13.81871 ", "-6  0.35955 90.91181 11.00329 ", "-7  0.29303 92.27772 12.94954 ", "-8  0.27318 87.03137  7.71091 ", "-9  0.34945 93.21326 14.73462 ", "-10 0.29872 92.23223 12.87371 ", "-11 0.34049 91.81095 12.21143 ", "-12 0.30816 92.67821 13.65785 ", "-13 0.30373 92.34440 13.06233 ", ""],
+      "cumul_arg2": ["", "    k estimate   se   zval pval ci.lb ci.ub      Q   Qp tau2    I2    H2 ", "1   1    -0.89 0.57  -1.56 0.12 -2.01  0.23   0.00 1.00 0.00  0.00  1.00 ", "2   2    -1.33 0.35  -3.80 0.00 -2.01 -0.64   0.93 0.33 0.00  0.00  1.00 ", "3   3    -1.33 0.31  -4.33 0.00 -1.93 -0.73   0.93 0.63 0.00  0.00  1.00 ", "4   4    -1.42 0.13 -11.07 0.00 -1.67 -1.17   1.04 0.79 0.00  0.00  1.00 ", "5   5    -1.06 0.30  -3.52 0.00 -1.65 -0.47  22.47 0.00 0.30 76.51  4.26 ", "6   6    -0.99 0.24  -4.17 0.00 -1.45 -0.52  28.51 0.00 0.22 84.16  6.31 ", "7   7    -1.06 0.22  -4.76 0.00 -1.49 -0.62  30.75 0.00 0.22 82.20  5.62 ", "8   8    -0.90 0.24  -3.69 0.00 -1.38 -0.42 135.58 0.00 0.36 93.91 16.42 ", "9   9    -0.84 0.22  -3.86 0.00 -1.26 -0.41 135.60 0.00 0.32 92.78 13.85 ", "10 10    -0.89 0.20  -4.40 0.00 -1.29 -0.50 147.31 0.00 0.31 92.18 12.78 ", "11 11    -0.83 0.19  -4.42 0.00 -1.20 -0.46 148.31 0.00 0.30 92.79 13.87 ", "12 12    -0.78 0.19  -4.19 0.00 -1.14 -0.41 149.79 0.00 0.30 92.34 13.06 ", "13 13    -0.71 0.18  -3.97 0.00 -1.07 -0.36 152.23 0.00 0.31 92.22 12.86 ", ""],
+      "l1o_transf": ["", "    estimate    zval   pval  ci.lb  ci.ub        Q     Qp   tau2      I2 ", "-1    0.4931 -3.7223 0.0002 0.3398 0.7155 151.5826 0.0000 0.3362 93.2259 ", "-2    0.5199 -3.6195 0.0003 0.3649 0.7409 145.3176 0.0000 0.2926 92.2540 ", "-3    0.5038 -3.6916 0.0002 0.3501 0.7250 150.1970 0.0000 0.3207 92.9354 ", "-4    0.5334 -3.5580 0.0004 0.3774 0.7541  96.5626 0.0000 0.2628 90.4125 ", "-5    0.4657 -3.9845 0.0001 0.3198 0.6782 151.3200 0.0000 0.3278 92.7634 ", "-6    0.4912 -3.5499 0.0004 0.3318 0.7273 128.1867 0.0000 0.3596 90.9118 ", "-7    0.5193 -3.6307 0.0003 0.3646 0.7397 145.8296 0.0000 0.2930 92.2777 ", "-8    0.4517 -4.4184 0.0000 0.3175 0.6426  67.9858 0.0000 0.2732 87.0314 ", "-9    0.4765 -3.7686 0.0002 0.3241 0.7007 152.2051 0.0000 0.3495 93.2133 ", "-10   0.5205 -3.5439 0.0004 0.3627 0.7469 139.8271 0.0000 0.2987 92.2322 ", "-11   0.4687 -3.8708 0.0001 0.3193 0.6879 151.4655 0.0000 0.3405 91.8110 ", "-12   0.4678 -4.1727 0.0000 0.3274 0.6684 150.7868 0.0000 0.3082 92.6782 ", "-13   0.4595 -4.1908 0.0000 0.3194 0.6611 149.7884 0.0000 0.3037 92.3444 ", "         H2 ", "-1  14.7622 ", "-2  12.9098 ", "-3  14.1551 ", "-4  10.4302 ", "-5  13.8187 ", "-6  11.0033 ", "-7  12.9495 ", "-8   7.7109 ", "-9  14.7346 ", "-10 12.8737 ", "-11 12.2114 ", "-12 13.6579 ", "-13 13.0623 ", ""],
+      "l1o_transf_names": ["estimate", "se", "zval", "pval", "ci.lb", "ci.ub", "Q", "Qp", "tau2", "I2", "H2", "slab", "digits", "transf"],
+      "l1o_names": ["estimate", "se", "zval", "pval", "ci.lb", "ci.ub", "Q", "Qp", "tau2", "I2", "H2", "slab", "digits", "transf"]
+    },
+    "robust": {
+      "coef": [
+        -3.54550507892356,
+        -0.0280112752129696,
+        0.00190755659626466
+      ],
+      "coefnames": ["intrcpt", "ablat", "year"],
+      "vcov": [
+        676.61564418045,
+        -0.163109989328851,
+        -0.34172253118191,
+        -0.163109989328851,
+        7.40416688838281e-05,
+        8.19481127466901e-05,
+        -0.34172253118191,
+        8.19481127466901e-05,
+        0.000172593542799189
+      ],
+      "se": [
+        26.011836616826,
+        0.00860474688086919,
+        0.0131374861674214
+      ],
+      "predict": {
+        "pred": [
+          -1.06208093877067,
+          -1.36829740951707,
+          -0.983167709189553,
+          -1.23085199918275,
+          -0.146042492261995,
+          -1.05254315578935,
+          -0.314110143539812,
+          -0.132689596088143,
+          -0.547738128224893,
+          -0.981260152593289,
+          -0.284191311730579,
+          -0.713898222906445,
+          -0.700545326732593
+        ],
+        "se": [
+          0.208827247958118,
+          0.214371215111629,
+          0.141363530051082,
+          0.342900100073832,
+          0.117698814551846,
+          0.169934486133285,
+          0.104654941674901,
+          0.14313648632135,
+          0.0975794312941097,
+          0.141991225260664,
+          0.108616867709336,
+          0.12493116491612,
+          0.188475653359072
+        ],
+        "ci.lb": [
+          -1.64187832919591,
+          -1.96348732040906,
+          -1.37565579025336,
+          -2.18289530360458,
+          -0.472826789812052,
+          -1.52435692801841,
+          -0.604678844087852,
+          -0.530100192910266,
+          -0.818662062609408,
+          -1.3754909949493,
+          -0.585760082424082,
+          -1.06076274422447,
+          -1.22383763195035
+        ],
+        "ci.ub": [
+          -0.482283548345427,
+          -0.773107498625082,
+          -0.590679628125746,
+          -0.278808694760924,
+          0.180741805288062,
+          -0.580729383560284,
+          -0.0235414429917731,
+          0.264721000733981,
+          -0.276814193840377,
+          -0.587029310237282,
+          0.0173774589629246,
+          -0.367033701588425,
+          -0.17725302151484
+        ],
+        "pi.lb": [
+          -2.15303723755076,
+          -2.46751152056716,
+          -1.98719336906144,
+          -2.55765533253644,
+          -1.12625094408707,
+          -2.09015043581828,
+          -1.28284684752197,
+          -1.13864974160612,
+          -1.51076482054781,
+          -1.98596836345292,
+          -1.25628408269517,
+          -1.70098263067166,
+          -1.76255072625001
+        ],
+        "pi.ub": [
+          0.028875360009422,
+          -0.269083298466976,
+          0.0208579506823363,
+          0.0959513341709406,
+          0.834165959563084,
+          -0.0149358757604072,
+          0.654626560442343,
+          0.873270549429835,
+          0.415288564098025,
+          0.0234480582663422,
+          0.687901459234016,
+          0.273186184858774,
+          0.361460072784822
+        ],
+        "text": ["", "      pred     se   ci.lb   ci.ub   pi.lb   pi.ub ", "1  -1.0621 0.2088 -1.6419 -0.4823 -2.1530  0.0289 ", "2  -1.3683 0.2144 -1.9635 -0.7731 -2.4675 -0.2691 ", "3  -0.9832 0.1414 -1.3757 -0.5907 -1.9872  0.0209 ", "4  -1.2309 0.3429 -2.1829 -0.2788 -2.5577  0.0960 ", "5  -0.1460 0.1177 -0.4728  0.1807 -1.1263  0.8342 ", "6  -1.0525 0.1699 -1.5244 -0.5807 -2.0902 -0.0149 ", "7  -0.3141 0.1047 -0.6047 -0.0235 -1.2828  0.6546 ", "8  -0.1327 0.1431 -0.5301  0.2647 -1.1386  0.8733 ", "9  -0.5477 0.0976 -0.8187 -0.2768 -1.5108  0.4153 ", "10 -0.9813 0.1420 -1.3755 -0.5870 -1.9860  0.0234 ", "11 -0.2842 0.1086 -0.5858  0.0174 -1.2563  0.6879 ", "12 -0.7139 0.1249 -1.0608 -0.3670 -1.7010  0.2732 ", "13 -0.7005 0.1885 -1.2238 -0.1773 -1.7626  0.3615 ", ""]
+      },
+      "predict_new": {
+        "pred": [
+          -0.627956840671272
+        ],
+        "se": [
+          0.116002767289927
+        ],
+        "ci.lb": [
+          -0.950032156102788
+        ],
+        "ci.ub": [
+          -0.305881525239755
+        ],
+        "pi.lb": [
+          -1.60660547052488
+        ],
+        "pi.ub": [
+          0.350691789182337
+        ],
+        "text": ["", "    pred     se   ci.lb   ci.ub   pi.lb  pi.ub ", " -0.6280 0.1160 -0.9500 -0.3059 -1.6066 0.3507 ", ""]
+      },
+      "predict_mat": {
+        "pred": [
+          -0.385995220466869,
+          -0.888994026838321
+        ],
+        "se": [
+          0.286162460076592,
+          0.283539191307434
+        ],
+        "ci.lb": [
+          -1.18050958203788,
+          -1.67622502667559
+        ],
+        "ci.ub": [
+          0.408519141104144,
+          -0.101763027001055
+        ],
+        "pi.lb": [
+          -1.60471327754432,
+          -2.10297643157441
+        ],
+        "pi.ub": [
+          0.832722836610578,
+          0.324988377897767
+        ],
+        "text": ["", "     pred     se   ci.lb   ci.ub   pi.lb  pi.ub ", "1 -0.3860 0.2862 -1.1805  0.4085 -1.6047 0.8327 ", "2 -0.8890 0.2835 -1.6762 -0.1018 -2.1030 0.3250 ", ""]
+      },
+      "anova": {
+        "QM": [
+          11.9111373974701
+        ],
+        "QMdf": [
+          2,
+          4
+        ],
+        "QMp": [
+          0.0206697255985463
+        ],
+        "text": ["", "Test of Moderators (coefficients 2:3):", "F(df1 = 2, df2 = 4) = 11.9111, p-val = 0.0207", ""]
+      },
+      "anova_btt": {
+        "QM": [
+          10.5971617183267
+        ],
+        "QMdf": [
+          1,
+          4
+        ],
+        "QMp": [
+          0.0312181864898323
+        ],
+        "text": ["", "Test of Moderators (coefficient 2):", "F(df1 = 1, df2 = 4) = 10.5972, p-val = 0.0312", ""]
+      },
+      "anova_X": {
+        "QM": [
+          29.3037292059608
+        ],
+        "QMdf": [
+          1,
+          4
+        ],
+        "QMp": [
+          0.00564209769156215
+        ],
+        "text": ["", "Hypothesis:                                      ", "1: intrcpt + 30*ablat + 1970*year = 0 ", "", "Results:", "   estimate     se    tval df   pval    ", "1:  -0.6280 0.1160 -5.4133  4 0.0056 ** ", "", "Test of Hypothesis:", "F(df1 = 1, df2 = 4) = 29.3037, p-val = 0.0056", ""]
+      },
+      "coef0": [
+        -0.714532348365101
+      ],
+      "vcov0": [
+        0.0268021917328833
+      ],
+      "predict0": {
+        "pred": [
+          -0.714532348365101
+        ],
+        "se": [
+          0.163713749370306
+        ],
+        "ci.lb": [
+          -1.11512546189468
+        ],
+        "ci.ub": [
+          -0.313939234835522
+        ],
+        "pi.lb": [
+          -2.14141038036828
+        ],
+        "pi.ub": [
+          0.712345683638079
+        ],
+        "text": ["", "    pred     se   ci.lb   ci.ub   pi.lb  pi.ub ", " -0.7145 0.1637 -1.1151 -0.3139 -2.1414 0.7123 ", ""]
+      },
+      "predict0_exp": {
+        "pred": [
+          0.489420936788213
+        ],
+        "se": [
+          null
+        ],
+        "ci.lb": [
+          0.327874140608101
+        ],
+        "ci.ub": [
+          0.730563419617039
+        ],
+        "pi.lb": [
+          0.11748902190386
+        ],
+        "pi.ub": [
+          2.03876795878562
+        ],
+        "text": ["", "   pred  ci.lb  ci.ub  pi.lb  pi.ub ", " 0.4894 0.3279 0.7306 0.1175 2.0388 ", ""]
+      }
+    },
+    "named": {
+      "both": {
+        "ok": true,
+        "pred": [
+          -0.627956840671272
+        ],
+        "se": [
+          0.122763224634214
+        ],
+        "ci.lb": [
+          -0.868568339580331
+        ],
+        "ci.ub": [
+          -0.387345341762212
+        ],
+        "pi.lb": [
+          -1.32328334111877
+        ],
+        "pi.ub": [
+          0.067369659776232
+        ],
+        "text": ["", "    pred     se   ci.lb   ci.ub   pi.lb  pi.ub ", " -0.6280 0.1228 -0.8686 -0.3873 -1.3233 0.0674 ", ""]
+      },
+      "swapped": {
+        "ok": true,
+        "pred": [
+          -0.627956840671272
+        ],
+        "se": [
+          0.122763224634214
+        ],
+        "ci.lb": [
+          -0.868568339580331
+        ],
+        "ci.ub": [
+          -0.387345341762212
+        ],
+        "pi.lb": [
+          -1.32328334111877
+        ],
+        "pi.ub": [
+          0.067369659776232
+        ],
+        "text": ["", "    pred     se   ci.lb   ci.ub   pi.lb  pi.ub ", " -0.6280 0.1228 -0.8686 -0.3873 -1.3233 0.0674 ", ""]
+      },
+      "partial": {
+        "ok": true,
+        "pred": [
+          -0.627956840671272
+        ],
+        "se": [
+          0.122763224634214
+        ],
+        "ci.lb": [
+          -0.868568339580331
+        ],
+        "ci.ub": [
+          -0.387345341762212
+        ],
+        "pi.lb": [
+          -1.32328334111877
+        ],
+        "pi.ub": [
+          0.067369659776232
+        ],
+        "text": ["", "    pred     se   ci.lb   ci.ub   pi.lb  pi.ub ", " -0.6280 0.1228 -0.8686 -0.3873 -1.3233 0.0674 ", ""]
+      },
+      "matrix": {
+        "ok": true,
+        "pred": [
+          -0.385995220466869,
+          -0.888994026838321
+        ],
+        "se": [
+          0.37331617876416,
+          0.26206012820653
+        ],
+        "ci.lb": [
+          -1.11768148569074,
+          -1.40262243990707
+        ],
+        "ci.ub": [
+          0.345691044757001,
+          -0.375365613769573
+        ],
+        "pi.lb": [
+          -1.36627571070146,
+          -1.71929469257865
+        ],
+        "pi.ub": [
+          0.594285269767719,
+          -0.0586933610979953
+        ],
+        "text": ["", "     pred     se   ci.lb   ci.ub   pi.lb   pi.ub ", "1 -0.3860 0.3733 -1.1177  0.3457 -1.3663  0.5943 ", "2 -0.8890 0.2621 -1.4026 -0.3754 -1.7193 -0.0587 ", ""]
+      },
+      "unknown": {
+        "ok": false,
+        "msg": "Could not find variable 'latitude' in the model."
+      },
+      "missing1": {
+        "ok": false,
+        "msg": "Argument 'newmods' does not specify values for this variable: ablat"
+      },
+      "twice": {
+        "ok": false,
+        "msg": "Found multiple matches for the same variable name (yea)."
+      },
+      "unnamed": {
+        "ok": true,
+        "pred": [
+          -0.627956840671272
+        ],
+        "se": [
+          0.122763224634214
+        ],
+        "ci.lb": [
+          -0.868568339580331
+        ],
+        "ci.ub": [
+          -0.387345341762212
+        ],
+        "pi.lb": [
+          -1.32328334111877
+        ],
+        "pi.ub": [
+          0.067369659776232
+        ],
+        "text": ["", "    pred     se   ci.lb   ci.ub   pi.lb  pi.ub ", " -0.6280 0.1228 -0.8686 -0.3873 -1.3233 0.0674 ", ""]
+      },
+      "ambig": {
+        "ok": false,
+        "msg": "Could not match up variable 't' uniquely to a variable in the model."
+      },
+      "sub4": {
+        "ok": true,
+        "pred": [
+          -0.723278163882855
+        ],
+        "se": [
+          0.186255598989542
+        ],
+        "ci.lb": [
+          -1.08833242982129
+        ],
+        "ci.ub": [
+          -0.358223897944417
+        ],
+        "pi.lb": [
+          -1.5487908969798
+        ],
+        "pi.ub": [
+          0.102234569214092
+        ],
+        "text": ["", "    pred     se   ci.lb   ci.ub   pi.lb  pi.ub ", " -0.7233 0.1863 -1.0883 -0.3582 -1.5488 0.1022 ", ""]
+      },
+      "sub3": {
+        "ok": true,
+        "pred": [
+          -0.716116282119411
+        ],
+        "se": [
+          0.175999982776955
+        ],
+        "ci.lb": [
+          -1.06106990964191
+        ],
+        "ci.ub": [
+          -0.371162654596909
+        ],
+        "pi.lb": [
+          -1.51608350392716
+        ],
+        "pi.ub": [
+          0.0838509396883353
+        ],
+        "text": ["", "    pred     se   ci.lb   ci.ub   pi.lb  pi.ub ", " -0.7161 0.1760 -1.0611 -0.3712 -1.5161 0.0839 ", ""]
+      }
+    },
+    "mfopt": {
+      "names": ["check", "silent", "space", "theme"],
+      "check": true,
+      "silent": false,
+      "space": true,
+      "theme": "default",
+      "digits": true
+    },
+    "poly": {
+      "named": {
+        "ok": true,
+        "beta": [
+          -0.388932339113551,
+          0.0218063447981727,
+          -0.000796297572551288
+        ],
+        "se": [
+          0.628482476067731,
+          0.046411012979639,
+          0.000717393796469126
+        ],
+        "tau2": [
+          0.080638727308761
+        ],
+        "names": ["intrcpt", "poly(ablat, degree = 2, raw = TRUE)1", "poly(ablat, degree = 2, raw = TRUE)2"]
+      },
+      "positional": {
+        "ok": true,
+        "beta": [
+          -0.388932339113551,
+          0.0218063447981727,
+          -0.000796297572551288
+        ],
+        "se": [
+          0.628482476067731,
+          0.046411012979639,
+          0.000717393796469126
+        ],
+        "tau2": [
+          0.080638727308761
+        ],
+        "names": ["intrcpt", "poly(ablat, 2, raw = TRUE)1", "poly(ablat, 2, raw = TRUE)2"]
+      },
+      "named3": {
+        "ok": true,
+        "beta": [
+          -16.5466565451863,
+          -0.126068299352807,
+          0.00439483903895058,
+          -5.30018390067225e-05,
+          0.00877967574617089
+        ],
+        "se": [
+          32.2038353965831,
+          0.232803843417774,
+          0.00760974540905886,
+          7.55755082682792e-05,
+          0.0163678433274971
+        ],
+        "tau2": [
+          0.128870231992825
+        ],
+        "names": ["intrcpt", "poly(ablat, degree = 3, raw = TRUE)1", "poly(ablat, degree = 3, raw = TRUE)2", "poly(ablat, degree = 3, raw = TRUE)3", "year"]
+      },
+      "named_orth": {
+        "ok": true,
+        "beta": [
+          -0.704184670109462,
+          -1.50878126289266,
+          -0.459408760096517
+        ],
+        "se": [
+          0.110984820006008,
+          0.370456617336419,
+          0.413886725135776
+        ],
+        "tau2": [
+          0.0806387273087623
+        ],
+        "names": ["intrcpt", "poly(ablat, degree = 2)1", "poly(ablat, degree = 2)2"]
+      }
+    },
+    "matreg": {
+      "long": {
+        "study": ["1", "1", "2", "2", "3", "3", "4", "4", "5", "5", "6", "6", "7", "7", "8", "8", "9", "9", "10", "10", "11", "11", "12", "12", "13", "13"],
+        "group": ["exp", "con", "exp", "con", "exp", "con", "exp", "con", "exp", "con", "exp", "con", "exp", "con", "exp", "con", "exp", "con", "exp", "con", "exp", "con", "exp", "con", "exp", "con"],
+        "yi": [
+          -3.39282913199164,
+          -2.45413499112125,
+          -3.91202300542815,
+          -2.2458322764016,
+          -4.33073334028633,
+          -2.94443897916644,
+          -5.38597369680091,
+          -3.92953014748793,
+          -5.02785983369776,
+          -4.80871874802232,
+          -2.02301815176126,
+          -1.06489611098499,
+          -5.75929601791945,
+          -4.12552017969055,
+          -5.15923736981291,
+          -5.17125797126564,
+          -5.55135444814039,
+          -5.07960841230169,
+          -4.60458177761572,
+          -3.20337163833224,
+          -5.60295170807164,
+          -5.26210206170543,
+          -6.21180417108946,
+          -6.6584388533639,
+          -6.43840328922512,
+          -6.42106141529602
+        ],
+        "vi": [
+          0.258403361344538,
+          0.0987215909090909,
+          0.17,
+          0.038132393657186,
+          0.337719298245614,
+          0.0956937799043062,
+          0.0162029093266224,
+          0.00411150364657493,
+          0.0305016005969143,
+          0.0214501767202059,
+          0.00629030941301331,
+          0.00361495610232493,
+          0.125394166338195,
+          0.101615508885299,
+          0.00199157639633522,
+          0.00201538561581361,
+          0.0346166274292573,
+          0.0223604965585054,
+          0.059412110930305,
+          0.0160096153846154,
+          0.0053961664773948,
+          0.00712896734282072,
+          0.200401123144805,
+          0.333761049329912,
+          0.0370962576932019,
+          0.0345388596024568
+        ]
+      },
+      "G": [
+        2.40733274058883,
+        1.75732657227863,
+        1.75732657227863,
+        1.43137077656523
+      ],
+      "beta": [
+        -4.0959745927483,
+        -4.83374366208833
+      ],
+      "nlev": 13,
+      "scalar": {
+        "ok": true,
+        "beta": [
+          -1.84372700595541,
+          0.729989063268747
+        ],
+        "se": [
+          0.326457654281146,
+          0.0748961756593985
+        ],
+        "tval": [
+          -5.64767583720855,
+          9.74668007867959
+        ],
+        "pval": [
+          0.00014932962887785,
+          9.54790328357836e-07
+        ],
+        "ci.lb": [
+          -2.56225545842654,
+          0.565143692094794
+        ],
+        "ci.ub": [
+          -1.12519855348428,
+          0.8948344344427
+        ],
+        "text": ["", "         estimate      se     tval  df    pval    ci.lb    ci.ub      ", "intrcpt   -1.8437  0.3265  -5.6477  11  0.0001  -2.5623  -1.1252  *** ", "con        0.7300  0.0749   9.7467  11  <.0001   0.5651   0.8948  *** ", "", "---", "Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1", ""]
+      },
+      "scalar_cor": {
+        "ok": true,
+        "beta": [
+          0.2
+        ],
+        "se": [
+          0.156892908110547
+        ],
+        "tval": [
+          1.2747548783982
+        ],
+        "pval": [
+          0.209938742574418
+        ],
+        "ci.lb": [
+          -0.117345860653366
+        ],
+        "ci.ub": [
+          0.517345860653366
+        ],
+        "text": ["", "    estimate      se    tval  df    pval    ci.lb   ci.ub    ", "x2    0.2000  0.1569  1.2748  39  0.2099  -0.1173  0.5173    ", "", "---", "Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1", ""]
+      },
+      "scalar_cor2": {
+        "ok": true,
+        "beta": [
+          0.5
+        ],
+        "se": [
+          0.176776695296637
+        ],
+        "tval": [
+          2.82842712474619
+        ],
+        "pval": [
+          0.00929369743039388
+        ],
+        "ci.lb": [
+          0.135150832847915
+        ],
+        "ci.ub": [
+          0.864849167152085
+        ],
+        "text": ["", "    estimate      se    tval  df    pval   ci.lb   ci.ub     ", "x3    0.5000  0.1768  2.8284  24  0.0093  0.1352  0.8648  ** ", "", "---", "Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1", ""]
+      },
+      "vvc": [
+        null
+      ],
+      "vvc_dim": null,
+      "vvc_names": null,
+      "Gv": [
+        2.40733274058883,
+        1.75732657227863,
+        1.75732657227863,
+        1.43137077656523
+      ],
+      "betav": [
+        -4.0959745927483,
+        -4.83374366208833
+      ],
+      "vvc_reml": [
+        null
+      ],
+      "vvc_cor": [
+        0.935907342391105,
+        0.482237417607132,
+        0.0180332657878187,
+        0.482237417607132,
+        0.339939501940258,
+        0.0118330848923823,
+        0.0180332657878187,
+        0.0118330848923823,
+        0.00123780100398547
+      ],
+      "vvc_cor_names": ["tau^2.1", "tau^2.2", "rho"],
+      "vvc_warn": ["Error when trying to invert the Hessian.", "Error when trying to invert the Hessian."],
+      "vvc_na": true,
+      "vvc_reml_na": true
+    },
+    "forest": {
+      "one": ["Random-Effects Model", "-3", "-2", "-1", "0", "1", "2", "Log Risk Ratio", "Study 13", "Study 12", "Study 11", "Study 10", "Study 9", "Study 8", "Study 7", "Study 6", "Study 5", "Study 4", "Study 3", "Study 2", "Study 1", "-0.02 [-0.54,  0.51]", " 0.45 [-0.98,  1.88]", "-0.34 [-0.56, -0.12]", "-1.37 [-1.90, -0.84]", "-0.47 [-0.94, -0.00]", " 0.01 [-0.11,  0.14]", "-1.62 [-2.55, -0.70]", "-0.79 [-0.95, -0.62]", "-0.22 [-0.66,  0.23]", "-1.44 [-1.72, -1.16]", "-1.35 [-2.61, -0.08]", "-1.59 [-2.45, -0.72]", "-0.89 [-2.01,  0.23]", "-0.71 [-1.07, -0.36]", "Author(s) and Year", "Log[RR] [95% CI]"],
+      "true": ["Random-Effects Model", "-3", "-2", "-1", "0", "1", "2", "Log Risk Ratio", "Study 13", "Study 12", "Study 11", "Study 10", "Study 9", "Study 8", "Study 7", "Study 6", "Study 5", "Study 4", "Study 3", "Study 2", "Study 1", "-0.02 [-0.54,  0.51]", " 0.45 [-0.98,  1.88]", "-0.34 [-0.56, -0.12]", "-1.37 [-1.90, -0.84]", "-0.47 [-0.94, -0.00]", " 0.01 [-0.11,  0.14]", "-1.62 [-2.55, -0.70]", "-0.79 [-0.95, -0.62]", "-0.22 [-0.66,  0.23]", "-1.44 [-1.72, -1.16]", "-1.35 [-2.61, -0.08]", "-1.59 [-2.45, -0.72]", "-0.89 [-2.01,  0.23]", "-0.71 [-1.07, -0.36]", "Study", "Log[RR] [95% CI]"],
+      "two": ["Random-Effects Model", "-3", "-2", "-1", "0", "1", "2", "Log Risk Ratio", "Study 13", "Study 12", "Study 11", "Study 10", "Study 9", "Study 8", "Study 7", "Study 6", "Study 5", "Study 4", "Study 3", "Study 2", "Study 1", "-0.02 [-0.54,  0.51]", " 0.45 [-0.98,  1.88]", "-0.34 [-0.56, -0.12]", "-1.37 [-1.90, -0.84]", "-0.47 [-0.94, -0.00]", " 0.01 [-0.11,  0.14]", "-1.62 [-2.55, -0.70]", "-0.79 [-0.95, -0.62]", "-0.22 [-0.66,  0.23]", "-1.44 [-1.72, -1.16]", "-1.35 [-2.61, -0.08]", "-1.59 [-2.45, -0.72]", "-0.89 [-2.01,  0.23]", "-0.71 [-1.07, -0.36]", "Trial", "RR and interval"]
+    },
+    "selplot": {
+      "delta": [
+        1.49251724790703,
+        1.10863656194186
+      ],
+      "ys": [
+        0.00344677781254335,
+        0.489001336685798,
+        0.658973059008901,
+        0.746509137225501,
+        0.286295849044604
+      ],
+      "xs": [
+        1e-05,
+        0.249254264264264,
+        0.499499509509509,
+        0.749744754754755,
+        0.99999
+      ],
+      "n2": 200,
+      "ys2": [
+        0,
+        0.644391719178058,
+        0.873490272740903,
+        0.991453728161779,
+        0.377485539051106
+      ]
+    }
+  }
+}
