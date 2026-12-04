@@ -1,0 +1,152 @@
+#MIXED
+# fit3
+
+
+Multivariate Meta-Analysis Model (k = 46; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed              factor 
+sigma^2.1  0.0179  0.1338      5     no             cluster 
+sigma^2.2  0.0412  0.2030     12     no       cluster/study 
+sigma^2.3  0.0259  0.1609     46     no  cluster/study/esid 
+
+Test for Heterogeneity:
+Q(df = 45) = 129.8708, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.1935  0.0928  2.0857  0.0370  0.0117  0.3753  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+[0.01791005159249818, 0.04121567457394974, 0.02589354341032035] -10.478788678493267
+
+["nlminb" => -10.478788678493267, "NelderMead" => -10.478788730274367, "BFGS" => -10.478788678506227, "LBFGSB" => -10.478788678493501, "nlm" => -10.478788678493284]
+
+# fit_un
+
+
+Multivariate Meta-Analysis Model (k = 46; method: REML)
+
+Variance Components:
+
+outer factor: study   (nlvls = 12)
+inner factor: outcome (nlvls = 4)
+
+            estim    sqrt  k.lvl  fixed  level 
+tau^2.1    0.1170  0.3420     12     no     o1 
+tau^2.2    0.0384  0.1959     12     no     o2 
+tau^2.3    0.0967  0.3110     12     no     o3 
+tau^2.4    0.1123  0.3351     10     no     o4 
+
+    rho.o1  rho.o2  rho.o3  rho.o4    o1  o2  o3  o4 
+o1       1                             -  12  12  10 
+o2  0.6619       1                    no   -  12  10 
+o3  0.3568  0.9364       1            no  no   -  10 
+o4  0.9578  0.8495  0.6103       1    no  no  no   - 
+
+Test for Heterogeneity:
+Q(df = 45) = 129.8708, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub     
+  0.2232  0.0753  2.9637  0.0030  0.0756  0.3708  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+[0.11699037326854474, 0.03839599361097529, 0.09669717955472047, 0.11231063569709161] [0.6619217638169428, 0.35676872978045665, 0.957758500549117, 0.9363985761319562, 0.8495186853957224, 0.6103475813566112] -7.2229572722929785
+
+8×5 DataFrame
+ Row │ setting     converged  logLik    tau2_1    message
+     │ String      Bool       Float64   Float64   String
+─────┼──────────────────────────────────────────────────────────────────────────────
+   1 │ nlminb           true   -7.223     0.117
+   2 │ NelderMead      false  NaN       NaN       Optimizer (optim) did not achiev…
+   3 │ BFGS             true   -7.223     0.117
+   4 │ LBFGSB           true   -7.223     0.117
+   5 │ nlm              true   -7.223     0.117
+   6 │ NM_maxit         true   -7.2234    0.1187
+   7 │ bad_start       false  NaN       NaN       Cannot take Choleski decompositi…
+   8 │ good_start       true   -7.223     0.117
+
+9×4 DataFrame
+ Row │ method       maxit  converged  logLik
+     │ String       Int64  Bool       Float64
+─────┼──────────────────────────────────────────
+   1 │ BFGS            20      false  NaN
+   2 │ BFGS            30       true   -7.22296
+   3 │ BFGS            50       true   -7.22296
+   4 │ BFGS           100       true   -7.22296
+   5 │ BFGS           120       true   -7.22296
+   6 │ BFGS           200       true   -7.22296
+   7 │ Nelder-Mead    500      false  NaN
+   8 │ Nelder-Mead   2000      false  NaN
+   9 │ Nelder-Mead  10000       true   -7.22343
+
+# fit_hcs
+
+
+Multivariate Meta-Analysis Model (k = 46; method: REML)
+
+Variance Components:
+
+outer factor: study   (nlvls = 12)
+inner factor: outcome (nlvls = 4)
+
+            estim    sqrt  k.lvl  fixed  level 
+tau^2.1    0.1182  0.3439     12     no     o1 
+tau^2.2    0.0402  0.2005     12     no     o2 
+tau^2.3    0.0969  0.3112     12     no     o3 
+tau^2.4    0.0891  0.2984     10     no     o4 
+rho        0.7084                    no        
+
+Test for Heterogeneity:
+Q(df = 45) = 129.8708, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub     
+  0.2328  0.0747  3.1158  0.0018  0.0864  0.3793  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_cs
+
+
+Multivariate Meta-Analysis Model (k = 46; method: REML)
+
+Variance Components:
+
+outer factor: study   (nlvls = 12)
+inner factor: outcome (nlvls = 4)
+
+            estim    sqrt  fixed 
+tau^2      0.0827  0.2876     no 
+rho        0.6866             no 
+
+Test for Heterogeneity:
+Q(df = 45) = 129.8708, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.1788  0.0791  2.2620  0.0237  0.0239  0.3337  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+[-7.2229572722929785 -10.004647420112153 -10.694449910342398; 14.445914544585957 20.009294840224307 21.388899820684795; 36.44591454458596 32.00929484022431 27.388899820684795; 56.31920193205947 42.84926977884622 32.80888728999575; 44.44591454458596 34.21982115601378 27.974265674343332]

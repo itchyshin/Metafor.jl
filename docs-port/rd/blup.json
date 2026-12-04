@@ -1,0 +1,131 @@
+{
+ "topic": "blup",
+ "title": "Best Linear Unbiased Predictions for RmaUni Objects",
+ "r_functions": [
+  "blup",
+  "blup.rma.uni"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "blup",
+    "r_name": "blup.rma.uni",
+    "signature": "blup(x::Rma; level=nothing, transf=nothing, targs=nothing, digits=nothing, na_action=\"na.omit\")"
+   }
+  ]
+ },
+ "description": "Function that gives study-specific true effects as best linear unbiased predictions (BLUPs), computed from fitted rma_uni() models. Their standard errors and the bounds of their prediction intervals are returned as well.",
+ "usage": [
+  "blup(x; level=nothing, transf=nothing, digits=nothing)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "a fitted model of type RmaUni.",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": "level",
+   "native_name": "level",
+   "default": "nothing",
+   "description": "numeric value between 0 and 100 to specify the prediction interval level (values below 1 are taken as proportions, e.g. 0.95). If unspecified, the default is to take the value from the object.",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": "transf",
+   "native_name": "transf",
+   "default": "nothing",
+   "description": "optional argument to specify a function to transform the predicted values and interval bounds (e.g., transf=exp; see also transf). If unspecified, no transformation is used.",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": "targs",
+   "native_name": "targs",
+   "default": "nothing",
+   "description": "optional arguments needed by the function specified under transf.",
+   "availability": "accepted, no effect",
+   "note": "The value is accepted but not handed to the transf function. Put the extra values into the function itself, for example transf = v -> f(v, a)."
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "other arguments.",
+   "availability": "not available yet",
+   "note": "No other arguments are accepted."
+  },
+  {
+   "r_name": null,
+   "native_name": "na_action",
+   "default": "\"na.omit\"",
+   "description": "how studies with missing values are handled: \"na.omit\" (default, drop them), \"na.exclude\" or \"na.pass\" (keep them as NaN), or \"na.fail\" (throw an error).",
+   "availability": "available",
+   "note": "Native argument (R uses the na.action option)."
+  }
+ ],
+ "details": [],
+ "value": {
+  "summary": "An RmaList (R class \"list.rma\"), printed with show/print; as_data_frame_list_rma() turns it into a table.",
+  "fields": [
+   {
+    "r_name": "pred",
+    "native_name": "pred",
+    "description": "predicted values."
+   },
+   {
+    "r_name": "se",
+    "native_name": "se",
+    "description": "corresponding standard errors."
+   },
+   {
+    "r_name": "pi.lb",
+    "native_name": "pi_lb",
+    "description": "lower bound of the prediction intervals."
+   },
+   {
+    "r_name": "pi.ub",
+    "native_name": "pi_ub",
+    "description": "upper bound of the prediction intervals."
+   },
+   {
+    "r_name": "...",
+    "native_name": "slab",
+    "description": "some additional elements/values (study labels)."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "The standard random effects model assumes $y_i | \\theta_i \\sim N(\\theta_i, v_i)$ and $\\theta_i \\sim N(\\mu, \\tau^2)$. So $\\theta_i$ denotes the true effect in the ith study and $y_i$ the corresponding observed effect. While $y_i$ is an estimate of $\\theta_i$, we can use information from the random-effects model to obtain better estimates of the $\\theta_i$ values. These are the so-called best linear unbiased predictions (BLUPs) of the study-specific true effects, also sometimes called shrunken estimates, as they represent a compromise between the observed effect in the ith study (i.e., $y_i$) and the estimated average effect obtained from the random-effects model (i.e., $\\hat{\\mu}$). They can also be regarded as 'empirical Bayes' estimates under certain assumptions.\n\nTo be precise, it should be noted that the function actually computes empirical BLUPs (eBLUPs), since the predicted values are a function of the estimated value of $\\tau^2$.\n\nBy default, a standard normal distribution is used to construct corresponding prediction intervals. When the model was fitted with test=\"t\", test=\"knha\", test=\"hksj\", or test=\"adhoc\", then a t-distribution with $k-p$ degrees of freedom is used.\n\nEqual-effects models do not contain random study effects. The BLUPs for these models will therefore be equal to the fitted values, that is, those obtained with fitted and predict.\n\nWhen using the transf argument, the transformation is applied to the predicted values and the corresponding interval bounds. The standard errors are then set equal to NaN and are omitted from the printed output.",
+ "references": [
+  "Kackar, R. N., & Harville, D. A. (1981). Unbiasedness of two-stage estimation and prediction procedures for mixed linear models. Communications in Statistics, Theory and Methods, 10(13), 1249-1261. https://doi.org/10.1080/03610928108828108",
+  "Raudenbush, S. W., & Bryk, A. S. (1985). Empirical Bayes meta-analysis. Journal of Educational Statistics, 10(2), 75-98. https://doi.org/10.3102/10769986010002075",
+  "Robinson, G. K. (1991). That BLUP is a good thing: The estimation of random effects. Statistical Science, 6(1), 15-32. https://doi.org/10.1214/ss/1177011926",
+  "van Aert, R. C. M., Schmid, C. H., Svensson, D., & Jackson, D. (2021). Study specific prediction intervals for random-effects meta-analysis: A tutorial. Research Synthesis Methods, 12(4), 429-447. https://doi.org/10.1002/jrsm.1490",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni",
+  "predict",
+  "fitted",
+  "ranef",
+  "rstandard"
+ ],
+ "examples": {
+  "file": "examples/rd/blup.jl",
+  "note": "Translation of the examples section of the R help page."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

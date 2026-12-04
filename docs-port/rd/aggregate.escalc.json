@@ -1,0 +1,201 @@
+{
+ "topic": "aggregate.escalc",
+ "title": "Aggregate Multiple Estimates Within Studies",
+ "r_functions": [
+  "aggregate",
+  "aggregate.escalc"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "aggregate",
+    "r_name": "aggregate.escalc",
+    "signature": "aggregate(x::Union{EscalcFrame,Escalc}; cluster=nothing, time=nothing, obs=nothing, V=nothing, struct_=\"CS\", rho=nothing, phi=nothing, weighted::Bool=true, checkpd::Bool=true, fun=nothing, na_rm=true, addk::Bool=false, subset=nothing, select=nothing, digits=nothing, var_names=nothing)"
+   }
+  ]
+ },
+ "description": "Merges several estimates that come from one study, or from one level of some further clustering variable, into one aggregated estimate for that study or level.",
+ "usage": [
+  "aggregate(x; cluster, time=nothing, obs=nothing, V=nothing, struct_=\"CS\", rho=nothing, phi=nothing, weighted=true, checkpd=true, fun=nothing, na_rm=true, addk=false, subset=nothing, select=nothing, digits=nothing, var_names=nothing)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "",
+   "description": "an Escalc object or escalc data frame (EscalcFrame), as created by escalc().",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "cluster",
+   "native_name": "cluster",
+   "default": "nothing",
+   "description": "vector to specify the clustering variable (e.g., study). A Symbol names a column of x (R's cluster=study is cluster=:study); a function of the data frame is also accepted.",
+   "availability": "available",
+   "note": "Required."
+  },
+  {
+   "r_name": "time",
+   "native_name": "time",
+   "default": "nothing",
+   "description": "optional vector to specify the time points (only relevant when struct=\"CAR\", \"CS+CAR\", or \"CS*CAR\"). Can also name a column of x.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "obs",
+   "native_name": "obs",
+   "default": "nothing",
+   "description": "optional vector to distinguish different estimates measured at the same time point (only relevant when struct=\"CS*CAR\"). Can also name a column of x.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "V",
+   "native_name": "V",
+   "default": "nothing",
+   "description": "optional argument to specify the variance-covariance matrix of the sampling errors. If unspecified, argument struct is used to specify the variance-covariance structure.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "struct",
+   "native_name": "struct_",
+   "default": "\"CS\"",
+   "description": "string to specify the variance-covariance structure of the sampling errors within the same cluster (either \"ID\", \"CS\", \"CAR\", \"CS+CAR\", or \"CS*CAR\"). See 'Details'.",
+   "availability": "available",
+   "note": "Named struct_ because struct is a reserved word in Julia."
+  },
+  {
+   "r_name": "rho",
+   "native_name": "rho",
+   "default": "nothing",
+   "description": "value of the correlation of the sampling errors within clusters (when struct=\"CS\", \"CS+CAR\", or \"CS*CAR\"). Can also be a vector with the value of the correlation for each cluster.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "phi",
+   "native_name": "phi",
+   "default": "nothing",
+   "description": "value of the autocorrelation of the sampling errors within clusters (when struct=\"CAR\", \"CS+CAR\", or \"CS*CAR\"). Can also be a vector with the value of the autocorrelation for each cluster.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "weighted",
+   "native_name": "weighted",
+   "default": "true",
+   "description": "logical to specify whether estimates within clusters should be aggregated using inverse-variance weighting (the default is true). If set to false, unweighted averages are computed.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "checkpd",
+   "native_name": "checkpd",
+   "default": "true",
+   "description": "logical to specify whether to check that the variance-covariance matrices of the sampling errors within clusters are positive definite (the default is true).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "fun",
+   "native_name": "fun",
+   "default": "nothing",
+   "description": "optional 3-tuple of functions for aggregating other variables besides the estimates within clusters (for numeric/integer variables, for logicals, and for all other types, respectively).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "na.rm",
+   "native_name": "na_rm",
+   "default": "true",
+   "description": "logical to specify whether missing values should be removed before aggregating values within clusters (the default is true). Can also be a pair of logicals (the first pertaining to the estimates, the second to all other variables).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "addk",
+   "native_name": "addk",
+   "default": "false",
+   "description": "logical to specify whether to add the cluster size as a new variable (called ki) to the dataset (the default is false).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "subset",
+   "native_name": "subset",
+   "default": "nothing",
+   "description": "optional (logical or numeric) vector to specify the subset of rows to include when aggregating the estimates (numeric values are 1-based row numbers, negative values exclude rows, as in R).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "select",
+   "native_name": "select",
+   "default": "nothing",
+   "description": "optional vector to specify the names (or integer positions) of the variables to include in the aggregated dataset.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "optional integer to specify the number of decimal places to which the printed results should be rounded (the default is to take the value from the object).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "var.names",
+   "native_name": "var_names",
+   "default": "nothing",
+   "description": "optional vector with two strings to specify the name of the variable that contains the estimates and the name of the variable with the corresponding sampling variances (when unspecified, the function attempts to set these automatically based on the object).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "",
+   "default": "",
+   "description": "other arguments.",
+   "availability": "not available yet",
+   "note": "aggregate() takes no further keyword arguments; unknown keywords raise an error."
+  }
+ ],
+ "details": [
+  "Meta-analyses often yield several estimates from a single study. The best way to analyze such data is a suitable multilevel/multivariate model, which the rma_mv() function can fit. Sometimes, though, there are reasons to collapse the estimates of one study (or of one level of another grouping variable) into one combined estimate. This function is meant for that situation.",
+  "The input has to be of class Escalc, and a plain data frame will not work. A regular data frame that holds the estimates and their sampling variances can be converted to an Escalc object by the escalc() function (e.g., escalc(\"SMD\"; yi=:yi, vi=:vi, data=df)). The 'Examples' below show this.",
+  "The cluster variable identifies which of the estimates come from the same study or cluster.",
+  "The simplest case treats the estimates within a cluster (strictly, their sampling errors) as independent. That is normally a safe assumption when every study participant (or other study unit) contributes data to one estimate only. An example is a study that reports effect sizes separately for male and female subjects. There, independence of the sampling errors is usually a fair assumption. Here, struct=\"ID\" can be set, and the estimates in a cluster are combined by standard inverse-variance weighting (i.e., weighted least squares), which presumes independence.",
+  "Sometimes the estimates within a cluster cannot be treated as independent. Several effect sizes calculated from the same subjects, for instance on different scales that measure one construct of interest, will probably be correlated. The true correlation may be unknown, but an educated guess is often possible. That guess goes into argument rho. With struct=\"CS\" (a compound symmetric structure), the same value is then assumed for every pair of estimates inside a cluster. The estimates in a cluster are then combined by inverse-variance weighting that accounts for their correlation (i.e., generalized least squares). To use a separate correlation for each cluster, pass rho a vector with one value per cluster (as long as the number of clusters).",
+  "When several effect sizes come from the same subjects at different time points, it may be more sensible to let the correlation shrink as the time points move apart. In that case use struct=\"CAR\", which is an autoregressive structure in continuous time. Set phi to the autocorrelation (for two estimates one time-unit apart), and put the actual time points of the estimates in argument time. Take two estimates y_it and y_it' from the ith cluster, observed at time_it and time_it'. Their correlation is φ^|time_it − time_it'|. To use a separate value of phi for each cluster, pass a vector with one value per cluster (as long as the number of clusters).",
+  "It is also possible to merge compound symmetry with autoregression. This suits data with several time points and several effect size estimates at each of them. One choice is struct=\"CS+CAR\". Then time, rho and phi must all be given. Take two estimates y_it and y_it' from the ith cluster, observed at time_it and time_it'. Their correlation is ρ + (1 − ρ) φ^|time_it − time_it'|.",
+  "Alternatively, use struct=\"CS*CAR\". This option requires the time and obs arguments, together with rho and phi. Which correlation applies to a pair of estimates depends on whether the pair shares obs, time, or neither. In all, three correlations are defined. Two estimates y_ijt and y_ijt' that share the value of obs but differ in time have correlation φ^|time_ijt − time_ijt'|. Two estimates y_ijt and y_ij't that differ in obs but share the value of time have correlation ρ. Two estimates y_ijt and y_ij't' that differ in both obs and time have correlation ρ × φ^|time_ijt − time_ijt'|.",
+  "If the correlation (and so the covariance) of every pair of estimates is known, or can be approximated, the whole variance-covariance matrix of the estimates (more precisely, of their sampling errors) can be given through the V argument. In this case struct, time, obs, rho, and phi are all ignored. The vcalc() function can build such a V matrix, and it offers even more flexibility for specifying different kinds of dependencies. The 'Examples' below show this.",
+  "Weighted/generalized least squares is the default way of combining estimates within clusters. Setting weighted=false switches this off, so the estimates in a cluster are simply averaged without weights. The correlations specified between estimates still enter the calculation.",
+  "The other variables, apart from the estimates, are aggregated to the cluster level too. By default, numeric/integer variables are averaged. Logicals are averaged as well, which gives the proportion of true values. Every other type (strings or factors, for example) is summarized by its most frequent category/level. The fun argument accepts three functions, one for each of the three variable types, to change how the aggregation is done.",
+  "Argument na_rm controls the handling of missing values. By default, missing estimates are dropped first, and only the non-missing values in each cluster are aggregated. The same holds for the other variables. A pair of logicals passed to na_rm sets the handling separately for the estimates and for all other variables."
+ ],
+ "value": {
+  "summary": "An Escalc object (R class c(\"escalc\",\"data.frame\")) that contains the (selected) variables aggregated to the cluster level. The object is formatted and printed as in R (see print_escalc()).",
+  "fields": []
+ },
+ "sections": [],
+ "note": [],
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "escalc",
+  "vcalc",
+  "print_escalc",
+  "rma_mv"
+ ],
+ "examples": {
+  "file": "examples/rd/aggregate.escalc.jl",
+  "note": "Translation of the examples of the R help page."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

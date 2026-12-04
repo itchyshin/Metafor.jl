@@ -1,0 +1,160 @@
+#MIXED
+# fit_or
+
+
+Equal-Effects Model (k = 18)
+
+I^2 (total heterogeneity / total variability):  5.12%
+H^2 (total variability / sampling variability): 1.05
+
+Test for Heterogeneity: 
+Q(df = 16) = 16.8637, p-val = 0.3945
+
+Model Results (log scale):
+
+estimate      se     zval    pval    ci.lb    ci.ub 
+ -1.2087  0.2224  -5.4337  <.0001  -1.6447  -0.7727 
+
+Model Results (OR scale):
+
+estimate   ci.lb   ci.ub 
+  0.2986  0.1931  0.4618 
+
+Cochran-Mantel-Haenszel Test:    CMH = 32.2136, df = 1,  p-val < 0.0001
+Tarone's Test for Heterogeneity: X^2 = 25.6795, df = 16, p-val = 0.0587
+
+
+
+# fit_rr
+
+
+Equal-Effects Model (k = 18)
+
+I^2 (total heterogeneity / total variability):  2.37%
+H^2 (total variability / sampling variability): 1.02
+
+Test for Heterogeneity: 
+Q(df = 16) = 16.3881, p-val = 0.4262
+
+Model Results (log scale):
+
+estimate      se     zval    pval    ci.lb    ci.ub 
+ -1.1778  0.2182  -5.3985  <.0001  -1.6054  -0.7502 
+
+Model Results (RR scale):
+
+estimate   ci.lb   ci.ub 
+  0.3080  0.2008  0.4723 
+
+
+
+# fit_rd
+
+
+Equal-Effects Model (k = 18)
+
+I^2 (total heterogeneity / total variability):  71.56%
+H^2 (total variability / sampling variability): 3.52
+
+Test for Heterogeneity: 
+Q(df = 16) = 56.2514, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub 
+ -0.0243  0.0042  -5.7435  <.0001  -0.0325  -0.0160 
+
+
+
+-1.208704832733767 0.22244542134160086 16.86365729112336
+
+# fit_or_all
+
+
+Equal-Effects Model (k = 18)
+
+I^2 (total heterogeneity / total variability):  14.44%
+H^2 (total variability / sampling variability): 1.17
+
+Test for Heterogeneity: 
+Q(df = 16) = 18.7010, p-val = 0.2845
+
+Model Results (log scale):
+
+estimate      se     zval    pval    ci.lb    ci.ub 
+ -1.2087  0.2224  -5.4337  <.0001  -1.6447  -0.7727 
+
+Model Results (OR scale):
+
+estimate   ci.lb   ci.ub 
+  0.2986  0.1931  0.4618 
+
+Cochran-Mantel-Haenszel Test:    CMH = 32.2136, df = 1,  p-val < 0.0001
+Tarone's Test for Heterogeneity: X^2 = 25.6795, df = 16, p-val = 0.0587
+
+
+
+# fit_or_none
+
+
+Equal-Effects Model (k = 18)
+
+I^2 (total heterogeneity / total variability):  23.07%
+H^2 (total variability / sampling variability): 1.30
+
+Test for Heterogeneity: 
+Q(df = 11) = 14.2992, p-val = 0.2169
+
+Model Results (log scale):
+
+estimate      se     zval    pval    ci.lb    ci.ub 
+ -1.2087  0.2224  -5.4337  <.0001  -1.6447  -0.7727 
+
+Model Results (OR scale):
+
+estimate   ci.lb   ci.ub 
+  0.2986  0.1931  0.4618 
+
+Cochran-Mantel-Haenszel Test:    CMH = 32.2136, df = 1,  p-val < 0.0001
+Tarone's Test for Heterogeneity: X^2 = 25.6795, df = 16, p-val = 0.0587
+
+
+
+# fit_or_keep
+
+
+Equal-Effects Model (k = 18)
+
+I^2 (total heterogeneity / total variability):  0.94%
+H^2 (total variability / sampling variability): 1.01
+
+Test for Heterogeneity: 
+Q(df = 17) = 17.1607, p-val = 0.4435
+
+Model Results (log scale):
+
+estimate      se     zval    pval    ci.lb    ci.ub 
+ -1.2087  0.2224  -5.4337  <.0001  -1.6447  -0.7727 
+
+Model Results (OR scale):
+
+estimate   ci.lb   ci.ub 
+  0.2986  0.1931  0.4618 
+
+Cochran-Mantel-Haenszel Test:    CMH = 32.2136, df = 1,  p-val < 0.0001
+Tarone's Test for Heterogeneity: X^2 = 25.6795, df = 16, p-val = 0.0587
+
+
+
+none_drop 0.29858374499983925 0.22244542134160086 16.86365729112336 17
+only0_drop 0.3170875925943492 0.21443043583612878 16.406397980499875 17
+all_drop 0.35655919490146115 0.199135390719277 15.887211916433028 17
+none_keep 0.29858374499983925 0.22244542134160086 16.86365729112336 18
+only0_keep 0.32048579239346686 0.21293318524090699 16.33885202836967 18
+all_keep 0.35953366248991775 0.19797585657000807 15.869148926385977 18
+
+(-1.2087048327337668, 0.22244542134160084) (-1.1777719441845285, 0.21816794389561894) (-0.024262187444724498, 0.004224309156665365)
+
+32.354459326481205 1.2846206826038355e-8 25.67948893450905 0.05870817324775837
+
+[(-1.2087048327337666, 0.2224454213416008), (-1.1485772259411278, 0.21443043583612875), (-1.031255008307287, 0.199135390719277), (-1.2087048327337668, 0.22244542134160084), (-1.1379173331095571, 0.21293318524090696), (-1.0229474692369205, 0.19797585657000805)]

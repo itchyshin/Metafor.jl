@@ -1,0 +1,107 @@
+{
+ "topic": "coef.rma",
+ "title": "Extract the Model Coefficients and Coefficient Table from 'rma' and 'summary.rma' Objects",
+ "r_functions": [
+  "coef.rma",
+  "coef.summary.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "coef",
+    "r_name": "coef.rma",
+    "signature": "coef(x; type=nothing)"
+   },
+   {
+    "native_name": "coef",
+    "r_name": "coef.summary.rma (rma_glmm fits only)",
+    "signature": "coef(s::SummaryGlmm)"
+   }
+  ]
+ },
+ "description": "Function that pulls the estimated model coefficients out of fitted models. With the result of summary as input, R additionally extracts the confidence interval bounds, p-values, test statistics and standard errors together with the coefficients.",
+ "usage": [
+  "coef(x; type=nothing)",
+  "coef(res)",
+  "coef(summary(res_glmm))"
+ ],
+ "arguments": [
+  {
+   "r_name": "object",
+   "native_name": "x",
+   "default": null,
+   "description": "A fitted model, or the result of summary.",
+   "availability": "available",
+   "note": "coef(summary(res)) is available in Julia only for rma_glmm fits (it returns a NamedTuple with rownames, estimate, se, zval, pval, ci_lb and ci_ub). For other fits it is not available yet; the table columns are the fields res.beta, res.se, res.zval, res.pval, res.ci_lb and res.ci_ub."
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "Other arguments.",
+   "availability": "not available yet",
+   "note": "No extra keywords are taken."
+  },
+  {
+   "r_name": null,
+   "native_name": "type",
+   "default": "nothing",
+   "description": "For location-scale models: \"beta\" returns only the location coefficients and \"alpha\" only the scale coefficients. By default both are returned (as a NamedTuple (beta, alpha)).",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [],
+ "value": {
+  "summary": "coef returns the estimated model coefficient(s) as a Vector named by the coefficient names. The coefficient table of R's coef(summary(x)) is a data frame with the elements below; when the model was fitted with test=\"t\", \"knha\", \"hksj\" or \"adhoc\", zval is called tval. coef(summary(res)) is available in Julia only for rma_glmm fits (it returns a NamedTuple with rownames, estimate, se, zval, pval, ci_lb and ci_ub). For other fits it is not available yet; the table columns are the fields res.beta, res.se, res.zval, res.pval, res.ci_lb and res.ci_ub.",
+  "fields": [
+   {
+    "r_name": "estimate",
+    "native_name": "estimate",
+    "description": "Estimated model coefficient(s)."
+   },
+   {
+    "r_name": "se",
+    "native_name": "se",
+    "description": "Corresponding standard error(s)."
+   },
+   {
+    "r_name": "zval",
+    "native_name": "zval",
+    "description": "Corresponding test statistic(s)."
+   },
+   {
+    "r_name": "pval",
+    "native_name": "pval",
+    "description": "Corresponding p-value(s)."
+   },
+   {
+    "r_name": "ci.lb",
+    "native_name": "ci_lb",
+    "description": "Corresponding lower bound of the confidence interval(s)."
+   },
+   {
+    "r_name": "ci.ub",
+    "native_name": "ci_ub",
+    "description": "Corresponding upper bound of the confidence interval(s)."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mh",
+  "rma_peto",
+  "rma_glmm",
+  "rma_mv"
+ ],
+ "examples": {
+  "file": "examples/rd/coef.rma.jl",
+  "note": "The R examples translated line by line; the coefficient table of coef(summary(res)) is taken from the fit's fields."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

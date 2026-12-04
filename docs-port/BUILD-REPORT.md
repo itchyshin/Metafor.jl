@@ -2,19 +2,19 @@
 
 > **Update 2026-11-27 (alignment).** Superseded in part by `ALIGNMENT-REPORT.md` in this directory: section mapping now comes from the verified pinned `_pkgdown.yml` (12 sections, shared file `shared/pkgdown-0031b3e.json`), both sites have the same page set and navbar, and the counts below were re-run (see that report for current counts).
 
-Open: `/Users/z3437171/metafor-work/Metafor.jl-m2/docs-port/_build/html/index.html`
-Rebuild: `cd /Users/z3437171/metafor-work/Metafor.jl-m2 && julia --project=docs-port docs-port/gen.jl && julia --project=docs-port docs-port/check.jl`
+Open: `<work>/Metafor.jl-m2/docs-port/_build/html/index.html`
+Rebuild: `cd <work>/Metafor.jl-m2 && julia --project=docs-port docs-port/gen.jl && julia --project=docs-port docs-port/check.jl`
 
 ## What was built
 - `docs-port/gen.jl`: static generator in Julia (standard library only). It includes `src/port/MetaforPort.jl` read-only, reads `names(MetaforPort)`, and writes one page per exported name. `docs-port/evidence.jl` holds the measured R-vs-port table, copied from MORNING.md and the W2 to W5 reports with a source tag per row. `docs-port/check.jl` is the link check. Project and Manifest in `docs-port/` are copies of `test/port/` (Distributions, JSON); the package's own Manifest is untouched.
 - Documenter.jl is present in the depot, but I did not use it. Reason: both sites must share one stylesheet and one markup, and the Python site is Sphinx with a custom theme. A custom generator emits the same markup (navbar, page, toc, `status-ok`, `status-nv`, `notice` boxes). Nothing was installed.
-- Stylesheet: `assets/site.css` is a copy of `/Users/z3437171/metafor-work/metafor-py-m2/docs-port/assets/site.css` (it existed by build time; `gen.jl` refreshes the copy if the file is there). `assets/extra.css` adds a few Julia-site classes using only the shared tokens.
+- Stylesheet: `assets/site.css` is a copy of `<work>/metafor-py-m2/docs-port/assets/site.css` (it existed by build time; `gen.jl` refreshes the copy if the file is there). `assets/extra.css` adds a few Julia-site classes using only the shared tokens.
 - Pages: 228 HTML files. 220 reference pages (178 functions, 42 types; types are `<Name>-class.html`, as on the Python site), reference index in R metafor's 12 `_pkgdown.yml` sections plus one "Julia-side types and helpers" section (60 names, no R counterpart), Home, Getting started, News (port changelog) and `news/r-news.html` (R's NEWS.md, unmodified, GPL notice), Limitations, and two pages beyond the Python set: Verification (full evidence table) and Plots.
 - Getting started: 6 blocks run at build time (escalc, rma_uni, confint, predict, a meta-regression, regtest, forest layout). Data are 6 invented 2x2 tables typed on the page; no dataset bundled. The first block (module loading) is done by the generator, not executed in the sandbox, and the page says so.
 - Notices: GPL-2.0-or-later and credit to Wolfgang Viechtbauer on Home and in the footer of every page. R Rd text is not copied.
 
 ## Counts
-- Exports: 220 names (task estimate was about 205; MORNING.md recorded 205 at merge time, the W2 and later lanes have added names since). With a docstring in the port: 100. Without: 120 (each such page says so).
+- Exports: 220 names (task estimate was about 205; MORNING.md recorded 205 at merge time, the W2 and later lanes have added names since). With a docstring in this package: 100. Without: 120 (each such page says so).
 - Against R: 161 names with a named group result, 30 group members not itemised by the report (amber), 29 NOT VERIFIED against R.
 - Warnings treated as errors: 0 at the final build (gen.jl exits 1 on any warning: unknown evidence names, unmapped Rd page, file-name collisions, failed snippets, docstring parse failures). Two real defects were caught and fixed on the way: `@ref` links in docstrings, and verification links that were wrong from the reference subdirectory.
 - Link check (`check.jl`): LINK CHECK PASSED. 228 html files, 4129 internal links (1324 with a fragment) all resolve, every one of the 220 exports has a page, is linked from the reference index and carries a status, every page has the GPL notice and credit. 160 external links (R docs, R NEWS content) are not checked.

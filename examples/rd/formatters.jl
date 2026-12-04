@@ -1,0 +1,27 @@
+# Examples of R help page formatters (metafor 5.3-4), translated to Julia.
+using Metafor
+include(joinpath(@__DIR__, "_harness", "rdrec.jl"))
+# no numbers recorded by R (character output); the calls are executed to check that they run
+@step "fmtp1" fmtp([0.0002, 0.00008]; quote_=true, digits=4)
+@step "fmtp2" fmtp([0.0002, 0.00008]; quote_=true, digits=4, equal=true)
+@step "fmtp3" fmtp([0.0002, 0.00008]; quote_=true, digits=4, equal=true, sep=true)
+@step "fmtp4" fmtp([0.0002, 0.00008]; quote_=true, digits=4, equal=true, sep=true, add0=true)
+@step "fmtp2a" fmtp2([0.0005, 0.001, 0.002, 0.0423, 0.0543, 0.0578, 0.0623, 0.5329]; quote_=true)
+@step "fmtx1" fmtx([1.0002, 2.00008, 3.00004]; digits=4)
+@step "fmtx2" fmtx([-1, 1]; digits=4)
+@step "fmtx3" fmtx([-1, 1]; digits=4, flag=" ")
+@step "fmtt1" fmtt(2.45, "z"; pval=0.01429, digits=2)
+@step "fmtt2" fmtt(3.45, "z"; pval=0.00056, digits=2)
+@step "fmtt3" fmtt(2.45, "t"; df=23, pval=0.02232, digits=2)
+@step "fmtt4" fmtt(3.45, "t"; df=23, pval=0.00218, digits=2)
+@step "fmtt5" fmtt(3.45, "t"; df=23, pval=0.00218, digits=2, format=2)
+@step "fmtt6" fmtt(46.23, "Q"; df=29, pval=0.0226, digits=2)
+@step "fmtt7" fmtt(46.23, "Q"; df=29, pval=0.0226, digits=2, format=2)
+@step "fmtt8" fmtt(8.75, "F"; df1=2, df2=35, pval=0.00083, digits=[2, 3])
+@step "fmtt9" fmtt(8.75, "F"; df1=2, df2=35, pval=0.00083, digits=[2, 3], format=2, pname="p")
+@step "fmtt10" fmtt(8.75, "F"; df1=2, df2=35, pval=0.00083, digits=[2, 3], format=2, pname="p", sep=false)
+
+# examples for fmtp()
+# example for fmtp2()
+# examples for fmtx()
+# examples for fmtt()

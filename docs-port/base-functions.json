@@ -30,7 +30,7 @@
   {
     "r": "dnorm(x, mean, sd)",
     "julia": "pdf(Normal(mu, sd), x)",
-    "where": "src/port/w3_llplot.jl:203",
+    "where": "src/port/llplot.jl:203",
     "note": "Julia needs sd>0 (error otherwise); R returns NaN.",
     "status": "confirmed"
   },
@@ -38,14 +38,14 @@
     "r": "qt(p, df, lower.tail=FALSE)",
     "julia": "-quantile(TDist(df), a)",
     "where": "src/port/optim_s2.jl:26",
-    "note": "R accepts df=Inf; TDist(Inf) not guaranteed, w4_robust.jl:64 switches to Normal for isinf(df).",
+    "note": "R accepts df=Inf; TDist(Inf) not guaranteed, robust_methods.jl:64 switches to Normal for isinf(df).",
     "status": "confirmed"
   },
   {
     "r": "pt(t, df, lower.tail=FALSE)*2",
     "julia": "2 * ccdf(TDist(df), abs(z))",
     "where": "src/port/optim_s2.jl:25",
-    "note": "As above; NaN guarded in w4_robust.jl:64.",
+    "note": "As above; NaN guarded in robust_methods.jl:64.",
     "status": "confirmed"
   },
   {
@@ -66,13 +66,13 @@
     "r": "pf(q, df1, df2, lower.tail=FALSE)",
     "julia": "ccdf(FDist(df1, df2), q)",
     "where": "src/port/optim_s2.jl:24",
-    "note": "Also w5_matreg.jl:167.",
+    "note": "Also matreg.jl:167.",
     "status": "confirmed"
   },
   {
     "r": "dbinom(x, n, p)",
     "julia": "pdf(Binomial(n, p), x)",
-    "where": "src/port/w4_bias.jl:462",
+    "where": "src/port/bias.jl:462",
     "note": "Binomial requires 0<=p<=1 integer n.",
     "status": "confirmed"
   },
@@ -86,8 +86,8 @@
   {
     "r": "choose(n, k)",
     "julia": "binomial(n, k)",
-    "where": "src/port/w4_bias.jl:809; src/port/w3_plot_rma.jl:190",
-    "note": "binomial(BigInt, BigInt) used to avoid integer overflow (w4_bias.jl:809, w3_plot_rma.jl:190); w4_bias.jl:282 only uses the degenerate binomial(m+1, m+1).",
+    "where": "src/port/bias.jl:809; src/port/plot_rma.jl:190",
+    "note": "binomial(BigInt, BigInt) used to avoid integer overflow (bias.jl:809, plot_rma.jl:190); bias.jl:282 only uses the degenerate binomial(m+1, m+1).",
     "status": "confirmed"
   },
   {
@@ -178,34 +178,34 @@
     "r": "integrate(f, lower, upper) (QUADPACK qagi)",
     "julia": "_qagi / _qagi_gen",
     "where": "src/port/quadpack_qagi.jl:199",
-    "note": "Port of QUADPACK dqagi; also w4_bias.jl:1416. Not QuadGK.",
+    "note": "Port of QUADPACK dqagi; also bias.jl:1416. Not QuadGK.",
     "status": "confirmed"
   },
   {
     "r": "set.seed / runif / sample (Mersenne Twister)",
     "julia": "set_seed, unif_rand, unif_index, sample_perm",
-    "where": "src/port/w4_rrng.jl:31",
+    "where": "src/port/r_rng.jl:31",
     "note": "Reimplements R RNG so permutest results match R; Julia Random not used for these.",
     "status": "confirmed"
   },
   {
     "r": "density(x) bandwidth bw.nrd0",
-    "julia": "_w3_bw_nrd0, w3_density",
-    "where": "src/port/w3_rutil.jl:22",
+    "julia": "_plot_bw_nrd0, r_density",
+    "where": "src/port/plot_r_helpers.jl:26",
     "note": "Own implementation, not KernelDensity.jl.",
     "status": "confirmed"
   },
   {
     "r": "diff, trapezoid",
     "julia": "diff(xs)",
-    "where": "src/port/w3_llplot.jl:212",
+    "where": "src/port/llplot.jl:212",
     "note": "Same semantics.",
     "status": "confirmed"
   },
   {
     "r": "is.na",
     "julia": "ismissing(x) / isnan(x)",
-    "where": "src/port/w3_llplot.jl:102",
+    "where": "src/port/llplot.jl:102",
     "note": "Julia separates missing and NaN; port converts missing to NaN for numeric work.",
     "status": "confirmed"
   },
@@ -224,10 +224,80 @@
     "status": "confirmed"
   },
   {
-    "r": "qr, svd, weighted.mean, cor, quantile, lm, glm, model.matrix, rstandard",
+    "r": "qr.solve(sWX, diag(k)) in .invcalc (no direct qr() call in metafor 5.3-4)",
+    "julia": "qr(sWX).R; inv(UpperTriangular(R))",
+    "where": "src/port/optim_s2.jl:124",
+    "note": "Unpivoted Householder QR. Equal to R for full-rank X (redundant columns are dropped first by _redundant). LinearAlgebra.qr(A, ColumnNorm()) is NOT a substitute: its full pivoting by column norm picks different columns from R's LINPACK dqrdc2 (checked: X = [1 a b 10(a+b)], R drops column 4, ColumnNorm drops column 3). R errors on a singular matrix; Julia does not.",
+    "status": "confirmed"
+  },
+  {
+    "r": "lm(yi ~ 0 + X) for redundant predictors; coef/sigma/adj.r.squared of lm() in rma.uni, rma.mv, anova.rma, regtest",
+    "julia": "_redundant (in-order Gram-Schmidt, dqrdc2 rule tol 1e-7) + weighted least squares with backslash (_lm_sigma2, _adj_r2)",
+    "where": "src/port/optim_s2.jl:132; src/port/uni_methods.jl:755; src/port/rma_uni.jl:1522",
+    "note": "Hand port kept. GLM.lm drops collinear columns by pivoted Cholesky, so it can drop a different predictor than R; not used. Checked against R lm() on one aliased design: same column reported NA.",
+    "status": "confirmed"
+  },
+  {
+    "r": "glm(..., family=binomial/poisson) in rma.glmm",
+    "julia": "_gl_glm (iteration-by-iteration port of glm.fit)",
+    "where": "src/port/glmm_engine.jl:110",
+    "note": "Hand port kept: same mustart, epsilon=1e-8, maxit=25, stopping rule |dev-devold|/(|dev|+0.1), step halving, dqrdc2 aliasing. GLM.jl uses different convergence settings and collinearity handling; not used (not tested numerically in this audit).",
+    "status": "confirmed"
+  },
+  {
+    "r": "model.matrix / model.frame (formula mods, scale)",
+    "julia": "own R formula engine (right-hand side only)",
+    "where": "src/port/rma_uni.jl:163",
+    "note": "Hand port kept: supports + - * : ^ I() poly() factor() as R does. StatsModels @formula/modelmatrix is used only in src/legacy; it differs from R in poly(), column names and some term handling. model_matrix_rma (tr_rma_model_object_utilities.jl:153) is the accessor for model.matrix.rma.",
+    "status": "confirmed"
+  },
+  {
+    "r": "quantile(x, probs) (type 7)",
+    "julia": "_plot_quantile7 (R-exact type 7); _tr_quantile7 (na.rm=TRUE wrapper); also rho.init in rma.mv",
+    "where": "src/port/plot_r_helpers.jl:15; src/port/tr_Missing_plot_methods_and_plot_family_exports.jl:83; src/port/rma_mv.jl:461",
+    "note": "Transcribed from R 4.6 quantile.default type 7: (1-h)*x[lo] + h*x[hi], no fuzz. Equal to R on 1,320 simulated cases (test/port/runtests_basefn_r.jl). Statistics.quantile is NOT used: it interpolates as a + h*(b-a) and differed from R in 41 of those cases (up to ~70 ulp); it also throws on NaN. The previous hand copies (same a + h*(b-a) form, 4*eps fuzz) were replaced, and rma.mv's spatial rho.init now uses _plot_quantile7 instead of Statistics.quantile.",
+    "status": "confirmed"
+  },
+  {
+    "r": "weighted.mean(x, w) in .fsn.gen, ranktest",
+    "julia": "sum(w .* y) / sum(w)",
+    "where": "src/port/bias.jl:595",
+    "note": "Same formula as R (no NA removal in either). StatsBase mean(x, weights(w)) would add a dependency for no gain; not used.",
+    "status": "confirmed"
+  },
+  {
+    "r": "cor(yi, Xb)^2 (R2 definition 4 in rma.uni)",
+    "julia": "explicit centred cross-product formula",
+    "where": "src/port/rma_uni.jl:1437",
+    "note": "Kept. Neither the hand formula nor Statistics.cor is bit-identical to R's C cor() (which accumulates in long double); Statistics.cor agreed with R to rtol 1e-12 on 115 simulated pairs (test/port/runtests_basefn_r.jl). No swap: it would not be more exact.",
+    "status": "confirmed"
+  },
+  {
+    "r": "cor.test(..., method='kendall') in ranktest",
+    "julia": "_kendall_test with _ckendall_cdf",
+    "where": "src/port/bias.jl:437",
+    "note": "Hand port kept: tau-b, exact p via ckendall, tie-corrected normal approximation. StatsBase.corkendall gives tau-b but no p-value. Matched R estimate and p-value on a tied test case.",
+    "status": "confirmed"
+  },
+  {
+    "r": "sd(x), var(x)",
+    "julia": "Statistics.std / Statistics.var",
+    "where": "src/port/plot_r_helpers.jl:28; src/port/rma_uni.jl:1009",
+    "note": "Statistics default corrected=true is R's n-1. var(ymci; corrected=false) stands for R's var(ymci)*(k-1)/k.",
+    "status": "confirmed"
+  },
+  {
+    "r": "svd",
     "julia": "",
     "where": "",
-    "note": "No Julia counterpart was found in the source folder for these functions (qr, svd, weighted.mean, cor, quantile, lm, glm, model.matrix, rstandard), so none is claimed. Other base functions that were checked, such as det, kronecker (kron) and rank, are not listed in this row.",
-    "status": "unconfirmed"
+    "note": "metafor 5.3-4 never calls svd(); no counterpart needed (LinearAlgebra.svd if one is ever required).",
+    "status": "confirmed"
+  },
+  {
+    "r": "rstandard",
+    "julia": "rstandard (metafor method)",
+    "where": "src/port/uni_methods.jl:1173",
+    "note": "Not a base-R function: rstandard.rma.uni/.rma.mh/.rma.peto/.rma.mv are metafor methods of the stats generic. Ported directly; no package equivalent applies.",
+    "status": "confirmed"
   }
 ]

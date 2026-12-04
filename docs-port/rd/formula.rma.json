@@ -1,0 +1,76 @@
+{
+ "topic": "formula.rma",
+ "title": "Extract the Model Formula from 'rma' Objects",
+ "r_functions": [
+  "formula",
+  "formula.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "formula_rma",
+    "r_name": "formula.rma",
+    "signature": "formula_rma(x; type=\"mods\")"
+   },
+   {
+    "native_name": "fit_call",
+    "r_name": "(none; stores the call)",
+    "signature": "fit_call(fn, args...; kwargs...)"
+   }
+  ]
+ },
+ "description": "Function that extracts the model formula of fitted models (R class \"rma\").",
+ "usage": [
+  "res = fit_call(rma, yi, vi; mods=\"~ ablat + alloc\", data=dat)",
+  "formula_rma(res; type=\"mods\")"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "",
+   "description": "a fitted model (R class \"rma\"). Except for rma_glmm() fits, the model must have been fitted through fit_call() (e.g., fit_call(rma, yi, vi; mods=\"~ ablat\", data=dat)), because Julia fits do not store their formulas; otherwise an error is raised.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "type",
+   "native_name": "type",
+   "default": "\"mods\"",
+   "description": "the formula which should be returned; either \"mods\" (default), \"yi\" (in case argument yi was used to specify a formula), or \"scale\" (only for location-scale models). Can be abbreviated.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "",
+   "default": "",
+   "description": "other arguments.",
+   "availability": "not available yet",
+   "note": "formula_rma() takes no further keyword arguments."
+  }
+ ],
+ "details": [],
+ "value": {
+  "summary": "The requested formula, as a string (e.g., \"~ ablat + alloc\"), or nothing if the model has no such formula (R: NULL; always nothing for rma_mh() and rma_peto() fits).",
+  "fields": []
+ },
+ "sections": [],
+ "note": [],
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_glmm",
+  "rma_mv",
+  "fit_call",
+  "model_matrix_rma",
+  "update_rma"
+ ],
+ "examples": {
+  "file": "examples/rd/formula.rma.jl",
+  "note": "Translation of the examples of the R help page."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

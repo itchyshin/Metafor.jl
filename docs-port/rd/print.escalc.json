@@ -1,0 +1,213 @@
+{
+ "topic": "print.escalc",
+ "title": "Print and Summary Methods for 'escalc' Objects",
+ "r_functions": [
+  "print.escalc",
+  "summary.escalc"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "print_escalc",
+    "r_name": "print.escalc",
+    "signature": "print_escalc(io::IO, x; digits=nothing, row_names=true, right=true, max=nothing, width=80)"
+   },
+   {
+    "native_name": "summary",
+    "r_name": "summary.escalc",
+    "signature": "summary(object::Union{EscalcFrame,Escalc}; out_names=[\"sei\", \"zi\", \"pval\", \"ci.lb\", \"ci.ub\"], var_names=nothing, H0=0, append=true, replace=true, level=95, olim=nothing, digits=nothing, transf=nothing, transf_args=(), transf_kwargs=(;))"
+   }
+  ]
+ },
+ "description": "Function that prints escalc results, and also gives inferences for the individual studies/rows of such an object.",
+ "usage": [
+  "print_escalc(stdout, dat)",
+  "dat   # shown with print_escalc at the REPL",
+  "summary(dat)",
+  "summary(dat; transf=exp)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "An escalc result (EscalcFrame or Escalc) obtained with escalc (print_escalc). The first positional argument io is the output stream.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "object",
+   "native_name": "object",
+   "default": null,
+   "description": "An escalc result (EscalcFrame or Escalc) obtained with escalc (summary).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "Integer (or NamedTuple/Dict with est, se, test, pval, ci, var) to specify the number of decimal places to which the printed results should be rounded. The default is to take the value from the object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "out.names",
+   "native_name": "out_names",
+   "default": "[\"sei\", \"zi\", \"pval\", \"ci.lb\", \"ci.ub\"]",
+   "description": "Vector of five strings to specify the variable names for the standard errors, test statistics, p-values, and lower/upper confidence interval bounds. Invalid names are adjusted with a warning.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "var.names",
+   "native_name": "var_names",
+   "default": "nothing",
+   "description": "Vector of two strings to specify the variable names for the estimates and the corresponding sampling variances (the default is to take the value from the object if possible).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "H0",
+   "native_name": "H0",
+   "default": "0",
+   "description": "Numeric value to specify the value under the null hypothesis.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "append",
+   "native_name": "append",
+   "default": "true",
+   "description": "Whether the data in object should be returned together with the additional variables that are calculated by the summary function.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "replace",
+   "native_name": "replace",
+   "default": "true",
+   "description": "Whether existing values for sei, zi, ci.lb, and ci.ub in the data should be replaced. Only relevant when the data already contain these variables. If true, all of the existing values will be overwritten. If false, only missing values will be replaced.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "level",
+   "native_name": "level",
+   "default": "95",
+   "description": "Numeric value between 0 and 100 to specify the confidence interval level.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "olim",
+   "native_name": "olim",
+   "default": "nothing",
+   "description": "Observation limits (lower, upper). If unspecified, no limits are used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "transf",
+   "native_name": "transf",
+   "default": "nothing",
+   "description": "A function to transform the estimates and interval bounds (e.g., transf=exp; see also the transf_* functions). If unspecified, no transformation is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "transf_args / transf_kwargs",
+   "default": "() / (;)",
+   "description": "Additional positional (transf_args) and keyword (transf_kwargs) arguments for the function in transf. For print_escalc, R's ... passes row_names, right and max to print.data.frame; these are named keywords in Julia.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "row_names",
+   "default": "true",
+   "description": "Whether row names are printed.",
+   "availability": "available",
+   "note": "print_escalc only; R passes it through ... to print.data.frame."
+  },
+  {
+   "r_name": null,
+   "native_name": "right",
+   "default": "true",
+   "description": "Whether strings are right-aligned.",
+   "availability": "available",
+   "note": "print_escalc only; R passes it through ... to print.data.frame."
+  },
+  {
+   "r_name": null,
+   "native_name": "max",
+   "default": "nothing",
+   "description": "Maximum number of entries printed.",
+   "availability": "available",
+   "note": "print_escalc only; R passes it through ... to print.data.frame."
+  },
+  {
+   "r_name": null,
+   "native_name": "width",
+   "default": "80",
+   "description": "Line width used for wrapping columns.",
+   "availability": "available",
+   "note": "Only in Julia (R uses options(width))."
+  }
+ ],
+ "details": [],
+ "value": {
+  "summary": "The print function formats and prints the data, so that the estimates and sampling variances are rounded (to the number of digits specified). The summary function creates an object containing the original data (if append is set) and the components listed below. When the transf argument is specified, elements vi, sei, zi, and pval are not included (since these only apply to the untransformed estimates). Note that the actual variable names depend on the out_names (and var_names) arguments. If the data already contain variables with names as specified by out_names, the values for these variables will be overwritten when replace is set (the default); otherwise only missing values are replaced. Printing the result again rounds the added variables to the number of digits specified. In Julia, print_escalc returns nothing. summary returns a new EscalcFrame.",
+  "fields": [
+   {
+    "r_name": "yi",
+    "native_name": "yi",
+    "description": "Estimates (transformed if transf is specified)."
+   },
+   {
+    "r_name": "vi",
+    "native_name": "vi",
+    "description": "Corresponding sampling variances."
+   },
+   {
+    "r_name": "sei",
+    "native_name": "sei",
+    "description": "Corresponding standard errors."
+   },
+   {
+    "r_name": "zi",
+    "native_name": "zi",
+    "description": "Test statistics for testing $H_0{:}\\; \\theta_i = \\text{H0}$ (i.e., (yi-H0)/sei)."
+   },
+   {
+    "r_name": "pval",
+    "native_name": "pval",
+    "description": "Corresponding p-values."
+   },
+   {
+    "r_name": "ci.lb",
+    "native_name": "ci.lb",
+    "description": "Lower confidence interval bounds (transformed if transf is specified)."
+   },
+   {
+    "r_name": "ci.ub",
+    "native_name": "ci.ub",
+    "description": "Upper confidence interval bounds (transformed if transf is specified)."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "If some transformation function has been specified for the transf argument, then yi, ci.lb, and ci.ub will be transformed accordingly. However, vi and sei then still reflect the sampling variances and standard errors of the untransformed values.\n\nThe summary function computes level% Wald-type confidence intervals, which may or may not be the most accurate method for computing confidence intervals for the chosen effect size or outcome measure.\n\nIf the estimates are bounded (e.g., correlations are bounded between -1 and +1, proportions are bounded between 0 and 1), one can use the olim argument to enforce those limits (i.e., the estimates and confidence interval bounds cannot exceed those limits then).",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "escalc"
+ ],
+ "examples": {
+  "file": "examples/rd/print.escalc.jl",
+  "note": ""
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

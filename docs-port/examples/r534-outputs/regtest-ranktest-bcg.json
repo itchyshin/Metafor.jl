@@ -1,0 +1,47 @@
+{
+ "example": "regtest-ranktest-bcg",
+ "note": "Numeric outputs only, from rerunning the example R code; no dataset rows. Values printed by R at 15 significant digits.",
+ "R_version": "R version 4.6.0 (2026-04-24)",
+ "r_5_3_4": {
+  "metafor_version": "5.3.4",
+  "library": "/Users/z3437171/metafor-work/Rlib-5.3-4",
+  "values": {
+   "regtest, model = rma: z value": -0.803329193090801,
+   "regtest, model = rma: p value": 0.421784488855321,
+   "regtest, model = rma: intercept estimate": -0.510431874103036,
+   "regtest, model = rma: intercept CI lower": -1.11822398900878,
+   "regtest, model = rma: intercept CI upper": 0.0973602408027106,
+   "regtest, model = lm: t value (reported as zval)": -1.40128200228933,
+   "regtest, model = lm: p value": 0.188706995081979,
+   "regtest, model = lm: dfs": 11,
+   "regtest, model = lm: intercept estimate": -0.19092864235982,
+   "regtest, model = lm: intercept CI lower": -0.675332350276082,
+   "regtest, model = lm: intercept CI upper": 0.293475065556441,
+   "ranktest: Kendall tau": 0.0256410256410256,
+   "ranktest: p value (exact)": 0.952361907960866,
+   "ranktest, exact = FALSE: Kendall tau": 0.0256410256410256,
+   "ranktest, exact = FALSE: p value": 0.90288494086971
+  }
+ },
+ "r_5_0_1": {
+  "metafor_version": "5.0.1",
+  "library": "/Users/z3437171/Library/R/arm64/4.6/library",
+  "values": {
+   "regtest, model = rma: z value": -0.803329193090801,
+   "regtest, model = rma: p value": 0.421784488855321,
+   "regtest, model = rma: intercept estimate": -0.510431874103036,
+   "regtest, model = rma: intercept CI lower": -1.11822398900878,
+   "regtest, model = rma: intercept CI upper": 0.0973602408027106,
+   "regtest, model = lm: t value (reported as zval)": -1.40128200228933,
+   "regtest, model = lm: p value": 0.188706995081979,
+   "regtest, model = lm: dfs": 11,
+   "regtest, model = lm: intercept estimate": -0.19092864235982,
+   "regtest, model = lm: intercept CI lower": -0.675332350276082,
+   "regtest, model = lm: intercept CI upper": 0.293475065556441,
+   "ranktest: Kendall tau": 0.0256410256410256,
+   "ranktest: p value (exact)": 0.952361907960866,
+   "ranktest, exact = FALSE: Kendall tau": 0.0256410256410256,
+   "ranktest, exact = FALSE: p value": 0.90288494086971
+  }
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "topic": "fitstats",
+ "title": "Fit Statistics and Information Criteria for 'rma' Objects",
+ "r_functions": [
+  "fitstats",
+  "fitstats.rma",
+  "logLik.rma",
+  "deviance.rma",
+  "AIC.rma",
+  "BIC.rma",
+  "nobs.rma",
+  "df.residual.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "fitstats",
+    "r_name": "fitstats.rma",
+    "signature": "fitstats(x::Rma, others::Rma...; REML=nothing)"
+   },
+   {
+    "native_name": "logLik",
+    "r_name": "logLik.rma",
+    "signature": "logLik(x::Rma; REML=nothing)"
+   },
+   {
+    "native_name": "deviance",
+    "r_name": "deviance.rma",
+    "signature": "deviance(x::Rma; REML=nothing)"
+   },
+   {
+    "native_name": "AIC",
+    "r_name": "AIC.rma",
+    "signature": "AIC(x::Rma, others::Rma...; k=2, correct=false)"
+   },
+   {
+    "native_name": "BIC",
+    "r_name": "BIC.rma",
+    "signature": "BIC(x::Rma, others::Rma...)"
+   },
+   {
+    "native_name": "df_residual",
+    "r_name": "df.residual.rma",
+    "signature": "df_residual(x::Rma)"
+   },
+   {
+    "native_name": "nobs",
+    "r_name": "nobs.rma",
+    "signature": "nobs(x::Rma; all=false)"
+   }
+  ]
+ },
+ "description": "Functions that extract the AICc, BIC, AIC, deviance, and log-likelihood values from fitted models.",
+ "usage": [
+  "fitstats(res1, res2)",
+  "logLik(res1)",
+  "deviance(res1)",
+  "AIC(res1, res2)",
+  "AIC(res1, res2; correct=true)",
+  "BIC(res1, res2)",
+  "df_residual(res1)",
+  "nobs(res1; all=true)"
+ ],
+ "arguments": [
+  {
+   "r_name": "object",
+   "native_name": "x",
+   "default": null,
+   "description": "A fitted model (a subtype of Rma, e.g. from rma_uni, rma_mh, rma_peto, rma_glmm, or rma_mv).",
+   "availability": "available",
+   "note": "Named x in Julia."
+  },
+  {
+   "r_name": "...",
+   "native_name": "others...",
+   "default": null,
+   "description": "Optionally more fitted models (only for fitstats, AIC, and BIC).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "REML",
+   "native_name": "REML",
+   "default": "nothing",
+   "description": "Whether the regular or restricted likelihood function should be used to obtain the fit statistics and information criteria. nothing uses the method of estimation (i.e., true if the model was fitted with method=\"REML\" and false otherwise).",
+   "availability": "available",
+   "note": "fitstats, logLik, deviance."
+  },
+  {
+   "r_name": "k",
+   "native_name": "k",
+   "default": "2",
+   "description": "Penalty per parameter. k=2 is the classical AIC.",
+   "availability": "available",
+   "note": "Accepted for compatibility with R but not used yet: the penalty is always 2."
+  },
+  {
+   "r_name": "correct",
+   "native_name": "correct",
+   "default": "false",
+   "description": "Whether the regular (default) or corrected AIC (i.e., AICc) should be returned.",
+   "availability": "available",
+   "note": "AIC only."
+  },
+  {
+   "r_name": "all",
+   "native_name": "all",
+   "default": "false",
+   "description": "Whether various ways to count the number of observations should be returned.",
+   "availability": "available",
+   "note": "nobs only."
+  }
+ ],
+ "details": [],
+ "value": {
+  "summary": "fitstats returns a FitStats object, a 5 x n matrix with rows logLik, deviance, AIC, BIC, and AICc and one column per model (R: a data frame); .ML and .REML give the ML and REML statistics of the first model. logLik returns the (restricted) log-likelihood of the model evaluated at the estimated coefficient(s) as a Float64 (R: an object of class logLik). deviance returns a number with the corresponding deviance. AIC and BIC return either a number with the corresponding AIC, AICc, or BIC or, for several models, a NamedTuple with the number of parameters in each model (df) and the AIC, AICc, or BIC (R: a data frame). df_residual returns the residual degrees of freedom. nobs returns the number of observations (effect size estimates) or, when all=true, a NamedTuple with the counts studies, data, subset, not_na, effective, and df_residual.",
+  "fields": []
+ },
+ "sections": [],
+ "note": "Variance components in the model (e.g., $\\tau^2$ in random/mixed-effects models fitted with rma_uni) are counted as additional parameters in the calculation of the AIC, BIC, and AICc. Also, the fixed effects are counted as parameters in the calculation of the AIC, BIC, and AICc even when using REML estimation.",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mh",
+  "rma_peto",
+  "rma_glmm",
+  "rma_mv",
+  "anova"
+ ],
+ "examples": {
+  "file": "examples/rd/fitstats.jl",
+  "note": ""
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "julia_only": {
+  "names": "Names for the models whose fit statistics are shown side by side (one per model)."
+ }
+}

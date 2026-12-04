@@ -1,0 +1,100 @@
+{
+ "topic": "print.permutest.rma.uni",
+ "title": "Print Method for 'permutest.rma.uni' Objects",
+ "r_functions": [
+  "print.permutest.rma.uni"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "rtext_permutest",
+    "r_name": "print.permutest.rma.uni",
+    "signature": "rtext_permutest(x; digits=nothing, signif_stars=true, signif_legend=nothing, num=false, legend=nothing, beta_names=nothing, alpha_names=nothing)"
+   }
+  ]
+ },
+ "description": "Function that prints the results of permutest (objects of type PermutestRmaUni). rtext_permutest returns the text that R would print, and print(rtext_permutest(x)) displays it.",
+ "usage": [
+  "print(rtext_permutest(x; digits=nothing, signif_stars=true, signif_legend=nothing))"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "(required)",
+   "description": "an object obtained with permutest from a model fitted with rma_uni (or rma_uni with scale, i.e. a location-scale model).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "integer to specify the number of decimal places to which the printed results should be rounded (the default is to take the value from the object).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "signif.stars",
+   "native_name": "signif_stars",
+   "default": "true",
+   "description": "logical to specify whether p-values should be encoded visually with 'significance stars'. In R this defaults to the show.signif.stars option (TRUE unless changed); here the default is true.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "signif.legend",
+   "native_name": "signif_legend",
+   "default": "nothing",
+   "description": "logical to specify whether the legend for the 'significance stars' should be printed. Defaults to the value for signif_stars.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "legend",
+   "default": "nothing",
+   "description": "other arguments. R's hidden legend argument is a named argument here (unspecified means true; a missing value (NaN) means false).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "",
+   "native_name": "num",
+   "default": "false",
+   "description": "whether to number the rows of the coefficient table.",
+   "availability": "available",
+   "note": "Native-only argument."
+  },
+  {
+   "r_name": "",
+   "native_name": "beta_names, alpha_names",
+   "default": "nothing",
+   "description": "coefficient names to use when the object does not carry them (R: rownames(x$beta)).",
+   "availability": "available",
+   "note": "Native-only arguments."
+  }
+ ],
+ "details": [
+  "The output contains:",
+  "- the outcome of the omnibus test for moderators. It is left out when the model has only one coefficient (e.g., just an intercept, as in equal- and random-effects models). Its p-value comes from the permutation test.",
+  "- a table of the estimated coefficients listing each coefficient's standard error, test statistic, p-value, and confidence interval bounds. The p-values rest on permutation tests. With permci set to true, the table shows the permutation-based CI bounds."
+ ],
+ "value": {
+  "summary": "A String with the printed output (R's print method does not return an object).",
+  "fields": []
+ },
+ "sections": [],
+ "note": [],
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "permutest"
+ ],
+ "examples": {
+  "file": null,
+  "note": "The R help page has no examples section; see examples/rd/permutest.jl for printed results."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

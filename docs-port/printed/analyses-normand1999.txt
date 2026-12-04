@@ -1,0 +1,132 @@
+#AUGMENTED
+EE -3.4636126277767247 0.764827521161047 0.0
+DL -13.981721817043937 5.126698339231326 205.40937546791082
+REML -15.106027474390492 8.946552845689622 684.6461528818473
+# ee1
+
+Equal-Effects Model (k = 6)
+
+I^2 (total heterogeneity / total variability):   0.00%
+H^2 (total variability / sampling variability):  0.17
+
+Test for Heterogeneity:
+Q(df = 5) = 0.8597, p-val = 0.9731
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.0294  0.0131  2.2531  0.0243  0.0038  0.0551  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# dl1
+
+Random-Effects Model (k = 6; tau^2 estimator: DL)
+
+tau^2 (estimated amount of total heterogeneity): 0 (SE = 0.0007)
+tau (square root of estimated tau^2 value):      0
+I^2 (total heterogeneity / total variability):   0.00%
+H^2 (total variability / sampling variability):  1.00
+
+Test for Heterogeneity:
+Q(df = 5) = 0.8597, p-val = 0.9731
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.0294  0.0131  2.2531  0.0243  0.0038  0.0551  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# reml1
+
+Random-Effects Model (k = 6; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0 (SE = 0.0006)
+tau (square root of estimated tau^2 value):      0
+I^2 (total heterogeneity / total variability):   0.00%
+H^2 (total variability / sampling variability):  1.00
+
+Test for Heterogeneity:
+Q(df = 5) = 0.8597, p-val = 0.9731
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.0294  0.0131  2.2531  0.0243  0.0038  0.0551  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# ee2
+
+Equal-Effects Model (k = 9)
+
+I^2 (total heterogeneity / total variability):   96.65%
+H^2 (total variability / sampling variability):  29.86
+
+Test for Heterogeneity:
+Q(df = 8) = 238.9158, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -3.4636  0.7648  -4.5286  <.0001  -4.9626  -1.9646  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# dl2
+
+Random-Effects Model (k = 9; tau^2 estimator: DL)
+
+tau^2 (estimated amount of total heterogeneity): 205.4094 (SE = 179.7183)
+tau (square root of estimated tau^2 value):      14.3321
+I^2 (total heterogeneity / total variability):   96.65%
+H^2 (total variability / sampling variability):  29.86
+
+Test for Heterogeneity:
+Q(df = 8) = 238.9158, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval     ci.lb    ci.ub     
+-13.9817  5.1267  -2.7272  0.0064  -24.0299  -3.9336  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# reml2
+
+Random-Effects Model (k = 9; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 684.6462 (SE = 359.7541)
+tau (square root of estimated tau^2 value):      26.1657
+I^2 (total heterogeneity / total variability):   98.97%
+H^2 (total variability / sampling variability):  97.21
+
+Test for Heterogeneity:
+Q(df = 8) = 238.9158, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval     ci.lb   ci.ub    
+-15.1060  8.9466  -1.6885  0.0913  -32.6409  2.4289  . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+

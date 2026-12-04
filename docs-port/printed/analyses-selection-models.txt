@@ -1,0 +1,257 @@
+#AUGMENTED
+# res
+
+Random-Effects Model (k = 81; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.1009 (SE = 0.0245)
+tau (square root of estimated tau^2 value):      0.3176
+I^2 (total heterogeneity / total variability):   81.54%
+H^2 (total variability / sampling variability):  5.42
+
+Test for Heterogeneity:
+Q(df = 80) = 246.9683, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2069  0.0448  4.6175  <.0001  0.1191  0.2947  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# sel1
+
+Random-Effects Model (k = 81; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0811 (SE = 0.0261)
+tau (square root of estimated tau^2 value):      0.2848
+
+Test for Heterogeneity:
+LRT(df = 1) = 37.3674, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.1328  0.0655  2.0267  0.0427  0.0044  0.2612  * 
+
+Test for Selection Model Parameters:
+LRT(df = 1) = 1.7646, p-val = 0.1840
+
+Selection Model Results:
+
+                     k  estimate      se     zval    pval   ci.lb   ci.ub    
+0     < p <= 0.025  25    1.0000     ---      ---     ---     ---     ---    
+0.025 < p <= 1      56    0.5485  0.2495  -1.8097  0.0703  0.0594  1.0375  . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# sel2
+
+Random-Effects Model (k = 81; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0842 (SE = 0.0278)
+tau (square root of estimated tau^2 value):      0.2902
+
+Test for Heterogeneity:
+LRT(df = 1) = 38.2351, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval    ci.lb   ci.ub    
+  0.0725  0.0900  0.8053  0.4206  -0.1040  0.2490    
+
+Test for Selection Model Parameters:
+LRT(df = 2) = 2.7182, p-val = 0.2569
+
+Selection Model Results:
+
+                     k  estimate      se     zval    pval   ci.lb   ci.ub     
+0     < p <= 0.025  25    1.0000     ---      ---     ---     ---     ---     
+0.025 < p <= 0.5    33    0.5022  0.2337  -2.1299  0.0332  0.0442  0.9603   * 
+0.5   < p <= 1      23    0.3410  0.2292  -2.8757  0.0040  0.0000  0.7901  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# sel3
+
+Random-Effects Model (k = 81; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0838 (SE = 0.0283)
+tau (square root of estimated tau^2 value):      0.2896
+
+Test for Heterogeneity:
+LRT(df = 1) = 37.5458, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval    ci.lb   ci.ub    
+  0.0701  0.0973  0.7210  0.4709  -0.1205  0.2607    
+
+Test for Selection Model Parameters:
+LRT(df = 3) = 2.7223, p-val = 0.4364
+
+Selection Model Results:
+
+                     k  estimate      se     zval    pval   ci.lb   ci.ub     
+0     < p <= 0.025  25    1.0000     ---      ---     ---     ---     ---     
+0.025 < p <= 0.1     9    0.5071  0.2476  -1.9908  0.0465  0.0219  0.9924   * 
+0.1   < p <= 0.5    24    0.4934  0.2674  -1.8946  0.0581  0.0000  1.0175   . 
+0.5   < p <= 1      23    0.3353  0.2424  -2.7425  0.0061  0.0000  0.8103  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# sel3d
+
+Random-Effects Model (k = 81; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0838 (SE = 0.0283)
+tau (square root of estimated tau^2 value):      0.2895
+
+Test for Heterogeneity:
+LRT(df = 1) = 37.7609, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval    ci.lb   ci.ub    
+  0.0698  0.0971  0.7188  0.4723  -0.1206  0.2602    
+
+Test for Selection Model Parameters:
+LRT(df = 3) = 2.7223, p-val = 0.4365
+
+Selection Model Results:
+
+                     k  estimate      se     zval    pval   ci.lb   ci.ub     
+0     < p <= 0.025  25    1.0000     ---      ---     ---     ---     ---     
+0.025 < p <= 0.1     9    0.5078  0.2480  -1.9845  0.0472  0.0216  0.9939   * 
+0.1   < p <= 0.5    24    0.4923  0.2664  -1.9059  0.0567  0.0000  1.0000   . 
+0.5   < p <= 1      23    0.3345  0.2416  -2.7546  0.0059  0.0000  0.8080  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_b
+
+Random-Effects Model (k = 23; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0162 (SE = 0.0236)
+tau (square root of estimated tau^2 value):      0.1274
+I^2 (total heterogeneity / total variability):   18.64%
+H^2 (total variability / sampling variability):  1.23
+
+Test for Heterogeneity:
+Q(df = 22) = 27.5518, p-val = 0.1910
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.5552  0.0633  8.7751  <.0001  0.4312  0.6792  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# moderate
+
+Random-Effects Model (k = 23; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0166 (SE = 0.0260)
+tau (square root of estimated tau^2 value):      0.1289
+
+Test for Heterogeneity:
+LRT(df = 1) = 0.6500, p-val = 0.4201
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.5173  0.0689  7.5109  <.0001  0.3823  0.6523  *** 
+
+Test for Selection Model Parameters:
+LRT(df = 0) = 3.4836, p-val = NA
+
+Selection Model Results:
+
+                   k  estimate   se  zval  pval  ci.lb  ci.ub   
+0    < p <= 0.05  18    1.0000  ---   ---   ---    ---    ---   
+0.05 < p <= 0.1    2    0.9000  ---   ---   ---    ---    ---   
+0.1  < p <= 0.5    3    0.7000  ---   ---   ---    ---    ---   
+0.5  < p <= 1      0    0.5000  ---   ---   ---    ---    ---   
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# severe
+
+Random-Effects Model (k = 23; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0162 (SE = 0.0276)
+tau (square root of estimated tau^2 value):      0.1272
+
+Test for Heterogeneity:
+LRT(df = 1) = 0.5434, p-val = 0.4610
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.4820  0.0693  6.9582  <.0001  0.3462  0.6177  *** 
+
+Test for Selection Model Parameters:
+LRT(df = 0) = 6.0629, p-val = NA
+
+Selection Model Results:
+
+                   k  estimate   se  zval  pval  ci.lb  ci.ub   
+0    < p <= 0.05  18    1.0000  ---   ---   ---    ---    ---   
+0.05 < p <= 0.1    2    0.7000  ---   ---   ---    ---    ---   
+0.1  < p <= 0.5    3    0.5000  ---   ---   ---    ---    ---   
+0.5  < p <= 1      0    0.3000  ---   ---   ---    ---    ---   
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# sel_b
+
+Random-Effects Model (k = 23; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0077 (SE = 0.0219)
+tau (square root of estimated tau^2 value):      0.0877
+
+Test for Heterogeneity:
+LRT(df = 1) = 0.1542, p-val = 0.6945
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.4690  0.0924  5.0776  <.0001  0.2880  0.6501  *** 
+
+Test for Selection Model Parameters:
+LRT(df = 1) = 1.4722, p-val = 0.2250
+
+Selection Model Results:
+
+                     k  estimate      se     zval    pval   ci.lb   ci.ub    
+0     < p <= 0.025  13    1.0000     ---      ---     ---     ---     ---    
+0.025 < p <= 1      10    0.4404  0.2967  -1.8859  0.0593  0.0000  1.0220  . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+

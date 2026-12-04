@@ -1,0 +1,229 @@
+{
+ "topic": "vcalc",
+ "title": "Construct or Approximate the Variance-Covariance Matrix of Dependent Effect Size Estimates",
+ "r_functions": [
+  "vcalc"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "vcalc",
+    "r_name": "vcalc",
+    "signature": "vcalc(vi, cluster; subgroup=nothing, obs=nothing, type=nothing, time1=nothing, time2=nothing, grp1=nothing, grp2=nothing, w1=nothing, w2=nothing, data=nothing, rho=nothing, phi=nothing, rvars=nothing, checkpd=true, nearpd=false, sparse=false)"
+   }
+  ]
+ },
+ "description": "Builds or approximates a variance-covariance matrix for dependent effect size estimates. More exactly, the matrix concerns their sampling errors and is the V matrix that rma_mv takes as input.",
+ "usage": [
+  "vcalc(vi, cluster; subgroup=nothing, obs=nothing, type=nothing, time1=nothing, time2=nothing, grp1=nothing, grp2=nothing, w1=nothing, w2=nothing, data=nothing, rho=nothing, phi=nothing, rvars=nothing, checkpd=true, nearpd=false, sparse=false)"
+ ],
+ "arguments": [
+  {
+   "r_name": "vi",
+   "native_name": "vi",
+   "default": "(required)",
+   "description": "numeric Vector to specify the sampling variances of the effect size estimates, or a column name (Symbol or String) of data. A single value is recycled for every row.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "cluster",
+   "native_name": "cluster",
+   "default": "(required)",
+   "description": "Vector to specify the clustering variable (e.g., study), or a column name of data.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "subgroup",
+   "native_name": "subgroup",
+   "default": "none",
+   "description": "optional vector to specify different (independent) subgroups within clusters.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "obs",
+   "native_name": "obs",
+   "default": "none",
+   "description": "optional vector to distinguish different estimates corresponding to the same construct or response/dependent variable.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "type",
+   "native_name": "type",
+   "default": "none",
+   "description": "optional vector to distinguish different types of constructs or response/dependent variables underlying the estimates.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "time1",
+   "native_name": "time1",
+   "default": "none",
+   "description": "optional numeric vector to specify the time points when the estimates were obtained (in the first condition if the estimates represent contrasts between two conditions).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "time2",
+   "native_name": "time2",
+   "default": "none",
+   "description": "optional numeric vector to specify the time points when the estimates were obtained in the second condition (only relevant when the estimates represent contrasts between two conditions).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "grp1",
+   "native_name": "grp1",
+   "default": "none",
+   "description": "optional vector to specify the group of the first condition when the estimates represent contrasts between two conditions.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "grp2",
+   "native_name": "grp2",
+   "default": "none",
+   "description": "optional vector to specify the group of the second condition when the estimates represent contrasts between two conditions.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "w1",
+   "native_name": "w1",
+   "default": "none",
+   "description": "optional numeric vector to specify the size of the group (or more generally, the inverse-sampling variance weight) of the first condition when the estimates represent contrasts between two conditions.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "w2",
+   "native_name": "w2",
+   "default": "none",
+   "description": "optional numeric vector to specify the size of the group (or more generally, the inverse-sampling variance weight) of the second condition when the estimates represent contrasts between two conditions.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "data",
+   "native_name": "data",
+   "default": "none",
+   "description": "optional data (a NamedTuple, Dict or DataFrame-like table of columns) containing the variables given by name to the arguments above.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "rho",
+   "native_name": "rho",
+   "default": "none",
+   "description": "argument to specify the correlation(s) of estimates measured concurrently: a scalar; a 2-element Vector [within, between] when both obs and type are given; a labelled correlation matrix given as a NamedTuple (mat=M, names=[...]); or a 2-element Vector of such elements (within-construct first, then between-construct). See Details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "phi",
+   "native_name": "phi",
+   "default": "none",
+   "description": "argument to specify the autocorrelation of estimates measured at different time points. See Details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "rvars",
+   "native_name": "rvars",
+   "default": "none",
+   "description": "optional argument for specifying the variables that correspond to the correlation matrices of the studies, given as a Vector of column names of data or directly as a k x m matrix (if this is specified, all arguments above except for cluster and subgroup are ignored, with a warning). See Details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "checkpd",
+   "native_name": "checkpd",
+   "default": "true",
+   "description": "logical to specify whether to check that the variance-covariance matrices within clusters are positive definite (the default is true). A warning names each cluster where this is not the case. See Note.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "nearpd",
+   "native_name": "nearpd",
+   "default": "false",
+   "description": "logical to specify whether a non-positive definite within-cluster correlation matrix should be replaced by the nearest positive definite correlation matrix (computed as by the nearPD function of the R package Matrix). See Note.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "sparse",
+   "native_name": "sparse",
+   "default": "false",
+   "description": "logical to specify whether the variance-covariance matrix should be returned as a sparse matrix (the default is false). Accepted for compatibility; the values are always returned as a dense matrix.",
+   "availability": "available",
+   "note": "Sparse output is not available yet; the same values are returned as a dense matrix."
+  },
+  {
+   "r_name": "...",
+   "native_name": "",
+   "default": "",
+   "description": "other arguments.",
+   "availability": "not available yet",
+   "note": "There is no catch-all argument in Julia."
+  }
+ ],
+ "details": [
+  "Models of the standard meta-analytic kind, for example those fitted via the rma_uni function, assume that estimates are independent of each other, or more exactly that their sampling errors are. This assumption usually fails when several estimates are based on a single sample of subjects (or other study units). It also fails when the subjects behind different estimates overlap, even if only in part.",
+  "This function builds, or approximates, the sampling-error variance-covariance matrix for dependent effect size estimates (the matrix holding their sampling variances and covariances) in many different circumstances. The result is the so-called V matrix, which multilevel/multivariate meta-analytic models fitted with the rma_mv function may need as input. Meta-analyses with complex dependency structures follow a general workflow, and recommendations for it can be found in misc-recs.",
+  "Argument cluster gives the clustering variable. Rows sharing a value of this variable may be dependent, whereas rows with different values are treated as independent. In most applications, cluster is a study identifier.",
+  "A cluster can contain distinct subgroups, and subjects do not overlap across these subgroups. Argument subgroup separates such subgroups. Within a cluster, rows sharing a subgroup value may be dependent, but rows with different subgroup values are treated as independent despite belonging to one cluster. For this reason, 'cluster' from here on effectively stands for cluster and subgroup taken together.",
+  "Several estimates in one cluster can be dependent for a number of different reasons, listed here:",
+  "1. A study may measure the construct it is interested in (for instance severity of depression) with different scales or instruments (e.g., the BDI, the Beck Depression Inventory, and the HDRS, the Hamilton Depression Rating Scale). Several effect size estimates can then be computed for one group of subjects (e.g., treatment versus control on each scale). The estimates serve as different 'observations' of the effect for one type of construct.",
+  "Argument obs separates the different estimates of the same construct. When obs is given, argument rho must be given too, to state how strongly the sampling errors of these estimates are correlated. This correlation is usually unknown. The correlation among the scales, or a rough 'guestimate' of it, can therefore serve as a proxy (namely how strongly BDI and HDRS measurements typically correlate).",
+  "Instead of a single value, rho can also be an entire correlation matrix that lists the correlation of every pair of obs values. In Julia, one passes the matrix as a NamedTuple (mat=M, names=[...]). Here names has to match the unique values of the obs variable.",
+  "2. The same group of subjects may be measured on different kinds of constructs, or more broadly on different kinds of response/dependent variables (e.g., severity of depression on the BDI and severity of anxiety on the State-Trait Anxiety Inventory (STAI)). When a meta-analysis cares about this, effect size estimates can be computed for each 'type' of construct.",
+  "Argument type separates the estimates of these different construct types. If type is given, rho must be given too, to specify the correlation between the sampling errors of estimates of different types. Again, the correlation among the scales is typically used as a proxy here (namely how strongly BDI and STAI measurements typically correlate).",
+  "Again, rho can be an entire correlation matrix, listing the correlation of every pair of type values. The labels of this matrix must correspond to the distinct values of the type variable.",
+  "3. With several construct types, at least some studies may also use multiple scales or instruments for the same construct. This again yields several estimates that are 'observations' of one construct type. To specify the construct types and the observations within them, combine arguments type and obs. Here rho then needs to be a two-element Vector: the first value is the within-construct correlation and the second is the between-construct correlation. Alternatively, rho can be a 2-element Vector whose first element is a scalar or a whole labelled correlation matrix (mat=M, names=[...]) for the within-construct correlation(s), and whose second element is a scalar or a whole labelled correlation matrix for the between-construct correlation(s). As above, the names of any matrix must match the unique values of the obs and/or type variables.",
+  "4. A construct measured with one scale may be assessed repeatedly, so that estimates for one group of subjects exist at several time points (e.g., right when treatment ended, then at short-term follow-up, then at long-term follow-up). The time points at which the estimates were obtained are given by argument time1. The autocorrelation among the sampling errors of two estimates that are one unit apart on the time1 variable must then be given too, via argument phi. As above, the autocorrelation of the measurements themselves can serve as a proxy.",
+  "If several constructs and/or scales were also assessed at the different time points, arguments type and/or obs can be used, combined with rho as needed, to tell apart the estimates for the various constructs and/or scales.",
+  "5. A number of effect size measures express the difference between two conditions, that is, a contrast. Examples are log risk/odds ratios, risk differences, log-transformed ratios of means, and raw or standardized mean differences. A study with more than two conditions allows several such contrasts (e.g., treatment A compared with a control condition, and treatment B compared with that same control condition), each with its own estimate. Information from the 'shared' condition (here, the control) is reused, so the estimates become correlated.",
+  "To account for this, grp1 and grp2 indicate, for each estimate within a cluster, the two groups that entered the comparison (e.g., in the example above, grp1=[2,3] and grp2=[1,1] would be a valid coding, and it does not matter whether identifiers are numbers or strings).",
+  "The correlation that a shared condition induces between two contrast-type estimates depends on how large the groups are behind the two estimates (or, more generally, on the weights, i.e., inverse sampling variances, of the outcomes specific to each condition). By default, all conditions are assumed to have identical group sizes (weights), which implies a correlation of 0.5. When the group sizes (weights) are known, they can be supplied via arguments w1 and w2. The function then uses them to compute a more accurate estimate of the correlation induced by the shared condition.",
+  "A contrast-type estimate can also come from a between-subjects or from a within-subjects design. If at least one of the contrast-type estimates comes from a within-subjects design, time1 and time2 must be combined with grp1 and grp2, so that each estimate states which group(s) and time point(s) it involves.",
+  "For instance, grp1=[2,3] and grp2=[1,1] as above, combined with time1=[1,1] and time2=[1,1], describes a between-subjects design with three groups, where two estimates contrast groups 2 and 3 against group 1 at a single time point. In contrast, grp1=[1,1] and grp2=[1,1] combined with time1=[2,3] and time2=[1,1] describes a within-subjects design, where two estimates contrast time points 2 and 3 against time point 1 in a single group. Argument phi again gives the autocorrelation of the measurements within groups (for the within-subjects design above, the autocorrelation between time points 2 and 1, or equivalently between time points 3 and 2).",
+  "All the arguments above can be combined, which covers a fairly wide range of dependency types.",
+  {
+   "heading": "Using the `rvars` Argument",
+   "paragraphs": [
+    "An alternative way to build the variance-covariance matrix is the rvars argument. With it, one gives the column names in data that hold each study's correlation matrix, as a Vector (e.g., [:r1, :r2, :r3]), or passes the corresponding k x m matrix directly.",
+    "Write $k_i$ for the number of rows in the $i$th cluster. The correlation matrix comes from the first $k_i$ variables of rvars, and combining it with the sampling variances (given via vi) gives the variance-covariance matrix. Suppose there are three studies: the first has two correlated estimates, the second has a single estimate, and the third has four correlated estimates. The data should then be laid out as follows:",
+    "study  yi  vi  r1  r2  r3  r4\n=============================\n    1   .   .   1  NA  NA  NA\n    1   .   .  .6   1  NA  NA\n-----------------------------\n    2   .   .   1  NA  NA  NA\n-----------------------------\n    3   .   .   1  NA  NA  NA\n    3   .   .  .8   1  NA  NA\n    3   .   .  .5  .5   1  NA\n    3   .   .  .5  .5  .8   1\n=============================",
+    "with rvars=[:r1, :r2, :r3, :r4]. Of the submatrices defined by the rvars variables, only the lower triangular part is used. The rows of a given study must also be consecutive in the dataset, as shown above. R has a shorthand for a consecutive range of columns (r1:r4), but it is not available in Julia, so the columns have to be listed explicitly.",
+    "rvars must name as many variables as the largest cluster has rows (in smaller clusters, the irrelevant variables may be left as missing, as described above)."
+   ]
+  }
+ ],
+ "value": {
+  "summary": "A k x k variance-covariance matrix (Matrix{Float64}), where k denotes the length of the vi variable (i.e., the number of rows in the dataset). Sparse output (sparse=true) and R's vcovmat class are not available yet; the matrix is always dense.",
+  "fields": []
+ },
+ "sections": [],
+ "note": [
+  "Depending on the data structure, the specified variables, and the specified values for rho and/or phi, it is possible that the constructed variance-covariance matrix is not positive definite within one or more clusters (this is checked when checkpd is true, which is the default). If such non-positive definite submatrices are found, the reasons for this should be carefully checked since this might indicate misapplication of the function and/or the specification of implausible values for rho and/or phi.",
+  "When setting nearpd to true, the nearest positive definite correlation matrix (as computed by the nearPD function of the R package Matrix) is used for variance-covariance submatrices that are not positive definite. This should only be used cautiously and after understanding why these matrices are not positive definite.",
+  "The R function was written by Wolfgang Viechtbauer, with some tweaks to speed up the computations by James Pustejovsky."
+ ],
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "escalc",
+  "rcalc",
+  "rma_mv"
+ ],
+ "examples": {
+  "file": "examples/rd/vcalc.jl",
+  "note": "Translation of the examples section of the R help page."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

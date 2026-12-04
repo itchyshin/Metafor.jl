@@ -1,0 +1,62 @@
+{
+ "topic": "cmicalc",
+ "title": "Calculate the Bias Correction Factor for SMDs and Related Measures",
+ "r_functions": [
+  "cmicalc"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "cmicalc",
+    "r_name": "cmicalc",
+    "signature": "cmicalc(mi; correct=true)"
+   }
+  ]
+ },
+ "description": "Function that computes the factor correcting bias in standardized mean differences and related measures.",
+ "usage": [
+  "cmicalc(mi; correct=true)",
+  "cmicalc(mi)",
+  "cmicalc(mi; correct=\"approx\")"
+ ],
+ "arguments": [
+  {
+   "r_name": "mi",
+   "native_name": "mi",
+   "default": null,
+   "description": "Numeric vector (a Vector or a single number).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "method",
+   "native_name": "correct",
+   "default": "true",
+   "description": "String to specify whether the exact (\"exact\") or the approximate (\"approx\") formula should be used.",
+   "availability": "available",
+   "note": "In Julia the argument is called correct: true (the exact formula), false (no correction, which gives 1), or the strings \"exact\" and \"approx\" (abbreviations allowed)."
+  }
+ ],
+ "details": [
+  "Cohen's d values, i.e., standardized mean differences, are slightly biased upward and tend to be too large on average. Hedges (1981) derived a correction factor that removes this bias, which gives the values commonly called Hedges' g.",
+  "$m_i$ is the input from which the function computes the bias correction factor. For standardized mean differences, $m_i = n_{1i} + n_{2i} - 2$, with $n_{1i}$ and $n_{2i}$ the numbers of subjects in the two groups. The same factor serves for several related measures, for example standardized mean changes, though $m_i$ may then have to be calculated in a different way.",
+  "The default, correct=true, applies the exact formula (equation 6e in Hedges, 1981): $c(m_i) = \\Gamma(m_i/2) / (\\sqrt{m_i/2}\\,\\Gamma((m_i-1)/2))$. Setting correct=\"approx\" switches to the (very accurate) approximation $c(m_i) = 1 - 3/(4m_i - 1)$ (first equation on page 114 in Hedges, 1981). The result is NaN for $m_i \\le 1$."
+ ],
+ "value": {
+  "summary": "A numeric vector (Vector{Float64}) of the same length as mi.",
+  "fields": []
+ },
+ "sections": [],
+ "note": "The notation $c(m_i)$ follows Hedges (1981). Later publications often denote the bias correction factor $J$ or $J(m_i)$.",
+ "references": [
+  "Hedges, L. V. (1981). Distribution theory for Glass's estimator of effect size and related estimators. Journal of Educational Statistics, 6(2), 107-128. https://doi.org/10.3102/10769986006002107"
+ ],
+ "see_also": [
+  "escalc"
+ ],
+ "examples": {
+  "file": "examples/rd/cmicalc.jl",
+  "note": "The R examples of this help page, translated line by line."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

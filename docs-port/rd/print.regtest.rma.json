@@ -1,0 +1,80 @@
+{
+ "topic": "print.regtest.rma",
+ "title": "Print Method for 'regtest' Objects",
+ "r_functions": [
+  "print.regtest"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "rtext_regtest",
+    "r_name": "print.regtest",
+    "signature": "rtext_regtest(x; digits=nothing, ret_fit=false)"
+   }
+  ]
+ },
+ "description": "Function that prints the results of regtest (R class \"regtest\").",
+ "usage": [
+  "rtext_regtest(x; digits=nothing, ret_fit=false)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "a result of regtest.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "integer to specify the number of decimal places to which the printed results should be rounded (the default is to take the value from the object).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ret.fit",
+   "native_name": "ret_fit",
+   "default": "false",
+   "description": "logical to specify whether the full results from the fitted model should also be shown.",
+   "availability": "available",
+   "note": "ret_fit=true throws an error, because regtest does not keep the fitted model in Julia. The default is false rather than the value stored in the object."
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "other arguments.",
+   "availability": "not available yet",
+   "note": "Julia has no other arguments here."
+  }
+ ],
+ "details": [
+  "the model used in the regression test",
+  "the predictor used in the regression test",
+  "the fitted model's results, shown only when ret_fit=true",
+  "the test statistic of the regression test",
+  "the test statistic's degrees of freedom, given only when the statistic follows a t-distribution",
+  "the matching p-value",
+  "the 'limit estimate' with its CI, but only for predictors \"sei\", \"vi\", \"ninv\", or \"sqrtninv\" and only if the model has no additional moderators"
+ ],
+ "value": {
+  "summary": "The function returns the printed text as a String (the same text that R writes to the console); print it to show it.",
+  "fields": []
+ },
+ "sections": [],
+ "note": null,
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "regtest"
+ ],
+ "examples": {
+  "file": null,
+  "note": "The R help page has no examples."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

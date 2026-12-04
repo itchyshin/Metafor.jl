@@ -1,0 +1,60 @@
+{
+ "topic": "replmiss",
+ "title": "Replace Missing Values in a Vector",
+ "r_functions": [
+  "replmiss"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "replmiss",
+    "r_name": "replmiss",
+    "signature": "replmiss(x, y=nothing; data=nothing)"
+   }
+  ]
+ },
+ "description": "Function for substituting missing values (missing or NaN) in a vector.",
+ "usage": [
+  "replmiss(x, y; data=nothing)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "(required)",
+   "description": "vector that may include one or more missing values. Lists (Vector{Any}), factors (HFactor), matrices and HelperFrames are also accepted; with data, a Symbol names a column of data.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "y",
+   "native_name": "y",
+   "default": "nothing",
+   "description": "either a scalar or a vector of the same length as x with the value(s) to replace missing values with. If y is empty, x is returned unchanged.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "data",
+   "native_name": "data",
+   "default": "nothing",
+   "description": "optional data frame containing the variables given to the arguments above.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [],
+ "value": {
+  "summary": "Vector x with the missing values replaced based on the scalar or vector y. An error is raised if the lengths of x and y differ and y is not a single value.",
+  "fields": []
+ },
+ "sections": [],
+ "note": [],
+ "references": [],
+ "see_also": [],
+ "examples": {
+  "file": "examples/rd/replmiss.jl",
+  "note": "Translation of the examples section of the R help page."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

@@ -1,0 +1,86 @@
+{
+ "topic": "print.anova.rma",
+ "title": "Print Methods for 'anova.rma' and 'list.anova.rma' Objects",
+ "r_functions": [
+  "print.anova.rma",
+  "print.list.anova.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "show / rtext",
+    "r_name": "print.anova.rma",
+    "signature": "rtext(x; digits=nothing)  # display(x) prints the same text"
+   },
+   {
+    "native_name": "format_list_anova",
+    "r_name": "print.list.anova.rma",
+    "signature": "format_list_anova(x::ListAnovaRma; digits=nothing)"
+   }
+  ]
+ },
+ "description": "Functions that print what anova returns (R classes \"anova.rma\" and \"list.anova.rma\").",
+ "usage": [
+  "display(res)  # res = anova(...)",
+  "print(rtext(res; digits=nothing))",
+  "print(format_list_anova(x; digits=nothing))"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "The result of anova: a single test (AnovaWald or AnovaLRT) or a list of tests (ListAnovaRma).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "Integer: number of decimal places to which the printed results are rounded (the default is to take the value from the object).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "",
+   "default": null,
+   "description": "Other arguments.",
+   "availability": "not available yet",
+   "note": "No further arguments are accepted."
+  }
+ ],
+ "details": [
+  "When one or several model coefficients are tested with a Wald-type test, the output contains the test statistic, which is either a chi-square or an F-value, and its p-value.",
+  "Tests of one or several contrasts produce output with the estimated contrast value, its standard error, the test statistic (a z-value or a t-value), and the p-value.",
+  "When two model objects are compared, the output lists:",
+  "the parameter counts of the full model and of the reduced model.",
+  "the log-likelihood, AIC, BIC and AICc of the full model and of the reduced model.",
+  "the value taken by the likelihood ratio test statistic.",
+  "the matching p-value.",
+  "the statistic of the (residual) heterogeneity test, given for the full model and for the reduced model.",
+  "the $\\tau^2$ estimate of each model, full and reduced. Not shown for equal-effects models.",
+  "the percentage of the reduced model's heterogeneity that the full model accounts for (missing for rma_mv fits). It can be seen as a pseudo $R^2$ statistic (Raudenbush, 2009). The value may be inaccurate unless $k$ is large (López-López et al., 2014).",
+  "For comparisons of rma_mv models, the final two items are not given."
+ ],
+ "value": {
+  "summary": "display and print write the text and return nothing; rtext and format_list_anova return it as a String.",
+  "fields": []
+ },
+ "sections": [],
+ "note": null,
+ "references": [
+  "López-López, J. A., Marín-Martínez, F., Sánchez-Meca, J., Van den Noortgate, W., & Viechtbauer, W. (2014). Estimation of the predictive power of the model in mixed-effects meta-regression: A simulation study. British Journal of Mathematical and Statistical Psychology, 67(1), 30--48. https://doi.org/10.1111/bmsp.12002",
+  "Raudenbush, S. W. (2009). Analyzing effect sizes: Random effects models. In H. Cooper, L. V. Hedges, & J. C. Valentine (Eds.), The handbook of research synthesis and meta-analysis (2nd ed., pp. 295--315). New York: Russell Sage Foundation.",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "anova"
+ ],
+ "examples": {
+  "file": null,
+  "note": "The R help page has no examples section."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

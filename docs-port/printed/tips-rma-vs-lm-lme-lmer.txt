@@ -1,0 +1,140 @@
+#MIXED
+# res
+
+
+Random-Effects Model (k = 16; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0081 (SE = 0.0055)
+tau (square root of estimated tau^2 value):      0.0901
+I^2 (total heterogeneity / total variability):   61.73%
+H^2 (total variability / sampling variability):  2.61
+
+Test for Heterogeneity:
+Q(df = 15) = 38.1595, p-val = 0.0009
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.1499  0.0316  4.7501  <.0001  0.0881  0.2118  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_ml
+
+
+Random-Effects Model (k = 16; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0069 (SE = 0.0047)
+tau (square root of estimated tau^2 value):      0.0832
+I^2 (total heterogeneity / total variability):   57.94%
+H^2 (total variability / sampling variability):  2.38
+
+Test for Heterogeneity:
+Q(df = 15) = 38.1595, p-val = 0.0009
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.1487  0.0302  4.9306  <.0001  0.0896  0.2079  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+RmaUni(method=REML, k=16, p=1, tau2=0.0081, beta=[0.1499])
+
+8.609559599033615 9.782895046560816
+
+# res_mv
+
+
+Multivariate Meta-Analysis Model (k = 16; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed  factor 
+sigma^2    0.0081  0.0901     16     no   study 
+
+Test for Heterogeneity:
+Q(df = 15) = 38.1595, p-val = 0.0009
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.1499  0.0316  4.7502  <.0001  0.0881  0.2118  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+[0.008109569000812738]
+
+[0.14991798842487963] [0.03276999613398645] [0.03156103310823748]
+
+# res_kh
+
+
+Random-Effects Model (k = 16; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0081 (SE = 0.0055)
+tau (square root of estimated tau^2 value):      0.0901
+I^2 (total heterogeneity / total variability):   61.73%
+H^2 (total variability / sampling variability):  2.61
+
+Test for Heterogeneity:
+Q(df = 15) = 38.1595, p-val = 0.0009
+
+Model Results:
+
+estimate      se    tval  df    pval   ci.lb   ci.ub      
+  0.1499  0.0328  4.5749  15  0.0004  0.0801  0.2198  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+[0.032769996133986436]
+
+[0.14991714851715002] 0.00810956082391103 [0.03155996016554666]
+
+[0.14874196245655658] 0.0069263445949006115 [0.030166844711192804]
+
+# res_age
+
+
+Mixed-Effects Model (k = 16; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0072 (SE = 0.0054)
+tau (square root of estimated tau^2 value):             0.0846
+I^2 (residual heterogeneity / unaccounted variability): 56.50%
+H^2 (unaccounted variability / sampling variability):   2.30
+R^2 (amount of heterogeneity accounted for):            11.76%
+
+Test for Residual Heterogeneity:
+QE(df = 14) = 30.9050, p-val = 0.0057
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 1.4286, p-val = 0.2320
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt    0.2741  0.1090   2.5147  0.0119   0.0605  0.4877  * 
+meanage   -0.0024  0.0020  -1.1952  0.2320  -0.0063  0.0015    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+[0.2740737859163163, -0.002402731459277312] [0.27407378591631715, -0.0024027314592773266]
+
+#NOTES
+show of fit_mm_reml raised: MethodError: no method matching size(::MixedModels.ReMat{Float64, 1}) The function `size` exists, but no method is defined for this combination of argument types. You may need to implement the `length
+show of fit_mm_ml raised: MethodError: no method matching size(::MixedModels.ReMat{Float64, 1}) The function `size` exists, but no method is defined for this combination of argument types. You may need to implement the `length

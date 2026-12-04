@@ -1,0 +1,129 @@
+{
+ "topic": "methods.list.rma",
+ "title": "Methods for 'list.rma' Objects",
+ "r_functions": [
+  "as.data.frame.list.rma",
+  "as.matrix.list.rma",
+  "[.list.rma",
+  "head.list.rma",
+  "tail.list.rma",
+  "$<-.list.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "as_data_frame_list_rma",
+    "r_name": "as.data.frame.list.rma",
+    "signature": "as_data_frame_list_rma(x)"
+   },
+   {
+    "native_name": "as_matrix_list_rma",
+    "r_name": "as.matrix.list.rma",
+    "signature": "as_matrix_list_rma(x)"
+   },
+   {
+    "native_name": "subset_list_rma",
+    "r_name": "[.list.rma",
+    "signature": "subset_list_rma(x, i=nothing)"
+   },
+   {
+    "native_name": "head_list_rma",
+    "r_name": "head.list.rma",
+    "signature": "head_list_rma(x, n::Integer=6)"
+   },
+   {
+    "native_name": "tail_list_rma",
+    "r_name": "tail.list.rma",
+    "signature": "tail_list_rma(x, n::Integer=6)"
+   },
+   {
+    "native_name": "set_list_rma",
+    "r_name": "$<-.list.rma",
+    "signature": "set_list_rma(x, name, value)"
+   }
+  ]
+ },
+ "description": "Methods that work on objects of class `\"list.rma\"` (`RmaList` in Julia).",
+ "usage": [
+  "as_data_frame_list_rma(x)",
+  "as_matrix_list_rma(x)",
+  "subset_list_rma(x, i=nothing)",
+  "head_list_rma(x, n::Integer=6)",
+  "tail_list_rma(x, n::Integer=6)",
+  "set_list_rma(x, name, value)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "(required)",
+   "description": "an object of class `\"list.rma\"`.",
+   "availability": "available",
+   "note": "Julia: an `RmaList` object, as returned for example by `rstudent`, `rstandard`, `influence` or `predict`."
+  },
+  {
+   "r_name": "i",
+   "native_name": "i",
+   "default": "nothing",
+   "description": "the rows to select (for the `[` method).",
+   "availability": "available",
+   "note": "Julia: a Bool vector, 1-based integer positions, or a function that takes `x` and returns one of these (the counterpart of R's lookup of variables inside `x`)."
+  },
+  {
+   "r_name": "n",
+   "native_name": "n",
+   "default": "6",
+   "description": "the number of rows to return (for the `head` and `tail` methods); a negative value returns all but the last (or first) $|n|$ rows.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "name",
+   "native_name": "name",
+   "default": "(required)",
+   "description": "the name of the element to replace or add (for the `$<-` method).",
+   "availability": "available",
+   "note": "Julia: a string; dots are converted to underscores."
+  },
+  {
+   "r_name": "value",
+   "native_name": "value",
+   "default": "(required)",
+   "description": "the new values of the element (for the `$<-` method).",
+   "availability": "available",
+   "note": "Julia: the function returns a new object rather than changing `x` in place."
+  },
+  {
+   "r_name": "...",
+   "native_name": "(none)",
+   "default": "",
+   "description": "other arguments.",
+   "availability": "available",
+   "note": "Julia: these functions take no further arguments."
+  }
+ ],
+ "details": [
+  "Julia implements the methods as plain functions, each taking an `RmaList` object as its first argument. Element names can also be used to index the object (`sav.z`), and the elements that come before `slab` make up the columns of the table.",
+  "With `as_data_frame_list_rma`, the columns come back as an `RFrame` whose row names are the study labels. The elements `cr.lb` and `cr.ub` are dropped, and `se` is dropped too if the values were transformed. `as_matrix_list_rma` gives the columns as a matrix, whose row names are likewise the study labels. `subset_list_rma`, `head_list_rma` and `tail_list_rma` each give back a new `RmaList`, or `nothing` if the selection is empty or lies outside the object."
+ ],
+ "value": {
+  "summary": "",
+  "fields": []
+ },
+ "sections": [],
+ "note": "For the `[` method, any variables specified as part of the `i` argument will be searched for within object `x` first (see 'Examples'). Julia evaluates arguments before the call, so the same effect is obtained by passing a function, e.g. `subset_list_rma(sav, x -> abs.(x.z) .> 1.96)`.",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rstudent",
+  "rstandard",
+  "influence",
+  "predict"
+ ],
+ "examples": {
+  "file": "examples/rd/methods.list.rma.jl",
+  "note": "Each example of the R help page is run in Julia, in the same order: log odds ratios for dat.viechtbauer2021, a mixed-effects meta-regression on dose, the studentized residuals, and the rows with $|z| > 1.96$ selected with a Bool mask and with a function of the object."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

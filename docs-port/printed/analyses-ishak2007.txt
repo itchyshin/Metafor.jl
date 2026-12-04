@@ -1,0 +1,110 @@
+#AUGMENTED
+# res_har
+
+Multivariate Meta-Analysis Model (k = 82; method: REML)
+
+Variance Components:
+
+outer factor: study (nlvls = 46)
+inner factor: time  (nlvls = 4)
+
+             estim    sqrt  k.lvl  fixed  level 
+tau^2.1    22.7258  4.7672     24     no      1 
+tau^2.2    33.7295  5.8077     22     no      2 
+tau^2.3    26.1426  5.1130     25     no      3 
+tau^2.4    31.1803  5.5839     11     no      4 
+rho         0.8832                    no        
+
+Test for Residual Heterogeneity:
+QE(df = 78) = 856.1635, p-val < .0001
+
+Test of Moderators (coefficients 1:4):
+QM(df = 4) = 873.1568, p-val < .0001
+
+Model Results:
+
+            estimate      se      zval    pval     ci.lb     ci.ub      
+occasiont1  -25.9047  1.0118  -25.6022  <.0001  -27.8879  -23.9216  *** 
+occasiont2  -27.4608  1.1406  -24.0768  <.0001  -29.6963  -25.2254  *** 
+occasiont3  -28.6559  1.0321  -27.7634  <.0001  -30.6789  -26.6330  *** 
+occasiont4  -26.4934  1.3817  -19.1743  <.0001  -29.2015  -23.7853  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_ar
+
+Multivariate Meta-Analysis Model (k = 82; method: REML)
+
+Variance Components:
+
+outer factor: study (nlvls = 46)
+inner factor: time  (nlvls = 4)
+
+             estim    sqrt  fixed 
+tau^2      26.6874  5.1660     no 
+rho         0.8656             no 
+
+Test for Residual Heterogeneity:
+QE(df = 78) = 856.1635, p-val < .0001
+
+Test of Moderators (coefficients 1:4):
+QM(df = 4) = 848.0628, p-val < .0001
+
+Model Results:
+
+            estimate      se      zval    pval     ci.lb     ci.ub      
+occasiont1  -25.9418  1.0836  -23.9404  <.0001  -28.0656  -23.8180  *** 
+occasiont2  -27.3937  1.0519  -26.0414  <.0001  -29.4554  -25.3319  *** 
+occasiont3  -28.7054  1.0498  -27.3438  <.0001  -30.7629  -26.6478  *** 
+occasiont4  -26.3970  1.3421  -19.6687  <.0001  -29.0274  -23.7666  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_car
+
+Multivariate Meta-Analysis Model (k = 82; method: REML)
+
+Variance Components:
+
+outer factor: study  (nlvls = 46)
+inner factor: months (nlvls = 4)
+
+             estim    sqrt  fixed 
+tau^2      26.9825  5.1945     no 
+rho         0.9716             no 
+
+Test for Residual Heterogeneity:
+QE(df = 78) = 856.1635, p-val < .0001
+
+Test of Moderators (coefficients 1:4):
+QM(df = 4) = 844.8672, p-val < .0001
+
+Model Results:
+
+            estimate      se      zval    pval     ci.lb     ci.ub      
+occasiont1  -26.0293  1.0696  -24.3361  <.0001  -28.1256  -23.9329  *** 
+occasiont2  -27.3838  1.0504  -26.0686  <.0001  -29.4426  -25.3249  *** 
+occasiont3  -28.7339  1.0637  -27.0143  <.0001  -30.8186  -26.6491  *** 
+occasiont4  -26.0515  1.5372  -16.9472  <.0001  -29.0644  -23.0387  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# pr
+
+      pred     se    ci.lb    ci.ub    pi.lb    pi.ub 
+1 -25.9418 1.0836 -28.0656 -23.8180 -36.2873 -15.5963 
+2 -27.3937 1.0519 -29.4554 -25.3319 -37.7266 -17.0608 
+3 -28.7054 1.0498 -30.7629 -26.6478 -39.0375 -18.3733 
+4 -26.3970 1.3421 -29.0274 -23.7666 -36.8582 -15.9357 
+
+
+

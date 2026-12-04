@@ -1,0 +1,581 @@
+{
+ "topic": "transf",
+ "title": "Transformation Functions",
+ "r_functions": [
+  "transf.rtoz",
+  "transf.ztor",
+  "transf.logit",
+  "transf.ilogit",
+  "transf.probit",
+  "transf.iprobit",
+  "transf.arcsin",
+  "transf.iarcsin",
+  "transf.pft",
+  "transf.ipft",
+  "transf.ipft.hm",
+  "transf.isqrt",
+  "transf.irft",
+  "transf.iirft",
+  "transf.ahw",
+  "transf.iahw",
+  "transf.abt",
+  "transf.iabt",
+  "transf.r2toz",
+  "transf.ztor2",
+  "transf.ztor.int",
+  "transf.exp.int",
+  "transf.ilogit.int",
+  "transf.iprobit.int",
+  "transf.iarcsin.int",
+  "transf.iahw.int",
+  "transf.iabt.int",
+  "transf.ztor.mode",
+  "transf.exp.mode",
+  "transf.ilogit.mode",
+  "transf.iprobit.mode",
+  "transf.iarcsin.mode",
+  "transf.iahw.mode",
+  "transf.iabt.mode",
+  "transf.dtou1",
+  "transf.dtou2",
+  "transf.dtou3",
+  "transf.dtoovl",
+  "transf.dtocles",
+  "transf.clestod",
+  "transf.dtocles.int",
+  "transf.dtocliffd",
+  "transf.dtobesd",
+  "transf.dtomd",
+  "transf.dtorpb",
+  "transf.dtorbis",
+  "transf.rpbtorbis",
+  "transf.rtorpb",
+  "transf.rtod",
+  "transf.rpbtod",
+  "transf.lnortord",
+  "transf.lnortorr",
+  "transf.lnortod.norm",
+  "transf.lnortod.logis",
+  "transf.dtolnor.norm",
+  "transf.dtolnor.logis",
+  "transf.lnortortet.pearson",
+  "transf.lnortortet.digby"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "transf_rtoz",
+    "r_name": "transf.rtoz",
+    "signature": "transf_rtoz(xi)"
+   },
+   {
+    "native_name": "transf_ztor",
+    "r_name": "transf.ztor",
+    "signature": "transf_ztor(xi)"
+   },
+   {
+    "native_name": "transf_logit",
+    "r_name": "transf.logit",
+    "signature": "transf_logit(xi)"
+   },
+   {
+    "native_name": "transf_ilogit",
+    "r_name": "transf.ilogit",
+    "signature": "transf_ilogit(xi)"
+   },
+   {
+    "native_name": "transf_probit",
+    "r_name": "transf.probit",
+    "signature": "transf_probit(xi)"
+   },
+   {
+    "native_name": "transf_iprobit",
+    "r_name": "transf.iprobit",
+    "signature": "transf_iprobit(xi)"
+   },
+   {
+    "native_name": "transf_arcsin",
+    "r_name": "transf.arcsin",
+    "signature": "transf_arcsin(xi)"
+   },
+   {
+    "native_name": "transf_iarcsin",
+    "r_name": "transf.iarcsin",
+    "signature": "transf_iarcsin(xi)"
+   },
+   {
+    "native_name": "transf_pft",
+    "r_name": "transf.pft",
+    "signature": "transf_pft(xi; ni=nothing)"
+   },
+   {
+    "native_name": "transf_ipft",
+    "r_name": "transf.ipft",
+    "signature": "transf_ipft(xi; ni=nothing)"
+   },
+   {
+    "native_name": "transf_ipft_hm",
+    "r_name": "transf.ipft.hm",
+    "signature": "transf_ipft_hm(xi; targs)"
+   },
+   {
+    "native_name": "transf_isqrt",
+    "r_name": "transf.isqrt",
+    "signature": "transf_isqrt(xi)"
+   },
+   {
+    "native_name": "transf_irft",
+    "r_name": "transf.irft",
+    "signature": "transf_irft(xi; ti=nothing)"
+   },
+   {
+    "native_name": "transf_iirft",
+    "r_name": "transf.iirft",
+    "signature": "transf_iirft(xi; ti=nothing)"
+   },
+   {
+    "native_name": "transf_ahw",
+    "r_name": "transf.ahw",
+    "signature": "transf_ahw(xi)"
+   },
+   {
+    "native_name": "transf_iahw",
+    "r_name": "transf.iahw",
+    "signature": "transf_iahw(xi)"
+   },
+   {
+    "native_name": "transf_abt",
+    "r_name": "transf.abt",
+    "signature": "transf_abt(xi)"
+   },
+   {
+    "native_name": "transf_iabt",
+    "r_name": "transf.iabt",
+    "signature": "transf_iabt(xi)"
+   },
+   {
+    "native_name": "transf_r2toz",
+    "r_name": "transf.r2toz",
+    "signature": "transf_r2toz(xi)"
+   },
+   {
+    "native_name": "transf_ztor2",
+    "r_name": "transf.ztor2",
+    "signature": "transf_ztor2(xi)"
+   },
+   {
+    "native_name": "transf_ztor_int",
+    "r_name": "transf.ztor.int",
+    "signature": "transf_ztor_int(xi; targs=nothing)"
+   },
+   {
+    "native_name": "transf_exp_int",
+    "r_name": "transf.exp.int",
+    "signature": "transf_exp_int(xi; targs=nothing)"
+   },
+   {
+    "native_name": "transf_ilogit_int",
+    "r_name": "transf.ilogit.int",
+    "signature": "transf_ilogit_int(xi; targs=nothing)"
+   },
+   {
+    "native_name": "transf_iprobit_int",
+    "r_name": "transf.iprobit.int",
+    "signature": "transf_iprobit_int(xi; targs=nothing)"
+   },
+   {
+    "native_name": "transf_iarcsin_int",
+    "r_name": "transf.iarcsin.int",
+    "signature": "transf_iarcsin_int(xi; targs=nothing)"
+   },
+   {
+    "native_name": "transf_iahw_int",
+    "r_name": "transf.iahw.int",
+    "signature": "transf_iahw_int(xi; targs=nothing)"
+   },
+   {
+    "native_name": "transf_iabt_int",
+    "r_name": "transf.iabt.int",
+    "signature": "transf_iabt_int(xi; targs=nothing)"
+   },
+   {
+    "native_name": "transf_ztor_mode",
+    "r_name": "transf.ztor.mode",
+    "signature": "transf_ztor_mode(xi; targs=nothing)"
+   },
+   {
+    "native_name": "transf_exp_mode",
+    "r_name": "transf.exp.mode",
+    "signature": "transf_exp_mode(xi; targs=nothing)"
+   },
+   {
+    "native_name": "transf_ilogit_mode",
+    "r_name": "transf.ilogit.mode",
+    "signature": "transf_ilogit_mode(xi; targs=nothing)"
+   },
+   {
+    "native_name": "transf_iprobit_mode",
+    "r_name": "transf.iprobit.mode",
+    "signature": "transf_iprobit_mode(xi; targs=nothing)"
+   },
+   {
+    "native_name": "transf_iarcsin_mode",
+    "r_name": "transf.iarcsin.mode",
+    "signature": "transf_iarcsin_mode(xi; targs=nothing)"
+   },
+   {
+    "native_name": "transf_iahw_mode",
+    "r_name": "transf.iahw.mode",
+    "signature": "transf_iahw_mode(xi; targs=nothing)"
+   },
+   {
+    "native_name": "transf_iabt_mode",
+    "r_name": "transf.iabt.mode",
+    "signature": "transf_iabt_mode(xi; targs=nothing)"
+   },
+   {
+    "native_name": "transf_dtou1",
+    "r_name": "transf.dtou1",
+    "signature": "transf_dtou1(xi)"
+   },
+   {
+    "native_name": "transf_dtou2",
+    "r_name": "transf.dtou2",
+    "signature": "transf_dtou2(xi)"
+   },
+   {
+    "native_name": "transf_dtou3",
+    "r_name": "transf.dtou3",
+    "signature": "transf_dtou3(xi)"
+   },
+   {
+    "native_name": "transf_dtoovl",
+    "r_name": "transf.dtoovl",
+    "signature": "transf_dtoovl(xi)"
+   },
+   {
+    "native_name": "transf_dtocles",
+    "r_name": "transf.dtocles",
+    "signature": "transf_dtocles(xi)"
+   },
+   {
+    "native_name": "transf_clestod",
+    "r_name": "transf.clestod",
+    "signature": "transf_clestod(xi)"
+   },
+   {
+    "native_name": "transf_dtocles_int",
+    "r_name": "transf.dtocles.int",
+    "signature": "transf_dtocles_int(xi; targs=nothing)"
+   },
+   {
+    "native_name": "transf_dtocliffd",
+    "r_name": "transf.dtocliffd",
+    "signature": "transf_dtocliffd(xi)"
+   },
+   {
+    "native_name": "transf_dtobesd",
+    "r_name": "transf.dtobesd",
+    "signature": "transf_dtobesd(xi)"
+   },
+   {
+    "native_name": "transf_dtomd",
+    "r_name": "transf.dtomd",
+    "signature": "transf_dtomd(xi; targs=nothing)"
+   },
+   {
+    "native_name": "transf_dtorpb",
+    "r_name": "transf.dtorpb",
+    "signature": "transf_dtorpb(xi; n1i=nothing, n2i=nothing)"
+   },
+   {
+    "native_name": "transf_dtorbis",
+    "r_name": "transf.dtorbis",
+    "signature": "transf_dtorbis(xi; n1i=nothing, n2i=nothing)"
+   },
+   {
+    "native_name": "transf_rpbtorbis",
+    "r_name": "transf.rpbtorbis",
+    "signature": "transf_rpbtorbis(xi; pi=nothing)"
+   },
+   {
+    "native_name": "transf_rtorpb",
+    "r_name": "transf.rtorpb",
+    "signature": "transf_rtorpb(xi; pi=nothing)"
+   },
+   {
+    "native_name": "transf_rtod",
+    "r_name": "transf.rtod",
+    "signature": "transf_rtod(xi; n1i=nothing, n2i=nothing)"
+   },
+   {
+    "native_name": "transf_rpbtod",
+    "r_name": "transf.rpbtod",
+    "signature": "transf_rpbtod(xi; n1i=nothing, n2i=nothing)"
+   },
+   {
+    "native_name": "transf_lnortord",
+    "r_name": "transf.lnortord",
+    "signature": "transf_lnortord(xi; pc=nothing)"
+   },
+   {
+    "native_name": "transf_lnortorr",
+    "r_name": "transf.lnortorr",
+    "signature": "transf_lnortorr(xi; pc=nothing)"
+   },
+   {
+    "native_name": "transf_lnortod_norm",
+    "r_name": "transf.lnortod.norm",
+    "signature": "transf_lnortod_norm(xi)"
+   },
+   {
+    "native_name": "transf_lnortod_logis",
+    "r_name": "transf.lnortod.logis",
+    "signature": "transf_lnortod_logis(xi)"
+   },
+   {
+    "native_name": "transf_dtolnor_norm",
+    "r_name": "transf.dtolnor.norm",
+    "signature": "transf_dtolnor_norm(xi)"
+   },
+   {
+    "native_name": "transf_dtolnor_logis",
+    "r_name": "transf.dtolnor.logis",
+    "signature": "transf_dtolnor_logis(xi)"
+   },
+   {
+    "native_name": "transf_lnortortet_pearson",
+    "r_name": "transf.lnortortet.pearson",
+    "signature": "transf_lnortortet_pearson(xi)"
+   },
+   {
+    "native_name": "transf_lnortortet_digby",
+    "r_name": "transf.lnortortet.digby",
+    "signature": "transf_lnortortet_digby(xi)"
+   }
+  ]
+ },
+ "description": "Functions that carry out several kinds of transformations that are useful in meta-analyses.",
+ "usage": [
+  "transf_rtoz(xi)",
+  "transf_ztor(xi)",
+  "transf_logit(xi)",
+  "transf_ilogit(xi)",
+  "transf_probit(xi)",
+  "transf_iprobit(xi)",
+  "transf_arcsin(xi)",
+  "transf_iarcsin(xi)",
+  "transf_pft(xi; ni=nothing)",
+  "transf_ipft(xi; ni=nothing)",
+  "transf_ipft_hm(xi; targs)",
+  "transf_isqrt(xi)",
+  "transf_irft(xi; ti=nothing)",
+  "transf_iirft(xi; ti=nothing)",
+  "transf_ahw(xi)",
+  "transf_iahw(xi)",
+  "transf_abt(xi)",
+  "transf_iabt(xi)",
+  "transf_r2toz(xi)",
+  "transf_ztor2(xi)",
+  "transf_ztor_int(xi; targs=nothing)",
+  "transf_exp_int(xi; targs=nothing)",
+  "transf_ilogit_int(xi; targs=nothing)",
+  "transf_iprobit_int(xi; targs=nothing)",
+  "transf_iarcsin_int(xi; targs=nothing)",
+  "transf_iahw_int(xi; targs=nothing)",
+  "transf_iabt_int(xi; targs=nothing)",
+  "transf_ztor_mode(xi; targs=nothing)",
+  "transf_exp_mode(xi; targs=nothing)",
+  "transf_ilogit_mode(xi; targs=nothing)",
+  "transf_iprobit_mode(xi; targs=nothing)",
+  "transf_iarcsin_mode(xi; targs=nothing)",
+  "transf_iahw_mode(xi; targs=nothing)",
+  "transf_iabt_mode(xi; targs=nothing)",
+  "transf_dtou1(xi)",
+  "transf_dtou2(xi)",
+  "transf_dtou3(xi)",
+  "transf_dtoovl(xi)",
+  "transf_dtocles(xi)",
+  "transf_clestod(xi)",
+  "transf_dtocles_int(xi; targs=nothing)",
+  "transf_dtocliffd(xi)",
+  "transf_dtobesd(xi)",
+  "transf_dtomd(xi; targs=nothing)",
+  "transf_dtorpb(xi; n1i=nothing, n2i=nothing)",
+  "transf_dtorbis(xi; n1i=nothing, n2i=nothing)",
+  "transf_rpbtorbis(xi; pi=nothing)",
+  "transf_rtorpb(xi; pi=nothing)",
+  "transf_rtod(xi; n1i=nothing, n2i=nothing)",
+  "transf_rpbtod(xi; n1i=nothing, n2i=nothing)",
+  "transf_lnortord(xi; pc=nothing)",
+  "transf_lnortorr(xi; pc=nothing)",
+  "transf_lnortod_norm(xi)",
+  "transf_lnortod_logis(xi)",
+  "transf_dtolnor_norm(xi)",
+  "transf_dtolnor_logis(xi)",
+  "transf_lnortortet_pearson(xi)",
+  "transf_lnortortet_digby(xi)"
+ ],
+ "arguments": [
+  {
+   "r_name": "xi",
+   "native_name": "xi",
+   "default": null,
+   "description": "vector of values to be transformed (a number or a Vector).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ni",
+   "native_name": "ni",
+   "default": "nothing",
+   "description": "vector of sample sizes (for transf_pft and transf_ipft).",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "n1i",
+   "native_name": "n1i",
+   "default": "nothing",
+   "description": "vector of sample sizes for the first group.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "n2i",
+   "native_name": "n2i",
+   "default": "nothing",
+   "description": "vector of sample sizes for the second group.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "ti",
+   "native_name": "ti",
+   "default": "nothing",
+   "description": "vector of person-times at risk (for transf_irft and transf_iirft).",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "pc",
+   "native_name": "pc",
+   "default": "nothing",
+   "description": "control group risk (either a single value or a vector).",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "pi",
+   "native_name": "pi",
+   "default": "nothing",
+   "description": "proportion of individuals falling into the first of the two groups that is created by the dichotomization. If not given, 0.5 is used.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "targs",
+   "native_name": "targs",
+   "default": "nothing (required for transf_ipft_hm)",
+   "description": "NamedTuple or Dict with additional arguments for the transformation function (for example (tau2=0.1, lower=-4, upper=4), or (ni=[...],) for transf_ipft_hm). A single number is taken as tau2 (or as the standard deviation for transf_dtomd). See 'Details'.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  }
+ ],
+ "details": [
+  "These transformation functions are currently available:",
+  "transf_rtoz: Fisher's r-to-z transformation, applied to correlation coefficients (equivalent to atanh(x)).",
+  "transf_ztor: the inverse of transf_rtoz, i.e., the z-to-r transformation (equivalent to tanh(x)).",
+  "transf_logit: logit (log odds) transformation of proportions (equivalent to qlogis(x) in R).",
+  "transf_ilogit: the inverse of transf_logit (equivalent to plogis(x) in R).",
+  "transf_probit: probit transformation of proportions, i.e., the standard normal quantile function.",
+  "transf_iprobit: the inverse of transf_probit (the standard normal's cumulative distribution function).",
+  "transf_arcsin: arcsine square root transformation of proportions.",
+  "transf_iarcsin: the inverse of transf_arcsin.",
+  "transf_pft: Freeman-Tukey (double arcsine) transformation of proportions (Freeman and Tukey, 1950). The proportions are passed through argument xi, and argument ni takes the corresponding sample sizes.",
+  "transf_ipft: the inverse of transf_pft (Miller, 1978).",
+  "transf_ipft_hm: the inverse of transf_pft, back-transforming with the sample sizes' harmonic mean (Miller, 1978). The sample sizes themselves must be supplied in argument targs, as an element named ni.",
+  "transf_isqrt: the inverse of taking square roots, i.e., a function that squares a number.",
+  "transf_irft: Freeman-Tukey transformation of incidence rates (Freeman and Tukey, 1950). Argument xi takes the incidence rates and argument ti the matching person-times at risk.",
+  "transf_iirft: the inverse of transf_irft.",
+  "transf_ahw: transformation of coefficient alpha following Hakstian and Whalen (1976), with one change: it uses $1-(1-\\alpha)^{1/3}$, which makes the transformed values rise monotonically with the α values.",
+  "transf_iahw: the inverse of transf_ahw.",
+  "transf_abt: transformation of coefficient alpha following Bonett (2002), with one change: it uses $-\\log(1-\\alpha)$, which makes the transformed values rise monotonically with the α values.",
+  "transf_iabt: the inverse of transf_abt.",
+  "transf_r2toz: variance stabilizing transformation of the coefficient of determination, $z_i = \\frac{1}{2} \\log\\left(\\frac{1+\\sqrt{R_i^2}}{1-\\sqrt{R_i^2}}\\right)$ (Olkin & Finn, 1995). The extra factor of 1/2 makes it consistent with the usual r-to-z transformation.",
+  "transf_ztor2: the inverse of transf_r2toz.",
+  "transf_ztor_int: integral transformation function belonging to the z-to-r transformation (see 'Note').",
+  "transf_exp_int: integral transformation function belonging to the exponential transformation (see 'Note').",
+  "transf_ilogit_int: integral transformation function belonging to the inverse logit transformation (details under 'Note').",
+  "transf_iprobit_int: integral transformation function belonging to the inverse probit transformation (details under 'Note').",
+  "transf_iarcsin_int: integral transformation function belonging to the inverse arcsine square root transformation (details under 'Note').",
+  "transf_iahw_int: integral transformation function belonging to transf_iahw (see 'Note').",
+  "transf_iabt_int: integral transformation function belonging to transf_iabt (see 'Note').",
+  "transf_ztor_mode: function for finding the modal value of an atanh-normal variable.",
+  "transf_exp_mode: function for finding the modal value of a log-normal variable.",
+  "transf_ilogit_mode: function for finding the modal value of a logit-normal variable.",
+  "transf_iprobit_mode: function for finding the modal value of a probit-normal variable.",
+  "transf_iarcsin_mode: function for finding the modal value of an arcsine-square-root-normal variable.",
+  "transf_iahw_mode: function for finding the modal value of a transf_ahw-normal variable.",
+  "transf_iabt_mode: function for finding the modal value of a transf_abt-normal variable.",
+  "transf_dtou1: converts standardized mean differences into Cohen's U₁ values (Cohen, 1988). The data of the first group (say, treated) and of the second group (say, control) are assumed to be normal with equal variances, though the means may differ. Cohen's U₁ then gives the share of the two distributions that does not overlap. At d = 0, U₁ equals 0, and it rises toward 1 as d grows.",
+  "transf_dtou2: converts standardized mean differences into Cohen's U₂ values (Cohen, 1988). The assumptions are as above. Cohen's U₂ gives the share of the first group that is larger than the matching share of the second group. At d = 0, U₂ equals 0.5, and it rises toward 1 as d grows.",
+  "transf_dtou3: converts standardized mean differences into Cohen's U₃ values (Cohen, 1988). The assumptions are as above. Cohen's U₃ gives the proportion of first-group individuals whose value is higher than the mean of the second group. At d = 0, U₃ equals 0.5, and it rises toward 1 as d grows.",
+  "transf_dtoovl: converts standardized mean differences into overlapping coefficient values, under the assumptions given above (Inman & Bradley, 1989). Grice & Barrett (2014) show that 1 - U₁ is not identical to the overlapping coefficient.",
+  "transf_dtocles: converts standardized mean differences into common language effect size (CLES) values (McGraw & Wong, 1992), which go by the name probability of superiority as well. A CLES value is the probability that someone drawn at random from the first group scores higher than someone drawn at random from the second. At d = 0, the CLES equals 0.5, and it rises toward 1 as d grows.",
+  "transf_clestod: the inverse of transf_dtocles.",
+  "transf_dtocles_int: integral transformation function belonging to transf_dtocles (see 'Note').",
+  "transf_dtocliffd: converts standardized mean differences into Cliff's delta values.",
+  "transf_dtobesd: converts standardized mean differences into values of the binomial effect size display (Rosenthal & Rubin, 1982). The function returns only the proportion of first-group individuals who score above the median of the two groups' scores combined. For the second group, that proportion is simply one minus the returned value.",
+  "transf_dtomd: converts standardized mean differences into mean differences, for a known standard deviation, which must be given through the targs argument. Example: transf_dtomd(0.5; targs=15).",
+  "transf_dtorpb: converts standardized mean differences into point-biserial correlations. Arguments n1i and n2i give the number of individuals per group (first and second). When they are missing, the function takes n1i = n2i and applies the approximate formula $r_{pb} = \\frac{d}{\\sqrt{d^2 + 4}}$. When they are given, it applies the exact formula $r_{pb} = \\frac{d}{\\sqrt{d^2 + h}}$, with $h = \\frac{m}{n_1} + \\frac{m}{n_2}$ and $m = n_1 + n_2 - 2$ (Jacobs & Viechtbauer, 2017).",
+  "transf_dtorbis: converts standardized mean differences into biserial correlations. It works like transf_dtorpb, then turns the point-biserial correlations into biserial correlations by $r_{bis} = \\frac{\\sqrt{p(1-p)}}{f(z_p)} r_{pb}$. Here $p = \\frac{n_1}{n_1+n_2}$, and $f(z_p)$ is the standard normal density at $z_p$, the point where $P(Z > z_p) = p$ and Z is a standard normal random variable (Jacobs & Viechtbauer, 2017).",
+  "transf_rpbtorbis: converts point-biserial correlations into biserial correlations. Argument pi gives the proportion of individuals that fall into group one of the two created by the dichotomization, and the remainder, 1 - pi, makes up group two. When pi is missing, the function takes pi = 0.5, which means dichotomization at the median. The conversion follows the description for transf_dtorbis.",
+  "transf_rtorpb: converts Pearson product-moment correlations into the corresponding point-biserial correlations, for the case where one variable of the pair is dichotomized. Argument pi can give the proportion of individuals that fall into group one of the two created by the dichotomization, and the remainder, 1 - pi, makes up the second group. When pi is missing, the function takes pi = 0.5, which means dichotomization at the median. It is just the reverse of transf_rpbtorbis.",
+  "transf_rtod: converts Pearson product-moment correlations into the matching standardized mean differences, for the case where one variable of the pair is dichotomized. Arguments n1i and n2i can give the numbers of individuals in group one and group two created by the dichotomization. When they are missing, the function takes n1i = n2i. It is just the reverse of transf_dtorbis.",
+  "transf_rpbtod: converts point-biserial correlations into standardized mean differences. It is just the reverse of transf_dtorpb.",
+  "transf_lnortord: converts log odds ratios into risk differences, for a particular assumed control group risk that must be passed via the pc argument.",
+  "transf_lnortorr: converts log odds ratios into risk ratios, for a particular assumed control group risk that must be passed via the pc argument. The result is a risk ratio, not a log risk ratio.",
+  "transf_lnortod_norm: converts log odds ratios into standardized mean differences (Cox & Snell, 1989), assuming normal distributions.",
+  "transf_lnortod_logis: converts log odds ratios into standardized mean differences (Chinn, 2000), assuming logistic distributions.",
+  "transf_dtolnor_norm: converts standardized mean differences into log odds ratios (Cox & Snell, 1989), assuming normal distributions.",
+  "transf_dtolnor_logis: converts standardized mean differences into log odds ratios (Chinn, 2000), assuming logistic distributions.",
+  "transf_lnortortet_pearson: converts log odds ratios into tetrachoric correlations, using the method suggested by Pearson (1900).",
+  "transf_lnortortet_digby: converts log odds ratios into tetrachoric correlations, using the method suggested by Digby (1983)."
+ ],
+ "value": {
+  "summary": "A Vector (or a number for scalar input) with the transformed values.",
+  "fields": []
+ },
+ "sections": [],
+ "note": "The integral transformation method (Igelmann et al., in press) for a transformation function h(z) is given by $\\int_{\\text{lower}}^{\\text{upper}} h(z) f(z) \\, dz$ using the limits targs.lower and targs.upper, where f(z) is the density of a normal distribution with mean equal to xi and variance equal to targs.tau2. By default, lower and upper are set to reasonable values and, if possible, tau2 is extracted from the model object in functions where such transformation functions are typically applied (e.g., predict). An example is provided in the example script.",
+ "references": [
+  "Bonett, D. G. (2002). Sample size requirements for testing and estimating coefficient alpha. Journal of Educational and Behavioral Statistics, 27(4), 335–340. https://doi.org/10.3102/10769986027004335",
+  "Chinn, S. (2000). A simple method for converting an odds ratio to effect size for use in meta-analysis. Statistics in Medicine, 19(22), 3127–3131. https://doi.org/10.1002/1097-0258(20001130)19:22<3127::aid-sim784>3.0.co;2-m",
+  "Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Hillsdale, NJ: Lawrence Erlbaum Associates.",
+  "Cox, D. R., & Snell, E. J. (1989). Analysis of binary data (2nd ed.). London: Chapman & Hall.",
+  "Digby, P. G. N. (1983). Approximating the tetrachoric correlation coefficient. Biometrics, 39(3), 753–757. https://doi.org/10.2307/2531104",
+  "Fisher, R. A. (1921). On the \"probable error\" of a coefficient of correlation deduced from a small sample. Metron, 1, 1–32. https://hdl.handle.net/2440/15169",
+  "Freeman, M. F., & Tukey, J. W. (1950). Transformations related to the angular and the square root. Annals of Mathematical Statistics, 21(4), 607–611. https://doi.org/10.1214/aoms/1177729756",
+  "Grice, J. W., & Barrett, P. T. (2014). A note on Cohen's overlapping proportions of normal distributions. Psychological Reports, 115(3), 741–747. https://doi.org/10.2466/03.pr0.115c29z4",
+  "Hakstian, A. R., & Whalen, T. E. (1976). A k-sample significance test for independent alpha coefficients. Psychometrika, 41(2), 219–231. https://doi.org/10.1007/BF02291840",
+  "Igelmann, J.-B., Pauly, M., & Viechtbauer, W. (in press). Back-transformations in random-effects meta-analysis – Impact and interpretation. Research Synthesis Methods. https://doi.org/10.1017/rsm.2026.10096",
+  "Inman, H. F., & Bradley Jr, E. L. (1989). The overlapping coefficient as a measure of agreement between probability distributions and point estimation of the overlap of two normal densities. Communications in Statistics, Theory and Methods, 18(10), 3851–3874. https://doi.org/10.1080/03610928908830127",
+  "Jacobs, P., & Viechtbauer, W. (2017). Estimation of the biserial correlation and its sampling variance for use in meta-analysis. Research Synthesis Methods, 8(2), 161–180. https://doi.org/10.1002/jrsm.1218",
+  "McGraw, K. O., & Wong, S. P. (1992). A common language effect size statistic. Psychological Bulletin, 111(2), 361–365. https://doi.org/10.1037/0033-2909.111.2.361",
+  "Miller, J. J. (1978). The inverse of the Freeman-Tukey double arcsine transformation. American Statistician, 32(4), 138. https://doi.org/10.1080/00031305.1978.10479283",
+  "Olkin, I., & Finn, J. D. (1995). Correlations redux. Psychological Bulletin, 118(1), 155–164. https://doi.org/10.1037/0033-2909.118.1.155",
+  "Pearson, K. (1900). Mathematical contributions to the theory of evolution. VII. On the correlation of characters not quantitatively measurable. Philosophical Transactions of the Royal Society of London, Series A, 195, 1–47. https://doi.org/10.1098/rsta.1900.0022",
+  "Rosenthal, R., & Rubin, D. B. (1982). A simple, general purpose display of magnitude of experimental effect. Journal of Educational Psychology, 74(2), 166–169. https://doi.org/10.1037/0022-0663.74.2.166",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "predict",
+  "escalc"
+ ],
+ "examples": {
+  "file": "examples/rd/transf.jl",
+  "note": "Back-transforms the pooled log risk ratio of the BCG data with exp and with the integral transformation transf_exp_int."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

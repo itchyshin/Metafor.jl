@@ -1,0 +1,314 @@
+{
+ "topic": "anova.rma",
+ "title": "Likelihood Ratio and Wald-Type Tests for 'rma' Objects",
+ "r_functions": [
+  "anova",
+  "anova.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "anova",
+    "r_name": "anova.rma",
+    "signature": "anova(x::Rma; btt=nothing, X=nothing, att=nothing, Z=nothing, rhs=nothing, adjust=nothing, digits=nothing, refit::Bool=false, fixed::Bool=false, L=nothing, abbrev::Bool=false, test=nothing, df=nothing)"
+   },
+   {
+    "native_name": "anova",
+    "r_name": "anova.rma (two models)",
+    "signature": "anova(object::Rma, object2::Rma; refit::Bool=false, df=nothing, test=nothing, digits=nothing, kwargs...)"
+   },
+   {
+    "native_name": "anova_list",
+    "r_name": "anova.rma (btt or att given as a list)",
+    "signature": "anova_list(x::Rma; btt=nothing, att=nothing, adjust=nothing, digits=nothing, fixed::Bool=false)"
+   }
+  ]
+ },
+ "description": "Given a pair of nested models fitted by rma_uni() or by rma_mv(), the function compares the full and the reduced model in terms of fit statistics and via a likelihood ratio test. With a single model, it carries out a Wald-type test on one or several model coefficients, or of linear combinations of them.",
+ "usage": [
+  "anova(x; btt=nothing, X=nothing, att=nothing, Z=nothing, rhs=nothing, adjust=nothing, digits=nothing)",
+  "anova(object, object2; refit=false)",
+  "anova_list(x; btt=[2, 3, 4:5], adjust=nothing)"
+ ],
+ "arguments": [
+  {
+   "r_name": "object",
+   "native_name": "x (or object)",
+   "default": "",
+   "description": "a model fitted with rma_uni() or rma_mv() (RmaUni, RmaLs or RmaMv).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "object2",
+   "native_name": "object2 (second positional argument)",
+   "default": "",
+   "description": "an (optional) second model of the same class, passed as the second positional argument. Only relevant when conducting a model comparison and likelihood ratio test. See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "btt",
+   "native_name": "btt",
+   "default": "nothing",
+   "description": "optional vector of indices (1-based) to specify which coefficients should be included in the Wald-type test. Can also be a string to search for (as a regular expression) in the coefficient names. For a list of index vectors or strings, use anova_list(). See 'Details'.",
+   "availability": "available",
+   "note": "R's btt=list(2, 3, 4:5) corresponds to anova_list(x; btt=[2, 3, 4:5])."
+  },
+  {
+   "r_name": "X",
+   "native_name": "X",
+   "default": "nothing",
+   "description": "optional numeric vector or matrix to specify one or more linear combinations of the coefficients in the model that should be tested. See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "att",
+   "native_name": "att",
+   "default": "nothing",
+   "description": "optional vector of indices to specify which scale coefficients should be included in the Wald-type test. Can also be a string to search for. For a list, use anova_list(). See 'Details'. Only relevant for location-scale models (see rma_uni).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "Z",
+   "native_name": "Z",
+   "default": "nothing",
+   "description": "optional numeric vector or matrix to specify one or more linear combinations of the scale coefficients in the model that should be tested. See 'Details'. Only relevant for location-scale models (see rma_uni).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "rhs",
+   "native_name": "rhs",
+   "default": "nothing",
+   "description": "optional scalar or vector of values for the right-hand side of the null hypothesis when testing a set of coefficients (via btt or att) or linear combinations thereof (via X or Z). If unspecified, this defaults to a vector of zeros of the appropriate length. See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "adjust",
+   "native_name": "adjust",
+   "default": "nothing",
+   "description": "optional argument to specify (as a string) a method for adjusting the p-values of Wald-type tests for multiple testing (\"holm\", \"hochberg\", \"hommel\", \"bonferroni\", \"BH\", \"BY\", \"fdr\", or \"none\"; the same options as R's p.adjust). Can be abbreviated. Can also be a logical and if true, then a Bonferroni correction is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "refit",
+   "native_name": "refit",
+   "default": "false",
+   "description": "logical to specify whether models fitted with REML estimation and differing in their fixed effects should be refitted with ML estimation when conducting a likelihood ratio test (the default is false).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "fixed, L, abbrev, test, df",
+   "default": "",
+   "description": "other arguments, given as keywords: fixed (match a btt/att string literally; default false), L (old name of X), abbrev (shorten the hypothesis labels; default false), test and df (for comparisons of two models).",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "There are three different ways to use the function:",
+  "With a single model, the function performs a Wald-type test on one or several of the model coefficients, namely H₀: β_{j ∈ btt} = 0, where β_{j ∈ btt} is the set of coefficients being tested. By default, the test asks whether this set differs significantly from zero, but argument rhs can set another value under the null hypothesis.",
+  "Specifically, for models without moderators (equal-effects and random-effects models), this is simply the test of the one coefficient in the model (i.e., H₀: θ = 0 or H₀: μ = 0). With moderators in the model, an omnibus test covers all model coefficients except the intercept (the first coefficient), if the model has one. Without an intercept, the omnibus test covers every coefficient, including the first.",
+  "Alternatively, the coefficients to test can be picked by their indices with the argument btt ('betas to test'). For example, the third and fourth coefficients of the model alone are tested with btt=[3, 4] (or 3:4) (an intercept, if present, is the first coefficient). A string can also be given for btt instead of coefficient numbers. A regular-expression search then finds every coefficient whose name matches the string. With btt, one can, for instance, select all coefficients that belong to one factor and so test whether the factor as a whole is significant. To run tests on several sets at once (R's list form), use anova_list(), which performs one test per element. See 'Examples'.",
+  "For location-scale models fitted with rma_uni(), the att argument works in the same way for the scale coefficients: it selects, by index, the scale coefficients that are tested (namely H₀: α_{j ∈ att} = 0, where α_{j ∈ att} is the set of coefficients being tested).",
+  "With a single model, the X argument (¹) can define a single linear combination of the model coefficients, which is tested with a Wald-type test, namely H₀: x̃β = 0, where x̃ is a (row) vector with one element per model coefficient. As for coefficients, the test is by default against zero, but argument rhs can set a different value under the null hypothesis. X can also be a matrix of linear combinations, to test H₀: X̃β = 0, where each row of X̃ defines one linear combination (if rhs is used here, it should be a scalar or have as many elements as there are combinations to test). When the matrix has full rank, an omnibus Wald-type test of all linear combinations is provided as well. The predict() function also yields linear combinations, along with their confidence intervals. See also the pairmat() function, which builds a matrix of pairwise contrasts for testing the levels of a categorical moderator against each other.",
+  "For location-scale models fitted with rma_uni(), the Z argument works in a similar way: it defines one or several linear combinations built from the scale coefficients of the model, which are then tested (i.e., H₀: Z̃α = 0).",
+  "With two models, the function gives a likelihood ratio test (LRT) that compares them. The LRT only makes sense if the two models rest on the same data, belong to the same class, and are nested. LRTs are also not meaningful if REML estimation is used while the two models differ with respect to their fixed effects (refit=true makes the function refit both models by ML estimation automatically). Moreover, LRT theory really only applies when the models were fitted by ML/REML estimation, hence results from any other estimation method should be treated with caution.",
+  "",
+  "(¹) This argument was formerly named L and was renamed X (using L instead of X still works)."
+ ],
+ "value": {
+  "summary": "An AnovaWald result (Wald-type tests) or an AnovaLRT result (comparison of two models), with fields accessed by name (e.g., res.QM). anova_list() returns a ListAnovaRma (R class \"list.anova.rma\"), one AnovaWald per element. The results print as in R (rtext() gives the printed text). The components are described below.",
+  "fields": [
+   {
+    "r_name": "QM",
+    "native_name": "QM",
+    "description": "test statistic of the Wald-type test of the model coefficients."
+   },
+   {
+    "r_name": "QMdf",
+    "native_name": "QMdf",
+    "description": "corresponding degrees of freedom."
+   },
+   {
+    "r_name": "QMp",
+    "native_name": "QMp",
+    "description": "corresponding p-value."
+   },
+   {
+    "r_name": "btt",
+    "native_name": "btt",
+    "description": "indices of the coefficients tested by the Wald-type test."
+   },
+   {
+    "r_name": "k",
+    "native_name": "k",
+    "description": "number of estimates included in the analysis."
+   },
+   {
+    "r_name": "p",
+    "native_name": "p",
+    "description": "number of coefficients in the model (including the intercept)."
+   },
+   {
+    "r_name": "m",
+    "native_name": "m",
+    "description": "number of coefficients included in the Wald-type test."
+   },
+   {
+    "r_name": "...",
+    "native_name": "...",
+    "description": "some additional elements/values."
+   },
+   {
+    "r_name": "QM",
+    "native_name": "QM",
+    "description": "test statistic of the omnibus Wald-type test of all linear combinations (when argument X is used)."
+   },
+   {
+    "r_name": "QMdf",
+    "native_name": "QMdf",
+    "description": "corresponding degrees of freedom (when argument X is used)."
+   },
+   {
+    "r_name": "QMp",
+    "native_name": "QMp",
+    "description": "corresponding p-value (when argument X is used)."
+   },
+   {
+    "r_name": "hyp",
+    "native_name": "hyp",
+    "description": "when X is used: description of the linear combinations tested."
+   },
+   {
+    "r_name": "Xb",
+    "native_name": "Xb",
+    "description": "when X is used: values of the linear combinations."
+   },
+   {
+    "r_name": "se",
+    "native_name": "se",
+    "description": "when X is used: standard errors of the linear combinations."
+   },
+   {
+    "r_name": "zval",
+    "native_name": "zval",
+    "description": "when X is used: test statistics of the linear combinations."
+   },
+   {
+    "r_name": "pval",
+    "native_name": "pval",
+    "description": "corresponding p-values (when argument X is used)."
+   },
+   {
+    "r_name": "fit.stats.f",
+    "native_name": "fit_stats_f",
+    "description": "two models: log-likelihood, deviance, AIC, BIC, and AICc for the full model."
+   },
+   {
+    "r_name": "fit.stats.r",
+    "native_name": "fit_stats_r",
+    "description": "two models: log-likelihood, deviance, AIC, BIC, and AICc for the reduced model."
+   },
+   {
+    "r_name": "parms.f",
+    "native_name": "parms_f",
+    "description": "number of parameters in the full model."
+   },
+   {
+    "r_name": "parms.r",
+    "native_name": "parms_r",
+    "description": "number of parameters in the reduced model."
+   },
+   {
+    "r_name": "LRT",
+    "native_name": "LRT",
+    "description": "likelihood ratio test statistic."
+   },
+   {
+    "r_name": "pval",
+    "native_name": "pval",
+    "description": "corresponding p-value (when two models are specified)."
+   },
+   {
+    "r_name": "QE.f",
+    "native_name": "QE_f",
+    "description": "test statistic of the test for (residual) heterogeneity from the full model."
+   },
+   {
+    "r_name": "QE.r",
+    "native_name": "QE_r",
+    "description": "test statistic of the test for (residual) heterogeneity from the reduced model."
+   },
+   {
+    "r_name": "tau2.f",
+    "native_name": "tau2_f",
+    "description": "estimated τ² value from the full model (missing for rma_mv() fits)."
+   },
+   {
+    "r_name": "tau2.r",
+    "native_name": "tau2_r",
+    "description": "estimated τ² value from the reduced model (missing for rma_mv() fits)."
+   },
+   {
+    "r_name": "R2",
+    "native_name": "R2",
+    "description": "amount (in percent) of the heterogeneity in the reduced model that is accounted for in the full model (missing for rma_mv() fits). This can be regarded as a pseudo R² statistic (Raudenbush, 2009). Note that the value may not be very accurate unless k is large (López-López et al., 2014)."
+   },
+   {
+    "r_name": "...",
+    "native_name": "...",
+    "description": "some additional elements/values."
+   }
+  ]
+ },
+ "sections": [],
+ "note": [
+  "The function can also be used to conduct a likelihood ratio test (LRT) for the amount of (residual) heterogeneity in random- and mixed-effects models. The full model should then be fitted with either method=\"ML\" or method=\"REML\" and the reduced model with method=\"EE\" (or with tau2=0). The p-value for the test is based on a chi-square distribution with 1 degree of freedom, but actually needs to be adjusted for the fact that the parameter (i.e., τ²) falls on the boundary of the parameter space under the null hypothesis (see Viechtbauer, 2007, for more details).",
+  "LRTs for variance components in more complex models (as fitted with the rma_mv() function) can also be conducted in this manner (see 'Examples')."
+ ],
+ "references": [
+  "Hardy, R. J., & Thompson, S. G. (1996). A likelihood approach to meta-analysis with random effects. Statistics in Medicine, 15(6), 619-629. https://doi.org/10.1002/(sici)1097-0258(19960330)15:6%3C619::aid-sim188%3E3.0.co;2-a",
+  "Huizenga, H. M., Visser, I., & Dolan, C. V. (2011). Testing overall and moderator effects in random effects meta-regression. British Journal of Mathematical and Statistical Psychology, 64(1), 1-19. https://doi.org/10.1348/000711010X522687",
+  "López-López, J. A., Marín-Martínez, F., Sánchez-Meca, J., Van den Noortgate, W., & Viechtbauer, W. (2014). Estimation of the predictive power of the model in mixed-effects meta-regression: A simulation study. British Journal of Mathematical and Statistical Psychology, 67(1), 30-48. https://doi.org/10.1111/bmsp.12002",
+  "Raudenbush, S. W. (2009). Analyzing effect sizes: Random effects models. In H. Cooper, L. V. Hedges, & J. C. Valentine (Eds.), The handbook of research synthesis and meta-analysis (2nd ed., pp. 295-315). New York: Russell Sage Foundation.",
+  "Viechtbauer, W. (2007). Hypothesis tests for population heterogeneity in meta-analysis. British Journal of Mathematical and Statistical Psychology, 60(1), 29-60. https://doi.org/10.1348/000711005X64042",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03",
+  "Viechtbauer, W., & López-López, J. A. (2022). Location-scale models for meta-analysis. Research Synthesis Methods. 13(6), 697-715. https://doi.org/10.1002/jrsm.1562"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mv",
+  "anova_list",
+  "rtext",
+  "pairmat",
+  "predict"
+ ],
+ "examples": {
+  "file": "examples/rd/anova.rma.jl",
+  "note": "Translation of the examples of the R help page.",
+  "not_run": [
+   "# library(wildmeta): an R package with no Julia version\n# Wald_test_cwb(res, constraints=constrain_zero(2:3), R=1000, seed=1234)"
+  ],
+  "not_run_note": "Julia translation of R's \\dontrun code; not run when the examples are run, and not compared with R."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "julia_only": {
+  "object": "The first fitted model of a model comparison (the same as x)."
+ }
+}

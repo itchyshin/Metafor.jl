@@ -1,0 +1,89 @@
+{
+ "topic": "misc-recs",
+ "title": "Some Recommended Practices",
+ "r_functions": [],
+ "native": {
+  "functions": []
+ },
+ "description": "This page lists several recommended practices for working with metafor, and more broadly for conducting meta-analyses. The advice holds equally for the Julia version, whose function and argument names are the same, except that '.' is replaced by '_'.",
+ "usage": [],
+ "arguments": [],
+ "details": [
+  {
+   "heading": "Restricted Maximum Likelihood Estimation",
+   "paragraphs": [
+    "For models fitted with rma_uni and rma_mv, restricted maximum likelihood (REML) estimation is generally recommended, and it is the default (i.e., method=\"REML\"). Simulation studies indicate that REML tends to give roughly unbiased estimates of the heterogeneity amount (e.g., Langan et al., 2019; Veroniki et al., 2016; Viechtbauer, 2005), and more generally of the variance components of more complicated mixed-effects models (Harville, 1977).",
+    "With rma_uni, the empirical Bayes and Paule-Mandel estimators (i.e., method=\"EB\" / method=\"PM\") also have some favorable properties. Despite their different derivations, they can be shown to be identical (Viechtbauer et al., 2015). They do not, however, extend in a straightforward way to more complicated models, for instance those fitted with rma_mv."
+   ]
+  },
+  {
+   "heading": "Improved Inference Methods",
+   "paragraphs": [
+    "By default (test=\"z\"), a standard normal distribution underlies the tests of individual coefficients and their confidence intervals in models fitted with rma_uni, and a chi-square distribution underlies the omnibus test. These methods may fail to perform nominally: the Type I error rate of the tests and the coverage rate of the confidence intervals can deviate from the chosen level, especially when the number of studies, k, is low. It is therefore highly recommended to use the method by Hartung (1999), Sidik and Jonkman (2002), and Knapp and Hartung (2003), by setting test=\"knha\" (or equivalently, test=\"hksj\"). This is the Knapp-Hartung method, also called the Hartung-Knapp-Sidik-Jonkman method. Individual coefficient tests and confidence intervals then use a t-distribution with k-p degrees of freedom, and the omnibus test uses an F-distribution with m and k-p degrees of freedom (m is the number of coefficients tested and p the total number of model coefficients). Simulation studies show that this method performs very well, as its tests and confidence intervals come close to nominal performance (e.g., Sanchez-Meca & Marin-Martinez, 2008; Viechtbauer et al., 2015).",
+    "Permutation tests, available through the permutest function, are another option. Their performance is also very good, and in a certain sense they are 'exact' tests, but they are computationally expensive.",
+    "Neither the Knapp-Hartung method nor permutation tests exist for models fitted with rma_mv and rma_glmm. One can set test=\"t\" there, to base inferences on t- and F-distributions as well. This does not include the adjustment to the standard errors of the estimated coefficients that forms part of the Knapp-Hartung method. For rma_mv, also set dfs=\"contain\", which approximates the degrees of freedom of the t- and F-distributions by an improved method.",
+    "For rma_uni, rma_mv, and rma_glmm, the default is test=\"z\". Ideally, the improved inference methods above would be the default instead, but a change now would not be backwards compatible (the Julia version keeps the same defaults as R)."
+   ]
+  },
+  {
+   "heading": "General Workflow for Meta-Analyses Involving Complex Dependency Structures",
+   "paragraphs": [
+    "In many meta-analyses, the effect size estimates cannot all be regarded as independent, since some of them were computed from the same subjects, or from partially overlapping subjects. Covariances should then be computed for every pair of estimates involving fully or partially overlapping subjects. That is hard, but an approximate variance-covariance matrix (say V) of the dependent estimates can often be constructed, using the vcalc function (and/or the rcalc function for dependent correlation coefficients specifically). A multivariate/multilevel model can then be fitted to the estimates with rma_mv, using V as the approximate var-cov matrix and adding fixed and random effects as judged necessary. V is often only a rough approximation, though, and the random effects structure may not capture all dependencies among the underlying true effects. Cluster-robust inference methods (also known as robust variance estimation) can therefore be applied to the model, with the robust function. In R, robust also interfaces with the improved inference methods in the clubSandwich package for cluster-robust tests and confidence intervals (see the robust help page for what is available in Julia).[1] Last, predicted effects (with confidence intervals) can be computed, and sets of coefficients or linear combinations tested, with the predict and anova functions. Pustejovsky and Tipton (2022) describe such a workflow for various cases.",
+    "To summarize, the general workflow therefore will often consist of these steps:\n\n# construct/approximate the var-cov matrix of dependent estimates\nV = vcalc(...)\n\n# fit a multivariate/multilevel model with appropriate fixed/random effects\nres = rma_mv(yi, V; mods=..., random=...)\n\n# apply cluster-robust inference methods (robust variance estimation)\nsav = robust(res; cluster=..., clubSandwich=true)\nsav\n\n# compute predicted effects (with corresponding CIs) as needed\npredict(sav; ...)\n\n# test sets of coefficients / linear combinations as needed\nanova(sav; ...)",
+    "How to use vcalc and rma_mv, and how to specify the clustering variable for robust, depends on the particulars of the application.",
+    "Examples of this workflow are in the datasets dat.assink2016, dat.knapp2017, and dat.tannersmith2016."
+   ]
+  },
+  {
+   "heading": "Profile Likelihood Plots to Check Parameter Identifiability",
+   "paragraphs": [
+    "Complex models do not guarantee that every parameter is identifiable, meaning that a unique set of parameter values maximizes the (restricted) likelihood function. For rma_mv models, this concerns above all the variance/correlation components (i.e., what is given via the random argument). After fitting, it is generally strongly advised to check that the shape of the likelihood around the ML/REML estimates is not flat for some combination of parameter estimates, since a flat shape would make the estimates essentially arbitrary. One option is to plot the (restricted) log-likelihood against each variance/correlation component of the model, and to verify that every profile plot has a clear peak at the matching ML/REML estimate. The profile function can be used for this purpose. Raue et al. (2009) discuss parameter identifiability further, including the use of profile likelihoods to check for it.",
+    "After fitting location-scale models (Viechtbauer & Lopez-Lopez, 2022) with rma_uni, and after fitting selection models with selmodel, one should likewise run the profile function."
+   ]
+  },
+  "[1] When a meta-analysis is small, the (denominator) degrees of freedom of the approximate t- and F-tests from the cluster-robust inference methods may be very low. The tests may then be untrustworthy and overly conservative (Joshi et al., 2022). In such cases, cluster wild bootstrapping (as implemented in the R package wildmeta) is an alternative way to make inferences."
+ ],
+ "value": {
+  "summary": "",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [
+  "Hartung, J. (1999). An alternative method for meta-analysis. Biometrical Journal, 41(8), 901-916. https://doi.org/10.1002/(SICI)1521-4036(199912)41:8<901::AID-BIMJ901>3.0.CO;2-W",
+  "Harville, D. A. (1977). Maximum likelihood approaches to variance component estimation and to related problems. Journal of the American Statistical Association, 72(358), 320-338. https://doi.org/10.2307/2286796",
+  "Joshi, M., Pustejovsky, J. E., & Beretvas, S. N. (2022). Cluster wild bootstrapping to handle dependent effect sizes in meta-analysis with a small number of studies. Research Synthesis Methods, 13(4), 457-477. https://doi.org/10.1002/jrsm.1554",
+  "Knapp, G., & Hartung, J. (2003). Improved tests for a random effects meta-regression with a single covariate. Statistics in Medicine, 22(17), 2693-2710. https://doi.org/10.1002/sim.1482",
+  "Langan, D., Higgins, J. P. T., Jackson, D., Bowden, J., Veroniki, A. A., Kontopantelis, E., Viechtbauer, W. & Simmonds, M. (2019). A comparison of heterogeneity variance estimators in simulated random-effects meta-analyses. Research Synthesis Methods, 10(1), 83-98. https://doi.org/10.1002/jrsm.1316",
+  "Pustejovsky, J. E. & Tipton, E. (2022). Meta-analysis with robust variance estimation: Expanding the range of working models. Prevention Science, 23, 425-438. https://doi.org/10.1007/s11121-021-01246-3",
+  "Raue, A., Kreutz, C., Maiwald, T., Bachmann, J., Schilling, M., Klingmuller, U., & Timmer, J. (2009). Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood. Bioinformatics, 25(15), 1923-1929. https://doi.org/10.1093/bioinformatics/btp358",
+  "Sánchez-Meca, J. & Marín-Martínez, F. (2008). Confidence intervals for the overall effect size in random-effects meta-analysis. Psychological Methods, 13(1), 31-48. https://doi.org/10.1037/1082-989x.13.1.31",
+  "Sidik, K. & Jonkman, J. N. (2002). A simple confidence interval for meta-analysis. Statistics in Medicine, 21(21), 3153-3159. https://doi.org/10.1002/sim.1262",
+  "Veroniki, A. A., Jackson, D., Viechtbauer, W., Bender, R., Bowden, J., Knapp, G., Kuss, O., Higgins, J. P., Langan, D., & Salanti, G. (2016). Methods to estimate the between-study variance and its uncertainty in meta-analysis. Research Synthesis Methods, 7(1), 55-79. https://doi.org/10.1002/jrsm.1164",
+  "Viechtbauer, W. (2005). Bias and efficiency of meta-analytic variance estimators in the random-effects model. Journal of Educational and Behavioral Statistics, 30(3), 261-293. https://doi.org/10.3102/10769986030003261",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03",
+  "Viechtbauer, W., López-López, J. A., Sánchez-Meca, J., & Marín-Martínez, F. (2015). A comparison of procedures to test for moderators in mixed-effects meta-regression models. Psychological Methods, 20(3), 360-374. https://doi.org/10.1037/met0000023",
+  "Viechtbauer, W., & López-López, J. A. (2022). Location-scale models for meta-analysis. Research Synthesis Methods. 13(6), 697-715. https://doi.org/10.1002/jrsm.1562"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mv",
+  "rma_glmm",
+  "permutest",
+  "vcalc",
+  "rcalc",
+  "robust",
+  "predict",
+  "anova",
+  "profile",
+  "selmodel"
+ ],
+ "examples": {
+  "file": null,
+  "note": "This page has no examples."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "r_pre_after": {
+  "1": 8
+ }
+}

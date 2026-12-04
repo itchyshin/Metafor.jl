@@ -1,0 +1,131 @@
+{
+ "topic": "gosh",
+ "title": "GOSH Plots for 'rma' Objects",
+ "r_functions": [
+  "gosh",
+  "gosh.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "gosh",
+    "r_name": "gosh.rma",
+    "signature": "gosh(x; subsets=nothing, progbar=true, parallel=\"no\", ncpus=1, cl=nothing, ddd...)"
+   }
+  ]
+ },
+ "description": "Function for making GOSH plots of models fitted with rma_uni, rma_mh and rma_peto.",
+ "usage": [
+  "sav = gosh(x; subsets=nothing, progbar=true)",
+  "plot_gosh(sav)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "a fitted model from rma_uni, rma_mh or rma_peto.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "subsets",
+   "native_name": "subsets",
+   "default": "nothing",
+   "description": "optional integer to specify the number of subsets.",
+   "availability": "available",
+   "note": "Only all possible subsets can be used in Julia so far: an error is raised when random subsets would be needed (more than 10^6 possible subsets, or subsets smaller than that number)."
+  },
+  {
+   "r_name": "progbar",
+   "native_name": "progbar",
+   "default": "true",
+   "description": "logical to specify whether progress should be reported.",
+   "availability": "available",
+   "note": "Prints one message with the number of models to be fitted; there is no progress bar."
+  },
+  {
+   "r_name": "parallel",
+   "native_name": "parallel",
+   "default": "\"no\"",
+   "description": "character string to specify whether parallel processing should be used (\"no\", \"snow\" or \"multicore\").",
+   "availability": "accepted, no effect",
+   "note": "Accepted (and checked) so that calls written for R still run. The subset models are fitted one after the other."
+  },
+  {
+   "r_name": "ncpus",
+   "native_name": "ncpus",
+   "default": "1",
+   "description": "integer to specify the number of processes to use in the parallel processing.",
+   "availability": "accepted, no effect",
+   "note": "Accepted; has no effect, because the models are fitted one after the other."
+  },
+  {
+   "r_name": "cl",
+   "native_name": "cl",
+   "default": "nothing",
+   "description": "optional cluster to use if parallel=\"snow\".",
+   "availability": "accepted, no effect",
+   "note": "Accepted; has no effect, because the models are fitted one after the other."
+  },
+  {
+   "r_name": "...",
+   "native_name": "ddd...",
+   "default": null,
+   "description": "other arguments (seed, time, LB, code1, code2 are accepted; others give a warning).",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "The model passed through x has to be one fitted with the rma_uni, rma_mh, or rma_peto function.",
+  "Olkin et al. (2012) proposed the GOSH (graphical display of study heterogeneity) plot. It rests on fitting an equal-effects model to all possible subsets of size 1, ..., k of the k studies in a meta-analysis and inspecting the results. For a homogeneous set of studies, the pooled estimates obtained this way should follow a roughly symmetric, contiguous, and unimodal distribution. A multimodal distribution suggests heterogeneity, possibly caused by outliers and/or distinct subgroups of studies. Plotting the pooled estimates against a measure of heterogeneity (e.g., I², H², or the Q-statistic) can likewise reveal subclusters, which indicate heterogeneity. To get the same type of plot, first fit an equal-effects model with rma_uni (using method=\"EE\"), rma_mh, or rma_peto, then pass the fitted model object to the gosh function and plot the results.",
+  "Viechtbauer (2021) generalized this type of plot for models fitted with the rma_uni function (random-effects or mixed-effects meta-regression models are possible). The idea is to look at how all model coefficients are distributed, plot them against each other, and plot them against a measure of (residual) heterogeneity, including τ² (or its square root) as estimated.",
+  "For models without moderators, the method requires fitting $2^k - 1$ models in total, which can be a huge number if k is large. For example, k = 10 gives merely 1023 possible subsets, whereas k = 20 already gives 1,048,575. With even larger k, considering all possible subsets may become computationally infeasible. A (sufficiently large) number of random subsets can then be examined instead.",
+  "By default, the function considers all possible subsets if their number is ≤ 10^6, and otherwise 10^6 random subsets. The subsets argument lets the user choose another number of subsets. If the value given for subsets exceeds the count of possible subsets, the function automatically considers only the possible subsets and uses no random subsets. Random subsets are not available in Julia yet, so an error is raised in those cases.",
+  "If x is an equal-effects model, or a random-effects model fitted with method=\"DL\", the fitting of the model to the different subsets has been sped up. Random-effects models with another estimator of τ², especially an iterative one such as method=\"REML\", are computed considerably more slowly."
+ ],
+ "value": {
+  "summary": "A NamedTuple (R class \"gosh.rma\") with the components below. The results can be printed with rtext_gosh and plotted with plot_gosh.",
+  "fields": [
+   {
+    "r_name": "res",
+    "native_name": "res",
+    "description": "the results for each subset (columns k, QE, I2, H2, tau2, tau and the model coefficient(s))."
+   },
+   {
+    "r_name": "incl",
+    "native_name": "incl",
+    "description": "a matrix indicating which studies were included in which subset."
+   },
+   {
+    "r_name": "...",
+    "native_name": "fit, k, int_only, method, measure",
+    "description": "some additional elements/values."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "In R, on machines with multiple cores, one can try to speed things up by delegating the model fitting to separate worker processes (parallel=\"snow\" or parallel=\"multicore\" and ncpus larger than 1). Parallel processing is not available in Julia yet; the arguments are accepted and ignored.",
+ "references": [
+  "Olkin, I., Dahabreh, I. J., & Trikalinos, T. A. (2012). GOSH - a graphical display of study heterogeneity. Research Synthesis Methods, 3(3), 214–223. https://doi.org/10.1002/jrsm.1053",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03",
+  "Viechtbauer, W. (2021). Model checking in meta-analysis. In C. H. Schmid, T. Stijnen, & I. R. White (Eds.), Handbook of meta-analysis (pp. 219–254). Boca Raton, FL: CRC Press. https://doi.org/10.1201/9781315119403"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mh",
+  "rma_peto",
+  "influence",
+  "plot_gosh"
+ ],
+ "examples": {
+  "file": "examples/rd/gosh.jl",
+  "note": "The script above fits the equal-effects model to dat.egger2001. The gosh() call itself (65535 models) is in R's not-run block. All subsets are fitted here, so no random numbers are used.",
+  "not_run": [
+   "sav = gosh(res; progbar=false)\nprint(rtext_gosh(sav))   # R-style summary; sav alone shows the whole container\n\n### create GOSH plot\n### red points for subsets that include and blue points\n### for subsets that exclude study 16 (the ISIS-4 trial)\nplot_gosh(sav; out=16, breaks=100)"
+  ],
+  "not_run_note": "Julia translation of R's not-run code. It is not run when this page is built."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

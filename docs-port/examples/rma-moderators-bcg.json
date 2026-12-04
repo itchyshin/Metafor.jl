@@ -467,7 +467,7 @@
    "r_5_0_1_live": 0.21840997509479532
   }
  ],
- "r_source": "R metafor 5.3-4 reference output. Every row uses the printed text of the R output (4 decimal places; 2 for I2, H2 and R2), so those rows can differ from the exact value by up to 5e-5 (5e-3 for I2, H2, R2) through R's rounding alone. The three coefficient estimates and tau2 use full-precision R 5.3-4 values. The column the R 5.0-1 cross-check holds a live run of R 5.0-1 (the installed version, not 5.3-4) at full precision, shown only as a cross-check.",
+ "r_source": "R metafor 5.3-4 reference output. 31 of the 35 rows use the printed text of the R output (4 decimal places; 2 for I2, H2 and R2), so those rows can differ from the exact value by up to 5e-5 (5e-3 for I2, H2, R2) through R's rounding alone. The other 4 rows (the three coefficient estimates and tau2) use full-precision R 5.3-4 values. The column the R 5.0-1 cross-check holds a live run of R 5.0-1 (the installed version, not 5.3-4) at full precision, shown only as a cross-check.",
  "status": "partly measured",
  "not_verified": [
   "All rows other than the three coefficient estimates and tau2 have R 5.3-4 values only at printed precision (4 dp; 2 dp for I2, H2, R2), so agreement beyond that rounding is NOT VERIFIED against R 5.3-4",

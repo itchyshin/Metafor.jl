@@ -1,0 +1,134 @@
+#AUGMENTED
+# res0
+
+Random-Effects Model (k = 35; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 10522.1763 (SE = 3358.8625)
+tau (square root of estimated tau^2 value):      102.5777
+I^2 (total heterogeneity / total variability):   83.41%
+H^2 (total variability / sampling variability):  6.03
+
+Test for Heterogeneity:
+Q(df = 34) = 191.4837, p-val < .0001
+
+Model Results:
+
+estimate       se    zval    pval     ci.lb     ci.ub      
+187.5809  20.0424  9.3592  <.0001  148.2984  226.8633  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_exp
+
+Multivariate Meta-Analysis Model (k = 35; method: REML)
+
+Variance Components:
+
+outer factor: const (nlvls = 1)
+inner term:   ~sid  (nlvls = 35)
+
+               estim     sqrt  fixed 
+tau^2      9899.5476  99.4965     no 
+rho          38.3725              no 
+
+Test for Heterogeneity:
+Q(df = 34) = 191.4837, p-val < .0001
+
+Model Results:
+
+estimate       se    zval    pval     ci.lb     ci.ub      
+179.8375  31.5443  5.7011  <.0001  118.0118  241.6632  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_gau
+
+Multivariate Meta-Analysis Model (k = 35; method: REML)
+
+Variance Components:
+
+outer factor: const (nlvls = 1)
+inner term:   ~sid  (nlvls = 35)
+
+                estim      sqrt  fixed 
+tau^2      10585.5805  102.8863     no 
+rho          128.9950               no 
+
+Test for Heterogeneity:
+Q(df = 34) = 191.4837, p-val < .0001
+
+Model Results:
+
+estimate       se    zval    pval     ci.lb     ci.ub      
+183.2994  39.6480  4.6232  <.0001  105.5907  261.0081  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_rat
+
+Multivariate Meta-Analysis Model (k = 35; method: REML)
+
+Variance Components:
+
+outer factor: const (nlvls = 1)
+inner term:   ~sid  (nlvls = 35)
+
+                estim      sqrt  fixed 
+tau^2      11534.5394  107.3990     no 
+rho          130.7615               no 
+
+Test for Heterogeneity:
+Q(df = 34) = 191.4837, p-val < .0001
+
+Model Results:
+
+estimate       se    zval    pval    ci.lb     ci.ub      
+184.1739  44.9381  4.0984  <.0001  96.0967  272.2510  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_sph
+
+Multivariate Meta-Analysis Model (k = 35; method: REML)
+
+Variance Components:
+
+outer factor: const (nlvls = 1)
+inner term:   ~sid  (nlvls = 35)
+
+                estim      sqrt  fixed 
+tau^2      11563.6406  107.5344     no 
+rho          209.1120               no 
+
+Test for Heterogeneity:
+Q(df = 34) = 191.4837, p-val < .0001
+
+Model Results:
+
+estimate       se    zval    pval     ci.lb     ci.ub      
+182.6043  38.4392  4.7505  <.0001  107.2648  257.9438  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# pr
+
+     pred      se    ci.lb    ci.ub    pi.lb    pi.ub 
+ 179.8375 31.5443 118.0118 241.6632 -24.7379 384.4130 
+
+
+

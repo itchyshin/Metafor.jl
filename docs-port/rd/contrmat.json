@@ -1,0 +1,110 @@
+{
+ "topic": "contrmat",
+ "title": "Construct Contrast Matrix for Two-Group Comparisons",
+ "r_functions": [
+  "contrmat"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "contrmat",
+    "r_name": "contrmat",
+    "signature": "contrmat(data=nothing; grp1=nothing, grp2=nothing, last=nothing, shorten=false, minlen=2, check=true, append=true)"
+   }
+  ]
+ },
+ "description": "Builds a matrix that shows, for each row of a dataset, which pair of groups were contrasted with one another.",
+ "usage": [
+  "contrmat(dat; grp1=\"treatment.1\", grp2=\"treatment.2\")",
+  "contrmat(dat; grp1=\"trt.1\", grp2=\"trt.2\", shorten=true, minlen=3)"
+ ],
+ "arguments": [
+  {
+   "r_name": "data",
+   "native_name": "data",
+   "default": "nothing",
+   "description": "a data frame in wide format (for example a NamedTuple of columns, a DataFrame, or the result of to_wide).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "grp1",
+   "native_name": "grp1",
+   "default": "nothing",
+   "description": "either the name (given as a character string) or the position (given as a single number, counting from 1) of the first group variable in the data frame.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "grp2",
+   "native_name": "grp2",
+   "default": "nothing",
+   "description": "either the name (given as a character string) or the position (given as a single number, counting from 1) of the second group variable in the data frame.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "last",
+   "native_name": "last",
+   "default": "nothing",
+   "description": "optional character string to specify which group will be placed in the last column of the matrix (must be one of the groups in the group variables). If not given, the most frequently occurring second group is placed last.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "shorten",
+   "native_name": "shorten",
+   "default": "false",
+   "description": "logical to specify whether the variable names corresponding to the group names should be shortened (the default is false).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "minlen",
+   "native_name": "minlen",
+   "default": "2",
+   "description": "integer to specify the minimum length of the shortened variable names (the default is 2).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "check",
+   "native_name": "check",
+   "default": "true",
+   "description": "logical to specify whether the variable names should be checked to ensure that they are syntactically valid variable names and if not, they are adjusted (following R's make.names rules) so that they are (the default is true).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "append",
+   "native_name": "append",
+   "default": "true",
+   "description": "logical to specify whether the contrast matrix should be appended to the data frame specified via the data argument (the default is true). If append=false, only the contrast matrix is returned.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "The function builds a matrix that records, for every row of the data frame, which two groups are being contrasted: 1 marks the first group, -1 the second group, and 0 is used otherwise.",
+  "The grp1 and grp2 arguments name the variables that hold the groups, either by name (character strings) or by column position (numbers) in the dataset. Names can be abbreviated if they still identify a single column. The optional argument last sets which group is put in the final column of the matrix.",
+  "With shorten=true, the variable names tied to the group names get abbreviated (down to minlen at least, and possibly longer where needed to keep the variable names unique).",
+  "The examples below show how to use this function."
+ ],
+ "value": {
+  "summary": "A matrix with as many variables as there are groups: with append=true, the data frame (an RFrame) with these columns added; with append=false, only the matrix (an RArray with row and column names).",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "to_wide"
+ ],
+ "examples": {
+  "file": "examples/rd/contrmat.jl",
+  "note": "The R examples use the datasets dat.senn2013 and dat.hasselblad1998 (from the metadat package), first restructured with to_wide."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

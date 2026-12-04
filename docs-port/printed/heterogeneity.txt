@@ -1,0 +1,100 @@
+
+Equal-Effects Model (k = 13)
+
+I^2 (total heterogeneity / total variability):   92.12%
+H^2 (total variability / sampling variability):  12.69
+
+Test for Heterogeneity:
+Q(df = 12) = 152.2330, p-val < .0001
+
+Model Results:
+
+estimate      se      zval    pval    ci.lb    ci.ub      
+ -0.4303  0.0405  -10.6247  <.0001  -0.5097  -0.3509  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+Random-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)
+tau (square root of estimated tau^2 value):      0.5597
+I^2 (total heterogeneity / total variability):   92.22%
+H^2 (total variability / sampling variability):  12.86
+
+Test for Heterogeneity:
+Q(df = 12) = 152.2330, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7145  0.1798  -3.9744  <.0001  -1.0669  -0.3622  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+       estimate   ci.lb   ci.ub 
+tau^2    0.3132  0.1197  1.1115 
+tau      0.5597  0.3460  1.0543 
+I^2(%)  92.2214 81.9177 97.6781 
+H^2     12.8558  5.5303 43.0680 
+
+
+
+       estimate   ci.lb   ci.ub 
+tau^2    0.3132  0.1152  0.9647 
+tau      0.5597  0.3395  0.9822 
+I^2(%)  92.2214 81.3489 97.3341 
+H^2     12.8558  5.3616 37.5111 
+
+
+92.22138607496555
+
+    pred     se   ci.lb   ci.ub   pi.lb  pi.ub 
+ -0.7145 0.1798 -1.0669 -0.3622 -1.8667 0.4376 
+
+
+
+Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0764 (SE = 0.0591)
+tau (square root of estimated tau^2 value):             0.2763
+I^2 (residual heterogeneity / unaccounted variability): 68.39%
+H^2 (unaccounted variability / sampling variability):   3.16
+R^2 (amount of heterogeneity accounted for):            75.62%
+
+Test for Residual Heterogeneity:
+QE(df = 11) = 30.7331, p-val = 0.0012
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 16.3571, p-val < .0001
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt    0.2515  0.2491   1.0095  0.3127  -0.2368   0.7397      
+X1        -0.0291  0.0072  -4.0444  <.0001  -0.0432  -0.0150  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+       estimate   ci.lb   ci.ub 
+tau^2    0.0764  0.0167  0.7849 
+tau      0.2763  0.1292  0.8859 
+I^2(%)  68.3931 32.1080 95.6976 
+H^2      3.1639  1.4729 23.2428 
+
+
+
+     pred     se   ci.lb   ci.ub   pi.lb   pi.ub 
+1 -0.3306 0.1340 -0.5932 -0.0680 -0.9325  0.2713 
+2 -0.7671 0.1098 -0.9823 -0.5519 -1.3499 -0.1843 
+3 -1.2036 0.1716 -1.5400 -0.8672 -1.8412 -0.5660 
+
+

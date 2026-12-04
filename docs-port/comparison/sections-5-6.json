@@ -12,7 +12,7 @@
    "Extra arguments level, method and test can be given directly; in R they travel through the dots."
   ],
   "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), recorded report; gap: 5 vif reestimate=TRUE cases on rma.mv are not available and are NOT VERIFIED",
-  "where": "src/port/w4_bias.jl:287",
+  "where": "src/port/bias.jl:287",
   "status": "confirmed"
  },
  {
@@ -27,7 +27,7 @@
    "Given a fitted model with moderators it stops with an error, as R does."
   ],
   "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), recorded report; gap: 5 vif reestimate=TRUE cases on rma.mv are not available and are NOT VERIFIED",
-  "where": "src/port/w4_bias.jl:438",
+  "where": "src/port/bias.jl:438",
   "status": "confirmed"
  },
  {
@@ -42,7 +42,7 @@
    "Works only on a random-effects model without moderators; models with moderators stop with an error, and other model classes are refused with a not-available message."
   ],
   "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), recorded report; gap: 5 vif reestimate=TRUE cases on rma.mv are not available and are NOT VERIFIED",
-  "where": "src/port/w4_bias.jl:199",
+  "where": "src/port/bias.jl:199",
   "status": "confirmed"
  },
  {
@@ -55,9 +55,9 @@
   "behaviour_differences": [
    "Argument digits is not in the signature; rounding happens when printing.",
    "A fitted model must be an RmaUni; the Julia fitted model does not keep sample sizes, so they are passed as ni.",
-   "Three optimisers R can use are not available (see the match note), so some R fits cannot be reproduced."
+   "The optimisers optim (BFGS, Nelder-Mead), nlminb and solnp are available, and type=\"stepcon\" is fitted (Rsolnp translation, JLFIX15); nloptr, alabama and constrOptim.nl are not available. Only numDeriv is used for the Hessian."
   ],
-  "match_with_R": "measured with gaps: group 'selmodel': 208 matched of 212 R cases (35 are R errors), recorded report; gap: 4 not available: Nelder-Mead, nlminb and stepcon (Rsolnp/nloptr) optimisers",
+  "match_with_R": "measured with gaps: group 'selmodel': 210 matched of 212 R cases (35 are R errors; 1 December ledger, the older lane report said 208); gap: the 2 stepcon cases were stale-oracle failures (the old oracle was made without Rsolnp); stepcon is fitted since JLFIX15; nloptr, alabama and constrOptim.nl are not available",
   "where": "src/port/selmodel.jl:532",
   "status": "confirmed"
  },
@@ -73,7 +73,7 @@
    "Only random-effects models without moderators are accepted; location-scale and selection models are refused."
   ],
   "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), recorded report; gap: 5 vif reestimate=TRUE cases on rma.mv are not available and are NOT VERIFIED",
-  "where": "src/port/w4_bias.jl:860",
+  "where": "src/port/bias.jl:860",
   "status": "confirmed"
  },
  {
@@ -89,7 +89,7 @@
    "For a fitted rma.glmm model it stops with a not-available error."
   ],
   "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), recorded report; gap: 5 vif reestimate=TRUE cases on rma.mv are not available and are NOT VERIFIED",
-  "where": "src/port/w4_bias.jl:556",
+  "where": "src/port/bias.jl:556",
   "status": "confirmed"
  },
  {
@@ -114,7 +114,7 @@
    "Arguments subset, data and digits are not in the signature."
   ],
   "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), recorded report; gap: 5 vif reestimate=TRUE cases on rma.mv are not available and are NOT VERIFIED",
-  "where": "src/port/w4_bias.jl:744",
+  "where": "src/port/bias.jl:744",
   "status": "confirmed"
  },
  {
@@ -152,7 +152,7 @@
   "returns_difference": "Returns a Confint object with a matrix for the fixed effects (estimate, lower, upper) and a matrix for tau^2, tau, I^2 and H^2.",
   "behaviour_differences": [
    "The argument parm is accepted but ignored, with a warning.",
-   "type=\"genq\" needs a model fitted with generalized Q weights, which is not available.",
+   "type=\"genq\" needs a model fitted with method=\"GENQ\" or \"GENQM\", as in R (the GENQM interval uses a translation of CompQuadForm's farebrother algorithm).",
    "Search limits for the profile-likelihood interval are set with xlim; the limits may differ from R's in a few location-scale fits (see the match note).",
    "For rma.glmm models it stops with a not-available error."
   ],
@@ -183,7 +183,7 @@
    "Permutation intervals for location-scale models are not available (a warning is given)."
   ],
   "match_with_R": "measured with gaps: permutest (rma.uni): 50 matched of 50 R cases, recorded report; permutest_ls: 18 matched of 22 R cases, recorded report; gap: LSA6 x4: the rma.ls refits fail at different permutations; p-values differ by up to 14%",
-  "where": "src/port/permutest.jl:189; src/port/w4_permutest_ls.jl:56",
+  "where": "src/port/permutest.jl:189; src/port/permutest_ls.jl:56",
   "status": "confirmed"
  },
  {
@@ -207,7 +207,7 @@
   "r_name": "cumul",
   "native_name": "cumul",
   "r_signature": "cumul(x, ...); cumul.rma.uni/.rma.mh/.rma.peto(x, order, digits, transf, targs, collapse=FALSE, progbar=FALSE, ...)",
-  "native_signature": "cumul(x::Union{RmaUni,W4Mh}; order, digits, transf, targs, collapse=false, decreasing=false, na_action=\"na.omit\")",
+  "native_signature": "cumul(x::Union{RmaUni,MhPetoRefit}; order, digits, transf, targs, collapse=false, decreasing=false, na_action=\"na.omit\")",
   "argument_renames": [
    [
     "na.action (R, via model)",
@@ -221,7 +221,7 @@
    "progbar is not an argument; decreasing is an extra argument."
   ],
   "match_with_R": "measured with gaps: influence family (rma.uni, mh, peto, mv): 446 of 446 R cases (re-run), measured through an internal module; gap: rma.mv reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser)",
-  "where": "src/port/w4_influence.jl:293",
+  "where": "src/port/influence.jl:293",
   "status": "confirmed"
  },
  {
@@ -283,7 +283,7 @@
   "behaviour_differences": [
    "Not available for models with user-supplied weights; an error is raised.",
    "Not available for rma.glmm, rma.mh or rma.peto models.",
-   "Whether the rma.mv method (a list per random effect in R) matches R's layout is not confirmed from the code read."
+   "The rma.mv method equals R on 7 fresh fits (R argument, two-term models, GEN, GDIAG, spatial, gcd); for GEN fits the returned layout differs from R's list of data frames."
   ],
   "match_with_R": "measured with gaps: group 'Result methods' (predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights): 1291 matched of 1295 R cases, recorded report; gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114)",
   "where": "src/port/uni_methods.jl:1315",
@@ -341,35 +341,35 @@
    "A seed can be passed for the bootstrap; arguments subset, data and digits are not in the signature."
   ],
   "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), recorded report; gap: 5 vif reestimate=TRUE cases on rma.mv are not available and are NOT VERIFIED",
-  "where": "src/port/w4_bias.jl:1095",
+  "where": "src/port/bias.jl:1095",
   "status": "confirmed"
  },
  {
   "r_name": "simulate.rma",
-  "native_name": "simulate (rma.glmm error stub only)",
+  "native_name": "simulate",
   "r_signature": "simulate(object, nsim=1, seed=NULL, olim, ...)",
-  "native_signature": "simulate(x::RmaGlmm, args...; kwargs...) (raises an error); no method for other model classes found",
+  "native_signature": "simulate(x; nsim=1, seed=nothing, ...)  (rma_uni, rma_ls and rma_mv fits; for rma_glmm R's not-available message)",
   "argument_renames": [],
-  "returns_difference": "No native result: the only method found raises an error.",
+  "returns_difference": "Returns the simulated outcomes as a NamedTuple, as R's simulate(object, nsim, seed) does for rma.uni, rma.ls and rma.mv fits.",
   "behaviour_differences": [
-   "No working simulate method for fitted models was found in the code read; the generic exists but only rma.glmm has a method, and it raises R's not-available message."
+   "For rma_glmm fits the method raises R's 'Method not available' message, as R does."
   ],
-  "match_with_R": "not verified",
-  "where": "src/port/w6_methods.jl:34",
-  "status": "unconfirmed"
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_rma_model_object_utilities_formula_model_matrix_update_simulate_.jl; glmm_methods.jl",
+  "status": "confirmed"
  },
  {
   "r_name": "update.rma",
-  "native_name": "update (rma.glmm stub only)",
+  "native_name": "update",
   "r_signature": "update(object, formula., ..., evaluate=TRUE)",
-  "native_signature": "update(x::RmaGlmm, args...; kwargs...) (raises NotImplementedInPort); no method for other model classes found",
+  "native_signature": "update(x::Rma; ...)  (also for rma_glmm fits)",
   "argument_renames": [],
-  "returns_difference": "No native result: the one method found raises an error.",
+  "returns_difference": "Re-fits the model with changed arguments, as R's update() does; for rma_glmm fits 12 oracle cases are compared field by field (57 to 61 fields each).",
   "behaviour_differences": [
-   "R re-runs the stored call with changed arguments; the Julia model does not keep its call, so refit with the changed arguments instead."
+   "The optimiser-dependent fields of the rma_glmm comparison are checked at a 1 percent tolerance (a mutation test shows that a coefficient 0.1 percent off would pass); changes of level, k and method are caught."
   ],
-  "match_with_R": "not verified",
-  "where": "src/port/w6_methods.jl:56",
-  "status": "unconfirmed"
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output). For rma_glmm: see the note in the ledger.",
+  "where": "src/port/tr_rma_model_object_utilities.jl; glmm_methods.jl",
+  "status": "confirmed"
  }
 ]

@@ -1,0 +1,162 @@
+{
+ "topic": "plot.vif.rma",
+ "title": "Plot Method for 'vif.rma' Objects",
+ "r_functions": [
+  "plot.vif.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "plot_vif",
+    "r_name": "plot.vif.rma",
+    "signature": "plot_vif(x; breaks=\"Scott\", freq=false, col=nothing, border=nothing, col_out=nothing, col_density=nothing, trim=0, adjust=1, lwd=[2, 0], mainadd=\"\", setmfrow=true, tail=nothing, layout=nothing, draw=false, file=nothing, rec=nothing, ddd...)"
+   }
+  ]
+ },
+ "description": "Plot method for the vif results (R class \"vif.rma\") that contain simulated distributions.",
+ "usage": [
+  "plot_vif(x; breaks=\"Scott\", freq=false, col=nothing, border=nothing, col_out=nothing, col_density=nothing, trim=0, adjust=1, lwd=[2, 0], draw=true)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "an object of class \"vif.rma\" obtained with vif (with sim=TRUE in R).",
+   "availability": "available",
+   "note": "vif(sim=true) is not available in Julia yet, so x must be a Dict keyed by R's names (class \"vif.rma\", vifs, names, m, sim), for example exported from R."
+  },
+  {
+   "r_name": "breaks",
+   "native_name": "breaks",
+   "default": "\"Scott\"",
+   "description": "the method for determining (or the number of, or the vector of) breakpoints of the histograms, as for R's hist.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "freq",
+   "native_name": "freq",
+   "default": "false",
+   "description": "logical to specify whether frequencies (if true) or probability densities should be plotted.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "col",
+   "native_name": "col",
+   "default": "nothing",
+   "description": "optional character string to specify the color of the histogram bars.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "border",
+   "native_name": "border",
+   "default": "nothing",
+   "description": "optional character string to specify the color of the borders around the bars.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "col.out",
+   "native_name": "col_out",
+   "default": "nothing",
+   "description": "optional character string to specify the color of the bars that are more extreme than the observed (G)VIF value (the default is a semi-transparent shade of red).",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "col.density",
+   "native_name": "col_density",
+   "default": "nothing",
+   "description": "optional character string to specify the color of the kernel density estimate of the distribution that is superimposed on top of the histogram (the default is blue).",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "trim",
+   "native_name": "trim",
+   "default": "0",
+   "description": "the fraction (up to 0.5) of observations to be trimmed from the upper tail of each distribution before its histogram is plotted.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "adjust",
+   "native_name": "adjust",
+   "default": "1",
+   "description": "numeric value for adjusting the bandwidth of the kernel density estimate (as for R's density).",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "lwd",
+   "native_name": "lwd",
+   "default": "[2, 0]",
+   "description": "numeric vector to specify the width of the vertical lines corresponding to the value of the observed (G)VIFs and of the density estimate (note: by default, the density estimate has a line width of 0 and is therefore not plotted).",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "...",
+   "native_name": "ddd...",
+   "default": null,
+   "description": "other arguments (mainadd, setmfrow, tail; other graphical arguments are recorded).",
+   "availability": "available",
+   "note": "mainadd, setmfrow, tail and layout are named keyword arguments in Julia."
+  },
+  {
+   "r_name": null,
+   "native_name": "draw",
+   "default": "false",
+   "description": "whether to render the plot (as in the other plot functions of the package).",
+   "availability": "available",
+   "note": "Argument not in R."
+  },
+  {
+   "r_name": null,
+   "native_name": "file, rec",
+   "default": "nothing",
+   "description": "file to save the rendered plot to; rec is used internally to collect plot records.",
+   "availability": "available",
+   "note": "Arguments not in R."
+  }
+ ],
+ "details": [
+  "The function draws a histogram of the distribution of each (G)VIF, as simulated under independence.",
+  "As in R's hist function, breaks, freq, col, and border control the plotting.",
+  "Argument trim removes a given fraction of the largest observations (the upper tail) of every distribution before the histogram is drawn for that distribution. Setting it above 0 quickly removes extreme values that might push the bulk of the distribution together on the left. Typically, a small value such as trim=0.01 is enough to achieve this.",
+  "A vertical dashed line marks the observed (G)VIF value. When the observed value lies beyond the upper plot limit, an arrow pointing to the line says so.",
+  "Use argument col_out to choose the color of those histogram bars that lie further out in the tail than the observed (G)VIF value.",
+  "A kernel density estimate (a smoothed representation of the distribution) can be drawn over the histogram. The lwd argument sets the line width of this element, and the estimate is only displayed when that width is greater than 0 (e.g., lwd=[2, 2])."
+ ],
+ "value": {
+  "summary": "A NamedTuple (trace, rec, fig, mfrow) with the plot records and the rendered figure when draw=true. (R returns nothing.)",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "vif"
+ ],
+ "examples": {
+  "file": "examples/rd/plot.vif.rma.jl",
+  "note": "Only the model fit is run in the script above; vif(sim=true) and the plots are in R's not-run block. With seed=1234 the simulated values are the ones R gives.",
+  "not_run": [
+   "vifs = vif(res; sim=true, seed=1234)\nvifs\n\n### plot the simulated distributions of the VIFs\nplot_vif(vifs)\n\n### add densities, trim away some extremes, and set break points\nplot_vif(vifs; lwd=[2, 2], trim=0.01, breaks=1:0.05:2.2, adjust=1.5)"
+  ],
+  "not_run_note": "Julia translation of R's not-run code. It is not run when this page is built."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "julia_only": {
+  "xname": "Label of the plotted variable kept in the recorded histogram (default \"x\").",
+  "tail": "Which tail of each histogram is shaded beyond the observed value (\"upper\" or \"lower\"); if unspecified, the upper tail.",
+  "mult": "Factor by which the heights of the shaded bars are multiplied (default 1).",
+  "setmfrow": "Logical: whether the panels for several (G)VIFs are laid out together on one page, as R does with par(mfrow) (default true).",
+  "mainadd": "Text put in front of the panel titles (used for the location and scale parts of location-scale models; default \"\")."
+ }
+}

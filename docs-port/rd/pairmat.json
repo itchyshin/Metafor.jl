@@ -1,0 +1,81 @@
+{
+ "topic": "pairmat",
+ "title": "Construct a Pairwise Contrast Matrix for 'rma' Objects",
+ "r_functions": [
+  "pairmat"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "pairmat",
+    "r_name": "pairmat",
+    "signature": "pairmat(x=nothing; btt=nothing, btt2=nothing, fixed=false, kwargs...)"
+   }
+  ]
+ },
+ "description": "Functions that build a matrix of pairwise contrasts for fitted models (R class \"rma\").",
+ "usage": [
+  "pairmat(x; btt=nothing, btt2=nothing, fixed=false)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "nothing",
+   "description": "a fitted model (R class \"rma\", e.g., from rma_uni(), rma_mv() or rma_glmm()).",
+   "availability": "available",
+   "note": "In R, x can be left out inside a call to anova() or predict(). In Julia the model is not passed on automatically, so x should always be given (e.g., anova(res; X=pairmat(res; btt=\"alloc\"))). An index vector or string given as the first argument is taken as btt."
+  },
+  {
+   "r_name": "btt",
+   "native_name": "btt",
+   "default": "nothing",
+   "description": "vector of indices (1-based, as in R; negative values exclude) to specify for which coefficients pairwise contrasts should be constructed. Can also be a string to search for (as a regular expression) in the coefficient names. See 'Details'.",
+   "availability": "available",
+   "note": "Required."
+  },
+  {
+   "r_name": "btt2",
+   "native_name": "btt2",
+   "default": "nothing",
+   "description": "optional argument to specify a second set of coefficients that should also be included in the contrast matrix.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "fixed, kwargs...",
+   "default": "fixed=false",
+   "description": "other arguments. fixed=true matches a btt string literally instead of as a regular expression; other names are disregarded with a warning.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "A meta-regression model with a categorical moderator (i.e., a factor) often raises the question of whether the coefficients for the different factor levels differ significantly from one another. This function builds the matrix of pairwise contrasts among all levels of a given factor. The matrix can be combined with the anova() function to run such tests, and with the predict() function to get matching confidence intervals.",
+  "Argument x gives the meta-regression model, and argument btt gives the indices of the coefficients for which pairwise contrasts are to be built. With btt=[2, 3, 4], for example, the contrasts rest on the second, third, and fourth coefficients of the model. btt can also be a string instead of coefficient numbers, and a regular-expression search then finds all coefficient names matching it.",
+  "Sometimes it is useful to put a second set of coefficients into the contrast matrix. These are not pairwise contrasts but 'main effects', and argument btt2 adds them.",
+  "In R, calls to anova() or predict() need no argument x, because the contrast matrix is built from the model object that was given to those functions. In Julia, the model has to be passed explicitly. Examples are shown below."
+ ],
+ "value": {
+  "summary": "A contrast matrix (RArray) with one row per pairwise contrast and one column per model coefficient. A row holds +1 and -1 in the columns of the two factor levels it compares and 0 elsewhere, and it is named \"<name_i>-<name_j>\". The typical use is a meta-regression with a categorical moderator (a factor): one often wants to know which levels differ from each other. Pass the matrix to anova (argument X) to test these differences, and to predict (argument newmods) to get the estimated differences with their confidence intervals. x is the fitted meta-regression model and btt names the coefficients to compare. With btt=2:4 the contrasts are formed among coefficients 2, 3 and 4. btt can also be a string; all coefficients whose names match it are then used. A second set of coefficients can be added with btt2. These enter as 'main effects', one row each, and not as pairwise contrasts; their rows come first. In R, x can be left out when the function is called inside anova or predict, because the model is then taken from that call. In Julia the model is always given, as in anova(res; X=pairmat(res; btt=\"alloc\")).",
+  "fields": []
+ },
+ "sections": [],
+ "note": [],
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_glmm",
+  "rma_mv",
+  "anova",
+  "predict"
+ ],
+ "examples": {
+  "file": "examples/rd/pairmat.jl",
+  "note": "Translation of the examples of the R help page."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

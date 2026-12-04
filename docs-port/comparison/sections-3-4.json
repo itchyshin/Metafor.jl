@@ -10,10 +10,10 @@
    "The raw-data arguments of R (ai, bi, ci, di, n1i, n2i, x1i, ..., ni, and add, to, drop00) are not in the Julia argument list; pass already computed effect sizes (yi, vi or sei), for example from escalc.",
    "The model formula for moderators is written as a text string such as \"~ ablat + alloc\" with a NamedTuple as data, because Julia has no R formula object.",
    "Settings in control use R's names, where '.' and '_' are interchangeable, and names are not partially matched as in R.",
-   "Julia has extra keyword arguments (knha, dfs, skipr2, i2def, r2def, link, optbeta, randhet, alpha, skiphes); optbeta, randhet, a fixed alpha, GENQM and an infinite tau2 raise a 'not implemented' error.",
+   "Julia has extra keyword arguments (knha, dfs, skipr2, i2def, r2def, link, optbeta, randhet, alpha, skiphes); link=\"identity\", optbeta, randhet and a fixed alpha work with the default optimiser nlminb and agree with R on fresh cases (24 calls, JLFIX12-VERIFY); GENQM is translated; with an optimiser other than nlminb the identity link and optbeta raise a 'not implemented' error; a fixed tau2 of Inf raises R's own error message.",
    "Unknown extra arguments are collected in kwargs (R: '...')."
   ],
-  "match_with_R": "measured with gaps: ls-norm flat likelihood: alpha2 -37.2 vs R -24.2 (relative 0.54), because R's nlminb stops on a flat likelihood. measure=GEN (R reads a yi attribute JSON cannot carry). rma.ls link=identity, optbeta and randhet are not implemented. GENQM needs CompQuadForm farebrother, which is not implemented. (group \"rma.uni and rma.ls\"; R cases 409; 403 matched (lead's own re-run: 403 pass, 6 fail).; source MORNING.md sections 3, 4)",
+  "match_with_R": "measured with gaps: ls-norm flat likelihood: alpha2 -37.2 vs R -24.2 (relative 0.54), because R's nlminb stops on a flat likelihood. measure=GEN (R reads a yi attribute JSON cannot carry). Since this record: rma.ls link=identity, optbeta and randhet are implemented and were checked against fresh R output (JLFIX12-VERIFY); GENQM and its confidence interval use a translation of CompQuadForm's farebrother algorithm, but could not be compared with R (CompQuadForm is not installed in the R used). (group \"rma.uni and rma.ls\"; R cases 409; 403 matched (lead's own re-run: 403 pass, 6 fail).; source MORNING.md sections 3, 4)",
   "where": "src/port/rma_uni.jl:561",
   "status": "confirmed"
  },
@@ -56,12 +56,12 @@
   "argument_renames": [],
   "returns_difference": "Result is a Julia struct (RmaGlmm), not an R list with a class attribute. Field names follow R with '.' replaced by '_' (ci.lb becomes ci_lb). Vector entries that are NA in R are NaN; single summary numbers that are NA in R are `missing`. There is no 1-vs-0 indexing change in the fields.",
   "behaviour_differences": [
-   "Only the measures OR, IRR, PLO and IRLN are implemented. RR, RD, PR and PLN raise a 'not implemented' error.",
+   "The measures OR, IRR, PLO, IRLN and also RR, RD, PR and PLN (experimental in R) are available; RR, RD, PR and PLN agree with R on fresh fits to 1.1e-7.",
    "The R option getOption(\"na.action\") is replaced by the keyword na_action (default \"na.omit\").",
    "Model fitting uses Julia's own optimiser and Hessian; the comparison record gives standard errors for model UM.RS that differ by 0.4 to 3.7 percent from R (exact Hessian against lme4 finite differences).",
    "Moderators can be a vector, matrix, NamedTuple or a text formula with `data`."
   ],
-  "match_with_R": "measured with gaps: UM.RS se 0.4 to 3.7% (exact Hessian vs lme4 finite differences), one cor case 21%; CM.EL optimizer sweeps; 3 non-converged CM.EL cases; RR, RD, PR and PLN are not implemented. (group \"rma.glmm fits\"; R cases 336 of 339; 241 match, 35 unmatched, 49 R errors reproduced with R's exact message (lead's re-run).; source MORNING.md sections 4, 5; utilities coverage record)",
+  "match_with_R": "measured with gaps: UM.RS se 0.4 to 3.7% (exact Hessian vs lme4 finite differences), one cor case 21%; CM.EL optimizer sweeps; 3 non-converged CM.EL cases; the CM.EL fixed-effect standard error is exact; RR, RD, PR and PLN work (9 fresh fits within 1.1e-7 of R). (group \"rma.glmm fits\"; R cases 336 of 339; 241 match, 35 unmatched, 49 R errors reproduced with R's exact message (lead's re-run).; source MORNING.md sections 4, 5; utilities coverage record)",
   "where": "src/port/rma_glmm.jl:202",
   "status": "confirmed"
  },
@@ -81,11 +81,11 @@
    "The argument `struct` is called `struct_` because `struct` is a reserved word in Julia; it can be a text or a vector of two texts.",
    "`random` is given as a text formula such as \"~ 1 | study\" or a vector of such texts, not an R formula.",
    "`R` is a Dict from a \"~ 1 | factor\" name to a matrix.",
-   "The optimiser: Nelder-Mead, BFGS and CG are R's own algorithms; every other choice, including the default nlminb, is replaced by BFGS followed by a Newton polish. The comparison record shows p-values and tau2 differing by 1e-6 to 1e-4 where R's nlminb stops early.",
-   "optbeta, vccon, subset and phylogenetic structures raise a 'not implemented' error; `sparse` is accepted but dense algebra is used.",
+   "The optimiser: the default nlminb is a translation of R's own routine (the Fortran library that nlminb calls, since 30 November), and Nelder-Mead, BFGS and CG are R's own optim algorithms; every other optimiser name is replaced by BFGS followed by a Newton polish. When nlminb reports code 7 or 8 the fit is retried with that substitute and a warning is given, where R may stop with an error. The record below is older and shows p-values and tau2 differing by 1e-6 to 1e-4 from before that translation.",
+   "phylogenetic structures and optbeta together with cvvc raise a 'not implemented' error (optbeta, vccon, lambda1/lambda2, nearpd, restart, `beta=` and subset work and agree with R on fresh cases: JLFIX12-VERIFY, JLFIX14-VERIFY); `sparse` is accepted but dense algebra is used.",
    "V can be a matrix (for example from vcalc), a vector of sampling variances or a scalar."
   ],
-  "match_with_R": "measured with gaps: R's nlminb stops short: 1e-6 to 1e-4 in p-values and tau2 (berkey and kon optimizer cases up to 9e-4 in p-values). sp-SPGAU and two-UN-HCS differ because R stops at a worse optimum; two-UN-HCS makes the Julia package raise a convergence error; sp-SPLIN: R's nlminb fails and Julia errors like R; ucminf is not implemented. Likelihood check two-UN-HCS QM 3.6e-7. (group \"rma.mv\"; R cases 101 full fits (without R error); 94 likelihood checks at R's estimates that can be fixed; Full fits: 97 of 101 matched (recorded report). Likelihood at R's estimates: 93 of 94 (recorded report).; source MORNING.md section 4)",
+  "match_with_R": "measured with gaps: Older record, before the nlminb translation (the ledger now lists the open items): R's nlminb stops short: 1e-6 to 1e-4 in p-values and tau2 (berkey and kon optimizer cases up to 9e-4 in p-values). sp-SPGAU and two-UN-HCS differ because R stops at a worse optimum; two-UN-HCS makes the Julia package raise a convergence error; sp-SPLIN: R's nlminb fails and Julia errors like R; ucminf is not implemented (R's ucminf is replaced by the BFGS substitute). Likelihood check two-UN-HCS QM 3.6e-7. (group \"rma.mv\"; R cases 101 full fits (without R error); 94 likelihood checks at R's estimates that can be fixed; Full fits: 97 of 101 matched (recorded report). Likelihood at R's estimates: 93 of 94 (recorded report).; source MORNING.md section 4)",
   "where": "src/port/rma_mv.jl:806",
   "status": "confirmed"
  },
@@ -97,7 +97,7 @@
   "argument_renames": [],
   "returns_difference": "R returns a data frame (invisibly) with x, y and slab. Julia returns a named tuple with x, y, slab plus xlim, ylim, refline (final axis limits and reference line, which R does not return) and fig (the Makie figure, or nothing).",
   "behaviour_differences": [
-   "Julia has one `funnel` that accepts a fitted rma_uni model only; R's generic dispatches to funnel.rma and funnel.default. The default-method equivalent is `funnel_default_trace` (w3_funnel_c.jl:176), and the trace version for rma.mh and rma.peto fits is `funnel_trace` (w3_funnel_trace.jl:26).",
+   "Julia has one `funnel` that accepts a fitted rma_uni model only; R's generic dispatches to funnel.rma and funnel.default. The default-method equivalent is `funnel_default_trace` (funnel_extras.jl:176), and the trace version for rma.mh and rma.peto fits is `funnel_trace` (funnel_trace.jl:26).",
    "Not accepted: trim-and-fill objects, rma.mv and rma.ls fits, `legend`, sample-size based `yaxis` values (ni, ninv, sqrtni, sqrtninv, lni) and vectors for pch, col and bg.",
    "Drawing needs the CairoMakie package, loaded on demand; if it is missing a warning is given and only the data are returned. `draw=false` returns data only; `file` saves a PNG.",
    "Line types are given as a tuple, lty=(3,3); `type` is a Julia symbol (:rstandard, :rstudent) not a text string."
@@ -135,8 +135,8 @@
   ],
   "returns_difference": "R returns a list invisibly (xlim, alim, at, ylim, rows, cex, cex.lab, cex.axis, ilab.xpos, ilab.pos, textpos, areas). Julia returns a named tuple with the same entries, with '.' replaced by '_' (cex_lab), plus `fig`, the study labels `slab` and the annotation strings `annotext`.",
   "behaviour_differences": [
-   "Julia's `forest` takes only an rma_uni fit. R's forest.rma also accepts other fit types; the recorded-drawing version `forest_trace` (w3_forest_trace.jl:120) accepts rma_uni, rma_mh and rma_peto fits.",
-   "Not accepted: predstyle \"shade\" and \"dist\", `preddist`, `predlim`, `fonts`, `tabfig`, vectors for pch, psize, colout and colci, and logical or numeric vectors for shade; rma.mv and selection-model fits are not supported.",
+   "Julia's `forest` takes an rma_uni fit; the recorded-drawing version `forest_trace` accepts rma_uni, rma_mh and rma_peto fits, and forest also works for rma_mv, rma_glmm and selection-model fits (forest_regplot_mv_selmodel.jl).",
+   "predstyle \"shade\" and \"dist\", `preddist`, `predlim`, `fonts`, `tabfig`, vectors for pch, psize, colout and colci, and vectors for shade are accepted (the plot code no longer raises a not-implemented error for them); addpoly with predstyle dist and shade, preddist, fonts and tabfig equals R on fresh cases (second-person check), and 64 of 69 fresh forest cases equal R. forest of rma_mv, rma_glmm and selection-model fits is available.",
    "The text size `cex` is reduced automatically only for long plots, and the text height is a fixed approximation (matters beyond about 35 rows) because Julia has no 7 x 7 inch device to measure.",
    "If the model was fitted without study labels, labels \"Study 1\", \"Study 2\", ... are used (detected as labels equal to the row ids).",
    "Julia adds `decreasing`, `predtype`, `draw` and `file`. Drawing needs CairoMakie (loaded on demand; if missing a warning is given and only the layout is returned).",
@@ -175,8 +175,8 @@
   ],
   "returns_difference": "R returns a list invisibly (xlim, alim, at, ylim, rows, cex, cex.lab, cex.axis, ilab.xpos, ilab.pos, textpos, areas). Julia returns a named tuple with the same entries, with '.' replaced by '_' (cex_lab), plus `fig`, the study labels `slab` and the annotation strings `annotext`.",
   "behaviour_differences": [
-   "Julia's `forest` takes only an rma_uni fit. R's forest.rma also accepts other fit types; the recorded-drawing version `forest_trace` (w3_forest_trace.jl:120) accepts rma_uni, rma_mh and rma_peto fits.",
-   "Not accepted: predstyle \"shade\" and \"dist\", `preddist`, `predlim`, `fonts`, `tabfig`, vectors for pch, psize, colout and colci, and logical or numeric vectors for shade; rma.mv and selection-model fits are not supported.",
+   "Julia's `forest` takes an rma_uni fit; the recorded-drawing version `forest_trace` accepts rma_uni, rma_mh and rma_peto fits, and forest also works for rma_mv, rma_glmm and selection-model fits (forest_regplot_mv_selmodel.jl).",
+   "predstyle \"shade\" and \"dist\", `preddist`, `predlim`, `fonts`, `tabfig`, vectors for pch, psize, colout and colci, and vectors for shade are accepted (the plot code no longer raises a not-implemented error for them); addpoly with predstyle dist and shade, preddist, fonts and tabfig equals R on fresh cases (second-person check), and 64 of 69 fresh forest cases equal R. forest of rma_mv, rma_glmm and selection-model fits is available.",
    "The text size `cex` is reduced automatically only for long plots, and the text height is a fixed approximation (matters beyond about 35 rows) because Julia has no 7 x 7 inch device to measure.",
    "If the model was fitted without study labels, labels \"Study 1\", \"Study 2\", ... are used (detected as labels equal to the row ids).",
    "Julia adds `decreasing`, `predtype`, `draw` and `file`. Drawing needs CairoMakie (loaded on demand; if missing a warning is given and only the layout is returned).",
@@ -226,10 +226,10 @@
    "`x` is the vector of observed outcomes; R's `attr(yi, \"measure\")` is replaced by the keyword `measure` (\"GEN\" when absent).",
    "`order` given as a vector is treated as sort keys, unless `order_call=true`, which means it is already the final order (R decides by looking at the call text).",
    "This function records the drawing steps; it does not draw a figure by itself.",
-   "Julia has no `fonts` and no `subset` handling beyond the keyword shown; `digits` given as an integer behaves like R's 2L (axis labels drop trailing zeros), given as a decimal like R's 2."
+   "The `fonts` argument is accepted (the first check found that it changed R's cex and Julia's did not; this was fixed and passed a second check); there is no `subset` handling beyond the keyword shown; `digits` given as an integer behaves like R's 2L (axis labels drop trailing zeros), given as a decimal like R's 2."
   ],
   "match_with_R": "measured with gaps: forest.mods2: R's own fit is ill-conditioned (cond about 5e5); Julia 3.7e-11 absolute, closer to the exact value than R. (group \"forest.rma and forest.default\"; R cases 35; 34 matched (recorded report).; source MORNING.md section 4)",
-  "where": "src/port/w3_forest_default.jl:16",
+  "where": "src/port/forest_default.jl:16",
   "status": "confirmed"
  },
  {
@@ -261,11 +261,11 @@
   ],
   "returns_difference": "Returns a named tuple with R's list entries plus `trace`, the recorded drawing calls.",
   "behaviour_differences": [
-   "Takes the result of the Julia cumulative meta-analysis helper `w3_cumul` (an internal helper, not exported) rather than an object from an exported `cumul` call.",
+   "Takes the result of the Julia cumulative meta-analysis helper `cumul_plot_data` (an internal helper, not exported) rather than an object from an exported `cumul` call.",
    "It records drawing steps and can draw with `draw=true` through CairoMakie."
   ],
   "match_with_R": "measured with gaps: cumul is defined in the influence code; the forest code keeps private copies for the traces. (group \"cumul data, plot.cumul, forest.cumul\"; R cases 12; 12 matched (recorded report).)",
-  "where": "src/port/w3_forest_trace.jl:1170",
+  "where": "src/port/forest_trace.jl:1170",
   "status": "confirmed"
  },
  {
@@ -280,7 +280,7 @@
    "These add a polygon to a forest plot recorded by `forest_trace` or `forest_cumul_trace`, not to a live graphics device."
   ],
   "match_with_R": "not verified as a generic (no native generic exists); the three methods are recorded separately, see addpoly.default, addpoly.rma and addpoly.predict.rma",
-  "where": "no definition (searched src/port; the three methods are at w3_forest_trace.jl:806, :1105, :1141)",
+  "where": "no definition (searched src/port; the three methods are at forest_trace.jl:806, :1105, :1141)",
   "status": "confirmed"
  },
  {
@@ -309,11 +309,11 @@
   "returns_difference": "Returns a named tuple with `trace` (the recorded drawing calls) and `rec` (the recorder). R returns nothing useful.",
   "behaviour_differences": [
    "Settings not given (such as xlim and digits) are read from the last forest_trace or forest_cumul_trace call, like R's internal settings store.",
-   "Supported predstyle values: \"bar\", \"polygon\", \"diamond\", \"line2\" and \"shade\"; \"dist\" and `preddist` are not supported.",
+   "Supported predstyle values: \"bar\", \"polygon\", \"diamond\", \"line2\", \"shade\" and \"dist\"; `preddist` is accepted. Checked against fresh R cases (predstyle dist and shade, preddist, fonts, tabfig), second-person check.",
    "Drawing is recorded in `rec`; there is no live graphics device."
   ],
-  "match_with_R": "measured with gaps: dist and preddist are not implemented. (group \"addpoly (default, rma, predict)\"; R cases 6; 6 matched (recorded report).)",
-  "where": "src/port/w3_forest_trace.jl:806",
+  "match_with_R": "measured with gaps: older record; dist and preddist are implemented since (second-person check against fresh R cases). (group \"addpoly (default, rma, predict)\"; R cases 6; 6 matched (recorded report).)",
+  "where": "src/port/forest_trace.jl:806",
   "status": "confirmed"
  },
  {
@@ -326,10 +326,10 @@
   "behaviour_differences": [
    "Works for intercept-only rma_uni, rma_mh and rma_peto fits; a fit with moderators raises the error \"Fitted model should not contain moderators.\"",
    "The interval comes from `predict`, so Knapp-Hartung intervals are respected.",
-   "`dist` and `preddist` are not supported."
+   "`predstyle=\"dist\"` and `preddist` are supported; checked against fresh R cases (second-person check)."
   ],
-  "match_with_R": "measured with gaps: dist and preddist are not implemented. (group \"addpoly (default, rma, predict)\"; R cases 6; 6 matched (recorded report).)",
-  "where": "src/port/w3_forest_trace.jl:1105",
+  "match_with_R": "measured with gaps: older record; dist and preddist are implemented since (second-person check against fresh R cases). (group \"addpoly (default, rma, predict)\"; R cases 6; 6 matched (recorded report).)",
+  "where": "src/port/forest_trace.jl:1105",
   "status": "confirmed"
  },
  {
@@ -341,10 +341,10 @@
   "returns_difference": "Returns a named tuple with `trace` (the recorded drawing calls) and `rec` (the recorder). R returns nothing useful.",
   "behaviour_differences": [
    "Takes the result of `predict` (a PredictRma object).",
-   "`dist` and `preddist` are not supported."
+   "`predstyle=\"dist\"` and `preddist` are supported; checked against fresh R cases (second-person check)."
   ],
-  "match_with_R": "measured with gaps: dist and preddist are not implemented. (group \"addpoly (default, rma, predict)\"; R cases 6; 6 matched (recorded report).)",
-  "where": "src/port/w3_forest_trace.jl:1141",
+  "match_with_R": "measured with gaps: older record; dist and preddist are implemented since (second-person check against fresh R cases). (group \"addpoly (default, rma, predict)\"; R cases 6; 6 matched (recorded report).)",
+  "where": "src/port/forest_trace.jl:1141",
   "status": "confirmed"
  },
  {
@@ -353,14 +353,14 @@
   "r_signature": "regplot(x, \\dots) \\method{regplot}{rma}(x, mod, pred=TRUE, ci=TRUE, pi=FALSE, shade=TRUE, xlim, ylim, predlim, olim, xlab, ylab, at, digits=2L, transf, atransf, targs, level=x$level, pch, psize, plim=c(0.5,3), col, bg, slab, grid=FALSE, refline, label=FALSE, offset=c(1,1), labsize=1, lcol, lwd, lty, legend=FALSE, xvals, \\dots) \\method{points}{regplot}(x, \\dots)",
   "native_signature": "function regplot(x::RmaUni; mod=nothing, pred=true, ci=true, pi=false, shade=true, xlim=nothing, ylim=nothing, predlim=nothing, olim=nothing, xlab=nothing, ylab=nothing, at=nothing, digits=nothing, transf=nothing, atransf=nothing, targs=nothing, level=nothing, pch=21, psize=nothing, plim=(0.5, 3), col=nothing, bg=nothing, slab=nothing, grid=false, refline=nothing, label=nothing, offset=(1, 1), labsize=1, lcol=nothing, lwd=nothing, lty=nothing, legend=false, xvals=nothing, at_lab=nothing, draw::Bool=true, file=nothing)",
   "argument_renames": [],
-  "returns_difference": "R returns an object of class \"regplot\". Julia returns a named tuple with columns slab, ids, xi, yi, pch, psize, col, bg, label, order (and pred), plus offset, labsize, trace and fig. R's `points` method for this object is not provided.",
+  "returns_difference": "R returns an object of class \"regplot\". Julia returns a named tuple with columns slab, ids, xi, yi, pch, psize, col, bg, label, order (and pred), plus offset, labsize, trace and fig. R's `points` method for this object is points_regplot.",
   "behaviour_differences": [
-   "Accepts rma_uni fits with moderators only; rma.glmm, rma.mv and selection-model fits are not supported.",
+   "Accepts rma_uni fits with moderators; rma_mv, selection-model and rma_glmm fits are also supported (33 and 21 cases compared with R). Intercept-only models raise an error, as in R.",
    "A `predict` result given to `pred` is accepted only when it was made with `xvals`.",
    "Drawing needs CairoMakie (loaded on demand)."
   ],
   "match_with_R": "measured within tolerance (group \"regplot\"; R cases 8; 8 matched (recorded report).)",
-  "where": "src/port/w3_regplot.jl:36",
+  "where": "src/port/regplot.jl:36",
   "status": "confirmed"
  },
  {
@@ -377,7 +377,7 @@
    "`ids` count from 1, as in R."
   ],
   "match_with_R": "measured within tolerance (group \"baujat\"; R cases 8; 8 matched (recorded report).)",
-  "where": "src/port/w3_baujat.jl:16",
+  "where": "src/port/baujat.jl:16",
   "status": "confirmed"
  },
  {
@@ -389,11 +389,11 @@
   "returns_difference": "Returns a named tuple (R: a data frame) with columns x, y, cex, pch, col, bg, ids, slab; it also holds `trace` (the recorded drawing calls) and `fig` (the Makie figure, or nothing).",
   "behaviour_differences": [
    "Julia fit objects do not keep R's 2x2 tables, so they must be passed again as `tables=(ai=, bi=, ci=, di=)`; `add` and `to` must be given as in the original fit (R reads them from the object).",
-   "Works for intercept-only rma_uni fits with measures RR, OR, RD, AS and for rma_mh fits.",
-   "Not supported: the person-time measures IRR, IRD, IRSD, and `pi=true` for rma_mh fits."
+   "Works for intercept-only rma_uni fits with measures RR, OR, RD, AS, IRR, IRD and IRSD and for rma_mh fits (13 fresh R cases, second-person check).",
+   "`pi=true` for rma_mh fits stops with R's error, as R does; for rma_peto too."
   ],
   "match_with_R": "measured within tolerance (group \"labbe\"; R cases 7; 7 matched (recorded report).)",
-  "where": "src/port/w3_labbe.jl:72",
+  "where": "src/port/labbe.jl:72",
   "status": "confirmed"
  },
  {
@@ -422,7 +422,7 @@
    "`transf` is a function applied to the y-axis labels."
   ],
   "match_with_R": "measured within tolerance (group \"radial\"; R cases 9; 9 matched (recorded report).)",
-  "where": "src/port/w3_radial.jl:31",
+  "where": "src/port/radial.jl:31",
   "status": "confirmed"
  },
  {
@@ -438,24 +438,23 @@
    "Julia adds `onlyo1`, `addyi`, `addvi`, `draw` and `file`.",
    "The noncentral hypergeometric density for OR is re-implemented in Julia; the comparison record gives a relative difference of 1.3e-10 from R (R's BiasedUrn rounding)."
   ],
-  "match_with_R": "measured with gaps: llplot.OR: Julia 1.3e-10 relative; R's BiasedUrn dFNCHypergeo rounding (the Python and Julia implementations agree with 40-digit mpmath to 1e-15). (group \"llplot\"; R cases 7 (PETO, RR, RD are R errors); 6 matched (recorded report).; source MORNING.md section 4)",
-  "where": "src/port/w3_llplot.jl:94",
+  "match_with_R": "measured with gaps: llplot.OR: Julia 1.3e-10 relative; R's BiasedUrn dFNCHypergeo rounding (the Julia implementation agrees with 40-digit mpmath to 1e-15). (group \"llplot\"; R cases 7 (PETO, RR, RD are R errors); 6 matched (recorded report).; source MORNING.md section 4)",
+  "where": "src/port/llplot.jl:94",
   "status": "confirmed"
  },
  {
   "r_name": "gosh",
-  "native_name": "w3_gosh (internal, not exported)",
+  "native_name": "gosh",
   "r_signature": "gosh(x, \\dots) \\method{gosh}{rma}(x, subsets, progbar=TRUE, parallel=\"no\", ncpus=1, cl, \\dots)",
-  "native_signature": "function w3_gosh(x::RmaUni; refit::Bool=false)",
+  "native_signature": "gosh(x; subsets=nothing, progbar::Bool=true, parallel=\"no\", ncpus=1, cl=nothing, ddd...)",
   "argument_renames": [],
-  "returns_difference": "R returns an object of class \"gosh.rma\" (data frame `res`, matrix `incl`). The Julia helper `w3_gosh` (not exported) returns a named tuple.",
+  "returns_difference": "R returns an object of class \"gosh.rma\" (data frame `res`, matrix `incl`). Julia returns the corresponding result object (the earlier internal helper gosh_data is replaced by an exported gosh).",
   "behaviour_differences": [
-   "There is no exported `gosh` function in Julia; an internal helper `w3_gosh` (w3_plot_rma.jl:187) works for rma_uni fits.",
-   "It fits all subsets exactly in R's expand.grid order; random subsets (more than 10^6 subsets) are not supported.",
-   "`progbar`, `parallel`, `ncpus` and `cl` are not provided."
+   "Fits all subsets exactly in R's expand.grid order when there are few enough, and draws random subsets as R does; 8 fresh random-subset runs equal R (the subsets exactly, the statistics to 1e-10), also with parallel=\"multicore\". On x86-64 Linux R itself draws other subsets for some seeds, so the tests keep a separate set of reference values for that platform.",
+   "The progress bar and cluster arguments are accepted as in R; threads are used only for the closed-form models."
   ],
-  "match_with_R": "measured with gaps: gosh random subsets and the mods pairs layout are not implemented. (group \"gosh and plot.gosh\"; R cases 7; 7 matched (recorded report).) (record is for the group \"gosh and plot.gosh\"; it is the only record that covers gosh)",
-  "where": "src/port/w3_plot_rma.jl:187 (w3_gosh, not exported)",
+  "match_with_R": "Done in the 1 December ledger (independently checked against fresh R output). The older group record (7 of 7 cases) is kept in the Verification page.",
+  "where": "src/port/tr_Missing_plot_methods_and_plot_family_exports.jl; plot_rma.jl",
   "status": "confirmed"
  },
  {
@@ -466,27 +465,28 @@
   "argument_renames": [],
   "returns_difference": "Returns a named tuple (recorded drawing calls).",
   "behaviour_differences": [
-   "Takes the result of the internal helper `w3_gosh`, not an exported gosh object.",
-   "Works for intercept-only fits; the layout used for models with moderators (pairs plot) and the `trim` argument are not supported.",
+   "Takes the result of gosh().",
+   "Works for intercept-only fits and for models with moderators (the pairs layout, `out`, `breaks` and `alpha` equal R on 5 fresh cases, second-person check).",
    "The histogram break points and kernel density estimates are replicated from R's hist() and density().",
    "`draw` is false by default."
   ],
-  "match_with_R": "measured with gaps: gosh random subsets and the mods pairs layout are not implemented. (group \"gosh and plot.gosh\"; R cases 7; 7 matched (recorded report).)",
-  "where": "src/port/w3_plot_rma.jl:263",
+  "match_with_R": "measured with gaps: older record; random subsets are implemented since (see gosh). (group \"gosh and plot.gosh\"; R cases 7; 7 matched (recorded report).)",
+  "where": "src/port/plot_rma.jl:263",
   "status": "confirmed"
  },
  {
   "r_name": "plot.permutest.rma.uni",
-  "native_name": null,
+  "native_name": "plot_permutest",
   "r_signature": "\\method{plot}{permutest.rma.uni}(x, beta, alpha, QM=FALSE, QS=FALSE, breaks=\"Scott\", freq=FALSE, col, border, col.out, col.ref, col.density, trim=0, adjust=1, lwd=c(2,0,0,4), legend=FALSE, \\dots)",
-  "native_signature": null,
+  "native_signature": "plot_permutest(x; beta=nothing, alpha=nothing, QM::Bool=false, QS::Bool=false, breaks=\"Scott\", freq::Bool=false, ...)",
   "argument_renames": [],
-  "returns_difference": "Not applicable: no native function.",
+  "returns_difference": "Returns the recorded drawing calls of the histograms, as the other plot functions do.",
   "behaviour_differences": [
-   "There is no plotting function for permutation test results in Julia. The permutation test itself (`permutest`) exists; its histogram plot does not."
+   "Histogram break rules other than 'Scott', 'Sturges', a number or break points raise a not-implemented error.",
+   "Drawing needs CairoMakie, loaded on demand; the tests compare the recorded graphics calls with R's, not pixels."
   ],
-  "match_with_R": "not verified (no comparison record for this function)",
-  "where": "no definition (searched src/port and src/Metafor.jl exports)",
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_Missing_plot_methods_and_plot_family_exports.jl",
   "status": "confirmed"
  },
  {
@@ -498,12 +498,12 @@
   "returns_difference": "Returns a named tuple with `trace`, the recorded drawing calls of the four panels.",
   "behaviour_differences": [
    "Works for rma_uni, rma_mh and rma_peto fits. R's usage lists rma.glmm and rma.mv as 'not currently implemented', and Julia has no function for them either.",
-   "`qqplot=true` is not supported because the simulation envelope of qqnorm cannot be matched without R's random numbers.",
+   "The `qqplot=true` panel is not covered by the comparison record; the envelope of qqnorm itself is implemented (see qqnorm).",
    "Options for each panel are passed in `forest_kw`, `funnel_kw` and `radial_kw` named tuples rather than through '...'.",
    "`draw` is false by default."
   ],
   "match_with_R": "measured within tolerance (group \"plot.rma.uni, plot.rma.mh, plot.rma.peto\"; R cases 6; 6 matched (recorded report).)",
-  "where": "src/port/w3_plot_rma.jl:21",
+  "where": "src/port/plot_rma.jl:21",
   "status": "confirmed"
  },
  {
@@ -514,11 +514,11 @@
   "argument_renames": [],
   "returns_difference": "Returns a named tuple with `estim`, `yval`, `col` and `trace`.",
   "behaviour_differences": [
-   "Takes the result of the internal helper `w3_cumul` (w3_plot_rma.jl:389), not the output of an exported cumulative-analysis call.",
+   "Takes the result of the internal helper `cumul_plot_data` (plot_rma.jl:389), not the output of an exported cumulative-analysis call.",
    "`draw` is false by default."
   ],
   "match_with_R": "measured with gaps: cumul is defined in the influence code; the forest code keeps private copies for the traces. (group \"cumul data, plot.cumul, forest.cumul\"; R cases 12; 12 matched (recorded report).)",
-  "where": "src/port/w3_plot_rma.jl:493",
+  "where": "src/port/plot_rma.jl:493",
   "status": "confirmed"
  },
  {
@@ -548,7 +548,7 @@
    "The panel layout is not part of the recorded output."
   ],
   "match_with_R": "measured with gaps: Julia label abbreviation only for labels of 4 characters or fewer. (group \"plot.infl.rma.uni\"; R cases 6; 6 matched (recorded report).)",
-  "where": "src/port/w3_plot_rma.jl:85",
+  "where": "src/port/plot_rma.jl:85",
   "status": "confirmed"
  },
  {
@@ -564,35 +564,35 @@
    "`draw` is false by default."
   ],
   "match_with_R": "measured with gaps: Plot half only: the profile computation itself is measured under the profile rows. (group \"plot.profile\"; R cases 2; 2 matched (recorded report).)",
-  "where": "src/port/w3_plot_rma.jl:567",
+  "where": "src/port/plot_rma.jl:567",
   "status": "confirmed"
  },
  {
   "r_name": "plot.rma.uni.selmodel",
-  "native_name": null,
+  "native_name": "plot_selmodel",
   "r_signature": "\\method{plot}{rma.uni.selmodel}(x, xlim, ylim, n=1000, prec=\"max\", scale=FALSE, ci=FALSE, reps=1000, shade=TRUE, rug=TRUE, add=FALSE, lty=c(\"solid\",\"dotted\"), lwd=c(2,1), \\dots)",
-  "native_signature": null,
+  "native_signature": "plot_selmodel(sel; ci=\"wald\", draw=false, ...)",
   "argument_renames": [],
-  "returns_difference": "Not applicable: no native function.",
+  "returns_difference": "Returns the recorded drawing calls of the selection-function plot.",
   "behaviour_differences": [
-   "There is no plot function for selection-model fits in Julia; the selection model itself (`selmodel`) exists."
+   "Drawing needs CairoMakie, loaded on demand; the tests compare the recorded graphics calls with R's, not pixels."
   ],
-  "match_with_R": "not verified (no comparison record for this function)",
-  "where": "no definition (searched src/port and src/Metafor.jl exports)",
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_Selection_model_confint_and_plot.jl; selmodel.jl",
   "status": "confirmed"
  },
  {
   "r_name": "plot.vif.rma",
-  "native_name": null,
+  "native_name": "plot_vif",
   "r_signature": "\\method{plot}{vif.rma}(x, breaks=\"Scott\", freq=FALSE, col, border, col.out, col.density, trim=0, adjust=1, lwd=c(2,0), \\dots)",
-  "native_signature": null,
+  "native_signature": "plot_vif(x; breaks=\"Scott\", freq::Bool=false, col=nothing, border=nothing, col_out=nothing, col_density=nothing, ...)",
   "argument_renames": [],
-  "returns_difference": "Not applicable: no native function.",
+  "returns_difference": "Returns the recorded drawing calls of the histograms of the simulated variance inflation factors.",
   "behaviour_differences": [
-   "There is no plot function for variance inflation factor results in Julia; `vif` itself exists."
+   "Drawing needs CairoMakie, loaded on demand; the tests compare the recorded graphics calls with R's, not pixels."
   ],
-  "match_with_R": "not verified (no comparison record for this function)",
-  "where": "no definition (searched src/port and src/Metafor.jl exports)",
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_Missing_plot_methods_and_plot_family_exports.jl",
   "status": "confirmed"
  },
  {
@@ -603,14 +603,14 @@
   "argument_renames": [],
   "returns_difference": "Returns a named tuple (R: a data frame) with columns x, y (theoretical and sample quantiles); it also holds `trace` (the recorded drawing calls) and `fig` (the Makie figure, or nothing).",
   "behaviour_differences": [
-   "With the default `envelope=true`, rma_uni fits raise a 'not implemented' error because the envelope needs R's random numbers; call with `envelope=false`. This is the opposite of R, where the default draws the envelope.",
+   "The default `envelope=true` draws the simulation envelope as R does, with R's random-number generator and its smoother (supsmu); it was checked on 6 fresh R cases (seeds 901 to 905) on arm64 macOS. On x86-64 Linux R's own rnorm(), qnorm() and supsmu() differ in the last bits, so an envelope drawn there can differ from R's on Linux at about 1e-8.",
    "`type` is a Julia symbol (:rstandard) not a text string.",
-   "For rma_mh and rma_peto fits (second method, w3_qqnorm.jl:84), pass `slab` for labels, since those fits keep no study labels.",
+   "For rma_mh and rma_peto fits (second method, qqnorm_plot.jl:84), pass `slab` for labels, since those fits keep no study labels.",
    "R's rma.glmm and rma.mv methods are 'not currently implemented' in R as well; Julia has none.",
    "Drawing needs CairoMakie (loaded on demand)."
   ],
-  "match_with_R": "measured with gaps: envelope=TRUE is not implemented (R RNG). (group \"qqnorm\"; R cases 8; 8 matched (recorded report).)",
-  "where": "src/port/w3_qqnorm.jl:61",
+  "match_with_R": "measured with gaps: older record; the envelope is implemented since (see the behaviour note). (group \"qqnorm\"; R cases 8; 8 matched (recorded report).)",
+  "where": "src/port/qqnorm_plot.jl:61",
   "status": "confirmed"
  }
 ]

@@ -12,7 +12,7 @@
    "Extra arguments level, method and test can be given directly; in R they travel through the dots."
   ],
   "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), lane report; gap: 5 vif reestimate=TRUE cases on rma.mv are not ported and are NOT VERIFIED",
-  "where": "src/port/w4_bias.jl:287",
+  "where": "src/port/bias.jl:287",
   "status": "confirmed"
  },
  {
@@ -27,7 +27,7 @@
    "Given a fitted model with moderators it stops with an error, as R does."
   ],
   "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), lane report; gap: 5 vif reestimate=TRUE cases on rma.mv are not ported and are NOT VERIFIED",
-  "where": "src/port/w4_bias.jl:438",
+  "where": "src/port/bias.jl:438",
   "status": "confirmed"
  },
  {
@@ -42,7 +42,7 @@
    "Works only on a random-effects model without moderators; models with moderators stop with an error, and other model classes are refused with a not-available message."
   ],
   "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), lane report; gap: 5 vif reestimate=TRUE cases on rma.mv are not ported and are NOT VERIFIED",
-  "where": "src/port/w4_bias.jl:199",
+  "where": "src/port/bias.jl:199",
   "status": "confirmed"
  },
  {
@@ -73,7 +73,7 @@
    "Only random-effects models without moderators are accepted; location-scale and selection models are refused."
   ],
   "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), lane report; gap: 5 vif reestimate=TRUE cases on rma.mv are not ported and are NOT VERIFIED",
-  "where": "src/port/w4_bias.jl:860",
+  "where": "src/port/bias.jl:860",
   "status": "confirmed"
  },
  {
@@ -89,7 +89,7 @@
    "For a fitted rma.glmm model it stops with a not-available error."
   ],
   "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), lane report; gap: 5 vif reestimate=TRUE cases on rma.mv are not ported and are NOT VERIFIED",
-  "where": "src/port/w4_bias.jl:556",
+  "where": "src/port/bias.jl:556",
   "status": "confirmed"
  },
  {
@@ -114,7 +114,7 @@
    "Arguments subset, data and digits are not in the signature."
   ],
   "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), lane report; gap: 5 vif reestimate=TRUE cases on rma.mv are not ported and are NOT VERIFIED",
-  "where": "src/port/w4_bias.jl:744",
+  "where": "src/port/bias.jl:744",
   "status": "confirmed"
  },
  {
@@ -183,7 +183,7 @@
    "Permutation intervals for location-scale models are not available (a warning is given)."
   ],
   "match_with_R": "measured with gaps: permutest (rma.uni): 50 matched of 50 R cases, lane report; permutest_ls: 18 matched of 22 R cases, lane report; gap: LSA6 x4: the rma.ls refits fail at different permutations; p-values differ by up to 14%",
-  "where": "src/port/permutest.jl:189; src/port/w4_permutest_ls.jl:56",
+  "where": "src/port/permutest.jl:189; src/port/permutest_ls.jl:56",
   "status": "confirmed"
  },
  {
@@ -207,7 +207,7 @@
   "r_name": "cumul",
   "native_name": "cumul",
   "r_signature": "cumul(x, ...); cumul.rma.uni/.rma.mh/.rma.peto(x, order, digits, transf, targs, collapse=FALSE, progbar=FALSE, ...)",
-  "native_signature": "cumul(x::Union{RmaUni,W4Mh}; order, digits, transf, targs, collapse=false, decreasing=false, na_action=\"na.omit\")",
+  "native_signature": "cumul(x::Union{RmaUni,MhPetoRefit}; order, digits, transf, targs, collapse=false, decreasing=false, na_action=\"na.omit\")",
   "argument_renames": [
    [
     "na.action (R, via model)",
@@ -220,8 +220,8 @@
    "Mantel-Haenszel and Peto models are reached through an internal wrapper class, not a public type.",
    "progbar is not an argument; decreasing is an extra argument."
   ],
-  "match_with_R": "measured with gaps: influence family (rma.uni, mh, peto, mv): 446 of 446 R cases (lead's re-run), measured through the internal W4Influence module; gap: rma.mv reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser)",
-  "where": "src/port/w4_influence.jl:293",
+  "match_with_R": "measured with gaps: influence family (rma.uni, mh, peto, mv): 446 of 446 R cases (lead's re-run), measured through the internal InfluenceFamily module; gap: rma.mv reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser)",
+  "where": "src/port/influence.jl:293",
   "status": "confirmed"
  },
  {
@@ -341,7 +341,7 @@
    "A seed can be passed for the bootstrap; arguments subset, data and digits are not in the signature."
   ],
   "match_with_R": "measured with gaps: group 'Publication bias and related tests' (trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif): 597 matched of 603 R cases (51 are R errors), lane report; gap: 5 vif reestimate=TRUE cases on rma.mv are not ported and are NOT VERIFIED",
-  "where": "src/port/w4_bias.jl:1095",
+  "where": "src/port/bias.jl:1095",
   "status": "confirmed"
  },
  {
@@ -355,7 +355,7 @@
    "No working simulate method for fitted models was found in the code read; the generic exists but only rma.glmm has a method, and it raises R's not-available message."
   ],
   "match_with_R": "not verified",
-  "where": "src/port/w6_methods.jl:34",
+  "where": "src/port/glmm_methods.jl:34",
   "status": "unconfirmed"
  },
  {
@@ -369,7 +369,7 @@
    "R re-runs the stored call with changed arguments; the Julia model does not keep its call, so refit with the changed arguments instead."
   ],
   "match_with_R": "not verified",
-  "where": "src/port/w6_methods.jl:56",
+  "where": "src/port/glmm_methods.jl:56",
   "status": "unconfirmed"
  }
 ]

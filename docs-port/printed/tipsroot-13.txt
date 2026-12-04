@@ -1,0 +1,25 @@
+#MIXED
+# res
+
+
+Random-Effects Model (k = 13; tau^2 estimator: DL)
+
+tau^2 (estimated amount of total heterogeneity): 0.3088 (SE = 0.2299)
+tau (square root of estimated tau^2 value):      0.5557
+I^2 (total heterogeneity / total variability):   92.12%
+H^2 (total variability / sampling variability):  12.69
+
+Test for Heterogeneity:
+Q(df = 12) = 152.2330, p-val < .0001
+
+Model Results:
+
+estimate      se     tval  df    pval    ci.lb    ci.ub     
+ -0.7141  0.1807  -3.9520  12  0.0019  -1.0362  -0.3921  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+[0.3087602628623762, 92.11734685456206, -1.0361705741034635, -0.3920638700429906]

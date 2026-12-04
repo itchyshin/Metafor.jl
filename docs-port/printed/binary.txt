@@ -1,0 +1,115 @@
+#AUGMENTED
+iv_or -0.4361390761364098
+mh_or -0.4734109883885853
+peto -0.47444631094063655
+iv_rr -0.4302851636540909
+mh_rr -0.45370960468375404
+# iv_or
+
+Fixed-Effects Model (k = 13)
+
+I^2 (total heterogeneity / total variability):   92.65%
+H^2 (total variability / sampling variability):  13.60
+
+Test for Heterogeneity:
+Q(df = 12) = 163.1649, p-val < .0001
+
+Model Results:
+
+estimate      se      zval    pval    ci.lb    ci.ub      
+ -0.4361  0.0423  -10.3190  <.0001  -0.5190  -0.3533  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# iv_rr
+
+Fixed-Effects Model (k = 13)
+
+I^2 (total heterogeneity / total variability):   92.12%
+H^2 (total variability / sampling variability):  12.69
+
+Test for Heterogeneity:
+Q(df = 12) = 152.2330, p-val < .0001
+
+Model Results:
+
+estimate      se      zval    pval    ci.lb    ci.ub      
+ -0.4303  0.0405  -10.6247  <.0001  -0.5097  -0.3509  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# mh_or
+
+Equal-Effects Model (k = 13)
+
+I^2 (total heterogeneity / total variability):  92.68%
+H^2 (total variability / sampling variability): 13.66
+
+Test for Heterogeneity: 
+Q(df = 12) = 163.9426, p-val < .0001
+
+Model Results (log scale):
+
+estimate      se      zval    pval    ci.lb    ci.ub 
+ -0.4734  0.0410  -11.5444  <.0001  -0.5538  -0.3930 
+
+Model Results (OR scale):
+
+estimate   ci.lb   ci.ub 
+  0.6229  0.5748  0.6750 
+
+Cochran-Mantel-Haenszel Test:    CMH = 135.6889, df = 1,  p-val < 0.0001
+Tarone's Test for Heterogeneity: X^2 = 171.7567, df = 12, p-val < 0.0001
+
+
+
+# mh_rr
+
+Equal-Effects Model (k = 13)
+
+I^2 (total heterogeneity / total variability):  92.13%
+H^2 (total variability / sampling variability): 12.71
+
+Test for Heterogeneity: 
+Q(df = 12) = 152.5676, p-val < .0001
+
+Model Results (log scale):
+
+estimate      se      zval    pval    ci.lb    ci.ub 
+ -0.4537  0.0393  -11.5338  <.0001  -0.5308  -0.3766 
+
+Model Results (RR scale):
+
+estimate   ci.lb   ci.ub 
+  0.6353  0.5881  0.6862 
+
+
+
+# peto
+
+Equal-Effects Model (k = 13)
+
+I^2 (total heterogeneity / total variability):  92.85%
+H^2 (total variability / sampling variability): 13.98
+
+Test for Heterogeneity: 
+Q(df = 12) = 167.7302, p-val < .0001
+
+Model Results (log scale):
+
+estimate      se      zval    pval    ci.lb    ci.ub 
+ -0.4744  0.0407  -11.6689  <.0001  -0.5541  -0.3948 
+
+Model Results (OR scale):
+
+estimate   ci.lb   ci.ub 
+  0.6222  0.5746  0.6738 
+
+
+

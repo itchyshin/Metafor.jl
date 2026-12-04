@@ -20,7 +20,7 @@ WT = HERE.parent.parent
 sys.path.insert(0, str(WT / "src"))
 PINNED = Path(os.environ.get("METAFOR_PINNED",
     "/private/tmp/claude-503/-Users-z3437171--claude-spares-spare-wRsNKE/890d0f3e-7962-4f8a-92c7-e3a9b7d4511d/scratchpad/pinned/x/metafor-0031b3ea9d76a38fde69961af957a3fe16f40c1a"))
-CONTRACT = Path(os.environ.get("METAFOR_PLAN", "/Users/z3437171/Dropbox/Github Local/metafor-py/planning")) / "m2" / "api-contract.csv"
+CONTRACT = Path(os.environ.get("METAFOR_PLAN", str(Path.home() / "Dropbox" / "Github Local" / "metafor-py" / "planning"))) / "m2" / "api-contract.csv"
 
 # ---- 1. pkgdown sections from the pinned _pkgdown.yml -------------------------------------------------------
 yml = (PINNED / "_pkgdown.yml").read_text(encoding="utf-8").splitlines()

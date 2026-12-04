@@ -1,0 +1,66 @@
+{
+ "topic": "print.hc.rma.uni",
+ "title": "Print Method for 'hc.rma.uni' Objects",
+ "r_functions": [
+  "print.hc.rma.uni"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "rtext_hc",
+    "r_name": "print.hc.rma.uni",
+    "signature": "rtext_hc(x; digits=nothing)"
+   }
+  ]
+ },
+ "description": "Prints the output of hc. In Julia, rtext_hc provides the text that R prints, returned as a string (use print or println to show it).",
+ "usage": [
+  "print(rtext_hc(hc(res)))"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "A result obtained with hc.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "Integer to specify the number of decimal places to which the printed results should be rounded (the default is to take the value from the object).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "Other arguments.",
+   "availability": "not available yet",
+   "note": "Julia does not take extra arguments here."
+  }
+ ],
+ "details": [
+  "The result is a table of two rows. The first row (labeled rma) holds the results from the usual estimation method, and the second row (labeled hc) holds the results from the method of Henmi and Copas (2010). The columns are: the method used to estimate $\\tau^2$ (DL is always used for hc), the estimated heterogeneity amount, the pooled estimate, its standard error (missing if the transf argument was used, and then the column is dropped), and the lower and the upper bound of the confidence interval."
+ ],
+ "value": {
+  "summary": "R returns the data frame invisibly. In Julia, rtext_hc returns the printed text as a string.",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "hc"
+ ],
+ "examples": {
+  "file": null,
+  "note": "The R help page has no examples."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

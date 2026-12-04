@@ -1,0 +1,414 @@
+{
+ "topic": "regplot",
+ "title": "Scatter Plots / Bubble Plots",
+ "r_functions": [
+  "regplot",
+  "regplot.rma",
+  "points.regplot"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "regplot",
+    "r_name": "regplot.rma",
+    "signature": "regplot(x::RmaUni; mod=nothing, pred=true, ci=true, pi=false, shade=true, xlim=nothing, ylim=nothing, predlim=nothing, olim=nothing, xlab=nothing, ylab=nothing, at=nothing, digits=nothing, transf=nothing, atransf=nothing, targs=nothing, level=nothing, pch=21, psize=nothing, plim=(0.5, 3), col=nothing, bg=nothing, slab=nothing, grid=false, refline=nothing, label=nothing, offset=(1, 1), labsize=1, lcol=nothing, lwd=nothing, lty=nothing, legend=false, xvals=nothing, at_lab=nothing, draw::Bool=true, file=nothing)"
+   },
+   {
+    "native_name": "points_regplot",
+    "r_name": "points.regplot",
+    "signature": "points_regplot(x; rec=nothing, ddd...)"
+   }
+  ]
+ },
+ "description": "Function that draws scatter plots / bubble plots from meta-regression models.",
+ "usage": [
+  "regplot(x; mod=nothing, pred=true, ci=true, pi=false, shade=true, xlim=nothing, ylim=nothing, predlim=nothing, olim=nothing, xlab=nothing, ylab=nothing, at=nothing, digits=nothing, transf=nothing, atransf=nothing, targs=nothing, level=nothing, pch=21, psize=nothing, plim=(0.5, 3), col=nothing, bg=nothing, slab=nothing, grid=false, refline=nothing, label=nothing, offset=(1, 1), labsize=1, lcol=nothing, lwd=nothing, lty=nothing, legend=false, xvals=nothing)",
+  "points_regplot(x; rec=nothing, ddd...)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "",
+   "description": "an RmaUni model fitted with rma_uni() (or rma()) that includes one or multiple moderators (or the result of regplot() for points_regplot()).",
+   "availability": "available",
+   "note": "R also accepts rma.mv and rma.glmm fits; in Julia only RmaUni fits can be plotted so far."
+  },
+  {
+   "r_name": "mod",
+   "native_name": "mod",
+   "default": "nothing",
+   "description": "either a scalar to specify the position (1-based, as in R) of the moderator variable in the model or a string to specify the name of the moderator variable. Can be left unspecified when the model has a single moderator.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "pred",
+   "native_name": "pred",
+   "default": "true",
+   "description": "logical to specify whether the (marginal) regression line based on the moderator should be added to the plot (the default is true). Can also be a result from predict(). See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ci",
+   "native_name": "ci",
+   "default": "true",
+   "description": "logical to specify whether the corresponding confidence interval bounds should be added to the plot (the default is true).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "pi",
+   "native_name": "pi",
+   "default": "false",
+   "description": "logical to specify whether the corresponding prediction interval bounds should be added to the plot (the default is false).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "shade",
+   "native_name": "shade",
+   "default": "true",
+   "description": "logical to specify whether the confidence/prediction interval regions should be shaded (the default is true). Can also be a two-element vector of strings to specify the colors for shading the confidence and prediction interval regions (if shading only the former, a single color can also be specified).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "xlim",
+   "native_name": "xlim",
+   "default": "nothing",
+   "description": "x-axis limits (a pair of numbers). If unspecified, the function sets the x-axis limits to some sensible values.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ylim",
+   "native_name": "ylim",
+   "default": "nothing",
+   "description": "y-axis limits (a pair of numbers). If unspecified, the function sets the y-axis limits to some sensible values.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "predlim",
+   "native_name": "predlim",
+   "default": "nothing",
+   "description": "argument to specify the limits of the (marginal) regression line (a pair of numbers). If unspecified, the limits are based on the range of the moderator variable.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "olim",
+   "native_name": "olim",
+   "default": "nothing",
+   "description": "argument to specify observation limits (a pair of numbers). If unspecified, no limits are used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "xlab",
+   "native_name": "xlab",
+   "default": "nothing",
+   "description": "title for the x-axis. If unspecified, the function sets an appropriate axis title.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ylab",
+   "native_name": "ylab",
+   "default": "nothing",
+   "description": "title for the y-axis. If unspecified, the function sets an appropriate axis title.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "at",
+   "native_name": "at",
+   "default": "nothing",
+   "description": "position of the y-axis tick marks and corresponding labels. If unspecified, the function sets the tick mark positions/labels to some sensible values.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "integer to specify the number of decimal places to which the tick mark labels of the y-axis should be rounded. When left as nothing, 2 decimal places are used and trailing zeros after the decimal mark are dropped (as for R's default 2L); when a value is given (e.g., digits=2), trailing zeros are retained.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "transf",
+   "native_name": "transf",
+   "default": "nothing",
+   "description": "argument to specify a function to transform the estimates and confidence/prediction interval bounds (e.g., transf=exp; see also transf). If unspecified, no transformation is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "atransf",
+   "native_name": "atransf",
+   "default": "nothing",
+   "description": "argument to specify a function to transform the y-axis labels (e.g., atransf=exp; see also transf). If unspecified, no transformation is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "targs",
+   "native_name": "targs",
+   "default": "nothing",
+   "description": "optional arguments needed by the function specified via transf or atransf.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "level",
+   "native_name": "level",
+   "default": "nothing",
+   "description": "numeric value between 0 and 100 to specify the confidence/prediction interval level (see misc-options for details). The default is to take the value from the object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "pch",
+   "native_name": "pch",
+   "default": "21",
+   "description": "plotting symbol to use for the estimates. By default, an open circle is used (symbol 21, filled with the background color bg). Can also be a vector of values.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "psize",
+   "native_name": "psize",
+   "default": "nothing",
+   "description": "numeric value to specify the point sizes for the estimates. If unspecified, the point sizes are a function of the model weights. Can also be a vector of values. Can also be a string (either \"seinv\" or \"vinv\") to make the point sizes proportional to the inverse standard errors or inverse sampling variances.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "plim",
+   "native_name": "plim",
+   "default": "(0.5, 3)",
+   "description": "numeric vector of length 2 to scale the point sizes (ignored when a numeric value or vector is specified for psize). See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "col",
+   "native_name": "col",
+   "default": "nothing",
+   "description": "string to specify the (border) color of the points (black when unspecified). Can also be a vector.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "bg",
+   "native_name": "bg",
+   "default": "nothing",
+   "description": "string to specify the background color of open plot symbols (a light grey when unspecified). Can also be a vector.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "slab",
+   "native_name": "slab",
+   "default": "nothing",
+   "description": "vector with labels for the k studies. If unspecified, the function tries to extract study labels from x.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "grid",
+   "native_name": "grid",
+   "default": "false",
+   "description": "logical to specify whether a grid should be added to the plot. Can also be a color name for the grid.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "refline",
+   "native_name": "refline",
+   "default": "nothing",
+   "description": "optional numeric value to specify the location of a horizontal reference line that should be added to the plot.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "label",
+   "native_name": "label",
+   "default": "nothing",
+   "description": "argument to control the labeling of the points (the default, nothing, is the same as R's FALSE, so no points are labeled). See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "offset",
+   "native_name": "offset",
+   "default": "(1, 1)",
+   "description": "argument to control the distance between the points and the corresponding labels. See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "labsize",
+   "native_name": "labsize",
+   "default": "1",
+   "description": "numeric value to control the size of the labels.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "lcol",
+   "native_name": "lcol",
+   "default": "nothing",
+   "description": "optional vector of (up to) four elements to specify the color of the regression line, of the confidence interval bounds, of the prediction interval bounds, and of the horizontal reference line.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "lty",
+   "native_name": "lty",
+   "default": "nothing",
+   "description": "optional vector of (up to) four elements to specify the line type of the regression line, of the confidence interval bounds, of the prediction interval bounds, and of the horizontal reference line.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "lwd",
+   "native_name": "lwd",
+   "default": "nothing",
+   "description": "optional vector of (up to) four elements to specify the line width of the regression line, of the confidence interval bounds, of the prediction interval bounds, and of the horizontal reference line.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "legend",
+   "native_name": "legend",
+   "default": "false",
+   "description": "logical to specify whether a legend should be added to the plot (the default is false). Can also be a position keyword or a collection with elements x, y, inset, and cex. See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "xvals",
+   "native_name": "xvals",
+   "default": "nothing",
+   "description": "optional numeric vector to specify the values of the moderator for which predicted values should be computed. Needs to be specified when passing a result from predict() to the pred argument. See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "ddd... (points_regplot only)",
+   "default": "",
+   "description": "other arguments. For points_regplot(), further graphical arguments are recorded on the redrawn points and labels.",
+   "availability": "available",
+   "note": "regplot() itself takes no further graphical arguments in Julia yet (for example, R's xaxt=\"n\" cannot be passed)."
+  },
+  {
+   "r_name": null,
+   "native_name": "at_lab",
+   "default": "nothing",
+   "description": "optional labels for the y-axis tick marks given via at (replaces the automatically formatted labels).",
+   "availability": "available",
+   "note": "Julia-only argument."
+  },
+  {
+   "r_name": null,
+   "native_name": "draw, file",
+   "default": "true, nothing",
+   "description": "draw=true renders the recorded plot with CairoMakie (saved to file if a path is given); draw=false only records the graphics calls (returned as the trace element).",
+   "availability": "available",
+   "note": "Julia-only arguments."
+  },
+  {
+   "r_name": null,
+   "native_name": "rec (points_regplot)",
+   "default": "nothing",
+   "description": "for points_regplot(): the recorder to which the points are added; a new recorder if nothing.",
+   "availability": "available",
+   "note": "Julia-only argument."
+  }
+ ],
+ "details": [
+  "This function produces a scatter plot of one moderator variable from a meta-regression model, placed on the x-axis, versus the effect size estimates, placed on the y-axis. The model's regression line is added by default, together with the confidence interval bounds. Plots of this kind are often called 'bubble plots', because the points usually come in different sizes that show their precision or their weight in the model.",
+  "When the model has several moderators, argument mod must name the one to put on the x-axis, either by position (a number) or by name (a string). The regression line then shows the 'marginal' relationship of the chosen moderator to the estimates. In other words, every other moderator is held constant at its mean.",
+  "Unless psize is specified, the point size is derived from the square root of the model weights, so the point areas are proportional to the weights. The sizes are rescaled, however, so that the smallest point has size plim[1] and the largest has size plim[2] (R's 1-based positions, i.e., the first and second elements). Following the rescaling, the relative point sizes (that is, areas) no longer correspond to the relative weights exactly. To keep the relative sizes exact, set the second plim element to a missing value (NaN). The points are then rescaled so that the smallest one has the size in the first element, and all others are scaled in proportion. The largest point may end up very large. Putting a missing value in the first element does the opposite: the largest point gets the size in the second element, and all others are scaled in proportion. The smallest point may then be very small. A third element prevents this by enforcing a minimal point size.",
+  "A scalar psize (e.g., psize=1) draws all points in one size. The sizes can also be set by hand, with a vector of the right length passed to psize. A further option is psize set to \"seinv\" or \"vinv\", which makes the sizes follow the inverse standard errors or the inverse sampling variances.",
+  "The label argument decides whether the points get labels. With label=\"all\" (or label=true), every point is labeled. With label=\"ciout\" or label=\"piout\", the labeled points are those that lie outside the confidence/prediction interval. A logical or numeric vector labels the points it picks out (numeric values are 1-based study positions, as in R). Labels sit above a point when it lies above the regression line, and below it otherwise. The offset argument adjusts how far the labels sit from their points. It can be a single number, which acts as a multiplicative factor on the point sizes, so that larger points get a larger distance. A numeric vector of two values is allowed as well: the first is an additive term that does not depend on the point sizes, and the second is again a multiplicative factor on the point sizes. The values are percentages of the y-axis range. Finding two offset values that put the labels right at the edge of the points can require a few attempts. The labsize argument sets the size of the labels.",
+  "A result from predict() can be passed to the pred argument. This helps when the meta-regression model implies a more intricate link between the moderator and the estimates (e.g., polynomials or splines), and also when interactions are in the model. The xvals argument must then be specified as well. See 'Examples'.",
+  "Setting the legend argument to true adds a legend to the plot. A keyword for this argument sets the position of the legend (e.g., legend=\"topright\"). The argument may also be given as a collection holding x, y, inset, and cex elements, controlling the legend's position, inset and size (elements left out take their defaults)."
+ ],
+ "value": {
+  "summary": "A NamedTuple with the components listed below, plus order (drawing order), pred (fitted values at the points, when available), offset, labsize, trace (the recorded graphics calls) and fig (the CairoMakie figure when draw=true). In R the object is returned invisibly. Using points_regplot(), one can redraw the points (and labels) in case one wants to superimpose the points on top of any elements that were added manually to the plot (see 'Examples').",
+  "fields": [
+   {
+    "r_name": "slab",
+    "native_name": "slab",
+    "description": "the study labels"
+   },
+   {
+    "r_name": "ids",
+    "native_name": "ids",
+    "description": "the study ids"
+   },
+   {
+    "r_name": "xi",
+    "native_name": "xi",
+    "description": "the x-axis coordinates of the points that were plotted."
+   },
+   {
+    "r_name": "yi",
+    "native_name": "yi",
+    "description": "the y-axis coordinates of the points that were plotted."
+   },
+   {
+    "r_name": "pch",
+    "native_name": "pch",
+    "description": "the plotting symbols of the points that were plotted."
+   },
+   {
+    "r_name": "psize",
+    "native_name": "psize",
+    "description": "the point sizes of the points that were plotted."
+   },
+   {
+    "r_name": "col",
+    "native_name": "col",
+    "description": "the colors of the points that were plotted."
+   },
+   {
+    "r_name": "bg",
+    "native_name": "bg",
+    "description": "the background colors of the points that were plotted."
+   },
+   {
+    "r_name": "label",
+    "native_name": "label",
+    "description": "logical vector indicating whether a point was labeled."
+   }
+  ]
+ },
+ "sections": [],
+ "note": [
+  "For certain types of models, it may not be possible to draw the prediction interval bounds (if this is the case, a warning will be issued).",
+  "For argument slab and when specifying vectors for arguments pch, psize, col, bg, and/or label (for a logical vector), the variables specified are assumed to be of the same length as the data passed to the model fitting function. Any subsetting and removal of studies with missing values is automatically applied to the variables specified via these arguments.",
+  "If the estimates are bounded (e.g., correlations are bounded between -1 and +1, proportions are bounded between 0 and 1), one can use the olim argument to enforce those limits (i.e., the estimates and confidence/prediction interval bounds cannot exceed those limits then)."
+ ],
+ "references": [
+  "Thompson, S. G., & Higgins, J. P. T. (2002). How should meta-regression analyses be undertaken and interpreted? Statistics in Medicine, 21(11), 1559-1573. https://doi.org/10.1002/sim.1187",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_glmm",
+  "rma_mv",
+  "predict"
+ ],
+ "examples": {
+  "file": "examples/rd/regplot.jl",
+  "note": "Translation of the examples of the R help page."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

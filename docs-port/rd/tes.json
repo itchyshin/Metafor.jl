@@ -1,0 +1,265 @@
+{
+ "topic": "tes",
+ "title": "Test of Excess Significance",
+ "r_functions": [
+  "tes",
+  "print.tes"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "tes",
+    "r_name": "tes",
+    "signature": "tes(x; vi=nothing, sei=nothing, H0=0, alternative=\"two.sided\", alpha=0.05, theta=nothing, tau2=nothing, test=nothing, tes_alternative=\"greater\", tes_alpha=0.10, progbar=false, correct=false, rel_tol=eps()^0.25, subdivisions=100, tau2_lb=0, find_lim=true)"
+   },
+   {
+    "native_name": "rtext_tes",
+    "r_name": "print.tes",
+    "signature": "rtext_tes(x; digits=nothing) -> String"
+   }
+  ]
+ },
+ "description": "Function that carries out the test of excess significance.",
+ "usage": [
+  "tes(yi; vi=vi, test=\"chi2\")",
+  "tes(res; test=\"chi2\")",
+  "print(rtext_tes(tes(res)))"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "required",
+   "description": "a vector with the effect size estimates or a fitted model (R class \"rma\").",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "vi",
+   "native_name": "vi",
+   "default": "nothing",
+   "description": "vector with the corresponding sampling variances. Ignored if x is a fitted model.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "sei",
+   "native_name": "sei",
+   "default": "nothing",
+   "description": "vector with the corresponding standard errors (note: only one of the two, vi or sei, needs to be specified).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "subset",
+   "native_name": null,
+   "default": null,
+   "description": "optional (logical or numeric) vector to specify the subset of studies that should be included. Ignored if x is a fitted model.",
+   "availability": "not available yet",
+   "note": "Not available in Julia yet; subset the vectors before calling tes."
+  },
+  {
+   "r_name": "data",
+   "native_name": null,
+   "default": null,
+   "description": "optional data frame containing the variables given to the arguments above.",
+   "availability": "not available yet",
+   "note": "Not available in Julia yet; pass the columns themselves (for example dat.yi)."
+  },
+  {
+   "r_name": "H0",
+   "native_name": "H0",
+   "default": "0",
+   "description": "numeric value to specify the value under the null hypothesis (the default is 0).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "alternative",
+   "native_name": "alternative",
+   "default": "\"two.sided\"",
+   "description": "character string to specify the sidedness of the hypothesis when testing the effect size estimates. Possible options are \"two.sided\" (the default), \"greater\", or \"less\". Can be abbreviated.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "alpha",
+   "native_name": "alpha",
+   "default": "0.05",
+   "description": "alpha level for testing the effect size estimates (the default is 0.05).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "theta",
+   "native_name": "theta",
+   "default": "nothing",
+   "description": "optional numeric value to specify the value of the (average) true effect under the alternative hypothesis. If unspecified, it will be estimated based on the data or the value is taken from the fitted model.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "tau2",
+   "native_name": "tau2",
+   "default": "nothing",
+   "description": "optional numeric value to specify the amount of heterogeneity in the true effects. If unspecified, the true effects are assumed to be homogeneous or the value is taken from the fitted model.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "test",
+   "native_name": "test",
+   "default": "nothing",
+   "description": "optional character string to specify the type of test to use for conducting the test of excess significance. Possible options are \"chi2\", \"binom\", or \"exact\". If unspecified, the function chooses the type of test based on the data.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "tes.alternative",
+   "native_name": "tes_alternative",
+   "default": "\"greater\"",
+   "description": "character string to specify the sidedness of the hypothesis for the test of excess significance. Possible options are \"greater\" (the default), \"two.sided\", or \"less\". Can be abbreviated.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "progbar",
+   "native_name": "progbar",
+   "default": "false",
+   "description": "logical to specify whether a progress bar should be shown. Only relevant when conducting an exact test.",
+   "availability": "available",
+   "note": "The default is false in Julia (R uses true)."
+  },
+  {
+   "r_name": "tes.alpha",
+   "native_name": "tes_alpha",
+   "default": "0.10",
+   "description": "alpha level for the test of excess significance (the default is 0.10). Only relevant for finding the 'limit estimate'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": null,
+   "default": null,
+   "description": "optional integer to specify the number of decimal places to which the printed results should be rounded.",
+   "availability": "not available yet",
+   "note": "Not an argument of tes in Julia; give digits to rtext_tes instead."
+  },
+  {
+   "r_name": "...",
+   "native_name": "(keywords)",
+   "default": "",
+   "description": "other arguments.",
+   "availability": "available",
+   "note": "Explicit keywords: correct=false, rel_tol, subdivisions=100, tau2_lb=0, find_lim=true."
+  },
+  {
+   "r_name": "print.tes: x",
+   "native_name": "x",
+   "default": "required",
+   "description": "an object returned by tes.",
+   "availability": "available",
+   "note": "Argument of rtext_tes."
+  },
+  {
+   "r_name": "print.tes: digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "integer to specify the number of decimal places to which the printed results should be rounded (the default is the value stored in the object).",
+   "availability": "available",
+   "note": "Argument of rtext_tes."
+  }
+ ],
+ "details": [
+  "The function performs the test of excess significance of Ioannidis and Trikalinos (2007). It examines whether the number of significant findings observed exceeds the number expected from the power of the tests. Too many significant tests may be a sign that the collection of studies does not represent all the studies conducted on a given topic.",
+  "Argument x takes either a fitted model or a vector of effect size estimates. In the latter case, the sampling variances go in vi, or the standard errors in sei.",
+  "Each estimate is tested for significance with a standard Wald-type test, i.e., $z_i = (y_i - H_0) / \\sqrt{v_i}$ is compared with the matching critical value(s) from a standard normal distribution (e.g., ±1.96 for alternative=\"two.sided\" and alpha=0.05, the defaults). O stands for the observed number of significant tests.",
+  "Take a given value of the (average) true effect, denoted θ. If θ is not specified, it is the average of the effect size estimates weighted by inverse variance, or it is taken from the model object. $1-\\beta_i$ denotes the power of the ith test, where $\\beta_i$ is the Type II error probability. When $\\tau^2 > 0$, $1-\\beta_i$ denotes the expected power, which is computed by integrating the power over a normal distribution with mean θ and variance $\\tau^2$. $E = \\sum_{i=1}^k (1-\\beta_i)$ is the expected number of significant tests.",
+  "The test of excess significance checks whether O is significantly greater than E (if tes_alternative=\"greater\"). Options are Pearson's chi-square test (test=\"chi2\"), a binomial test (test=\"binom\"), and an exact test (test=\"exact\"), the last described in Francis (2013). When test is not given, an exact test is done if the number of elements of the sum to be computed is at most 10^6, and a chi-square test otherwise.",
+  "An iterative search can also find the value of θ at which the test of excess significance gives a p-value equal to tes_alpha (0.10 by default). Ioannidis and Trikalinos (2007) call this value the 'limit estimate' and denote it $\\theta_{lim}$. The limit estimate cannot be computed when the p-value exceeds tes_alpha even at θ = H0."
+ ],
+ "value": {
+  "summary": "A Dict{String,Any} keyed by R's element names (for example res[\"pval\"], res[\"theta.lim\"]). The results are formatted with rtext_tes (R's print).",
+  "fields": [
+   {
+    "r_name": "k",
+    "native_name": "k",
+    "description": "the number of studies included in the analysis."
+   },
+   {
+    "r_name": "O",
+    "native_name": "O",
+    "description": "the observed number of significant tests."
+   },
+   {
+    "r_name": "E",
+    "native_name": "E",
+    "description": "the expected number of significant tests."
+   },
+   {
+    "r_name": "OEratio",
+    "native_name": "OEratio",
+    "description": "the ratio of O over E."
+   },
+   {
+    "r_name": "test",
+    "native_name": "test",
+    "description": "the type of test conducted."
+   },
+   {
+    "r_name": "pval",
+    "native_name": "pval",
+    "description": "the p-value of the test of excess significance."
+   },
+   {
+    "r_name": "power",
+    "native_name": "power",
+    "description": "the (estimated) power of the tests."
+   },
+   {
+    "r_name": "sig",
+    "native_name": "sig",
+    "description": "logical vector indicating which tests were significant."
+   },
+   {
+    "r_name": "theta",
+    "native_name": "theta",
+    "description": "the value of θ used for computing the power of the tests."
+   },
+   {
+    "r_name": "theta.lim",
+    "native_name": "\"theta.lim\"",
+    "description": "the 'limit estimate' (i.e., θ_lim)."
+   },
+   {
+    "r_name": "...",
+    "native_name": "...",
+    "description": "some additional elements/values."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "When tes_alternative=\"greater\" (the default), then the function tests if O is significantly greater than E and hence this is indeed a test of excess significance. When tes_alternative=\"two.sided\", then the function tests if O differs significantly from E in either direction and hence it would be more apt to describe this as a test of (in)consistency (between O and E). Finally, one can also set tes_alternative=\"less\", in which case the function tests if O is significantly lower than E, which could be considered a test of excess non-significance. When tes_alternative=\"two.sided\", one can actually compute two limit estimates. The function attempts to compute both. The function computes the significance and power of the studies based on Wald-type tests regardless of the effect size measure used as input. This works as an adequate approximation as long as the within-study sample sizes are not too small. Note that the test is not a test for publication bias but a test whether the set of studies includes an unusual number of significant findings given the power of the studies. The general usefulness of the test and its usefulness under particular circumstances (e.g., when there is substantial heterogeneity in the true effects) has been the subject of considerable debate. See Francis (2013) and the commentaries on this article in the same issue of the journal.",
+ "references": [
+  "Francis, G. (2013). Replication, statistical consistency, and publication bias. Journal of Mathematical Psychology, 57(5), 153-169. https://doi.org/10.1016/j.jmp.2013.02.003",
+  "Ioannidis, J. P. A., & Trikalinos, T. A. (2007). An exploratory test for an excess of significant findings. Clinical Trials, 4(3), 245-253. https://doi.org/10.1177/1740774507079441",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "regtest",
+  "ranktest",
+  "trimfill",
+  "fsn",
+  "selmodel"
+ ],
+ "examples": {
+  "file": "examples/rd/tes.jl",
+  "note": "All R examples are translated."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "julia_only": {
+  "rel_tol": "Relative tolerance of the numerical integration used when tau2 > 0.",
+  "subdivisions": "Maximum number of subintervals of the numerical integration used when tau2 > 0 (default 100)."
+ }
+}

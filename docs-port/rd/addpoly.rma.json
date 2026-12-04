@@ -1,0 +1,217 @@
+{
+ "topic": "addpoly.rma",
+ "title": "Add Polygons to Forest Plots (Method for 'rma' Objects)",
+ "r_functions": [
+  "addpoly.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "addpoly_rma",
+    "r_name": "addpoly.rma",
+    "signature": "addpoly_rma(x::Union{RmaUni,RmaMh,RmaPeto}; row=-2, level=nothing, annotate=nothing, addpred=false, predstyle=nothing, predlim=nothing, digits=nothing, width=nothing, mlab=nothing, transf=nothing, atransf=nothing, targs=nothing, efac=nothing, col=nothing, border=nothing, lty=nothing, cex=nothing, rec=nothing, kwargs...)"
+   },
+   {
+    "native_name": "addpoly",
+    "r_name": "addpoly",
+    "signature": "addpoly(x; kwargs...)"
+   }
+  ]
+ },
+ "description": "Draws one more polygon on an existing forest plot. The polygon stands for the pooled estimate of a fitted model and the confidence interval around it (R: an object of class `\"rma\"`).",
+ "usage": [
+  "addpoly(x; row=-2, level=nothing, annotate=nothing, addpred=false, predstyle=nothing, predlim=nothing, digits=nothing, width=nothing, mlab=nothing, transf=nothing, atransf=nothing, targs=nothing, efac=nothing, col=nothing, border=nothing, lty=nothing, cex=nothing, rec=fo.rec)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "(required)",
+   "description": "a fitted model object.",
+   "availability": "available",
+   "note": "Julia: an intercept-only `RmaUni`, `RmaMh` or `RmaPeto` fit."
+  },
+  {
+   "r_name": "row",
+   "native_name": "row",
+   "default": "-2",
+   "description": "numeric value to specify the row (or more generally, the position) for plotting the polygon (the default is `-2`).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "level",
+   "native_name": "level",
+   "default": "nothing",
+   "description": "numeric value between 0 and 100 to specify the confidence interval level. The default is to take the value from the object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "annotate",
+   "native_name": "annotate",
+   "default": "nothing",
+   "description": "optional logical to specify whether annotations for the pooled estimate should be added to the plot.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "addpred",
+   "native_name": "addpred",
+   "default": "false",
+   "description": "logical to specify whether the prediction interval should be added to the plot (the default is `false`).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "predstyle",
+   "native_name": "predstyle",
+   "default": "nothing",
+   "description": "character string to specify the style of the prediction interval (either `\"line\"`, `\"line2\"`, `\"polygon\"`, `\"bar\"`, `\"shade\"`, or `\"dist\"`). Can be abbreviated. Setting this argument automatically sets `addpred=true`.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "predlim",
+   "native_name": "predlim",
+   "default": "nothing",
+   "description": "optional argument to specify the limits of the predictive distribution when `predstyle=\"dist\"`.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "optional integer to specify the number of decimal places to which the annotations should be rounded.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "width",
+   "native_name": "width",
+   "default": "nothing",
+   "description": "optional integer to manually adjust the width of the columns for the annotations.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "mlab",
+   "native_name": "mlab",
+   "default": "nothing",
+   "description": "optional character string giving a label for the pooled estimate. If unspecified, the function sets a default label.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "transf",
+   "native_name": "transf",
+   "default": "nothing",
+   "description": "optional argument to specify a function to transform the pooled estimate and confidence interval bounds (e.g., `transf=exp`; see also `transf`).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "atransf",
+   "native_name": "atransf",
+   "default": "nothing",
+   "description": "optional argument to specify a function to transform the annotations (e.g., `atransf=exp`; see also `transf`).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "targs",
+   "native_name": "targs",
+   "default": "nothing",
+   "description": "optional arguments needed by the function specified via `transf` or `atransf`.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "efac",
+   "native_name": "efac",
+   "default": "nothing",
+   "description": "optional vertical expansion factor for the polygon.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "col",
+   "native_name": "col",
+   "default": "nothing",
+   "description": "optional character string to specify the color of the polygon.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "border",
+   "native_name": "border",
+   "default": "nothing",
+   "description": "optional character string to specify the border color of the polygon.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "lty",
+   "native_name": "lty",
+   "default": "nothing",
+   "description": "optional argument to specify the line type for the prediction interval.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "fonts",
+   "native_name": "fonts",
+   "default": "",
+   "description": "optional character string to specify the font for the label and annotations.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "cex",
+   "native_name": "cex",
+   "default": "nothing",
+   "description": "optional symbol expansion factor.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "kwargs...",
+   "default": "",
+   "description": "other arguments.",
+   "availability": "available",
+   "note": "Julia: passed on to `addpoly_default`; this includes `annosym`, `textpos`, `rowadj`, `lcol`, `alim` and `olim`."
+  },
+  {
+   "r_name": "(none)",
+   "native_name": "rec",
+   "default": "nothing (required in practice)",
+   "description": "Julia-specific: the recorder of the forest plot to which the polygon is added, i.e. `fo.rec` where `fo = forest_trace(...)`. The plot region and the settings of the forest plot are taken from it. R keeps this information in a hidden environment instead.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "The function adds a four-sided polygon, also called a summary 'diamond', to a forest plot that already exists, made with the `forest` function. The polygon displays the pooled estimate and its confidence interval bounds, obtained from an equal-effects or a random-effects model. Pooled estimates from different types of models can thus appear in one plot. Pooled estimates for subgroups of the studies can also be added in this way. See 'Examples'.",
+  "When `annotate`, `digits`, `width`, `transf`, `atransf`, `targs`, `efac`, `fonts`, `cex`, `annosym`, and `textpos` are not given, they automatically take the values that were used to create the forest plot. The Julia version reads these values from the recorded forest plot that is passed via `rec`.",
+  "In Julia, `addpoly` is the generic function. It dispatches to `addpoly_rma` for a fitted model, to `addpoly_predict` for the result of `predict`, and to `addpoly_default` for numbers."
+ ],
+ "value": {
+  "summary": "R draws on the current plot and returns nothing useful. Julia returns a NamedTuple `(trace, rec)`; the polygon is appended to the given recorder.",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "forest"
+ ],
+ "examples": {
+  "file": "examples/rd/addpoly.rma.jl",
+  "note": "Each example of the R help page is run in Julia, in the same order: a forest plot of a Mantel-Haenszel analysis of the BCG data, the pooled estimate of a random-effects model added with `addpoly`, and a forest plot with the studies grouped by allocation method and a polygon per subgroup. The forest plot is created with `forest_trace` so that its recorder can be passed to `addpoly_rma`."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

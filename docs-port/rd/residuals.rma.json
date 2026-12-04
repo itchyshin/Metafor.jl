@@ -1,0 +1,207 @@
+{
+ "topic": "residuals.rma",
+ "title": "Residual Values based on 'rma' Objects",
+ "r_functions": [
+  "residuals.rma",
+  "rstandard.rma.uni",
+  "rstandard.rma.mh",
+  "rstandard.rma.peto",
+  "rstandard.rma.mv",
+  "rstudent.rma.uni",
+  "rstudent.rma.mh",
+  "rstudent.rma.peto",
+  "rstudent.rma.mv"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "residuals",
+    "r_name": "residuals.rma",
+    "signature": "residuals(x; type=\"response\", na_action=\"na.omit\")"
+   },
+   {
+    "native_name": "rstandard",
+    "r_name": "rstandard.rma.uni / .rma.mh / .rma.peto",
+    "signature": "rstandard(x; type=\"marginal\", digits=nothing, na_action=\"na.omit\")"
+   },
+   {
+    "native_name": "rstandard",
+    "r_name": "rstandard.rma.mv",
+    "signature": "rstandard(x::RmaMv; cluster=nothing, digits=nothing, na_action=\"na.omit\")"
+   },
+   {
+    "native_name": "rstudent",
+    "r_name": "rstudent.rma.uni / .rma.mh / .rma.peto",
+    "signature": "rstudent(x; digits=nothing, na_action=\"na.omit\")"
+   }
+  ]
+ },
+ "description": "Functions that calculate residuals, and standardized versions of them, for models fitted with rma_uni, rma_mh, rma_peto and rma_mv.",
+ "usage": [
+  "residuals(x; type=\"response\", na_action=\"na.omit\")",
+  "rstandard(x; type=\"marginal\", digits=nothing, na_action=\"na.omit\")",
+  "rstandard(x::RmaMv; cluster=nothing, digits=nothing, na_action=\"na.omit\")",
+  "rstudent(x; digits=nothing, na_action=\"na.omit\")",
+  "rstudent(res)",
+  "residuals(res; type=\"pearson\")"
+ ],
+ "arguments": [
+  {
+   "r_name": "object",
+   "native_name": "x",
+   "default": null,
+   "description": "A fitted model (for residuals).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "type",
+   "native_name": "type",
+   "default": "\"response\" (residuals), \"marginal\" (rstandard)",
+   "description": "The type of residuals to return. For residuals: \"response\" (default), \"rstandard\", \"rstudent\" and \"pearson\". For rstandard with rma_uni fits: \"marginal\" (default) and \"conditional\". See Details.",
+   "availability": "available",
+   "note": "residuals also accepts \"cholesky\"."
+  },
+  {
+   "r_name": "model",
+   "native_name": "x",
+   "default": null,
+   "description": "A fitted model from rma_uni, rma_mh, rma_peto or rma_mv (for rstandard and rstudent).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "cluster",
+   "native_name": "cluster",
+   "default": "nothing",
+   "description": "Optional vector to specify a clustering variable for computing cluster-level multivariate standardized residuals (only for rma_mv fits).",
+   "availability": "available",
+   "note": "Used by rstandard, and by rstudent for rma_mv fits runs for an rma_mv fit)."
+  },
+  {
+   "r_name": "reestimate",
+   "native_name": "reestimate",
+   "default": "true",
+   "description": "Whether variance/correlation components should be re-estimated after deleting the $i$th case when computing externally standardized residuals for rma_mv fits.",
+   "availability": "available",
+   "note": "Used by rstudent for rma_mv fits."
+  },
+  {
+   "r_name": "parallel",
+   "native_name": null,
+   "default": "\"no\"",
+   "description": "Whether parallel processing should be used (\"no\", \"snow\" or \"multicore\").",
+   "availability": "not available yet",
+   "note": "Parallel processing is not available in Julia yet."
+  },
+  {
+   "r_name": "ncpus",
+   "native_name": null,
+   "default": "1",
+   "description": "Number of processes to use in the parallel processing.",
+   "availability": "not available yet",
+   "note": "Parallel processing is not available in Julia yet."
+  },
+  {
+   "r_name": "cl",
+   "native_name": null,
+   "default": null,
+   "description": "Optional cluster to use if parallel=\"snow\".",
+   "availability": "not available yet",
+   "note": "Parallel processing is not available in Julia yet."
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "Optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the value is taken from the object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "progbar",
+   "native_name": null,
+   "default": "false",
+   "description": "Whether a progress bar should be shown (only for rstudent).",
+   "availability": "not available yet",
+   "note": "A progress bar is not available in Julia yet; rstudent runs without one."
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "Other arguments.",
+   "availability": "not available yet",
+   "note": "No extra keywords are taken."
+  },
+  {
+   "r_name": null,
+   "native_name": "na_action",
+   "default": "\"na.omit\"",
+   "description": "How studies with missing values are handled: \"na.omit\", \"na.exclude\", \"na.pass\" or \"na.fail\" (R takes this from the na.action option).",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "Observed residuals, which residuals returns, are just the observed values minus the fitted values. residuals(x) gives them, with the default type=\"response\".",
+  "Pearson (or semi-standardized) residuals result when the observed residuals are divided by the model-implied standard errors: residuals(x, type=\"pearson\").",
+  "(Internally) standardized residuals result when each observed residual is divided by its own standard error: rstandard(x) or residuals(x, type=\"rstandard\").",
+  "rstudent(x) (or residuals(x, type=\"rstudent\")) returns the externally standardized residuals, a quantity also known as the standardized deleted residual or the (externally) studentized residual. For the $i$th case, the procedure is: delete the $i$th case from the data, fit the model to the remaining cases, compute the predicted value for the $i$th case from this fit, take the difference between the observed and the predicted value (the deleted residual), and standardize the deleted residual by its standard error.",
+  "For a case that fits the model, the standardized residual (asymptotically) has a standard normal distribution. If it is large, the case may not fit the assumed model, and it may be an outlier.",
+  "With rma_uni fits, rstandard(x, type=\"conditional\") gives conditional residuals. These are the deviations of the effect size estimates from the best linear unbiased predictions (BLUPs) of the true effects of the individual studies (see blup).",
+  "For rma_mv fits, one can pass a clustering variable via cluster. rstandard(x) and rstudent(x) then also return multivariate standardized residuals (internally or externally standardized) at the cluster level. If every estimate in a cluster fits the model, the multivariate standardized residual of that cluster (asymptotically) has a chi-square distribution with $k_i$ degrees of freedom, where $k_i$ is the number of estimates in the cluster. Julia offers this for rstandard, but not yet for rstudent.",
+  "For other leave-one-out diagnostics that help identify influential cases in rma_uni and rma_mv models, see also influence."
+ ],
+ "value": {
+  "summary": "residuals returns a vector of residuals of the requested type. rstandard and rstudent return a RmaList object (R class \"list.rma\") with the components below. When a clustering variable is given for rma_mv fits, the result has a first element obs as described here and a second element cluster with X2 (cluster-level multivariate standardized residuals) and k (number of estimates in each cluster). The object prints like R's print.list.rma.",
+  "fields": [
+   {
+    "r_name": "resid",
+    "native_name": "resid",
+    "description": "Observed residuals (rstandard) or deleted residuals (rstudent)."
+   },
+   {
+    "r_name": "se",
+    "native_name": "se",
+    "description": "Corresponding standard errors."
+   },
+   {
+    "r_name": "z",
+    "native_name": "z",
+    "description": "Standardized residuals (internally for rstandard, externally for rstudent)."
+   },
+   {
+    "r_name": "X2",
+    "native_name": "X2",
+    "description": "Cluster-level multivariate standardized residuals (with cluster)."
+   },
+   {
+    "r_name": "k",
+    "native_name": "k",
+    "description": "Number of estimates within the clusters (with cluster)."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "The externally standardized residuals (rstudent) are computed by refitting the model $k$ times ($k$ is the number of cases), which may take a moment for large $k$ and can be computationally expensive for complex rma_mv models. In R, the refits can be spread over several worker processes (parallel=\"snow\" or \"multicore\" with ncpus > 1, only for rma_mv fits); this is not available in Julia yet. Alternatively, reestimate=false skips re-estimating the variance/correlation components after deleting the $i$th case; this only approximates the externally standardized residuals (and the cluster-level ones), ignoring the influence of the $i$th case on those components, but is much faster and often gives similar results. If the model cannot be fitted after deleting the $i$th case, rstudent gives a missing value (NaN) for that case. For rma_mv fits with a clustering variable, the cluster-level residual of a cluster is missing when the var-cov matrix of its residuals is not of full rank. The variable given via cluster must have the same length as the data originally passed to rma_mv (if data was used in the fit, the variable is first looked up there); any subsetting and removal of missing values done in the fit is also applied to it. For rma_mh and rma_peto fits, rstandard actually computes Pearson (semi-standardized) residuals.",
+ "references": [
+  "Hedges, L. V., & Olkin, I. (1985). Statistical methods for meta-analysis. San Diego, CA: Academic Press.",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03",
+  "Viechtbauer, W. (2021). Model checking in meta-analysis. In C. H. Schmid, T. Stijnen, & I. R. White (Eds.), Handbook of meta-analysis (pp. 219-254). Boca Raton, FL: CRC Press. https://doi.org/10.1201/9781315119403",
+  "Viechtbauer, W., & Cheung, M. W.-L. (2010). Outlier and influence diagnostics for meta-analysis. Research Synthesis Methods, 1(2), 112-125. https://doi.org/10.1002/jrsm.11"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mh",
+  "rma_peto",
+  "rma_glmm",
+  "rma_mv",
+  "influence"
+ ],
+ "examples": {
+  "file": "examples/rd/residuals.rma.jl",
+  "note": "The R examples of this help page, translated line by line."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

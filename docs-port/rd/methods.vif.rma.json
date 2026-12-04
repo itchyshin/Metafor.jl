@@ -1,0 +1,63 @@
+{
+ "topic": "methods.vif.rma",
+ "title": "Methods for 'vif.rma' Objects",
+ "r_functions": [
+  "as.data.frame.vif.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "as_data_frame_vif",
+    "r_name": "as.data.frame.vif.rma",
+    "signature": "as_data_frame_vif(x::AbstractDict)"
+   },
+   {
+    "native_name": "as_data_frame",
+    "r_name": "as.data.frame",
+    "signature": "as_data_frame(x::AbstractDict)"
+   }
+  ]
+ },
+ "description": "Methods that work on objects of class \"vif.rma\".",
+ "usage": [
+  "as_data_frame_vif(x)",
+  "as_data_frame_vif(vif(res; btt=[\"ablat\", \"alloc\", \"year\"]))"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "(required)",
+   "description": "An object of class \"vif.rma\".",
+   "availability": "available",
+   "note": "The Dict returned by vif(); positional."
+  },
+  {
+   "r_name": "...",
+   "native_name": "",
+   "default": "",
+   "description": "Other arguments.",
+   "availability": "not available yet",
+   "note": "Not available in Julia yet; no further arguments are accepted."
+  }
+ ],
+ "details": [],
+ "value": {
+  "summary": "A data frame (RFrame) with one row per coefficient or set of coefficients and the columns spec (dropped when all specifications are numeric), coefs, m, vif and sif, plus prop when computed. For a location-scale model with VIFs for both parts, a Dict(\"beta\" => ..., \"alpha\" => ...) of two data frames is returned. as_data_frame(x) dispatches to this method.",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "vif",
+  "as_data_frame"
+ ],
+ "examples": {
+  "file": "examples/rd/methods.vif.rma.jl",
+  "note": ""
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

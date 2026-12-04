@@ -28,16 +28,16 @@
  },
  {
   "r_name": "coef.permutest.rma.uni",
-  "native_name": "none",
+  "native_name": "coef(PermutestRmaUni)",
   "r_signature": "coef(object, ...)  [S3 method coef.permutest.rma.uni]",
-  "native_signature": "none",
+  "native_signature": "coef(x::PermutestRmaUni; kwargs...)",
   "argument_renames": [],
-  "returns_difference": "R returns a data frame of estimate, se, zval/tval, df, pval, ci.lb, ci.ub (a list of beta and alpha tables for location-scale models). Julia has no such function; the permutest result object (PermutestRmaUni) carries the fields pval, beta, se, zval, ci_lb, ci_ub separately.",
+  "returns_difference": "Returns the table of estimate, se, zval or tval, df, pval, ci.lb and ci.ub of a permutest() result, as R's coef() does for the beta table.",
   "behaviour_differences": [
-   "There is no coef method for permutation-test results: read the fields of the result object directly (for example its pval vector holds the permutation p-values)."
+   "Implemented."
   ],
-  "match_with_R": "not verified (no Julia counterpart; no comparison recorded)",
-  "where": "src/port/permutest.jl:26 (result type PermutestRmaUni; no coef method found by searching src/)",
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_list_rma_vcovmat_container_methods_and_as_data_frame_coercions.jl",
   "status": "confirmed",
   "section": 9
  },
@@ -70,9 +70,9 @@
  },
  {
   "r_name": "se.rma",
-  "native_name": "se (not exported)",
+  "native_name": "se / se_rma",
   "r_signature": "se(object, ...)  [generic se; methods se.default, se.rma]",
-  "native_signature": "se(x::RmaGlmm)",
+  "native_signature": "se(x::Rma; type=nothing)",
   "argument_renames": [
    [
     "object",
@@ -81,11 +81,11 @@
   ],
   "returns_difference": "R returns a named numeric vector (list(beta, alpha) for location-scale models, list(beta, delta) for selection models). Julia returns an unnamed copy of the standard errors.",
   "behaviour_differences": [
-   "In Julia the function is defined only for generalised linear mixed-model fits (rma_glmm), and is not exported (call it as Metafor.se). For other model types no method exists and the call fails.",
-   "The type argument of R (beta, alpha, delta) is not available."
+   "In Julia se() is exported and works for all rma fits (se_rma is R's se.rma with its class check); independently checked on 8 fresh checks (JLFIX12-VERIFY).",
+   "The type argument of R (beta, alpha, delta) is accepted; se(type=\"alpha\") of a location-scale fit is compared with R at 1e-6."
   ],
-  "match_with_R": "not verified (no comparison recorded for this function)",
-  "where": "src/port/w6_methods.jl:92",
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_deltamethod_and_se_generics.jl",
   "status": "confirmed",
   "section": 9
  },
@@ -110,7 +110,7 @@
    "There is no asdf option, and no switch for how missing studies are treated (R follows options(\"na.action\"))."
   ],
   "match_with_R": "not verified (no comparison recorded for this function)",
-  "where": "src/port/w6_methods.jl:91",
+  "where": "src/port/glmm_methods.jl:91",
   "status": "confirmed",
   "section": 9
  },
@@ -126,7 +126,7 @@
    "There is no type argument, so the formula of the effect sizes (yi) and of the scale model cannot be extracted this way."
   ],
   "match_with_R": "not verified (no comparison recorded for this function)",
-  "where": "src/port/w6_methods.jl:90",
+  "where": "src/port/glmm_methods.jl:90",
   "status": "confirmed",
   "section": 9
  },
@@ -146,7 +146,7 @@
    "Call matreg_coef(fit); plain coef(fit) is meant for rma fits and does not accept a matreg result."
   ],
   "match_with_R": "not verified: only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised.",
-  "where": "src/port/w5_matreg.jl:272",
+  "where": "src/port/matreg.jl:272",
   "status": "confirmed",
   "section": 9
  },
@@ -166,7 +166,7 @@
    "Call matreg_vcov(fit). Because the stored matrix is returned without copying, changing the result also changes the fitted object."
   ],
   "match_with_R": "not verified: only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised.",
-  "where": "src/port/w5_matreg.jl:273",
+  "where": "src/port/matreg.jl:273",
   "status": "confirmed",
   "section": 9
  },
@@ -187,7 +187,7 @@
    "A negative variance gives NaN."
   ],
   "match_with_R": "not verified: only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised.",
-  "where": "src/port/w5_matreg.jl:274",
+  "where": "src/port/matreg.jl:274",
   "status": "confirmed",
   "section": 9
  },
@@ -207,7 +207,7 @@
    "For models fitted without n R warns \"Cannot compute log-likelihood for this type of model object.\" and returns nothing; Julia stops with an error with the same text."
   ],
   "match_with_R": "not verified: only a group-level result is recorded for the result-methods group (1291 of 1295 R cases); this function is a group member that is not itemised. Evidence is recorded under the shared name logLik, not for matreg objects.",
-  "where": "src/port/w5_matreg.jl:282",
+  "where": "src/port/matreg.jl:282",
   "status": "confirmed",
   "section": 9
  },
@@ -229,7 +229,7 @@
    "For models fitted without n R warns and returns nothing; Julia stops with an error (\"Cannot compute AIC for this type of model object.\")."
   ],
   "match_with_R": "not verified: only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised.",
-  "where": "src/port/w5_matreg.jl:283",
+  "where": "src/port/matreg.jl:283",
   "status": "confirmed",
   "section": 9
  },
@@ -250,67 +250,67 @@
    "For models fitted without n R warns and returns nothing; Julia stops with an error (\"Cannot compute BIC for this type of model object.\")."
   ],
   "match_with_R": "not verified: only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised.",
-  "where": "src/port/w5_matreg.jl:284",
+  "where": "src/port/matreg.jl:284",
   "status": "confirmed",
   "section": 9
  },
  {
   "r_name": "confint.matreg",
-  "native_name": "none",
+  "native_name": "confint / matreg_confint",
   "r_signature": "confint(object, parm, level, digits, ...)  [S3 method confint.matreg]",
-  "native_signature": "none",
+  "native_signature": "matreg_confint(x::Matreg; level=nothing, digits=nothing) -> MatregConfint",
   "argument_renames": [],
-  "returns_difference": "R returns an object of class confint.matreg holding a table of estimate, ci.lb and ci.ub. Julia has no such function.",
+  "returns_difference": "Returns a MatregConfint object holding the table of estimate, ci.lb and ci.ub; it prints as R's print.confint.matreg does.",
   "behaviour_differences": [
-   "Confidence intervals for matreg coefficients are not implemented. The fitted object still holds the coefficient table (tab), so intervals can be built by hand."
+   "Implemented (the matreg.jl header comment that said otherwise is out of date)."
   ],
-  "match_with_R": "not verified (not implemented; the project's report lists confint for matreg objects as not verified)",
-  "where": "src/port/w5_matreg.jl:5 (header comment: confint not implemented)",
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_matreg_methods.jl; matreg.jl",
   "status": "confirmed",
   "section": 9
  },
  {
   "r_name": "print.confint.matreg",
-  "native_name": "none",
+  "native_name": "show(MatregConfint)",
   "r_signature": "print(x, digits=x$digits, ...)  [S3 method print.confint.matreg]",
-  "native_signature": "none",
+  "native_signature": "show(io::IO, ::MIME\"text/plain\", x::MatregConfint)",
   "argument_renames": [],
-  "returns_difference": "R prints a formatted table of the intervals. Julia has no confint for matreg results, so there is nothing to print.",
+  "returns_difference": "Showing a MatregConfint object prints R's formatted table of the intervals.",
   "behaviour_differences": [
-   "Not implemented, because the object it prints (confint for matreg) does not exist in Julia."
+   "Implemented."
   ],
-  "match_with_R": "not verified (not implemented)",
-  "where": "src/port/w5_matreg.jl:5 (header comment: confint, print not implemented)",
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_matreg_methods.jl",
   "status": "confirmed",
   "section": 9
  },
  {
   "r_name": "coef.deltamethod",
-  "native_name": "none",
+  "native_name": "coef(DeltaMethod) / coef_deltamethod",
   "r_signature": "coef(object, ...)  [S3 method coef.deltamethod]",
-  "native_signature": "none",
+  "native_signature": "coef_deltamethod(x::DeltaMethod)",
   "argument_renames": [],
-  "returns_difference": "R returns the estimates of a deltamethod() result. Julia has no deltamethod() and no result object.",
+  "returns_difference": "Returns the estimates of a deltamethod() result.",
   "behaviour_differences": [
-   "Not implemented, because deltamethod() is not implemented in Julia."
+   "Implemented."
   ],
-  "match_with_R": "not verified (not implemented)",
-  "where": "src/port/w6_util.jl:7 (header comment: deltamethod not implemented)",
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_deltamethod_and_se_generics.jl",
   "status": "confirmed",
   "section": 9
  },
  {
   "r_name": "vcov.deltamethod",
-  "native_name": "none",
+  "native_name": "vcov(DeltaMethod) / vcov_deltamethod",
   "r_signature": "vcov(object, ...)  [S3 method vcov.deltamethod]",
-  "native_signature": "none",
+  "native_signature": "vcov_deltamethod(x::DeltaMethod)",
   "argument_renames": [],
-  "returns_difference": "R returns the var-cov matrix of a deltamethod() result. Julia has no deltamethod() and no result object.",
+  "returns_difference": "Returns the variance-covariance matrix of a deltamethod() result.",
   "behaviour_differences": [
-   "Not implemented, because deltamethod() is not implemented in Julia."
+   "Implemented."
   ],
-  "match_with_R": "not verified (not implemented)",
-  "where": "src/port/w6_util.jl:7 (header comment: deltamethod not implemented)",
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_deltamethod_and_se_generics.jl",
   "status": "confirmed",
   "section": 9
  },
@@ -331,8 +331,8 @@
    "With no argument the whole option list is a vector of pairs, not an R list.",
    "The options live in a variable of the Julia module, not in R's options(\"metafor\")."
   ],
-  "match_with_R": "measured with gaps: group result for utilities (getmfopt, setmfopt, reporter, emmprep): 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented, 129 others counted elsewhere (257 R cases); recorded gaps: reporter to PDF needs pdflatex; emmprep: 34 cases not implemented in Julia.",
-  "where": "src/port/w6_util.jl:21",
+  "match_with_R": "measured with gaps: group result for utilities (getmfopt, setmfopt, reporter, emmprep): 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented in the older record, 129 others counted elsewhere (257 R cases); recorded gaps: reporter to PDF needs pdflatex; emmprep: 34 cases not implemented in Julia.",
+  "where": "src/port/options_util.jl:21",
   "status": "confirmed",
   "section": 10
  },
@@ -353,8 +353,8 @@
    "The validity checks and their error messages follow R (for example \"'space' must be a logical.\"); as in R, the list changes only when all new options are valid.",
    "reset_mfopt() and set_mfopt_raw() are Julia-only helpers for clearing the list or setting a non-list state, used for testing."
   ],
-  "match_with_R": "measured with gaps: group result for utilities (getmfopt, setmfopt, reporter, emmprep): 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented, 129 others counted elsewhere (257 R cases); recorded gaps: reporter to PDF needs pdflatex; emmprep: 34 cases not implemented in Julia.",
-  "where": "src/port/w6_util.jl:44",
+  "match_with_R": "measured with gaps: group result for utilities (getmfopt, setmfopt, reporter, emmprep): 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented in the older record, 129 others counted elsewhere (257 R cases); recorded gaps: reporter to PDF needs pdflatex; emmprep: 34 cases not implemented in Julia.",
+  "where": "src/port/options_util.jl:44",
   "status": "confirmed",
   "section": 10
  },
@@ -547,16 +547,16 @@
  },
  {
   "r_name": "contrmat",
-  "native_name": "none",
+  "native_name": "contrmat",
   "r_signature": "contrmat(data, grp1, grp2, last, shorten=FALSE, minlen=2, check=TRUE, append=TRUE)",
-  "native_signature": "none",
+  "native_signature": "contrmat(data=nothing; grp1=nothing, grp2=nothing, last=nothing, shorten=false, minlen=2, check=true, ...)",
   "argument_renames": [],
-  "returns_difference": "R returns a data frame with the contrast columns appended. Julia has no such function.",
+  "returns_difference": "Returns the contrast matrix of two group variables, as R does.",
   "behaviour_differences": [
-   "No function of this name was found in the Julia code; the project's test file lists it among the functions owned by another work area."
+   "Implemented."
   ],
-  "match_with_R": "not verified (no Julia counterpart)",
-  "where": "(absent in src/; named in test/port/runtests_w6_util.jl:4-5)",
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_contrast_pair_vector_matrix_helpers.jl",
   "status": "confirmed",
   "section": 10
  },
@@ -572,7 +572,7 @@
    "Like R, only intercept-only random-effects fits of class rma.uni with test z or knha and default weights are accepted; fits from rma_glmm give R's \"no applicable method\" error."
   ],
   "match_with_R": "measured with gaps: group result for utilities (getmfopt, setmfopt, reporter, emmprep): 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented, 129 others counted elsewhere (257 R cases); recorded gaps: reporter to PDF needs pdflatex; emmprep: 34 cases not implemented in Julia.",
-  "where": "src/port/w6_util.jl:144",
+  "where": "src/port/options_util.jl:144",
   "status": "confirmed",
   "section": 10
  },
@@ -586,56 +586,56 @@
   "behaviour_differences": [
    "R, n and V are keywords in Julia.",
    "R can be a plain matrix or a named tuple (mat=..., names=[...]); y is a 1-based index, a name (R's partial matching) or a formula string.",
-   "Printing, summary, confint and predict for the result are not implemented.",
+   "Printing, summary, confint and predict for the result are implemented (matreg_print, matreg_summary, matreg_confint, matreg_predict).",
    "The digits argument and the extra ... arguments of R are not accepted."
   ],
-  "match_with_R": "measured within tolerance (23 of 23 R cases at 1e-10; the project's report adds that print, summary, confint and predict for matreg objects are not implemented and not verified)",
-  "where": "src/port/w5_matreg.jl:42",
+  "match_with_R": "measured within tolerance (23 of 23 R cases at 1e-10); print, summary, confint and predict for matreg objects are implemented and counted Done in the 1 December ledger",
+  "where": "src/port/matreg.jl:42",
   "status": "confirmed",
   "section": 10
  },
  {
   "r_name": "predict.matreg",
-  "native_name": "none",
+  "native_name": "predict / matreg_predict",
   "r_signature": "predict(object, newmods, intercept, addx=FALSE, level, adjust=FALSE, digits, transf, targs, vcov=FALSE, ...)  [S3 method predict.matreg]",
-  "native_signature": "none",
+  "native_signature": "matreg_predict(x::Matreg, newmods=nothing; intercept=nothing, addx::Bool=false, level=nothing, adjust::Bool=false, digits=nothing, ...) -> MatregPredict",
   "argument_renames": [],
-  "returns_difference": "R returns predicted values with intervals. Julia has no predict method for matreg results.",
+  "returns_difference": "Returns a MatregPredict object with the predicted values and intervals; it prints as R's print.predict.matreg does.",
   "behaviour_differences": [
-   "Not implemented."
+   "Implemented."
   ],
-  "match_with_R": "not verified (not implemented; recorded as not verified)",
-  "where": "src/port/w5_matreg.jl:5 (header comment: predict not implemented)",
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_matreg_methods.jl; matreg.jl",
   "status": "confirmed",
   "section": 10
  },
  {
   "r_name": "vec2mat",
-  "native_name": "none",
+  "native_name": "vec2mat",
   "r_signature": "vec2mat(x, diag=FALSE, corr=!diag, dimnames)",
-  "native_signature": "none",
+  "native_signature": "vec2mat(x; diag::Bool=false, corr::Bool=!diag, dimnames=nothing)",
   "argument_renames": [],
-  "returns_difference": "R returns a symmetric matrix built from a vector. Julia has no such function.",
+  "returns_difference": "Returns the symmetric matrix built from a vector.",
   "behaviour_differences": [
-   "No function of this name was found in the Julia code; the project's test file lists it among the functions owned by another work area."
+   "Implemented."
   ],
-  "match_with_R": "not verified (no Julia counterpart)",
-  "where": "(absent in src/; named in test/port/runtests_w6_util.jl:4-5)",
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_contrast_pair_vector_matrix_helpers.jl",
   "status": "confirmed",
   "section": 10
  },
  {
   "r_name": "deltamethod",
-  "native_name": "none",
+  "native_name": "deltamethod",
   "r_signature": "deltamethod(x, vcov, fun, order=1, level, H0=0, digits)",
-  "native_signature": "none",
+  "native_signature": "deltamethod(x, vcov=nothing; fun=nothing, order=1, level=nothing, H0=0, digits=nothing) -> DeltaMethod",
   "argument_renames": [],
-  "returns_difference": "R returns a deltamethod object (estimates, var-cov, tests). Julia has no such function.",
+  "returns_difference": "Returns a DeltaMethod object (estimates, var-cov matrix, tests), as R's deltamethod() does.",
   "behaviour_differences": [
-   "Not implemented. The project's test notes record that R itself needs an extra package (the calculus package) for this function."
+   "Compared with R's own deltamethod(), which needs the R package calculus: 17 fresh cases, orders 1 to 3, 1 to 4 parameters, vectors and three rma fits (JLFIX12-VERIFY)."
   ],
-  "match_with_R": "not verified (not implemented)",
-  "where": "src/port/w6_util.jl:7 (header comment); test/port/runtests_w6_util.jl:226-227",
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output). coef at most 4.5e-15, vcov at most 9.7e-10, the table at most 1.1e-8 from R's.",
+  "where": "src/port/tr_deltamethod_and_se_generics.jl",
   "status": "confirmed",
   "section": 10
  },
@@ -684,7 +684,7 @@
    "Not implemented; the project's test notes call its result environment-dependent."
   ],
   "match_with_R": "not verified (not implemented)",
-  "where": "src/port/w6_util.jl:7 (header comment); test/port/runtests_w6_util.jl:226-227",
+  "where": "src/port/options_util.jl:7 (header comment); test/port/runtests_options_util.jl:226-227",
   "status": "confirmed",
   "section": 10
  },
@@ -1791,22 +1791,22 @@
    "It stops with the same error as R when coefficients were dropped as redundant."
   ],
   "match_with_R": "measured with gaps: group result for utilities (getmfopt, setmfopt, reporter, emmprep): 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented, 129 others counted elsewhere (257 R cases); recorded gaps: reporter to PDF needs pdflatex; emmprep: 34 cases not implemented in Julia.",
-  "where": "src/port/w6_util.jl:186 (emmprep_args); src/port/w6_methods.jl:67 (emmprep stub)",
+  "where": "src/port/options_util.jl:186 (emmprep_args); src/port/glmm_methods.jl:67 (emmprep stub)",
   "status": "confirmed",
   "section": 10
  },
  {
   "r_name": "pairmat",
-  "native_name": "none",
+  "native_name": "pairmat",
   "r_signature": "pairmat(x, btt, btt2, ...)",
-  "native_signature": "none",
+  "native_signature": "pairmat(x=nothing; btt=nothing, btt2=nothing, fixed=false, kwargs...)",
   "argument_renames": [],
-  "returns_difference": "R returns a matrix of pairwise comparison contrasts with tests. Julia has no such function.",
+  "returns_difference": "Returns the matrix of pairwise comparison contrasts.",
   "behaviour_differences": [
-   "No function of this name was found in the Julia code; the project's test file lists it among the functions owned by another work area."
+   "Implemented."
   ],
-  "match_with_R": "not verified (no Julia counterpart)",
-  "where": "(absent in src/; named in test/port/runtests_w6_util.jl:4-5)",
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_contrast_pair_vector_matrix_helpers.jl",
   "status": "confirmed",
   "section": 10
  }

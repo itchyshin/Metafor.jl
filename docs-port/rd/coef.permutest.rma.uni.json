@@ -1,0 +1,98 @@
+{
+ "topic": "coef.permutest.rma.uni",
+ "title": "Extract the Model Coefficient Table from 'permutest.rma.uni' Objects",
+ "r_functions": [
+  "coef.permutest.rma.uni"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "coef",
+    "r_name": "coef.permutest.rma.uni",
+    "signature": "coef(x::PermutestRmaUni; kwargs...)"
+   }
+  ]
+ },
+ "description": "Function that extracts the estimated model coefficients, the corresponding standard errors and test statistics, p-values (based on the permutation tests), plus confidence interval bounds, taken from the results of permutest() (R class \"permutest.rma.uni\").",
+ "usage": [
+  "sav = permutest(res)",
+  "coef(sav)",
+  "# the same values are fields of the result:",
+  "sav.beta, sav.se, sav.zval, sav.pval, sav.ci_lb, sav.ci_ub"
+ ],
+ "arguments": [
+  {
+   "r_name": "object",
+   "native_name": "x",
+   "default": "",
+   "description": "the result of permutest() (R class \"permutest.rma.uni\").",
+   "availability": "available",
+   "note": "coef(sav) returns the coefficient table of a permutest() result; the fields can also be read directly."
+  },
+  {
+   "r_name": "...",
+   "native_name": "",
+   "default": "",
+   "description": "other arguments.",
+   "availability": "not available yet",
+   "note": "No extra keywords are used."
+  }
+ ],
+ "details": [],
+ "value": {
+  "summary": "In R, a data frame with the elements below. In Julia coef(sav) returns the same table, and the values are also fields of the PermutestRmaUni object returned by permutest().",
+  "fields": [
+   {
+    "r_name": "estimate",
+    "native_name": "beta",
+    "description": "estimated model coefficient(s)."
+   },
+   {
+    "r_name": "se",
+    "native_name": "se",
+    "description": "corresponding standard error(s)."
+   },
+   {
+    "r_name": "zval",
+    "native_name": "zval",
+    "description": "corresponding test statistic(s)."
+   },
+   {
+    "r_name": "pval",
+    "native_name": "pval",
+    "description": "p-value(s) based on the permutation test(s)."
+   },
+   {
+    "r_name": "ci.lb",
+    "native_name": "ci_lb",
+    "description": "lower bound of the (permutation-based) confidence interval(s)."
+   },
+   {
+    "r_name": "ci.ub",
+    "native_name": "ci_ub",
+    "description": "upper bound of the (permutation-based) confidence interval(s)."
+   }
+  ]
+ },
+ "sections": [],
+ "note": [
+  "When the model was fitted with test=\"t\", test=\"knha\", test=\"hksj\", or test=\"adhoc\", then zval is called tval in the data frame that is returned by the R function (in Julia the field is still zval, and the test field of the result tells which statistic it is)."
+ ],
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "permutest",
+  "rma_uni",
+  "coef"
+ ],
+ "examples": {
+  "file": "examples/rd/coef.permutest.rma.uni.jl",
+  "note": "Translation of the examples of the R help page. R runs the permutation test only in its not-run block, so the script above fits the model and stops before permutest(). Random numbers: R's set.seed(1234) before permutest() or gosh() corresponds to Metafor.RRngCore.set_seed(1234), which sets the package's own copy of R's random number generator; with it the results are R's. The keyword seed=1234 of permutest() corresponds to R's argument seed=1234 (a different stream from set.seed, in R as well). For hettest() and vif(), pass seed=1234. Random.seed!() from Julia's Random library has no effect on these functions.",
+  "not_run": [
+   "Metafor.RRngCore.set_seed(1234)   # R: set.seed(1234); the permutations are then the ones R draws\nsav = permutest(res)\ncoef(sav)"
+  ],
+  "not_run_note": "Julia translation of R's not-run code. It is not run when this page is built."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

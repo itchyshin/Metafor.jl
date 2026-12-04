@@ -1,0 +1,177 @@
+{
+ "topic": "methods.matreg",
+ "title": "Extractor Functions for Matreg Objects",
+ "r_functions": [
+  "coef.matreg",
+  "vcov.matreg",
+  "sigma.matreg",
+  "confint.matreg",
+  "print.confint.matreg",
+  "logLik.matreg",
+  "AIC.matreg",
+  "BIC.matreg"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "matreg_coef",
+    "r_name": "coef.matreg",
+    "signature": "matreg_coef(x::Matreg)"
+   },
+   {
+    "native_name": "matreg_vcov",
+    "r_name": "vcov.matreg",
+    "signature": "matreg_vcov(x::Matreg)"
+   },
+   {
+    "native_name": "matreg_sigma",
+    "r_name": "sigma.matreg",
+    "signature": "matreg_sigma(x::Matreg; REML=true)"
+   },
+   {
+    "native_name": "logLik",
+    "r_name": "logLik.matreg",
+    "signature": "logLik(x::Matreg; REML=false)"
+   },
+   {
+    "native_name": "matreg_AIC",
+    "r_name": "AIC.matreg",
+    "signature": "matreg_AIC(x::Matreg; REML=false)"
+   },
+   {
+    "native_name": "matreg_BIC",
+    "r_name": "BIC.matreg",
+    "signature": "matreg_BIC(x::Matreg; REML=false)"
+   },
+   {
+    "native_name": "matreg_confint",
+    "r_name": "confint.matreg",
+    "signature": "matreg_confint(x::Matreg; level=nothing, digits=nothing)"
+   },
+   {
+    "native_name": "matreg_print",
+    "r_name": "print.confint.matreg",
+    "signature": "matreg_print(io::IO, x::MatregConfint; digits=nothing)"
+   }
+  ]
+ },
+ "description": "Several extractor functions for objects of the Matreg class (R class \"matreg\").",
+ "usage": [
+  "matreg_coef(x::Matreg)",
+  "matreg_vcov(x::Matreg)",
+  "matreg_sigma(x::Matreg; REML=true)",
+  "logLik(x::Matreg; REML=false)",
+  "matreg_AIC(x::Matreg; REML=false)",
+  "matreg_BIC(x::Matreg; REML=false)",
+  "matreg_confint(x::Matreg; level=nothing, digits=nothing)",
+  "matreg_print(io::IO, x::MatregConfint; digits=nothing)"
+ ],
+ "arguments": [
+  {
+   "r_name": "object",
+   "native_name": "x",
+   "default": null,
+   "description": "a fitted model of class Matreg (from matreg()).",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": "REML",
+   "native_name": "REML",
+   "default": "true for matreg_sigma, false otherwise",
+   "description": "logical whether the returned value should be based on ML or REML estimation.",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": "k",
+   "native_name": null,
+   "default": null,
+   "description": "numeric value to specify the penalty per parameter. The default (k=2) is the classical AIC.",
+   "availability": "not available yet",
+   "note": "Not an argument of the methods for matreg results; the classical AIC (k=2) is returned. (The keywords k and correct in the signature above belong to the method for fitted meta-analysis models.)"
+  },
+  {
+   "r_name": "correct",
+   "native_name": null,
+   "default": null,
+   "description": "logical to specify whether the regular (default) or corrected (i.e., AICc) should be extracted.",
+   "availability": "not available yet",
+   "note": "Not an argument of the methods for matreg results."
+  },
+  {
+   "r_name": "parm",
+   "native_name": null,
+   "default": null,
+   "description": "this argument is here for compatibility with the generic confint function, but is (currently) ignored.",
+   "availability": "not available yet",
+   "note": "Not available in Julia (it is ignored in R as well)."
+  },
+  {
+   "r_name": "level",
+   "native_name": "level",
+   "default": "nothing",
+   "description": "numeric value between 0 and 100 to specify the confidence interval level. If unspecified, the default is to take the value from the object.",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "optional integer to specify the number of decimal places to which the results should be rounded. If unspecified, the default is to take the value from the object.",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "an object of class MatregConfint (R class \"confint.matreg\").",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "other arguments.",
+   "availability": "not available yet",
+   "note": "No other arguments are accepted."
+  },
+  {
+   "r_name": null,
+   "native_name": "io",
+   "default": null,
+   "description": "IO stream to print to (for example stdout).",
+   "availability": "available",
+   "note": "Native argument of matreg_print."
+  }
+ ],
+ "details": [
+  "matreg_coef pulls the estimated (standardized) regression coefficients out of Matreg objects, and matreg_vcov does the same for their variance-covariance matrix. The confidence intervals come from matreg_confint. The standard errors are sqrt.(diag(matreg_vcov(res))), and Julia's se() does not accept Matreg objects yet.",
+  "In matreg's 'Regular R Matrix' case, matreg_sigma gives the estimated error variance's square root (by default computed from the unbiased estimate of that variance). The functions logLik, matreg_AIC, and matreg_BIC return the matching values. These values are by default based on ML estimation, to be compatible with how lm objects behave in R.",
+  "Julia calls them as functions with the prefix matreg_ (and logLik(res)), since fitted rma models already have generic definitions of coef, vcov, AIC and BIC."
+ ],
+ "value": {
+  "summary": "Depending on the function, either a vector, a matrix, or a scalar with the extracted value(s).",
+  "fields": []
+ },
+ "sections": [],
+ "note": null,
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "matreg",
+  "matreg_predict"
+ ],
+ "examples": {
+  "file": "examples/rd/methods.matreg.jl",
+  "note": "Translation of the examples section of the R help page."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "julia_only": {
+  "names": "Names given to the values of several models (one per model)."
+ }
+}

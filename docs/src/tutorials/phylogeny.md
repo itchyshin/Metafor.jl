@@ -19,4 +19,4 @@ The generator, inputs, reference outputs, and terms are recorded under [`referen
 
 ## Differences from R metafor
 
-The port accepts a supplied correlation matrix and repeated species. Tree estimation and unseen-species prediction are unsupported; see [`COMPATIBILITY.md`](../assets/generated/references/COMPATIBILITY.md).
+This package accepts a supplied correlation matrix and repeated species. Tree estimation and unseen-species prediction are unsupported; see [`COMPATIBILITY.md`](../assets/generated/references/COMPATIBILITY.md).

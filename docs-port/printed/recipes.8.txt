@@ -1,0 +1,61 @@
+#MIXED
+# full
+
+
+Mixed-Effects Model (k = 13; tau^2 estimator: ML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0344 (SE = 0.0280)
+tau (square root of estimated tau^2 value):             0.1854
+I^2 (residual heterogeneity / unaccounted variability): 49.33%
+H^2 (unaccounted variability / sampling variability):   1.97
+R^2 (amount of heterogeneity accounted for):            87.73%
+
+Test for Residual Heterogeneity:
+QE(df = 11) = 30.7331, p-val = 0.0012
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 28.9115, p-val < .0001
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt    0.2821  0.1872   1.5070  0.1318  -0.0848   0.6490      
+ablat     -0.0295  0.0055  -5.3769  <.0001  -0.0403  -0.0188  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# reduced
+
+
+Random-Effects Model (k = 13; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.2800 (SE = 0.1443)
+tau (square root of estimated tau^2 value):      0.5292
+I^2 (total heterogeneity / total variability):   91.38%
+H^2 (total variability / sampling variability):  11.60
+
+Test for Heterogeneity:
+Q(df = 12) = 152.2330, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7112  0.1719  -4.1374  <.0001  -1.0481  -0.3743  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# lrt
+
+
+        df     AIC     BIC    AICc   logLik    LRT   pval       QE  tau^2 
+Full     3 21.3713 23.0662 24.0380  -7.6857                30.7331 0.0344 
+Reduced  2 29.3302 30.4601 30.5302 -12.6651 9.9588 0.0016 152.2330 0.2800 
+             R^2 
+Full             
+Reduced 87.7302% 

@@ -1,0 +1,86 @@
+{
+ "topic": "mfopt",
+ "title": "Getting and Setting Package Options",
+ "r_functions": [
+  "getmfopt",
+  "setmfopt"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "getmfopt",
+    "r_name": "getmfopt",
+    "signature": "getmfopt(name=nothing; default=nothing)"
+   },
+   {
+    "native_name": "setmfopt",
+    "r_name": "setmfopt",
+    "signature": "setmfopt(; kwargs...)"
+   }
+  ]
+ },
+ "description": "Functions to get and set options of the package.",
+ "usage": [
+  "getmfopt(name; default=nothing)",
+  "setmfopt(; kwargs...)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "name",
+   "default": "nothing",
+   "description": "The name of an option. If unspecified, all options are returned.",
+   "availability": "available",
+   "note": "Julia: a string or Symbol, e.g. `getmfopt(\"space\")`."
+  },
+  {
+   "r_name": "default",
+   "native_name": "default",
+   "default": "nothing",
+   "description": "value to return if the option name does not exist.",
+   "availability": "available",
+   "note": "Julia: a keyword argument."
+  },
+  {
+   "r_name": "...",
+   "native_name": "kwargs...",
+   "default": "",
+   "description": "one or more option names and the corresponding values to which they should be set.",
+   "availability": "available",
+   "note": "Julia: keyword arguments, e.g. `setmfopt(space=false)`. Setting an option to `nothing` removes it."
+  },
+  {
+   "r_name": "(none)",
+   "native_name": "reset_mfopt",
+   "default": "",
+   "description": "Julia-specific: `reset_mfopt()` removes the whole option list (the state before any option was set).",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "In R, the package stores part of its options in a list element named `\"metafor\"` among the system options, so `getmfopt()` there equals `getOption(\"metafor\")`. In Julia, the options live in a module-level vector of `name => value` pairs that lasts for the session. Giving `x` the name of an option makes the function return only that option. `setmfopt()` assigns the wanted values to one or more options.",
+  "`check`: logical that says whether a version check is run when the package is loaded (the default is `TRUE`). Not available in Julia: no version check happens when the package is loaded.",
+  "`silent`: logical that says whether a startup message is issued when the package is loaded (the default is `FALSE`). Not available in Julia: the package prints no startup message.",
+  "`space`: logical that says whether the output gets an empty line before and after it (the default is `true`).",
+  "`digits`: a named vector that says how the various parts of the output are rounded (unset by default). In Julia it is a NamedTuple such as `(est=2, se=3)`, or a Dict can be used. The names are `est`, `se`, `test`, `pval`, `ci`, `var`, `sevar`, `fit` and `het`.",
+  "`style`: a list whose elements give the styles for the various parts of the output, for terminals that support ANSI color/highlight codes (unset by default). It can also be a logical, and `false` turns output styling off. In Julia the value is checked and stored, but the output is not styled yet.",
+  "`theme`: character string that says how plots made by the package are themed. The default is `\"default\"`, meaning the standard colors that plotting devices use for foreground and background. The alternatives are `\"light\"` and `\"dark\"`, which force a light or a dark background, respectively. RStudio users can also choose `\"auto\"`, which picks the plotting colors according to the RStudio theme in use (with some themes, `\"auto2\"` may look better). Another route is `setmfopt(theme=\"custom\", fg=<color>, bg=<color>)`, which sets foreground and background colors of one's own choice (depending on the colors, `\"custom2\"` may look better). In Julia the value is checked and stored, but plots do not apply the theme yet.",
+  "Just some printing functions read the `space` and `digits` options in this version."
+ ],
+ "value": {
+  "summary": "Either the value for the chosen option or a `Vector{Pair{String,Any}}` with all options (`default` if nothing is set).",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [],
+ "examples": {
+  "file": "examples/rd/mfopt.jl",
+  "note": "Each example of the R help page is run in Julia, in the same order: all options, the `space` option, `setmfopt(space=false)`, all options again, `setmfopt(space=true)` and all options once more."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

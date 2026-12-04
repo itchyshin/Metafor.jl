@@ -18,4 +18,4 @@ The figure is generated from the BCG fixture described in [`reference/v1/PROVENA
 
 ## Differences from R metafor
 
-The port provides forest-plot data and an original SVG layout. It does not reproduce the defaults or all layout options of R's `forest.rma()`.
+This package provides forest-plot data and an original SVG layout. It does not reproduce the defaults or all layout options of R's `forest.rma()`.

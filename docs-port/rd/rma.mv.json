@@ -1,0 +1,539 @@
+{
+ "topic": "rma.mv",
+ "title": "Meta-Analysis via Multivariate/Multilevel Linear (Mixed-Effects) Models",
+ "r_functions": [
+  "rma.mv"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "rma_mv",
+    "r_name": "rma.mv",
+    "signature": "rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing, struct_=\"CS\", intercept::Bool=true, method=\"REML\", test=\"z\", dfs=\"residual\", level=95, btt=nothing, sigma2=nothing, tau2=nothing, rho=nothing, gamma2=nothing, phi=nothing, W=nothing, R=nothing, Rscale=\"cor\", cvvc=false, dist=nothing, control=nothing, verbose=false, sparse::Bool=false, subset=nothing, measure=\"GEN\", optbeta::Bool=false)"
+   }
+  ]
+ },
+ "description": "Fits meta-analytic multivariate/multilevel models, with fixed or random/mixed effects and with or without moderators, using linear (mixed-effects) models. The models are described in more detail below.",
+ "usage": [
+  "rma_mv(yi, V; W=nothing, mods=nothing, data=nothing, slab=nothing, random=nothing, struct_=\"CS\", intercept=true, method=\"REML\", test=\"z\", dfs=\"residual\", level=95, btt=nothing, R=nothing, Rscale=\"cor\", sigma2=nothing, tau2=nothing, rho=nothing, gamma2=nothing, phi=nothing, cvvc=false, sparse=false, verbose=false, control=nothing, dist=nothing)"
+ ],
+ "arguments": [
+  {
+   "r_name": "yi",
+   "native_name": "yi",
+   "default": "(required, positional)",
+   "description": "vector of length $k$ with the effect size estimates. See 'Details'.",
+   "availability": "available",
+   "note": "A Vector (elements may be `missing`), an `Escalc` object (its `yi` field is used), a column name such as `:yi` (with `data`), or a formula string such as `\"yi ~ ablat\"`."
+  },
+  {
+   "r_name": "V",
+   "native_name": "V",
+   "default": "(required, positional)",
+   "description": "vector of length $k$ with the corresponding sampling variances or a $k \\times k$ variance-covariance matrix of the sampling errors. See 'Details'.",
+   "availability": "available",
+   "note": "Julia: a number, a Vector or a Matrix. A vector of matrices is not accepted yet; combine the blocks first with `bldiag`."
+  },
+  {
+   "r_name": "W",
+   "native_name": "W",
+   "default": "nothing",
+   "description": "optional argument to specify a vector of length $k$ with user-defined weights or a $k \\times k$ user-defined weight matrix. See 'Details'.",
+   "availability": "available",
+   "note": "Julia: a vector or a symmetric matrix."
+  },
+  {
+   "r_name": "mods",
+   "native_name": "mods",
+   "default": "nothing",
+   "description": "optional argument to include one or more moderators in the model. A single moderator can be given as a vector of length $k$ specifying the values of the moderator. Multiple moderators are specified by giving a matrix with $k$ rows and as many columns as there are moderator variables. Alternatively, a model formula can be used to specify the model. See 'Details'.",
+   "availability": "available",
+   "note": "Julia: a Vector, a Matrix, or a one-sided formula string such as `\"~ mod1 + mod2\"` whose variables are looked up in `data`."
+  },
+  {
+   "r_name": "data",
+   "native_name": "data",
+   "default": "nothing",
+   "description": "optional data frame containing the data supplied to the function.",
+   "availability": "available",
+   "note": "Julia: a NamedTuple of columns, a DataFrame-like table or an `Escalc` object; used to look up the variables named in `mods` and `random`."
+  },
+  {
+   "r_name": "slab",
+   "native_name": "slab",
+   "default": "nothing",
+   "description": "optional vector with labels for the $k$ estimates.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "subset",
+   "native_name": "subset",
+   "default": "nothing",
+   "description": "optional (logical or numeric) vector to specify the subset of studies (or more precisely, rows of the dataset) that should be used for the analysis.",
+   "availability": "available",
+   "note": "Indices (for example 1:10) or a logical vector that selects the studies used in the fit fits k=10)."
+  },
+  {
+   "r_name": "random",
+   "native_name": "random",
+   "default": "nothing",
+   "description": "either a single one-sided formula or list of one-sided formulas to specify the random-effects structure of the model. See 'Details'.",
+   "availability": "available",
+   "note": "Julia: formulas are strings, for example `\"~ 1 | study\"`, `\"~ 1 | district/school\"` or `\"~ outcome | study\"`; several formulas are given as a Vector of strings."
+  },
+  {
+   "r_name": "struct",
+   "native_name": "struct_",
+   "default": "\"CS\"",
+   "description": "character string to specify the variance structure of an `~ inner | outer` formula in the `random` argument. Either `\"CS\"` for compound symmetry, `\"HCS\"` for heteroscedastic compound symmetry, `\"UN\"` or `\"GEN\"` for an unstructured variance-covariance matrix, `\"ID\"` for a scaled identity matrix, `\"DIAG\"` for a diagonal matrix, `\"AR\"` for an AR(1) autoregressive structure, `\"HAR\"` for a heteroscedastic AR(1) autoregressive structure, `\"CAR\"` for a continuous-time autoregressive structure, or one of `\"SPEXP\"`, `\"SPGAU\"`, `\"SPLIN\"`, `\"SPRAT\"`, or `\"SPSPH\"` for one of the spatial correlation structures. See 'Details'.",
+   "availability": "available",
+   "note": "Julia: named `struct_` because `struct` is a reserved word in Julia. A string, or a Vector of two strings for two `~ inner | outer` terms."
+  },
+  {
+   "r_name": "intercept",
+   "native_name": "intercept",
+   "default": "true",
+   "description": "logical to specify whether an intercept should be added to the model (the default is `true`). Ignored when `mods` is a formula.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "method",
+   "native_name": "method",
+   "default": "\"REML\"",
+   "description": "character string to specify whether the model should be fitted via maximum likelihood (`\"ML\"`) or via restricted maximum likelihood (`\"REML\"`) estimation (the default is `\"REML\"`).",
+   "availability": "available",
+   "note": "Julia: `\"EE\"`, `\"FE\"` and `\"CE\"` are also accepted and fit a model without random effects (`random` is then ignored with a warning)."
+  },
+  {
+   "r_name": "test",
+   "native_name": "test",
+   "default": "\"z\"",
+   "description": "character string to specify how test statistics and confidence intervals for the fixed effects should be computed. By default (`test=\"z\"`), Wald-type tests and CIs are obtained, which are based on a standard normal distribution. When `test=\"t\"`, a t-distribution is used instead. See 'Details'.",
+   "availability": "available",
+   "note": "Julia: `\"knha\"` (or `\"hksj\"`) and `\"adhoc\"` are also accepted."
+  },
+  {
+   "r_name": "dfs",
+   "native_name": "dfs",
+   "default": "\"residual\"",
+   "description": "character string to specify how the (denominator) degrees of freedom should be calculated when `test=\"t\"`. Either `dfs=\"residual\"` or `dfs=\"contain\"`. Can also be a numeric vector with the degrees of freedom for each model coefficient. See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "level",
+   "native_name": "level",
+   "default": "95",
+   "description": "numeric value between 0 and 100 to specify the confidence interval level (the default is 95).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "btt",
+   "native_name": "btt",
+   "default": "nothing",
+   "description": "optional vector of indices to specify which coefficients to include in the omnibus test of moderators. Can also be a string to search for (as a regular expression) among the coefficient names. See 'Details'.",
+   "availability": "available",
+   "note": "Julia: indices are 1-based, as in R (the intercept is coefficient 1)."
+  },
+  {
+   "r_name": "R",
+   "native_name": "R",
+   "default": "nothing",
+   "description": "an optional named list of known correlation matrices corresponding to (some of) the components specified via the `random` argument. See 'Details'.",
+   "availability": "available",
+   "note": "Julia: a Dict mapping the name of the grouping variable of a `~ 1 | id` term to a square matrix, or to a tuple `(labels, matrix)`; the labels must match the values of `id`."
+  },
+  {
+   "r_name": "Rscale",
+   "native_name": "Rscale",
+   "default": "\"cor\"",
+   "description": "character string, integer, or logical to specify how matrices specified via the `R` argument should be scaled. See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "sigma2",
+   "native_name": "sigma2",
+   "default": "nothing",
+   "description": "optional numeric vector (of the same length as the number of random intercept components specified via the `random` argument) to fix the corresponding $\\sigma^2$ value(s). A specific $\\sigma^2$ value can be fixed by setting the corresponding element of this argument to the desired value. A specific $\\sigma^2$ value will be estimated if the corresponding element is set equal to `NA`. See 'Details'.",
+   "availability": "available",
+   "note": "Julia: use `NaN` or `missing` in place of R's `NA` for a component that should be estimated."
+  },
+  {
+   "r_name": "tau2",
+   "native_name": "tau2",
+   "default": "nothing",
+   "description": "optional numeric value (for `struct=\"CS\"`, `\"AR\"`, `\"CAR\"`, or a spatial correlation structure) or vector (for `struct=\"HCS\"`, `\"UN\"`, or `\"HAR\"`) to fix the amount of (residual) heterogeneity for the levels of the `inner` factor corresponding to an `~ inner | outer` formula specified in the `random` argument. A numeric value fixes a particular $\\tau^2$ value, while `NA` means that the value should be estimated. See 'Details'.",
+   "availability": "available",
+   "note": "Julia: use `NaN` or `missing` in place of `NA`."
+  },
+  {
+   "r_name": "rho",
+   "native_name": "rho",
+   "default": "nothing",
+   "description": "optional numeric value (for `struct=\"CS\"`, `\"HCS\"`, `\"AR\"`, `\"HAR\"`, `\"CAR\"`, or a spatial correlation structure) or vector (for `struct=\"UN\"`) to fix the correlation between the levels of the `inner` factor corresponding to an `~ inner | outer` formula specified in the `random` argument. A numeric value fixes a particular $\\rho$ value, while `NA` means that the value should be estimated. See 'Details'.",
+   "availability": "available",
+   "note": "Julia: use `NaN` or `missing` in place of `NA`."
+  },
+  {
+   "r_name": "gamma2",
+   "native_name": "gamma2",
+   "default": "nothing",
+   "description": "as `tau2` argument, but for a second `~ inner | outer` formula specified in the `random` argument. See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "phi",
+   "native_name": "phi",
+   "default": "nothing",
+   "description": "as `rho` argument, but for a second `~ inner | outer` formula specified in the `random` argument. See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "cvvc",
+   "native_name": "cvvc",
+   "default": "false",
+   "description": "logical to specify whether to calculate the variance-covariance matrix of the variance/correlation components (can also be set to `\"varcov\"` or `\"varcor\"`). See 'Details'.",
+   "availability": "available",
+   "note": "Julia: `\"transf\"` is also accepted (the matrix on the scale of the transformed parameters used by the optimizer). The Hessian is approximated numerically."
+  },
+  {
+   "r_name": "sparse",
+   "native_name": "sparse",
+   "default": "false",
+   "description": "logical to specify whether the function should use sparse matrix objects to the extent possible (can speed up model fitting substantially for certain models). See 'Note'.",
+   "availability": "available",
+   "note": "Julia: accepted for compatibility, but dense matrix algebra is always used, so it has no effect on speed."
+  },
+  {
+   "r_name": "verbose",
+   "native_name": "verbose",
+   "default": "false",
+   "description": "logical to specify whether output should be generated on the progress of the model fitting (the default is `false`). Can also be an integer. Values > 1 generate more verbose output. See 'Note'.",
+   "availability": "available",
+   "note": "Julia: accepted and stored in the fitted object, but no progress output is printed yet."
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is 4.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "control",
+   "native_name": "control",
+   "default": "nothing",
+   "description": "optional list of control values for the estimation algorithms. If unspecified, default values are defined inside the function. See 'Note'.",
+   "availability": "available",
+   "note": "Julia: a NamedTuple or Dict with Symbol keys in which the dots of R's names become underscores, e.g. `(optimizer=\"optim\", optmethod=\"Nelder-Mead\", sigma2_init=[0.1], check_k_gtr_1=false)`. `nearpd=true` is not available yet."
+  },
+  {
+   "r_name": "...",
+   "native_name": "(keyword arguments listed below)",
+   "default": "",
+   "description": "additional arguments.",
+   "availability": "available",
+   "note": "Julia: the extra keyword arguments `dist`, `measure` and `optbeta` are documented below."
+  },
+  {
+   "r_name": "(none)",
+   "native_name": "dist",
+   "default": "nothing (Euclidean)",
+   "description": "Julia-specific: distance specification for the spatial structures (an argument that R accepts through `...`).",
+   "availability": "available",
+   "note": "Julia: `\"euclidean\"`, `\"maximum\"`, `\"manhattan\"`, a distance matrix (rows and columns labelled `1:n` unless given as a `(labels, matrix)` tuple), or a Vector of two such entries. `\"gcd\"` (great-circle distance, see Details) is also accepted."
+  },
+  {
+   "r_name": "(none)",
+   "native_name": "measure",
+   "default": "\"GEN\"",
+   "description": "Julia-specific: the label of the outcome measure stored in the fitted object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "(none)",
+   "native_name": "optbeta",
+   "default": "false",
+   "description": "Julia-specific: R's undocumented option to optimize the fixed effects jointly with the variance components.",
+   "availability": "available",
+   "note": "Julia: `optbeta=true` is accepted but has no effect; a warning says it was ignored."
+  }
+ ],
+ "details": [
+  {
+   "heading": "Specifying the Data",
+   "paragraphs": [
+    "Any of the effect size measures commonly used in meta-analysis can be analyzed here (e.g., raw correlations, correlations transformed with Fisher's r-to-z transformation, mean differences, standardized mean differences, risk differences, log odds ratios, log risk ratios, and log transformed ratios of means). More generally, the data can be any set of estimates, with their sampling variances, that one wishes to meta-analyze. Give the effect size estimates through the `yi` argument and the sampling variances through the `V` argument. If the sampling errors are correlated, pass their full variance-covariance matrix as `V`.",
+    "The `escalc` function computes many different effect size measures, together with their sampling variances, from various summary statistics. Formulas for covariances among the sampling errors of different effect size measures are given in, among others, Gleser and Olkin (2009), Lajeunesse (2011), and Wei and Higgins (2013). Correlations (raw ones, and those that received Fisher's r-to-z transformation) are covered by formulas in Steiger (1980), which the `rcalc` function implements. See also `vcalc`, a function that builds or approximates the covariance structure (a variance-covariance matrix) of dependent estimates in a wide range of circumstances."
+   ]
+  },
+  {
+   "heading": "Specifying Fixed Effects",
+   "paragraphs": [
+    "Calling `rma_mv(yi, V)` gives a fixed-effects model (the arguments `struct_`, `sigma2`, `tau2`, `rho`, `gamma2`, `phi`, `R`, and `Rscale` have no role in this case and are simply disregarded). In this model, $y \\sim N(\\theta, V)$. Here $y$ is a (column) vector of effect size estimates, $V$ is the matrix of variances and covariances of the sampling errors, and $\\theta$ is the (average) true effect. If `V` is given as a vector of sampling variances, $V$ is taken to be diagonal. The argument is named `V`, not `v`, because Julia is case sensitive.",
+    "Moderators (one or several) can be added to the model through the `mods` argument. For one moderator, supply a vector of length $k$ with its values. For several moderators, supply a model matrix (i.e., $X$) with $k$ rows and one column for each moderator variable (e.g., `mods=hcat(mod1, mod2, mod3)`). Unless `intercept=false`, the model matrix automatically gets an intercept.",
+    "Alternatively, the model can be specified with standard formula syntax. In that case, the `mods` argument receives a string holding a one-sided formula, written as `mods=\"~ model\"` (e.g., `mods=\"~ mod1 + mod2 + mod3\"`). Such a formula can include interactions, polynomial terms, and factors. A formula in `mods` makes the `intercept` argument irrelevant. The formula alone controls whether the intercept is included (e.g., `mods=\"~ 0 + mod1 + mod2 + mod3\"` or `mods=\"~ mod1 + mod2 + mod3 - 1\"` would remove the intercept).",
+    "The model with moderators reads $y \\sim N(X\\beta, V)$, where $X$ is the model matrix that holds the moderator values (whose first column consists of 1s when an intercept term is included) and $\\beta$ is the column vector of corresponding model coefficients. The coefficients (i.e., $\\beta$) are estimated with $b = (X'WX)^{-1} X'Wy$, where $W = V^{-1}$ is the weight matrix. When there are no moderators, $X$ reduces to a column of 1's. Weights of one's own choice (or a weight matrix) can be supplied via the `W` argument."
+   ]
+  },
+  {
+   "heading": "Specifying Random Effects",
+   "paragraphs": [
+    "Random/mixed-effects models are fitted by giving the desired random effects structure in the `random` argument. This argument takes one one-sided formula, or alternatively a list of them (written as strings). A first possible formula is `random=\"~ 1 | id\"`. It adds a random effect for the grouping variable `id` to the model. Estimates sharing a value of `id` are given an identical random effect value, whereas estimates with other values of `id` are taken to be independent. For a formula of this kind, the corresponding variance component is denoted $\\sigma^2$. A list of such formulas can have any length (e.g., `random=[\"~ 1 | id1\", \"~ 1 | id2\"]`), with variance components $\\sigma^2_1$, $\\sigma^2_2$, and so forth. Nested random effects of this type are written `random=\"~ 1 | id1/id2\"`, which adds a random effect for the grouping variable `id1` and a random effect for `id2` within `id1`. Models with still more nesting levels follow the same pattern (e.g., `random=\"~ 1 | id1/id2/id3\"`).",
+    "Random effects of this type model clustering (and thus non-independence) that comes from a multilevel structure in the data. For instance, estimates coming from one species, paper, lab, or research group may be more alike than estimates coming from different ones. Konstantopoulos (2011) and Nakagawa and Santos (2012) give more details on this topic.",
+    "Examples of multilevel meta-analyses are in the datasets dat.konstantopoulos2011, dat.bornmann2007, dat.obrien2003, and dat.crede2010 (R package metadat).",
+    "Besides or instead of one or more `~ 1 | id` terms, the `random` argument may include `~ inner | outer` as a formula. Estimates that share a value of the `outer` grouping variable have correlated random effects across the levels of the `inner` grouping variable. Estimates with different values of `outer` are assumed to be independent (the `inner` variable is converted to a factor automatically). The variance structure for the `inner` variable is chosen with the `struct_` argument. `struct_=\"CS\"` assumes compound symmetry: a single variance component $\\tau^2$ for the $j = 1, \\ldots, J$ levels of `inner` and one correlation coefficient $\\rho$ between different levels. `struct_=\"HCS\"` assumes heteroscedastic compound symmetry: $\\tau^2_j$ is the variance component for the $j$th level of `inner`, and again there is one correlation coefficient $\\rho$ between different levels. `struct_=\"UN\"` assumes a variance-covariance matrix without structure (but positive definite), with $\\tau^2_j$ as before and correlation coefficient $\\rho_{jj'}$ for the $j$th and $j'$th levels of `inner`. As an illustration, for an `inner` variable with four levels, the lower triangles of the corresponding variance-covariance matrices look as follows. CS: diagonal $\\tau^2$, off-diagonal $\\rho\\tau^2$. HCS: diagonal $\\tau_j^2$, element $(j, j')$ equal to $\\rho\\tau_j\\tau_{j'}$. UN: diagonal $\\tau_j^2$, element $(j, j')$ equal to $\\rho_{jj'}\\tau_j\\tau_{j'}$.",
+    "The structures `struct_=\"ID\"` and `struct_=\"DIAG\"` match `struct_=\"CS\"` and `struct_=\"HCS\"`, respectively, except that $\\rho$ is fixed at 0. The result is a scaled identity matrix for the first and a diagonal matrix for the second.",
+    "Suppose `outer` is a study identification variable and `inner` indicates treatment type or study arm. Such a random effect allows estimating the strength of the correlation between different treatment effects in the same study and/or checking whether heterogeneity differs in size across treatment types or study arms. Mixed treatment comparisons (also known as network meta-analyses) will typically need such a random effect too (e.g., Salanti et al., 2008). The bivariate model of meta-analysis (e.g., van Houwelingen, Arends, & Stijnen, 2002) can be fitted this way as well (examples are given below). The `inner` term can also stand for the type of outcome, when several outcomes are measured in one study. This makes multivariate models possible, each study contributing several correlated effects (e.g., Berkey et al., 1998, and Kalaian & Raudenbush, 1996).",
+    "Examples of multivariate meta-analyses with several outcomes are dat.berkey1998, dat.assink2016, dat.kalaian1996, dat.dagostino1998, and dat.craft2003. Further multilevel/multivariate examples with complex data structures are dat.knapp2017, dat.mccurdy2020, and dat.tannersmith2016. The dataset dat.kearon1998 shows a bivariate model for sensitivity and specificity. Network meta-analyses are illustrated by dat.hasselblad1998, dat.pagliaro1992, dat.lopez2019, and dat.senn2013.",
+    "When studies report estimates at several time points, one may reasonably assume that the true effects at different time points are correlated following an autoregressive structure (Ishak et al., 2007, and Trikalinos & Olkin, 2012). For this, use `struct_=\"AR\"`: a single variance component $\\tau^2$ plus AR(1) autocorrelation across the random effect values. The `inner` variable should then code the time points, with larger values for later times. The time points are taken to be equally spaced, so only the ordering of the `inner` values matters, not the values themselves. `struct_=\"HAR\"` fits a heteroscedastic AR(1) structure instead (with $\\tau^2_j$ the variance component of the $j$th measurement occasion). If the time points are unevenly spaced, `struct_=\"CAR\"` gives a continuous-time autoregressive structure, and the `inner` values should then be the exact times of the measurements. For an `inner` variable with four time points, element $(j, j')$ of the variance-covariance matrix is $\\rho^{|j-j'|}\\tau^2$ for AR, $\\rho^{|j-j'|}\\tau_j\\tau_{j'}$ for HAR, and $\\rho^{|t_j-t_{j'}|}\\tau^2$ for CAR (with $t_j$ the time points).",
+    "The datasets dat.fine1993 and dat.ishak2007 are examples with such structures.",
+    "Estimates with a known spatial configuration can be given a spatial correlation structure. The formula then has the form `random=\"~ var1 + var2 + ... | outer\"`, where `var1`, `var2`, and so on name the variables holding the spatial coordinates (for example longitude and latitude), from which distances are computed (Euclidean by default). Let $d$ be the separation of two points with the same value of `outer` (to let all true effects be spatially correlated, make `outer` a constant variable). The true effects at these two points have a correlation that is a function of $d$ and the parameter $\\rho$. The available structures are as follows. Exponential (`\"SPEXP\"`): $\\exp(-d/\\rho)$. Gaussian (`\"SPGAU\"`): $\\exp(-d^2/\\rho^2)$. Linear (`\"SPLIN\"`): $(1 - d/\\rho) I(d < \\rho)$. Rational quadratic (`\"SPRAT\"`): $1 - (d/\\rho)^2 / (1 + (d/\\rho)^2)$. Spherical (`\"SPSPH\"`): $(1 - 1.5(d/\\rho) + 0.5(d/\\rho)^3) I(d < \\rho)$. This correlation multiplied by $\\tau^2$ gives the covariance between the true effects.",
+    "The parameterization of these structures follows Pinheiro and Bates (2000). $I(d < \\rho)$ is 1 if $d < \\rho$, and 0 if not. Other distance measures can replace Euclidean distance through the `dist` argument: `\"maximum\"` for the largest gap between two points (supremum norm), `\"manhattan\"` for the absolute distance (L1 norm) between coordinate vectors, and `\"gcd\"` for great-circle distances, computed with the WGS84 ellipsoid method. With `\"gcd\"`, exactly two variables, longitude and latitude, expressed as decimal degrees, with minus signs marking West and South, have to be supplied.",
+    "Distances may also be precomputed. In that case, pass the distance matrix to the `dist` argument and write the formula as `random=\"~ id | outer\"`, where `id` contains the location identifiers, matching the row/column names of the distance matrix supplied through `dist`.",
+    "The dataset dat.maire2019 can be used to see a spatial correlation structure in a meta-analysis.",
+    "With `struct_=\"GEN\"`, an `~ inner | outer` formula also allows adding random effects for a set of predictor variables. The `inner` term lists one or more variables (e.g., `random=\"~ var1 + var2 | outer\"`), which produces corresponding 'random slopes' and, as long as the intercept is not removed from the `inner` term, a 'random intercept'. Random effects added this way have a general variance-covariance matrix that is unstructured (but positive definite). This can be useful in a meta-analysis of the dose-response relationship of a moderator variable with the magnitude of the true effect (this is sometimes termed a 'dose-response meta-analysis').",
+    "The dataset dat.obrien2003 is an example of a meta-analysis of a dose-response relationship.",
+    "The `random` argument can hold one further formula of the type `~ inner | outer`, but not more than that. It behaves just like the first such formula, except that its variance components are denoted $\\gamma^2$ and its correlation components $\\phi$. Then `struct_` needs two elements, one for the variance-covariance structure of the first component and one for that of the second.",
+    "If `random` includes a `~ 1 | id` formula, the optional `R` argument can supply a known correlation matrix for the corresponding random effect (i.e., `R=Dict(\"id\" => Cor)`, with `Cor` the correlation matrix). Estimates with the same `id` value still receive the same random effect value. Estimates with different `id` values receive random effect values that are correlated as the matrix in `R` prescribes. Consequently, the matrix in `R` needs row/column labels corresponding to the unique values of `id`. If `random` contains several formulas of the form `~ 1 | id`, one may give a known correlation matrix for any subset of these terms, including none or all of them (e.g., with `random=[\"~ 1 | id1\", \"~ 1 | id2\"]`, a matrix could be provided for `id1` alone or for both `id1` and `id2`).",
+    "Random effects whose correlation structure is known (or at least roughly known) are useful in many situations. For instance, one can account for correlations arising from the phylogenetic history that organisms share (e.g., plants, fungi, animals). Here `~ 1 | species` identifies the species and the `R` argument holds the correlation matrix describing the phylogeny of the species included in the meta-analysis. Its variance component then shows how much variance/heterogeneity can be attributed to the phylogeny that was specified. Nakagawa and Santos (2012) give more details. A second example is a genetic meta-analysis on the association of a disease with multiple single nucleotide polymorphisms (SNPs). The linkage disequilibrium (LD) between SNPs can make the effects correlated to an approximately known degree. In that case, `~ 1 | snp` could identify the SNPs and `R` could be the LD correlation matrix of the SNPs that are part of the meta-analysis.",
+    "The `Rscale` argument sets how matrices passed in `R` are scaled. `Rscale=\"none\"` (or `Rscale=0` or `Rscale=false`) applies no scaling. `Rscale=\"cor\"` (or `Rscale=1` or `Rscale=true`) converts the matrices with a covariance-to-correlation transformation (like R's `cov2cor`), which makes them correlation matrices (this assumes the input were covariance matrices in the first place). `Rscale=\"cor0\"` (or `Rscale=2`) first applies this conversion and then rescales each correlation matrix elementwise as $(R - \\min(R)) / (1 - \\min(R))$ (so that a phylogenetic correlation of zero matches the first split (root node) of the tree made up of the species actually analyzed). `Rscale=\"cov0\"` (or `Rscale=3`) only subtracts the minimum, $R - \\min(R)$ (which ensures that the root of a phylogenetic covariance matrix is at the lowest split).",
+    "The datasets dat.moura2021 and dat.lim2014 illustrate phylogenetic correlation structures in meta-analyses.",
+    "The random effects structure and the variance-covariance matrix $V$ of the sampling errors together imply a specific 'marginal' variance-covariance matrix for the effect size estimates. After the variance components (i.e., the $\\sigma^2$, $\\tau^2$, $\\rho$, $\\gamma^2$, and/or $\\phi$ values) have been estimated, by maximum likelihood or by restricted maximum likelihood, the estimated marginal variance-covariance matrix, denoted $M$, can be built. The model coefficients (i.e., $\\beta$) are estimated by $b = (X'WX)^{-1} X'Wy$ with weight matrix $W = M^{-1}$. Again, the `W` argument lets one supply custom weights (or alternatively a weight matrix)."
+   ]
+  },
+  {
+   "heading": "Fixing Variance/Correlation Components",
+   "paragraphs": [
+    "The arguments `sigma2`, `tau2`, `rho`, `gamma2`, and `phi` can hold chosen variance/correlation components at a fixed value. This helps in sensitivity analyses (e.g., profiling the regular/restricted log-likelihood over one variance/correlation component), in likelihood ratio tests, and when a desired variance-covariance structure should be imposed on the data.",
+    "Suppose `random=[\"~ 1 | id1\", \"~ 1 | id2\"]` or `random=\"~ 1 | id1/id2\"`. Then `sigma2` must have length 2 (for $\\sigma^2_1$ and $\\sigma^2_2$), and either or both components can be given a fixed value. A component set to `NaN` or `missing` is estimated by the function (e.g., `sigma2=[0, NaN]` fixes $\\sigma^2_1$ at 0 and estimates $\\sigma^2_2$).",
+    "The `tau2` argument only matters when `random` contains an `~ inner | outer` formula. If this argument is used, it must have length 1 (for `\"CS\"`, `\"ID\"`, `\"AR\"`, `\"CAR\"`, and the spatial correlation structures) or as many elements as there are unique values of `inner` (for `\"HCS\"`, `\"DIAG\"`, `\"UN\"`, or `\"HAR\"`). A numeric entry fixes the corresponding variance component at that value, whereas `NaN` or `missing` leaves it to be estimated. The `rho` argument follows the same logic: it must have length 1 (for `\"CS\"`, `\"HCS\"`, `\"AR\"`, `\"HAR\"`, and the spatial correlation structures) or length $J(J-1)/2$ (for `\"UN\"`), with $J$ counting the unique values of `inner`. A numeric entry fixes the correlation, while `NaN` or `missing` leaves it to be estimated. For example, `struct_=\"CS\"` with `rho=0` makes the variance-covariance matrix of the `inner` variable diagonal with $\\tau^2$ on the diagonal. For `struct_=\"UN\"`, list the `rho` values column by column (with four levels in `inner`, for instance, the order is $\\rho_{21}$, $\\rho_{31}$, $\\rho_{41}$, $\\rho_{32}$, $\\rho_{42}$, $\\rho_{43}$).",
+    "The arguments `gamma2` and `phi` matter only when `random` contains a second `~ inner | outer` formula, and they behave exactly as described above."
+   ]
+  },
+  {
+   "heading": "Omnibus Test of Moderators",
+   "paragraphs": [
+    "For models with moderators, an omnibus test covering all model coefficients is carried out. The intercept (the first coefficient) is left out of this test when the model includes one. When the model has no intercept, all coefficients, including the first, enter the test. Alternatively, coefficients can be selected by index through the `btt` ('betas to test') argument. This tests $H_0: \\beta_{j \\in \\text{btt}} = 0$, where $\\beta_{j \\in \\text{btt}}$ is the set of coefficients being tested. For instance, `btt=[3, 4]` includes only the third and fourth model coefficients in the test (an intercept, if present, is coefficient number one, and indices are 1-based). A string can be used for `btt` rather than coefficient numbers. A regular expression search then picks out every coefficient whose name matches the string. This omnibus test is called the $Q_M$-test. If the null hypothesis holds (every tested coefficient has a true value of 0), its asymptotic distribution is chi-square with $m$ degrees of freedom, where $m$ is the number of coefficients tested."
+   ]
+  },
+  {
+   "heading": "Categorical Moderators",
+   "paragraphs": [
+    "Categorical moderators enter the model through the `mods` argument, just as appropriately (dummy) coded categorical variables are included in linear models. The dummy coding can be done by hand, or a model formula can automate it (a string/character variable in a model formula is converted to a factor automatically)."
+   ]
+  },
+  {
+   "heading": "Tests and Confidence Intervals",
+   "paragraphs": [
+    "Unless told otherwise, individual coefficients are tested (and their confidence intervals computed) with a standard normal distribution, and the omnibus test uses a chi-square distribution (as described above). Alternatively, set `test=\"t\"`. Individual coefficient tests and confidence intervals then rely on a t-distribution with $k-p$ degrees of freedom, and the omnibus test uses an F-distribution with $m$ and $k-p$ degrees of freedom, where $k$ is the total number of estimates in the analysis and $p$ the number of model coefficients in total (including the intercept, if present). `test=\"t\"` is not the same as `test=\"knha\"` in `rma_uni`, since the coefficient estimates keep their unadjusted standard errors.",
+    "The above way of getting the (denominator) degrees of freedom (`dfs=\"residual\"`) is rather simplistic. It can inflate the Type I error rate of tests and make confidence intervals narrower than they should be, on average. Instead, `dfs=\"contain\"` can be set (which also sets `test=\"t\"` automatically). For testing a model coefficient $b_j$, the degrees of freedom then follow from checking whether $x_j$, the column of the model matrix $X$ that belongs to it, varies at the level of one specific random effect in the model. When such a random effect is found, the degrees of freedom are $l-p$, with $l$ counting the unique values of that random effect (for an `~ 1 | id` term this counts the unique values of the `id` variable, and for an `~ inner | outer` term those of the `outer` variable). When none is found, $k-p$ is used. The omnibus F-test takes as denominator degrees of freedom the minimum over all coefficients involved in the test. In many cases this approach should control the Type I error rate better and yield confidence intervals with coverage closer to the nominal level.",
+    "To test the model coefficients, one can pass `dfs` as a numeric vector with the degrees of freedom to use (e.g., if some other method was used to determine them)."
+   ]
+  },
+  {
+   "heading": "Tests and Confidence Intervals for Variance/Correlation Components",
+   "paragraphs": [
+    "A model can contain one or several variance/correlation components, according to the structure of the random effects that was specified. The `confint_rma_mv` function provides profile likelihood confidence intervals for these components. The `anova` function provides the corresponding likelihood ratio tests (two models are compared, with the component to be tested fixed at its null value in the smaller (reduced) model). Moreover, it is always advisable to inspect how the (restricted) log-likelihood changes with each variance/correlation component, using plots from the `profile_rma_mv` function, to verify parameter identifiability (see 'Note')."
+   ]
+  },
+  {
+   "heading": "Test for (Residual) Heterogeneity",
+   "paragraphs": [
+    "The function carries out a test for (residual) heterogeneity automatically. If the model has no moderators, the test extends Cochran's $Q$-test to generalized/weighted least squares: it examines whether the estimates vary more than sampling variability alone would produce (accounting for the given covariances between sampling errors). A significant result is a sign of heterogeneous true effects. If moderators are included, the test is the $Q_E$-test for residual heterogeneity. It examines whether the variability left unexplained by the included moderators is larger than expected from sampling variability alone (conditional on the given covariances between sampling errors)."
+   ]
+  },
+  {
+   "heading": "Variance-Covariance Matrix of the Variance/Correlation Components",
+   "paragraphs": [
+    "Sometimes the variance-covariance matrix of the model's variance/correlation components (i.e., of the estimated $\\sigma^2$, $\\tau^2$, $\\rho$, $\\gamma^2$, and $\\phi$ values) is of interest. Setting `cvvc=true` (or equivalently `cvvc=\"varcor\"`) makes the function try to compute it. For `struct_=\"UN\"`, `cvvc=\"varcov\"` returns the matrix for the variance components and the covariance components rather than for the correlation components. The matrix is stored in the model object's element named `vvc`. For an example that uses such a matrix, see `matreg`."
+   ]
+  }
+ ],
+ "value": {
+  "summary": "An `RmaMv` struct (R: `c(\"rma.mv\",\"rma\")`). Field names are the R names with `.` replaced by `_`; for example `res.ci_lb`. Absent variance components are stored as `[0.0]`. The object contains the following components:",
+  "fields": [
+   {
+    "r_name": "beta",
+    "native_name": "beta",
+    "description": "estimated coefficients of the model."
+   },
+   {
+    "r_name": "se",
+    "native_name": "se",
+    "description": "standard errors of the coefficients."
+   },
+   {
+    "r_name": "zval",
+    "native_name": "zval",
+    "description": "test statistics of the coefficients."
+   },
+   {
+    "r_name": "pval",
+    "native_name": "pval",
+    "description": "corresponding p-values."
+   },
+   {
+    "r_name": "ci.lb",
+    "native_name": "ci_lb",
+    "description": "lower bound of the confidence intervals for the coefficients."
+   },
+   {
+    "r_name": "ci.ub",
+    "native_name": "ci_ub",
+    "description": "upper bound of the confidence intervals for the coefficients."
+   },
+   {
+    "r_name": "vb",
+    "native_name": "vb",
+    "description": "variance-covariance matrix of the estimated coefficients."
+   },
+   {
+    "r_name": "sigma2",
+    "native_name": "sigma2",
+    "description": "estimated $\\sigma^2$ value(s)."
+   },
+   {
+    "r_name": "tau2",
+    "native_name": "tau2",
+    "description": "estimated $\\tau^2$ value(s)."
+   },
+   {
+    "r_name": "rho",
+    "native_name": "rho",
+    "description": "estimated $\\rho$ value(s)."
+   },
+   {
+    "r_name": "gamma2",
+    "native_name": "gamma2",
+    "description": "estimated $\\gamma^2$ value(s)."
+   },
+   {
+    "r_name": "phi",
+    "native_name": "phi",
+    "description": "estimated $\\phi$ value(s)."
+   },
+   {
+    "r_name": "k",
+    "native_name": "k",
+    "description": "number of estimates included in the analysis."
+   },
+   {
+    "r_name": "p",
+    "native_name": "p",
+    "description": "number of coefficients in the model (including the intercept)."
+   },
+   {
+    "r_name": "m",
+    "native_name": "m",
+    "description": "number of coefficients included in the omnibus test of moderators."
+   },
+   {
+    "r_name": "QE",
+    "native_name": "QE",
+    "description": "test statistic of the test for (residual) heterogeneity."
+   },
+   {
+    "r_name": "QEp",
+    "native_name": "QEp",
+    "description": "corresponding p-value."
+   },
+   {
+    "r_name": "QM",
+    "native_name": "QM",
+    "description": "test statistic of the omnibus test of moderators."
+   },
+   {
+    "r_name": "QMp",
+    "native_name": "QMp",
+    "description": "corresponding p-value."
+   },
+   {
+    "r_name": "int.only",
+    "native_name": "int_only",
+    "description": "logical that indicates whether the model is an intercept-only model."
+   },
+   {
+    "r_name": "yi, V, X",
+    "native_name": "yi, V, X",
+    "description": "the estimates, the corresponding variance-covariance matrix of the sampling errors, and the model matrix."
+   },
+   {
+    "r_name": "M",
+    "native_name": "M",
+    "description": "the estimated marginal variance-covariance matrix of the estimates."
+   },
+   {
+    "r_name": "fit.stats",
+    "native_name": "fit_stats",
+    "description": "the log-likelihood, deviance, AIC, BIC, and AICc values (a NamedTuple `(ML=..., REML=...)`, each `[ll, dev, AIC, BIC, AICc]`)."
+   },
+   {
+    "r_name": "vvc",
+    "native_name": "vvc",
+    "description": "variance-covariance matrix of the variance/correlation components (`nothing` when `cvvc=false`)."
+   },
+   {
+    "r_name": "...",
+    "native_name": "...",
+    "description": "some additional elements/values."
+   }
+  ]
+ },
+ "sections": [
+  {
+   "heading": "Methods",
+   "paragraphs": [
+    "The results of the fitted model are formatted and printed with the print function. If fit statistics should also be given, use `summary` (or use the `fitstats` function to extract them). Full versus reduced model comparisons in terms of fit statistics and likelihood ratio tests can be obtained with `anova`. Wald-type tests for sets of model coefficients or linear combinations thereof can be obtained with the same function. Tests and confidence intervals based on (cluster) robust methods can be obtained with `robust`.",
+    "Predicted/fitted values can be obtained with `predict` and `fitted`. For best linear unbiased predictions, see `ranef`.",
+    "The `residuals`, `rstandard`, and `rstudent` functions extract raw and standardized residuals. See `influence` for additional model diagnostics (e.g., to determine influential studies). For models with moderators, variance inflation factors can be obtained with `vif`.",
+    "Confidence intervals for any variance/correlation components in the model can be obtained with `confint_rma_mv`.",
+    "For random/mixed-effects models, the `profile_rma_mv` function can be used to obtain a plot of the (restricted) log-likelihood as a function of a specific variance/correlation component of the model. For models with moderators, `regplot` draws scatter plots / bubble plots, showing the (marginal) relationship between the estimates and a selected moderator from the model.",
+    "Other extractor functions include `coef`, `vcov`, `se`, `logLik`, `deviance`, `AIC`, `BIC`, `hatvalues`, and `weights`."
+   ]
+  }
+ ],
+ "note": "In R, argument `V` also accepts a list of variance-covariance matrices for the estimates, from which the full (block diagonal) matrix is constructed. In Julia, build this matrix first with `bldiag(V1, V2, ...)`; the blocks (and the values in the matrices therein) must be in the same order as the effect size estimates passed via the `yi` argument.\n\nModel fitting is done via numerical optimization over the model parameters. In R, `nlminb` is used by default and a different optimizer can be chosen via the `control` argument (e.g., `control=(optimizer=\"optim\", optmethod=\"BFGS\")` or `control=(optimizer=\"optim\", optmethod=\"Nelder-Mead\")`). R offers many optimizers from other packages (minqa, nloptr, dfoptim, ucminf, lbfgsb3c, subplex, BB, optimx, optimParallel). In Julia, Nelder-Mead, BFGS and CG follow R's own `optim()` algorithms; every other accepted name (`\"nlminb\"` (the default), `\"nlm\"`, `\"uobyqa\"`, `\"newuoa\"`, `\"bobyqa\"`, `\"nloptr\"`, `\"subplex\"`, `\"ucminf\"`) is mapped to BFGS followed by Newton polishing.\n\nAdditional control parameters can be specified via the `control` argument (e.g., `control=(iter_max=1000, rel_tol=1e-8)`). Control argument `mfmaxit` (which is infinite by default and is independent of the control arguments of the various optimizers) hard exits when the specified number of iterations has been exceeded. Control argument `nearpd` can be set to true to force the marginal variance-covariance matrix of the estimates to be positive definite. (In Julia, `nearpd=true` is not available yet.)\n\nWhen using the `cvvc` argument, the variance-covariance matrix of the variance/correlation components is obtained by inverting the Hessian, which is numerically approximated. Note that these computations may not be numerically stable, especially when the estimates are close to their parameter bounds.\n\nAt the moment, the starting values are not chosen in a terribly clever way and could be far off. As a result, the optimizer may be slow to converge or may even get stuck at a local maximum. One can set the starting values manually for the various variance/correlation components in the model via the `control` argument by specifying the vectors `sigma2_init`, `tau2_init`, `rho_init`, `gamma2_init`, and/or `phi_init` as needed. Especially for complex models, it is a good idea to try out different starting values to make sure that the same estimates are obtained.\n\nIn R, information on the progress of the optimization algorithm can be obtained by setting `verbose=TRUE`. In Julia, `verbose` is accepted but no progress output is printed yet.\n\nWhether a particular variance/correlation component is actually identifiable needs to be carefully examined when fitting complex models. The function does some limited checking internally to fix variances and/or correlations to zero when it appears that insufficient information is available to estimate a particular parameter. For example, if a particular factor only has a single level, the corresponding variance component is set to 0 (this check can be switched off with `control=(check_k_gtr_1=false,)`). However, it is strongly advised in general to do post model fitting checks to make sure that the likelihood surface around the ML/REML estimates is not flat for some of the parameter estimates (which would imply that the estimates are essentially arbitrary). For example, one can plot the (restricted) log-likelihood as a function of each variance/correlation component in the model to make sure that each profile plot shows a clear peak at the corresponding ML/REML estimate. The `profile_rma_mv` function can be used for this purpose.\n\nFinally, note that the model fitting is not done in a very efficient manner at the moment, which is partly a result of allowing for crossed random effects and correlations across the entire dataset (e.g., when using the `R` argument). As a result, the function works directly with the entire $k \\times k$ (marginal) variance-covariance matrix of the estimates (instead of working with smaller blocks in a block diagonal structure). As a result, model fitting can be slow for large $k$. In R, setting `sparse=TRUE` can speed this up; in Julia, `sparse` has no effect yet.",
+ "references": [
+  "Berkey, C. S., Hoaglin, D. C., Antczak-Bouckoms, A., Mosteller, F., & Colditz, G. A. (1998). Meta-analysis of multiple outcomes by regression with random effects. Statistics in Medicine, 17(22), 2537-2550. https://doi.org/10.1002/(sici)1097-0258(19981130)17:22<2537::aid-sim953>3.0.co;2-c",
+  "Gleser, L. J., & Olkin, I. (2009). Stochastically dependent effect sizes. In H. Cooper, L. V. Hedges, & J. C. Valentine (Eds.), The handbook of research synthesis and meta-analysis (2nd ed., pp. 357-376). New York: Russell Sage Foundation.",
+  "Ishak, K. J., Platt, R. W., Joseph, L., Hanley, J. A., & Caro, J. J. (2007). Meta-analysis of longitudinal studies. Clinical Trials, 4(5), 525-539. https://doi.org/10.1177/1740774507083567",
+  "Kalaian, H. A., & Raudenbush, S. W. (1996). A multivariate mixed linear model for meta-analysis. Psychological Methods, 1(3), 227-235. https://doi.org/10.1037/1082-989X.1.3.227",
+  "Konstantopoulos, S. (2011). Fixed effects and variance components estimation in three-level meta-analysis. Research Synthesis Methods, 2(1), 61-76. https://doi.org/10.1002/jrsm.35",
+  "Lajeunesse, M. J. (2011). On the meta-analysis of response ratios for studies with correlated and multi-group designs. Ecology, 92(11), 2049-2055. https://doi.org/10.1890/11-0423.1",
+  "Nakagawa, S., & Santos, E. S. A. (2012). Methodological issues and advances in biological meta-analysis. Evolutionary Ecology, 26(5), 1253-1274. https://doi.org/10.1007/s10682-012-9555-5",
+  "Pinheiro, J. C., & Bates, D. (2000). Mixed-effects models in S and S-PLUS. New York: Springer.",
+  "Steiger, J. H. (1980). Tests for comparing elements of a correlation matrix. Psychological Bulletin, 87(2), 245-251. https://doi.org/10.1037/0033-2909.87.2.245",
+  "Salanti, G., Higgins, J. P. T., Ades, A. E., & Ioannidis, J. P. A. (2008). Evaluation of networks of randomized trials. Statistical Methods in Medical Research, 17(3), 279-301. https://doi.org/10.1177/0962280207080643",
+  "Trikalinos, T. A., & Olkin, I. (2012). Meta-analysis of effect sizes reported at multiple time points: A multivariate approach. Clinical Trials, 9(5), 610-620. https://doi.org/10.1177/1740774512453218",
+  "van Houwelingen, H. C., Arends, L. R., & Stijnen, T. (2002). Advanced methods in meta-analysis: Multivariate approach and meta-regression. Statistics in Medicine, 21(4), 589-624. https://doi.org/10.1002/sim.1040",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03",
+  "Wei, Y., & Higgins, J. P. (2013). Estimating within-study covariances in multivariate meta-analysis with multiple outcomes. Statistics in Medicine, 32(7), 1191-1205. https://doi.org/10.1002/sim.5679"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mh",
+  "rma_peto",
+  "rma_glmm"
+ ],
+ "examples": {
+  "file": "examples/rd/rma.mv.jl",
+  "note": "Each example of the R help page is run in Julia, in the same order: log odds ratios for the BCG vaccine data, a random-effects model with `rma` and the same model with `rma_mv(..., random=\"~ 1 | trial\")`, conversion to long format with `to_long`, log odds per group with `escalc(measure=\"PLO\")`, and the bivariate random-effects model with `random=\"~ group | study\"` and `struct_=\"UN\"`."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "julia_only": {
+  "tdist": "Logical: true gives the same tests and intervals as test=\"t\" (an older form of that option).",
+  "vccon": "Extra argument, not in R's help page. A dictionary or named tuple that constrains variance components to be equal. Each entry (`sigma2`, `tau2`, `rho`, `gamma2`, `phi`) is a vector of group labels, one per component; components with the same label share one value, so they count as one parameter.",
+  "restart": "Extra argument, not in R's help page. Logical: true starts the optimizer at the variance components of the last model fitted with `rma_mv`. It only works if the new model has the same kinds and numbers of components; otherwise an error is raised.",
+  "lambda1": "Extra argument, not in R's help page. Penalty weight for the sum of the absolute values of the coefficients (a lasso penalty), not counting the intercept. It is used only when `optbeta=true`; the default is 0.",
+  "lambda2": "Extra argument, not in R's help page. Penalty weight for the sum of the squared coefficients (a ridge penalty), not counting the intercept. It is used only when `optbeta=true`; the default is 0."
+ }
+}

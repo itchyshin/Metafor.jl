@@ -1,0 +1,138 @@
+#AUGMENTED
+# res2
+
+Random-Effects Model (k = 56; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0884 (SE = 0.0202)
+tau (square root of estimated tau^2 value):      0.2974
+I^2 (total heterogeneity / total variability):   94.70%
+H^2 (total variability / sampling variability):  18.89
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub     
+  0.1279  0.0439  2.9161  0.0035  0.0419  0.2139  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res3
+
+Multivariate Meta-Analysis Model (k = 56; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed           factor 
+sigma^2.1  0.0651  0.2551     11     no         district 
+sigma^2.2  0.0327  0.1809     56     no  district/school 
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.1847  0.0846  2.1845  0.0289  0.0190  0.3504  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res3_no_district
+
+Multivariate Meta-Analysis Model (k = 56; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed           factor 
+sigma^2.1  0.0000  0.0000     11    yes         district 
+sigma^2.2  0.0884  0.2974     56     no  district/school 
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub     
+  0.1279  0.0439  2.9161  0.0035  0.0419  0.2139  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res3_no_school
+
+Multivariate Meta-Analysis Model (k = 56; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed           factor 
+sigma^2.1  0.0828  0.2878     11     no         district 
+sigma^2.2  0.0000  0.0000     56    yes  district/school 
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.1960  0.0900  2.1785  0.0294  0.0197  0.3724  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res3b
+
+Multivariate Meta-Analysis Model (k = 56; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed    factor 
+sigma^2.1  0.0651  0.2551     11     no  district 
+sigma^2.2  0.0327  0.1809     56     no     study 
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.1847  0.0846  2.1845  0.0289  0.0190  0.3504  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_wrong
+
+Multivariate Meta-Analysis Model (k = 56; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed    factor 
+sigma^2.1  0.0814  0.2853     11     no  district 
+sigma^2.2  0.0010  0.0308     11     no    school 
+
+Test for Heterogeneity:
+Q(df = 55) = 578.8640, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.1913  0.0900  2.1255  0.0335  0.0149  0.3677  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+

@@ -1,0 +1,177 @@
+#AUGMENTED
+
+   pred     se  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.7968 0.0423 0.7138 0.8797 0.5306 1.0629 
+
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.7575 0.6605 0.8337 0.4661 0.9179 
+
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.8130 0.7040 0.9016 0.4145 0.9995 
+
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.8029 0.7022 0.8893 0.4646 0.9989 
+
+
+
+Random-Effects Model (k = 14; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.5893
+tau (square root of estimated tau^2 value):      0.7677
+I^2 (total heterogeneity / total variability):   67.79%
+H^2 (total variability / sampling variability):  3.10
+
+Tests for Heterogeneity:
+Wld(df = 13) = 25.0979, p-val = 0.0224
+LRT(df = 13) = 42.2324, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  1.3766  0.2884  4.7735  <.0001  0.8114  1.9418  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.7984 0.6924 0.8746 0.4426 0.9518 
+
+
+# plo_all
+
+Random-Effects Model (k = 14; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.3052 (SE = 0.2467)
+tau (square root of estimated tau^2 value):      0.5525
+I^2 (total heterogeneity / total variability):   54.15%
+H^2 (total variability / sampling variability):  2.18
+
+Test for Heterogeneity:
+Q(df = 13) = 28.8990, p-val = 0.0068
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  1.0694  0.2220  4.8168  <.0001  0.6343  1.5045  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# plo_small
+
+Random-Effects Model (k = 14; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.3217 (SE = 0.2689)
+tau (square root of estimated tau^2 value):      0.5672
+I^2 (total heterogeneity / total variability):   53.00%
+H^2 (total variability / sampling variability):  2.13
+
+Test for Heterogeneity:
+Q(df = 13) = 27.9562, p-val = 0.0092
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  1.0700  0.2372  4.5117  <.0001  0.6052  1.5349  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_ml
+
+Random-Effects Model (k = 14; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.3007 (SE = 0.2388)
+tau (square root of estimated tau^2 value):      0.5483
+I^2 (total heterogeneity / total variability):   51.78%
+H^2 (total variability / sampling variability):  2.07
+
+Test for Heterogeneity:
+Q(df = 13) = 29.7854, p-val = 0.0051
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  1.1178  0.2287  4.8882  <.0001  0.6696  1.5660  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_glmm
+
+Random-Effects Model (k = 14; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.5893
+tau (square root of estimated tau^2 value):      0.7677
+I^2 (total heterogeneity / total variability):   67.79%
+H^2 (total variability / sampling variability):  3.10
+
+Tests for Heterogeneity:
+Wld(df = 13) = 25.0979, p-val = 0.0224
+LRT(df = 13) = 42.2324, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  1.3766  0.2884  4.7735  <.0001  0.8114  1.9418  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# glmm_laplace
+
+Random-Effects Model (k = 14; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.5726
+tau (square root of estimated tau^2 value):      0.7567
+I^2 (total heterogeneity / total variability):   67.16%
+H^2 (total variability / sampling variability):  3.05
+
+Tests for Heterogeneity:
+Wld(df = 13) = 25.0979, p-val = 0.0224
+LRT(df = 13) = 42.2324, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  1.3744  0.2834  4.8503  <.0001  0.8190  1.9298  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# glmm_ee
+
+Equal-Effects Model (k = 14)
+
+Tests for Heterogeneity:
+Wld(df = 13) = 25.0979, p-val = 0.0224
+LRT(df = 13) = 42.2324, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  1.1233  0.1287  8.7277  <.0001  0.8710  1.3756  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+

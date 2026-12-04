@@ -1,0 +1,84 @@
+#AUGMENTED
+# res0
+
+Random-Effects Model (k = 13; tau^2 estimator: EB)
+
+tau^2 (estimated amount of total heterogeneity): 0.3181 (SE = 0.1737)
+tau (square root of estimated tau^2 value):      0.5640
+I^2 (total heterogeneity / total variability):   92.33%
+H^2 (total variability / sampling variability):  13.04
+
+Test for Heterogeneity:
+Q(df = 12) = 152.2330, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7150  0.1809  -3.9525  <.0001  -1.0695  -0.3604  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res1
+
+Mixed-Effects Model (k = 13; tau^2 estimator: EB)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1421 (SE = 0.0975)
+tau (square root of estimated tau^2 value):             0.3770
+I^2 (residual heterogeneity / unaccounted variability): 80.11%
+H^2 (unaccounted variability / sampling variability):   5.03
+R^2 (amount of heterogeneity accounted for):            55.31%
+
+Test for Residual Heterogeneity:
+QE(df = 11) = 30.7331, p-val = 0.0012
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 9.9178, p-val = 0.0016
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb    ci.ub     
+intrcpt    0.2219  0.3175   0.6990  0.4846  -0.4003   0.8442     
+mods      -0.0286  0.0091  -3.1493  0.0016  -0.0463  -0.0108  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_fe
+
+Fixed-Effects with Moderators Model (k = 13)
+
+I^2 (residual heterogeneity / unaccounted variability): 64.21%
+H^2 (unaccounted variability / sampling variability):   2.79
+R^2 (amount of heterogeneity accounted for):            77.98%
+
+Test for Residual Heterogeneity:
+QE(df = 11) = 30.7331, p-val = 0.0012
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 121.4999, p-val < .0001
+
+Model Results:
+
+         estimate      se      zval    pval    ci.lb    ci.ub      
+intrcpt    0.3436  0.0810    4.2390  <.0001   0.1847   0.5024  *** 
+mods      -0.0292  0.0027  -11.0227  <.0001  -0.0344  -0.0240  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# pr
+
+    pred  ci.lb  ci.ub  pi.lb  pi.ub 
+1 0.8134 0.5474 1.2085 0.3517 1.8809 
+2 0.4594 0.3521 0.5994 0.2095 1.0076 
+3 0.2595 0.1594 0.4225 0.1071 0.6288 
+
+
+

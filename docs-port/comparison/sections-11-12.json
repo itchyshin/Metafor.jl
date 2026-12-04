@@ -279,7 +279,7 @@
    "Only an internal printing helper was found; it is not an exported function with R's arguments."
   ],
   "match_with_R": "not verified",
-  "where": "src/port/w2_print.jl:377",
+  "where": "src/port/print_rma.jl:377",
   "status": "unconfirmed"
  },
  {
@@ -333,10 +333,10 @@
   "returns_difference": "Not applicable: not a function.",
   "behaviour_differences": [
    "This is a documentation page in R, not a function; there is nothing to compare.",
-   "The related option functions getmfopt and setmfopt exist natively (src/port/w6_util.jl:21); recorded group result for them: 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented."
+   "The related option functions getmfopt and setmfopt exist natively (src/port/options_util.jl:21); recorded group result for them: 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented."
   ],
   "match_with_R": "not verified (no function)",
-  "where": "src/port/w6_util.jl:21",
+  "where": "src/port/options_util.jl:21",
   "status": "unconfirmed"
  }
 ]

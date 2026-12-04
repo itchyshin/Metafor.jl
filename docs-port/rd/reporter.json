@@ -1,0 +1,142 @@
+{
+ "topic": "reporter",
+ "title": "Dynamically Generated Analysis Reports for 'rma.uni' Objects",
+ "r_functions": [
+  "reporter",
+  "reporter.rma.uni"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "reporter",
+    "r_name": "reporter.rma.uni",
+    "signature": "reporter(x; dir=nothing, filename=nothing, format=\"html_document\", open=true, digits=nothing, forest=nothing, funnel=nothing, footnotes=false, verbose=true, kwargs...)"
+   }
+  ]
+ },
+ "description": "Function that generates an analysis report dynamically for a model fitted with rma_uni. The Julia version runs all the argument and model checks of the R function, but it cannot write the report itself yet, and raises an error saying so once the checks are done.",
+ "usage": [
+  "reporter(x; dir=nothing, filename=nothing, format=\"html_document\", open=true, digits=nothing, forest=nothing, funnel=nothing, footnotes=false, verbose=true)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "(required)",
+   "description": "a fitted intercept-only model from rma_uni (weighted, with test \"z\" or \"knha\", and no custom weights).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "dir",
+   "native_name": "dir",
+   "default": "nothing",
+   "description": "optional string to specify the directory for creating the report. If unspecified, the system temporary directory is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "filename",
+   "native_name": "filename",
+   "default": "nothing",
+   "description": "optional string to specify the filename (without file extension) for the report. If unspecified, the function sets a filename automatically.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "format",
+   "native_name": "format",
+   "default": "\"html_document\"",
+   "description": "output format for the report (either \"html_document\", \"pdf_document\", or \"word_document\"). Can be abbreviated. See Note.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "open",
+   "native_name": "open",
+   "default": "true",
+   "description": "logical to specify whether the report should be opened after it has been generated (the default is true). Checked but has no effect, since the report is not written.",
+   "availability": "accepted, no effect",
+   "note": "Accepted and checked. reporter() stops with a not-implemented error after its checks, because writing the report is not available yet, so no report is opened."
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "forest",
+   "native_name": "forest",
+   "default": "nothing",
+   "description": "either a logical which will suppress the drawing of the forest plot when set to false or a string with arguments to be added to the call to forest for generating the forest plot.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "funnel",
+   "native_name": "funnel",
+   "default": "nothing",
+   "description": "either a logical which will suppress the drawing of the funnel plot when set to false or a string with arguments to be added to the call to funnel for generating the funnel plot.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "footnotes",
+   "native_name": "footnotes",
+   "default": "false",
+   "description": "logical to specify whether additional explanatory footnotes should be added to the report (the default is false).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "verbose",
+   "native_name": "verbose",
+   "default": "true",
+   "description": "logical to specify whether information on the progress of the report generation should be provided (the default is true).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "kwargs...",
+   "default": "",
+   "description": "other arguments.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "Starting from the fitted model, the function writes a report of the analysis. Its parts are: a description of the model, the distribution of the observed effect sizes, the pooled estimate, the tests and statistics that bear on heterogeneity among the true effects, a check for outlying or influential studies, and tests of funnel plot asymmetry. Unless forest=false or funnel=false is given, a forest plot and a funnel plot are included as well."
+ ],
+ "value": {
+  "summary": "Nothing is returned: after the checks, an error is raised because writing the report is not available yet in Julia. In R, the function generates either a html, pdf, or docx file and returns (invisibly) the path to the generated document.",
+  "fields": []
+ },
+ "sections": [],
+ "note": [
+  "Since the report is created based on an R Markdown document that is generated by the function, the rmarkdown package and pandoc must be installed in R. Generating the document is not available yet in Julia.",
+  "To render the report into a pdf document (i.e., using format=\"pdf_document\") requires a LaTeX installation. If LaTeX is not already installed, you could try using the R package tinytex to install a lightweight LaTeX distribution based on TeX Live.",
+  "In R, once the report is generated, the function opens the output file (either a .html, .pdf, or .docx file) with an appropriate application (if open=TRUE). This will only work when an appropriate application for the file type is installed and associated with the extension.",
+  "If filename is unspecified, the default in R is to use report, followed by an underscore (i.e., _) and the name of the object passed to the function. Both the R Markdown file (with extension .rmd) and the actual report (with extension .html, .pdf, or .docx) are named accordingly. To generate the report, the model object is also saved to a file (with the same filename as above, but with extension .rdata). Also, files references.bib and apa.csl are copied to the same directory (these files are needed to generate the references in APA format).",
+  "Since the report is put together based on predefined text blocks, the writing is not very elegant. Also, using personal pronouns ('I' or 'we') does not make sense for such a report, so a lot of passive voice is used.",
+  "The generated report provides an illustration of how the results of the model can be reported, but is not a substitute for a careful examination of the results."
+ ],
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni"
+ ],
+ "examples": {
+  "file": "examples/rd/reporter.jl",
+  "note": "Translation of the examples section of the R help page.",
+  "not_run": [
+   "### generate report\n# Not available yet in Julia: reporter() checks its arguments and then stops, because writing and\n# rendering the report is not implemented.\n# R:  reporter(res)"
+  ],
+  "not_run_note": "Julia translation of R's not-run code. It is not run when this page is built."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

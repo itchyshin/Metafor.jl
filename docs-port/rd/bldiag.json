@@ -1,0 +1,65 @@
+{
+ "topic": "bldiag",
+ "title": "Construct Block Diagonal Matrix",
+ "r_functions": [
+  "bldiag"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "bldiag",
+    "r_name": "bldiag",
+    "signature": "bldiag(mats...; order=nothing, ordered::Bool=false)"
+   }
+  ]
+ },
+ "description": "Function for combining (a list of) matrices into a single block diagonal matrix.",
+ "usage": [
+  "bldiag(mats...; order=nothing, ordered::Bool=false)"
+ ],
+ "arguments": [
+  {
+   "r_name": "...",
+   "native_name": "mats...",
+   "default": null,
+   "description": "Individual matrices (also scalars, which become 1x1 matrices, and vectors, which become diagonal matrices) or a single list (Vector) of these.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "order",
+   "native_name": "order",
+   "default": "nothing",
+   "description": "Optional variable based on which a square block diagonal matrix should be ordered.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "",
+   "native_name": "ordered",
+   "default": "false",
+   "description": "Native argument: set to true when order is itself the result of order(...) (R detects this from the expression).",
+   "availability": "available",
+   "note": "Julia only."
+  }
+ ],
+ "details": [
+  "The off-diagonal blocks are zeros. It is typically used for merging the within-study variance-covariance matrices of the estimates into the V matrix for rma_mv. Berton Gunter posted the R function to R-help (2 Sep 2005), and Wolfgang Viechtbauer made some further adjustments."
+ ],
+ "value": {
+  "summary": "A (block diagonal) matrix, as a Matrix{Float64} (or an RArray marked as vcovmat when any argument is a vcovmat).",
+  "fields": []
+ },
+ "sections": [],
+ "note": null,
+ "references": [],
+ "see_also": [
+  "rma_mv",
+  "blsplit"
+ ],
+ "examples": {
+  "file": "examples/rd/bldiag.jl",
+  "note": "The R examples of this help page, translated line by line."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

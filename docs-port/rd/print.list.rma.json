@@ -1,0 +1,76 @@
+{
+ "topic": "print.list.rma",
+ "title": "Print Method for 'list.rma' Objects",
+ "r_functions": [
+  "print.list.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "show / print",
+    "r_name": "print.list.rma",
+    "signature": "Base.show(io::IO, ::MIME\"text/plain\", x::ListRma; digits=nothing)"
+   },
+   {
+    "native_name": "rtext",
+    "r_name": "print.list.rma (text only)",
+    "signature": "rtext(x; digits=nothing, showfit::Bool=false, signif_stars::Bool=true, signif_legend=nothing, num::Bool=false)"
+   }
+  ]
+ },
+ "description": "Prints list-type results (R class \"list.rma\"), for example those that predict(), leave1out() or blup() return (subtypes of ListRma in Julia).",
+ "usage": [
+  "display(x)",
+  "print(rtext(x; digits=nothing))"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "",
+   "description": "a ListRma result (R class \"list.rma\").",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "integer to specify the number of decimal places to which the printed results should be rounded (the default, nothing, is to take the value from the object).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "",
+   "default": "",
+   "description": "other arguments.",
+   "availability": "not available yet",
+   "note": "show() and rtext() take no further arguments for these results."
+  }
+ ],
+ "details": [],
+ "value": {
+  "summary": "See the documentation of the function that creates the result for details on what is printed. In R, a data frame with the results is also returned invisibly; in Julia, printing returns nothing and as_data_frame_list_rma(x) gives that data frame.",
+  "fields": []
+ },
+ "sections": [],
+ "note": [
+  "See methods.list.rma for some additional method functions for these results (e.g., subset_list_rma, head_list_rma, tail_list_rma, as_data_frame_list_rma, as_matrix_list_rma)."
+ ],
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "predict",
+  "leave1out",
+  "blup",
+  "as_data_frame_list_rma",
+  "subset_list_rma"
+ ],
+ "examples": {
+  "file": null,
+  "note": "The R help page has no examples."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

@@ -1,8 +1,10 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
-# Link check for docs-port/_build/html: internal links and fragments resolve, every export has a page,
+# SPDX-License-Identifier: GPL-2.0-only
+# Link check for the built site (docs-port/_build/html, or METAFOR_BUILD_DIR/html): internal links and fragments resolve, every export has a page,
 # every export page carries a status, GPL notice and credit on every page. Exit 1 on any failure.
 const ROOT = @__DIR__
-const HTML = joinpath(ROOT, "_build", "html")
+const WORK = get(ENV, "METAFOR_WORK", joinpath(homedir(), "metafor-work"))
+const BUILDDIR = get(ENV, "METAFOR_BUILD_DIR", joinpath(ROOT, "_build"))
+const HTML = joinpath(BUILDDIR, "html")
 files = String[]
 for (d, _, fs) in walkdir(HTML), f in fs
     endswith(f, ".html") && push!(files, joinpath(d, f))
@@ -36,26 +38,28 @@ for f in files
 end
 nexp = 0
 # the one status policy: these seven labels, weakest first (must equal STATUS_LABEL and KIND_RANK in gen.jl)
-const LABELS = ["NOT VERIFIED against R", "Group member, not itemised", "Group result only; this function itself NOT VERIFIED against R", "Recorded comparison, counts not reconciled", "Measured with gaps", "Recorded as matching R (details below)", "Measured"]
-rank(l) = findfirst(==(l), LABELS)
+const LABELS = ["Not verified", "Group member, not itemised", "Group result only; this function itself not verified", "Translation test against R", "Recorded comparison, counts not reconciled", "Partly matches R", "Matches R, tolerance not recorded", "Measured"]
+# a translation-test label carries its counts: "Translation test against R: N of M assertions passed"
+normlab(l) = replace(string(l), r"^Translation test against R: \d+ of \d+ assertions passed$" => "Translation test against R")
+rank(l) = findfirst(==(normlab(l)), LABELS)
 unesc(x) = replace(string(x), "&amp;" => "&", "&lt;" => "<", "&gt;" => ">", "&quot;" => "\"")
 pagelabel = Dict{String,String}()
 idx = read(joinpath(HTML, "reference", "index.html"), String)
 home = read(joinpath(HTML, "index.html"), String)
-occursin("GPL-2.0-or-later", home) && occursin("Wolfgang Viechtbauer", home) || push!(bad, "home lacks GPL notice or credit")
-for line in eachline(joinpath(ROOT, "_build", "exports.tsv"))
+occursin("GPL-2.0-only", home) && occursin("Wolfgang Viechtbauer", home) || push!(bad, "home lacks GPL notice or credit")
+for line in eachline(joinpath(BUILDDIR, "exports.tsv"))
     n, p = split(line, '\t')
     global nexp += 1
     isfile(joinpath(HTML, p)) || (push!(bad, "export $n has no page ($p)"); continue)
     occursin("href=\"$(basename(p))\"", idx) || push!(bad, "export $n is not linked from the reference index")
     pg = read(joinpath(HTML, p), String)
-    sm = match(r"<strong>Status: ([^<]*)</strong>", pg)
-    (sm !== nothing && unesc(sm.captures[1]) in LABELS) || push!(bad, "export $n page has no verification status from the policy list")
+    sm = match(r"<strong>Status: (?:<span class=\"badge [a-z]+\">)?([^<]*)(?:</span>)?</strong>", pg)
+    (sm !== nothing && normlab(unesc(sm.captures[1])) in LABELS) || push!(bad, "export $n page has no verification status from the policy list")
 end
 # ---- one label per function on every page
-for line in eachline(joinpath(ROOT, "_build", "exports.tsv"))
+for line in eachline(joinpath(BUILDDIR, "exports.tsv"))
     n, p = split(line, '\t')
-    sm = match(r"<strong>Status: ([^<]*)</strong>", read(joinpath(HTML, p), String))
+    sm = match(r"<strong>Status: (?:<span class=\"badge [a-z]+\">)?([^<]*)(?:</span>)?</strong>", read(joinpath(HTML, p), String))
     sm === nothing || (pagelabel[n] = unesc(sm.captures[1]))
 end
 for m in eachmatch(r"<tr><td><a href=\"([^\"]+\.html)\"><code>([^<]*)</code></a>.*?<span class=\"badge [a-z]+\">([^<]*)</span></td></tr>"s, idx)
@@ -72,18 +76,18 @@ let pl = read(joinpath(HTML, "plots.html"), String), nrow = 0
     end
     nrow > 0 || push!(bad, "plots: no labelled rows found")
 end
-for line in eachline(joinpath(ROOT, "_build", "exports.tsv"))
+for line in eachline(joinpath(BUILDDIR, "exports.tsv"))
     n, p = split(line, '\t'); pg = read(joinpath(HTML, p), String)
     jm = match(r"<th>Status</th><td>[^<]*</td><td>([^<]*)</td>", pg)
     jm !== nothing && haskey(pagelabel, n) && unesc(jm.captures[1]) != pagelabel[n] && push!(bad, "label differs for $n: Julia column of the Python-and-Julia block '$(unesc(jm.captures[1]))' vs the page '$(pagelabel[n])'")
-    occursin(r"Julia is (?:Measured against R|Recorded as matching|Group member)", pg) && !occursin("Julia is $(pagelabel[n]).", pg) && push!(bad, "$n: the Python-and-Julia detail line names a Julia label other than the page label")
+    occursin(r"Julia is (?:Measured|Matches R|Partly matches|Recorded comparison|Group member|Group result|Not verified|Translation test against R)", pg) && !occursin("Julia is $(pagelabel[n]).", pg) && push!(bad, "$n: the Python-and-Julia detail line names a Julia label other than the page label")
 end
-let v = read(joinpath(HTML, "verification.html"), String)
-    occursin("Julia is Measured against R (group result)", v) && push!(bad, "verification: old Julia label 'Measured against R (group result)' in the Python-and-Julia table")
+let v = read(joinpath(HTML, "three-way.html"), String)   # the Python-and-Julia table of evidence groups is on the three-way page
+    occursin("Julia is Measured against R (group result)", v) && push!(bad, "three-way: old Julia label 'Measured against R (group result)' in the Python-and-Julia table")
 end
 let cmp = read(joinpath(HTML, "compared-with-r.html"), String)
     for m in eachmatch(r"<div class=\"cmp-entry\"[^>]*data-native=\"([^\"]*)\">(.*?)</div>"s, cmp)
-        nn = unesc(m.captures[1]); st = match(r"<strong class=\"cmp-status\">([^<]*)</strong>", m.captures[2])
+        nn = unesc(m.captures[1]); st = match(r"<strong class=\"cmp-status[^\"]*\">([^<]*)</strong>", m.captures[2])
         (st === nothing || isempty(nn)) && continue
         cands = String[string(first(split(nn, r"[ (]")))]
         mm = match(r"also ([^)]*)\)", nn); mm === nothing || append!(cands, strip.(split(mm.captures[1], ",")))
@@ -95,23 +99,87 @@ let cmp = read(joinpath(HTML, "compared-with-r.html"), String)
 end
 # Verification: group status never stronger than the label of a name that is a plain member, and every row has a label
 let v = read(joinpath(HTML, "verification.html"), String)
-    for m in eachmatch(r"<tr id=\"([^\"]+)\"><td>(.*?)</td><td><span class=\"badge [a-z]+\">([^<]*)</span>"s, v)
-        unesc(m.captures[3]) in LABELS || push!(bad, "verification row $(m.captures[1]) has an unknown label")
+    for m in eachmatch(r"<tr id=\"([^\"]+)\"[^>]*><td>(.*?)</td><td><span class=\"badge [a-z]+\">([^<]*)</span>"s, v)
+        normlab(unesc(m.captures[3])) in LABELS || push!(bad, "verification row $(m.captures[1]) has an unknown label")
     end
-    # counts typed in prose must agree with the table
-    pm = match(r"Pairs: (\d+)\. Of these, (\d+) are marked DIFFER, (\d+) are NOT COMPARABLE .*? and (\d+) are marked SAME", v)
-    if pm === nothing; push!(bad, "verification: pair counts sentence missing")
+    # counts typed in prose must agree with the table (the Python-and-Julia pairs are on the three-way page)
+    v = read(joinpath(HTML, "three-way.html"), String)
+    pm = match(r"Pairs: (\d+)\. Of these, (\d+) are marked DIFFER, (\d+) are NOT COMPARABLE .*? and (\d+) are marked SAME\. Another (\d+) rows are marked TYPE PAIRING", v)
+    if pm === nothing; push!(bad, "three-way: pair counts sentence missing")
     else
         np = parse.(Int, pm.captures)
-        np[1] == np[2] + np[3] + np[4] || push!(bad, "verification: pair counts do not add up $np")
-        for (k, fl) in ((2, "DIFFER"), (3, "NOT COMPARABLE"), (4, "SAME"))
+        np[1] == np[2] + np[3] + np[4] + np[5] || push!(bad, "verification: pair counts do not add up $np")
+        for (k, fl) in ((2, "DIFFER"), (3, "NOT COMPARABLE"), (4, "SAME"), (5, "TYPE PAIRING"))
             count("<strong>$fl</strong><br>", v) == np[k] || push!(bad, "verification: $fl count $(np[k]) differs from the table ($(count("<strong>$fl</strong><br>", v)))")
         end
     end
     # a group that says counts are not reconciled must not carry a stronger label
-    for m in eachmatch(r"<tr id=\"([^\"]+)\">(.*?)</tr>"s, v)
+    for m in eachmatch(r"<tr id=\"([^\"]+)\"[^>]*>(.*?)</tr>"s, v)
         occursin("Counts not reconciled:", m.captures[2]) && !occursin(">Recorded comparison, counts not reconciled<", m.captures[2]) && push!(bad, "verification row $(m.captures[1]) says counts are not reconciled but has another label")
     end
+end
+# ---- the one status rule, recomputed for every Verification row from the figures written on the row (gen.jl rule_attrs)
+let v = read(joinpath(HTML, "verification.html"), String), nrule = 0, rowtol = Dict{String,String}(), rowctol = Dict{String,String}()
+    strip_(x) = strip(replace(unesc(replace(x, r"<[^>]+>" => " ")), r"\s+" => " "))
+    for m in eachmatch(r"<tr id=\"([^\"]+)\" data-conflict=\"(\d)\" data-gaps=\"(\d)\" data-failed=\"(\d)\" data-limit=\"(\d)\" data-cases=\"(\d*)\" data-matched=\"(\d*)\" data-tol=\"([^\"]*)\" data-casetol=\"([^\"]*)\" data-tr=\"([^\"]*)\">(.*?)</tr>"s, v)
+        nrule += 1
+        id = m.captures[1]; conflict, gaps, failed, limit = m.captures[2] == "1", m.captures[3] == "1", m.captures[4] == "1", m.captures[5] == "1"
+        cases = tryparse(Int, m.captures[6]); matched = tryparse(Int, m.captures[7]); tol = unesc(m.captures[8]); casetol = unesc(m.captures[9]); trc = m.captures[10]; row = m.captures[11]
+        lab = match(r"<span class=\"badge [a-z]+\">([^<]*)</span>", row)
+        nocount = cases === nothing || matched === nothing
+        want = conflict ? LABELS[5] : (gaps || failed || limit || (!nocount && matched < cases)) ? LABELS[6] : (nocount || isempty(tol)) ? LABELS[7] : LABELS[8]
+        # translation-test groups: their own rule, N of M assertions passed (a run that did not finish: Not verified)
+        if !isempty(trc)
+            tp, tt = parse.(Int, split(trc, "|"))
+            want = tt == 0 ? LABELS[1] : "Translation test against R: $tp of $tt assertions passed"
+            sum(parse.(Int, [x.captures[1] for x in eachmatch(r"(\d+) pass", strip_(row))]); init = 0) == tp || tt == 0 || push!(bad, "verification row $id: translation-test count $tp is not the sum of the passes in the row")
+        end
+        (lab !== nothing && unesc(lab.captures[1]) == want) || push!(bad, "verification row $id: label '$(lab === nothing ? "" : unesc(lab.captures[1]))' but the rule gives '$want'")
+        # the rule inputs must be what the row shows
+        rc = match(r"<td class=\"rcases\">(.*?)</td>"s, row); rs = match(r"<td class=\"result\">(.*?)</td>"s, row)
+        gc = match(r"<td class=\"gapcell\">(.*?)</td>"s, row); tc = match(r"<td class=\"tolcell\">(.*?)</td>"s, row)
+        (rc === nothing || rs === nothing || gc === nothing || tc === nothing) && (push!(bad, "verification row $id: a rule column is missing"); continue)
+        rec = strip_(rc.captures[1]) * " " * strip_(rs.captures[1]) * " " * strip_(gc.captures[1])
+        conflict == occursin("Counts not reconciled:", rs.captures[1]) || push!(bad, "verification row $id: conflict flag does not match the row text")
+        gaps == !(lowercase(strip_(gc.captures[1])) in ("none recorded", "none")) || push!(bad, "verification row $id: gaps flag does not match the gap column")
+        for x in (cases, matched); x === nothing || occursin(string(x), rec) || push!(bad, "verification row $id: count $x is not in the row"); end
+        failed == occursin(r"\b[1-9]\d* (?:fail|broken)", strip_(rs.captures[1])) || push!(bad, "verification row $id: failed-test flag does not match the Result column")
+        toks = isempty(tol) ? String[] : split(tol, "|"); ctoks = isempty(casetol) ? String[] : split(casetol, "|")
+        strip_(tc.captures[1]) == (isempty(toks) ? "not recorded" : join(toks, "; ")) * (isempty(ctoks) ? "" : " (for the cases named in the gap column only: " * join(ctoks, "; ") * ")") || push!(bad, "verification row $id: Tolerance column differs from the recorded tolerance")
+        # a group tolerance must be written in the R test cases or Result column; a per-case one in the gap column
+        for t in toks; occursin(t, strip_(rc.captures[1]) * " " * strip_(rs.captures[1])) || push!(bad, "verification row $id: group tolerance '$t' is not in the R test cases or Result column"); end
+        for t in ctoks; occursin(t, strip_(gc.captures[1])) || push!(bad, "verification row $id: per-case tolerance '$t' is not in the gap column"); end
+        rowtol[id] = join(toks, "; "); rowctol[id] = join(ctoks, "; ")
+    end
+    nrule == count("<tr id=\"", split(v, "<h2 id=\"python-and-julia-compared\">")[1]) - 0 || push!(bad, "verification: $nrule rows carry the rule figures, but the group table has more rows")
+    nrule > 0 || push!(bad, "verification: no row carries the rule figures")
+    # the tolerance paragraph lists exactly the tolerances shown in the rows
+    tl = match(r"<span id=\"tol-list\">(.*?)</span>"s, v)
+    if tl === nothing; push!(bad, "verification: tolerance list missing")
+    else
+        got = Dict(m.captures[1] => unesc(m.captures[2]) for m in eachmatch(r"<a href=\"#([^\"]+)\"><strong>[^<]*</strong></a> \(([^)]*)\)", tl.captures[1]))
+        got == Dict(k => x for (k, x) in rowtol if !isempty(x)) || push!(bad, "verification: tolerance paragraph $got differs from the rows")
+    end
+    cl = match(r"<span id=\"casetol-list\">(.*?)</span>"s, v)
+    if cl === nothing; push!(bad, "verification: per-case tolerance list missing")
+    else
+        got = Dict(m.captures[1] => unesc(m.captures[2]) for m in eachmatch(r"<a href=\"#([^\"]+)\"><strong>[^<]*</strong></a> \(([^)]*)\)", cl.captures[1]))
+        got == Dict(k => x for (k, x) in rowctol if !isempty(x)) || push!(bad, "verification: per-case tolerance paragraph $got differs from the rows")
+    end
+    # the rule is shown, word for word, on the two pages that use it
+    rules = String[]
+    for f in ("verification.html", "compared-with-r.html")
+        pg = read(joinpath(HTML, f), String)
+        r1 = match(r"<ol class=\"status-rule\">(.*?)</ol>.*?<ul class=\"status-rule-names\">(.*?)</ul>"s, pg)
+        r1 === nothing ? push!(bad, "$f: the status rule is not shown") : push!(rules, strip_(r1.captures[1] * " " * r1.captures[2]))
+    end
+    length(unique(rules)) <= 1 || push!(bad, "the status rule text differs between Verification, Reference and Compared with R")
+end
+# fitstats and its siblings tell one story, including the R 5.3-4 cross-check
+for n in ("fitstats", "logLik", "deviance", "AIC", "BIC", "nobs", "df_residual", "fitted")
+    p = [split(l, '\t')[2] for l in eachline(joinpath(BUILDDIR, "exports.tsv")) if split(l, '\t')[1] == n]
+    isempty(p) && continue
+    occursin("R 5.3-4 cross-check, simulated data", read(joinpath(HTML, p[1]), String)) || push!(bad, "$n page lacks the shared fit-statistics story")
 end
 # the Home page counts add up
 let h = read(joinpath(HTML, "index.html"), String)
@@ -121,11 +189,11 @@ let h = read(joinpath(HTML, "index.html"), String)
         c = parse.(Int, m.captures)
         (c[1] == c[2] + c[3] && c[1] == nexp && c[3] == c[4] && c[4] == c[5] + c[6]) || push!(bad, "home: counts do not add up $c (exports $nexp)")
     end
-    ks = [parse(Int, x.captures[1]) for x in eachmatch(r"<strong>(\d+)</strong> (?:Measured|Measured with gaps|Recorded as matching R \(details below\)|Recorded comparison, counts not reconciled|Group result only[^;<]*; this function itself NOT VERIFIED against R|Group member, not itemised|NOT VERIFIED against R)", h)]
-    (length(ks) == 7 && sum(ks) == nexp) || push!(bad, "home: label counts $ks do not add up to $nexp")
+    ks = [parse(Int, x.captures[1]) for x in eachmatch(r"<strong>(\d+)</strong> (?:Measured|Partly matches R|Matches R, tolerance not recorded|Translation test against R|Recorded comparison, counts not reconciled|Group result only; this function itself not verified|Group member, not itemised|Not verified)", h)]
+    (length(ks) == 8 && sum(ks) == nexp) || push!(bad, "home: label counts $ks do not add up to $nexp")
 end
 # every "N of M" in the prose of Limitations must use numbers that occur on the Verification page
-let v = replace(read(joinpath(HTML, "verification.html"), String), r"<[^>]+>" => " "), l = replace(read(joinpath(HTML, "limitations.html"), String), r"<[^>]+>" => " ")
+let v = replace(read(joinpath(HTML, "verification.html"), String) * read(joinpath(HTML, "three-way.html"), String), r"<[^>]+>" => " "), l = replace(read(joinpath(HTML, "limitations.html"), String), r"<[^>]+>" => " ")
     nums = Set(m.match for m in eachmatch(r"\b\d+\b", v))
     for m in eachmatch(r"\b(\d+) of (\d+)\b", l)
         (m.captures[1] in nums && m.captures[2] in nums) || push!(bad, "limitations: '$(m.match)' uses numbers not on the Verification page")
@@ -135,11 +203,19 @@ end
 for f in files
     txt = replace(read(f, String), r"<[^>]+>" => " ")
     startswith(relpath(f, HTML), "news/") && continue
-    for pat in ("were not loosened", "not loosened by default", "Plots look similar", "plots look like R", "agree to about", "agree to the last digits")
+    for pat in ("were not loosened", "not loosened by default", "Plots look similar", "plots look like R", "agree to about", "agree to the last digits", "gates met", "status is copied", "statuses are copied", "Status words are copied")
         occursin(pat, txt) && !occursin("so nothing here says the plots look like R", txt) && push!(bad, "$(relpath(f, HTML)): unsupported wording: $pat")
     end
 end
-navwant = ["Home", "Getting started", "Examples", "Reference", "Verification", "Plots", "Limitations", "Base functions", "Compared with R", "News"]
+# leftover placeholder text from the wording filters
+for f in files
+    txt = replace(read(f, String), r"<[^>]+>" => " ")
+    for pat in ("the package source, the package source", "project notess", "group of 1 names", "cumul and the  influence")
+        occursin(pat, txt) && push!(bad, "$(relpath(f, HTML)): placeholder text: $pat")
+    end
+    occursin("A tolerance such as <code>1e-10</code> is the largest", read(f, String)) && push!(bad, "$(relpath(f, HTML)): reads a bare 1e-10 as a tolerance")
+end
+navwant = ["Getting started", "Reference", "Analysis examples", "Plots", "Function map", "Tips", "Tips and notes", "Recipes", "Datasets", "Help", "FAQ", "Features", "Compared with R", "How closely we match R", "R, Python and Julia compared", "Verification", "Limitations", "News", "Updates", "Credits and links"]   # agreed list, content-shared/PAGE-PATHS.md (Home is the logo link)
 nbadnav = 0
 for f in files
     m = match(r"<nav class=\"nav\"[^>]*>(.*?)</nav>"s, read(f, String))
@@ -149,16 +225,326 @@ end
 pk = read(joinpath(ROOT, "shared", "pkgdown-0031b3e.json"), String)
 for t in [m.captures[1] for m in eachmatch(r"\"title\": \"([^\"]+)\"", pk)]
     id = replace(lowercase(t), r"[^a-z0-9]+" => "-")
+    t in ("Package Introduction", "Miscellaneous Documentation") && continue   # no exported Julia name falls in these two, so the index hides them
     occursin("id=\"$id\"", idx) || push!(bad, "reference index lacks section $t")
 end
 occursin("id=\"julia-side-types-and-helpers\"", idx) || push!(bad, "reference index lacks the final section")
-for line in eachline(joinpath(ROOT, "_build", "exports.tsv"))
-    n, p = split(line, '\t')
-    occursin("Compared with Python", read(joinpath(HTML, p), String)) || push!(bad, "export $n page lacks the Python comparison block")
+# one site per version (Julia and R): every function page ends with the "Same function elsewhere" box (R's own page, a link to the
+# Python version) and has no "Compared with Python" section; the full three-way view is three-way.html only
+nbox = 0
+for line in eachline(joinpath(BUILDDIR, "exports.tsv"))
+    n, p = split(line, '\t'); pg = read(joinpath(HTML, p), String)
+    occursin("<div class=\"same-elsewhere\">", pg) ? (global nbox += 1) : push!(bad, "export $n page lacks the 'Same function elsewhere' box")
+    occursin(r"<h2[^>]*>Compared with Python</h2>", pg) && push!(bad, "export $n page still has a 'Compared with Python' section")
 end
 for f in files
+    rel = relpath(f, HTML)
+    startswith(rel, "reference/topic-") || continue
+    occursin("<div class=\"same-elsewhere\">", read(f, String)) ? (global nbox += 1) : push!(bad, "$rel: R help-topic page lacks the 'Same function elsewhere' box")
+end
+println("function and topic pages with the 'Same function elsewhere' box: ", nbox)
+for f in files
     s = read(f, String)
-    (occursin("GPL-2.0-or-later", s) && occursin("Wolfgang Viechtbauer", s)) || push!(bad, "$(relpath(f, HTML)): footer lacks GPL or credit")
+    (occursin("GPL-2.0-only", s) && occursin("Wolfgang Viechtbauer", s)) || push!(bad, "$(relpath(f, HTML)): footer lacks GPL or credit")
+end
+# ---- one label per function across the Verification rows and the function pages; Compared with R shows one label per entry
+let v = read(joinpath(HTML, "verification.html"), String), cmp = read(joinpath(HTML, "compared-with-r.html"), String)
+    rowlab = Dict{String,String}(); rowweak = Dict{String,Dict{String,String}}()
+    for m in eachmatch(r"<tr id=\"([^\"]+)\" data-conflict[^>]*>(.*?)</tr>"s, v)
+        b = match(r"<span class=\"badge [a-z]+\">([^<]*)</span>", m.captures[2]); b === nothing && continue
+        rowlab[m.captures[1]] = unesc(b.captures[1])
+        rowweak[m.captures[1]] = Dict(unesc(x.captures[1]) => unesc(x.captures[2]) for x in eachmatch(r"<code>([^<]*)</code></a> \(((?:[^()]|\([^()]*\))*)\)", m.captures[2]))
+        # every Partly matches R label states how many cases matched
+        unesc(b.captures[1]) == "Partly matches R" && !occursin(r"class=\"small matched-note\">\((?:\d+ of \d+ matched|no matched count against a case count is recorded)\)", m.captures[2]) && push!(bad, "verification row $(m.captures[1]): Partly matches R without 'N of M matched'")
+        for (n, l) in rowweak[m.captures[1]]; haskey(pagelabel, n) && pagelabel[n] != l && push!(bad, "label differs for $n: Verification row $(m.captures[1]) lists '$l', its page '$(pagelabel[n])'"); end
+    end
+    for line in eachline(joinpath(BUILDDIR, "exports.tsv"))
+        n, p = split(line, '\t'); pg = read(joinpath(HTML, p), String)
+        g = match(r"<a href=\"\.\./verification\.html#([^\"]+)\">this group on the Verification page</a>", pg)
+        (g === nothing || !haskey(pagelabel, n) || !haskey(rowlab, g.captures[1])) && continue
+        want = get(rowweak[g.captures[1]], n, rowlab[g.captures[1]])
+        pagelabel[n] == want || push!(bad, "label differs for $n: its page '$(pagelabel[n])' vs its Verification row '$want'")
+        pagelabel[n] == "Partly matches R" && !occursin(r"<strong>Status: <span class=\"badge [a-z]+\">Partly matches R</span></strong> \((?:\d+ of \d+ matched|no matched count[^);]*) for the group[;)]", pg) && push!(bad, "$n: Partly matches R without 'N of M matched'")
+    end
+    for m in eachmatch(r"<td class=\"cmp-record\">([^<]*)</td>", cmp)
+        occursin(r"^(?:not verified|measured|recorded as matching)"i, unesc(m.captures[1])) && push!(bad, "compared-with-r.html: a record still opens with its own status words: $(first(unesc(m.captures[1]), 60))")
+    end
+    length(collect(eachmatch(r"class=\"cmp-status[ \"]", cmp))) == count("class=\"cmp-record\"", cmp) || push!(bad, "compared-with-r.html: an entry lacks its status or its record")
+end
+# retired label names and the old two-label disclaimer must not come back (the news pages quote history and are skipped)
+for f in files
+    startswith(relpath(f, HTML), "news") && continue
+    txt = replace(read(f, String), r"<[^>]+>" => " ")
+    for pat in ("Measured with gaps", "Recorded as matching R", "It is weaker than the record's own wording", "status above can be weaker")
+        occursin(pat, txt) && push!(bad, "$(relpath(f, HTML)): retired label wording: $pat")
+    end
+end
+# the copyright line is in every footer
+const COPYRIGHT = "Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Julia version). GPL-2.0-only."
+for f in files
+    m = match(r"<footer class=\"site-footer\">(.*?)</footer>"s, read(f, String))
+    (m !== nothing && occursin(COPYRIGHT, m.captures[1])) || push!(bad, "$(relpath(f, HTML)): footer lacks the copyright line")
+end
+occursin(COPYRIGHT, replace(read(joinpath(HTML, "index.html"), String), r"<footer.*"s => "")) || push!(bad, "home: credit block lacks the copyright line")
+# ---- R help topics, compared with the pinned Rd files themselves (not with the translated rd/*.json):
+# the h2 sections of every page that shows a topic are R's, in R's order, plus at most one "Notes for Julia users" box
+# at the end; the Details subsections are R's \subsection titles; every R \item is in the Arguments table; every
+# argument of the live Julia signature is in it, with its live default; \dontrun code is kept; missing calls are named.
+using JSON
+include(joinpath(ROOT, "rdparse.jl")); using .RdParse
+const RMAN = get(ENV, "METAFOR_RMAN", joinpath(dirname(get(ENV, "METAFOR_RNEWS", joinpath(WORK, "pinned-metafor-0031b3e", "metafor-0031b3ea9d76a38fde69961af957a3fe16f40c1a", "NEWS.md"))), "man"))
+const LIVEARGS = JSON.parsefile(joinpath(BUILDDIR, "live-args.json"))
+txt_(x) = strip(replace(unesc(replace(string(x), r"<[^>]+>" => "")), r"\s+" => " "))
+normq(x) = replace(x, r"[‘’]" => "'", r"[“”]" => "\"", "`" => "")
+const CELL_WORDS = ("(no Julia argument)", "(Julia only)", "(not applicable)", "(required)", "(any number)", "(not set)")
+const ALIASES = Set(readlines(joinpath(BUILDDIR, "type-aliases.txt")))
+const EXPORTED = Set(split(l, '\t')[1] for l in eachline(joinpath(BUILDDIR, "exports.tsv")))
+# the text of one h2 section of a page (up to the next h2)
+h2sec(pg, h) = (m = match(Regex("<h2[^>]*>" * h * "</h2>(.*?)(?=<h2|<section class=\"julia-notes\"|\\z)", "s"), pg); m === nothing ? nothing : m.captures[1])
+# the Julia signature block at the top of a function page
+lead_sig(pg) = (m = match(r"<article class=\"docstring docstring-lead\">(.*?)</article>"s, pg); m === nothing ? "" : m.captures[1])
+nwords(x) = length(collect(eachmatch(r"[A-Za-z0-9]+", x)))
+outside_pre(x) = replace(x, r"<pre\b.*?</pre>"s => " ")
+rdparas(b) = [p for p in split(rd_text(b), r"\n\s*\n") if !isempty(strip(p))]
+function check_topic_page!(bad, label, t, pg; fn = nothing, path = "")
+    # R's example and its call counts are on the R check page of the reference page (r-check/<path>)
+    evf = isempty(path) ? "" : joinpath(HTML, "r-check", path)
+    pgx = pg * (isfile(evf) ? read(evf, String) : "")
+    f = joinpath(RMAN, t * ".Rd")
+    isfile(f) || (push!(bad, "$label: pinned Rd file missing for topic $t"); return 0)
+    rd = rd_read(f); top = rd_top(rd)
+    want = rd_sections_expected(rd)
+    heads = [txt_(m.captures[1]) for m in eachmatch(r"<h2[^>]*>(.*?)</h2>"s, pg)]
+    nn = count(==("Notes for Julia users"), heads)
+    nn <= 1 || push!(bad, "$label: more than one Notes for Julia users box")
+    nn == 1 && heads[end] != "Notes for Julia users" && push!(bad, "$label: the Notes for Julia users box is not after R's sections")
+    got = filter(!=("Notes for Julia users"), heads)
+    got == want || push!(bad, "$label (topic $t): sections $(got) differ from R's help page $(want)")
+    # Details: R's \subsection titles, at R's levels, in R's order
+    det = [b for (tg, _, b) in top if tg == "details"]
+    if !isempty(det)
+        m = match(r"<h2 id=\"details\">Details</h2>(.*?)(?=<h2|\z)"s, pg)
+        if m === nothing
+            push!(bad, "$label: Details section not found")
+        else
+            gs = [(m2.captures[1] == "3" ? 1 : 2, normq(txt_(m2.captures[2]))) for m2 in eachmatch(r"<h([34])>(.*?)</h\1>"s, m.captures[1])]
+            ws = [(l, normq(x)) for (l, x) in rd_subsections(det[1])]
+            gs == ws || push!(bad, "$label (topic $t): Details subsections differ from R's: page $(setdiff(gs, ws)) / R $(setdiff(ws, gs))")
+        end
+    end
+    # Arguments: one row per R \item, and the cell wordings are the fixed ones
+    args = [b for (tg, _, b) in top if tg == "arguments"]
+    tb = match(r"<table class=\"ref args\" id=\"arguments-table\">(.*?)</table>"s, pg)
+    if !isempty(args)
+        if tb === nothing
+            push!(bad, "$label: no Arguments table")
+        else
+            rcells = Set(unesc(c.captures[1]) for cell in eachmatch(r"<td class=\"rname\">(.*?)</td>"s, tb.captures[1]) for c in eachmatch(r"<code>([^<]*)</code>", cell.captures[1]))
+            for it in rd_items(args[1]); it in rcells || push!(bad, "$label: R argument '$it' of $t.Rd is not in the Arguments table"); end
+        end
+    end
+    # Author: R's own author text is kept, with the Julia version's line added after it
+    au = [b for (tg, _, b) in top if tg == "author"]
+    if !isempty(au)
+        asec = h2sec(pg, "Author")
+        if asec === nothing
+            push!(bad, "$label: no Author section")
+        else
+            for m in eachmatch(r"\\(?:email|url)\{([^{}]*)\}", au[1])
+                occursin(m.captures[1], unesc(asec)) || push!(bad, "$label: R's Author text ($(m.captures[1])) is not on the page")
+            end
+            occursin("Julia version (metafor for Julia)", asec) || push!(bad, "$label: the Author section lacks the Julia version's author line")
+        end
+    end
+    # Value: every \item of R's Value section, in R's order (with repeats), is a row of the Value table
+    vb = [b for (tg, _, b) in top if tg == "value"]
+    if !isempty(vb)
+        vsec = h2sec(pg, "Value")
+        ritems = [join(g, ", ") for g in rd_item_groups(vb[1])]
+        if vsec !== nothing && !isempty(ritems)
+            vt = match(r"<table class=\"ref\"><thead><tr><th>Julia field</th>(.*?)</table>"s, vsec)
+            if vt === nothing
+                push!(bad, "$label: R's Value section has $(length(ritems)) items, the page has no Value table")
+            else
+                rn = String[]
+                for row in eachmatch(r"<tr[^>]*><td>.*?</td><td>(.*?)</td><td>"s, vt.captures[1])
+                    c = [unesc(x.captures[1]) for x in eachmatch(r"<code>([^<]*)</code>", row.captures[1])]
+                    push!(rn, isempty(c) ? "" : c[1])
+                end
+                rr = filter(!isempty, rn)
+                rr == ritems || push!(bad, "$label (topic $t): Value items differ from R's: page-only $(setdiff(rr, ritems)), R-only $(setdiff(ritems, rr)), or a different order or number of repeats ($(length(rr)) vs $(length(ritems)))")
+            end
+        end
+    end
+    # Usage: no private keyword; R's own usage is shown for comparison
+    us = h2sec(pg, "Usage"); us === nothing || (us *= lead_sig(pg))   # the Julia signature heads the page
+    if us !== nothing
+        occursin(r"[(,;]\s*_[A-Za-z]\w*\s*=", unesc(us)) && push!(bad, "$label: a private keyword (leading underscore) is shown in the Usage lines")
+        occursin(r"\b_[A-Z][A-Z0-9_]+\b", unesc(us)) && push!(bad, "$label: a private constant is shown in the Usage lines")
+        occursin("id=\"julia-methods\"", us) && !occursin("id=\"r-usage\"", us) && push!(bad, "$label: R's own usage is not shown beside the Julia usage")
+    end
+    if tb !== nothing
+        rdcodes = Set(m.captures[1] for m in eachmatch(r"\\code\{([A-Za-z][A-Za-z0-9._]*)\s*(?:=[^{}]*)?\}", rd))
+        nsplat = 0
+        for row in eachmatch(r"<tr><td class=\"argname\">(.*?)</td><td class=\"rname\">(.*?)</td><td class=\"default\">(.*?)</td><td>(.*?)</td></tr>"s, tb.captures[1])
+            an = [unesc(c.captures[1]) for c in eachmatch(r"<code>([^<]*)</code>", row.captures[1])]
+            any(x -> startswith(x, "_"), an) && push!(bad, "$label: internal argument $(an) in the Arguments table")
+            occursin(r"[Pp]assed on to <code>_|<code>_[A-Za-z]", row.captures[4]) && push!(bad, "$label: an Arguments cell names an internal function ($(first(txt_(row.captures[4]), 80)))")
+            txt_(row.captures[4]) in ("Julia-only argument.", "") && push!(bad, "$label: argument $(an) has no description")
+            if any(x -> endswith(x, "..."), an)
+                nsplat += 1
+                # the Julia part of the cell, one clause per method when the methods differ
+                d4 = txt_(row.captures[4]); jp = occursin("In Julia:", d4) ? split(d4, "In Julia:"; limit = 2)[2] : d4
+                for cl in split(jp, r"(?<=\.) (?=For )")
+                    (occursin(r"[Nn]o further|not accepted|raises an error", cl) && occursin(r"accepted (?:by|and)|not used|disregarded", cl)) && push!(bad, "$label: the splat row contradicts itself: $(first(cl, 120))")
+                end
+            end
+            if txt_(row.captures[2]) == "(Julia only)"
+                for x in an; (x in rdcodes || replace(x, "_" => ".") in rdcodes) && push!(bad, "$label: '$x' is labelled Julia only, but $t.Rd documents it"); end
+            end
+            occursin("(no Julia argument)", txt_(row.captures[1])) && occursin(r"In Julia(?::| this is) (?:[Tt]his is )?a keyword argument|[Pp]assed as a keyword argument", txt_(row.captures[4])) && push!(bad, "$label: a row says there is no Julia argument and that it is a Julia keyword")
+            for (k, c) in enumerate(row.captures[1:3])
+                occursin("<code>", c) || txt_(c) in CELL_WORDS || push!(bad, "$label: argument cell '$(txt_(c))' uses a wording outside $(CELL_WORDS)")
+            end
+            occursin(r"^(?:none|\(none\)|None|)$", txt_(row.captures[3])) && push!(bad, "$label: empty or 'none' default cell")
+        end
+        nsplat <= 1 || push!(bad, "$label: $nsplat rows for the keyword splat (one is the rule)")
+        for m in eachmatch(r"\bthe (\w+) argument is not available yet"i, txt_(pg))
+            occursin(Regex("<td class=\"argname\"><code>" * m.captures[1] * "</code></td><td class=\"rname\">[^<]*(?:<code>[^<]*</code>)?[^<]*</td><td class=\"default\">.*?</td><td>(?!<strong>Not available)"), tb.captures[1]) && push!(bad, "$label: the text says the $(m.captures[1]) argument is not available, the Arguments table lists it as available")
+        end
+        count(r"<tr><td class=\"argname\">", tb.captures[1]) == length(collect(eachmatch(r"<tr><td class=\"argname\">(.*?)</td><td class=\"rname\">(.*?)</td><td class=\"default\">(.*?)</td><td>(.*?)</td></tr>"s, tb.captures[1]))) || push!(bad, "$label: an Arguments row lacks a column")
+    end
+    # R's prose is all there: as many paragraphs as R's Description, Note and \section blocks; R's See also text in full
+    for (tg, ti, b) in top
+        h = tg == "section" ? rd_text(ti) : tg == "note" ? "Note" : tg == "description" ? "Description" : nothing
+        h === nothing && continue
+        sx = h2sec(pg, replace(h, r"[\\^$.|?*+()\[\]{}]" => s"\\\0")); sx === nothing && continue
+        np = nwords(txt_(sx)); nr = nwords(rd_text(b))
+        np >= 0.6 * nr || push!(bad, "$label (topic $t): '$h' has $np words on the page, $nr in $t.Rd (text is missing)")
+    end
+    sa = [b for (tg, _, b) in top if tg == "seealso"]
+    if !isempty(sa)
+        sx = h2sec(pg, "See also")
+        (sx !== nothing && nwords(txt_(sx)) >= 0.7 * nwords(rd_text(sa[1]))) || push!(bad, "$label (topic $t): See also is shorter than R's ($(sx === nothing ? 0 : nwords(txt_(sx))) vs $(nwords(rd_text(sa[1]))) words)")
+    end
+    # Rd \preformatted blocks (tables, code layouts) keep their layout: shown in <pre>
+    det_ = [b for (tg, _, b) in top if tg == "details"]
+    if !isempty(det_)
+        npre = length(collect(eachmatch(r"\\preformatted\s*\{", det_[1])))
+        dx = h2sec(pg, "Details")
+        (npre == 0 || (dx !== nothing && count("<pre class=\"preformatted", dx) >= npre)) || push!(bad, "$label (topic $t): $npre \\preformatted block(s) in R's Details, not all shown in <pre>")
+    end
+    # Usage shows only methods a reader can call: no unexported package types
+    us = h2sec(pg, "Usage"); us === nothing || (us *= lead_sig(pg))   # the Julia signature heads the page
+    if us !== nothing
+        for m in eachmatch(r"::([A-Z][A-Za-z0-9_]*)", unesc(us))
+            n = m.captures[1]
+            (n in EXPORTED || n in ALIASES || isdefined(Base, Symbol(n)) || isdefined(Core, Symbol(n))) || push!(bad, "$label: Usage names the internal type $n")
+        end
+        occursin("::Missing)", unesc(us)) && push!(bad, "$label: Usage shows the pass-through method for missing")
+    end
+    # Examples: \dontrun code is kept, translated, and marked; every R call that the translation lacks is named
+    full, blocks = rd_examples_code(rd)
+    if !isempty(blocks)
+        nr = match(r"<pre class=\"code not-run\" id=\"julia-example-not-run\">(.*?)</pre>"s, pg)
+        (nr !== nothing && !isempty(strip(nr.captures[1])) && occursin("Not run by default (as in R)", pg)) || push!(bad, "$label: R's \\dontrun code ($(length(blocks)) block(s)) is not shown translated and marked 'not run by default (as in R)'")
+        nr === nothing || count("## Not run:", unesc(nr.captures[1])) == length(blocks) || push!(bad, "$label: $(length(blocks)) \\dontrun block(s) in R, a different number in the not-run block")
+    end
+    jx = match(r"<pre class=\"code\" id=\"julia-example\">(.*?)</pre>"s, pg)
+    if jx !== nothing
+        code = unesc(jx.captures[1])
+        for tok in (r"@rec\b", r"@step\b", r"rd_data\(", r"_harness", r"rd_load\(", r"RdRec", r"\"L\d+\"", r"\([\w./]+\.jl\)")
+            occursin(tok, code) && push!(bad, "$label: the shown example still shows the recording harness ($tok)")
+        end
+        occursin("was run when this page was built", pg) || push!(bad, "$label: the page does not say the shown example was run at build time")
+        nr = match(r"<pre class=\"code not-run\" id=\"julia-example-not-run\">(.*?)</pre>"s, pg)
+        code *= nr === nothing ? "" : "\n" * unesc(nr.captures[1])
+        u = [b for (tg, _, b) in top if tg == "usage"]; u = isempty(u) ? "" : u[1]
+        gs = filter(g -> occursin(r"^[A-Za-z][A-Za-z0-9._]*$", g), unique(vcat([m[1] for m in eachmatch(r"\\method\{([^{}]+)\}\{[^{}]+\}", u)], [m[1] for m in eachmatch(r"(?m)^\s*([A-Za-z][A-Za-z0-9._]*)\s*\(", u)])))
+        nocom(c) = join([replace(l, r"#.*$" => "") for l in split(c, '\n')], "\n")
+        spans = Dict(unesc(m.captures[1]) => (parse(Int, m.captures[2]), parse(Int, m.captures[3]), unesc(m.captures[4])) for m in eachmatch(r"<span class=\"call-count\" data-fn=\"([^\"]*)\" data-r=\"(\d+)\" data-jl=\"(\d+)\" data-names=\"([^\"]*)\">", pgx))
+        gap = match(r"<p class=\"notice example-gap\">(.*?)</p>"s, pgx)
+        for g in gs
+            r = length(collect(eachmatch(Regex("(?<![A-Za-z0-9_.\$])\\Q" * g * "\\E\\s*\\("), nocom(full))))
+            r == 0 && continue
+            haskey(spans, g) || (push!(bad, "$label: R's example calls $g() $r time(s), but the page gives no call count for it"); continue)
+            sr, sj, names = spans[g]
+            sr == r || push!(bad, "$label: call count of $g() in R's example is $r (from $t.Rd), the page says $sr")
+            j = length(collect(eachmatch(Regex("(?<![A-Za-z0-9_.\$])(?:Metafor\\.(?:[A-Za-z0-9_]+\\.)*)?(?:" * names * ")\\s*\\("), nocom(code))))
+            sj == j || push!(bad, "$label: call count of $g() in the shown Julia code is $j, the page says $sj")
+            j < r && (gap === nothing || !occursin("<code>$(replace(g, "&" => "&amp;", "<" => "&lt;", ">" => "&gt;"))()</code> ($j of R's $r)", gap.captures[1])) && push!(bad, "$label: the translation lacks $(r - j) call(s) of $g() and the page does not say so")
+        end
+    end
+    # a Julia function page: every argument of its live signature is in the table, with its live default
+    if fn !== nothing && haskey(LIVEARGS, fn) && tb !== nothing
+        rows = Dict{String,String}()
+        for row in eachmatch(r"<tr><td class=\"argname\">(.*?)</td><td class=\"rname\">.*?</td><td class=\"default\">(.*?)</td>"s, tb.captures[1])
+            for c in eachmatch(r"<code>([^<]*)</code>", row.captures[1]); rows[unesc(c.captures[1])] = unesc(row.captures[2]); end
+        end
+        for a in LIVEARGS[fn]["args"]
+            nm = a["kind"] == "kwsplat" ? a["name"] * "..." : a["name"]
+            haskey(rows, nm) || (push!(bad, "$label: argument '$nm' of the live Julia signature is not in the Arguments table"); continue)
+            a["kind"] == "kwsplat" && continue
+            want = a["default"] === nothing ? (a["kind"] == "varargs" ? "(any number)" : "(required)") : a["default"]
+            occursin(want, rows[nm]) || push!(bad, "$label: default of '$nm' is '$(txt_(rows[nm]))' on the page, '$want' in the live signature")
+        end
+    end
+    1
+end
+let nfun = 0, ntop = 0, nchk = 0
+    for line in eachline(joinpath(BUILDDIR, "exports.tsv"))
+        f = split(line, '\t'); (length(f) >= 3 && f[3] == "function") || continue
+        nfun += 1; n = f[1]; pg = read(joinpath(HTML, f[2]), String)
+        occursin(r"<h2[^>]*>Arguments</h2>", pg) || length(f) >= 4 && !isempty(f[4]) || (push!(bad, "$n: function page has no Arguments section"); continue)
+        if length(f) >= 4 && !isempty(f[4])
+            occursin("R help topic <code>$(f[4])</code>", pg) || push!(bad, "$n: page does not name its R help topic $(f[4])")
+            if f[4] == "transf"
+                occursin("href=\"transf.html#$n\"", pg) || push!(bad, "$n: stub page does not link transf.html#$n")
+            else
+                nchk += check_topic_page!(bad, n, f[4], pg; fn = n, path = f[2])
+            end
+        else
+            occursin("No R help page: this is a Julia-only helper.", pg) || push!(bad, "$n: no R help topic and no Julia-only note")
+            tb = match(r"<table class=\"ref args\" id=\"arguments-table\">(.*?)</table>"s, pg)
+            if tb !== nothing && haskey(LIVEARGS, n)
+                got = Set(unesc(c.captures[1]) for cell in eachmatch(r"<td class=\"argname\">(.*?)</td>"s, tb.captures[1]) for c in eachmatch(r"<code>([^<]*)</code>", cell.captures[1]))
+                for a in LIVEARGS[n]["args"]; nm = a["kind"] == "kwsplat" ? a["name"] * "..." : a["name"]; nm in got || push!(bad, "$n: argument '$nm' of the live Julia signature is not in the Arguments table"); end
+            end
+        end
+    end
+    tops = [split(l, '\t') for l in eachline(joinpath(BUILDDIR, "topics.tsv"))]
+    nrd = count(f -> endswith(f, ".json"), readdir(joinpath(ROOT, "rd")))
+    length(tops) == nrd || push!(bad, "topics: $(length(tops)) listed but rd/ has $nrd")
+    for (t, p) in tops
+        ntop += 1
+        isfile(joinpath(HTML, p)) || (push!(bad, "topic $t: page $p missing"); continue)
+        pg = read(joinpath(HTML, p), String)
+        occursin(r"<h2[^>]*>Author</h2>", pg) || push!(bad, "topic $t: page $p has no Author section")
+        occursin("href=\"$(basename(p))\"", idx) || push!(bad, "topic $t is not listed on the reference index")
+        startswith(basename(p), "topic-") && (nchk += check_topic_page!(bad, "topic page $t", t, pg; path = p))
+    end
+    println("function pages checked: ", nfun, "; pages compared with their pinned Rd file: ", nchk, "; R help topics: ", ntop)
+end
+# ---- reference pages: inline markup is rendered (no raw backticks or Rd macros), equations are typeset, no process notes
+for f in files
+    startswith(relpath(f, HTML), "reference") || continue
+    s = read(f, String); body = outside_pre(replace(s, r"<script\b.*?</script>"s => ""))
+    t = unesc(replace(body, r"<[^>]+>" => ""))
+    occursin('`', t) && push!(bad, "$(relpath(f, HTML)): raw backticks in the text ($(count(==('`'), t)))")
+    for pat in (r"\\dontrun", r"\\code\{", r"\\link\{", r"\\eqn\{", r"_harness", r"\(checked \d{4}-\d\d-\d\d")
+        occursin(pat, t) && push!(bad, "$(relpath(f, HTML)): raw Rd markup or a process note in the text ($(pat.pattern))")
+    end
+    hasm = occursin(r"\$\$[^$]+\$\$|(?<![\w$])\$[^$\n<>]+\$(?![\w$])", replace(body, r"<code>.*?</code>"s => ""))
+    hasm && !occursin("katex", s) && push!(bad, "$(relpath(f, HTML)): equations in \$...\$ but no KaTeX on the page")
+    ex = match(r"<h2[^>]*>Examples</h2>(.*?)(?=<h2|<section class=\"julia-notes\"|\z)"s, s)
+    ex !== nothing && occursin("julia-example-not-run", ex.captures[1]) && occursin(r"not-run block[^.<]*not translated|dontrun[^.<]*not translated|are not translated", replace(outside_pre(ex.captures[1]), r"<[^>]+>" => "")) && push!(bad, "$(relpath(f, HTML)): Examples says the not-run code is not translated, but its translation is shown")
+end
+# ---- one wording: no doubled prefixes, one wording for availability
+for f in files
+    t = replace(read(f, String), r"<[^>]+>" => "")
+    occursin(r"\b[Nn]ot available in Julia yet\b", t) && push!(bad, "$(relpath(f, HTML)): availability worded 'not available in Julia yet' (use 'not available yet in Julia')")
+    m = match(r"\b(?:In )?(Julia|Python): (?:In )?(?:Julia|Python):", t)
+    m === nothing || push!(bad, "$(relpath(f, HTML)): doubled prefix '$(m.match)'")
 end
 # ---- worked examples: every spec has a page, linked from the index; every claimed match is backed by a number
 using JSON
@@ -167,8 +553,16 @@ exidx = read(joinpath(HTML, "examples", "index.html"), String)
 nex = 0
 for f in sort(readdir(joinpath(ROOT, "examples"))); endswith(f, ".json") || continue
     d = JSON.parsefile(joinpath(ROOT, "examples", f)); id = d["id"]; global nex += 1
-    pf = joinpath(HTML, "examples", id * ".html")
-    isfile(pf) || (push!(bad, "example $id has no page"); continue)
+    lf = joinpath(HTML, "examples", id * ".html")
+    pf = joinpath(HTML, "r-check", "examples", id * ".html")   # the evidence page: R code and output, comparison table, status
+    (isfile(lf) && isfile(pf)) || (push!(bad, "example $id has no lesson page or no evidence page"); continue)
+    let lpg = read(lf, String)
+        occursin("href=\"../r-check/examples/$(id).html\"", lpg) || push!(bad, "example $id: lesson has no link to its evidence page")
+        occursin("check-badge", lpg) || push!(bad, "example $id: lesson has no check badge")
+        occursin(r"<h2[^>]*>R code</h2>|<h3>R</h3>|<h2[^>]*>Comparison with R</h2>", lpg) && push!(bad, "example $id: the lesson shows R code, R output or the comparison")
+        occursin(r"<h2[^>]*>Julia code</h2><pre class=\"code\">", lpg) || push!(bad, "example $id: lesson has no Julia code")
+        occursin("href=\"../../examples/$(id).html\"", read(pf, String)) || push!(bad, "example $id: evidence page has no link back")
+    end
     occursin("href=\"$(id).html\"", exidx) || push!(bad, "example $id is not linked from the examples index")
     pg = read(pf, String)
     nums = [r["abs_diff_julia"] for r in d["comparison"] if get(r, "abs_diff_julia", nothing) isa Real]
@@ -212,7 +606,7 @@ for f in sort(readdir(joinpath(ROOT, "examples"))); endswith(f, ".json") || cont
     end
     # an item that is only the template artifact "The." has no content and is not shown (explain.jl: skip_nv)
     for x in d["not_verified"]; occursin(r"^\W*The\W*$", x) && continue; occursin(esc(x), pg) || push!(bad, "example $id: NOT VERIFIED item missing"); end
-    for k in ("r_code", "r_output", "python_output", "julia_output", "data_access"); occursin(esc(d[k]), pg) || push!(bad, "example $id: $k missing"); end
+    for k in ("r_code", "r_output", "julia_output"); occursin(esc(d[k]), pg) || push!(bad, "example $id: $k missing"); end
     (occursin("No dataset rows", pg) && occursin("Wolfgang Viechtbauer", pg)) || push!(bad, "example $id: data note or credit missing")
 end
 nex == 6 || push!(bad, "expected 6 example specs, found $nex")
@@ -224,10 +618,10 @@ let bf = joinpath(HTML, "base-functions.html"), cf = joinpath(HTML, "compared-wi
         allowed = LABELS
         ents = collect(eachmatch(r"<div class=\"cmp-entry\"[^>]*data-native=\"([^\"]*)\">(.*?)</div>"s, cmp))
         isempty(ents) && push!(bad, "compared-with-r.html has no entries")
-        exp_pages = Dict(split(l, '\t')[1] => split(l, '\t')[2] for l in eachline(joinpath(ROOT, "_build", "exports.tsv")))
+        exp_pages = Dict(split(l, '\t')[1] => split(l, '\t')[2] for l in eachline(joinpath(BUILDDIR, "exports.tsv")))
         for m in ents
-            st = match(r"<strong class=\"cmp-status\">([^<]*)</strong>", m.captures[2])
-            (st !== nothing && st.captures[1] in allowed) || push!(bad, "compared-with-r.html: entry '$(m.captures[1])' has a status outside $allowed")
+            st = match(r"<strong class=\"cmp-status[^\"]*\">([^<]*)</strong>", m.captures[2])
+            (st !== nothing && normlab(unesc(st.captures[1])) in allowed) || push!(bad, "compared-with-r.html: entry '$(m.captures[1])' has a status outside $allowed")
             nn = m.captures[1]
             # an entry whose text says the counts are not reconciled must not carry a strong label
             (occursin("not reconciled", m.captures[2]) && st !== nothing && rank(st.captures[1]) > rank("Recorded comparison, counts not reconciled")) && push!(bad, "compared-with-r.html: entry '$nn' says counts are not reconciled but has the label $(st.captures[1])")
@@ -255,20 +649,434 @@ for f in files
     occursin(r"\bport(?:s|ed|ing)?\b"i, txt) && (global nport += 1; push!(bad, "$(relpath(f, HTML)): contains the word port"))
 end
 for f in files
-    txt = replace(read(f, String), r"<[^>]+>" => " ")
+    txt = replace(replace(read(f, String), r"<pre\b.*?</pre>"s => (startswith(relpath(f, HTML), "plots") ? "" : s"\0")), r"<[^>]+>" => " ")
     f == joinpath(HTML, "news", "r-news.html") && continue
     startswith(relpath(f, HTML), "examples") && continue
     for pat in ("Counts are copied", "lane report", "MORNING", "planning/overnight", "-REPORT.md", "MetaforPort", "oracle", "(me)", "the lead", "planning/", "PROVENANCE-", "COVERAGE.md", "development stream", "summary report", "project report", "m2/")
         (pat == "the lead" ? occursin(r"\bthe lead\b", txt) : occursin(pat, txt)) && push!(bad, "$(relpath(f, HTML)): internal text: $pat")
     end
-    occursin(r"\b[WS][1-6]\b(?! errors)", txt) && push!(bad, "$(relpath(f, HTML)): internal stream name (W1..W6 or S1..S6)")
+    occursin(r"\bW[1-6]\b|\bS[1-25-6]\b", txt) && push!(bad, "$(relpath(f, HTML)): internal stream name (W1..W6 or S1..S6)")
+    occursin(r"\b[Ll]edgers?\b|\b[Ss]econd[- ]person\b|\bproject team\b|JLFIX|\b[A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+\.md\b", replace(txt, "NEWS.md" => "")) && push!(bad, "$(relpath(f, HTML)): internal jargon (ledger, second person, project team) or ticket/file name")
     occursin(r"\b[Ll]anes?\b|\b[WS]\d-REPORT|MORNING\.md|\.md\b(?!\))", replace(txt, "NEWS.md" => "")) && push!(bad, "$(relpath(f, HTML)): internal file or lane wording")
 end
-println("examples checked: ", nex, "; pages containing the word port: ", nport)
+# ---- internal names: module, helper and source-file names of the package must not appear in page text
+ninternal = 0
+for f in files
+    rel = relpath(f, HTML)
+    (startswith(rel, "examples") || rel == joinpath("news", "r-news.html")) && continue
+    t = unesc(replace(replace(replace(read(f, String), r"<script\b.*?</script>"s => ""), r"<pre\b.*?</pre>"s => (startswith(rel, "plots") ? "" : s"\0")), r"<[^>]+>" => " "))
+    for pat in (r"\bW\d\w+", r"_W\d_\w*", r"\bw\d_\w+", r"\btr_[A-Za-z]\w*\.jl", r"\bintegrator\b", r"Union\{\}", r"\b_alpha_at\b", r"\bW4\w*\b", r"\b[Pp]ilot\b", r"\bMetaforPilot\b")
+        m = match(pat, t)
+        m === nothing || (global ninternal += 1; push!(bad, "$rel: internal name in the text: '$(m.match)' ($(replace(t[max(1, m.offset - 30):min(end, m.offset + 50)], r"\s+" => " ")))"))
+    end
+end
+# ---- lane-prefixed names anywhere in the built HTML, code blocks included
+nlane = 0
+for f in files
+    rel = relpath(f, HTML)
+    t = unesc(replace(replace(read(f, String), r"<script\b.*?</script>"s => ""), r"<[^>]+>" => " "))
+    for pat in (r"(?<![A-Za-z0-9])_?[wW][2-6]_[A-Za-z0-9_!]+", r"(?<![A-Za-z0-9_])_?W[2-6][A-Z][A-Za-z0-9_!]*", r"(?<![A-Za-z0-9])_W[2-6]_\w+", r"\bW[1-6]-(?:EXPORTS|REPORT)\b", r"PROVENANCE-W[1-6]", r"\b[Ll]anes?\b", r"\bW[1-6]\b(?=[ ,:;.)'\"]*(?:lane|group|wave|slice|round|rma|escalc|plots?)\b)", r"\b[Ww]aves?\s+[Ww]?[1-6]\b")
+        m = match(pat, t)
+        m === nothing || (global nlane += 1; push!(bad, "$rel: lane-prefixed name: '$(m.match)' ($(replace(t[max(1, m.offset - 30):min(end, m.offset + 50)], r"\s+" => " ")))"))
+    end
+end
+# ---- plot pages: the twelve basic plots and the eleven later ones, each with alt text, caption, code tabs and a parity
+# note; the gallery links them all
+const PLOT_IDS = ["forest", "funnel", "radial", "labbe", "baujat", "qqnorm", "regplot", "cumul", "influence", "profile", "gosh", "plotrma",
+                  "forest-het", "forest-subgroups", "forest-multici", "forest-textpos", "forest-superscript", "forest-grouped",
+                  "orchard", "caterpillar", "exact-ci", "aggregated", "missing"]
+nplotpages = 0
+function check_evidence_plot!(bad, id, lpg, epg)
+    nj = length(collect(eachmatch(r"<figure class=\"plotfig", lpg)))
+    nj in (1, 2) || push!(bad, "plots/$(id).html: expected one Julia figure (two for cumul), found $nj")
+    occursin(r"id=\"fig-[a-z-]+-r\"", lpg) && push!(bad, "plots/$(id).html: an R figure is shown on the lesson page")
+    occursin("for=\"tab-r\"", lpg) && push!(bad, "plots/$(id).html: an R tab is shown on the lesson page")
+    occursin("parity-note", lpg) && push!(bad, "plots/$(id).html: the parity note belongs on r-check/plots/$(id).html")
+    occursin("check-badge", lpg) || push!(bad, "plots/$(id).html: no check badge")
+    occursin("href=\"../r-check/plots/$(id).html\"", lpg) || push!(bad, "plots/$(id).html: no link to its evidence page")
+    occursin("href=\"../../plots/$(id).html\"", epg) || push!(bad, "r-check/plots/$(id).html: no link back to the lesson")
+    occursin("rel=\"canonical\"", epg) || push!(bad, "r-check/plots/$(id).html: no canonical link")
+end
+let gal = read(joinpath(HTML, "plots.html"), String)
+    for id in PLOT_IDS
+        occursin("href=\"plots/$(id).html\"", gal) || push!(bad, "plots.html: gallery does not link plots/$(id).html")
+    end
+    occursin("Start here", gal) || push!(bad, "plots.html: no 'Start here' gallery")
+    for m in eachmatch(r"<img [^>]*>", gal)
+        occursin(r"alt=\"[^\"]+\"", m.match) || push!(bad, "plots.html: gallery image without alt text")
+    end
+end
+for id in PLOT_IDS
+    lf = joinpath(HTML, "plots", id * ".html")
+    f = joinpath(HTML, "r-check", "plots", id * ".html")   # the evidence page keeps the side-by-side layout
+    if !isfile(lf) || !isfile(f)
+        push!(bad, "plots/$(id).html or r-check/plots/$(id).html is missing"); continue
+    end
+    global nplotpages += 1
+    lpg = read(lf, String)
+    check_evidence_plot!(bad, id, lpg, read(f, String))
+    pg = read(f, String)
+    nfig = length(collect(eachmatch(r"<figure class=\"plotfig", pg)))
+    nfig in (2, 4) || push!(bad, "plots/$(id).html: expected 2 figures, Julia and R (4 for cumul), found $nfig")
+    occursin(r"<figure class=\"plotfig[^\"]*\" id=\"fig-[a-z-]+-py\"", pg) && push!(bad, "plots/$(id).html: a Python figure is shown")
+    for m in eachmatch(r"<figure class=\"plotfig[^\"]*\".*?</figure>"s, pg)
+        fg = m.match
+        occursin("<figcaption>", fg) || push!(bad, "plots/$(id).html: a figure has no caption")
+        if occursin("<img", fg)
+            occursin(r"<img [^>]*alt=\"[^\"]{8,}\"", fg) || push!(bad, "plots/$(id).html: an image has no alt text")
+        else
+            occursin("Not yet available in", fg) || push!(bad, "plots/$(id).html: a figure panel is blank (no image and no 'not yet available' box)")
+        end
+    end
+    for h in ("what-it-shows", "figure", "code", "parity-note", "related")
+        occursin(Regex("<h2 id=\"$(h)[^\"]*\""), pg) || push!(bad, "plots/$(id).html: missing section $h")
+    end
+    occursin("for=\"tab-py\"", pg) && push!(bad, "plots/$(id).html: a Python tab is shown")
+    for lg in ("jl", "r")
+        # a language that cannot draw the figure says so in its tab instead of showing code
+        occursin(Regex("<div class=\"pane pane-$(lg)\">.*?<pre class=\"code\"><code>[^<]{40,}", "s"), pg) ||
+            occursin(Regex("<div class=\"pane pane-$(lg)\">\\s*<div class=\"missingbox\" role=\"note\"><strong>Not yet available in [A-Za-z]+\\.</strong> [^<]{40,}"), pg) ||
+            push!(bad, "plots/$(id).html: no code in the $lg tab")
+        occursin("for=\"tab-$(lg)\"", pg) || push!(bad, "plots/$(id).html: no $lg tab label")
+    end
+    pn = match(r"<h2 id=\"parity-note\">(.*?)<h2"s, pg)
+    (pn !== nothing && occursin("5.3-4", pn.captures[1]) && occursin("Known difference", pn.captures[1])) || push!(bad, "plots/$(id).html: parity note lacks the R version or a known-difference line")
+    occursin(r"href=\"(?:\.\./)+reference/[^\"]+\.html\"", match(r"<h2 id=\"related\">.*"s, pg).match) || push!(bad, "plots/$(id).html: no related reference link")
+end
+# ---- pages built from content-shared: analyses index + 10 pages, function map, features, tips, cheat sheet
+const SHARED_SLUGS = ["p1-bcg-metaregression", "p2-ee-vs-re-smd", "p3-tau2-estimators", "p4-knha-prediction", "binary", "multilevel", "multilevel-vcalc", "multivariate",
+                      "heterogeneity", "pubbias", "influence"]
+ncs = 0
+for p in vcat(["analyses/index.html", "function-map.html", "features.html", "tips.html", "cheat-sheet.html"], ["analyses/$(s).html" for s in SHARED_SLUGS])
+    f = joinpath(HTML, p)
+    if !isfile(f)
+        push!(bad, "$p is missing"); continue
+    end
+    global ncs += 1
+    pg = read(f, String)
+    occursin("\u2014", pg) && push!(bad, "$p: em dash in the page")
+    occursin("/Users/", pg) && push!(bad, "$p: private path in the page")
+    occursin(r"<h1[ >]", pg) || push!(bad, "$p: no h1")
+    occursin(r"<h2[^>]*>Licence and credit</h2>", pg) || push!(bad, "$p: no per-page 'Licence and credit' section")
+    occursin(r"5\.3\.4|python metafor|julia Metafor", pg) && push!(bad, "$p: wording slip (5.3.4 or lower-case language name)")
+    # a page should not be a stub
+    length(replace(pg, r"<[^>]+>" => "")) > 1500 || push!(bad, "$p: suspiciously short")
+    if startswith(p, "analyses/") && p != "analyses/index.html"
+        occursin(">Python</h3>", pg) && push!(bad, "$p: a Python code section is shown (this site shows Julia and R)")
+        occursin(r"<table class=\"ref\">", pg) || occursin(r"The output below is what", pg) || push!(bad, "$p: no results table or printed output")
+        occursin(r"<h2[^>]*>How to read (?:it|this)</h2>", pg) || push!(bad, "$p: no 'How to read this' section")
+        occursin("check-badge", pg) || push!(bad, "$p: no badge that says how the numbers were checked against R")
+        occursin(r"<pre class=\"code\"><code class=\"language-julia\">", pg) || push!(bad, "$p: no Julia code block")
+        occursin(r"\busing Metafor\b", pg) || push!(bad, "$p: no Julia load line")
+    end
+end
+let idx = read(joinpath(HTML, "analyses", "index.html"), String)
+    for s in SHARED_SLUGS
+        occursin("href=\"$(s).html\"", idx) || push!(bad, "analyses/index.html does not link $(s).html")
+    end
+end
+let fm = read(joinpath(HTML, "function-map.html"), String)
+    occursin("class=\"diagram-frame\"", fm) || push!(bad, "function-map.html: diagram is not in a scrolling frame")
+    occursin("src=\"assets/function-diagram.svg\"", fm) || occursin("<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"fmap\"", fm) || push!(bad, "function-map.html does not embed the diagram (inline svg or assets/function-diagram.svg)")
+    isfile(joinpath(HTML, "assets", "function-diagram.svg")) || push!(bad, "assets/function-diagram.svg is missing")
+    occursin(r"<img [^>]*alt=\"[^\"]{10,}\"", fm) || occursin(r"<svg [^>]*role=\"img\" aria-label=\"[^\"]{10,}\"", fm) || push!(bad, "function-map.html: the diagram has no alt text")
+end
+let tp = read(joinpath(HTML, "tips.html"), String)
+    ntip = length(collect(eachmatch(r"Tip \d+\.", tp)))
+    12 <= ntip <= 20 || push!(bad, "tips.html: $ntip tips found (expected 12 to 20)")
+    occursin("R R metafor", tp) && push!(bad, "tips.html: doubled 'R R metafor' wording")
+end
+let ft = read(joinpath(HTML, "features.html"), String)
+    occursin("<h3 id=\"counts\">Counts", ft) || occursin(">Counts<", ft) || push!(bad, "features.html: no Counts section")
+end
+# every page of the site must be linked from some other page (the navbar no longer lists Examples, Base functions or Cheat sheet)
+let linked = Set{String}()
+    for f in files, m in eachmatch(r"\bhref=\"([^\"#]*)", read(f, String))
+        u = m.captures[1]; (isempty(u) || occursin(r"^[a-z]+:", u)) && continue
+        push!(linked, normpath(joinpath(dirname(f), u)))
+    end
+    for p in ("examples/index.html", "base-functions.html", "cheat-sheet.html", "function-map.html", "tips.html", "features.html")
+        joinpath(HTML, p) in linked || push!(bad, "$p is not linked from any page")
+    end
+end
+println("pages from shared content checked: ", ncs, " of ", 5 + length(SHARED_SLUGS))
+# ---- shared content pages: analyses (10), function map, features, tips, cheat sheet (built from content-shared)
+const CS_ROOT = get(ENV, "METAFOR_CONTENT_SHARED", normpath(joinpath(ROOT, "..", "..", "content-shared")))
+# the Julia-site version of a shared draft (written by content-shared/_tools/audience.py into _build/audience during the build)
+jl_src(rel) = (j = replace(rel, r"\.md$" => ".julia.md"); f = joinpath(BUILDDIR, "audience", j); isfile(f) ? f : joinpath(CS_ROOT, j))
+# Lesson pages show Julia only; the comparison with R lives on r-check/<same path>.html. Both directions must be linked.
+evidence_path(rel) = joinpath(HTML, "r-check", rel)
+function check_evidence!(bad, rel, pg)   # returns the text of the evidence page ("" when the page has none)
+    ep = evidence_path(rel)
+    isfile(ep) || return ""
+    epg = read(ep, String)
+    d = count(==('/'), rel)
+    occursin("href=\"$("../"^d)r-check/$(rel)\"", pg) || push!(bad, "$rel: no link to its evidence page r-check/$rel")
+    occursin("href=\"$("../"^(d + 1))$(rel)\"", epg) || push!(bad, "r-check/$rel: no link back to the lesson")
+    occursin("check-badge", pg) || push!(bad, "$rel: no check badge under the title")
+    rel == "datasets.html" || occursin(r"<pre class=\"code\"><code class=\"language-r\">", epg) || push!(bad, "r-check/$rel: no R code")
+    occursin("Julia minus R", epg) || push!(bad, "r-check/$rel: no Julia / R difference table")
+    occursin(r"Julia minus R|<th>R</th>", pg) && push!(bad, "$rel: the lesson page shows an R column (those tables belong on r-check/$rel)")
+    occursin(r"<pre class=\"code\"><code class=\"language-r\">", pg) && push!(bad, "$rel: the lesson page shows R code")
+    occursin("noindex", epg) && push!(bad, "r-check/$rel: noindex")
+    occursin("rel=\"canonical\"", epg) || push!(bad, "r-check/$rel: no canonical link")
+    epg
+end
+ncontent = 0
+let slugs = SHARED_SLUGS,
+    srcs = ["analyses-a/page-p1-bcg-metaregression.md", "analyses-a/page-p2-ee-vs-re-smd.md", "analyses-a/page-p3-tau2-estimators.md", "analyses-a/page-p4-knha-prediction.md",
+            "analyses-b/binary/page.md", "analyses-b/multilevel/page.md", "analyses-d/multilevel-vcalc/page.md", "analyses-b/multivariate/page.md",
+            "analyses-c/heterogeneity/page.md", "analyses-c/pubbias/page-pubbias.md", "analyses-c/influence/page-influence.md"]
+    textof(s) = replace(replace(s, r"<[^>]+>" => " "), r"&#(\d+);" => m -> string(Char(parse(Int, match(r"\d+", m).match))), "&amp;" => "&", "&lt;" => "<", "&gt;" => ">", "&quot;" => "\"")
+    idxp = joinpath(HTML, "analyses", "index.html")
+    isfile(idxp) ? (global ncontent += 1) : push!(bad, "analyses/index.html is missing")
+    idxs = isfile(idxp) ? read(idxp, String) : ""
+    for (k, slug) in enumerate(slugs)
+        p = joinpath(HTML, "analyses", slug * ".html")
+        if !isfile(p); push!(bad, "analyses/$slug.html is missing"); continue; end
+        global ncontent += 1
+        pg = read(p, String)
+        occursin("href=\"$slug.html\"", idxs) || push!(bad, "analyses/index.html does not link $slug.html")
+        evg = check_evidence!(bad, "analyses/$slug.html", pg)
+        count("<pre class=\"code\">", pg) >= 1 || push!(bad, "analyses/$slug.html: no Julia code block")
+        occursin(r"\bJulia\b", pg) || push!(bad, "analyses/$slug.html: Julia not mentioned")
+        isempty(evg) && !occursin(r"<h[12][^>]*>\s*Compared with R", pg) && push!(bad, "analyses/$slug.html: no 'Compared with R' section and no evidence page")
+        pg *= evg
+        # every decimal number in the source table rows is on the page (nothing dropped or changed by the build)
+        src = jl_src(srcs[k])
+        if isfile(src)
+            pt = textof(pg)
+            miss = [m.match for l in eachline(src) if startswith(l, "|") for m in eachmatch(r"-?\d+\.\d+(?:e-?\d+)?", l) if !occursin(m.match, pt)]
+            isempty(miss) || push!(bad, "analyses/$slug.html: $(length(miss)) table numbers from the source are missing, e.g. $(first(miss))")
+        else
+            push!(bad, "content source not found: $src")
+        end
+    end
+    for (pth, must) in (("function-map.html", ["assets/function-diagram.svg"]), ("features.html", ["In Julia"]), ("tips.html", ["Tip 1.", "Tip 15."]), ("cheat-sheet.html", ["Rule 1"]))
+        p = joinpath(HTML, pth)
+        if !isfile(p); push!(bad, "$pth is missing"); continue; end
+        global ncontent += 1
+        pg = read(p, String)
+        for m in must; occursin(m, pg) || push!(bad, "$pth lacks \"$m\""); end
+    end
+    isfile(joinpath(HTML, "assets", "function-diagram.svg")) || push!(bad, "assets/function-diagram.svg is missing")
+    occursin("<img", read(joinpath(HTML, "function-map.html"), String)) && !occursin("alt=\"", read(joinpath(HTML, "function-map.html"), String)) && push!(bad, "function-map.html: diagram has no alt text")
+    count(r"<h[23]", read(joinpath(HTML, "tips.html"), String)) >= 15 || push!(bad, "tips.html: fewer than 15 tips")
+    # shipped-text rules on the content pages: no em dash, no machine path, no lane names, no word port
+    for f in files
+        rel = relpath(f, HTML)
+        (startswith(rel, "analyses/") || rel in ("function-map.html", "features.html", "tips.html", "cheat-sheet.html")) || continue
+        txt = textof(read(f, String))
+        occursin('\u2014', txt) && push!(bad, "$rel: contains an em dash")
+        occursin("/Users/", txt) && push!(bad, "$rel: contains a machine path")
+        occursin(r"\bports?\b|\bported\b"i, txt) && push!(bad, "$rel: contains the word port")
+        occursin(r"\b(?:jl-integrate|site-py|site-jl|site-align|W[1-6]|lane)\b", txt) && push!(bad, "$rel: contains an internal lane name")
+    end
+end
+# Tips and Cheat sheet: Julia-only lessons, each linked both ways with its evidence twin under r-check/
+for rel in ("tips.html", "cheat-sheet.html")
+    pg = read(joinpath(HTML, rel), String); ef = joinpath(HTML, "r-check", rel)
+    if !isfile(ef); push!(bad, "r-check/$rel is missing"); continue; end
+    epg = read(ef, String)
+    occursin("href=\"r-check/$(rel)\"", pg) || push!(bad, "$rel: no link to r-check/$rel")
+    occursin("href=\"../$(rel)\"", epg) || push!(bad, "r-check/$rel: no link back to the lesson")
+    occursin("rel=\"canonical\"", epg) || push!(bad, "r-check/$rel: no canonical link")
+    occursin("noindex", epg) && push!(bad, "r-check/$rel: noindex")
+    occursin(r"<pre class=\"code\"><code class=\"language-r\">", pg) && push!(bad, "$rel: the lesson page shows R code")
+    occursin(r"Julia minus R|<th[^>]*>R</th>|<th>R argument</th>|<th>In R</th>", pg) && push!(bad, "$rel: the lesson page shows an R column")
+    rel == "tips.html" && !occursin("Julia minus R", epg) && !occursin(r"<th[^>]*>R</th>", epg) && push!(bad, "r-check/$rel: no R column")
+end
+println("shared content pages checked: ", ncontent, " of ", 5 + length(SHARED_SLUGS))
+
+# ---- mirrored pages (PAGES.md of content-shared/mirror-wave1 and mirror-wave2) and "How closely we match R"
+using JSON
+const WAVES = ("mirror-wave1", "mirror-wave2")
+const W2_ABOUT_R = ("tips-rma-vs-lm-and-lme", "tips-rma-vs-lm-lme-lmer", "tips-regression-with-rma")   # pages about differences from R keep both languages
+wave_target(slug) = slug in ("help", "faq", "datasets", "recipes", "updates", "credits-and-links") ? ("", slug) : slug == "tips" ? ("notes", "index") :
+    startswith(slug, "analyses-") ? ("analyses", slug[10:end]) : startswith(slug, "plots-") ? ("plots", slug[7:end]) : startswith(slug, "tips-") ? ("notes", slug[6:end]) : error(slug)
+wave_pairs = [(w, String(strip(split(ln, " | ")[1]))) for w in WAVES for ln in eachline(joinpath(CS_ROOT, w, "PAGES.md")) if occursin(" | ", ln)]
+wave_slugs = [p[2] for p in wave_pairs]
+wave_dir(slug) = joinpath(CS_ROOT, first(p[1] for p in wave_pairs if p[2] == slug), slug)
+nwave = 0
+let idx_an = read(joinpath(HTML, "analyses", "index.html"), String), idx_no = read(joinpath(HTML, "notes", "index.html"), String), plots_t = read(joinpath(HTML, "plots.html"), String)
+    for slug in wave_slugs
+        sec, name = wave_target(slug)
+        rel = isempty(sec) ? "$(name).html" : "$(sec)/$(name).html"
+        f = joinpath(HTML, rel)
+        if !isfile(f); push!(bad, "mirrored page $rel is missing"); continue; end
+        global nwave += 1
+        pg = read(f, String)
+        txt = replace(pg, r"<[^>]+>" => " ")
+        occursin("\u2014", pg) && push!(bad, "$rel: em dash in the page")
+        occursin(r"/Users/|lib\.loc", pg) && push!(bad, "$rel: private path in the page")
+        occursin(r"\bport(?:s|ed|ing)?\b"i, txt) && push!(bad, "$rel: the word 'port' in page text")
+        occursin(r"<h2[^>]*>Licence and credit</h2>", pg) || push!(bad, "$rel: no per-page 'Licence and credit' section")
+        occursin(r"<h1[ >]", pg) || push!(bad, "$rel: no h1")
+        src = read(jl_src(relpath(joinpath(wave_dir(slug), "page.md"), CS_ROOT)), String)   # the Julia-site version of the shared page
+        evg = (startswith(slug, "analyses-") || startswith(slug, "plots-") || slug in ("help", "datasets", "faq", "recipes") || (startswith(slug, "tips-") && !(slug in W2_ABOUT_R)) ? check_evidence!(bad, rel, pg) : "")
+        if occursin("\n### Julia", src) && isempty(evg)
+            for lg in (slug == "datasets" ? ("Julia",) : ("Julia", "R"))   # Datasets is port-first: Julia script only
+                occursin(">$(lg)</h3>", pg) || push!(bad, "$rel: no $lg heading (the Julia and R scripts are shown)")
+            end
+            occursin(">Python</h3>", pg) && push!(bad, "$rel: a Python code section is shown (this site shows Julia and R)")
+            occursin(r"<pre class=\"code\"><code class=\"language-julia\">", pg) || push!(bad, "$rel: no Julia code block")
+        end
+        isempty(evg) || occursin(r"<pre class=\"code\"><code class=\"language-julia\">", pg) || push!(bad, "$rel: no Julia code block")
+        # every decimal number in the source table rows is on the page (nothing dropped or changed by the build)
+        pt = replace(replace(txt * replace(evg, r"<[^>]+>" => " "), "&amp;" => "&"), "&lt;" => "<", "&gt;" => ">")
+        miss = [m.match for l in split(src, "\n") if startswith(l, "|") for m in eachmatch(r"-?\d+\.\d+(?:e-?\d+)?", l) if !occursin(m.match, pt)]
+        isempty(miss) || push!(bad, "$rel: $(length(miss)) table numbers from the source are missing, e.g. $(first(miss))")
+        sec == "analyses" && !occursin("href=\"$(name).html\"", idx_an) && push!(bad, "analyses/index.html does not link $(name).html")
+        sec == "notes" && name != "index" && !occursin("href=\"$(name).html\"", idx_no) && push!(bad, "notes/index.html does not link $(name).html")
+        sec == "plots" && !occursin("href=\"plots/$(name).html\"", plots_t) && push!(bad, "plots.html does not link plots/$(name).html")
+    end
+end
+let f = joinpath(HTML, "match-r.html"), g = joinpath(HTML, "three-way.html")
+    if !isfile(f) || !isfile(g)
+        push!(bad, "match-r.html or three-way.html is missing")
+    else
+        txt = replace(read(f, String), r"<[^>]+>" => " ")
+        for need in ("We do not claim to be perfect", "nlminb", "matches R", "three-way.html", "r-check/index.html")
+            occursin(need, read(f, String)) || push!(bad, "match-r.html lacks '$need'")
+        end
+        tw = read(g, String); twt = replace(tw, r"<[^>]+>" => " ")
+        for need in ("We do not claim to be perfect", "nlminb", "Deliberate differences", "Known gaps", "7. Every worked page", "8. Every R function", "9. Evidence groups", "10. Notes on R")
+            occursin(need, twt) || push!(bad, "three-way.html lacks '$need'")
+        end
+        for t in (txt, twt)
+            (occursin("\u2014", t) || occursin(r"\bport(?:s|ed|ing)?\b"i, t)) && push!(bad, "match-r.html or three-way.html: em dash or the word 'port'")
+        end
+    end
+end
+println("mirrored pages checked: ", nwave, " of ", length(wave_slugs), " (plus match-r.html)")
+
+# ---- agreement of the saved R, Python and Julia results of every worked page (a failure here fails the build)
+# A value counts as |a - b| / max(1, |a|); a page fails when its largest difference from R exceeds its tolerance in agreement-policy.json.
+function flatnum(o, p = "", out = Dict{String,Float64}())
+    if o isa Bool || o === nothing || o isa AbstractString
+    elseif o isa Number
+        out[p] = Float64(o)
+    elseif o isa AbstractDict
+        for (k, v) in o
+            string(k) in ("version", "language", "item") || flatnum(v, p * "/" * string(k), out)
+        end
+    elseif o isa AbstractVector
+        for (i, v) in enumerate(o); flatnum(v, p * "[$(i - 1)]", out); end
+    end
+    out
+end
+let pol = JSON.parsefile(joinpath(CS_ROOT, "match-r", "agreement-policy.json")), npages = 0
+    dirs = vcat([(s, wave_dir(s)) for s in wave_slugs], [("multilevel-vcalc", joinpath(CS_ROOT, "analyses-d", "multilevel-vcalc"))])
+    for (slug, d) in dirs
+        files = [joinpath(d, "results_$(l).json") for l in ("R", "Python", "Julia")]
+        have = isfile.(files)
+        any(have) || continue
+        if !all(have); push!(bad, "agreement: $slug: results missing for $(basename.(files[.!have]))"); continue; end
+        npages += 1
+        pg = get(pol["pages"], slug, Dict{String,Any}())
+        tol = Float64(get(pg, "tol", pol["default_tol"]))
+        ex = [Regex(x) for x in get(pg, "exclude", String[])]
+        L = [flatnum(JSON.parse(read(f, String); allownan = true)) for f in files]
+        for (i, lang) in ((2, "Python"), (3, "Julia"))
+            worst, wk, n = 0.0, "", 0
+            for (k, a) in L[1]
+                (haskey(L[i], k) && !any(e -> occursin(e, k), ex)) || continue
+                b = L[i][k]
+                (isnan(a) || isnan(b)) && continue
+                n += 1
+                dd = abs(a - b) / max(1.0, abs(a))
+                dd > worst && ((worst, wk) = (dd, k))
+            end
+            n == 0 ? push!(bad, "agreement: $slug: no number to compare between R and $lang") :
+            worst > tol ? push!(bad, "agreement: $slug: $lang differs from R by $(round(worst; sigdigits = 3)) at $wk (tolerance $tol)") : nothing
+        end
+    end
+    npages < 80 && push!(bad, "agreement check compared only $npages pages")
+    println("agreement check (R, Python, Julia saved results): ", npages, " pages compared")
+end
+# ---- one site per version. (a) No page outside three-way.html names the Python version, its code or its libraries; a link to
+# the Python site, a link to the three-way page and the "Same function elsewhere" box are allowed. (c) Every cross-link is
+# well formed: a link to the Python site starts with the address in content-shared/_tools/site-links.json (public, or local
+# with METAFOR_LINKS_MODE=local), ends in a page that exists in the Python site's build when that build is on this machine,
+# and a link to R's own function pages names a help topic of the pinned R sources.
+const OTHER_PORT = r"\bPython\b|\bpandas\b|\bmatplotlib\b|\bnumpy\b|\bscipy\b|\bstatsmodels\b|\bimport metafor\b|\bmetafor-py\b|\b[\w-]+\.py\b"
+nother = 0; ncross = 0
+let sl = JSON.parsefile(joinpath(CS_ROOT, "_tools", "site-links.json"))
+    mode = get(ENV, "METAFOR_LINKS_MODE", "local")   # same default as the generator: local for review, METAFOR_LINKS_MODE=public for the publish build
+    pybase = sl["sites"]["python"][mode == "local" ? "local" : "public"]
+    pyhtml = get(ENV, "METAFOR_PY_HTML", joinpath(WORK, "metafor-py-m2", "docs-port", "_build", "html"))
+    rman = get(ENV, "METAFOR_R_MAN", joinpath(WORK, "pinned-metafor-0031b3e", "metafor-0031b3ea9d76a38fde69961af957a3fe16f40c1a", "man"))
+    rtopics = isdir(rman) ? Set(replace(f, r"\.Rd$" => "") for f in readdir(rman) if endswith(f, ".Rd")) : Set{String}()
+    isempty(rtopics) && push!(bad, "R man folder not found for the link check: $rman (set METAFOR_R_MAN)")
+    others = String[]
+    for f in files
+        rel = relpath(f, HTML)
+        h = read(f, String)
+        # (c) cross-links
+        for m in eachmatch(r"<a\b([^>]*)\bhref=\"([^\"]*)\"", h)
+            u = m.captures[2]; attrs = m.captures[1]
+            topy = occursin("class=\"xport\"", attrs) || occursin(r"metafor-py|127\.0\.0\.1:8765", u)
+            if topy
+                global ncross += 1
+                if !startswith(u, pybase)
+                    push!(bad, "$rel: link to the Python site does not start with $pybase: $u")
+                else
+                    path = split(u[length(pybase)+1:end], '#')[1]
+                    occursin(r"^(?:[a-z0-9_.-]+/)*(?:[A-Za-z0-9_.-]+\.html)?$", path) || push!(bad, "$rel: malformed link to the Python site: $u")
+                    isdir(pyhtml) && !isempty(path) && !isfile(joinpath(pyhtml, path)) && push!(bad, "$rel: link to a Python page that its build does not have: $u")
+                end
+            end
+            rm_ = match(r"^https://wviechtb\.github\.io/metafor/reference/([^/#]+)\.html$", u)
+            rm_ === nothing || rm_.captures[1] == "index" || isempty(rtopics) || rm_.captures[1] in rtopics || push!(bad, "$rel: R reference link names no pinned R help topic: $u")
+        end
+        # (a) the other version named outside the allowed places
+        rel == "three-way.html" && continue
+        t = replace(h, r"<script\b.*?</script>"s => " ", r"<style\b.*?</style>"s => " ", r"<title>.*?</title>"s => " ")
+        t = replace(t, r"<div class=\"same-elsewhere\">.*?</div>"s => " ")
+        t = replace(t, r"<a\b[^>]*href=\"[^\"]*three-way\.html[^\"]*\"[^>]*>.*?</a>"s => " ", r"<a\b[^>]*class=\"xport\"[^>]*>.*?</a>"s => " ")
+        t = replace(replace(t, r"<[^>]+>" => " "), r"&[a-z#0-9]+;" => " ")
+        m = match(OTHER_PORT, t)
+        if m !== nothing
+            push!(others, rel)
+            ctx = replace(t[max(1, prevind(t, m.offset, 40)):min(lastindex(t), nextind(t, m.offset, 40))], r"\s+" => " ")
+            length(others) <= 15 && push!(bad, "$rel: names the Python version outside three-way.html, links and the box: ...$(ctx)...")
+        end
+    end
+    global nother = length(others)
+    nother > 15 && push!(bad, "$(nother - 15) more page(s) name the Python version outside three-way.html")
+end
+println("pages naming the Python version outside three-way.html, links and the box: ", nother, "; links to the Python site checked: ", ncross)
+# Badge counts must agree with the linked R check page: the number in the lesson badge, the number in the twin's badge and the number of rows of its
+# tables that have a numeric difference are the same count.
+nbadgecmp = 0
+for f in files
+    rel = relpath(f, HTML)
+    (startswith(rel, "r-check/") && rel != "r-check/index.html") || continue
+    lf = joinpath(HTML, rel[length("r-check/")+1:end]); isfile(lf) || continue
+    ml = match(r"(?:Partly c|C)hecked against R metafor 5\.3-4: (\d+) values", read(lf, String))
+    ml === nothing && continue
+    tw = read(f, String); nl = parse(Int, ml.captures[1])
+    mt = match(r"(\d+) values compared", tw)
+    cnt = 0
+    for t in eachmatch(r"<table.*?</table>"s, tw)
+        hs = [strip(replace(m.captures[1], r"<[^>]+>" => "")) for m in eachmatch(r"<th[^>]*>(.*?)</th>"s, t.match)]
+        dc = findfirst(h -> startswith(h, "Julia minus R") || startswith(h, "abs diff, Julia"), hs); dc === nothing && continue
+        for r in Iterators.drop(eachmatch(r"<tr>.*?</tr>"s, t.match), 1)
+            cells = [strip(replace(m.captures[1], r"<[^>]+>" => "")) for m in eachmatch(r"<td[^>]*>(.*?)</td>"s, r.match)]
+            length(cells) >= dc && tryparse(Float64, replace(cells[dc], "&#43;" => "+", "&#45;" => "-", "&#8722;" => "-")) !== nothing && (cnt += 1)
+        end
+    end
+    global nbadgecmp += 1
+    mt !== nothing && parse(Int, mt.captures[1]) != nl && push!(bad, "$rel: lesson badge says $nl values, the page's own badge says $(mt.captures[1])")
+    cnt > 0 && cnt != nl && push!(bad, "$rel: lesson badge says $nl values, the tables on the page have $cnt rows with a numeric difference")
+end
+println("lesson badge counts compared with the R check page: ", nbadgecmp)
+println("examples checked: ", nex, "; pages containing the word port: ", nport, "; pages with internal names: ", ninternal)
 println("html files: ", length(files), "; internal links checked: ", nlinks, " (with fragment: ", nfrag, "); external links not checked: ", nexternal)
+println("plot pages checked: ", nplotpages, " of ", length(PLOT_IDS), "; pages with lane-prefixed names (code blocks included): ", nlane)
 println("exports with a page and a status: ", nexp, "; pages with a wrong navbar: ", nbadnav)
 if isempty(bad)
     println("LINK CHECK PASSED")
 else
-    foreach(println, first(bad, 50)); println(length(bad), " problem(s)"); exit(1)
+    foreach(println, first(bad, parse(Int, get(ENV, "CHECK_SHOW", "50")))); println(length(bad), " problem(s)"); exit(1)
 end

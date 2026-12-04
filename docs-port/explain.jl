@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
 # Plain-language layer for the Julia documentation site (included by gen.jl).
 # Nothing here measures anything. Every number quoted in a "Reading this" line is read from the printed or
@@ -9,7 +9,7 @@
 
 using Printf
 
-const NV_DEF = "NOT VERIFIED means nobody has compared this output with R yet (it is \"not yet compared with R\"). It may well be right, but we cannot say so. It does not mean the result is wrong."
+const NV_DEF = "Not verified (written NOT VERIFIED in the lists of the worked examples) means no comparison with R is on record for this output. Where a function was checked in one worked example, or in the R 5.3-4 cross-check on simulated data, its page says so, but that does not turn Not verified into a match label. It may well be right, but we cannot say so. It does not mean the result is wrong."
 const NV_SHORT = "not yet compared with R"
 
 # ---------------------------------------------------------------- number helpers
@@ -71,7 +71,7 @@ const GL = Dict(
     "QM"     => "<strong>QM</strong> tests whether the moderators, taken together, explain any of the differences between studies; <strong>QE</strong> tests whether the studies still differ more than chance after accounting for the moderators.",
     "wald"   => "A <strong>Wald test</strong> asks whether one coefficient (or a set of them) is different from zero.",
     "transf" => "<strong>transf = exp</strong> converts results from the log scale back to a plain ratio.",
-    "ctrl"   => "The fitting routine stops when the estimate changes by less than a threshold or after a maximum number of rounds (maxiter). On some pages these settings were tightened (threshold 1e-12, maxiter 1000) so that R, Python and Julia reach the same answer; for your own data you normally do not need to set them.",
+    "ctrl"   => "The fitting routine stops when the estimate changes by less than a threshold or after a maximum number of rounds (maxiter). On some pages these settings were tightened (threshold 1e-12, maxiter 1000) so that R and Julia reach the same answer; for your own data you normally do not need to set them.",
     "absdiff" => "<strong>Absolute difference</strong> is |Julia value minus R value|; a very small number means the two agree to nearly every digit. Where R printed a value to only 2 or 4 decimals, the difference can be much larger because it is R's rounding; the page says so for those rows.",
     "smd"    => "A <strong>standardized mean difference</strong> is the difference between two group means expressed in standard-deviation units, so studies on different scales can be combined.",
     "funnel" => "A <strong>funnel plot</strong> shows each study's effect against its precision; if small studies report systematically different effects from large ones the plot is lopsided (asymmetric), which can be a sign of publication bias.",
@@ -91,7 +91,7 @@ const EXPLAIN = Dict(
         "A meta-regression asks whether trial-level variables explain why the trials' effects differ. Here the two variables are absolute latitude (ablat, the distance of the trial site from the equator in degrees) and the year of the trial. The page also tests the latitude coefficient on its own and predicts the effect for one new combination of latitude and year.",
         ["mod", "QM", "wald", "tau2", "I2", "REML", "ci", "absdiff"]),
     "escalc-smd-normand" => ("Comparing treatment and control group means across nine studies, then pooling them",
-        "Nine studies each report a mean, a standard deviation and a sample size for a treatment group and a control group. escalc turns each study into a standardized mean difference, a random-effects model pools the nine, and a prediction interval shows where a new study's effect would be expected to fall.",
+        "Nine studies each report a mean, a standard deviation and a sample size for a treatment group and a control group. escalc turns each study into a standardized mean difference, a random-effects model pools the nine, and a prediction interval shows where the true effect of a new study would be expected to fall.",
         ["smd", "yivi", "tau2", "I2", "Q", "REML", "ci", "ctrl", "absdiff"]),
     "leave1out-bcg" => ("Does any single trial drive the pooled result? (leave-one-out analysis)",
         "Leave-one-out analysis refits the random-effects model once for each trial, leaving that trial out, to see whether the pooled result depends on any single trial. The same call can also drop a whole group of trials at once (here the trials are grouped by how participants were assigned to treatment: alternate, random or systematic) and can report risk ratios instead of log risk ratios.",
@@ -106,8 +106,8 @@ const CODENOTE = Dict(
     "escalc-rr-bcg" => "<code>read_metadat</code> loads a CSV file that you export once from R's metadat package; <code>escalc(\"RR\"; ai, bi, ci, di)</code> asks for the log risk ratio from the four cell counts of each 2x2 table (events and non-events in the vaccinated group, then in the control group).",
     "rma-reml-confint-predict-bcg" => "<code>summary</code>, <code>confint</code> and <code>predict(res; transf = exp)</code> each print one block of output below. <code>transf = exp</code> converts the log risk ratio back to a risk ratio, where a value below 1 means fewer tuberculosis cases among the vaccinated.",
     "rma-moderators-bcg" => "In R you write <code>mods = ~ ablat + year</code>. In Julia you pass the columns by name: <code>mods = (ablat = ..., year = ...)</code> (a small named set of columns of decimal numbers, called a NamedTuple).",
-    "escalc-smd-normand" => "<code>summary(e)</code> adds the standard error of each study, its z value, p-value and confidence limits. Python and Julia print a warning (not an error) that some effect sizes are larger than 2 in absolute value; it is not part of the output blocks and does not change the numbers.",
-    "leave1out-bcg" => "In Julia the code writes <code>Metafor.leave1out(...)</code> with the package name in front. That is optional: <code>leave1out</code> is an exported name, so plain <code>leave1out(...)</code> is the same function (the earlier version of the influence functions; see Limitations). The <code>cluster</code> option drops a whole group of trials at once. The <code>NA</code> in the standard-error column after <code>transf = exp</code> is expected: a standard error is not defined after back-transformation, in R, Python and Julia alike.",
+    "escalc-smd-normand" => "<code>summary(e)</code> adds the standard error of each study, its z value, p-value and confidence limits. Julia prints a warning (not an error) that some effect sizes are larger than 2 in absolute value; it is not part of the output blocks and does not change the numbers.",
+    "leave1out-bcg" => "In Julia the code writes <code>Metafor.leave1out(...)</code> with the package name in front. That is optional: <code>leave1out</code> is an exported name, so plain <code>leave1out(...)</code> is the same function (the earlier version of the influence functions; see Limitations). The <code>cluster</code> option drops a whole group of trials at once. The <code>NA</code> in the standard-error column after <code>transf = exp</code> is expected: a standard error is not defined after back-transformation, in R and Julia alike.",
     "regtest-ranktest-bcg" => "<code>regtest(res)</code> uses the default <code>model = \"rma\"</code>; <code>model = \"lm\"</code> is the classical Egger test, which reports a t value (stored under the name zval). <code>predictor = sei</code> means the standard error of each effect. The results come back as a lookup table (a Julia Dict): read a value by name, for example <code>rt[\"pval\"]</code>. The R block shows saved reference numbers, not what R prints on screen. The rank test's <code>tau</code> is Kendall's rank correlation, not the heterogeneity tau of the other pages.",
 )
 
@@ -127,7 +127,7 @@ const NVGLOSS = [
     "The R code on this page was run live only with R 5.0-1" => "In plain words: the R code was run only in the older R version; the 5.3-4 numbers are stored reference output.",
     "Only the default optimiser control" => "In plain words: only R's default fitting settings were compared with R; other settings were not.",
     "The printed text for leave1out(res, transf=exp)" => "In plain words: the numbers were compared with R 5.3-4, but the printed layout of these two variants was compared only with the older R 5.0-1.",
-    "influence(), cooks_distance, rstudent" => "In plain words: these outlier and influence diagnostics were not run in this example; they are covered by the test suites, not re-measured here.",
+    "influence(), cooks_distance, rstudent" => "In plain words: these outlier and influence diagnostics were not run in this example. Read \"covered by the test suites\" with care: the test cases that match R (446 of 446) were run through a newer set of these functions that is not exported. The versions you get under these names are not measured against R by any test group (see Limitations).",
 ]
 nvgloss(x) = (i = findfirst(p -> occursin(p.first, x), NVGLOSS); i === nothing ? "" : " <span class=\"gloss\">" * NVGLOSS[i].second * "</span>")
 
@@ -152,7 +152,7 @@ function reading(d)
         pct = abs(1 - pr) * 100
         s = "The pooled log risk ratio is $(f4(est)) (95% confidence interval $(f4(lb)) to $(f4(ub)), p $(fp(p))). On the risk-ratio scale that is $(f4(pr)) ($(f4(pl)) to $(f4(pu))): " * (pr < 1 ? "about $(round(Int, pct))% fewer tuberculosis cases among the vaccinated, on average. " : "about $(round(Int, pct))% more tuberculosis cases among the vaccinated, on average. ")
         s *= "The trials differ from one another: tau^2 = $(f4(t2)) (95% confidence interval $(f4(t2l)) to $(f4(t2u))), I^2 = $(f2(i2))%, and the Q test gives Q = $(f4(qe)), p $(fp(qp)). "
-        s *= "The 95% prediction interval, $(f4(il)) to $(f4(iu)), is where the risk ratio of a new trial would be expected to fall" * (iu > 1 ? ". Because the upper limit is above 1 (up to about $(round(Int, (iu - 1) * 100))% higher risk in the vaccinated group), the range of plausible true effects for a new trial includes both protection and harm (the upper limit is a risk ratio of $(f4(iu)); it is the edge of the range, so a harmful true effect cannot be ruled out, but it is not an estimate of harm). The average of $(f4(pr)) therefore hides a wide range of true effects: with I^2 about $(round(Int, i2))% (the estimated share of total variability due to between-study heterogeneity rather than sampling error; it is not the size of the differences between trials), most of the variability between trials is estimated to be real heterogeneity, so the average alone does not describe what a new trial would show." : ".")
+        s *= "The 95% prediction interval, $(f4(il)) to $(f4(iu)), is the range in which the true risk ratio of a new trial would be expected to fall" * (iu > 1 ? ". Because the upper limit is above 1, the interval includes true effects up to about $(round(Int, (iu - 1) * 100))% higher risk in the vaccinated group, so in a new setting the true effect could range from strongly protective to possibly harmful (the upper limit is a risk ratio of $(f4(iu)); it is the edge of the range, so a harmful true effect cannot be ruled out, but it is not an estimate of harm). The average of $(f4(pr)) therefore hides a wide range of true effects: with I^2 about $(round(Int, i2))% (the estimated share of total variability due to between-study heterogeneity rather than sampling error; it is not the size of the differences between trials), most of the variability between trials is estimated to be real heterogeneity, so the average alone does not describe what a new trial would show." : ".")
         return s
     elseif id == "rma-moderators-bcg"
         ea = cmpj(d, "estimate: ablat"); la = cmpj(d, "ci lower: ablat"); ua = cmpj(d, "ci upper: ablat"); pa = cmpj(d, "p-value: ablat")
@@ -166,7 +166,7 @@ function reading(d)
         s *= "QM = $(f4(qm)) (p $(fp(qmp))) tests the two moderators together; QE = $(f4(qe)) (p $(fp(qep))) asks whether the trials still differ more than chance after accounting for them. R^2 = $(f2(r2))% is the share of the between-trial variance (tau^2) that the moderators account for. "
         s *= "The separate Wald test of the latitude coefficient gives QM = $(f4(bq)), p $(fp(bp)). The intercept (intrcpt) is the predicted log risk ratio at latitude 0 and year 0, which is not meaningful on its own. "
         s *= "At latitude 30 and year 1950 the predicted log risk ratio is $(f4(pm)) (95% confidence interval $(f4(pl)) to $(f4(pu)); prediction interval $(f4(il)) to $(f4(iu))). "
-        s *= "These results match R only at R's default fitting settings, that is, at the point where R's own routine stops, which is not necessarily the best fit. With tighter settings (threshold 1e-12, maxiter 1000) the intercept and tau^2 move slightly in both Python and Julia, and then the printed intercept and QM no longer match R 5.3-4 (the sizes are in the Notes)."
+        s *= "These results match R only at R's default fitting settings, that is, at the point where R's own routine stops, which is not necessarily the best fit. With tighter settings (threshold 1e-12, maxiter 1000) the intercept and tau^2 move slightly in Julia, and then the printed intercept and QM no longer match R 5.3-4 (the sizes are in the Notes)."
         return s
     elseif id == "escalc-smd-normand"
         est = cmpj(d, "pooled estimate (rma REML, control threshold 1e-12, maxiter 1000); R metafor 5.3-4")
@@ -186,7 +186,7 @@ function reading(d)
         big = [i for i in 1:k_ if abs(ys[i]) > 1]
         s = "Each yi is the effect size (SMD): the difference between the two group means in standard-deviation units. This page does not define which direction is better, so read the sign only as the direction of the difference. $(length(negs)) of the $k_ studies have yi below 0 (" * (length(negs) == 1 ? "study " : "studies ") * join(string.(negs), ", ") * "). Studies " * join(string.(big), " and ") * " are far larger in size ($(join(f4.(ys[big]), " and "))); the other negative studies lie between $(f4(minimum(ys[setdiff(negs, big)]))) and $(f4(maximum(ys[setdiff(negs, big)]))). The studies whose own 95% confidence interval excludes 0 are " * join(string.(sig), ", ") * ". "
         s *= "The pooled estimate is $(f4(est)) (95% confidence interval $(f4(lb)) to $(f4(ub)), p $(fp(p)))" * (lb < 0 < ub ? ": the interval includes 0, so this average is not statistically distinguishable from 0, although most individual studies are negative. " : ". ")
-        s *= "The studies differ by more than chance: tau^2 = $(f4(t2)) (between-study variance), I^2 = $(f2(i2))% (the estimated share of total variability due to between-study heterogeneity rather than sampling error), and the Q test gives Q = $(f4(q)), p $(fp(qp)). The 95% prediction interval is $(f4(il)) to $(f4(iu)), so a new study could plausibly show an effect on either side of 0."
+        s *= "The studies differ by more than chance: tau^2 = $(f4(t2)) (between-study variance), I^2 = $(f2(i2))% (the estimated share of total variability due to between-study heterogeneity rather than sampling error), and the Q test gives Q = $(f4(q)), p $(fp(qp)). The 95% prediction interval is $(f4(il)) to $(f4(iu)), so the true effect of a new study could plausibly lie on either side of 0."
         return s
     elseif id == "leave1out-bcg"
         est = realvec(cmprow(d, "leave1out(res): estimate")["julia"]); ex = realvec(cmprow(d, "leave1out(res, transf=exp): estimate")["julia"])
@@ -235,7 +235,7 @@ function getting_started_reading(title, sandbox)
             end
             p0 = pr.pred[1]
             s *= "In the second table, transf = exp turns the log risk ratio back into a plain risk ratio: pred = $(f4(p0))" * (p0 < 1 ? ", about $(round(Int, (1 - p0) * 100))% lower risk in group 1 than in group 2 on average" : ", about $(round(Int, (p0 - 1) * 100))% higher risk in group 1 than in group 2 on average") * ". "
-            s *= "ci.lb and ci.ub are the confidence interval for that average ($(f4(pr.ci_lb[1])) to $(f4(pr.ci_ub[1]))" * (pr.ci_lb[1] < 1 < pr.ci_ub[1] ? ", which includes 1, so no clear difference" : "") * "); pi.lb and pi.ub are the prediction interval, where the effect of a new study would be expected to fall ($(f4(pr.pi_lb[1])) to $(f4(pr.pi_ub[1])))."
+            s *= "ci.lb and ci.ub are the confidence interval for that average ($(f4(pr.ci_lb[1])) to $(f4(pr.ci_ub[1]))" * (pr.ci_lb[1] < 1 < pr.ci_ub[1] ? ", which includes 1, so no clear difference" : "") * "); pi.lb and pi.ub are the prediction interval, the range in which the true effect of a new study would be expected to fall ($(f4(pr.pi_lb[1])) to $(f4(pr.pi_ub[1])))."
             return s
         elseif title == "A meta-regression"
             f = ev(:fm)

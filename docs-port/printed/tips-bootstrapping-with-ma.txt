@@ -1,0 +1,56 @@
+#MIXED
+# res
+
+
+Random-Effects Model (k = 48; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)
+tau (square root of estimated tau^2 value):      0.2235
+I^2 (total heterogeneity / total variability):   58.37%
+H^2 (total variability / sampling variability):  2.40
+
+Test for Heterogeneity:
+Q(df = 47) = 107.1061, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2219  0.0460  4.8209  <.0001  0.1317  0.3122  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+[[0.11959004132840706, 0.33192144131318235], [0.00675403552503134, 0.10815681663561658]]
+
+0.053758921499662785 [0.04603452933784355]
+
+[0.0499410838748867, 0.02741186034891114, 0.15252064171366925]
+
+# res2
+
+
+Random-Effects Model (k = 9; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.3008 (SE = 0.2201)
+tau (square root of estimated tau^2 value):      0.5484
+I^2 (total heterogeneity / total variability):   75.92%
+H^2 (total variability / sampling variability):  4.15
+
+Test for Heterogeneity:
+Q(df = 8) = 27.2649, p-val = 0.0006
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub    
+ -0.5181  0.2236  -2.3167  0.0205  -0.9564  -0.0798  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+[[-0.9238891251798722, -0.07912864312295861], [6.974905771739411e-7, 0.7745963317424649]]
+
+[0.3007957696895146, 0.0723132071438057, 2.2027274159868866]

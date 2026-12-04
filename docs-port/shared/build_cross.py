@@ -13,8 +13,8 @@ import json, os, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PYWT = Path(os.environ.get("PYWT", "/Users/z3437171/metafor-work/metafor-py-m2"))
-JLWT = Path(os.environ.get("JLWT", "/Users/z3437171/metafor-work/Metafor.jl-m2"))
+PYWT = Path(os.environ.get("PYWT", str(Path(os.environ.get("METAFOR_WORK", Path.home() / "metafor-work")) / "metafor-py-m2")))
+JLWT = Path(os.environ.get("JLWT", str(Path(os.environ.get("METAFOR_WORK", Path.home() / "metafor-work")) / "Metafor.jl-m2")))
 NM = json.loads((HERE / "name-map.json").read_text())["names"]
 EV = {"py": json.loads((PYWT / "docs-port/_build/evidence-by-name.json").read_text()),
       "jl": json.loads((JLWT / "docs-port/_build/evidence-by-name.json").read_text())}

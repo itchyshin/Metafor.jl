@@ -139,9 +139,9 @@
   "returns_difference": "Returns a HelperFrame (fields names, cols, colattrs, rownames, attrs, cls; class starts as data.frame/escalc like R's data frame). Missing values in columns are Julia `missing`, not R's NA. Julia counts from 1 like R, so no index shift. not confirmed in the code or reports read: how R's NaN versus NA is shown for columns of the returned frame.",
   "behaviour_differences": [
    "All arguments are keyword-only in Julia (written after a semicolon); R also lets you pass them by position, so write conv_x(out=...) not conv.x(out, ...).",
-   "The methods \"qe\", \"bc\", \"mln\" and \"blue\" need the R packages estmeansd and metaBLUE and stop with a not-implemented error in Julia."
+   "The methods \"qe\", \"bc\", \"mln\" and \"blue\" are translations of the R packages estmeansd and metaBLUE (qe, bc and mln are in the optional add-on MetaforEstmeansd); blue, bc and mln agree with R to 4e-15 and qe to 6.8e-8."
   ],
-  "match_with_R": "not verified",
+  "match_with_R": "recorded as matching R; tolerance not recorded: methods qe/bc/mln/blue compared with R in JLFIX15-VERIFY (82 R calls): blue, bc, mln to 4e-15, qe to 6.8e-8; qe, bc and mln were compared with the add-on MetaforEstmeansd loaded",
   "where": "src/port/conv.jl:705",
   "status": "confirmed"
  },

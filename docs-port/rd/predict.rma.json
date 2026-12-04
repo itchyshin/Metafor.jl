@@ -1,0 +1,306 @@
+{
+ "topic": "predict.rma",
+ "title": "Predicted Values for 'rma' Objects",
+ "r_functions": [
+  "predict.rma",
+  "predict.rma.ls"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "predict",
+    "r_name": "predict.rma / predict.rma.ls",
+    "signature": "predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adjust=false, transf=nothing, targs=nothing, vcov::Bool=false, addx::Bool=false, newscale=nothing, addz::Bool=false, prob=nothing, digits=nothing, pi_type=nothing, predtype=nothing, newvi=nothing, na_action=\"na.omit\", verbose=false, kwargs...)"
+   },
+   {
+    "native_name": "predict",
+    "r_name": "predict.rma (rma.mv branch)",
+    "signature": "predict(x::RmaMv; newmods=nothing, intercept=nothing, tau2_levels=nothing, gamma2_levels=nothing, level=nothing, adjust=false, transf=nothing, targs=nothing, vcov=false, addx=false, digits=nothing, hetvar=nothing, pi_type=nothing, predtype=nothing, newvi=nothing, na_action=\"na.omit\")"
+   }
+  ]
+ },
+ "description": "The function computes predicted values for fitted models of R class \"rma\", along with prediction intervals, confidence intervals, and standard errors.",
+ "usage": [
+  "predict(x; newmods=nothing, intercept=nothing, prob=nothing, addx=false, level=nothing, adjust=false, digits=nothing, transf=nothing, targs=nothing, vcov=false)",
+  "predict(x; newmods=nothing, intercept=nothing, addx=false, newscale=nothing, addz=false, prob=nothing, level=nothing, adjust=false, digits=nothing, transf=nothing, targs=nothing, vcov=false)  # location-scale fits",
+  "predict(x::RmaMv; newmods=nothing, intercept=nothing, tau2_levels=nothing, level=nothing, adjust=false)"
+ ],
+ "arguments": [
+  {
+   "r_name": "object",
+   "native_name": "x",
+   "default": null,
+   "description": "A fitted model: an RmaUni (also RmaLs, for location-scale fits), RmaMh, RmaPeto or RmaMv object.",
+   "availability": "available",
+   "note": "Named object in R; the first positional argument here."
+  },
+  {
+   "r_name": "newmods",
+   "native_name": "newmods",
+   "default": "nothing",
+   "description": "Optional vector or matrix with the values of the moderators for which the predicted values should be calculated. See Details. A Vector, Matrix or named values are accepted.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "intercept",
+   "native_name": "intercept",
+   "default": "nothing",
+   "description": "Logical: whether the intercept should be included when calculating the predicted values for newmods. If unspecified, the intercept is automatically added when the model also included an intercept.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "tau2.levels",
+   "native_name": "tau2_levels",
+   "default": "nothing",
+   "description": "Optional vector with the levels of the inner factor when computing prediction intervals. Only relevant for rma_mv models that include more than a single tau^2 value. See Details.",
+   "availability": "available",
+   "note": "Available only for RmaMv fits."
+  },
+  {
+   "r_name": "gamma2.levels",
+   "native_name": "gamma2_levels",
+   "default": "nothing",
+   "description": "Optional vector with the levels of the inner factor when computing prediction intervals. Only relevant for rma_mv models that include more than a single gamma^2 value. See Details.",
+   "availability": "not available yet",
+   "note": "Not available in Julia yet: models with several gamma^2 values cannot be given level combinations."
+  },
+  {
+   "r_name": "hetvar",
+   "native_name": "hetvar",
+   "default": "nothing",
+   "description": "Optional numeric vector with the amount of heterogeneity for computing prediction intervals. See Details.",
+   "availability": "available",
+   "note": "A single value, or one value per predicted value. Also works for RmaMv fits."
+  },
+  {
+   "r_name": "prob",
+   "native_name": "prob",
+   "default": "nothing",
+   "description": "Optional character string (e.g., \"<0\" or \">0\") to obtain probabilistic estimates from the predictive distribution. See Details.",
+   "availability": "available",
+   "note": "For RmaMv fits, this argument is not available yet; it has no effect."
+  },
+  {
+   "r_name": "addx",
+   "native_name": "addx",
+   "default": "false",
+   "description": "Logical: whether the values of the moderator variables should be added to the returned object. See Examples.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "newscale",
+   "native_name": "newscale",
+   "default": "nothing",
+   "description": "Optional vector or matrix with the values of the scale variables for which the predicted values should be calculated. Only relevant for location-scale models. See Details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "addz",
+   "native_name": "addz",
+   "default": "false",
+   "description": "Logical: whether the values of the scale variables should be added to the returned object (location-scale models only).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "level",
+   "native_name": "level",
+   "default": "nothing",
+   "description": "Numeric value between 0 and 100 for the confidence and prediction interval level. If unspecified, the value stored in the fitted model is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "adjust",
+   "native_name": "adjust",
+   "default": "false",
+   "description": "Logical: whether the width of the confidence and prediction intervals should be adjusted with a Bonferroni correction.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "Optional integer: number of decimal places to which the printed results are rounded.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "transf",
+   "native_name": "transf",
+   "default": "nothing",
+   "description": "Optional function to transform the predicted values and interval bounds (e.g., transf=exp; see also the transf_* functions). If unspecified, no transformation is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "targs",
+   "native_name": "targs",
+   "default": "nothing",
+   "description": "Optional arguments needed by the function given to transf. For transf_exp_int and similar integral transformations the tau^2 value is taken from the model when targs is not given.",
+   "availability": "available",
+   "note": "For RmaMv fits, this argument is not available yet."
+  },
+  {
+   "r_name": "vcov",
+   "native_name": "vcov",
+   "default": "false",
+   "description": "Logical: whether the variance-covariance matrix of the predicted values should also be returned. Ignored when transf is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "kwargs...",
+   "default": null,
+   "description": "Other keyword arguments. Unknown names are ignored with a warning.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "predtype (via ...)",
+   "native_name": "predtype",
+   "default": "nothing",
+   "description": "How the prediction interval is computed: \"default\", \"simple\", \"riley\" (Riley et al., 2011; see Note) or \"t\" followed by a number of degrees of freedom (e.g., \"t5\").",
+   "availability": "available",
+   "note": "For RmaMv fits use pi_type, which accepts only \"default\" or \"simple\"."
+  },
+  {
+   "r_name": "pi.type (via ...)",
+   "native_name": "pi_type",
+   "default": "nothing",
+   "description": "Older name of predtype, kept for compatibility.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "newvi (via ...)",
+   "native_name": "newvi",
+   "default": "nothing",
+   "description": "Optional sampling variance(s) of new studies, added to the variance of the prediction interval.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "",
+   "native_name": "na_action",
+   "default": "\"na.omit\"",
+   "description": "Native argument: how missing values in the predicted results are handled (\"na.omit\", \"na.exclude\", \"na.pass\"), replacing R's global na.action option.",
+   "availability": "available",
+   "note": "Julia only."
+  },
+  {
+   "r_name": "",
+   "native_name": "verbose",
+   "default": "false",
+   "description": "Native argument accepted for compatibility with R's internal call; it has no visible effect.",
+   "availability": "available",
+   "note": "Julia only."
+  }
+ ],
+ "details": [
+  "In an equal-effects model, predict(x) gives the average effect estimated for the studies that make up the meta-analysis. This equals the estimated intercept of the equal-effects model (i.e., $\\hat{\\theta}$).",
+  "In a random-effects model, predict(x) gives the estimated mean effect for the hypothetical population of studies. The meta-analysis is assumed to include a random sample of studies from that population. This equals the estimated intercept of the random-effects model (i.e., $\\hat{\\mu}$).",
+  "In models with one or more moderators, predict(x) gives $\\hat{y} = Xb$, where $X$ is the model matrix (see model_matrix_rma) and $b$ the vector of estimated coefficients (see coef). In words, these are the estimated average effects at the moderator values that belong to the $k$ studies (the 'fitted values' of the $k$ studies).",
+  "To predict for $k_{new}$ hypothetical new studies and $p'$ moderator variables, supply the new moderator values by setting newmods to a $k_{new} \\times p'$ matrix. If newmods is a vector, only one predicted value is computed. If the model has just one moderator, a predicted value is returned for each vector element instead. A model with an intercept has a model matrix with $p' + 1$ columns, and the intercept is then added to newmods automatically, unless intercept=false. Alternatively, newmods can be a $k_{new} \\times (p'+1)$ matrix. The intercept argument is then ignored, and the matrix's first column decides whether the intercept is included in the predictions. Factors in the original model are turned into suitable contrast variables inside the rma_uni function, so newmods must actually contain the values of the contrast variables. If the newmods matrix has row names, the output uses them as labels for the predictions.",
+  "The function also gives a prediction interval for random/mixed-effects models (Riley et al., 2011, but see Note). Its level% range is the estimated range containing level% of the true effects in the population of studies. Hence a new study from that population has a true effect inside the interval in level% of cases.",
+  "Analogously, a string such as prob=\"<0\" or prob=\">0\" given to the prob argument estimates, from the predictive distribution, what proportion of the true effects lies below or above 0 (or another cutoff, for instance a value that is minimally useful clinically). Put differently, it is the probability that a new study drawn from the same population has a true effect below or above the specified cutoff (e.g., $\\Pr(\\theta_{i,new} < 0)$ or $\\Pr(\\theta_{i,new} > 0)$).",
+  "For random-effects models fitted with rma_mv, the model may contain several $\\tau^2$ values. This happens when the random argument contains an '~ inner | outer' term and struct=\"HCS\", \"DIAG\", \"HAR\" or \"UN\". The function then gives prediction intervals for every level of the inner factor, because the intervals depend on the $\\tau^2$ value. The tau2_levels argument can instead pick the level(s) for which a prediction interval is returned. A second '~ inner | outer' term with several $\\gamma^2$ values gives prediction intervals for all pairings of the inner factors' levels. The tau2_levels and gamma2_levels arguments can instead pick the level combination(s). In Julia, gamma2_levels is not available yet.",
+  "When newmods is used with mixed-effects models fitted with rma_mv that contain several $\\tau^2$ (and several $\\gamma^2$) values, the tau2_levels (and gamma2_levels) argument must give the levels of the inner factor(s), as a vector of length $k_{new}$. This yields the appropriate prediction interval(s). Without it, the bounds are missing. As an alternative, hetvar takes a vector giving the heterogeneity amount to use for each predicted value. The hetvar argument is not yet available in Julia.",
+  "For location-scale models fitted with rma_uni, newmods supplies the moderator values of the $p'$ moderator variables in the model, and newscale supplies those of the $q'$ scale variables. Whenever newmods is given, predicted effects are computed for those moderator values. Prediction intervals additionally require the matching newscale values. With only newscale given (and no newmods), what comes back are the predicted log-transformed $\\tau^2$ values (when a log link is used) for the supplied scale values. Setting transf=exp then yields the predicted $\\tau^2$ values themselves.",
+  "With several predicted values, setting adjust=true yields intervals (confidence and prediction) with a Bonferroni-corrected width. For example, the function gives $(100 - 5/k_{new})$% CIs instead of 95% CIs, where $k_{new}$ counts the predicted values that were computed."
+ ],
+ "value": {
+  "summary": "A PredictRma object for RmaUni, RmaLs, RmaMh and RmaPeto fits (fields as properties, e.g. p.ci_lb; it prints like R; as_data_frame turns it into a data frame), and a NamedTuple for RmaMv fits. If vcov=true, the result is a pair: the object described here and the variance-covariance matrix of the predicted values.",
+  "fields": [
+   {
+    "r_name": "pred",
+    "native_name": "pred",
+    "description": "Predicted value(s)."
+   },
+   {
+    "r_name": "se",
+    "native_name": "se",
+    "description": "Corresponding standard error(s)."
+   },
+   {
+    "r_name": "ci.lb",
+    "native_name": "ci_lb",
+    "description": "Lower bound of the confidence interval(s)."
+   },
+   {
+    "r_name": "ci.ub",
+    "native_name": "ci_ub",
+    "description": "Upper bound of the confidence interval(s)."
+   },
+   {
+    "r_name": "pi.lb",
+    "native_name": "pi_lb",
+    "description": "Lower bound of the prediction interval(s) (only for random/mixed-effects models)."
+   },
+   {
+    "r_name": "pi.ub",
+    "native_name": "pi_ub",
+    "description": "Upper bound of the prediction interval(s) (only for random/mixed-effects models)."
+   },
+   {
+    "r_name": "prob",
+    "native_name": "prob",
+    "description": "Probabilistic estimate(s) from the predictive distribution (only when prob was specified)."
+   },
+   {
+    "r_name": "tau2.level",
+    "native_name": "tau2_level",
+    "description": "The level(s) of the inner factor (only for rma_mv models with multiple tau^2 values)."
+   },
+   {
+    "r_name": "gamma2.level",
+    "native_name": "gamma2_level",
+    "description": "The level(s) of the inner factor (only for rma_mv models with multiple gamma^2 values). Not available in Julia yet."
+   },
+   {
+    "r_name": "X",
+    "native_name": "X",
+    "description": "The moderator value(s) used to calculate the predicted values (only when addx=true)."
+   },
+   {
+    "r_name": "Z",
+    "native_name": "Z",
+    "description": "The scale value(s) used to calculate the predicted values (only when addz=true and only for location-scale models)."
+   },
+   {
+    "r_name": "...",
+    "native_name": "...",
+    "description": "Some additional elements (e.g., slab, digits, transf)."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "Confidence and prediction intervals are constructed based on the critical values from a standard normal distribution (i.e., $\\pm 1.96$ for level=95). When the model was fitted with test=\"t\", \"knha\", \"hksj\" or \"adhoc\", then a t-distribution with $k-p$ degrees of freedom is used, where $p$ denotes the total number of columns of the model matrix (i.e., counting the intercept term if the model includes one).\n\nFor a random-effects model (where $p=1$) fitted with rma_uni, note that this differs slightly from Riley et al. (2011), who suggest to use a t-distribution with $k-2$ degrees of freedom for constructing the prediction interval. Neither a normal, nor a t-distribution with $k-1$ or $k-2$ degrees of freedom is correct; all of these are approximations. The computations are done in the way described above, so that the prediction interval is identical to the confidence interval when $\\hat{\\tau}^2 = 0$, which could be argued is the logical thing that should happen. If the prediction interval for a random-effects model should be computed as described by Riley et al. (2011), then one can use predtype=\"riley\" (and for mixed-effects meta-regression models, the function then uses $k-p-1$ degrees of freedom).\n\nThe predicted values are based only on the fixed effects of the model. Best linear unbiased predictions (BLUPs) that combine the fitted values based on the fixed effects and the estimated contributions of the random effects can be obtained with blup (currently only for rma_uni fits).\n\nWhen using the transf argument, the transformation is applied to the predicted values and the corresponding interval bounds. The standard errors are omitted from the printed output. Also, vcov=true is ignored when using the transf argument.",
+ "references": [
+  "Hedges, L. V., & Olkin, I. (1985). Statistical methods for meta-analysis. San Diego, CA: Academic Press.",
+  "Riley, R. D., Higgins, J. P. T., & Deeks, J. J. (2011). Interpretation of random effects meta-analyses. British Medical Journal, 342, d549. https://doi.org/10.1136/bmj.d549",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03",
+  "Viechtbauer, W., & López-López, J. A. (2022). Location-scale models for meta-analysis. Research Synthesis Methods. 13(6), 697--715. https://doi.org/10.1002/jrsm.1562"
+ ],
+ "see_also": [
+  "fitted",
+  "blup",
+  "addpoly_predict"
+ ],
+ "examples": {
+  "file": "examples/rd/predict.rma.jl",
+  "note": "The R examples of this help page, translated line by line."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "julia_only": {
+  "names": "Element names for a vector newmods (R: names(newmods)), matched to the predictors of the model (Matreg models).",
+  "colnames": "Column names for a matrix newmods, used to match its columns to the predictors of the model.",
+  "rownames": "Row names for a matrix newmods, used to label the predicted values."
+ }
+}

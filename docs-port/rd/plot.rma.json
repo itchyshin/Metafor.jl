@@ -1,0 +1,107 @@
+{
+ "topic": "plot.rma",
+ "title": "Plot Method for Fitted Models",
+ "r_functions": [
+  "plot.rma.uni",
+  "plot.rma.mh",
+  "plot.rma.peto",
+  "plot.rma.glmm",
+  "plot.rma.mv"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "plot_rma",
+    "r_name": "plot.rma.uni / plot.rma.mh / plot.rma.peto",
+    "signature": "plot_rma(x::Union{RmaUni,RmaMh,RmaPeto}; rec=nothing, qqplot=false, forest_kw=(;), funnel_kw=(;), radial_kw=(;), draw=false, file=nothing)"
+   },
+   {
+    "native_name": "plot_rma_mv",
+    "r_name": "plot.rma.mv",
+    "signature": "plot_rma_mv(x; qqplot=false, kw...)"
+   },
+   {
+    "native_name": "plot_rma_glmm",
+    "r_name": "plot.rma.glmm",
+    "signature": "plot_rma_glmm(x; qqplot=false, kw...)"
+   }
+  ]
+ },
+ "description": "Plot functions that take a fitted model as input. R classes \"rma.uni\", \"rma.mh\", \"rma.peto\" and \"rma.glmm\" are covered.",
+ "usage": [
+  "plot_rma(res)",
+  "plot_rma(res; forest_kw=(slab=slab,))"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "required",
+   "description": "a fitted model of R class \"rma.uni\", \"rma.mh\", or \"rma.peto\". The method is not (yet) implemented for models of class \"rma.glmm\" or \"rma.mv\".",
+   "availability": "available",
+   "note": "plot_rma_mv and plot_rma_glmm exist and raise the same error as R."
+  },
+  {
+   "r_name": "qqplot",
+   "native_name": "qqplot",
+   "default": "false",
+   "description": "logical to specify whether a normal QQ plot should be drawn (the default is false).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "forest_kw, funnel_kw, radial_kw",
+   "default": "(;)",
+   "description": "other arguments.",
+   "availability": "available",
+   "note": "NamedTuples of options passed to the forest, funnel and radial panels."
+  },
+  {
+   "r_name": "(native) draw",
+   "native_name": "draw",
+   "default": "false",
+   "description": "logical: whether to render the figure.",
+   "availability": "available",
+   "note": "Native-only argument."
+  },
+  {
+   "r_name": "(native) ax / rec, file",
+   "native_name": "rec, file",
+   "default": "nothing, nothing",
+   "description": "where to draw or record.",
+   "availability": "available",
+   "note": "Native-only arguments: an existing drawing record, and a file path for the rendered figure."
+  }
+ ],
+ "details": [
+  "Four plots are produced. A model without moderators gives a forest, a funnel and a radial plot, plus a plot of the standardized residuals. With qqplot=true, a normal QQ plot of these residuals takes the place of the last plot.",
+  "A model with moderators gives a forest plot and a funnel plot, then the standardized residuals plotted against the fitted values, and finally a plot of the standardized residuals. With qqplot=true, the last plot is swapped for a normal QQ plot of these residuals."
+ ],
+ "value": {
+  "summary": "A NamedTuple with the drawing record of the four panels. R returns nothing useful.",
+  "fields": [
+   {
+    "r_name": "",
+    "native_name": "trace",
+    "description": "the recorded drawing primitives (native-only)."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "If the number of studies is large, the forest plot may become difficult to read due to the small font size. Making the figure taller should provide more space.",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "forest_trace",
+  "funnel_trace",
+  "radial",
+  "qqnorm"
+ ],
+ "examples": {
+  "file": "examples/rd/plot.rma.jl",
+  "note": "Both R examples are translated; qqplot=true adds the normal QQ plot as the fourth panel."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

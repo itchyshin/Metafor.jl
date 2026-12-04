@@ -1,0 +1,205 @@
+{
+ "topic": "cumul",
+ "title": "Cumulative Meta-Analysis for 'rma' Objects",
+ "r_functions": [
+  "cumul",
+  "cumul.rma.uni",
+  "cumul.rma.mh",
+  "cumul.rma.peto"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "cumul",
+    "r_name": "cumul",
+    "signature": "cumul(x::Union{RmaUni,MhPetoRefit}; order=nothing, digits=nothing, transf=nothing, targs=nothing, collapse=false, decreasing=false, na_action=\"na.omit\")"
+   }
+  ]
+ },
+ "description": "Carries out a 'cumulative meta-analysis' by fitting the specified model again and again, adding one more estimate each time.",
+ "usage": [
+  "cumul(x; order=nothing, digits=nothing, transf=nothing, targs=nothing, collapse=false, decreasing=false, na_action=\"na.omit\")",
+  "cumul(res; order=dat.year, transf=exp, collapse=true)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "(required)",
+   "description": "An object of class \"rma.uni\", \"rma.mh\", or \"rma.peto\".",
+   "availability": "available",
+   "note": "An RmaUni (no moderators) object, or a Mantel-Haenszel or Peto fit from rma_mh_with_data or rma_peto_with_data; positional."
+  },
+  {
+   "r_name": "order",
+   "native_name": "order",
+   "default": "nothing",
+   "description": "Optional argument to specify a variable based on which the estimates will be ordered for the cumulative meta-analysis.",
+   "availability": "available",
+   "note": "A Vector of the same length as the original data (for example dat.year)."
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "Optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "transf",
+   "native_name": "transf",
+   "default": "nothing",
+   "description": "Optional argument to specify a function to transform the model coefficients and interval bounds (e.g., transf=exp). If unspecified, no transformation is used.",
+   "availability": "available",
+   "note": "A function, for example exp."
+  },
+  {
+   "r_name": "targs",
+   "native_name": "targs",
+   "default": "nothing",
+   "description": "Optional arguments needed by the function specified under transf.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "collapse",
+   "native_name": "collapse",
+   "default": "false",
+   "description": "Logical to specify whether estimates with the same value of the order variable should be added simultaneously (the default is FALSE).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "progbar",
+   "native_name": "",
+   "default": "",
+   "description": "Logical to specify whether a progress bar should be shown (the default is FALSE).",
+   "availability": "not available yet",
+   "note": "Not available in Julia yet; no progress bar is shown."
+  },
+  {
+   "r_name": "...",
+   "native_name": "",
+   "default": "",
+   "description": "Other arguments.",
+   "availability": "not available yet",
+   "note": "Not available in Julia yet; the extra arguments are listed below as named keywords."
+  },
+  {
+   "r_name": "decreasing",
+   "native_name": "decreasing",
+   "default": "false",
+   "description": "Sort the order variable in decreasing instead of increasing order (passed through ... in R).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "",
+   "native_name": "na_action",
+   "default": "\"na.omit\"",
+   "description": "How to handle studies with missing values: \"na.omit\", \"na.exclude\", \"na.pass\" or \"na.fail\" (R takes this from options(na.action)).",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "A cumulative meta-analysis shows how evidence accumulates (for instance, evidence on how well a particular treatment or intervention works) as effect size estimates enter the analysis, typically in chronological order (Chalmers & Lau, 1993, and Lau et al., 1995). With $k$ estimates, this means $k$ meta-analyses: the first uses only the first estimate, the second the first and second, the third estimates 1 to 3, and so forth until all $k$ estimates are included.",
+  "With models fitted by rma_uni, the model must have no moderators (i.e., it is an equal-effects or a random-effects model).",
+  "If argument order is left unspecified, estimates are added in the order they have in the original dataset.",
+  "A variable given for order is assumed to be as long as the dataset originally used for fitting the model. Any subsetting, and any dropping of rows that have missing values, done during the model fitting is automatically applied to the variable passed through the order argument.",
+  "Normally, one estimate is added at a time. If the order argument gets a variable and collapse is true, though, estimates that share the same order value are added together."
+ ],
+ "value": {
+  "summary": "A Dict{String,Any} keyed by R's names (\"estimate\", \"ci.lb\", ...), like R's list.rma object (class c(\"list.rma\",\"cumul.rma\")). When the model was fitted with test=\"t\", \"knha\", \"hksj\" or \"adhoc\", zval is called tval. The object prints like R's print.list.rma; as_data_frame gives a data frame; forest_cumul_trace draws a cumulative forest plot and plot_cumul offers a different visualization.",
+  "fields": [
+   {
+    "r_name": "k",
+    "native_name": "k",
+    "description": "number of estimates included in the analysis."
+   },
+   {
+    "r_name": "estimate",
+    "native_name": "estimate",
+    "description": "the pooled estimates."
+   },
+   {
+    "r_name": "se",
+    "native_name": "se",
+    "description": "corresponding standard errors."
+   },
+   {
+    "r_name": "zval",
+    "native_name": "zval",
+    "description": "corresponding test statistics."
+   },
+   {
+    "r_name": "pval",
+    "native_name": "pval",
+    "description": "corresponding p-values."
+   },
+   {
+    "r_name": "ci.lb",
+    "native_name": "ci.lb",
+    "description": "lower bounds of the confidence intervals."
+   },
+   {
+    "r_name": "ci.ub",
+    "native_name": "ci.ub",
+    "description": "upper bounds of the confidence intervals."
+   },
+   {
+    "r_name": "Q",
+    "native_name": "Q",
+    "description": "test statistics for the test of heterogeneity."
+   },
+   {
+    "r_name": "Qp",
+    "native_name": "Qp",
+    "description": "corresponding p-values."
+   },
+   {
+    "r_name": "tau2",
+    "native_name": "tau2",
+    "description": "estimated amount of heterogeneity (only for random-effects models)."
+   },
+   {
+    "r_name": "I2",
+    "native_name": "I2",
+    "description": "values of $I^2$."
+   },
+   {
+    "r_name": "H2",
+    "native_name": "H2",
+    "description": "values of $H^2$."
+   },
+   {
+    "r_name": "order",
+    "native_name": "order",
+    "description": "values of the order variable (if specified)."
+   },
+   {
+    "r_name": "...",
+    "native_name": "...",
+    "description": "other arguments."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "When using the transf option, the transformation is applied to the pooled estimates and the corresponding interval bounds. The standard errors are then set equal to missing (NaN) and are omitted from the printed output.",
+ "references": [
+  "Chalmers, T. C., & Lau, J. (1993). Meta-analytic stimulus for changes in clinical trials. Statistical Methods in Medical Research, 2(2), 161-172. https://doi.org/10.1177/096228029300200204",
+  "Lau, J., Schmid, C. H., & Chalmers, T. C. (1995). Cumulative meta-analysis of clinical trials builds evidence for exemplary medical care. Journal of Clinical Epidemiology, 48(1), 45-57. https://doi.org/10.1016/0895-4356(94)00106-z",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "forest_cumul_trace",
+  "plot_cumul",
+  "leave1out"
+ ],
+ "examples": {
+  "file": "examples/rd/cumul.jl",
+  "note": ""
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

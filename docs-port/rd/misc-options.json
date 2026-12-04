@@ -1,0 +1,184 @@
+{
+ "topic": "misc-options",
+ "title": "Miscellaneous Options and Features",
+ "r_functions": [
+  "misc-options",
+  "setmfopt",
+  "getmfopt"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "setmfopt",
+    "r_name": "setmfopt",
+    "signature": "setmfopt(; space, digits, style, theme, fg, bg, kwargs...)"
+   },
+   {
+    "native_name": "getmfopt",
+    "r_name": "getmfopt",
+    "signature": "getmfopt(name=nothing; default=nothing)"
+   },
+   {
+    "native_name": "reset_mfopt",
+    "r_name": null,
+    "signature": "reset_mfopt()"
+   }
+  ]
+ },
+ "description": "This page collects assorted options and features that have no better home elsewhere. The R help page lacks arguments of its own, and the options described below belong to setmfopt and getmfopt.",
+ "usage": [
+  "setmfopt(; digits=(est=2, se=3, test=2, pval=3, ci=2, var=3, sevar=3, fit=3, het=3))",
+  "setmfopt(; space=false)",
+  "setmfopt(; theme=\"custom\", fg=\"gray95\", bg=\"gray10\")",
+  "getmfopt(\"digits\")"
+ ],
+ "arguments": [
+  {
+   "r_name": null,
+   "native_name": "space (setmfopt)",
+   "default": "true",
+   "description": "whether an empty line is added before and after printed output.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "digits (setmfopt)",
+   "default": "nothing",
+   "description": "a number, a Vector, or a NamedTuple / Dict naming the parts of the output (est, se, test, pval, ci, var, sevar, fit, het).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "style (setmfopt)",
+   "default": "nothing",
+   "description": "styles for parts of the output (a NamedTuple, Dict or Vector of Pairs), or false to switch styling off. Stored only; colored output is not available yet.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "theme (setmfopt)",
+   "default": "nothing",
+   "description": "plot theme: \"default\", \"light\", \"dark\", \"auto\", \"custom\", or the variants ending in 2.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "fg, bg (setmfopt)",
+   "default": "nothing",
+   "description": "foreground and background colors for theme=\"custom\".",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "name (getmfopt)",
+   "default": "nothing",
+   "description": "name of the option to return; if nothing, all options are returned (a Vector of Pairs).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "default (getmfopt)",
+   "default": "nothing",
+   "description": "value returned if the option is not set.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  {
+   "heading": "Specifying the Confidence Level",
+   "paragraphs": [
+    "A level argument in several functions of the package sets the confidence level used for confidence (and prediction) intervals. By convention, 95% is the default level throughout the package. Values >= 1 count as coverage percentages. Values between 0.5 and 1 count as coverage proportions. Values below 0.5 count as (two-sided) alpha values. Hence level=95, level=0.95 and level=0.05 all give the same result (the exception is level=0, which is always a 0% confidence level)."
+   ]
+  },
+  {
+   "heading": "Controlling the Number of Digits in the Output",
+   "paragraphs": [
+    "A digits argument in many functions of the package controls the number of digits shown when numeric values are printed. For more control, give it in the form digits=(est=2, se=3, test=2, pval=3, ci=2, var=3, sevar=3, fit=3, het=3), as a named NamedTuple (or Dict). Its elements set the number of digits for different aspects of the output: est for estimates (such as effect sizes, model coefficients and predicted values), se for standard errors, test for test statistics, pval for p-values, ci for confidence/prediction interval bounds, var for sampling variances and variance components, sevar for their standard errors, fit for fit statistics, and het for heterogeneity statistics.",
+    "Rather than giving this argument in each call, setmfopt(digits=...) sets the number of digits for the different elements once. For example, setmfopt(digits=(est=2, se=3, test=2, pval=3, ci=2, var=3, sevar=3, fit=3, het=3)) might be a reasonable setting for analyses of various kinds of standardized effect size measures.",
+    "getmfopt returns the stored options. In this version, however, the options digits, space and style are not yet read by most print methods (a few do read space), and the theme options are not yet read by the plotting functions."
+   ]
+  },
+  {
+   "heading": "Styled Output with the crayon Package",
+   "paragraphs": [
+    "In R, colored output comes from the crayon package, which metafor uses automatically whenever it is available (installed and loaded), provided the terminal supports ANSI color/highlight codes. The color style can be changed with setmfopt(style=...). Its elements legend, verbose, message, warning, stop, result, text, section, na, body2, body1 and header specify the styles of the various parts of the output. setmfopt(style=false) turns styling off.",
+    "In Julia, setmfopt takes a style option (given as a NamedTuple, a Dict or a Vector of Pairs, with false switching styling off) and keeps it, Colored output does not exist yet in Julia. Everything printed is plain text."
+   ]
+  },
+  {
+   "heading": "Removing Empty Lines Before and After the Output",
+   "paragraphs": [
+    "Printed output normally gets an empty line before and after it. Setting setmfopt(space=false) suppresses these lines, which makes the output more compact."
+   ]
+  },
+  {
+   "heading": "Dark Mode for Plots",
+   "paragraphs": [
+    "By default plots use a white background and a black plotting color (together with other darker colors). In R, every plotting function of the package is built so that a dark background is easy to switch on: choose a dark color for the background (e.g., \"black\" or \"gray10\") and the foreground to a bright color (e.g., \"gray90\", \"gray95\", or \"white\"), for example with setmfopt(theme=\"custom\", fg=\"gray95\", bg=\"gray10\"). Figures that draw further plot elements in extra colors then choose colors that suit the background you picked. setmfopt(theme=\"dark\") puts all plots in dark mode, and in RStudio theme=\"auto\" (or \"auto2\") follows the RStudio theme.",
+    "In Julia, setmfopt validates and keeps theme (one of \"default\", \"light\", \"dark\", \"auto\", \"custom\", or one of these with a trailing 2), fg and bg. Plotting functions do not read these settings yet."
+   ]
+  },
+  {
+   "heading": "Version Check",
+   "paragraphs": [
+    "In R, when the package is loaded in an interactive session, the installed version is checked against the CRAN release (or, with METAFOR_VERSION_CHECK=\"devel\", against the development version on GitHub). If a newer version exists, the user is notified. Setting the environment variable METAFOR_VERSION_CHECK=FALSE or options(metafor=list(check=FALSE)) switches the check off. The Julia package performs no such check."
+   ]
+  },
+  {
+   "heading": "Model Fitting / Processing Time",
+   "paragraphs": [
+    "In R, the processing time is recorded, in seconds, as element time by the model fitting functions (selmodel, rma.mv, rma.glmm, rma.peto, rma.mh, rma.uni) and by various other functions (for instance confint, cumul, leave1out, profile, rstudent). With the argument time=TRUE, it is printed. In Julia, the model fitting functions accept the time argument, though it does not yet record or print the processing time."
+   ]
+  },
+  {
+   "heading": "Model Object Sizes",
+   "paragraphs": [
+    "In R, the objects the model fitting functions return hold the information that method functions need, so they can get large. The undocumented argument outlist reduces the size: outlist=\"minimal\" keeps only what printing the object requires, and a string such as outlist=\"coef=beta, vcov=vb\" names the objects to keep. Method functions are not guaranteed to work with a reduced set of information. In Julia, the model fitting functions accept outlist but it has no effect yet, and it always returns the complete object."
+   ]
+  },
+  {
+   "heading": "Load Balancing",
+   "paragraphs": [
+    "In R, several functions can run in parallel (e.g., profile with parallel=\"snow\"), and pbapply::pboptions(use_lb=TRUE) enables load balancing. This feature belongs to R's parallel package, and Julia has no equivalent."
+   ]
+  }
+ ],
+ "value": {
+  "summary": "setmfopt returns nothing; getmfopt returns the value of the chosen option, all options, or default.",
+  "fields": []
+ },
+ "sections": [],
+ "note": [
+  "Options set with setmfopt stay in effect for the session; set an option to nothing to remove it."
+ ],
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "setmfopt",
+  "getmfopt",
+  "reset_mfopt"
+ ],
+ "examples": {
+  "file": null,
+  "note": "The R help page has no examples section; the code snippets in 'Details' illustrate setmfopt. No example script exists for this topic."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "r_pre_after": {
+  "1": 2,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0
+ }
+}

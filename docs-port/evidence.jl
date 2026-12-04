@@ -1,14 +1,13 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Evidence table for the Julia documentation site.
-# Every number below is copied from a lane report or MORNING.md; nothing here is measured by the generator.
+# Every number below is copied from a project report; nothing here is measured by the generator.
 # Rule: a name appears under `names` only when the report names its function group. Names in `loose` belong to the
-# lane's export list for that group but are not itemised in the report. Any export in neither list is NOT VERIFIED.
+# export list for that group but are not itemised in the report. Any export in neither list is NOT VERIFIED.
 #
-# Source tags:
-#   MORNING  = planning/overnight/MORNING.md   (section numbers in the tag)
-#   W2/W3/W4/W5 = planning/overnight/W<n>-REPORT.md
-#   COV-W1h  = planning/w1/helpers-COVERAGE.md,  COV-W1r = planning/w1/reshape-COVERAGE.md,  COV-W1e = planning/w1/escalc-COVERAGE.md
-#   COV-W6   = planning/w6/w6-COVERAGE.md
+# Source tags (the tag names the project report a number comes from; the page text replaces them with a plain wording):
+#   MORNING   = the summary report (section numbers in the tag)
+#   W2..W5    = the group reports of the four test groups (rma, plots, diagnostics, multivariate)
+#   COV-W1h, COV-W1r, COV-W1e, COV-W6 = the coverage tables of the helpers, reshape, escalc and glmm groups
 
 struct Ev
     id::String
@@ -58,7 +57,7 @@ const EVIDENCE = Ev[
        ["rma", "rma_uni", "Rma", "RmaUni", "RmaLs"], String[],
        "409",
        "403 matched (lead's own re-run: 403 pass, 6 fail).",
-       "ls-norm flat likelihood: alpha2 -37.2 vs R -24.2 (relative 0.54), because R's nlminb stops on a flat likelihood. measure=GEN (R reads a yi attribute JSON cannot carry). rma.ls link=identity, optbeta and randhet are not ported. GENQM needs CompQuadForm farebrother, which is not ported.",
+       "ls-norm flat likelihood: alpha2 -37.2 vs R -24.2 (relative 0.54), because R's nlminb stops on a flat likelihood. measure=GEN (R reads a yi attribute JSON cannot carry). At the time of this record rma.ls link=identity, optbeta and randhet and GENQM (CompQuadForm farebrother) were not ported; link=identity, optbeta and randhet have been translated since and were checked against fresh R output (1 December ledger); GENQM is translated too but could not be compared with R, because CompQuadForm is not installed in the R used.",
        "MORNING.md sections 3, 4; W2-REPORT.md"),
     Ev("rma_mh_peto", "rma.mh and rma.peto",
        ["rma_mh", "rma_peto", "RmaMh", "RmaPeto"], String[],
@@ -74,17 +73,17 @@ const EVIDENCE = Ev[
        "1291 matched (lane report; W2 reports its re-run, the lead could not itemise the Julia suite, which prints aggregate failures).",
        "confint for ls ML/REML: R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2).",
        "MORNING.md sections 3, 4; W2-REPORT.md",
-       note="The influence generics (leave1out, hatvalues, rstandard, rstudent, cooks_distance, dfbetas) exported by Julia are W2's versions. W4's versions live in the unexported W4Influence module and match R on 446 of 446 oracle cases, but that is a different function (W2-REPORT.md follow-up: the Julia swap was tried and rolled back). W2 is still changing these functions."),
+       note="The influence generics (leave1out, hatvalues, rstandard, rstudent, cooks_distance, dfbetas) exported by Julia are W2's versions. W4's versions live in the unexported InfluenceFamily module and match R on 446 of 446 oracle cases, but that is a different function (W2-REPORT.md follow-up: the Julia swap was tried and rolled back). W2 is still changing these functions."),
     Ev("print", "print and summary texts",
        ["SummaryRma", "SummaryRmaX"], ["rtext"],
        "520",
        "517 matched (lane report; 478 exact, 39 ls within 5e-3). The Julia suite prints aggregate failures, so the lead could not itemise it.",
        "Julia: 3 confint ls_REML texts do not match.",
        "MORNING.md section 4; W2-REPORT.md"),
-    Ev("influence_w4", "cumul and the W4 influence family",
+    Ev("influence_family", "cumul and the W4 influence family",
        ["cumul"], String[],
        "446 (influence family: rma.uni, mh, peto, mv)",
-       "446 of 446 (lead's re-run), measured through the W4Influence module.",
+       "446 of 446 (lead's re-run), measured through the InfluenceFamily module.",
        "rma.mv reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the port optimiser).",
        "MORNING.md section 4; W4-REPORT.md",
        note="W3 also kept private copies of cumul for the plot traces (W3-REPORT.md decision 2)."),
@@ -127,13 +126,20 @@ const EVIDENCE = Ev[
     Ev("selmodel", "selmodel (17 BFGS types)",
        ["selmodel", "RmaUniSelmodel"], String[],
        "212 (35 are R errors)", "208 matched (lane report).",
-       "4 not ported: Nelder-Mead, nlminb and stepcon (Rsolnp/nloptr) optimisers.",
-       "MORNING.md section 4; W4-REPORT.md"),
+       "4 not ported: Nelder-Mead, nlminb and stepcon (Rsolnp/nloptr) optimisers. Since this record Nelder-Mead, nlminb and stepcon (a translation of Rsolnp, JLFIX15) are available; the 2 stepcon cases of the old oracle were made without Rsolnp and are stale (stepcon now fits). JLFIX15-VERIFY (26 new R cases): stepcon interior fits agree with R to 4.5e-7, fits with deltas on the bound to 1.6e-4 (R itself is not reproducible there), LRT.tau2 of stepcon is decided by rounding in R; nloptr, alabama and constrOptim.nl are not available.",
+       "MORNING.md section 4; W4-REPORT.md; JLFIX15-VERIFY"),
+    Ev("conv_fivenum", "conv.fivenum (methods qe, bc, mln and blue)",
+       ["conv_fivenum"], String[],
+       "82 new R 5.3-4 calls (estmeansd 1.0.1, metaBLUE 1.0.0), made by a second person",
+       "Matched in all 82 calls (second-person check, JLFIX15-VERIFY): blue 2.9e-15, bc 2.7e-15 and mln 3.7e-15 relative (bc and mln with seed=); qe up to 6.8e-8 relative (a gamma fit; the L-BFGS-B stopping point and two stand-in quantile functions differ), 3.6e-9 for a log-normal row, other rows 3e-13 or better. The selected distribution, errors, warnings and the dist attribute equal R's.",
+       "none recorded",
+       "JLFIX15-VERIFY section 1",
+       note="The methods qe, bc and mln (estmeansd, GPL-3.0-or-later) are in the separate optional add-on MetaforEstmeansd and are checked with it loaded; blue (metaBLUE, GPL-2 only) is in the package, which is GPL-2.0-only."),
     Ev("rma_mv", "rma.mv",
        ["rma_mv", "RmaMv"], String[],
        "101 full fits (without R error); 94 likelihood checks at R's estimates that can be fixed",
        "Full fits: 97 of 101 matched (lane report). Likelihood at R's estimates: 93 of 94 (lane report).",
-       "R's nlminb stops short: 1e-6 to 1e-4 in p-values and tau2 (berkey and kon optimizer cases up to 9e-4 in p-values). sp-SPGAU and two-UN-HCS differ because R stops at a worse optimum; two-UN-HCS makes the Julia port raise a convergence error; sp-SPLIN: R's nlminb fails and Julia errors like R; ucminf is not ported. Likelihood check two-UN-HCS QM 3.6e-7.",
+       "Older record, before the nlminb translation of 30 November: R's nlminb stops short: 1e-6 to 1e-4 in p-values and tau2 (berkey and kon optimizer cases up to 9e-4 in p-values). sp-SPGAU and two-UN-HCS differ because R stops at a worse optimum; two-UN-HCS makes the Julia port raise a convergence error; sp-SPLIN: R's nlminb fails and Julia errors like R; ucminf is not ported. Likelihood check two-UN-HCS QM 3.6e-7.",
        "MORNING.md section 4; W5-REPORT.md"),
     Ev("vcalc", "vcalc",
        ["vcalc"], String[],
@@ -142,19 +148,19 @@ const EVIDENCE = Ev[
     Ev("matreg", "matreg",
        ["matreg", "Matreg"], ["matreg_coef", "matreg_vcov", "matreg_sigma", "matreg_AIC", "matreg_BIC"],
        "23", "23 of 23 (1e-10; lead's aggregate re-run).",
-       "None for the oracle cases. print, summary, confint and predict for matreg objects are not ported and are NOT VERIFIED.",
+       "None for the oracle cases. At the time of this record print, summary, confint and predict for matreg objects were not ported; they are ported since and count as Done in the 1 December ledger.",
        "MORNING.md section 4; W5-REPORT.md"),
     Ev("glmm", "rma.glmm fits",
        ["rma_glmm", "RmaGlmm"], String[],
        "336 of 339",
        "241 match, 35 unmatched, 49 R errors reproduced with R's exact message (lead's re-run).",
-       "UM.RS se 0.4 to 3.7% (exact Hessian vs lme4 finite differences), one cor case 21%; CM.EL optimizer sweeps; 3 non-converged CM.EL cases; RR, RD, PR and PLN are not ported.",
+       "UM.RS se 0.4 to 3.7% (exact Hessian vs lme4 finite differences), one cor case 21%; CM.EL optimizer sweeps; 3 non-converged CM.EL cases; RR, RD, PR and PLN now work (9 fresh fits within 1.1e-7 of R).",
        "MORNING.md sections 4, 5; w6/w6-COVERAGE.md"),
     Ev("glmm_methods", "rma.glmm methods",
        ["print_rma_glmm"], ["SummaryGlmm"],
        "677",
        "266 match, 18 last-digit differences, 33 errors reproduced, 324 intended R S3 errors, 36 not implemented (lead's re-run).",
-       "Not implemented: update, labels and the emmprep class.",
+       "At the time of this record update, labels and the emmprep class were not implemented; update() works since (JLFIX14) and is compared field by field; labels and the emmprep class are still not implemented.",
        "MORNING.md section 4"),
     Ev("utilities", "Utilities: getmfopt, setmfopt, reporter, emmprep",
        ["getmfopt", "setmfopt", "reporter", "emmprep"], ["reset_mfopt", "set_mfopt_raw", "emmprep_args"],
@@ -162,7 +168,7 @@ const EVIDENCE = Ev[
        "46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented, 129 others counted under W1 and W2 (lead's re-run).",
        "reporter to PDF needs pdflatex. emmprep: 34 cases not ported in Julia.",
        "MORNING.md section 4"),
-    # plots (W3). 'matched' means the recorded graphics-call trace equals R's, not that pixels are identical.
+    # plots. 'matched' means the recorded graphics-call trace equals R's, not that pixels are identical.
     Ev("radial", "radial", ["radial"], String[], "9", "9 matched (lane report).", "none", "W3-REPORT.md",
        note="Trace-level comparison: same primitive sequence, coordinates and colours at rtol 1e-10. Not pixel identical."),
     Ev("labbe", "labbe", ["labbe"], String[], "7", "7 matched (lane report).", "none", "W3-REPORT.md",
@@ -170,7 +176,7 @@ const EVIDENCE = Ev[
     Ev("baujat", "baujat", ["baujat"], String[], "8", "8 matched (lane report).", "none", "W3-REPORT.md",
        note="Trace-level comparison; not pixel identical."),
     Ev("llplot", "llplot", ["llplot"], String[], "7 (PETO, RR, RD are R errors)", "6 matched (lane report).",
-       "llplot.OR: Julia 1.3e-10 relative; R's BiasedUrn dFNCHypergeo rounding (the ports agree with 40-digit mpmath to 1e-15).",
+       "llplot.OR: Julia 1.3e-10 relative; R's BiasedUrn dFNCHypergeo rounding (the Julia result agrees with 40-digit mpmath to 1e-15).",
        "MORNING.md section 4; W3-REPORT.md", note="Trace-level comparison; not pixel identical."),
     Ev("qqnorm", "qqnorm", ["qqnorm"], String[], "8", "8 matched (lane report).", "envelope=TRUE is not ported (R RNG).", "W3-REPORT.md",
        note="Trace-level comparison; not pixel identical."),
@@ -183,7 +189,7 @@ const EVIDENCE = Ev[
     Ev("plot_infl", "plot.infl.rma.uni", ["plot_infl"], String[], "6", "6 matched (lane report).",
        "Julia label abbreviation only for labels of 4 characters or fewer.", "W3-REPORT.md", note="Trace-level comparison; not pixel identical."),
     Ev("gosh", "gosh and plot.gosh", ["plot_gosh"], String[], "7", "7 matched (lane report).",
-       "gosh random subsets and the mods pairs layout are not ported.", "W3-REPORT.md", note="Trace-level comparison; not pixel identical."),
+       "At the time of this record gosh random subsets and the mods pairs layout were not ported; both are available since (checked against fresh R cases, 1 December ledger).", "W3-REPORT.md", note="Trace-level comparison; not pixel identical."),
     Ev("cumul_plots", "cumul data, plot.cumul, forest.cumul", ["plot_cumul", "forest_cumul_trace"], String[], "12", "12 matched (lane report).",
        "cumul is W4's; W3 wrote private copies for the traces.", "W3-REPORT.md", note="Trace-level comparison; not pixel identical."),
     Ev("plot_profile", "plot.profile", ["plot_profile"], String[], "2", "2 matched (lane report).",
@@ -198,7 +204,6 @@ const EVIDENCE = Ev[
 
 # Names that carry NOT VERIFIED with a reason from the reports.
 const NV_NOTES = Dict(
-    "conv_fivenum" => "MORNING.md section 4: conv.fivenum needs packages that are absent on the build machine, so it was not verified (127 oracle cases exist in w1/helpers-COVERAGE.md).",
-    "cmicalc" => "Ported with the escalc lane (PROVENANCE-W1-escalc.md) but no oracle case for cmicalc is on record.",
+    "cmicalc" => "Ported with the escalc lane (PROVENANCE-escalc.md) but no oracle case for cmicalc is on record.",
     "read_metadat" => "Julia-only loader for a CSV export supplied by the user; there is no R function to compare.",
 )

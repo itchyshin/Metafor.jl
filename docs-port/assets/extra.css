@@ -18,7 +18,6 @@ dl.ev dt { font-weight: 600; } dl.ev dd { margin: 0; overflow-wrap: anywhere; }
 ul.cols { columns: 3 12rem; list-style: none; padding-left: 0; }
 .page > .content { max-width: none; }
 .sig, .out, .docstring pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-table.ref td:first-child { white-space: nowrap; }
 .content .toc-list { columns: 2 16rem; }
 .plainbox, .reading { border-left: 3px solid var(--accent); padding: .1rem .9rem; margin: 1rem 0; background: var(--surface); }
 .gloss { color: var(--muted); font-size: .9rem; }
@@ -27,3 +26,11 @@ ul.gaps { padding-left: 1.1rem; }
 ul.gaps li { margin-bottom: 1rem; }
 .impact { margin-top: .2rem; }
 details > summary { cursor: pointer; color: var(--muted); }
+
+/* a sentence or row that is about Julia only, inside text that is otherwise R's own */
+.jl-note { border-left: 2px solid var(--accent); padding-left: .4em; }
+tr.jl-row td:first-child { border-left: 2px solid var(--accent); }
+/* the tab already names the language; keep the heading for screen readers and the page outline */
+.tabs h3.tabhead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+/* the badge under a lesson title and on its evidence page: how the numbers were checked against R */
+.check-badge { display: inline-block; margin: 0 0 1em; padding: .25em .7em; font-size: .9em; color: var(--ok-fg); background: var(--ok-bg); border: 1px solid var(--ok-bd); border-radius: 4px; }

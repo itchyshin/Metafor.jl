@@ -1,0 +1,51 @@
+#AUGMENTED
+[0.29521977373609726] [0.08137860936714483] [3.6277318576948674] [0.00028592197728323623]
+0.0652523401815592
+0.10473798886721424
+-51.74211847634478
+# fit
+
+Multivariate Meta-Analysis Model (k = 100; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed  factor 
+sigma^2.1  0.0653  0.2554     17     no   study 
+sigma^2.2  0.1047  0.3236    100     no      id 
+
+Test for Heterogeneity:
+Q(df = 99) = 807.5774, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2952  0.0814  3.6277  0.0003  0.1357  0.4547  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_f
+
+Multivariate Meta-Analysis Model (k = 100; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed  factor 
+sigma^2.1  0.0653  0.2554     17     no   study 
+sigma^2.2  0.1047  0.3236    100     no      id 
+
+Test for Heterogeneity:
+Q(df = 99) = 807.5774, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2952  0.0814  3.6277  0.0003  0.1357  0.4547  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+

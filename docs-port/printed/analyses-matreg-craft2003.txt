@@ -1,0 +1,104 @@
+#AUGMENTED
+# res
+
+Multivariate Meta-Analysis Model (k = 51; method: REML)
+
+Variance Components:
+
+outer factor: study     (nlvls = 9)
+inner factor: var1.var2 (nlvls = 6)
+
+            estim    sqrt  k.lvl  fixed      level 
+tau^2.1    0.0000  0.0000      9     no  acog.asom 
+tau^2.2    0.0076  0.0873      8     no  acog.conf 
+tau^2.3    0.1336  0.3655      9     no  acog.perf 
+tau^2.4    0.0113  0.1064      8     no  asom.conf 
+tau^2.5    0.0516  0.2271      9     no  asom.perf 
+tau^2.6    0.0426  0.2063      8     no  conf.perf 
+
+Test for Residual Heterogeneity:
+QE(df = 45) = 334.8358, p-val < .0001
+
+Test of Moderators (coefficients 1:6):
+QM(df = 6) = 412.0714, p-val < .0001
+
+Model Results:
+
+                    estimate      se     zval    pval    ci.lb    ci.ub      
+var1.var2acog.asom    0.5352  0.0288  18.5996  <.0001   0.4788   0.5916  *** 
+var1.var2acog.conf   -0.4564  0.0462  -9.8696  <.0001  -0.5471  -0.3658  *** 
+var1.var2acog.perf   -0.0868  0.1294  -0.6710  0.5022  -0.3405   0.1668      
+var1.var2asom.conf   -0.4635  0.0516  -8.9787  <.0001  -0.5647  -0.3623  *** 
+var1.var2asom.perf   -0.1558  0.0875  -1.7804  0.0750  -0.3274   0.0157    . 
+var1.var2conf.perf    0.3184  0.0846   3.7659  0.0002   0.1527   0.4842  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_fe
+
+Multivariate Meta-Analysis Model (k = 51; method: FE)
+
+Variance Components: none
+
+Test for Residual Heterogeneity:
+QE(df = 45) = 334.8358, p-val < .0001
+
+Test of Moderators (coefficients 1:6):
+QM(df = 6) = 1199.3003, p-val < .0001
+
+Model Results:
+
+                    estimate      se      zval    pval    ci.lb    ci.ub      
+var1.var2acog.asom    0.5602  0.0257   21.8278  <.0001   0.5099   0.6105  *** 
+var1.var2acog.conf   -0.4991  0.0289  -17.2891  <.0001  -0.5556  -0.4425  *** 
+var1.var2acog.perf   -0.2508  0.0309   -8.1118  <.0001  -0.3114  -0.1902  *** 
+var1.var2asom.conf   -0.5067  0.0303  -16.7002  <.0001  -0.5662  -0.4473  *** 
+var1.var2asom.perf   -0.3507  0.0324  -10.8347  <.0001  -0.4141  -0.2872  *** 
+var1.var2conf.perf    0.6168  0.0267   23.1351  <.0001   0.5646   0.6691  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# resz
+
+Multivariate Meta-Analysis Model (k = 51; method: REML)
+
+Variance Components:
+
+outer factor: study     (nlvls = 9)
+inner factor: var1.var2 (nlvls = 6)
+
+            estim    sqrt  k.lvl  fixed      level 
+tau^2.1    0.0000  0.0000      9     no  acog.asom 
+tau^2.2    0.0099  0.0993      8     no  acog.conf 
+tau^2.3    0.1478  0.3845      9     no  acog.perf 
+tau^2.4    0.0147  0.1214      8     no  asom.conf 
+tau^2.5    0.0481  0.2194      9     no  asom.perf 
+tau^2.6    0.0599  0.2447      8     no  conf.perf 
+
+Test for Residual Heterogeneity:
+QE(df = 45) = 272.3337, p-val < .0001
+
+Test of Moderators (coefficients 1:6):
+QM(df = 6) = 240.6726, p-val < .0001
+
+Model Results:
+
+                    estimate      se     zval    pval    ci.lb    ci.ub      
+var1.var2acog.asom    0.5701  0.0412  13.8302  <.0001   0.4893   0.6509  *** 
+var1.var2acog.conf   -0.4621  0.0570  -8.1089  <.0001  -0.5738  -0.3504  *** 
+var1.var2acog.perf   -0.0979  0.1389  -0.7053  0.4806  -0.3701   0.1742      
+var1.var2asom.conf   -0.4726  0.0631  -7.4917  <.0001  -0.5963  -0.3490  *** 
+var1.var2asom.perf   -0.1699  0.0879  -1.9339  0.0531  -0.3422   0.0023    . 
+var1.var2conf.perf    0.3393  0.0992   3.4218  0.0006   0.1449   0.5336  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
