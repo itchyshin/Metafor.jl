@@ -1,0 +1,132 @@
+{
+  "name": "dat.hackshaw1998",
+  "title": "Studies on the Risk of Lung Cancer in Women Exposed to Environmental Tobacco Smoke",
+  "description": "Results from 37 studies on the risk of lung cancer in women exposed to environmental tobacco smoke (ETS) from their smoking spouse.",
+  "r_class": ["escalc", "data.frame"],
+  "kind": "data.frame",
+  "file": "dat.hackshaw1998.csv",
+  "nrow": 37,
+  "ncol": 11,
+  "escalc": {
+    "yi.names": ["yi"],
+    "vi.names": ["vi"],
+    "digits": {
+      "est": 4,
+      "se": 4,
+      "test": 4,
+      "pval": 4,
+      "ci": 4,
+      "var": 4,
+      "sevar": 4,
+      "fit": 4,
+      "het": 4
+    }
+  },
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study number",
+      "n_missing": 0
+    },
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "first author of study",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "country",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "country where study was conducted",
+      "n_missing": 0
+    },
+    {
+      "name": "design",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study design (either cohort or case-control)",
+      "n_missing": 0
+    },
+    {
+      "name": "cases",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of lung cancer cases",
+      "n_missing": 0
+    },
+    {
+      "name": "or",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "odds ratio",
+      "n_missing": 0
+    },
+    {
+      "name": "or.lb",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "lower bound of 95% CI for the odds ratio",
+      "n_missing": 0
+    },
+    {
+      "name": "or.ub",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "upper bound of 95% CI for the odds ratio",
+      "n_missing": 0
+    },
+    {
+      "name": "yi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "log odds ratio",
+      "n_missing": 0,
+      "escalc_measure": "OR"
+    },
+    {
+      "name": "vi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "corresponding sampling variance",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "oncology", "epidemiology", "smoking", "odds ratios"],
+  "details": "The dataset includes the results from 37 studies (4 cohort, 33 case-control) examining if women (who are lifelong nonsmokers) have an elevated risk for lung cancer due to exposure to environmental tobacco smoke (ETS) from their smoking spouse. Values of the log odds ratio greater than 0 indicate an increased risk of cancer in exposed women compared to women not exposed to ETS from their spouse.\n\nNote that the log odds ratios and corresponding sampling variances were back-calculated from the reported odds ratios and confidence interval (CI) bounds (see 'Examples'). Since the reported values were rounded to some extent, this introduces some minor inaccuracies into the back-calculations. The overall estimate reported in Hackshaw et al. (1997) and Hackshaw (1998) can be fully reproduced though.",
+  "source": "Hackshaw, A. K., Law, M. R., & Wald, N. J. (1997). The accumulated evidence on lung cancer and environmental tobacco smoke. British Medical Journal, 315(7114), 980–988. https://doi.org/10.1136/bmj.315.7114.980\n\nHackshaw, A. K. (1998). Lung cancer and passive smoking. Statistical Methods in Medical Research, 7(2), 119–136. https://doi.org/10.1177/096228029800700203",
+  "source_rd": "\\source{\n   Hackshaw, A. K., Law, M. R., & Wald, N. J. (1997). The accumulated evidence on lung cancer and environmental tobacco smoke. \\emph{British Medical Journal}, \\bold{315}(7114), 980--988. \\verb{https://doi.org/10.1136/bmj.315.7114.980}\n\n   Hackshaw, A. K. (1998). Lung cancer and passive smoking. \\emph{Statistical Methods in Medical Research}, \\bold{7}(2), 119--136. \\verb{https://doi.org/10.1177/096228029800700203}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

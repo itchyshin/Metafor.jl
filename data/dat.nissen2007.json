@@ -1,0 +1,152 @@
+{
+  "name": "dat.nissen2007",
+  "title": "Studies on the Effect of Rosiglitazone on the Risk of Myocardial Infarction and Death from Cardiovascular Causes",
+  "description": "Results from 42 trials examining the effect of rosiglitazone on the risk of myocardial infarction and death from cardiovascular causes.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.nissen2007.csv",
+  "nrow": 42,
+  "ncol": 15,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study identifier",
+      "n_missing": 0
+    },
+    {
+      "name": "type",
+      "r_class": "factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "type of trial (as in Table 1)",
+      "n_missing": 0,
+      "levels": ["original registration", "additional phase II-IV", "recent randomized"],
+      "ordered": false
+    },
+    {
+      "name": "phase",
+      "r_class": "ordered factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "study phase",
+      "n_missing": 0,
+      "levels": ["0", "I", "II", "III", "IV"],
+      "ordered": true
+    },
+    {
+      "name": "population",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "description of the study population",
+      "n_missing": 0
+    },
+    {
+      "name": "start",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study period (year-month)",
+      "n_missing": 0
+    },
+    {
+      "name": "end",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study period (year-month)",
+      "n_missing": 0
+    },
+    {
+      "name": "treatment",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "treatment group medication",
+      "n_missing": 0
+    },
+    {
+      "name": "control",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "control group medication",
+      "n_missing": 0
+    },
+    {
+      "name": "weeks",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "follow-up duration (weeks)",
+      "n_missing": 0
+    },
+    {
+      "name": "treat.total",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "total number of patients in the treatment group",
+      "n_missing": 0
+    },
+    {
+      "name": "treat.infarction",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of patients with myocardial infarction in the treatment group",
+      "n_missing": 0
+    },
+    {
+      "name": "treat.death",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of deaths in the treatment group",
+      "n_missing": 0
+    },
+    {
+      "name": "cont.total",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "total number of patients in the control group",
+      "n_missing": 0
+    },
+    {
+      "name": "cont.infarction",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of patients with myocardial infarction in the control group",
+      "n_missing": 0
+    },
+    {
+      "name": "cont.death",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of deaths in the control group",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "cardiology", "odds ratios", "Peto's method", "generalized linear models"],
+  "details": "Nissen and Wolski (2007) performed a systematic literature review aiming for randomized controlled trials (RCTs) investigating the effects of Rosiglitazone (Avandia) in comparison to a control treatment, and with a follow-up duration of at least 24 weeks. 42 studies were included. A meta-analysis was performed to quantify the treatment effect on the risks of myocardial infarction and cardiovascular death in terms of the associated odds ratio (OR).\n\nThe data set features a number of \"zero\" trials (no event observed in one of the treatment groups) as well as \"double-zero\" trials (no event in either treatment group), which poses a challenge for some analysis methods. The original analysis was a common-effect analysis based on the Peto method (see the rma.peto help and the example code below). The data set as well as its original analysis have subsequently been discussed by other investigators (e.g., Diamond et al., 2007; Ruecker & Schumacher, 2008; Friedrich et al., 2009; Tian et al., 2009; Nissen & Wolski, 2010). Jackson et al. (2018) later surveyed a range of (random-effects) models that may be applicable in this context; see also the examples below.\n\nSee also dat.tian2009 for the same dataset, but with 6 additional trials where no event was observed in either group for both outcomes.",
+  "source": "Nissen, S. E., & Wolski, K. (2007). Effect of Rosiglitazone on the risk of myocardial infarction and death from cardiovascular causes. New England Journal of Medicine, 356(24), 2457-2471. https://doi.org/10.1056/NEJMoa072761",
+  "source_rd": "\\source{\n   Nissen, S. E., & Wolski, K. (2007). Effect of Rosiglitazone on the risk of myocardial infarction and death from cardiovascular causes. \\emph{New England Journal of Medicine}, \\bold{356}(24), 2457-2471. \\verb{https://doi.org/10.1056/NEJMoa072761}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

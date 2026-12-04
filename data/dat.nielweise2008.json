@@ -1,0 +1,84 @@
+{
+  "name": "dat.nielweise2008",
+  "title": "Studies on Anti-Infective-Treated Central Venous Catheters for Prevention of Catheter-Related Bloodstream Infections",
+  "description": "Results from 18 studies comparing the risk of catheter-related bloodstream infection when using anti-infective-treated versus standard catheters for total parenteral nutrition or chemotherapy.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.nielweise2008.csv",
+  "nrow": 9,
+  "ncol": 7,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study number",
+      "n_missing": 0
+    },
+    {
+      "name": "authors",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study authors",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "x1i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of CRBSIs in patients receiving an anti-infective catheter",
+      "n_missing": 0
+    },
+    {
+      "name": "t1i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "total number of catheter days for patients receiving an anti-infective catheter",
+      "n_missing": 0
+    },
+    {
+      "name": "x2i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of CRBSIs in patients receiving a standard catheter",
+      "n_missing": 0
+    },
+    {
+      "name": "t2i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "total number of catheter days for patients receiving a standard catheter",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "incidence rates", "generalized linear models"],
+  "details": "The use of a central venous catheter may lead to a catheter-related bloodstream infection (CRBSI), which in turn increases the risk of morbidity and mortality. Anti-infective-treated catheters have been developed that are meant to reduce the risk of CRBSIs. Niel-Weise et al. (2008) conducted a meta-analysis of studies comparing infection risk when using anti-infective-treated versus standard catheters for total parenteral nutrition or chemotherapy. The results from 9 such studies are included in this dataset.\n\nThe dataset was used in the article by Stijnen et al. (2010) to illustrate various generalized linear mixed-effects models for the meta-analysis of incidence rates and incidence rate ratios (see 'References').",
+  "source": "Niel-Weise, B. S., Stijnen, T., & van den Broek, P. J. (2008). Anti-infective-treated central venous catheters for total parenteral nutrition or chemotherapy: A systematic review. Journal of Hospital Infection, 69(2), 114–123. https://doi.org/10.1016/j.jhin.2008.02.020",
+  "source_rd": "\\source{\n   Niel-Weise, B. S., Stijnen, T., & van den Broek, P. J. (2008). Anti-infective-treated central venous catheters for total parenteral nutrition or chemotherapy: A systematic review. \\emph{Journal of Hospital Infection}, \\bold{69}(2), 114--123. \\verb{https://doi.org/10.1016/j.jhin.2008.02.020}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

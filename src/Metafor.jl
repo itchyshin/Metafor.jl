@@ -1,20 +1,23 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
-# Metafor: Julia port of the R package metafor (5.3-4, pinned commit 0031b3e).
-# Ported code is derived from metafor, Copyright (C) Wolfgang Viechtbauer,
-# licensed under GPL-2.0-or-later. See PROVENANCE.md for what follows the R
+# Metafor: Julia version of the R package metafor (5.3-4, pinned commit 0031b3e).
+# Translated code is derived from metafor, Copyright (C) Wolfgang Viechtbauer,
+# licensed under GPL-2.0-or-later (GPL (>= 2) in R). This package is distributed under GPL-2.0-only, because it also
+# contains translations of GPL-2-only code (Rsolnp, metaBLUE); see NOTICE. See PROVENANCE.md for what follows the R
 # structure closely and what was adapted. Provisional module name.
 
 module Metafor
 
 using Distributions: Normal, quantile, pdf, cdf
-using Distributions.SpecialFunctions: loggamma
+import Tables          # data= accepts any Tables.jl table (a DataFrame, for example)
+import DataFrames      # load_dataset() returns a DataFrame (used qualified: DataFrames' nrow/ncol stay out of scope)
+using Distributions.SpecialFunctions: loggamma, digamma
 
 export escalc, Escalc,
        transf_logit, transf_ilogit, transf_rtoz, transf_ztor, transf_arcsin, transf_iarcsin
 
-# slice W1: transf_*, fmt/conv helpers, reshape, escalc and the escalc-class methods
-# (names from W1-EXPORTS-*.txt; the pilot exports above are kept). `escalc`, `Escalc` and the
+# transf_*, fmt/conv helpers, reshape, escalc and the escalc-class methods
+# (the pilot exports above are kept). `escalc`, `Escalc` and the
 # pilot transf_* names are already exported above; Julia ignores a repeated export.
 export head, cmicalc, rwidth,
        transf_abt, transf_ahw, transf_arcsin, transf_clestod, transf_dtobesd, transf_dtocles,
@@ -51,8 +54,9 @@ export rma_glmm, RmaGlmm
 
 # slices S4 (plots) and S7 (permutest, selmodel)
 export forest, funnel, permutest, PermutestRmaUni, selmodel, RmaUniSelmodel
+export set_seed
 
-# slice W1 (helpers): transf, fmt, conv. escalc.jl (below) pulls in tetrachoric.jl.
+# Helpers: transf, fmt, conv. escalc.jl (below) pulls in tetrachoric.jl.
 # Forward declarations: EscalcMethods imports these by name at load time; their methods are defined in later files.
 function _rnum end
 include("port/transf.jl")
@@ -60,12 +64,14 @@ include("port/fmt.jl")
 include("port/conv.jl")
 include("port/reshape.jl")       # submodule Reshape (self-contained); names re-exported below
 include("port/escalc.jl")
+include("port/nlminb_drmnf.jl")   # R's nlminb(): PORT routine DRMNF (submodule NlminbDrmnf)
 include("port/optim_s2.jl")
 include("port/rma_uni.jl")
+include("port/rma_ls_extras.jl")  # location-scale: link="identity", optbeta, randhet (JLFIX12)
 include("port/uni_methods.jl")
 include("port/rma_mh_peto.jl")
 include("port/print_s5.jl")      # slice S5: R-identical text output
-include("port/escalc_methods.jl")  # slice W1: methods of the "escalc" class (submodule EscalcMethods)
+include("port/escalc_methods.jl")  # methods of the "escalc" class (submodule EscalcMethods)
 include("port/rcontainers.jl")   # R-style rclass/head/attr/show for RList, RArray, RFactor, NamedVec
 using .Reshape: to_long, to_table, to_wide, rcalc, blsplit, bldiag,
                 RFrame, RFactor, RArray, RList, RFormula, MatrixColumn
@@ -73,21 +79,26 @@ using .EscalcMethods: EscalcFrame, EFactor, ECol, nrow, ncol, rownames, attr, se
                       rsubset, cbind, rbind, aggregate, print_escalc, rclass
 
 """
-    cmicalc(mi; correct=true)
+    cmicalc(mi; method="exact")
 
 Small-sample bias correction factor for standardized mean differences (R: `cmicalc`); `mi` are the
-degrees of freedom. `correct` is `true`/`false` or `"exact"`/`"approx"`. NA is returned as `NaN`.
+degrees of freedom. `method` is `"exact"` or `"approx"` (partial matching as in R), or `true` (exact) /
+`false` (no correction, all ones). `correct` is an older name for the same argument and takes precedence
+when given. NA is returned as `NaN`.
 """
-cmicalc(mi; correct=true) = _cmicalc(mi isa Real ? [float(mi)] : mi, correct)
+cmicalc(mi; method="exact", correct=nothing) =
+    _cmicalc(mi isa Real ? [float(mi)] : mi, correct === nothing ? method : correct)
 
 # slice S3
 include("port/optim_mv.jl")
 include("port/vcalc.jl")
 include("port/rma_mv.jl")
+include("port/rma_mv_extras.jl")   # rma_mv: vccon, nearpd, restart helpers (JLFIX12)
 include("port/robust.jl")
 
 # slice S6
 include("port/glmm_engine.jl")
+include("port/glmm_lme4.jl")      # lme4::glmer() emulation used by rma_glmm
 include("port/rma_glmm.jl")
 
 # slices S4 and S7
@@ -95,9 +106,13 @@ include("port/plot_utils.jl")
 include("port/funnel.jl")
 include("port/forest.jl")
 include("port/permutest.jl")
+include("port/solnp.jl")            # Rsolnp::solnp() (submodule SolnpPort), JLFIX15
 include("port/selmodel.jl")
+include("port/optim_lbfgsb.jl")     # R optim(method="L-BFGS-B"): lbfgsb.c (submodule OptimLbfgsb), JLFIX15
+include("port/conv_blue.jl")        # conv_fivenum method blue (metaBLUE) and the hook for the add-on MetaforEstmeansd, JLFIX15
+include("port/forest_regplot_mv_selmodel.jl")  # forest/regplot for rma.mv and selmodel fits (before forest_trace.jl, regplot.jl)
 
-# ---- Overnight lane merge (W2 to W6). Order follows the lanes EXPORTS files. W4Influence stays a submodule that is
+# ---- Merged groups, in the order of their export lists. InfluenceFamily stays a submodule that is
 # NOT used unqualified (it defines the same generics as uni_methods.jl); decision pending, see planning/overnight/MORNING.md.
 export coef, vcov, fitted, residuals, nobs, df_residual, deviance, AIC, BIC, dfbetas, RmaList, SummaryRmaX, FitStats, PredictRma, Leave1outRma, rtext
 export radial, labbe, baujat, llplot, qqnorm, regplot, forest_trace, forest_cumul_trace, addpoly_default, addpoly_rma,
@@ -107,34 +122,82 @@ export matreg, Matreg, matreg_coef, matreg_vcov, matreg_sigma, matreg_AIC, matre
 export print_rma_glmm, SummaryGlmm, getmfopt, setmfopt, reset_mfopt, set_mfopt_raw, reporter, emmprep_args, emmprep,
        read_metadat
 
-# slice W3 (plots)
-for f in ("w3_trace.jl", "w3_rutil.jl", "w3_render.jl", "w3_radial.jl", "w3_labbe.jl", "w3_baujat.jl", "w3_llplot.jl",
-          "w3_qqnorm.jl", "w3_regplot.jl", "w3_forest_trace.jl", "w3_forest_default.jl", "w3_funnel_trace.jl",
-          "w3_funnel_c.jl", "w3_plot_rma.jl")
+# plots
+for f in ("plot_trace.jl", "plot_r_helpers.jl", "plot_render.jl", "radial.jl", "labbe.jl", "baujat.jl", "llplot.jl",
+          "qqnorm_plot.jl", "regplot.jl", "forest_trace.jl", "forest_default.jl", "funnel_trace.jl",
+          "funnel_extras.jl", "plot_rma.jl")
     include(joinpath("port", f))
 end
-# slice W4 (bias, influence, profile, permutest.rma.ls)
-include("port/w4_bias.jl")
-include("port/w4_influence.jl")
-include("port/w4_profile.jl")
-include("port/w4_permutest_ls.jl")
-include("port/w4_profile_ls.jl")
-include("port/w4_profile_sel.jl")
-# W4 public names (planning/w4/W4-EXPORTS-*.txt). The influence generics (leave1out, hatvalues, ...) stay qualified
-# as W4Influence.*; only the new name cumul is brought in unqualified (the pilot has no cumul).
-using .W4Influence: cumul
-using .W4Profile: profile_rma_uni, profile_rma_mv
-using .W4ProfileLs: profile_rma_ls
-using .W4ProfileSel: profile_selmodel
-using .W4PermutestLs: permutest_ls
+# bias, influence, profile, permutest.rma.ls
+include("port/bias.jl")
+include("port/influence.jl")
+include("port/profile.jl")
+include("port/permutest_ls.jl")
+include("port/profile_ls.jl")
+include("port/profile_sel.jl")
+# Public names of the bias and influence functions. The influence generics (leave1out, hatvalues, ...) stay qualified
+# as InfluenceFamily.*; only the new name cumul is brought in unqualified (the pilot has no cumul).
+using .InfluenceFamily: cumul
+using .ProfileLikelihood: profile_rma_uni, profile_rma_mv
+using .ProfileLikelihoodLs: profile_rma_ls
+using .ProfileLikelihoodSel: profile_selmodel
+using .PermutestLs: permutest_ls
 export trimfill, regtest, ranktest, fsn, tes, hc, hettest, vif, cumul,
-       profile_rma_uni, profile_rma_mv, profile_rma_ls, profile_selmodel, permutest_ls
-# slice W5 (matreg) and W6 (glmm CM.EL, methods, utilities, datasets)
-include("port/w5_matreg.jl")
-include("port/w6_cmel.jl")
-include("port/w6_methods.jl")
-include("port/w6_util.jl")
-include("port/w6_datasets.jl")
+       profile_rma_uni, profile_rma_mv, profile_rma_ls, profile_selmodel, permutest_ls, profile
+# matreg and glmm CM.EL, methods, utilities, datasets)
+include("port/matreg.jl")
+include("port/glmm_cmel.jl")
+include("port/glmm_methods.jl")
+include("port/options_util.jl")
+include("port/datasets.jl")
+
+# ---- Translation groups (tr_*). One file per group; where an older copy of the same code exists under another
+# name (tr_list_rma_vcovmat.jl, tr_print_permutest_gosh_profile_selmodel.jl, tr_missing_plot_methods.jl,
+# tr_selmodel_confint_plot.jl), only the group-named file is included. Two group files are thin wrappers that include
+# tr_rma_model_object_utilities.jl and tr_print_rma_mv.jl.
+include("port/tr_contrast_pair_vector_matrix_helpers.jl")
+include("port/tr_deltamethod_and_se_generics.jl")
+include("port/tr_rma_model_object_utilities_formula_model_matrix_update_simulate_.jl")
+include("port/tr_list_rma_vcovmat_container_methods_and_as_data_frame_coercions.jl")
+include("port/tr_matreg_methods.jl")
+include("port/tr_print_rma_mv_R_style_text_output_for_multilevel_fits_.jl")
+include("port/tr_confint_rma_mv.jl")
+include("port/tr_other_rma_mv_extractor_diagnostic_methods.jl")
+include("port/rma_mv_diagnostics.jl")
+include("port/tr_r_style_printing_of_bias_heterogeneity_influence_results.jl")
+include("port/tr_Missing_plot_methods_and_plot_family_exports.jl")
+include("port/plot_rma_gosh_qq_rbase.jl")
+include("port/tr_Printing_of_permutest_gosh_profile_selmodel_objects.jl")
+include("port/tr_Selection_model_confint_and_plot.jl")
+include("port/show_r.jl")        # R-style show methods and typed results (lane Jl-A)
+include("port/cumul_bridge.jl")  # cumul results accepted by plot_cumul and forest_cumul_trace
+include("port/plots_glmm.jl")    # forest, regplot and labbe for rma.glmm fits; baujat stub
+export contrmat, pairmat, vec2mat
+export deltamethod, DeltaMethod, coef_deltamethod, vcov_deltamethod, print_deltamethod, se, se_rma
+export formula_rma, model_matrix_rma, update_rma, simulate_rma, update_formula, deparse_formula, fit_call, RmaCall,
+       rnorm_r, rcall
+export tail, formula
+export subset_list_rma, set_list_rma, head_list_rma, tail_list_rma, as_data_frame_list_rma, as_matrix_list_rma,
+       as_vcovmat, vcov_mat, subset_vcovmat, format_vcovmat, as_data_frame_anova, as_data_frame_list_anova,
+       format_list_anova, as_data_frame_confint, as_data_frame_list_confint, as_data_frame_vif, as_data_frame,
+       as_matrix, anova_list, ListAnovaRma
+export matreg_summary, matreg_print, matreg_confint, matreg_predict, MatregSummary, MatregConfint, MatregPredict
+export rtext_mv, r_abbreviate
+export confint_rma_mv, ConfintMvError
+export rtext_fsn, rtext_regtest, rtext_ranktest, rtext_tes, rtext_hc, rtext_hettest, rtext_vif, rtext_infl
+export plot_permutest, plot_vif, points_regplot, points, plot_rma_mv, plot_rma_glmm, qqnorm_rma_mv, qqnorm_rma_glmm, gosh,
+       addpoly
+export rtext_permutest, rtext_gosh, rtext_profile, rtext_selmodel, format_real
+export confint_selmodel, plot_selmodel, SelmodelCIError, SelmodelConfint, ListSelmodelConfint
+# R generic names for the class-dispatched methods (profile is exported with the influence and bias names). `plot` is a method
+# of Metafor's own generic but is not exported, so `using Plots` alongside keeps its own. `formula` is exported (R users
+# call formula(fit)); with `using StatsModels` as well, write `Metafor.formula` or `StatsModels.formula`.
+export model_matrix, update, simulate, sigma
+# typed results of the bias, influence, robust, profile and summary methods (show_r.jl) and of AIC/BIC (uni_methods.jl)
+export RResult, TrimfillRma, RobustRma, RegtestResult, RanktestResult, FsnResult, TesResult, HcResult, HettestResult,
+       CumulRma, InflRma, ProfileRma, SummaryRmaMv, SummarySelmodel, ICTable
+# the bundled metadat datasets (datasets.jl)
+export load_dataset, list_datasets, dataset_info, vcv_phylo
 
 # Docstrings written inside a submodule live in that submodule's doc table; copy them to this module's table so that
 # `?name` and the docs generator (which looks up Docs.meta(Metafor)) find them for the names re-exported above.

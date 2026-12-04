@@ -1,15 +1,81 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
 # rma_glmm(): meta-analysis with generalised linear mixed-effects models (R: rma.glmm()).
-# Ported from metafor R/rma.glmm.r (5.3-4, pinned commit 0031b3e), Copyright (C) Wolfgang Viechtbauer.
-# Slice S6 (OR, UM.FS / UM.RS) completed in wave W6: conditional models CM.AL and CM.EL (w6_cmel.jl), the measures
+# Translated from metafor R/rma.glmm.r (5.3-4, pinned commit 0031b3e), Copyright (C) Wolfgang Viechtbauer.
+# Slice S6 (OR, UM.FS / UM.RS) completed later: conditional models CM.AL and CM.EL (glmm_cmel.jl), the measures
 # IRR, PLO, IRLN, `package = "glmmTMB"` (Laplace), all `control` entries, the validation errors of R.
-# The R calls to lme4::glmer() and glm() are replaced by the engine in glmm_engine.jl. See PROVENANCE-S6.md and
-# PROVENANCE-W6-julia.md. Not ported (NotImplementedInPort): measures RR, RD, PR, PLN (log / identity links),
-# `package = "GLMMadaptive"` (not installed in the oracle; R's own error is reproduced), optimizer "clogit".
+# The R calls to glm() are replaced by the glm.fit() replica in glmm_engine.jl, the calls to lme4::glmer() by the
+# lme4 emulation in glmm_lme4.jl (PIRLS, Laplace / adaptive Gauss-Hermite deviance, the two optimisation stages,
+# finite-difference Hessian), also for the experimental measures RR, PLN (log link) and RD, PR (identity link).
+# `package = "glmmTMB"` uses the exact Laplace engine of glmm_engine.jl. See PROVENANCE-S6.md and
+# PROVENANCE-glmm-datasets-util.md. Not translated (NotImplementedInPort): `package = "GLMMadaptive"` (not installed in
+# the oracle; R's own error is reproduced), optimizer "clogit", `family=` in `...`.
 
 using Logging: with_logger, NullLogger
 using Statistics: mean, std
+using LinearAlgebra: PosDefException, SingularException
+
+# R's arithmetic for the rescaling of X (JLFIX14). R accumulates sums in a long double, which is a double on arm64
+# macOS (where the oracles are made) and an 80-bit number on x86_64; here the sums are sequential doubles (Julia's
+# mean / std sum pairwise, which differs from R in the last bit and can flip knife-edge glm fits, e.g. dat.lau1992 RD).
+# colMeans(): sum / n
+function _r_colmean(v::AbstractVector{Float64})
+    s = 0.0
+    for z in v
+        s += z
+    end
+    return s / length(v)
+end
+# mean(): R's mean.default is sum / n refined by a second pass (summary.c); Julia's pairwise mean differs by an ulp
+# on about half of random columns (761 of 1500 against R), this sequential version on none (0 of 1500).
+function _r_mean(v::AbstractVector{Float64})
+    n = length(v)
+    m = _r_colmean(v)
+    if isfinite(m)
+        t = 0.0
+        for z in v
+            t += z - m
+        end
+        m += t / n
+    end
+    return m
+end
+# stats::var() / sd() = cov.c: a mean refined by a second pass, then sum((x - mean)^2) / (n - 1). On arm64 R's
+# compiled loop runs its first 8 * floor(n / 8) squared deviations with a plain multiply and in-order adds, and the
+# remaining n mod 8 with fused multiply-adds (checked bit for bit against R on 1500 fresh columns of length 3 to 70,
+# 0 misses; the earlier plain loop missed 34 of them by 1 ulp). The oracles are made on arm64; x86_64 R differs.
+function _r_var(v::AbstractVector{Float64})
+    n = length(v)
+    m = _r_colmean(v)
+    if isfinite(m)
+        s = 0.0
+        for z in v
+            s += z - m
+        end
+        m += s / n
+    end
+    ss = 0.0
+    nb = 8 * (n ÷ 8)
+    for i in 1:nb
+        d = v[i] - m
+        ss += d * d
+    end
+    for i in (nb + 1):n
+        d = v[i] - m
+        ss = fma(d, d, ss)
+    end
+    return ss / (n - 1)
+end
+_r_sd(v::AbstractVector{Float64}) = sqrt(_r_var(v))
+# scale(): x - colMeans(x), then divided by sqrt(sum(x^2) / max(1, n - 1)) of the centred column (scale.default)
+function _r_scale(v::AbstractVector{Float64})
+    xc = v .- _r_colmean(v)
+    ss = 0.0
+    for z in xc
+        ss += z^2
+    end
+    return xc ./ sqrt(ss / max(1, length(v) - 1))
+end
 
 """
     RmaGlmm
@@ -100,15 +166,29 @@ function Base.show(io::IO, x::RmaGlmm)
           ", tau2=", round(x.tau2; digits=6), ")")
 end
 
-_gl_getvec(v, data) = v === nothing ? nothing :
-    (v isa Union{Symbol,AbstractString} ? _tovec(data[Symbol(v)]) : _tovec(v))
+# `name`: the argument the column was given for (R names it in "Cannot find the object/variable ... specified for the 'ai'
+# argument.")
+_gl_getvec(v, data, name="data") = v === nothing ? nothing :
+    (v isa Union{Symbol,AbstractString} ? _tovec(_fit_getx(Symbol(v), data, name)) : _tovec(v))
 
 _gl_na(x) = (x isa Number && isnan(x)) ? missing : x
+
+# R: chol() of the Hessian failed: stop when it has NAs, otherwise warn and use qr.solve() (which stops when the
+# matrix is singular at qr()'s tolerance 1e-7)
+function _gl_qr_inv(h, what)
+    lab = what == "T0" ? "ML" : what
+    any(isnan, h) && throw(ErrorException("Cannot invert the Hessian for the $lab model."))
+    @warn "Choleski factorization of Hessian failed. Trying inversion via QR decomposition."
+    F = qr(h, ColumnNorm())
+    d = abs.(diag(F.R))
+    (isempty(d) || any(d .<= 1e-7 * d[1])) && throw(ErrorException("Cannot invert the Hessian for the $lab model."))
+    return inv(F)
+end
 
 # ---------------------------------------------------------------- small R emulations
 
 # R's pmatch(x, table, nomatch = 0) for strings: exact matches first, then unique partial matches
-function _w6_pmatch(xs, table)
+function _glmm_pmatch(xs, table)
     xs = String.(collect(xs)); table = String.(collect(table))
     res = zeros(Int, length(xs)); used = falses(length(table))
     for (i, x) in enumerate(xs)
@@ -129,7 +209,7 @@ function _w6_pmatch(xs, table)
 end
 
 # R's match.arg(arg, choices) error message
-function _w6_match_arg(arg, choices::Vector{String})
+function _glmm_match_arg(arg, choices::Vector{String})
     s = String(arg)
     s in choices && return s
     cand = [c for c in choices if startswith(c, s)]
@@ -138,7 +218,7 @@ function _w6_match_arg(arg, choices::Vector{String})
 end
 
 # control list (NamedTuple / Dict / nothing) -> Vector of (name, value)
-function _w6_control_pairs(control)
+function _glmm_control_pairs(control)
     control === nothing && return Pair{String,Any}[]
     control isa NamedTuple && return Pair{String,Any}[String(k) => v for (k, v) in pairs(control)]
     control isa AbstractDict && return Pair{String,Any}[String(k) => v for (k, v) in control]
@@ -147,9 +227,9 @@ function _w6_control_pairs(control)
 end
 
 # the sub-list of `control` whose (partially matched) name is `full` (R: pmatch(names(control), full, nomatch = 0))
-function _w6_sublist(pairs_, full::String)
+function _glmm_sublist(pairs_, full::String)
     nm = first.(pairs_)
-    pos = _w6_pmatch(nm, [full])
+    pos = _glmm_pmatch(nm, [full])
     i = findfirst(==(1), pos)
     i === nothing && return Dict{String,Any}()
     v = pairs_[i].second
@@ -157,20 +237,20 @@ function _w6_sublist(pairs_, full::String)
 end
 
 # a sub-list entry with partial matching of the entry name
-function _w6_getpm(d::Dict{String,Any}, name::String, default)
-    pos = _w6_pmatch(collect(keys(d)), [name])
+function _glmm_getpm(d::Dict{String,Any}, name::String, default)
+    pos = _glmm_pmatch(collect(keys(d)), [name])
     ks = collect(keys(d))
     i = findfirst(==(1), pos)
     return i === nothing ? default : d[ks[i]]
 end
 
-const _W6_OPTIMIZERS = ["optim", "nlminb", "uobyqa", "newuoa", "bobyqa", "nloptr", "nlm", "hjk", "nmk", "mads", "ucminf",
+const _GLMM_OPTIMIZERS = ["optim", "nlminb", "uobyqa", "newuoa", "bobyqa", "nloptr", "nlm", "hjk", "nmk", "mads", "ucminf",
                         "lbfgsb3c", "subplex", "BBoptim", "optimParallel", "clogit", "clogistic", "Nelder-Mead", "BFGS",
                         "CG", "L-BFGS-B", "SANN", "Brent", "Rcgmin", "Rvmmin"]
-const _W6_OPTMETHODS = ["Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent"]
+const _GLMM_OPTMETHODS = ["Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent"]
 
 # R digits handling (.set.digits): scalar -> all entries; named vector -> partial names; default 4 for everything
-function _w6_digits(d)
+function _glmm_digits(d)
     base = (est=4, se=4, test=4, pval=4, ci=4, var=4, sevar=4, fit=4, het=4)
     d === nothing && return base
     if d isa Real
@@ -179,7 +259,7 @@ function _w6_digits(d)
     nt = d isa NamedTuple ? d : NamedTuple(Symbol(k) => v for (k, v) in d)
     nms = string.(keys(base)); out = Dict{Symbol,Int}(keys(base) .=> values(base))
     for (k, v) in pairs(nt)
-        pos = _w6_pmatch([string(k)], nms)
+        pos = _glmm_pmatch([string(k)], nms)
         pos[1] > 0 && (out[Symbol(nms[pos[1]])] = Int(v))
     end
     return NamedTuple{keys(base)}(Tuple(out[k] for k in keys(base)))
@@ -190,16 +270,25 @@ end
              add=1/2, to="only0", drop00=true, intercept=true, model="UM.FS", method="ML", coding=1/2, cor=false,
              test="z", level=95, btt, nAGQ=7, verbose=false, digits, control, na_action="na.omit", kwargs...) -> RmaGlmm
 
-Port of R's `rma.glmm()` for the measures `"OR"` (models `"UM.FS"`, `"UM.RS"`, `"CM.EL"`, `"CM.AL"`), `"IRR"` (the
-same, `"CM.AL"` becomes `"CM.EL"` as in R), `"PLO"` and `"IRLN"` (one-group outcomes). `mods` may be a vector,
+Translation of R's `rma.glmm()` for the measures `"OR"` (models `"UM.FS"`, `"UM.RS"`, `"CM.EL"`, `"CM.AL"`), `"IRR"` (the
+same, `"CM.AL"` becomes `"CM.EL"` as in R), `"PLO"` and `"IRLN"` (one-group outcomes), and R's experimental measures
+`"RR"`, `"RD"` (models `"UM.FS"`, `"UM.RS"`) and `"PR"`, `"PLN"` (one-group outcomes; log link for RR and PLN, identity
+link for RD and PR). The mixed models are fitted as `lme4::glmer()` fits them (same deviance, same two optimisation
+stages, same finite-difference Hessian), so the estimates agree with R where its Nelder-Mead search stops. `mods` may be a vector,
 matrix, `NamedTuple` or a formula string (with `data`). `control` is a `NamedTuple` or `Dict` with R's entries
 (`optimizer`, `optmethod`, `optCtrl`, `glmCtrl`, `glmerCtrl`, `intCtrl`, `scaleX`, `evtol`, `dnchgcalc`, `dnchgprec`,
 `hesspack`, `hessianCtrl`, `tau2tol`, `package`, `verbose`; partial names as in R). Arguments of `...` in R are
 `vtype`, `tdist`, `outlist`, `onlyo1`, `addyi`, `addvi`, `time`, `retdat`, `family`, `retfit`, `skiphet`, `i2def`,
-`link` (only the ones that matter are acted upon; other names give R's "Extra argument" warning). `na_action`
-stands for `getOption("na.action")`. The measures RR, RD, PR, PLN raise `NotImplementedInPort`.
+`link` (only the ones that matter are acted upon; other names give R's "Extra argument" warning). `link` may be
+`"logit"`, `"log"` or `"identity"` for the binomial measures. `na_action` stands for `getOption("na.action")`.
 """
-function rma_glmm(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing, x1i=nothing, x2i=nothing,
+function rma_glmm(; kwargs...)
+    res = _rma_glmm_entry(; kwargs...)
+    _record_fit_call!(res, rma_glmm, (), (; kwargs...))      # R: x$call, for update() and formula()
+    return res
+end
+
+function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing, x1i=nothing, x2i=nothing,
                   t1i=nothing, t2i=nothing, xi=nothing, mi=nothing, ti=nothing, ni=nothing, mods=nothing,
                   measure=nothing, data=nothing, slab=nothing, subset=nothing, add=1 / 2, to="only0",
                   drop00::Bool=true, intercept::Bool=true, model=nothing, method="ML", coding=1 / 2, cor::Bool=false,
@@ -242,30 +331,34 @@ function rma_glmm(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing,
     onlyo1 = get(ddd, :onlyo1, false); addyi = get(ddd, :addyi, true); addvi = get(ddd, :addvi, true)
     i2def = String(get(ddd, :i2def, "1"))
     skiphet = get(ddd, :skiphet, false) === true
-    digs = _w6_digits(digits)
+    digs = _glmm_digits(digits)
     verbose_in = verbose === true ? 1 : verbose === false ? 0 : Int(verbose)
 
-    # ---- extract the data
+    # ---- extract the data (R: arguments evaluated inside `data`; here column names given as Symbols)
+    data = _fit_data(data)
+    slab = _fit_getx(slab, data, "slab")
+    subset = _fit_getx(_fit_chk_subset(subset), data, "subset")
+    mods isa Symbol && (mods = _fit_getx(mods, data, "mods"))
     two_by_two = measure in ("OR", "RR", "RD")
     local tab::Dict{Symbol,Vector{Float64}}
     if two_by_two
-        a_ = _gl_getvec(ai, data); b_ = _gl_getvec(bi, data); c_ = _gl_getvec(ci, data); d_ = _gl_getvec(di, data)
-        n1_ = _gl_getvec(n1i, data); n2_ = _gl_getvec(n2i, data)
+        a_ = _gl_getvec(ai, data, "ai"); b_ = _gl_getvec(bi, data, "bi"); c_ = _gl_getvec(ci, data, "ci"); d_ = _gl_getvec(di, data, "di")
+        n1_ = _gl_getvec(n1i, data, "n1i"); n2_ = _gl_getvec(n2i, data, "n2i")
         b_ === nothing && n1_ !== nothing && a_ !== nothing && (b_ = n1_ .- a_)
         d_ === nothing && n2_ !== nothing && c_ !== nothing && (d_ = n2_ .- c_)
         any(isnothing, (a_, b_, c_, d_)) && throw(ErrorException("Cannot compute outcomes. Check that all of the required information is specified\n  via the appropriate arguments (i.e., ai, bi, ci, di or ai, n1i, ci, n2i)."))
         tab = Dict(:ai => copy(a_), :bi => copy(b_), :ci => copy(c_), :di => copy(d_))
     elseif measure == "IRR"
-        v = [_gl_getvec(z, data) for z in (x1i, x2i, t1i, t2i)]
+        v = [_gl_getvec(z, data, n) for (z, n) in zip((x1i, x2i, t1i, t2i), ("x1i", "x2i", "t1i", "t2i"))]
         any(isnothing, v) && throw(ErrorException("Cannot compute outcomes. Check that all of the required information is specified\n  via the appropriate arguments (i.e., x1i, x2i, t1i, t2i)."))
         tab = Dict(:x1i => copy(v[1]), :x2i => copy(v[2]), :t1i => copy(v[3]), :t2i => copy(v[4]))
     elseif measure in ("PLO", "PR", "PLN")
-        x_ = _gl_getvec(xi, data); m_ = _gl_getvec(mi, data); n_ = _gl_getvec(ni, data)
+        x_ = _gl_getvec(xi, data, "xi"); m_ = _gl_getvec(mi, data, "mi"); n_ = _gl_getvec(ni, data, "ni")
         m_ === nothing && n_ !== nothing && x_ !== nothing && (m_ = n_ .- x_)
         (x_ === nothing || m_ === nothing) && throw(ErrorException("Cannot compute outcomes. Check that all of the required information is specified\n  via the appropriate arguments (i.e., xi, mi or xi, ni)."))
         tab = Dict(:xi => copy(x_), :mi => copy(m_))
     else
-        x_ = _gl_getvec(xi, data); t_ = _gl_getvec(ti, data)
+        x_ = _gl_getvec(xi, data, "xi"); t_ = _gl_getvec(ti, data, "ti")
         (x_ === nothing || t_ === nothing) && throw(ErrorException("Cannot compute outcomes. Check that all of the required information is specified\n  via the appropriate arguments (i.e., xi, ti)."))
         tab = Dict(:xi => copy(x_), :ti => copy(t_))
     end
@@ -280,8 +373,15 @@ function rma_glmm(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing,
             tab[kk] = tab[kk][sub_idx]
         end
     end
-    measure in ("RR", "RD", "PR", "PLN") &&
-        throw(NotImplementedInPort("rma_glmm(measure='$measure'): the experimental measures need binomial GLM(M)s with a log / identity link, which the engine does not provide."))
+    # R: link <- "logit" (OR, PLO), "log" (RR, PLN, IRR, IRLN), "identity" (RD, PR), unless given in `...`
+    haskey(ddd, :family) && ddd[:family] !== nothing &&
+        throw(NotImplementedInPort("rma_glmm(family=): a family object in `...`"))
+    link = measure in ("OR", "PLO") ? :logit : measure in ("RD", "PR") ? :identity : :log
+    if get(ddd, :link, nothing) !== nothing
+        link = Symbol(String(ddd[:link]))
+        (link in (:logit, :log, :identity) && !(measure in ("IRR", "IRLN") && link !== :log)) ||
+            throw(NotImplementedInPort("rma_glmm(measure='$measure', link='$(link)')"))
+    end
 
     # ---- yi, vi, ni
     esargs = Dict{Symbol,Any}(:add => add, :to => to, :vtype => vtype, :addyi => addyi, :addvi => addvi, :onlyo1 => onlyo1)
@@ -420,23 +520,23 @@ function rma_glmm(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing,
     m = length(btt_)
 
     # ---- control
-    cpairs = _w6_control_pairs(control)
+    cpairs = _glmm_control_pairs(control)
     con = Dict{String,Any}("verbose" => false, "package" => "lme4", "optimizer" => "nlminb", "optmethod" => "BFGS",
                            "scaleX" => true, "evtol" => 1e-7, "dnchgcalc" => "dFNCHypergeo", "dnchgprec" => 1e-10,
                            "hesspack" => "numDeriv", "tau2tol" => 1e-4, "ncpus" => 1, "parallel" => nothing, "cl" => nothing)
     cnames = collect(keys(con))
-    cposi = _w6_pmatch(first.(cpairs), cnames)
+    cposi = _glmm_pmatch(first.(cpairs), cnames)
     for (i, pr) in enumerate(cpairs)
         cposi[i] > 0 && (con[cnames[cposi[i]]] = pr.second)
     end
     verbose_in > 0 && (con["verbose"] = verbose_in)
     vcon = con["verbose"]; vlevel = vcon === true ? 1 : vcon === false ? 0 : Int(vcon)
-    optimizer = _w6_match_arg(con["optimizer"], _W6_OPTIMIZERS)
-    optmethod = _w6_match_arg(con["optmethod"], _W6_OPTMETHODS)
+    optimizer = _glmm_match_arg(con["optimizer"], _GLMM_OPTIMIZERS)
+    optmethod = _glmm_match_arg(con["optmethod"], _GLMM_OPTMETHODS)
     if optimizer in ("Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent")
         optmethod = optimizer; optimizer = "optim"
     end
-    package = _w6_match_arg(con["package"], ["lme4", "GLMMadaptive", "glmmTMB"])
+    package = _glmm_match_arg(con["package"], ["lme4", "GLMMadaptive", "glmmTMB"])
     (con["dnchgcalc"] != "dnoncenhypergeom" && con["dnchgcalc"] != "dFNCHypergeo") &&
         throw(ArgumentError("Unknown dnchgcalc method specified."))
     (optimizer in ("clogit", "clogistic") && method == "ML") &&
@@ -445,18 +545,18 @@ function rma_glmm(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing,
         @warn "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."
         nAGQ = 1
     end
-    optCtrl = _w6_sublist(cpairs, "optCtrl")
-    glmCtrl = _w6_sublist(cpairs, "glmCtrl")
-    intCtrl = _w6_sublist(cpairs, "intCtrl")
-    hessianCtrl = _w6_sublist(cpairs, "hessianCtrl")
-    hesspack = _w6_match_arg(con["hesspack"], ["numDeriv", "pracma", "calculus"])
+    optCtrl = _glmm_sublist(cpairs, "optCtrl")
+    glmCtrl = _glmm_sublist(cpairs, "glmCtrl")
+    intCtrl = _glmm_sublist(cpairs, "intCtrl")
+    hessianCtrl = _glmm_sublist(cpairs, "hessianCtrl")
+    hesspack = _glmm_match_arg(con["hesspack"], ["numDeriv", "pracma", "calculus"])
     scaleX = con["scaleX"] === true
     evtol = Float64(con["evtol"])
     tau2tol = Float64(con["tau2tol"])
     dnchgprec = Float64(con["dnchgprec"])
-    glm_eps = Float64(_w6_getpm(glmCtrl, "epsilon", 1e-8)); glm_maxit = Int(_w6_getpm(glmCtrl, "maxit", 25))
-    int_rel = Float64(_w6_getpm(intCtrl, "rel.tol", eps(Float64)^0.25))
-    int_sub = Int(_w6_getpm(intCtrl, "subdivisions", 100))
+    glm_eps = Float64(_glmm_getpm(glmCtrl, "epsilon", 1e-8)); glm_maxit = Int(_glmm_getpm(glmCtrl, "maxit", 25))
+    int_rel = Float64(_glmm_getpm(intCtrl, "rel.tol", eps(Float64)^0.25))
+    int_sub = Int(_glmm_getpm(intCtrl, "subdivisions", 100))
 
     # ---- required packages (R: requireNamespace); absent in the oracle library: GLMMadaptive, dfoptim, BB, optimx,
     #      lbfgsb3c, Epi, calculus
@@ -469,11 +569,11 @@ function rma_glmm(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing,
         optimizer == "lbfgsb3c" && throw(ErrorException("Please install the 'lbfgsb3c' package to use this optimizer."))
         optimizer == "BBoptim" && throw(ErrorException("Please install the 'BB' package to use this optimizer."))
         optimizer in ("Rcgmin", "Rvmmin") && throw(ErrorException("Please install the 'optimx' package to use this optimizer."))
-        optimizer == "optimParallel" && throw(NotImplementedInPort("optimizer 'optimParallel' (cluster) is not ported."))
+        optimizer == "optimParallel" && throw(NotImplementedInPort("optimizer 'optimParallel' (cluster) is not available."))
         if optimizer in ("optim", "nlminb", "uobyqa", "newuoa", "bobyqa", "nloptr", "nlm", "ucminf", "subplex")
             hesspack == "calculus" && throw(ErrorException("Please install the 'calculus' package to fit this model."))
         end
-        optimizer == "clogit" && throw(NotImplementedInPort("optimizer 'clogit' crashes R 4.6.0 with survival 3.8.6 in the oracle environment (segfault from C stack overflow); not run, not ported."))
+        optimizer == "clogit" && throw(NotImplementedInPort("optimizer 'clogit' crashes R 4.6.0 with survival 3.8.6 in the oracle environment (segfault from C stack overflow); it is not run and not available here."))
         optimizer == "clogistic" && throw(ErrorException("Please install the 'Epi' package to fit this model."))
     end
     _chkpd(X' * X; tol=evtol) || throw(ArgumentError("Model matrix not of full rank. Cannot fit model."))
@@ -484,10 +584,11 @@ function rma_glmm(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing,
     is_d = nothing; meanX = nothing; sdX = nothing
     if !int_only && int_incl && scaleX
         is_d = [_is_dummy(X[:, j]) for j in 1:p]
-        meanX = vec(mean(X[:, 2:end]; dims=1))
-        sdX = vec(std(X[:, 2:end]; dims=1))
+        # R: meanX <- colMeans(X[, 2:p]); sdX <- apply(X[, 2:p], 2, sd); X[, !is.d] <- apply(X[, !is.d], 2, scale)
+        meanX = [_r_colmean(X[:, j]) for j in 2:p]
+        sdX = [_r_sd(X[:, j]) for j in 2:p]
         for j in 1:p
-            is_d[j] || (X[:, j] = (X[:, j] .- mean(X[:, j])) ./ std(X[:, j]))
+            is_d[j] || (X[:, j] = _r_scale(X[:, j]))
         end
     end
 
@@ -507,13 +608,26 @@ function rma_glmm(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing,
     se_warn = false
     method_out = method
     fe_method = method in ("FE", "EE", "CE")
-    glmfit(args...; kw...) = try
-        _gl_glm(args...; epsilon=glm_eps, maxit=glm_maxit, kw...)
+    glmfit(args...; lk::Symbol=(args[1] === :pois ? :log : link), warn::Bool=true) = try
+        r = _gl_glm(args...; epsilon=glm_eps, maxit=glm_maxit, link=lk)
+        warn && foreach(w -> (@warn w), r.warnings)
+        r
     catch e
         e isa NotImplementedInPort && rethrow()
         nothing
     end
     cannot(what) = throw(ErrorException("Cannot fit $what model (set 'verbose=TRUE' to obtain further details)."))
+    lme4 = package == "lme4"
+    l4ctrl = lme4 ? _l4_ctrl(_glmm_sublist(cpairs, "glmerCtrl")) : _L4Ctrl()
+    # a glmer() fit: its warnings are passed on; any error is R's try-error (`nothing`)
+    l4try(f) = try
+        r = f()
+        foreach(w -> (@warn w), r.warnings)
+        r
+    catch e
+        e isa NotImplementedInPort && rethrow()
+        nothing
+    end
 
     if measure in ("OR", "RR", "RD", "IRR") && model in ("UM.FS", "UM.RS")
         # ---- unconditional models: two cells per study
@@ -554,6 +668,15 @@ function rma_glmm(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing,
                 beta = fe.coef[1:p]; vb = fe.vcov[1:p, 1:p]
                 tau2 = 0.0; parms = p + k; p_eff = p + k
                 ll_ML = ll_FE; ll_marg = ll_FE
+            elseif lme4
+                fit = l4try(() -> _l4_um_fs(fam, link, Xfit, study_d, Zg, x_flat, n_flat, off_flat, k, p, nAGQ, l4ctrl))
+                fit === nothing && cannot("ML")
+                beta, vb, tau2 = fit.beta, fit.vb, fit.tau2
+                parms = p + k + 1; p_eff = p + k
+                # R: ll.ML <- ll.QE - 1/2 * deviance(res.ML), or logLik(res.ML) when the saturated model failed
+                ll_ML = !QEconv ? fit.ll : ll_QE - 0.5 * fit.dev_cond
+                ll_marg = fit.ll + (nAGQ > 1 ? _gl_cell_saturated_ll(cl) : 0.0)
+                converged = fit.converged
             else
                 fit = _gl_fit_um_fs(cl, X, Zg, fe.coef, k, p, nagq_eff, gh)
                 beta, vb, tau2 = fit.beta, fit.vb, fit.tau2
@@ -562,6 +685,38 @@ function rma_glmm(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing,
                 # deviance (sum of squared deviance residuals at the conditional modes), not the marginal one.
                 ll_ML = package == "glmmTMB" ? fit.ll_marginal : !QEconv ? (nagq_eff > 1 ? fit.ll_marginal - _gl_cell_saturated_ll(cl) : fit.ll_marginal) : ll_QE - 0.5 * fit.dev_cond
                 ll_marg = fit.ll_marginal
+                converged = fit.converged
+            end
+        elseif lme4
+            # ---- UM.RS as R fits it: three glmer() calls
+            fe = k > 1 ? l4try(() -> _l4_um_rs_fe(fam, link, Xfit, const_, study_d, x_flat, n_flat, off_flat, k, p, nAGQ, l4ctrl)) : nothing
+            fe === nothing && cannot("FE")
+            ll_FE = fe.ll
+            cellsat = nAGQ > 1 ? _gl_cell_saturated_ll(cl) : 0.0
+            ll_marg = ll_FE + cellsat
+            if !skiphet
+                gq = glmfit(fam, hcat(Xfit, const_, study_g1), x_flat, n_flat, off_flat)     # aliasing pattern only (as in R)
+                qe = gq === nothing ? nothing :
+                     l4try(() -> _l4_um_rs_sat(fam, link, hcat(Xfit, const_, study_g1)[:, gq.kept], study_d, x_flat, n_flat,
+                                               off_flat, k, p, nAGQ, fe.theta, l4ctrl))
+                if qe === nothing
+                    @warn "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details)."
+                else
+                    ll_QE = qe.ll; b2 = qe.b2; vb2 = qe.vb2; QEconv = true
+                end
+            end
+            if fe_method
+                beta = fe.beta; vb = fe.vb
+                tau2 = 0.0; sigma2 = fe.sigma2
+                parms = p + 1 + 1; p_eff = p + 1
+                ll_ML = ll_FE
+            else
+                fit = l4try(() -> _l4_um_rs_ml(fam, link, Xfit, const_, study_d, Zg, x_flat, n_flat, off_flat, k, p, cor, l4ctrl))
+                fit === nothing && cannot("ML")
+                beta, vb = fit.beta, fit.vb
+                tau2 = fit.tau2; sigma2 = fit.sigma2; rho = fit.rho
+                parms = p + 1 + 2; p_eff = p + 1
+                ll_ML = fit.ll; ll_marg = fit.ll
                 converged = fit.converged
             end
         else
@@ -595,7 +750,7 @@ function rma_glmm(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing,
             end
         end
     elseif (measure == "IRR" && model == "CM.EL") || (measure == "OR" && model in ("CM.AL", "CM.EL")) ||
-           measure in ("PLO", "IRLN")
+           measure in ("PLO", "PR", "PLN", "IRLN")
         # ---- conditional models (and the one-group outcomes): one cell per study
         if measure == "OR"
             xc = reshape(tab[:ai], :, 1); nc = reshape(tab[:ai] .+ tab[:ci], :, 1)
@@ -603,7 +758,7 @@ function rma_glmm(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing,
         elseif measure == "IRR"
             xc = reshape(tab[:x1i], :, 1); nc = reshape(tab[:x1i] .+ tab[:x2i], :, 1)
             offc = reshape(log.(tab[:t1i] ./ tab[:t2i]), :, 1); famc = :binom
-        elseif measure == "PLO"
+        elseif measure in ("PLO", "PR", "PLN")
             xc = reshape(tab[:xi], :, 1); nc = reshape(tab[:xi] .+ tab[:mi], :, 1); offc = zeros(k, 1); famc = :binom
         else
             xc = reshape(tab[:xi], :, 1); nc = zeros(k, 1); offc = reshape(log.(tab[:ti]), :, 1); famc = :pois
@@ -612,12 +767,14 @@ function rma_glmm(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing,
         x1 = vec(xc); n1v = vec(nc); off1 = vec(offc)
         study = Matrix{Float64}(I, k, k)
         k_eff = k
-        fe = glmfit(famc, X, x1, n1v, off1)
+        onegrp = measure in ("PLO", "PR", "PLN", "IRLN")
+        linkc = onegrp ? link : :logit            # R: family = binomial in the conditional models
+        fe = glmfit(famc, X, x1, n1v, off1; lk=linkc)
         fe === nothing && cannot("FE")
         ll_FE = fe.ll
         qe = nothing
         if !skiphet
-            qe = k > 1 ? glmfit(famc, hcat(X, study), x1, n1v, off1) : fe
+            qe = k > 1 ? glmfit(famc, hcat(X, study), x1, n1v, off1; lk=linkc, warn=!onegrp) : fe
             if qe === nothing
                 @warn "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details)."
             else
@@ -631,15 +788,24 @@ function rma_glmm(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing,
             end
         end
         ml_res = nothing
-        if method == "ML"
+        if method == "ML" && lme4
+            ml_res = l4try(() -> _l4_cond_ml(famc, linkc, X, x1, n1v, off1, k, p, nAGQ, l4ctrl))
+            ml_res === nothing && cannot("ML")
+            # R: ll.QE - 1/2 * deviance(res.ML); the conditional models use logLik(res.ML) when ll.QE is NA
+            ll_ML = QEconv ? ll_QE - 0.5 * ml_res.dev_cond : onegrp ? NaN : ml_res.ll
+            converged = ml_res.converged
+            ll_marg = ml_res.ll + (nAGQ > 1 ? _gl_cell_saturated_ll(cl) : 0.0)
+        elseif method == "ML"
             ml_res = _gl_fit_cond_ml(cl, X, fe.coef[1:p], p, nagq_eff, gh)
             ll_ML = package == "glmmTMB" ? ml_res.ll_marginal : !QEconv ? (nagq_eff > 1 ? ml_res.ll_marginal - _gl_cell_saturated_ll(cl) : ml_res.ll_marginal) : ll_QE - 0.5 * ml_res.dev_cond
             converged = ml_res.converged
             ll_marg = ml_res.ll_marginal
         end
         if measure == "OR" && model == "CM.EL"
-            cres = _w6_fit_cmel(tab, X, fe, qe, QEconv, ml_res, k, p, method, optimizer, optCtrl, hesspack, hessianCtrl,
-                                dnchgprec, tau2tol, int_rel, int_sub, level_, m)
+            # start of the stand-in optimiser of the ML model: the exact maximum of the CM.AL likelihood (see _glmm_fit_cmel)
+            ml_exact = (method == "ML" && lme4) ? _gl_fit_cond_ml(cl, X, fe.coef[1:p], p, nagq_eff, gh) : ml_res
+            cres = _glmm_fit_cmel(tab, X, fe, qe, QEconv, ml_res, ml_exact, k, p, method, optimizer, optCtrl, hesspack,
+                                hessianCtrl, String(con["dnchgcalc"]), dnchgprec, tau2tol, int_rel, int_sub, level_, m)
             beta = cres.beta; vb = cres.vb; tau2 = cres.tau2; parms = cres.parms; p_eff = p
             ll_FE = cres.ll_FE
             cres.ll_QE !== nothing && (ll_QE = cres.ll_QE)
@@ -891,23 +1057,55 @@ function _gl_fit_cond_ml(cl, X, coef_fe, p, nagq, gh)
 end
 
 # ----------------------------------------------------------------------------------------------
-# CM.EL (odds ratios, exact conditional likelihood): see w6_cmel.jl
+# CM.EL (odds ratios, exact conditional likelihood): see glmm_cmel.jl
 # ----------------------------------------------------------------------------------------------
-function _w6_fit_cmel(tab, X, fe, qe, QEconv, ml_res, k, p, method, optimizer, optCtrl, hesspack, hessianCtrl,
-                      dnchgprec, tau2tol, int_rel, int_sub, level_, m_btt)
+function _glmm_fit_cmel(tab, X, fe, qe, QEconv, ml_res, ml_exact, k, p, method, optimizer, optCtrl, hesspack, hessianCtrl,
+                      dnchgcalc, dnchgprec, tau2tol, int_rel, int_sub, level_, m_btt)
     st = [CmelStudy(tab[:ai][i], tab[:bi][i], tab[:ci][i], tab[:di][i]) for i in 1:k]
     fe_method = method in ("FE", "EE", "CE")
-    # optimiser limits that R's optimisers would hit (iter.max / maxit / maxfun); the port's own optimiser is used
-    maxit_lim = optimizer == "nlminb" ? _w6_getpm(optCtrl, "iter.max", nothing) :
-                optimizer == "optim" ? _w6_getpm(optCtrl, "maxit", nothing) : nothing
-    maxfun_lim = optimizer in ("uobyqa", "newuoa", "bobyqa") ? _w6_getpm(optCtrl, "maxfun", nothing) : nothing
-    conv_err(what, extra) = throw(ErrorException("Cannot fit $what model. Optimizer ($(_w6_optimizer_label(optimizer))) did not achieve convergence ($extra)."))
-    hess(fun, x) = hesspack == "pracma" ? _w6_pracma_hessian(fun, x; h=Float64(_w6_getpm(hessianCtrl, "h", eps(Float64)^(1 / 4)))) :
-        _w6_numderiv_hessian(fun, x; d=Float64(_w6_getpm(hessianCtrl, "d", 0.1)), eps_=Float64(_w6_getpm(hessianCtrl, "eps", 1e-4)),
-                             r=Int(_w6_getpm(hessianCtrl, "r", 16)), v=Float64(_w6_getpm(hessianCtrl, "v", 2.0)))
+    # R's own path, step for step: control = list(dnchgcalc = "dnoncenhypergeom") with the default optimizer. R then
+    # evaluates the density with its own routine (`_glmm_dnoncenhypergeom`, no BiasedUrn), so every step can be followed:
+    # nlminb() (routine DRMNF, nlminb_drmnf.jl) on R's objective .dnchg from R's starting values, for the FE,
+    # the saturated and the ML model, then numDeriv's Hessian of the same objective. Checked against R 5.3-4 run with
+    # this setting (test/port/runtests_glmm_cmel_dnch.jl).
+    rpath = optimizer == "nlminb" && dnchgcalc == "dnoncenhypergeom"
+    rctrl = Pair{String,Float64}[String(kc) => Float64(vc) for (kc, vc) in optCtrl if vc isa Real]
+    sort!(rctrl; by=first)
+    rnlminb(start, f) = with_logger(NullLogger()) do
+        NlminbDrmnf.nlminb(start, f; control=rctrl, trace_io=devnull)
+    end
+    rdens = let ai = round.(Int, tab[:ai]), bi = round.(Int, tab[:bi]), ci = round.(Int, tab[:ci]), di = round.(Int, tab[:di])
+        (i, t) -> _glmm_dnoncenhypergeom(ai[i], ai[i] + bi[i], ci[i] + di[i], ai[i] + ci[i], _cexp(_glmm_clamp_logor(t)))
+    end
+    # R: .dnchg(parms, random = FALSE) and .dnchg(parms, random = TRUE)
+    rnll_fe(Xm, b) = (mu = Xm * b; -sum(_clog(rdens(i, mu[i])) for i in 1:k))
+    function rnll_re(par)
+        tau2_ = _cexp(par[p + 1]); sd_ = sqrt(tau2_); mu = X * par[1:p]; s_ = 0.0
+        for i in 1:k
+            f = t -> (tc = _glmm_clamp_logor(t); rdens(i, tc) * _plot_dnorm_r(tc, mu[i], sd_))
+            val, _, _ = _qagi(f; epsabs=int_rel, epsrel=int_rel, limit=int_sub)
+            s_ += val > 0 ? _clog(val) : -Inf
+        end
+        -s_
+    end
+    # optimiser limits that R's optimisers would hit (iter.max / maxit / maxfun); this version's own optimiser is used
+    maxit_lim = optimizer == "nlminb" ? _glmm_getpm(optCtrl, "iter.max", nothing) :
+                optimizer == "optim" ? _glmm_getpm(optCtrl, "maxit", nothing) : nothing
+    maxfun_lim = optimizer in ("uobyqa", "newuoa", "bobyqa") ? _glmm_getpm(optCtrl, "maxfun", nothing) : nothing
+    conv_err(what, extra) = throw(ErrorException("Cannot fit $what model. Optimizer ($(_glmm_optimizer_label(optimizer))) did not achieve convergence ($extra)."))
+    hess(fun, x) = hesspack == "pracma" ? _glmm_pracma_hessian(fun, x; h=Float64(_glmm_getpm(hessianCtrl, "h", eps(Float64)^(1 / 4)))) :
+        _glmm_numderiv_hessian(fun, x; d=Float64(_glmm_getpm(hessianCtrl, "d", 0.1)), eps_=Float64(_glmm_getpm(hessianCtrl, "eps", 1e-4)),
+                             r=Int(_glmm_getpm(hessianCtrl, "r", 16)), v=Float64(_glmm_getpm(hessianCtrl, "v", 2.0)))
     # FE model
     start = fe.coef[1:p]
-    bfe, nllfe, its, evals, ok = _w6_fit_fe(st, X, start)
+    local bfe, nllfe, its, evals, ok
+    if rpath
+        rfe = rnlminb(vcat(start, 0.0), par -> rnll_fe(X, par[1:p]))
+        rfe.convergence == 0 || conv_err("FE", "convergence = $(rfe.convergence)")
+        bfe = rfe.par[1:p]; nllfe = rfe.objective; its = 0; evals = 0; ok = true
+    else
+        bfe, nllfe, its, evals, ok = _glmm_fit_fe(st, X, start)
+    end
     optimizer in ("optim", "nlminb", "nloptr", "nlm", "subplex", "ucminf") || true
     if maxit_lim !== nothing && its > maxit_lim
         if optimizer == "nlminb"
@@ -918,9 +1116,14 @@ function _w6_fit_cmel(tab, X, fe, qe, QEconv, ml_res, k, p, method, optimizer, o
     optimizer == "Brent" && throw(ErrorException("Cannot fit FE model (set 'verbose=TRUE' to obtain further details)."))
     ok || conv_err("FE", "convergence = 1")
     ll_FE = -nllfe
-    hFE = hess(b -> _w6_nll_fe(st, X, b), bfe)
+    # R: numDeriv::hessian(.dnchg, res.FE$par, method.args = list(r = 16)). With 16 Richardson steps the last
+    # differences are taken at steps of 1e-6 of the estimate and R's value is dominated by rounding noise (dat.li2007:
+    # se 0.01964, against 0.0272764 for the exact observed information and for R itself with r = 4; JLFIX13.md). Outside
+    # R's own step-for-step path the exact Hessian (`_glmm_fe_hessian`) is used.
+    hFE = rpath ? hess(b -> rnll_fe(X, b), bfe) : _glmm_fe_hessian(st, X, bfe)
     ch = try cholesky(Symmetric(hFE)) catch; nothing end
-    vb_fe = ch === nothing ? inv(hFE) : inv(ch)
+    # R: for the FE model a failed Choleski factorization is reported and the Hessian is inverted via QR
+    vb_fe = ch !== nothing ? inv(ch) : fe_method ? _gl_qr_inv(hFE, method) : inv(hFE)
     # saturated model
     QE_Wld = nothing; ll_QE = nothing; QEconv_out = QEconv
     if QEconv && k > 1 && qe !== nothing
@@ -928,13 +1131,20 @@ function _w6_fit_cmel(tab, X, fe, qe, QEconv, ml_res, k, p, method, optimizer, o
         study = Matrix{Float64}(I, k, k)
         XQE = hcat(X, study)[:, kept]
         b0 = qe.coef[kept]
-        bq, nllq, _, _, okq = _w6_fit_fe(st, XQE, b0; maxit=100)
+        local bq, nllq, okq
+        qconv = 1
+        if rpath
+            rq = rnlminb(vcat(b0, 0.0), par -> rnll_fe(XQE, par[1:(end - 1)]))
+            bq = rq.par[1:(end - 1)]; nllq = rq.objective; okq = rq.convergence == 0; qconv = rq.convergence
+        else
+            bq, nllq, _, _, okq = _glmm_fit_fe(st, XQE, b0; maxit=100)
+        end
         if !okq
-            @warn "Cannot fit saturated model. Optimizer ($(_w6_optimizer_label(optimizer))) did not achieve convergence (convergence = 1)."
+            @warn "Cannot fit saturated model. Optimizer ($(_glmm_optimizer_label(optimizer))) did not achieve convergence (convergence = $qconv)."
             QEconv_out = false
         else
             ll_QE = -nllq
-            hq = hess(b -> _w6_nll_fe(st, XQE, b), bq)
+            hq = rpath ? hess(b -> rnll_fe(XQE, b), bq) : _glmm_fe_hessian(st, XQE, bq)   # exact, as hFE
             p_QE = length(bq)
             is0 = [count(==(0.0), hq[:, j]) == p_QE for j in 1:p_QE]
             bq2 = bq[.!is0]; hq2 = hq[.!is0, .!is0]
@@ -956,17 +1166,39 @@ function _w6_fit_cmel(tab, X, fe, qe, QEconv, ml_res, k, p, method, optimizer, o
         return (beta=bfe, vb=vb_fe, tau2=0.0, parms=p, ll_FE=ll_FE, ll_QE=ll_QE, QE_Wld=QE_Wld, se_tau2=missing,
                 ci_lb_tau2=missing, ci_ub_tau2=missing, se_warn=false, method=method, QEconv=QEconv_out, ll_ML=NaN, converged=true)
     end
-    # ML model: start from the CM.AL (glmer) estimates, log(tau2 + 0.01)
-    par0 = vcat(ml_res.beta, log(ml_res.tau2 + 0.01))
-    fobj = par -> _w6_nll_re(st, X, par; rel_tol=int_rel, subdivisions=int_sub)
-    # integrate()'s default rel.tol (1.2e-4) makes the objective noisy for a finite-difference gradient: minimise with a
-    # tight tolerance, then evaluate the log-likelihood and the Hessian with R's tolerance
-    ftight = par -> _w6_nll_re(st, X, par; rel_tol=min(int_rel, 1e-9), subdivisions=max(int_sub, 200))
-    parm, _, evalsm, okm = _w6_minimize(ftight, par0)
-    nllm = fobj(parm)
+    # ML model. R: optimizer(c(beta, log(tau2 + 0.01)), .dnchg, ...) started at the CM.AL (glmer) estimates.
+    # The objective with R's integrate() tolerance (1.2e-4) is noisy, and so is its numDeriv Hessian: R's own se.tau2
+    # for dat.nielweise2007 is 0.63779 with BiasedUrn and 0.64124 with control = list(dnchgcalc = "dnoncenhypergeom")
+    # (0.54 percent apart, same beta and tau2 to 1e-10), so the Hessian-derived fields depend on the last digits of the
+    # end point. The stand-in used here minimises with a tight integration tolerance by BFGS, started at the exact
+    # maximum of the CM.AL likelihood (`ml_exact`), then evaluates the log likelihood and the Hessian with R's tolerance.
+    fobj = rpath ? rnll_re : par -> _glmm_nll_re(st, X, par; rel_tol=int_rel, subdivisions=int_sub)
+    ftight = par -> _glmm_nll_re(st, X, par; rel_tol=min(int_rel, 1e-9), subdivisions=max(int_sub, 200))
+    local parm, evalsm, okm
+    if rpath
+        # R: nlminb(start = c(beta, log(tau2 + 0.01)), .dnchg, random = TRUE, control = optCtrl) from the glmer estimates
+        rml = rnlminb(vcat(ml_res.beta, log(ml_res.tau2 + 0.01)), fobj)
+        rml.convergence == 0 || conv_err("ML", "convergence = $(rml.convergence)")
+        parm = rml.par; evalsm = 0; okm = true
+    else
+        parm, _, evalsm, okm = _glmm_minimize(ftight, vcat(ml_exact.beta, log(ml_exact.tau2 + 0.01)))
+    end
     maxfun_lim !== nothing && evalsm > maxfun_lim && conv_err("ML", "ierr = 1")
-    (maxit_lim !== nothing && optimizer == "nlminb" && evalsm / (2 * length(par0) + 1) > maxit_lim) && conv_err("ML", "convergence = 1")
-    okm || conv_err("ML", "convergence = 1")
+    (maxit_lim !== nothing && optimizer == "nlminb" && evalsm / (2 * length(parm) + 1) > maxit_lim) && conv_err("ML", "convergence = 1")
+    if !okm && optimizer == "nlminb"
+        # the stand-in stalled: run R's own call, nlminb(start = c(beta, log(tau2 + 0.01)), .dnchg, control = optCtrl)
+        # from the glmer estimates on R's objective (the PORT routine DRMNF, nlminb_drmnf.jl), with R's convergence check
+        nctrl = Pair{String,Float64}[String(kc) => Float64(vc) for (kc, vc) in optCtrl if vc isa Real]
+        sort!(nctrl; by=first)
+        res = with_logger(NullLogger()) do
+            NlminbDrmnf.nlminb(vcat(ml_res.beta, log(ml_res.tau2 + 0.01)), fobj; control=nctrl, trace_io=devnull)
+        end
+        res.convergence == 0 || conv_err("ML", "convergence = $(res.convergence)")
+        parm = res.par
+    elseif !okm
+        conv_err("ML", "convergence = 1")
+    end
+    nllm = fobj(parm)
     tau2eff0 = exp(parm[p + 1]) < tau2tol
     ll_ML = -nllm
     local hML
@@ -978,8 +1210,7 @@ function _w6_fit_cmel(tab, X, fe, qe, QEconv, ml_res, k, p, method, optimizer, o
         hML = hess(fobj, parm)
     end
     chml = try cholesky(Symmetric(hML)) catch; nothing end
-    chml === nothing && throw(ErrorException("Cannot invert the Hessian for the ML model."))
-    vbf = inv(chml)
+    vbf = chml === nothing ? _gl_qr_inv(hML, "ML") : inv(chml)
     vb = vbf[1:p, 1:p]
     any(diag(vb) .<= 0) && throw(ErrorException("Cannot compute var-cov matrix of the fixed effects."))
     tau2 = exp(parm[p + 1])
@@ -991,17 +1222,21 @@ function _w6_fit_cmel(tab, X, fe, qe, QEconv, ml_res, k, p, method, optimizer, o
         ci_ub_tau2 = exp(parm[p + 1] + crit * sqrt(vbf[p + 1, p + 1]))
     end
     tau2eff0 && (se_tau2 = 0.0)
-    # R: unusually small / large standard errors compared with rma.uni(measure = "PETO", mods = X.fit)
+    # R: unusually small / large standard errors compared with
+    #    tmp <- try(rma.uni(measure="PETO", ai=ai, bi=bi, ci=ci, di=di, add=0, mods=X.fit, intercept=FALSE, skipr2=TRUE), silent=TRUE)
+    # try() catches only an error of that rma.uni() call (its warnings are not muffled); a stop() of the port's rma_uni
+    # is an ArgumentError / ErrorException (or a failed factorisation), anything else is a defect and propagates.
+    # (Before JLFIX14 a keyword call rma_uni(yi=..., vi=...) always failed and an empty catch hid it, so the check
+    # never ran.)
     se_warn = false
-    try
-        pe = with_logger(NullLogger()) do
-            escalc("PETO"; ai=_esc_na(tab[:ai]), bi=_esc_na(tab[:bi]), ci=_esc_na(tab[:ci]), di=_esc_na(tab[:di]), add=0)
-        end
-        pey = Float64[ismissing(v) ? NaN : v for v in pe.yi]; pev = Float64[ismissing(v) ? NaN : v for v in pe.vi]
-        ok_ = .!(isnan.(pey) .| isnan.(pev))
-        tmp = with_logger(NullLogger()) do
-            rma_uni(yi=pey[ok_], vi=pev[ok_], mods=X[ok_, :], intercept=false)
-        end
+    tmp = try
+        rma_uni(; measure="PETO", ai=tab[:ai], bi=tab[:bi], ci=tab[:ci], di=tab[:di], add=0, mods=X, intercept=false,
+                skipr2=true)
+    catch e
+        e isa Union{ArgumentError,ErrorException,PosDefException,SingularException} || rethrow()
+        nothing
+    end
+    if tmp !== nothing
         gvar1 = det(tmp.vb); gvar2 = det(vb)
         ratio = (gvar1 / gvar2)^(1 / (2 * m_btt))
         if !isnan(ratio) && ratio >= 100
@@ -1012,12 +1247,11 @@ function _w6_fit_cmel(tab, X, fe, qe, QEconv, ml_res, k, p, method, optimizer, o
             @warn "Standard errors of fixed effects appear to be unusually large. Treat results with caution."
             se_warn = true
         end
-    catch
     end
     return (beta=parm[1:p], vb=vb, tau2=tau2, parms=p + 1, ll_FE=ll_FE, ll_QE=ll_QE, QE_Wld=QE_Wld, se_tau2=se_tau2,
             ci_lb_tau2=ci_lb_tau2, ci_ub_tau2=ci_ub_tau2, se_warn=se_warn, method="ML", QEconv=QEconv_out, ll_ML=ll_ML,
             converged=true)
 end
 
-_w6_optimizer_label(o) = o in ("uobyqa", "newuoa", "bobyqa") ? "minqa::" * o : o == "nloptr" ? "nloptr::nloptr" :
+_glmm_optimizer_label(o) = o in ("uobyqa", "newuoa", "bobyqa") ? "minqa::" * o : o == "nloptr" ? "nloptr::nloptr" :
                          o in ("ucminf", "subplex") ? o * "::" * o : o

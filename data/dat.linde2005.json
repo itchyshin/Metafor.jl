@@ -1,0 +1,164 @@
+{
+  "name": "dat.linde2005",
+  "title": "Studies on the Effectiveness of St. John's Wort for Treating Depression",
+  "description": "Results from 26 studies on the effectiveness of Hypericum perforatum extracts (St. John's wort) for treating depression.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.linde2005.csv",
+  "nrow": 26,
+  "ncol": 17,
+  "columns": [
+    {
+      "name": "id",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study number",
+      "n_missing": 0
+    },
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study author(s)",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 1
+    },
+    {
+      "name": "country",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study location",
+      "n_missing": 0
+    },
+    {
+      "name": "ni",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "total sample size",
+      "n_missing": 0
+    },
+    {
+      "name": "major",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "sample restricted to patients who met criteria for major depression",
+      "n_missing": 0
+    },
+    {
+      "name": "baseline",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "HRSD baseline score",
+      "n_missing": 3
+    },
+    {
+      "name": "version",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "HRSD version (17 or 21 items)",
+      "n_missing": 5
+    },
+    {
+      "name": "duration",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study duration (in weeks)",
+      "n_missing": 0
+    },
+    {
+      "name": "prep",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Hypericum extract preparation",
+      "n_missing": 0
+    },
+    {
+      "name": "dosage",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "dosage (in mg)",
+      "n_missing": 1
+    },
+    {
+      "name": "response",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "definition of response (see 'Details')",
+      "n_missing": 2
+    },
+    {
+      "name": "ai",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of responses in treatment group",
+      "n_missing": 2
+    },
+    {
+      "name": "n1i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in treatment group",
+      "n_missing": 2
+    },
+    {
+      "name": "ci",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of responses in placebo group",
+      "n_missing": 2
+    },
+    {
+      "name": "n2i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in placebo group",
+      "n_missing": 2
+    },
+    {
+      "name": "group",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "stratification variable used by the authors (see 'Details')",
+      "n_missing": 2
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "psychiatry", "risk ratios"],
+  "details": "The dataset includes the results from 26 double-blind placebo-controlled trials on the effectiveness of Hypericum perforatum extracts (St. John's wort) for treating depression (note that 2 studies did not provide sufficient response information).\n\nData were extracted from Table 1 and Figure 3 from Linde et al. (2005). For study duration, the assessment week (instead of the total study duration) was coded for Philipp et al. (1999) and Montgomery et al. (2000). For dosage, the midpoint was coded when a range of values was given.\n\nThe definition of what constitutes a response differed across studies and is coded as follows:\n\n1. HRSD score reduction of at least 50% or HRSD score after therapy <10,\n2. HRSD reduction of at least 50%,\n3. based on HRSD scale but exact definition not reported,\n4. global patient assessment of efficacy,\n5. at least 'much improved' on the Clinical Global Impression sub-scale for global improvement.\n\nThe group variable corresponds to the variable used by Linde et al. (2005) to stratify their analyses and is coded as follows:\n\n1. smaller trials restricted to major depression,\n2. larger trials restricted to major depression,\n3. smaller trials not restricted to major depression,\n4. larger trials not restricted to major depression.",
+  "source": "Linde, K., Berner, M., Egger, M., & Mulrow, C. (2005). St John's wort for depression: Meta-analysis of randomised controlled trials. British Journal of Psychiatry, 186(2), 99–107. https://doi.org/10.1192/bjp.186.2.99",
+  "source_rd": "\\source{\n   Linde, K., Berner, M., Egger, M., & Mulrow, C. (2005). St John's wort for depression: Meta-analysis of randomised controlled trials. \\emph{British Journal of Psychiatry}, \\bold{186}(2), 99--107. \\verb{https://doi.org/10.1192/bjp.186.2.99}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

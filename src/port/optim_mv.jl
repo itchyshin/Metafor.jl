@@ -1,13 +1,13 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
 # Slice S3: minimiser for rma_mv() likelihoods.
 #
 # R's rma.mv() minimises -logLik over the transformed parameters (log variances, atanh correlations,
-# Cholesky factors) with nlminb() (PORT library, quasi-Newton with a trust region). nlminb is not
-# ported. The same objective is minimised here by BFGS (the S2 routine `_minimize_bfgs`) with a
-# fourth-order central finite-difference gradient, followed by its Newton polishing. Both end at the
-# same stationary point up to the (looser) stopping rules, so estimates differ from R's by about R's
-# own convergence error; see PROVENANCE.md (S3).
+# Cholesky factors) with nlminb() (PORT library, quasi-Newton with a trust region). The default
+# optimizer "nlminb" is R's own algorithm (`_nlminb_fit`, the translated PORT routine DRMNF), so the
+# fit stops where R stops. For the optimizers that are not translated the same objective is minimised
+# by BFGS with a fourth-order central finite-difference gradient, followed by Newton polishing (the
+# stand-in below); see PROVENANCE.md (S3).
 
 """
     _fd_grad(f, x; h0=1e-4) -> Vector
@@ -114,7 +114,7 @@ function _optimize_mv(f, x0::Vector{Float64}; gtol=1e-9, maxiter=500)
 end
 
 # ---------------------------------------------------------------- R's optim(): Nelder-Mead, BFGS (vmmin), CG (cgmin)
-# Ported from R's src/appl/optim.c (nmmin, vmmin, cgmin) and the numerical gradient of src/library/stats/src/optim.c
+# Translated from R's src/appl/optim.c (nmmin, vmmin, cgmin) and the numerical gradient of src/library/stats/src/optim.c
 # (central differences, ndeps = 1e-3). Copyright (C) R Core Team, GPL-2.
 
 function _mv_optim_nm(f, b0; abstol=-Inf, reltol=sqrt(eps(Float64)), maxit=500, alpha=1.0, bet=0.5, gamm=2.0)
@@ -308,7 +308,7 @@ function _optim_vmmin(f, gr, b0; maxit=100, abstol=-Inf, reltol=sqrt(eps(Float64
                     end
                     D2 = 1.0 + D2 / D1
                     for i in 1:n, j in 1:i
-                        B[i, j] += (D2 * t[i] * t[j] - X[i] * c[j] - t[i] * X[j]) / D1
+                        B[i, j] += (D2 * t[i] * t[j] - X[i] * t[j] - t[i] * X[j]) / D1    # R vmmin(): X[i] * t[j]
                     end
                 else
                     ilast = gradcount
@@ -414,27 +414,90 @@ function _optim_cgmin(f, gr, b0; maxit=100, abstol=-Inf, intol=sqrt(eps(Float64)
     return Bv, Fmin, 0
 end
 
-# ---------------------------------------------------------------- dispatcher
-# negll_full: objective on R's full parameter vector; negll: objective on the free subset `fidx`.
-function _mv_optimize(optimizer, optmethod, negll_full, negll, par0, fidx, optcontrol)
+# ---------------------------------------------------------------- optim() of R, shared by rma.uni (location-scale) and rma.mv
+# R's optim(par, fn, method = optmethod, control = optcontrol) with the default numerical gradient: the translated
+# Nelder-Mead, BFGS and CG of optim.c and L-BFGS-B of lbfgsb.c. Returns (par, value, fail) with R's convergence code.
+const _OPTIM_TRANSLATED = ("Nelder-Mead", "BFGS", "CG", "L-BFGS-B")
+function _optim_run(fobj, par0::AbstractVector{<:Real}, optmethod::AbstractString, optcontrol)
     oc(k, d) = get(optcontrol, k, d)
-    if optimizer == "optim" && optmethod in ("Nelder-Mead", "BFGS", "CG")
-        reltol = oc(:reltol, sqrt(eps(Float64))); abstol = oc(:abstol, -Inf)
-        if optmethod == "Nelder-Mead"
-            x, fx, fail = _mv_optim_nm(negll_full, par0; reltol=reltol, abstol=abstol, maxit=oc(:maxit, 500))
-        else
-            gr = p -> _mv_optim_numgrad(negll_full, p)
-            x, fx, fail = optmethod == "BFGS" ?
-                _optim_vmmin(negll_full, gr, par0; reltol=reltol, abstol=abstol, maxit=oc(:maxit, 100)) :
-                _optim_cgmin(negll_full, gr, par0; intol=reltol, abstol=abstol, maxit=oc(:maxit, 100), type=oc(:type, 1))
-        end
-        return (par=x, converged=fail == 0, value=fx, optimizer=optimizer, optmethod=optmethod, mapped=false, algorithm="optim-$optmethod", gradnorm=NaN)
+    p0 = Float64.(collect(par0))
+    if optmethod == "L-BFGS-B"
+        res = OptimLbfgsb.optim_lbfgsb(fobj, p0; maxit=Int(oc(:maxit, 100)), factr=Float64(oc(:factr, 1e7)),
+                                       pgtol=Float64(oc(:pgtol, 0.0)), lmm=Int(oc(:lmm, 5)),
+                                       ndeps=oc(:ndeps, 1e-3), parscale=oc(:parscale, 1.0), fnscale=oc(:fnscale, 1.0))
+        return res.par, res.value, res.convergence
     end
+    reltol = Float64(oc(:reltol, sqrt(eps(Float64)))); abstol = Float64(oc(:abstol, -Inf))
+    if optmethod == "Nelder-Mead"
+        return _mv_optim_nm(fobj, p0; reltol=reltol, abstol=abstol, maxit=Int(oc(:maxit, 500)))
+    end
+    gr = pp -> _mv_optim_numgrad(fobj, pp)
+    return optmethod == "BFGS" ?
+        _optim_vmmin(fobj, gr, p0; reltol=reltol, abstol=abstol, maxit=Int(oc(:maxit, 100))) :
+        _optim_cgmin(fobj, gr, p0; intol=reltol, abstol=abstol, maxit=Int(oc(:maxit, 100)), type=Int(oc(:type, 1)))
+end
+
+# R's .chkopt(): an optimizer whose package is not installed stops with this message. dfoptim (hjk, nmk, mads),
+# lbfgsb3c, BB (BBoptim) and optimx (Rcgmin, Rvmmin) are not installed on the machine that made the oracles, and their
+# code is not available here, so the same error is raised.
+function _chk_optimizer_pkgs(optimizer::AbstractString)
+    pkg = optimizer in ("hjk", "nmk", "mads") ? "dfoptim" : optimizer == "lbfgsb3c" ? "lbfgsb3c" :
+          optimizer == "BBoptim" ? "BB" : optimizer in ("Rcgmin", "Rvmmin") ? "optimx" : nothing
+    pkg === nothing || throw(ErrorException("Please install the '$pkg' package to use this optimizer."))
+    return nothing
+end
+
+# ---------------------------------------------------------------- dispatcher
+# true inside `_mv_with_strict_nlminb(f)`: singular / false convergence of nlminb is an error, as in R (no stand-in retry)
+_mv_nlminb_strict() = get(task_local_storage(), :metafor_mv_nlminb_strict, false)::Bool
+_mv_with_strict_nlminb(f) = task_local_storage(f, :metafor_mv_nlminb_strict, true)
+# negll_full: objective on R's full parameter vector; negll: objective on the free subset `fidx`.
+function _mv_optimize(optimizer, optmethod, negll_full, negll, par0, fidx, optcontrol; explicit::Bool=false, verbose::Bool=false)
+    oc(k, d) = get(optcontrol, k, d)
+    after_nlminb = 0
+    if optimizer == "nlminb"
+        # R: nlminb(start = par, .ll.rma.mv, control = optcontrol) over the full parameter vector (a fixed component
+        # stays in it and is overwritten inside the objective), then .chkconv(): the PORT routine DRMNF
+        r = _nlminb_fit(negll_full, par0, optcontrol; verbose=verbose, check=false, help="rma.mv")
+        r.convergence == 0 &&
+            return (par=r.par, converged=true, value=r.objective, optimizer=optimizer, optmethod=optmethod, mapped=false,
+                    algorithm="nlminb (PORT DRMNF)", gradnorm=NaN)
+        # Singular (7) or false (8) convergence: on a flat likelihood (a variance component at zero, for example)
+        # the last bits of the objective decide whether PORT returns one of these codes or a convergence code, so R
+        # stops with an error in some such fits and not in others (measured: PROVENANCE-rma-mv.md). The stand-in
+        # optimizer below decides instead. Any other code (iteration or evaluation limit, a control value out of
+        # range) is an error, as in R.
+        r.iv1 in (7, 8) ||
+            throw(ErrorException("Optimizer (nlminb) did not achieve convergence (convergence = $(r.convergence))."))
+        # Refits made by confint(): R's stop is part of the algorithm there (confint.rma.mv() shortens the search interval
+        # when the refit at an end point stops), so the stand-in must not replace it (`_mv_nlminb_strict`).
+        _mv_nlminb_strict() &&
+            throw(ErrorException("Optimizer (nlminb) did not achieve convergence (convergence = $(r.convergence))."))
+        after_nlminb = r.iv1
+        # Deliberate difference from R (COMPATIBILITY.md): R may stop here; this package retries and says so.
+        @warn "nlminb reported $(r.iv1 == 7 ? "singular convergence" : "false convergence") (code $(r.iv1)). R may stop with an error in this situation ('Optimizer (nlminb) did not achieve convergence'); this package retried with another optimizer (fallback BFGS + Newton, from the starting values) and warns. The fits where R stops and the fits where this warning appears are close but not identical. This often happens when a variance component is at or near zero. Check the estimates, or try another optimizer or starting values."
+    end
+    # R: optim() stops for control 'trace' or 'maxit' set to NULL, and rma.mv() gives its own message
+    optimizer == "optim" && _optim_null_ctrl(optcontrol) &&
+        throw(ErrorException("Error during the optimization. Use verbose=TRUE and see\n       help(rma.mv) for more details on the optimization routines."))
+    if optimizer == "optim" && optmethod in _OPTIM_TRANSLATED
+        x, fx, fail = _optim_run(negll_full, par0, optmethod, optcontrol)
+        return (par=x, converged=fail == 0, value=fx, optimizer=optimizer, optmethod=optmethod, mapped=false, algorithm="optim-$optmethod", gradnorm=NaN, convergence=fail)
+    end
+    _chk_optimizer_pkgs(optimizer)
     optimizer in ("optim", "nlminb", "nlm", "uobyqa", "newuoa", "bobyqa", "nloptr", "subplex", "ucminf") ||
-        throw(NotImplementedInPort("Optimizer '$optimizer' needs a package that is not available (as in R: dfoptim, lbfgsb3c, BB, optimx) or is not ported."))
-    optimizer == "optim" && optmethod in ("SANN", "Brent") && throw(NotImplementedInPort("optim method '$optmethod' is not ported."))
-    z, fz, gn = _optimize_mv(negll, par0[fidx])
+        throw(NotImplementedInPort("Optimizer '$optimizer' needs a package that is not available (as in R: dfoptim, lbfgsb3c, BB, optimx) or is not implemented."))
+    optimizer == "optim" && optmethod in ("SANN", "Brent") && throw(NotImplementedInPort("optim method '$optmethod' is not implemented."))
+    # every other optimizer is replaced by a BFGS + Newton stand-in: say so when the user asked for one by name, and
+    # name the optimizer controls that the stand-in cannot use (iter.max / maxit set its iteration limit)
+    explicit && after_nlminb == 0 &&
+        @warn "Optimizer '$(optimizer == "optim" ? optmethod : optimizer)' is not available; a BFGS + Newton stand-in is used (see the provenance notes)."
+    maxiter = Int(oc(:iter_max, oc(:maxit, oc(:maxiter, 500))))
+    ign = sort([replace(String(k), "_" => ".") for k in keys(optcontrol) if !(k in (:iter_max, :maxit, :maxiter))])
+    (isempty(ign) || after_nlminb != 0) || @warn "Optimizer control argument(s) ignored by the stand-in optimizer: $(join(ign, ", "))."
+    z, fz, gn = _optimize_mv(negll, par0[fidx]; maxiter=maxiter)
     par = copy(par0); par[fidx] = z
     return (par=par, converged=isfinite(fz) && gn < 1e-5, value=fz, optimizer=optimizer, optmethod=optmethod, mapped=true,
-            algorithm="BFGS+Newton (stand-in)", gradnorm=gn)
+            algorithm=after_nlminb == 0 ? "BFGS+Newton (stand-in)" : "BFGS+Newton (stand-in, after nlminb code $after_nlminb)",
+            gradnorm=gn)
 end

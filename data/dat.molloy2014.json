@@ -1,0 +1,108 @@
+{
+  "name": "dat.molloy2014",
+  "title": "Studies on the Relationship between Conscientiousness and Medication Adherence",
+  "description": "Results from 16 studies on the correlation between conscientiousness and medication adherence.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.molloy2014.csv",
+  "nrow": 16,
+  "ncol": 10,
+  "columns": [
+    {
+      "name": "authors",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study authors",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "ni",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "sample size of the study",
+      "n_missing": 0
+    },
+    {
+      "name": "ri",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "observed correlation",
+      "n_missing": 0
+    },
+    {
+      "name": "controls",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "number of variables controlled for",
+      "n_missing": 0
+    },
+    {
+      "name": "design",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "whether a cross-sectional or prospective design was used",
+      "n_missing": 0
+    },
+    {
+      "name": "a_measure",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "type of adherence measure (self-report or other)",
+      "n_missing": 0
+    },
+    {
+      "name": "c_measure",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "type of conscientiousness measure (NEO or other)",
+      "n_missing": 0
+    },
+    {
+      "name": "meanage",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean age of the sample",
+      "n_missing": 0
+    },
+    {
+      "name": "quality",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "methodological quality",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["psychology", "medicine", "correlation coefficients"],
+  "details": "Conscientiousness, one of the big-5 personality traits, can be defined as \"socially prescribed impulse control that facilitates task- and goal-directed behaviour, such as thinking before acting, delaying gratification, following norms and rules and planning, organising and prioritising tasks\" (John & Srivastava, 1999). Conscientiousness has been shown to be related to a number of health-related behaviors (e.g., tobacco/alcohol/drug use, diet and activity patterns, risky behaviors). A recent meta-analysis by Molloy et al. (2014) examined to what extent conscientiousness is related to medication adherence, that is, the extent to which (typically chronically ill) patients follow a prescribed medication regimen (e.g., taking a daily dose of a cholesterol lowering drug in patients with high LDL serum cholesterol levels). The results from the 16 studies included in this meta-analysis are provided in this dataset.\n\nVariable a_measure indicates whether adherence was measured based on self-reports or a more 'objective' measure (e.g., electronic monitoring of pill bottle openings, pill counts). Variable c_measure indicates whether conscientiousness was measured with some version of the NEO personality inventory or some other scale. Methodological quality was scored by the authors on a 1 to 4 scale with higher scores indicating higher quality (see article for details on how this score was derived).",
+  "source": "Molloy, G. J., O'Carroll, R. E., & Ferguson, E. (2014). Conscientiousness and medication adherence: A meta-analysis. Annals of Behavioral Medicine, 47(1), 92–101. https://doi.org/10.1007/s12160-013-9524-4",
+  "source_rd": "\\source{\n   Molloy, G. J., O'Carroll, R. E., & Ferguson, E. (2014). Conscientiousness and medication adherence: A meta-analysis. \\emph{Annals of Behavioral Medicine}, \\bold{47}(1), 92--101. \\verb{https://doi.org/10.1007/s12160-013-9524-4}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

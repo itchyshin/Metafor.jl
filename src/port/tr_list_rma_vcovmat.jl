@@ -1,0 +1,473 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Container methods and data-frame coercions, translated from metafor 5.3-4 (Copyright (C) Wolfgang Viechtbauer,
+# GPL-2.0-or-later): methods.list.rma.r ([.list.rma, $<-.list.rma, head/tail.list.rma, as.data.frame.list.rma,
+# as.matrix.list.rma), methods.vcovmat.r ([.vcovmat, print.vcovmat with row and column names), the list branch of
+# anova.rma (anova(x, btt=<list>) / anova(x, att=<list>) -> "list.anova.rma"), methods.anova.rma.r
+# (as.data.frame.anova.rma, as.data.frame.list.anova.rma), print.list.anova.rma.r, methods.confint.rma.r
+# (as.data.frame.confint.rma, as.data.frame.list.confint.rma) and methods.vif.rma.r (as.data.frame.vif.rma).
+#
+# Conventions: indices are Julia's (1-based integer vectors, ranges, Bool masks, or a function of the object, the
+# analogue of R evaluating `i` within the object). Data frames are `RFrame`s and matrices `RArray`s (`vcovmat=true`
+# for the R class "vcovmat"). print.list.confint.rma is already translated (print_rma.jl, `rtext`); it is not repeated.
+# Included into module Metafor (not yet listed in Metafor.jl).
+
+# ------------------------------------------------------------------------------------------------------------ list.rma
+
+"PredictRma -> the R list.rma layout (pred, se, ci.lb, ci.ub, [pi.lb, pi.ub, cr.lb, cr.ub], [X], slab, ...)."
+function _as_rmalist(x::PredictRma)
+    ex = get(_PRED_EXTRA, getfield(x, :pred), (;))
+    nt = Pair{Symbol,Any}[:pred => x.pred, :se => x.se, :ci_lb => x.ci_lb, :ci_ub => x.ci_ub]
+    if haskey(ex, :cr_lb)
+        push!(nt, :pi_lb => x.pi_lb, :pi_ub => x.pi_ub, :cr_lb => ex.cr_lb, :cr_ub => ex.cr_ub)
+    end
+    haskey(ex, :prob) && push!(nt, :prob => ex.prob)
+    haskey(ex, :X) && push!(nt, :X => RArray(Matrix{Float64}(ex.X); dimnames=(nothing, ex.Xnames)))
+    haskey(ex, :Z) && push!(nt, :Z => RArray(Matrix{Float64}(ex.Z); dimnames=(nothing, ex.Znames)))
+    push!(nt, :slab => x.slab, :digits => get(ex, :digits, nothing), :method => x.method, :transf => x.transf)
+    for k in (:pred_type, :ddf, :pi_dist, :pi_ddf, :pi_se)
+        haskey(ex, k) && push!(nt, k => ex[k])
+    end
+    return RmaList(NamedTuple(nt), "list.rma")
+end
+_as_rmalist(x::RmaList) = x
+# list.rma results held as an ordered PropDict (rstandard, rstudent, ... of the influence code)
+# (a PropDict made without a key order gets R's order of rstandard()/rstudent(): resid, se, z, slab, then the rest)
+function _as_rmalist(x::InfluenceFamily.PropDict)
+    ks = InfluenceFamily._ordkeys(x)
+    if isempty(getfield(x, :ord))
+        lead = filter(k -> haskey(x, k), ["resid", "se", "z"])
+        ks = vcat(lead, "slab", sort(setdiff(ks, vcat(lead, "slab"))))
+    end
+    return RmaList(NamedTuple{Tuple(Symbol(replace(k, "." => "_")) for k in ks)}(Tuple(x[k] for k in ks)), "list.rma")
+end
+
+function _cols_before_slab(nt::NamedTuple)
+    ks = collect(keys(nt))
+    pos = findfirst(==(:slab), ks)
+    pos === nothing && throw(ArgumentError("Object has no 'slab' element (not a 'list.rma' object)."))
+    return ks[1:pos-1]
+end
+
+_nrow_el(v::AbstractMatrix) = size(v, 1)
+_nrow_el(v) = length(v)
+_rows_el(v::RArray{T,2}, idx) where {T} = RArray(parent(v)[idx, :]; dimnames=(v.dimnames[1] === nothing ? nothing : v.dimnames[1][idx], v.dimnames[2]))
+_rows_el(v::AbstractMatrix, idx) = v[idx, :]
+_rows_el(v, idx) = v[idx]
+
+"""
+    subset_list_rma(x, i=nothing)
+
+R: `[.list.rma`: rows `i` of every element before `slab` (rows of matrix elements). Returns `nothing` when the
+selection is empty or reaches outside the object (R then gets an NA label). `i` may be a function of `x`.
+"""
+function subset_list_rma(x, i=nothing)
+    l = _as_rmalist(x)
+    nt = getfield(l, :nt)
+    cols = _cols_before_slab(nt)
+    n = isempty(cols) ? 0 : _nrow_el(nt[cols[1]])
+    out = Dict{Symbol,Any}(k => nt[k] for k in keys(nt))
+    if i !== nothing
+        i isa Function && (i = i(l))
+        idx = i isa AbstractVector{Bool} ? (length(i) == n ? findall(i) : throw(ArgumentError("Logical index must have length $n."))) :
+              collect(Int, i isa Integer ? [i] : i)
+        any(j -> j < 1 || j > n, idx) && return nothing
+        for k in cols
+            out[k] = _rows_el(nt[k], idx)
+        end
+        out[:slab] = nt.slab[idx]
+    end
+    (!isempty(cols) && _nrow_el(out[cols[1]]) == 0) && return nothing
+    return RmaList(NamedTuple{Tuple(keys(nt))}(Tuple(out[k] for k in keys(nt))), "list.rma")
+end
+
+"""
+    set_list_rma(x, name, value)
+
+R: `\$<-.list.rma`: replace element `name`, or add it as a new column just before `slab`.
+"""
+function set_list_rma(x, name, value)
+    l = _as_rmalist(x)
+    nt = getfield(l, :nt)
+    key = Symbol(replace(String(name), "." => "_"))
+    if haskey(nt, key)
+        return RmaList(merge(nt, NamedTuple{(key,)}((value,))), getfield(l, :cls))
+    end
+    ks = collect(keys(nt))
+    pos = findfirst(==(:slab), ks)
+    newk = vcat(ks[1:pos-1], key, ks[pos:end])
+    vals = Any[k === key ? value : nt[k] for k in newk]
+    return RmaList(NamedTuple{Tuple(newk)}(Tuple(vals)), getfield(l, :cls))
+end
+
+function _nrows_list(x)
+    nt = getfield(_as_rmalist(x), :nt)
+    return _nrow_el(nt[_cols_before_slab(nt)[1]])
+end
+
+"R: head.list.rma(): the first n rows (n < 0: all but the last |n|)."
+function head_list_rma(x, n::Integer=6)
+    nrx = _nrows_list(x)
+    n = n < 0 ? max(nrx + n, 0) : min(n, nrx)
+    return subset_list_rma(x, collect(1:n))
+end
+
+"R: tail.list.rma(): the last n rows (n < 0: all but the first |n|)."
+function tail_list_rma(x, n::Integer=6)
+    nrx = _nrows_list(x)
+    n = n < 0 ? max(nrx + n, 0) : min(n, nrx)
+    return subset_list_rma(x, collect(nrx-n+1:nrx))
+end
+
+_rcolname(k::Symbol) = replace(String(k), "_" => ".")
+_mat_colnames(v::RArray) = v.dimnames[2] === nothing ? nothing : String.(v.dimnames[2])
+_mat_colnames(v) = nothing
+_is_transf(nt) = haskey(nt, :transf) && nt.transf === true
+
+"""
+    as_data_frame_list_rma(x) -> RFrame
+
+R: as.data.frame.list.rma(): the elements before `slab` as a data frame with the study labels as row names
+(cr.lb/cr.ub dropped; `se` dropped when the values were transformed).
+"""
+function as_data_frame_list_rma(x)
+    nt = getfield(_as_rmalist(x), :nt)
+    names = String[]; cols = Any[]
+    for k in _cols_before_slab(nt)
+        k in (:cr_lb, :cr_ub) && continue
+        v = nt[k]
+        if v isa AbstractMatrix    # data.frame() splits a matrix into columns <name>.<colname> (<name>.<j> without)
+            cn = something(_mat_colnames(v), string.(1:size(v, 2)))
+            for j in axes(v, 2)
+                push!(names, _rcolname(k) * "." * cn[j]); push!(cols, collect(v[:, j]))
+            end
+        else
+            push!(names, _rcolname(k)); push!(cols, collect(vec(v)))
+        end
+    end
+    (isempty(cols) || isempty(cols[1])) && return RFrame(String[], Any[], String[])
+    if _is_transf(nt) && "se" in names
+        j = findfirst(==("se"), names); deleteat!(names, j); deleteat!(cols, j)
+    end
+    return RFrame(names, cols, String.(nt.slab))
+end
+
+"""
+    as_matrix_list_rma(x) -> RArray
+
+R: as.matrix.list.rma(): cbind() of the elements before `slab` (rows named by the study labels).
+"""
+function as_matrix_list_rma(x)
+    nt = getfield(_as_rmalist(x), :nt)
+    names = String[]; cols = Vector{Float64}[]
+    for k in _cols_before_slab(nt)
+        k in (:cr_lb, :cr_ub) && continue
+        v = nt[k]
+        if v isa AbstractMatrix    # cbind() keeps the colnames of a matrix argument
+            cn = something(_mat_colnames(v), fill("", size(v, 2)))
+            for j in axes(v, 2)
+                push!(names, cn[j]); push!(cols, Float64.(v[:, j]))
+            end
+        else
+            push!(names, _rcolname(k)); push!(cols, Float64.(vec(v)))
+        end
+    end
+    if _is_transf(nt) && "se" in names
+        keep = findall(!=("se"), names); names = names[keep]; cols = cols[keep]
+    end
+    m = isempty(cols) ? zeros(0, 0) : reduce(hcat, cols)
+    return RArray(m; dimnames=(String.(nt.slab), names))
+end
+
+# ------------------------------------------------------------------------------------------------------------ vcovmat
+
+"A matrix of R class \"vcovmat\" (what vcov(type=\"obs\"/\"fitted\"/\"resid\") returns in R)."
+as_vcovmat(m::AbstractMatrix, rownames=nothing, colnames=rownames) =
+    RArray(Matrix{Float64}(m); dimnames=(rownames === nothing ? nothing : string.(rownames),
+                                         colnames === nothing ? nothing : string.(colnames)), vcovmat=true)
+
+"""
+    vcov_mat(x; type="fixed", na_action="na.omit")
+
+R: vcov.rma() with R's classes: types "obs"/"marginal", "fitted" and "resid" give a `vcovmat` `RArray` whose
+dimnames are the study labels; other types are returned as by `vcov`.
+"""
+function vcov_mat(x; type="fixed", na_action="na.omit")
+    out = vcov(x; type=type, na_action=na_action)
+    t = _matcharg(type, ("fixed", "beta", "alpha", "delta", "obs", "marginal", "fitted", "resid"))
+    t in ("obs", "marginal", "fitted", "resid") || return out
+    slab = String.(x.slab)
+    size(out, 1) == length(slab) || (slab = slab[x.not_na])
+    return as_vcovmat(out, slab)
+end
+
+_axis_pos(::Nothing, nm, n) = collect(1:n)
+_axis_pos(s::Colon, nm, n) = collect(1:n)
+_axis_pos(s::Integer, nm, n) = (1 <= s <= n || throw(BoundsError("subscript out of bounds")); [Int(s)])
+_axis_pos(s::AbstractVector{Bool}, nm, n) = findall(s)
+_axis_pos(s::AbstractString, nm, n) = _axis_pos([s], nm, n)
+function _axis_pos(s::AbstractVector, nm, n)
+    if !isempty(s) && all(a -> a isa AbstractString, s)
+        nm === nothing && throw(BoundsError("subscript out of bounds"))
+        return [something(findfirst(==(a), nm), 0) for a in s] |> p -> (any(==(0), p) ? throw(BoundsError("subscript out of bounds")) : p)
+    end
+    p = collect(Int, s)
+    any(j -> j < 1 || j > n, p) && throw(BoundsError("subscript out of bounds"))
+    return p
+end
+
+"""
+    subset_vcovmat(x, i=nothing, j=nothing; drop=true)
+
+R: `[.vcovmat`: matrix subsetting that keeps the `vcovmat` class while the result is still a matrix. With
+`drop=true` a single row/column gives a `NamedVec` (a plain vector without names) and a single cell a number.
+"""
+function subset_vcovmat(x::AbstractMatrix, i=nothing, j=nothing; drop::Bool=true)
+    m = x isa RArray ? parent(x) : x
+    dn = x isa RArray ? x.dimnames : (nothing, nothing)
+    rn = dn[1] === nothing ? nothing : String.(dn[1]); cn = dn[2] === nothing ? nothing : String.(dn[2])
+    ii = _axis_pos(i, rn, size(m, 1)); jj = _axis_pos(j, cn, size(m, 2))
+    out = Matrix{Float64}(m[ii, jj])
+    rs = rn === nothing ? nothing : rn[ii]; cs = cn === nothing ? nothing : cn[jj]
+    if drop && (size(out, 1) == 1 || size(out, 2) == 1)
+        size(out) == (1, 1) && return out[1, 1]
+        vals, nms = size(out, 1) == 1 ? (vec(out[1, :]), cs) : (vec(out[:, 1]), rs)
+        return nms === nothing ? vals : NamedVec(nms, vals)
+    end
+    return RArray(out; dimnames=(rs, cs), vcovmat=x isa RArray && x.vcovmat)
+end
+
+"""
+    format_vcovmat(x; digits=4, tol=10eps(), zero=".", na="NA") -> String
+
+R: print.vcovmat(): the text that print() writes (row and column names taken separately from the dimnames).
+"""
+function format_vcovmat(x::AbstractMatrix; digits::Integer=4, tol=10 * eps(Float64), zero::AbstractString=".", na::AbstractString="NA")
+    m = Float64.(x isa RArray ? parent(x) : x)
+    any(==(0), size(m)) && return "< table of extent $(size(m, 1)) x $(size(m, 2)) >\n"
+    fc(v, dg, flag) = isnan(v) ? "NA" : ((flag && v >= 0 ? " " : "") * _fixed(v, dg))
+    drop0(s) = occursin('.', s) ? replace(replace(s, r"0+$" => ""), r"\.$" => "") : s
+    dg = max(0, min(digits, maximum(length(drop0(fc(v, digits, true))) for v in m) - 3))
+    flag = any(v -> !isnan(v) && v < 0, m)
+    xx = [isnan(v) ? na : (zero != "0" && abs(v) <= tol ? zero : fc(v, dg, flag)) for v in m]
+    dn = x isa RArray ? x.dimnames : (nothing, nothing)
+    cn = dn[2] === nothing ? string.(1:size(m, 2)) : String.(dn[2])
+    rn = dn[1] === nothing ? string.(1:size(m, 2)) : String.(dn[1])
+    io = IOBuffer()
+    println(io)
+    _print_matrix(io, rn, cn, [xx[:, j] for j in axes(xx, 2)]; gap=1)
+    println(io)
+    return String(take!(io))
+end
+
+# ------------------------------------------------------------------------------------------------------------ anova
+
+_tt(test) = test in ("knha", "adhoc", "t")
+_round2(v) = (v isa Missing || v === nothing) ? NaN : round(Float64(v); digits=2)
+_dfpair(df) = df isa Missing ? (NaN, NaN) : (Float64(df[1]), df[2] isa Missing ? NaN : Float64(df[2]))
+
+"""
+    as_data_frame_anova(x) -> RFrame
+
+R: as.data.frame.anova.rma(): the table of an `anova` result (Wald.btt, Wald.att, Wald.Xb, Wald.Za or LRT).
+"""
+function as_data_frame_anova(x::AnovaWald)
+    test = get(getfield(x, :extra), :test, "z")
+    if x.type in ("Wald.btt", "Wald.att")
+        att = x.type == "Wald.att"
+        b = att ? x.att : x.btt
+        Q = att ? x.QS : x.QM; Qdf = att ? x.QSdf : x.QMdf; Qp = att ? x.QSp : x.QMp
+        df1, df2 = _dfpair(Qdf)
+        if _tt(test)
+            return RFrame(["coefs", "Fval", "df1", "df2", "pval"],
+                          Any[[_format_btt(b)], [Float64(Q)], [_round2(df1)], [_round2(df2)], [Float64(Qp)]])
+        end
+        return RFrame(["coefs", att ? "QS" : "QM", "df", "pval"], Any[[_format_btt(b)], [Float64(Q)], [_round2(df1)], [Float64(Qp)]])
+    end
+    # Wald.Xb / Wald.Za (the Za values are held in the Xb slot)
+    h = x.hyp[Symbol("1")]; hyp = String.(h isa AbstractString ? [h] : h)
+    rn = [string(k, ":") for k in 1:x.m]
+    if _tt(test)
+        ddf = x.ddf
+        ddf = ddf isa AbstractVector ? [_round2(d) for d in ddf] : fill(_round2(ddf), x.m)
+        return RFrame(["hyp", "estimate", "se", "tval", "df", "pval"], Any[hyp, copy(x.Xb), copy(x.se), copy(x.zval), ddf, copy(x.pval)], rn)
+    end
+    return RFrame(["hyp", "estimate", "se", "zval", "pval"], Any[hyp, copy(x.Xb), copy(x.se), copy(x.zval), copy(x.pval)], rn)
+end
+
+function as_data_frame_anova(x::AnovaLRT)
+    ff, fr = x.fit_stats_f, x.fit_stats_r   # ll, dev, AIC, BIC, AICc
+    nf(v) = (v isa Missing || v === nothing) ? NaN : Float64(v)
+    names = ["df", "AIC", "BIC", "AICc", "logLik", "LRT", "pval", "QE", "tau^2", "R^2"]
+    cols = Any[Float64[x.parms_f, x.parms_r], [ff[3], fr[3]], [ff[4], fr[4]], [ff[5], fr[5]], [ff[1], fr[1]],
+               [NaN, x.LRT], [NaN, x.pval], [nf(x.QE_f), nf(x.QE_r)], [x.tau2_f, x.tau2_r], [NaN, x.R2]]
+    if _isFE(x.method) || isnan(x.tau2_f) || isnan(x.tau2_r)
+        j = findfirst(==("tau^2"), names); deleteat!(names, j); deleteat!(cols, j)
+    end
+    cf = get(getfield(x, :extra), :class_f, String[])
+    if "rma.mv" in cf || "rma.ls" in cf
+        j = findfirst(==("R^2"), names); deleteat!(names, j); deleteat!(cols, j)
+    end
+    return RFrame(names, cols, ["Full", "Reduced"])
+end
+
+"""
+    ListAnovaRma(specs, tests)
+
+R class "list.anova.rma": the Wald tests of `anova_list(x; btt=<list>)` (or `att=<list>`), named by their
+specification.
+"""
+struct ListAnovaRma
+    specs::Vector{String}
+    tests::Vector{AnovaWald}
+end
+Base.length(x::ListAnovaRma) = length(x.tests)
+Base.getindex(x::ListAnovaRma, i::Integer) = x.tests[i]
+Base.getindex(x::ListAnovaRma, s::AbstractString) = x.tests[findfirst(==(s), x.specs)]
+Base.keys(x::ListAnovaRma) = x.specs
+
+# R: .format.btt() of the specification as given (a coefficient name is kept as it is)
+_spec_name(s::AbstractString) = String(s)
+_spec_name(s::AbstractVector{<:AbstractString}) = length(s) == 1 ? String(s[1]) : join(s)
+_spec_name(s) = _format_btt(s)
+
+function _with_pval(a::AnovaWald, p)
+    ex = getfield(a, :extra)
+    a.type == "Wald.att" && (ex = merge(ex, (QSp=p,)))
+    return AnovaWald(getfield(a, :QM), getfield(a, :QMdf), p, getfield(a, :Xb), getfield(a, :se), getfield(a, :zval),
+                     getfield(a, :pval), getfield(a, :btt), getfield(a, :m), getfield(a, :type), ex)
+end
+
+"""
+    anova_list(x; btt=nothing, att=nothing, adjust=nothing, digits=nothing, fixed=false) -> ListAnovaRma
+
+R: anova(x, btt=<list>) / anova(x, att=<list>): one Wald test per element of the list (a vector of integer
+vectors or of coefficient names); `adjust` applies p.adjust() across the tests.
+"""
+function anova_list(x::Rma; btt=nothing, att=nothing, adjust=nothing, digits=nothing, fixed::Bool=false)
+    (btt === nothing) == (att === nothing) && throw(ArgumentError("Specify a list for either 'btt' or 'att'."))
+    specs = btt === nothing ? att : btt
+    sav = AnovaWald[btt === nothing ? anova(x; att=s, digits=digits, fixed=fixed) : anova(x; btt=s, digits=digits, fixed=fixed)
+                    for s in specs]
+    adj = _adjmethod(adjust)
+    if adj !== nothing
+        p = _padjust([Float64(btt === nothing ? a.QSp : a.QMp) for a in sav], adj)
+        sav = [_with_pval(a, pj) for (a, pj) in zip(sav, p)]
+    end
+    return ListAnovaRma([_spec_name(s) for s in specs], sav)
+end
+
+"""
+    as_data_frame_list_anova(x::ListAnovaRma) -> RFrame
+
+R: as.data.frame.list.anova.rma(): one row per test (spec column dropped when all specifications are numeric).
+"""
+function as_data_frame_list_anova(x::ListAnovaRma)
+    its = x.tests
+    tp = its[1].type
+    att = tp == "Wald.att"
+    tp in ("Wald.btt", "Wald.att") || throw(ErrorException("object 'tab' not found"))
+    dfs = [_dfpair(att ? a.QSdf : a.QMdf) for a in its]
+    names = ["spec", "coefs", att ? "QS" : "QM", "df", "pval"]
+    cols = Any[copy(x.specs), [_format_btt(att ? a.att : a.btt) for a in its], [Float64(att ? a.QS : a.QM) for a in its],
+               [_round2(d[1]) for d in dfs], [Float64(att ? a.QSp : a.QMp) for a in its]]
+    if _tt(get(getfield(its[1], :extra), :test, "z"))
+        names[3:4] = ["Fval", "df1"]
+        insert!(names, 5, "df2"); insert!(cols, 5, [_round2(d[2]) for d in dfs])
+    end
+    if all(s -> !isempty(s) && s[1] in '1':'9', x.specs)
+        deleteat!(names, 1); deleteat!(cols, 1)
+    end
+    return RFrame(names, cols)
+end
+
+"""
+    format_list_anova(x::ListAnovaRma; digits=nothing) -> String
+
+R: print.list.anova.rma(): the text that print() writes.
+"""
+function format_list_anova(x::ListAnovaRma; digits=nothing)
+    d = _rdigits(digits === nothing ? get(getfield(x.tests[1], :extra), :digits, nothing) : digits)
+    tab = as_data_frame_list_anova(x)
+    cols = Vector{String}[]
+    for nm in tab.names
+        v = tab[nm]
+        push!(cols, nm in ("QM", "QS", "Fval") ? [_rfmtx(a, d.test) for a in v] :
+                    nm == "pval" ? [_rfmtp(a, d.pval) for a in v] :
+                    nm in ("df", "df1", "df2") ? _rformat_num(Float64.(v)) : String.(v))
+    end
+    push!(cols, _sym(tab["pval"]))
+    io = IOBuffer()
+    println(io)
+    _print_matrix(io, String.(tab.rownames), vcat(tab.names, ""), cols; gap=1)
+    println(io)
+    return String(take!(io))
+end
+
+# ------------------------------------------------------------------------------------------------------------ confint
+
+"""
+    as_data_frame_confint(x::Confint; fixed=x.fixed !== nothing, random=x.random !== nothing) -> RArray
+
+R: as.data.frame.confint.rma(): the fixed and/or random tables stacked (rbind) into one matrix.
+"""
+function as_data_frame_confint(x::Confint; fixed::Bool=x.fixed !== nothing, random::Bool=x.random !== nothing)
+    blocks = Matrix{Float64}[]; rows = String[]
+    if fixed && x.fixed !== nothing
+        push!(blocks, x.fixed)
+        append!(rows, isempty(x.fixed_names) ? string.(1:size(x.fixed, 1)) : x.fixed_names)
+    end
+    if random && x.random !== nothing
+        push!(blocks, x.random); append!(rows, x.random_names)
+    end
+    isempty(blocks) && return nothing
+    return RArray(reduce(vcat, blocks); dimnames=(rows, ["estimate", "ci.lb", "ci.ub"]))
+end
+
+"R: as.data.frame.list.confint.rma(): rbind() of the tables of a list of confint.rma objects."
+function as_data_frame_list_confint(x::RmaList)
+    getfield(x, :cls) == "list.confint.rma" || throw(ArgumentError("Argument 'x' must be an object of class \"list.confint.rma\"."))
+    nt = getfield(x, :nt)
+    tabs = [as_data_frame_confint(nt[k]) for k in keys(nt) if k !== :digits]
+    tabs = filter(!isnothing, tabs)
+    rows = reduce(vcat, [String.(t.dimnames[1]) for t in tabs])
+    return RArray(reduce(vcat, [parent(t) for t in tabs]); dimnames=(rows, ["estimate", "ci.lb", "ci.ub"]))
+end
+
+# ------------------------------------------------------------------------------------------------------------ vif
+
+"""
+    as_data_frame_vif(x::AbstractDict)
+
+R: as.data.frame.vif.rma(): an `RFrame` with one row per (set of) coefficient(s), or a Dict("beta" => ...,
+"alpha" => ...) of two frames for a location-scale model with VIFs for both parts.
+"""
+function as_data_frame_vif(x::AbstractDict)
+    haskey(x, "alpha") && haskey(x, "beta") && return Dict("beta" => as_data_frame_vif(x["beta"]), "alpha" => as_data_frame_vif(x["alpha"]))
+    v = x["vif"]
+    names = ["spec", "coefs", "m", "vif", "sif"]
+    cols = Any[[string(a["spec"]) for a in v], [string(a["coefs"]) for a in v], Float64[a["m"] for a in v],
+               Float64[a["vif"] for a in v], Float64[a["sif"] for a in v]]
+    if haskey(x, "prop") && x["prop"] !== nothing
+        push!(names, "prop"); push!(cols, Float64.(x["prop"]))
+    end
+    if all(s -> !isempty(s) && s[1] in '1':'9', cols[1])
+        deleteat!(names, 1); deleteat!(cols, 1)
+    end
+    spec = get(x, "bttspec", false) === true || get(x, "attspec", false) === true
+    return spec ? RFrame(names, cols) : RFrame(names, cols, String.(x["names"]))
+end
+
+# ------------------------------------------------------------------------------------------------------------ dispatch
+
+"R: as.data.frame() for list.rma, anova.rma, list.anova.rma, confint.rma, list.confint.rma and vif.rma objects."
+as_data_frame(x::Union{AnovaWald,AnovaLRT}) = as_data_frame_anova(x)
+as_data_frame(x::ListAnovaRma) = as_data_frame_list_anova(x)
+as_data_frame(x::Confint; kwargs...) = as_data_frame_confint(x; kwargs...)
+as_data_frame(x::AbstractDict) = as_data_frame_vif(x)
+as_data_frame(x::PredictRma) = as_data_frame_list_rma(x)
+as_data_frame(x::RmaList) = getfield(x, :cls) == "list.confint.rma" ? as_data_frame_list_confint(x) : as_data_frame_list_rma(x)
+
+"R: as.matrix.list.rma()."
+as_matrix(x::Union{RmaList,PredictRma}) = as_matrix_list_rma(x)
+
+Base.show(io::IO, ::MIME"text/plain", x::ListAnovaRma) = print(io, format_list_anova(x))

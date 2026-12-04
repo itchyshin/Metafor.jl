@@ -1,0 +1,60 @@
+{
+  "name": "dat.pagliaro1992",
+  "title": "Studies on the Effectiveness of Nonsurgical Treatments in Cirrhosis",
+  "description": "Results from 26 trials examining the effectiveness of beta-blockers and sclerotherapy for the prevention of first bleeding in patients with cirrhosis",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.pagliaro1992.csv",
+  "nrow": 54,
+  "ncol": 4,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study id",
+      "n_missing": 0
+    },
+    {
+      "name": "trt",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "either beta-blockers, sclerotherapy, or control",
+      "n_missing": 0
+    },
+    {
+      "name": "xi",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients with first bleeding",
+      "n_missing": 0
+    },
+    {
+      "name": "ni",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients treated",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "odds ratios", "Mantel-Haenszel method", "network meta-analysis"],
+  "details": "The dataset includes the results from 26 randomized controlled trials examining the effectiveness of nonsurgical treatments for the prevention of first bleeding in patients with cirrhosis. Patients were either treated with beta-blockers, endoscopic sclerotherapy, or with a nonactive treatment (control). Two trials included all three treatment conditions, 7 trials compared beta-blockers against control, and 17 trials compared sclerotherapy against control. The dataset has been used in various papers to illustrate methods for conducting a network meta-analysis / mixed treatment comparison.",
+  "source": "Pagliaro, L., D'Amico, G., Sörensen, T. I. A., Lebrec, D., Burroughs, A. K., Morabito, A., Tiné, F., Politi, F., & Traina, M. (1992). Prevention of first bleeding in cirrhosis: A meta-analysis of randomized trials of nonsurgical treatment. Annals of Internal Medicine, 117(1), 59–70. https://doi.org/10.7326/0003-4819-117-1-59",
+  "source_rd": "\\source{\n   Pagliaro, L., D'Amico, G., \\enc{Sörensen}{Soerensen}, T. I. A., Lebrec, D., Burroughs, A. K., Morabito, A., \\enc{Tiné}{Tine}, F., Politi, F., & Traina, M. (1992). Prevention of first bleeding in cirrhosis: A meta-analysis of randomized trials of nonsurgical treatment. \\emph{Annals of Internal Medicine}, \\bold{117}(1), 59--70. \\verb{https://doi.org/10.7326/0003-4819-117-1-59}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

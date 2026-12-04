@@ -1,0 +1,76 @@
+{
+  "name": "dat.bassler2004",
+  "title": "Studies on Ketotifen Alone or as Additional Medication for Long-Term Control of Asthma and Wheeze in Children",
+  "description": "Results from 10 trials reporting the physicians' judgement on the overall efficacy of ketotifen for long-term control of asthma and wheeze in children.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.bassler2004.csv",
+  "nrow": 10,
+  "ncol": 6,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study label",
+      "n_missing": 0
+    },
+    {
+      "name": "Ee",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of children with treament success (ketotifen group)",
+      "n_missing": 0
+    },
+    {
+      "name": "Ne",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of children (ketotifen group)",
+      "n_missing": 0
+    },
+    {
+      "name": "Ec",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of children with treament success (control group)",
+      "n_missing": 0
+    },
+    {
+      "name": "Nc",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of children (control group)",
+      "n_missing": 0
+    },
+    {
+      "name": "blind",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "blinding of clinicians",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["risk ratios", "medicine", "subgroup analysis"],
+  "details": "Results from 10 trials reporting the physicians' judgement on the overall efficacy of Ketotifen for long-term control of asthma and wheeze in children. A prespecified subgroup analysis was conducted to evaluate whether the treatment effect is different in trials with adequate blinding compared to trials with inadequate / unclear blinding.\n\nThis data set is used as an example in Schwarzer et al. (2015).",
+  "source": "Bassler D., Mitra A. A. D., Ducharme F. M., Forster J., & Schwarzer, G. (2004). Ketotifen alone or as additional medication for long-term control of asthma and wheeze in children. Cochrane Database of Systematic Reviews, 1, CD001384. https://doi.org/10.1002/14651858.CD001384.pub2",
+  "source_rd": "\\source{\n   Bassler D., Mitra A. A. D., Ducharme F. M., Forster J., & Schwarzer, G. (2004). Ketotifen alone or as additional medication for long-term control of asthma and wheeze in children. \\emph{Cochrane Database of Systematic Reviews}, \\bold{1}, CD001384. \\verb{https://doi.org/10.1002/14651858.CD001384.pub2}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

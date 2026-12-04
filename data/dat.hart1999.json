@@ -1,0 +1,124 @@
+{
+  "name": "dat.hart1999",
+  "title": "Studies on the Effectiveness of Warfarin for Preventing Strokes",
+  "description": "Results from 6 clinical trials examining the effectiveness of adjusted-dose warfarin for preventing strokes in patients with atrial fibrillation.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.hart1999.csv",
+  "nrow": 6,
+  "ncol": 12,
+  "columns": [
+    {
+      "name": "trial",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "trial number",
+      "n_missing": 0
+    },
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study name (abbreviated)",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "x1i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of strokes in the warfarin group",
+      "n_missing": 0
+    },
+    {
+      "name": "n1i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in the warfarin group",
+      "n_missing": 0
+    },
+    {
+      "name": "t1i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "total person-time (in years) in the warfarin group",
+      "n_missing": 0
+    },
+    {
+      "name": "x2i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of strokes in the placebo/control group",
+      "n_missing": 0
+    },
+    {
+      "name": "n2i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in the placebo/control group",
+      "n_missing": 0
+    },
+    {
+      "name": "t2i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "total person-time (in years) in the placebo/control group",
+      "n_missing": 0
+    },
+    {
+      "name": "compgrp",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "type of comparison group (placebo or control)",
+      "n_missing": 0
+    },
+    {
+      "name": "prevtype",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "type of prevention (primary or secondary)",
+      "n_missing": 0
+    },
+    {
+      "name": "trinr",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "target range for the international normalized ratio (INR)",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "cardiology", "incidence rates"],
+  "details": "The 6 studies provide data with respect to the number of strokes in the warfarin and the comparison (placebo or control) group. In addition, the number of patients and the total person-time (in years) is provided for the two groups. The goal of the meta-analysis was to examine the effectiveness of adjusted-dose warfarin for preventing strokes in patients with atrial fibrillation.",
+  "source": "Hart, R. G., Benavente, O., McBride, R., & Pearce, L. A. (1999). Antithrombotic therapy to prevent stroke in patients with atrial fibrillation: A meta-analysis. Annals of Internal Medicine, 131(7), 492–501. https://doi.org/10.7326/0003-4819-131-7-199910050-00003",
+  "source_rd": "\\source{\n   Hart, R. G., Benavente, O., McBride, R., & Pearce, L. A. (1999). Antithrombotic therapy to prevent stroke in patients with atrial fibrillation: A meta-analysis. \\emph{Annals of Internal Medicine}, \\bold{131}(7), 492--501. \\verb{https://doi.org/10.7326/0003-4819-131-7-199910050-00003}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

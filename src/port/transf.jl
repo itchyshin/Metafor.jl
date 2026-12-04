@@ -1,6 +1,6 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
-# Ported from metafor R/transf.r (Wolfgang Viechtbauer), R 5.3-4, pinned commit 0031b3e.
-# All 58 transf.* functions ('.' becomes '_'). See PROVENANCE-W1-helpers.md.
+# SPDX-License-Identifier: GPL-2.0-only
+# Translated from metafor R/transf.r (Wolfgang Viechtbauer), R 5.3-4, pinned commit 0031b3e.
+# All 58 transf.* functions ('.' becomes '_'). See PROVENANCE-helpers.md.
 #
 # Conventions:
 #  * NA is `missing`, NaN is NaN (the distinction is kept); out-of-domain inputs give NaN as in R.
@@ -8,19 +8,33 @@
 #  * Extra arguments of R (`ni`, `ti`, `n1i`, `n2i`, `pi`, `pc`, `targs`) are keywords.
 #  * `targs` is `nothing` (R NULL / missing), a list (`Dict{String,Any}` or `NamedTuple`),
 #    a scalar, an unnamed vector, or a `NamedVec` (R named atomic vector).
-#  * `.int` back-transformations use a port of R's integrate() (QUADPACK dqagse, `_qags` below;
+#  * `.int` back-transformations use a translation of R's integrate() (QUADPACK dqagse, `_qags` below;
 #    dqagie from quadpack_qagi.jl for infinite ranges); `.mode` use `_optimize` (Brent_fmin,
 #    tetrachoric.jl) and `_uniroot` (zeroin2, optim_s2.jl). All of these live in the same module.
 
 # libm versions of the elementary functions: R calls the C library, and Julia's own exp/log/sin/cos/tanh/atanh
 # differ from it in the last bit for a few percent of arguments, which matters for optimize()/uniroot() paths.
-_cexp(x::Real) = ccall(:exp, Float64, (Float64,), Float64(x))
-_clog(x::Real) = ccall(:log, Float64, (Float64,), Float64(x))
-_ctanh(x::Real) = ccall(:tanh, Float64, (Float64,), Float64(x))
-_catanh(x::Real) = ccall(:atanh, Float64, (Float64,), Float64(x))
-_csin(x::Real) = ccall(:sin, Float64, (Float64,), Float64(x))
-_ccos(x::Real) = ccall(:cos, Float64, (Float64,), Float64(x))
-_casin(x::Real) = ccall(:asin, Float64, (Float64,), Float64(x))
+# The functions are taken from the platform's C math library by name (a bare symbol would find the copy of openlibm that
+# Julia loads on Linux, which is not what R calls there). Where that library cannot be opened, Julia's own functions are used.
+# Effect of calling by name, checked against the older bare-symbol form: bit-identical on arm64 macOS; on x86-64 Linux with
+# Julia 1.13 the last bit differs from the older form for some arguments (identical with Julia 1.12). Equality with R on
+# Linux was not checked. The rounded tanh label of `forest()` does not depend on this change (see `_plot_libm`, forest_trace.jl).
+const _CLIBM = Sys.isapple() ? "libSystem.B.dylib" : Sys.iswindows() ? "ucrtbase" : "libm.so.6"
+const _CLIBM_STATE = Ref{Int}(-1)       # -1 not looked up yet, 0 not available, 1 available
+function _clibm_ok()
+    s = _CLIBM_STATE[]
+    s >= 0 && return s == 1
+    ok = Base.Libc.Libdl.dlopen(_CLIBM; throw_error=false) !== nothing
+    _CLIBM_STATE[] = ok ? 1 : 0
+    ok
+end
+_cexp(x::Real) = _clibm_ok() ? ccall((:exp, _CLIBM), Float64, (Float64,), Float64(x)) : exp(Float64(x))
+_clog(x::Real) = _clibm_ok() ? ccall((:log, _CLIBM), Float64, (Float64,), Float64(x)) : (x < 0 ? NaN : log(Float64(x)))
+_ctanh(x::Real) = _clibm_ok() ? ccall((:tanh, _CLIBM), Float64, (Float64,), Float64(x)) : tanh(Float64(x))
+_catanh(x::Real) = _clibm_ok() ? ccall((:atanh, _CLIBM), Float64, (Float64,), Float64(x)) : (abs(x) > 1 ? NaN : atanh(Float64(x)))
+_csin(x::Real) = _clibm_ok() ? ccall((:sin, _CLIBM), Float64, (Float64,), Float64(x)) : sin(Float64(x))
+_ccos(x::Real) = _clibm_ok() ? ccall((:cos, _CLIBM), Float64, (Float64,), Float64(x)) : cos(Float64(x))
+_casin(x::Real) = _clibm_ok() ? ccall((:asin, _CLIBM), Float64, (Float64,), Float64(x)) : (abs(x) > 1 ? NaN : asin(Float64(x)))
 _cexp(x::AbstractArray) = _cexp.(x)
 for f in (:_cexp, :_clog, :_ctanh, :_catanh, :_csin, :_ccos, :_casin)
     @eval $f(::Missing) = missing
@@ -439,9 +453,14 @@ Adapted for Julia from the R function `transf.rtoz` (metafor help page "transf")
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.1, 0.5, 0.9]   # made-up values
-transf_rtoz([0.1, 0.5, 0.9])
+```jldoctest
+julia> xi = [0.1, 0.5, 0.9];   # made-up values
+
+julia> transf_rtoz(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.10033534773107558
+ 0.5493061443340549
+ 1.4722194895832204
 ```
 """
 transf_rtoz
@@ -460,9 +479,14 @@ Adapted for Julia from the R function `transf.ztor` (metafor help page "transf")
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.1, 0.55, 1.47]   # made-up values
-transf_ztor([0.1, 0.55, 1.47])
+```jldoctest
+julia> xi = [0.1, 0.55, 1.47];   # made-up values
+
+julia> transf_ztor(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.09966799462495582
+ 0.5005202111902353
+ 0.899577453619467
 ```
 """
 transf_ztor
@@ -481,9 +505,14 @@ Adapted for Julia from the R function `transf.r2toz` (metafor help page "transf"
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.04, 0.25, 0.64]   # made-up values
-transf_r2toz([0.04, 0.25, 0.64])
+```jldoctest
+julia> xi = [0.04, 0.25, 0.64];   # made-up values
+
+julia> transf_r2toz(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.2027325540540822
+ 0.5493061443340549
+ 1.0986122886681098
 ```
 """
 transf_r2toz
@@ -502,9 +531,14 @@ Adapted for Julia from the R function `transf.ztor2` (metafor help page "transf"
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.2, 0.55, 1.1]   # made-up values
-transf_ztor2([0.2, 0.55, 1.1])
+```jldoctest
+julia> xi = [0.2, 0.55, 1.1];   # made-up values
+
+julia> transf_ztor2(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.0389570170338834
+ 0.2505204818099177
+ 0.6407986838397252
 ```
 """
 transf_ztor2
@@ -523,9 +557,14 @@ Adapted for Julia from the R function `transf.logit` (metafor help page "transf"
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.1, 0.5, 0.9]   # made-up values
-transf_logit([0.1, 0.5, 0.9])
+```jldoctest
+julia> xi = [0.1, 0.5, 0.9];   # made-up values
+
+julia> transf_logit(xi)
+3-element Vector{Union{Missing, Float64}}:
+ -2.197224577336219
+  0.0
+  2.1972245773362196
 ```
 """
 transf_logit
@@ -544,9 +583,14 @@ Adapted for Julia from the R function `transf.ilogit` (metafor help page "transf
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [-2.0, 0.0, 2.0]   # made-up values
-transf_ilogit([-2.0, 0.0, 2.0])
+```jldoctest
+julia> xi = [-2.0, 0.0, 2.0];   # made-up values
+
+julia> transf_ilogit(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.11920292202211755
+ 0.5
+ 0.8807970779778823
 ```
 """
 transf_ilogit
@@ -565,9 +609,14 @@ Adapted for Julia from the R function `transf.probit` (metafor help page "transf
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.1, 0.5, 0.9]   # made-up values
-transf_probit([0.1, 0.5, 0.9])
+```jldoctest
+julia> xi = [0.1, 0.5, 0.9];   # made-up values
+
+julia> transf_probit(xi)
+3-element Vector{Union{Missing, Float64}}:
+ -1.2815515655446004
+  0.0
+  1.2815515655446004
 ```
 """
 transf_probit
@@ -586,9 +635,14 @@ Adapted for Julia from the R function `transf.iprobit` (metafor help page "trans
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [-1.0, 0.0, 1.0]   # made-up values
-transf_iprobit([-1.0, 0.0, 1.0])
+```jldoctest
+julia> xi = [-1.0, 0.0, 1.0];   # made-up values
+
+julia> transf_iprobit(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.15865525393145702
+ 0.5
+ 0.841344746068543
 ```
 """
 transf_iprobit
@@ -607,9 +661,14 @@ Adapted for Julia from the R function `transf.arcsin` (metafor help page "transf
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.1, 0.5, 0.9]   # made-up values
-transf_arcsin([0.1, 0.5, 0.9])
+```jldoctest
+julia> xi = [0.1, 0.5, 0.9];   # made-up values
+
+julia> transf_arcsin(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.3217505543966422
+ 0.7853981633974484
+ 1.2490457723982544
 ```
 """
 transf_arcsin
@@ -628,9 +687,14 @@ Adapted for Julia from the R function `transf.iarcsin` (metafor help page "trans
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.3, 0.8, 1.2]   # made-up values
-transf_iarcsin([0.3, 0.8, 1.2])
+```jldoctest
+julia> xi = [0.3, 0.8, 1.2];   # made-up values
+
+julia> transf_iarcsin(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.08733219254516084
+ 0.5145997611506444
+ 0.8686968577706227
 ```
 """
 transf_iarcsin
@@ -649,9 +713,14 @@ Adapted for Julia from the R function `transf.isqrt` (metafor help page "transf"
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.5, 1.0, 2.0]   # made-up values
-transf_isqrt([0.5, 1.0, 2.0])
+```jldoctest
+julia> xi = [0.5, 1.0, 2.0];   # made-up values
+
+julia> transf_isqrt(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.25
+ 1.0
+ 4.0
 ```
 """
 transf_isqrt
@@ -670,9 +739,14 @@ Adapted for Julia from the R function `transf.ahw` (metafor help page "transf").
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.6, 0.8, 0.9]   # made-up values
-transf_ahw([0.6, 0.8, 0.9])
+```jldoctest
+julia> xi = [0.6, 0.8, 0.9];   # made-up values
+
+julia> transf_ahw(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.2631937002719227
+ 0.41519645235742686
+ 0.5358411166387221
 ```
 """
 transf_ahw
@@ -691,9 +765,14 @@ Adapted for Julia from the R function `transf.iahw` (metafor help page "transf")
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.26, 0.42, 0.54]   # made-up values
-transf_iahw([0.26, 0.42, 0.54])
+```jldoctest
+julia> xi = [0.26, 0.42, 0.54];   # made-up values
+
+julia> transf_iahw(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.594776
+ 0.8048879999999999
+ 0.902664
 ```
 """
 transf_iahw
@@ -712,9 +791,14 @@ Adapted for Julia from the R function `transf.abt` (metafor help page "transf").
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.6, 0.8, 0.9]   # made-up values
-transf_abt([0.6, 0.8, 0.9])
+```jldoctest
+julia> xi = [0.6, 0.8, 0.9];   # made-up values
+
+julia> transf_abt(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.916290731874155
+ 1.6094379124341005
+ 2.302585092994046
 ```
 """
 transf_abt
@@ -733,9 +817,14 @@ Adapted for Julia from the R function `transf.iabt` (metafor help page "transf")
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.9, 1.6, 2.3]   # made-up values
-transf_iabt([0.9, 1.6, 2.3])
+```jldoctest
+julia> xi = [0.9, 1.6, 2.3];   # made-up values
+
+julia> transf_iabt(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.5934303402594009
+ 0.7981034820053446
+ 0.8997411562771962
 ```
 """
 transf_iabt
@@ -754,9 +843,14 @@ Adapted for Julia from the R function `transf.dtou1` (metafor help page "transf"
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.0, 0.5, 1.0]   # made-up values
-transf_dtou1([0.0, 0.5, 1.0])
+```jldoctest
+julia> xi = [0.0, 0.5, 1.0];   # made-up values
+
+julia> transf_dtou1(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.0
+ 0.32973202870483387
+ 0.553789893152682
 ```
 """
 transf_dtou1
@@ -775,9 +869,14 @@ Adapted for Julia from the R function `transf.dtou2` (metafor help page "transf"
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.0, 0.5, 1.0]   # made-up values
-transf_dtou2([0.0, 0.5, 1.0])
+```jldoctest
+julia> xi = [0.0, 0.5, 1.0];   # made-up values
+
+julia> transf_dtou2(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.5
+ 0.5987063256829237
+ 0.6914624612740131
 ```
 """
 transf_dtou2
@@ -796,9 +895,14 @@ Adapted for Julia from the R function `transf.dtou3` (metafor help page "transf"
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.0, 0.5, 1.0]   # made-up values
-transf_dtou3([0.0, 0.5, 1.0])
+```jldoctest
+julia> xi = [0.0, 0.5, 1.0];   # made-up values
+
+julia> transf_dtou3(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.5
+ 0.6914624612740131
+ 0.841344746068543
 ```
 """
 transf_dtou3
@@ -817,9 +921,14 @@ Adapted for Julia from the R function `transf.dtoovl` (metafor help page "transf
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.0, 0.5, 1.0]   # made-up values
-transf_dtoovl([0.0, 0.5, 1.0])
+```jldoctest
+julia> xi = [0.0, 0.5, 1.0];   # made-up values
+
+julia> transf_dtoovl(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 1.0
+ 0.8025873486341526
+ 0.6170750774519738
 ```
 """
 transf_dtoovl
@@ -838,9 +947,14 @@ Adapted for Julia from the R function `transf.dtocles` (metafor help page "trans
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.0, 0.5, 1.0]   # made-up values
-transf_dtocles([0.0, 0.5, 1.0])
+```jldoctest
+julia> xi = [0.0, 0.5, 1.0];   # made-up values
+
+julia> transf_dtocles(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.5
+ 0.6381631950841185
+ 0.7602499389065233
 ```
 """
 transf_dtocles
@@ -859,9 +973,14 @@ Adapted for Julia from the R function `transf.clestod` (metafor help page "trans
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.5, 0.64, 0.76]   # made-up values
-transf_clestod([0.5, 0.64, 0.76])
+```jldoctest
+julia> xi = [0.5, 0.64, 0.76];   # made-up values
+
+julia> transf_clestod(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.0
+ 0.5069372869677314
+ 0.9988626635073271
 ```
 """
 transf_clestod
@@ -880,9 +999,14 @@ Adapted for Julia from the R function `transf.dtocliffd` (metafor help page "tra
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.0, 0.5, 1.0]   # made-up values
-transf_dtocliffd([0.0, 0.5, 1.0])
+```jldoctest
+julia> xi = [0.0, 0.5, 1.0];   # made-up values
+
+julia> transf_dtocliffd(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.0
+ 0.2763263901682369
+ 0.5204998778130465
 ```
 """
 transf_dtocliffd
@@ -901,9 +1025,14 @@ Adapted for Julia from the R function `transf.dtobesd` (metafor help page "trans
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.0, 0.5, 1.0]   # made-up values
-transf_dtobesd([0.0, 0.5, 1.0])
+```jldoctest
+julia> xi = [0.0, 0.5, 1.0];   # made-up values
+
+julia> transf_dtobesd(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.5
+ 0.6212678125181665
+ 0.7236067977499789
 ```
 """
 transf_dtobesd
@@ -922,9 +1051,14 @@ Adapted for Julia from the R function `transf.lnortod.norm` (metafor help page "
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.0, 0.5, 1.0]   # made-up values
-transf_lnortod_norm([0.0, 0.5, 1.0])
+```jldoctest
+julia> xi = [0.0, 0.5, 1.0];   # made-up values
+
+julia> transf_lnortod_norm(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.0
+ 0.30303030303030304
+ 0.6060606060606061
 ```
 """
 transf_lnortod_norm
@@ -943,9 +1077,14 @@ Adapted for Julia from the R function `transf.lnortod.logis` (metafor help page 
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.0, 0.5, 1.0]   # made-up values
-transf_lnortod_logis([0.0, 0.5, 1.0])
+```jldoctest
+julia> xi = [0.0, 0.5, 1.0];   # made-up values
+
+julia> transf_lnortod_logis(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.0
+ 0.27566444771089604
+ 0.5513288954217921
 ```
 """
 transf_lnortod_logis
@@ -964,9 +1103,14 @@ Adapted for Julia from the R function `transf.dtolnor.norm` (metafor help page "
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.0, 0.3, 0.6]   # made-up values
-transf_dtolnor_norm([0.0, 0.3, 0.6])
+```jldoctest
+julia> xi = [0.0, 0.3, 0.6];   # made-up values
+
+julia> transf_dtolnor_norm(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.0
+ 0.49499999999999994
+ 0.9899999999999999
 ```
 """
 transf_dtolnor_norm
@@ -985,9 +1129,14 @@ Adapted for Julia from the R function `transf.dtolnor.logis` (metafor help page 
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.0, 0.3, 0.6]   # made-up values
-transf_dtolnor_logis([0.0, 0.3, 0.6])
+```jldoctest
+julia> xi = [0.0, 0.3, 0.6];   # made-up values
+
+julia> transf_dtolnor_logis(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.0
+ 0.5441398092702653
+ 1.0882796185405306
 ```
 """
 transf_dtolnor_logis
@@ -1006,9 +1155,14 @@ Adapted for Julia from the R function `transf.lnortortet.pearson` (metafor help 
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.0, 0.5, 1.0]   # made-up values
-transf_lnortortet_pearson([0.0, 0.5, 1.0])
+```jldoctest
+julia> xi = [0.0, 0.5, 1.0];   # made-up values
+
+julia> transf_lnortortet_pearson(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 6.123233995736766e-17
+ 0.19409344696199535
+ 0.3752971485162542
 ```
 """
 transf_lnortortet_pearson
@@ -1027,9 +1181,14 @@ Adapted for Julia from the R function `transf.lnortortet.digby` (metafor help pa
 The transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.0, 0.5, 1.0]   # made-up values
-transf_lnortortet_digby([0.0, 0.5, 1.0])
+```jldoctest
+julia> xi = [0.0, 0.5, 1.0];   # made-up values
+
+julia> transf_lnortortet_digby(xi)
+3-element Vector{Union{Missing, Float64}}:
+ 0.0
+ 0.18533319990813954
+ 0.35835739835078595
 ```
 """
 transf_lnortortet_digby
@@ -1039,6 +1198,19 @@ transf_lnortortet_digby
 # Freeman-Tukey (proportions, incidence rates)
 
 _need(x, nm) = x === nothing ? throw(ArgumentError("argument \"$nm\" is missing, with no default")) : x
+
+# R recycles the shorter of xi and ni/ti to the length of the longer one (with a warning when the longer length is not a multiple)
+function _rbc(f, x, n)
+    if x isa AbstractArray && n isa AbstractArray && length(x) != length(n) && length(x) != 1 && length(n) != 1
+        a, b = length(x), length(n)
+        (a == 0 || b == 0) && return Float64[]
+        m = max(a, b)
+        (m % a != 0 || m % b != 0) && @warn "longer object length is not a multiple of shorter object length"
+        xv = vec(x); nv = vec(n)
+        return [f(_tn(xv[mod1(i, a)]), _tn(nv[mod1(i, b)])) for i in 1:m]
+    end
+    return f.(_tn.(x), _tn.(n))
+end
 
 function _k_pft(x, n)
     (ismissing(x) || ismissing(n)) && return missing
@@ -1068,13 +1240,19 @@ Adapted for Julia from the R function `transf.pft` (metafor help page "transf").
 The transformed values.
 
 # Example
-```julia
-xi = [0.10, 0.40, 0.75]   # made-up proportions
-ni = [20, 50, 100]
-transf_pft(xi; ni = ni)
+```jldoctest
+julia> xi = [0.10, 0.40, 0.75];   # made-up proportions
+
+julia> ni = [20, 50, 100];
+
+julia> transf_pft(xi; ni = ni)
+3-element Vector{Float64}:
+ 0.350662286558388
+ 0.686699614220436
+ 1.0443625663123846
 ```
 """
-transf_pft(xi; ni=nothing) = (_need(ni, "ni"); _k_pft.(_tn.(xi), _tn.(ni)))
+transf_pft(xi; ni=nothing) = (_need(ni, "ni"); _rbc(_k_pft, xi, ni))
 """
     transf_ipft(xi; ni=nothing)
 
@@ -1090,13 +1268,19 @@ Adapted for Julia from the R function `transf.ipft` (metafor help page "transf")
 The back-transformed proportions.
 
 # Example
-```julia
-xi = [0.30, 0.60, 0.90]   # made-up transformed values
-ni = [20, 50, 100]
-transf_ipft(xi; ni = ni)
+```jldoctest
+julia> xi = [0.30, 0.60, 0.90];   # made-up transformed values
+
+julia> ni = [20, 50, 100];
+
+julia> transf_ipft(xi; ni = ni)
+3-element Vector{Float64}:
+ 0.06824245097769138
+ 0.31523844464146433
+ 0.6147311277452973
 ```
 """
-transf_ipft(xi; ni=nothing) = (_need(ni, "ni"); _k_ipft.(_tn.(xi), _tn.(ni)))
+transf_ipft(xi; ni=nothing) = (_need(ni, "ni"); _rbc(_k_ipft, xi, ni))
 
 """
     transf_ipft_hm(xi; targs)
@@ -1113,12 +1297,18 @@ Adapted for Julia from the R function `transf.ipft.hm` (metafor help page "trans
 The back-transformed proportions.
 
 # Example
-```julia
-xi = [0.30, 0.60]   # made-up transformed values
-transf_ipft_hm(xi; targs = (ni = [20, 50, 100],))
+```jldoctest
+julia> xi = [0.30, 0.60];   # made-up transformed values
+
+julia> transf_ipft_hm(xi; targs = (ni = [20, 50, 100],))
+2-element Vector{Float64}:
+ 0.07677621664292172
+ 0.3140619300156641
 ```
 """
-function transf_ipft_hm(xi; targs)
+struct _NoTargs end
+function transf_ipft_hm(xi; targs=_NoTargs())
+    targs isa _NoTargs && throw(ArgumentError("argument \"targs\" is missing, with no default"))   # R: `missing(targs)` is not tested first
     (targs === nothing || (_islist(targs) && _dollar(targs, "ni") === nothing)) &&
         throw(ArgumentError("Must specify the sample sizes via the 'targs' argument."))
     _islist(targs) || throw(ArgumentError("object 'ni' not found"))     # R: `ni <- ni`
@@ -1144,13 +1334,18 @@ Adapted for Julia from the R function `transf.irft` (metafor help page "transf")
 The transformed values.
 
 # Example
-```julia
-xi = [0.02, 0.10]   # made-up rates
-ti = [150.0, 80.0]
-transf_irft(xi; ti = ti)
+```jldoctest
+julia> xi = [0.02, 0.10];   # made-up rates
+
+julia> ti = [150.0, 80.0];
+
+julia> transf_irft(xi; ti = ti)
+2-element Vector{Float64}:
+ 0.15236033621142736
+ 0.3258189813209032
 ```
 """
-transf_irft(xi; ti=nothing) = (_need(ti, "ti"); _k_irft.(_tn.(xi), _tn.(ti)))
+transf_irft(xi; ti=nothing) = (_need(ti, "ti"); _rbc(_k_irft, xi, ti))
 function _k_iirft(x, t)
     (ismissing(x) || ismissing(t)) && return missing
     zi = _nan2na((1 / t - 8 * x^2 + 16 * t * x^4) / (16 * x^2 * t))
@@ -1173,13 +1368,18 @@ Adapted for Julia from the R function `transf.iirft` (metafor help page "transf"
 The back-transformed incidence rates.
 
 # Example
-```julia
-xi = [0.20, 0.40]   # made-up transformed values
-ti = [150.0, 80.0]
-transf_iirft(xi; ti = ti)
+```jldoctest
+julia> xi = [0.20, 0.40];   # made-up transformed values
+
+julia> ti = [150.0, 80.0];
+
+julia> transf_iirft(xi; ti = ti)
+2-element Vector{Float64}:
+ 0.036736111111111115
+ 0.15381103515625
 ```
 """
-transf_iirft(xi; ti=nothing) = (_need(ti, "ti"); _k_iirft.(_tn.(xi), _tn.(ti)))
+transf_iirft(xi; ti=nothing) = (_need(ti, "ti"); _rbc(_k_iirft, xi, ti))
 
 # ------------------------------------------------------------------------------------------------
 # effect size conversions with extra arguments
@@ -1199,8 +1399,11 @@ Adapted for Julia from the R function `transf.dtomd` (metafor help page "transf"
 The mean differences.
 
 # Example
-```julia
-transf_dtomd([0.2, 0.5]; targs = 15)   # SD of 15, made-up d values
+```jldoctest
+julia> transf_dtomd([0.2, 0.5]; targs = 15)   # SD of 15, made-up d values
+2-element Vector{Float64}:
+ 3.0
+ 7.5
 ```
 """
 function transf_dtomd(xi; targs=nothing)
@@ -1235,9 +1438,16 @@ Adapted for Julia from the R function `transf.dtorpb` (metafor help page "transf
 The point-biserial correlations.
 
 # Example
-```julia
-transf_dtorpb([0.2, 0.5])                                    # equal groups
-transf_dtorpb([0.2, 0.5]; n1i = [30, 40], n2i = [20, 60])    # made-up group sizes
+```jldoctest
+julia> transf_dtorpb([0.2, 0.5])                                    # equal groups
+2-element Vector{Float64}:
+ 0.09950371902099893
+ 0.24253562503633297
+
+julia> transf_dtorpb([0.2, 0.5]; n1i = [30, 40], n2i = [20, 60])    # made-up group sizes
+2-element Vector{Float64}:
+ 0.09950371902099893
+ 0.24019223070763066
 ```
 """
 function transf_dtorpb(xi; n1i=nothing, n2i=nothing)
@@ -1262,9 +1472,16 @@ Adapted for Julia from the R function `transf.dtorbis` (metafor help page "trans
 The biserial correlations.
 
 # Example
-```julia
-transf_dtorbis([0.2, 0.5])
-transf_dtorbis([0.2, 0.5]; n1i = [30, 40], n2i = [20, 60])   # made-up group sizes
+```jldoctest
+julia> transf_dtorbis([0.2, 0.5])
+2-element Vector{Float64}:
+ 0.1247094177644872
+ 0.30397332766068724
+
+julia> transf_dtorbis([0.2, 0.5]; n1i = [30, 40], n2i = [20, 60])   # made-up group sizes
+2-element Vector{Float64}:
+ 0.12617473768918944
+ 0.3045734571802372
 ```
 """
 function transf_dtorbis(xi; n1i=nothing, n2i=nothing)
@@ -1302,8 +1519,11 @@ Adapted for Julia from the R function `transf.rpbtorbis` (metafor help page "tra
 The biserial correlations.
 
 # Example
-```julia
-transf_rpbtorbis([0.2, 0.4]; pi = 0.3)   # made-up values
+```jldoctest
+julia> transf_rpbtorbis([0.2, 0.4]; pi = 0.3)   # made-up values
+2-element Vector{Float64}:
+ 0.263599254502362
+ 0.527198509004724
 ```
 """
 function transf_rpbtorbis(xi; pi=nothing)
@@ -1327,8 +1547,11 @@ Adapted for Julia from the R function `transf.rtorpb` (metafor help page "transf
 The point-biserial correlations.
 
 # Example
-```julia
-transf_rtorpb([0.3, 0.5]; pi = 0.3)   # made-up values
+```jldoctest
+julia> transf_rtorpb([0.3, 0.5]; pi = 0.3)   # made-up values
+2-element Vector{Float64}:
+ 0.2276182461641308
+ 0.3793637436068847
 ```
 """
 function transf_rtorpb(xi; pi=nothing)
@@ -1352,9 +1575,16 @@ Adapted for Julia from the R function `transf.rtod` (metafor help page "transf")
 The standardized mean differences.
 
 # Example
-```julia
-transf_rtod([0.3, 0.5])
-transf_rtod([0.3, 0.5]; n1i = [30, 40], n2i = [20, 60])   # made-up group sizes
+```jldoctest
+julia> transf_rtod([0.3, 0.5])
+2-element Vector{Float64}:
+ 0.49306433099151153
+ 0.8701258555126961
+
+julia> transf_rtod([0.3, 0.5]; n1i = [30, 40], n2i = [20, 60])   # made-up group sizes
+2-element Vector{Float64}:
+ 0.48699654242943263
+ 0.8670403086792143
 ```
 """
 function transf_rtod(xi; n1i=nothing, n2i=nothing)
@@ -1387,9 +1617,16 @@ Adapted for Julia from the R function `transf.rpbtod` (metafor help page "transf
 The standardized mean differences.
 
 # Example
-```julia
-transf_rpbtod([0.2, 0.4])
-transf_rpbtod([0.2, 0.4]; n1i = [30, 40], n2i = [20, 60])   # made-up group sizes
+```jldoctest
+julia> transf_rpbtod([0.2, 0.4])
+2-element Vector{Float64}:
+ 0.4082482904638631
+ 0.8728715609439696
+
+julia> transf_rpbtod([0.2, 0.4]; n1i = [30, 40], n2i = [20, 60])   # made-up group sizes
+2-element Vector{Float64}:
+ 0.4082482904638631
+ 0.8819171036881969
 ```
 """
 function transf_rpbtod(xi; n1i=nothing, n2i=nothing)
@@ -1425,8 +1662,11 @@ Adapted for Julia from the R function `transf.lnortord` (metafor help page "tran
 The risk differences.
 
 # Example
-```julia
-transf_lnortord([0.2, 0.7]; pc = 0.25)   # made-up log odds ratios
+```jldoctest
+julia> transf_lnortord([0.2, 0.7]; pc = 0.25)   # made-up log odds ratios
+2-element Vector{Float64}:
+ 0.03933575594016492
+ 0.15164579806060058
 ```
 """
 function transf_lnortord(xi; pc=nothing)
@@ -1448,8 +1688,11 @@ Adapted for Julia from the R function `transf.lnortorr` (metafor help page "tran
 The risk ratios.
 
 # Example
-```julia
-transf_lnortorr([0.2, 0.7]; pc = 0.25)   # made-up log odds ratios
+```jldoctest
+julia> transf_lnortorr([0.2, 0.7]; pc = 0.25)   # made-up log odds ratios
+2-element Vector{Float64}:
+ 1.1573430237606597
+ 1.6065831922424023
 ```
 """
 function transf_lnortorr(xi; pc=nothing)
@@ -1540,9 +1783,13 @@ Adapted for Julia from the R function `transf.ztor.int` (metafor help page "tran
 The back-transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.2, 0.5]   # made-up average effects
-transf_ztor_int(xi; targs = (tau2 = 0.1,))
+```jldoctest
+julia> xi = [0.2, 0.5];   # made-up average effects
+
+julia> transf_ztor_int(xi; targs = (tau2 = 0.1,))
+2-element Vector{Union{Missing, Float64}}:
+ 0.18126924692201815
+ 0.4300475440732489
 ```
 """
 transf_ztor_int(xi; targs=nothing) =
@@ -1562,9 +1809,13 @@ Adapted for Julia from the R function `transf.ilogit.int` (metafor help page "tr
 The back-transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.2, 0.5]   # made-up average effects
-transf_ilogit_int(xi; targs = (tau2 = 0.1,))
+```jldoctest
+julia> xi = [0.2, 0.5];   # made-up average effects
+
+julia> transf_ilogit_int(xi; targs = (tau2 = 0.1,))
+2-element Vector{Union{Missing, Float64}}:
+ 0.5486574001146457
+ 0.6197048768667375
 ```
 """
 transf_ilogit_int(xi; targs=nothing) =
@@ -1584,9 +1835,13 @@ Adapted for Julia from the R function `transf.iprobit.int` (metafor help page "t
 The back-transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.2, 0.5]   # made-up average effects
-transf_iprobit_int(xi; targs = (tau2 = 0.1,))
+```jldoctest
+julia> xi = [0.2, 0.5];   # made-up average effects
+
+julia> transf_iprobit_int(xi; targs = (tau2 = 0.1,))
+2-element Vector{Union{Missing, Float64}}:
+ 0.5756167494915723
+ 0.6832232623115834
 ```
 """
 transf_iprobit_int(xi; targs=nothing) =
@@ -1606,9 +1861,13 @@ Adapted for Julia from the R function `transf.dtocles.int` (metafor help page "t
 The back-transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.2, 0.5]   # made-up average effects
-transf_dtocles_int(xi; targs = (tau2 = 0.1,))
+```jldoctest
+julia> xi = [0.2, 0.5];   # made-up average effects
+
+julia> transf_dtocles_int(xi; targs = (tau2 = 0.1,))
+2-element Vector{Union{Missing, Float64}}:
+ 0.5548849725292765
+ 0.6349651362105805
 ```
 """
 transf_dtocles_int(xi; targs=nothing) =
@@ -1628,9 +1887,13 @@ Adapted for Julia from the R function `transf.iarcsin.int` (metafor help page "t
 The back-transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.2, 0.5]   # made-up average effects
-transf_iarcsin_int(xi; targs = (tau2 = 0.1,))
+```jldoctest
+julia> xi = [0.2, 0.5];   # made-up average effects
+
+julia> transf_iarcsin_int(xi; targs = (tau2 = 0.1,))
+2-element Vector{Union{Missing, Float64}}:
+ 0.14639517288672682
+ 0.29351001845883135
 ```
 """
 transf_iarcsin_int(xi; targs=nothing) =
@@ -1652,9 +1915,13 @@ Adapted for Julia from the R function `transf.iahw.int` (metafor help page "tran
 The back-transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.2, 0.5]   # made-up average effects
-transf_iahw_int(xi; targs = (tau2 = 0.1,))
+```jldoctest
+julia> xi = [0.2, 0.5];   # made-up average effects
+
+julia> transf_iahw_int(xi; targs = (tau2 = 0.1,))
+2-element Vector{Union{Missing, Float64}}:
+ 0.6152415189112795
+ 0.786182069971042
 ```
 """
 transf_iahw_int(xi; targs=nothing) =
@@ -1676,9 +1943,13 @@ Adapted for Julia from the R function `transf.iabt.int` (metafor help page "tran
 The back-transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [0.2, 0.5]   # made-up average effects
-transf_iabt_int(xi; targs = (tau2 = 0.1,))
+```jldoctest
+julia> xi = [0.2, 0.5];   # made-up average effects
+
+julia> transf_iabt_int(xi; targs = (tau2 = 0.1,))
+2-element Vector{Union{Missing, Float64}}:
+ 0.270620983028537
+ 0.3934923657798981
 ```
 """
 transf_iabt_int(xi; targs=nothing) =
@@ -1701,9 +1972,13 @@ Adapted for Julia from the R function `transf.exp.int` (metafor help page "trans
 The back-transformed values, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [-0.7, -0.3]   # made-up average log risk ratios
-transf_exp_int(xi; targs = (tau2 = 0.2,))
+```jldoctest
+julia> xi = [-0.7, -0.3];   # made-up average log risk ratios
+
+julia> transf_exp_int(xi; targs = (tau2 = 0.2,))
+2-element Vector{Float64}:
+ 0.5488116360940264
+ 0.8187307530779818
 ```
 """
 function transf_exp_int(xi; targs=nothing)
@@ -1740,9 +2015,13 @@ Adapted for Julia from the R function `transf.exp.mode` (metafor help page "tran
 The modes, with the same shape as `xi`.
 
 # Example
-```julia
-xi = [-0.7, -0.3]   # made-up average log risk ratios
-transf_exp_mode(xi; targs = (tau2 = 0.2,))
+```jldoctest
+julia> xi = [-0.7, -0.3];   # made-up average log risk ratios
+
+julia> transf_exp_mode(xi; targs = (tau2 = 0.2,))
+2-element Vector{Float64}:
+ 0.40656965974059917
+ 0.6065306597126334
 ```
 """
 function transf_exp_mode(xi; targs=nothing)
@@ -1861,9 +2140,13 @@ Adapted for Julia from the R function `transf.ztor.mode` (metafor help page "tra
 The modes, with the same shape as `xi`. A value is `missing` if no mode could be found.
 
 # Example
-```julia
-xi = [0.2, 0.5]   # made-up average effects
-transf_ztor_mode(xi; targs = (tau2 = 0.1,))
+```jldoctest
+julia> xi = [0.2, 0.5];   # made-up average effects
+
+julia> transf_ztor_mode(xi; targs = (tau2 = 0.1,))
+2-element Vector{Union{Missing, Float64}}:
+ 0.2437439331680968
+ 0.5431594900305101
 ```
 """
 transf_ztor_mode(xi; targs=nothing) =
@@ -1884,9 +2167,13 @@ Adapted for Julia from the R function `transf.iarcsin.mode` (metafor help page "
 The modes, with the same shape as `xi`. A value is `missing` if no mode could be found.
 
 # Example
-```julia
-xi = [0.2, 0.5]   # made-up average effects
-transf_iarcsin_mode(xi; targs = (tau2 = 0.1,))
+```jldoctest
+julia> xi = [0.2, 0.5];   # made-up average effects
+
+julia> transf_iarcsin_mode(xi; targs = (tau2 = 0.1,))
+2-element Vector{Union{Missing, Float64}}:
+ 6.610696135189609e-5
+ 6.610696135189609e-5
 ```
 """
 transf_iarcsin_mode(xi; targs=nothing) =
@@ -1908,9 +2195,13 @@ Adapted for Julia from the R function `transf.iprobit.mode` (metafor help page "
 The modes, with the same shape as `xi`. A value is `missing` if no mode could be found.
 
 # Example
-```julia
-xi = [0.2, 0.5]   # made-up average effects
-transf_iprobit_mode(xi; targs = (tau2 = 0.1,))
+```jldoctest
+julia> xi = [0.2, 0.5];   # made-up average effects
+
+julia> transf_iprobit_mode(xi; targs = (tau2 = 0.1,))
+2-element Vector{Union{Missing, Float64}}:
+ 0.5879495650451163
+ 0.7107486412844551
 ```
 """
 transf_iprobit_mode(xi; targs=nothing) =
@@ -1931,9 +2222,13 @@ Adapted for Julia from the R function `transf.iahw.mode` (metafor help page "tra
 The modes, with the same shape as `xi`. A value is `missing` if no mode could be found.
 
 # Example
-```julia
-xi = [0.2, 0.5]   # made-up average effects
-transf_iahw_mode(xi; targs = (tau2 = 0.1,))
+```jldoctest
+julia> xi = [0.2, 0.5];   # made-up average effects
+
+julia> transf_iahw_mode(xi; targs = (tau2 = 0.1,))
+2-element Vector{Union{Missing, Float64}}:
+ 0.9999338930386481
+ 0.9999338930386481
 ```
 """
 transf_iahw_mode(xi; targs=nothing) =
@@ -1955,9 +2250,13 @@ Adapted for Julia from the R function `transf.iabt.mode` (metafor help page "tra
 The modes, with the same shape as `xi`. A value is `missing` if no mode could be found.
 
 # Example
-```julia
-xi = [0.2, 0.5]   # made-up average effects
-transf_iabt_mode(xi; targs = (tau2 = 0.1,))
+```jldoctest
+julia> xi = [0.2, 0.5];   # made-up average effects
+
+julia> transf_iabt_mode(xi; targs = (tau2 = 0.1,))
+2-element Vector{Union{Missing, Float64}}:
+ 0.25917949527427636
+ 0.4511906165437254
 ```
 """
 transf_iabt_mode(xi; targs=nothing) =
@@ -1985,9 +2284,13 @@ Adapted for Julia from the R function `transf.ilogit.mode` (metafor help page "t
 The modes, with the same shape as `xi`. A value is `missing` if no mode could be found.
 
 # Example
-```julia
-xi = [0.2, 0.5]   # made-up average effects
-transf_ilogit_mode(xi; targs = (tau2 = 0.1,))
+```jldoctest
+julia> xi = [0.2, 0.5];   # made-up average effects
+
+julia> transf_ilogit_mode(xi; targs = (tau2 = 0.1,))
+2-element Vector{Union{Missing, Float64}}:
+ 0.5524278984728233
+ 0.6284784161311651
 ```
 """
 function transf_ilogit_mode(xi; targs=nothing)

@@ -1,0 +1,71 @@
+{
+  "name": "dat.meeker2017",
+  "title": "Baseball Batting Averages",
+  "description": "Batting averages in 2014 for 10 baseball teams.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.meeker2017.csv",
+  "nrow": 10,
+  "ncol": 5,
+  "row_names": ["CHW", "CLE", "DET", "KC", "MIN", "CHC", "CIN", "MIL", "PIT", "STL"],
+  "columns": [
+    {
+      "name": "team",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "baseball team",
+      "n_missing": 0
+    },
+    {
+      "name": "division",
+      "r_class": "factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "division",
+      "n_missing": 0,
+      "levels": ["AL-C", "NL-C"],
+      "ordered": false
+    },
+    {
+      "name": "mean",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "batting average (team sample mean)",
+      "n_missing": 0
+    },
+    {
+      "name": "se",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "team standard error",
+      "n_missing": 0
+    },
+    {
+      "name": "batters",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of batters",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["sports", "raw means"],
+  "details": "Meeker, Hahn, and Escobar (2017) considered an example application concerning batting averages from 10 baseball teams during 2014. The data (from chapter 17) consist of sample means (batting averages) and corresponding standard errors for each team's batters who had at least 300 at-bats. Baseball teams are associated with one of two divisions, namely American League Central (AL-C) or National League Central (NL-C).",
+  "source": "Meeker, W. Q. , Hahn, G. J., & Escobar, L. A. (2017). Statistical intervals: A guide for practitioners and researchers (2nd ed.). Hoboken, NJ: John Wiley and Sons.",
+  "source_rd": "\\source{\n   Meeker, W. Q. , Hahn, G. J., & Escobar, L. A. (2017).  \\emph{Statistical intervals: A guide for practitioners and researchers} (2nd ed.). Hoboken, NJ: John Wiley and Sons.\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "dat.mcdaniel1994",
+  "title": "Studies on the Validity of Employment Interviews",
+  "description": "Results from 160 studies on the correlation between employment interview assessments and job performance.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.mcdaniel1994.csv",
+  "nrow": 160,
+  "ncol": 5,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study number",
+      "n_missing": 0
+    },
+    {
+      "name": "ni",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "sample size of the study",
+      "n_missing": 0
+    },
+    {
+      "name": "ri",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "observed correlation",
+      "n_missing": 0
+    },
+    {
+      "name": "type",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "interview type (j = job-related, s = situational, p = psychological)",
+      "n_missing": 3
+    },
+    {
+      "name": "struct",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "interview structure (u = unstructured, s = structured)",
+      "n_missing": 15
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["psychology", "correlation coefficients", "meta-regression"],
+  "details": "The 160 studies provide data in terms of the correlation between employment interview performance and actual job performance. In addition, the interview type and the interview structure are indicated.\n\nMcDaniel et al. (1994) describe the interview type and structure variables as follows. \"Questions in situational interviews [...] focus on the individual's ability to project what his or her behavior would be in a given situation. [...] Job-related interviews are those in which the interviewer is a personnel officer or hiring authority and the questions attempt to assess past behaviors and job-related information, but most questions are not considered situational. Psychological interviews are conducted by a psychologist, and the questions are intended to assess personal traits, such as dependability.\" In structured interviews, \"the questions and acceptable responses were specified in advance and the responses were rated for appropriateness of content. [...] Unstructured interviews gather applicant information in a less systematic manner than do structured interviews. Although the questions may be specified in advance, they usually are not, and there is seldom a formalized scoring guide. Also, all persons being interviewed are not typically asked the same questions.\"\n\nThe goal of the meta-analysis was to examine the overall criterion-related validity of employment interviews and to examine whether the validity depends on the type and structure of the interview.\n\nThe data in this dataset were obtained from Table A.2 in Rothstein, Sutton, and Borenstein (2005, p. 325-329). Note that the type and struct variables contain some NAs.",
+  "source": "Rothstein, H. R., Sutton, A. J., & Borenstein, M. (Eds.). (2005). Publication bias in meta-analysis: Prevention, assessment, and adjustments. Chichester, England: Wiley.",
+  "source_rd": "\\source{\n   Rothstein, H. R., Sutton, A. J., & Borenstein, M. (Eds.). (2005). \\emph{Publication bias in meta-analysis: Prevention, assessment, and adjustments}. Chichester, England: Wiley.\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

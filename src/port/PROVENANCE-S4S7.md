@@ -1,6 +1,6 @@
 # Provenance: slices S4 (forest, funnel) and S7 (permutest, selmodel)
 
-Julia port of R `metafor` 5.3-4 (pinned commit `0031b3e`, GPL-2.0-or-later, Copyright (C) Wolfgang Viechtbauer).
+Julia port of R `metafor` 5.3-4 (pinned commit `0031b3e`, GPL (>= 2) in the original; this port is distributed under GPL-2.0-only (NOTICE), Copyright (C) Wolfgang Viechtbauer).
 Files: `forest.jl`, `funnel.jl`, `plot_utils.jl` (S4); `permutest.jl`, `selmodel.jl`, `quadpack_qagi.jl` (S7).
 Tests: `test/port/runtests_s4.jl`, `test/port/runtests_s7.jl`. Oracle: `planning/p5/oracle-s4s7.json`
 (`make-s4s7.R`). A Python port of the same slice (`metafor_port/{forest,funnel,permutest,selmodel}.py`) was read

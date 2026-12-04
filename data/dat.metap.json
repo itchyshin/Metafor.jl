@@ -1,0 +1,342 @@
+{
+  "name": "dat.metap",
+  "title": "Example Data for the Meta-Analysis of Significance Values",
+  "description": "A collection of datasets for illustrating the meta-analysis of significance values (i.e., methods for combining p-values from tests of significance).",
+  "r_class": ["list"],
+  "kind": "list",
+  "format_note": "A list with the following elements:",
+  "list_note": "The R object is a list of 9 elements (beckerp, cholest, edgington, mourning, naep, rosenthal, teachexpect, validity, zhang). Each element is stored in its own file named <dataset>.<element>.<ext>: data frames and numeric vectors as CSV, matrices as CSV with row names in the first column and column names in the header, phylogenetic trees (class phylo) as Newick (.nwk). In R the object is accessed as dat.metap$<element>.",
+  "elements": [
+    {
+      "name": "beckerp",
+      "r_class": ["numeric"],
+      "description": "A numeric vector with 5 hypothetical p-values",
+      "kind": "vector",
+      "file": "dat.metap.beckerp.csv",
+      "length": 5,
+      "csv_type": "double",
+      "n_missing": 0,
+      "layout": "one column named 'beckerp'"
+    },
+    {
+      "name": "cholest",
+      "r_class": ["data.frame"],
+      "description": "A data frame with 34 observations on the following 5 variables:",
+      "kind": "data.frame",
+      "file": "dat.metap.cholest.csv",
+      "nrow": 34,
+      "ncol": 5,
+      "columns": [
+        {
+          "name": "ntreat",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "number of patients in the treated group",
+          "n_missing": 0
+        },
+        {
+          "name": "ncontrol",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "number of patients in the control group",
+          "n_missing": 0
+        },
+        {
+          "name": "dtreat",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "number of deaths in the treated group",
+          "n_missing": 0
+        },
+        {
+          "name": "dcontrol",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "number of deaths in the control group",
+          "n_missing": 0
+        },
+        {
+          "name": "p",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "one-sided p-values",
+          "n_missing": 0,
+          "escalc_measure": "OR"
+        }
+      ]
+    },
+    {
+      "name": "edgington",
+      "r_class": ["numeric"],
+      "description": "A vector of with 7 hypothetical p-values",
+      "kind": "vector",
+      "file": "dat.metap.edgington.csv",
+      "length": 7,
+      "csv_type": "double",
+      "n_missing": 0,
+      "layout": "one column named 'edgington'"
+    },
+    {
+      "name": "mourning",
+      "r_class": ["data.frame"],
+      "description": "A data frame with 9 observations on the following 3 variables:",
+      "kind": "data.frame",
+      "file": "dat.metap.mourning.csv",
+      "nrow": 9,
+      "ncol": 3,
+      "columns": [
+        {
+          "name": "stance",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "character variable with levels No stand, Opponent, Supporter",
+          "n_missing": 0
+        },
+        {
+          "name": "grade",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "character variable with levels G11-12, G7-8, G9-10",
+          "n_missing": 0
+        },
+        {
+          "name": "p",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "p-values",
+          "n_missing": 0
+        }
+      ]
+    },
+    {
+      "name": "naep",
+      "r_class": ["data.frame"],
+      "description": "A data frame with 34 observations on the following 2 variables:",
+      "kind": "data.frame",
+      "file": "dat.metap.naep.csv",
+      "nrow": 34,
+      "ncol": 2,
+      "columns": [
+        {
+          "name": "state",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "character variable with two-letter US state names",
+          "n_missing": 0
+        },
+        {
+          "name": "p",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "p-values",
+          "n_missing": 0
+        }
+      ]
+    },
+    {
+      "name": "rosenthal",
+      "r_class": ["data.frame"],
+      "description": "A data frame with 5 observations on the following 3 variables:",
+      "kind": "data.frame",
+      "file": "dat.metap.rosenthal.csv",
+      "nrow": 5,
+      "ncol": 3,
+      "columns": [
+        {
+          "name": "t",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "t-statistics",
+          "n_missing": 0
+        },
+        {
+          "name": "df",
+          "r_class": "integer",
+          "csv_type": "integer",
+          "rd_type": "numeric",
+          "description": "degrees of freedom",
+          "n_missing": 0
+        },
+        {
+          "name": "p",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "one-sided p-values",
+          "n_missing": 0
+        }
+      ]
+    },
+    {
+      "name": "teachexpect",
+      "r_class": ["numeric"],
+      "description": "A vector of 19 p-values",
+      "kind": "vector",
+      "file": "dat.metap.teachexpect.csv",
+      "length": 19,
+      "csv_type": "double",
+      "n_missing": 0,
+      "layout": "one column named 'teachexpect'"
+    },
+    {
+      "name": "validity",
+      "r_class": ["data.frame"],
+      "description": "A data frame with 20 observations on the following 3 variables:",
+      "kind": "data.frame",
+      "file": "dat.metap.validity.csv",
+      "nrow": 20,
+      "ncol": 3,
+      "columns": [
+        {
+          "name": "n",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "sample sizes",
+          "n_missing": 0
+        },
+        {
+          "name": "r",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "correlation coefficients",
+          "n_missing": 0
+        },
+        {
+          "name": "p",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "one-sided p-values",
+          "n_missing": 0
+        }
+      ]
+    },
+    {
+      "name": "zhang",
+      "r_class": ["data.frame"],
+      "description": "A data frame with 22 observations on the following 11 variables:",
+      "kind": "data.frame",
+      "file": "dat.metap.zhang.csv",
+      "nrow": 22,
+      "ncol": 11,
+      "columns": [
+        {
+          "name": "study",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "study names",
+          "n_missing": 0
+        },
+        {
+          "name": "smd",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "standardized mean differences",
+          "n_missing": 0
+        },
+        {
+          "name": "lo",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "lower confidence interval limits",
+          "n_missing": 0
+        },
+        {
+          "name": "hi",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "upper confidence interval limits",
+          "n_missing": 0
+        },
+        {
+          "name": "ntreat",
+          "r_class": "integer",
+          "csv_type": "integer",
+          "rd_type": "numeric",
+          "description": "treated group sample sizes",
+          "n_missing": 0
+        },
+        {
+          "name": "ncont",
+          "r_class": "integer",
+          "csv_type": "integer",
+          "rd_type": "numeric",
+          "description": "control group sample sizes",
+          "n_missing": 0
+        },
+        {
+          "name": "phase",
+          "r_class": "factor",
+          "csv_type": "string",
+          "rd_type": "factor",
+          "description": "phase the patients were in: acute, healing, healed",
+          "n_missing": 0,
+          "levels": ["acute", "healing", "healed"],
+          "ordered": false
+        },
+        {
+          "name": "n",
+          "r_class": "integer",
+          "csv_type": "integer",
+          "rd_type": "numeric",
+          "description": "total sample sizes",
+          "n_missing": 0
+        },
+        {
+          "name": "sd",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "the calculated standard deviations",
+          "n_missing": 0
+        },
+        {
+          "name": "z",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "the calculated z-values",
+          "n_missing": 0
+        },
+        {
+          "name": "p",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "one-sided p-values",
+          "n_missing": 0
+        }
+      ]
+    }
+  ],
+  "concepts": ["combining p-values"],
+  "details": "beckerp: Hypothetical p-values from Becker (1994).\ncholest: Trials of interventions for cholesterol lowering from Sutton et al. (2000).\nedgington: Hypothetical p-values from Edgington (1972).\nmourning: Results from a study of mourning practices of Israeli youth following the assassination of Itzakh Rabin from Benjamini and Hochberg (2000).\nnaep: Results of mathematical achievement scores from the National Assessment of Educational Progress from Benjamini and Hochberg (2000).\nrosenthal: Hypothetical example from Rosenthal (1978).\nteachexpect: p-values from studies of the effect of manipulating teacher expectancy on student IQ from Becker (1994).\nvalidity: Data from studies of validity of student ratings of their instructors from Becker (1994) including correlations and sample sizes as well as p-values.\nzhang: Data from trials of exercise training for patients with cardiovascular disease from Zhang et al. (2016).",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

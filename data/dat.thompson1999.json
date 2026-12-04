@@ -1,0 +1,100 @@
+{
+  "name": "dat.thompson1999",
+  "title": "Trials on Serum Cholesterin Concentration Lowering and Risk of Ischaemic Heart Disease",
+  "description": "Results from 28 trials evaluating effect of serum cholesterin concentration lowering on risk of ischaemic heart disease",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.thompson1999.csv",
+  "nrow": 28,
+  "ncol": 9,
+  "columns": [
+    {
+      "name": "studyid",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "study ID",
+      "n_missing": 0
+    },
+    {
+      "name": "ihd.cont",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of ischaemic heart disease (control group)",
+      "n_missing": 0
+    },
+    {
+      "name": "noihd.cont",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of non-events (control group)",
+      "n_missing": 0
+    },
+    {
+      "name": "ihd.exp",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of ischaemic heart disease (treated group)",
+      "n_missing": 0
+    },
+    {
+      "name": "noihd.exp",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of non-events (treated group)",
+      "n_missing": 0
+    },
+    {
+      "name": "OR",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "odds ratio",
+      "n_missing": 0
+    },
+    {
+      "name": "logOR",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "log odds ratio",
+      "n_missing": 0
+    },
+    {
+      "name": "varlogOR",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "variance of log odds ratio",
+      "n_missing": 0
+    },
+    {
+      "name": "cholr",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "cholesterol reduction (mmol/l)",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "cardiology", "odds ratios", "meta-regression"],
+  "details": "Thompson and Sharp (1999) compare several meta-regression approaches to explain heterogeneity in meta-analysis. The data set used is originally from Law et al. (1994), but with minor modifications.",
+  "source": "Thompson, S. G., & Sharp, S. J. (1999). Explaining heterogeneity in meta-analysis: A comparison of methods. Statistics in Medicine, 18(20), 2693–2708. https://doi.org/10.1002/(sici)1097-0258(19991030)18:20<2693::aid-sim235>3.0.co;2-v",
+  "source_rd": "\\source{\n   Thompson, S. G., & Sharp, S. J. (1999). Explaining heterogeneity in meta-analysis: A comparison of methods. \\emph{Statistics in Medicine}, \\bold{18}(20), 2693--2708. \\verb{https://doi.org/10.1002/(sici)1097-0258(19991030)18:20<2693::aid-sim235>3.0.co;2-v}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

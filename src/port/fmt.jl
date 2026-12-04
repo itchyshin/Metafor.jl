@@ -1,6 +1,6 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
-# Ported from metafor R/formatters.r (fmtp, fmtp2, fmtx, fmtt), R/replmiss.r and R/dfround.r
-# (Wolfgang Viechtbauer), R 5.3-4, pinned commit 0031b3e. See PROVENANCE-W1-helpers.md.
+# SPDX-License-Identifier: GPL-2.0-only
+# Translated from metafor R/formatters.r (fmtp, fmtp2, fmtx, fmtt), R/replmiss.r and R/dfround.r
+# (Wolfgang Viechtbauer), R 5.3-4, pinned commit 0031b3e. See PROVENANCE-helpers.md.
 #
 # Data representation (shared with conv.jl):
 #  * NA is `missing`; NaN is NaN.
@@ -47,7 +47,7 @@ Base.length(f::HFactor) = length(f.codes)
 Base.copy(f::HFactor) = HFactor(f.levels, copy(f.codes))
 Base.getindex(f::HFactor, i::Int) = ismissing(f.codes[i]) ? missing : f.levels[f.codes[i]]
 HFactor(x::AbstractVector{<:Union{Missing,AbstractString}}) = begin
-    lv = sort(unique(String[v for v in x if !ismissing(v)]))
+    lv = sort(unique(String[v for v in x if !ismissing(v)]); lt=(a, b) -> Reshape._collate_lt(a, b))   # R's locale order
     HFactor(lv, Union{Missing,Int}[ismissing(v) ? missing : findfirst(==(v), lv) for v in x])
 end
 
@@ -537,6 +537,12 @@ end
 function _to_frame(data::AbstractDict)
     HelperFrame(collect(String.(keys(data))), [data[k] for k in keys(data)])
 end
+# a NamedTuple, a DataFrame or another Tables.jl table, an escalc() result: its columns (as rma() reads 'data'); the
+# functions that append columns return a HelperFrame
+function _to_frame(data)
+    nt = _fit_data(data)
+    HelperFrame(String[String(k) for k in keys(nt)], Any[collect(v) for v in values(nt)])
+end
 
 """
     replmiss(x, y; data=nothing)
@@ -567,13 +573,48 @@ function _hreplmiss(x::HMatrix, y)
     r = _hreplmiss(vec(x.data), y isa HMatrix ? vec(y.data) : y)
     HMatrix(reshape(r, size(x.data)), x.rownames, x.colnames)
 end
+# R's type of a vector for `x[i] <- value` coercion: 0 logical, 1 integer, 2 double, 3 character (or factor), 4 list
+function _rclass(v)
+    v isa HFactor && return 3
+    et = v isa AbstractArray ? eltype(v) : typeof(v)
+    et === Any && return 4
+    et <: Union{Missing,Bool} && return 0
+    et <: Union{Missing,AbstractString} && return 3
+    et <: Union{Missing,Integer} && return 1
+    et <: Union{Missing,Real} && return 2
+    return 4
+end
+
+# R: replmiss() on data frames is `x[is.na(x)] <- y[is.na(x)]`; the values come from as.matrix(y), a character matrix as soon as
+# y has a non-numeric column, and every column of x that has a missing value then becomes character (numbers as as.character()
+# gives them in x, as format() gives them in y; format()'s common-width padding is applied)
 function _hreplmiss(x::HelperFrame, y::HelperFrame)
     out = copy(x)
+    ychar = any(c -> _rclass(c) == 3, y.cols)
     for j in 1:hncol(x)
-        out.cols[j] = _hreplmiss(x.cols[j], y.cols[j])
+        if ychar
+            xc = x.cols[j]
+            isn = [_hisna(v) for v in xc]
+            any(isn) || continue
+            yc = y.cols[j]
+            ys = yc isa HFactor ? [ismissing(v) ? missing : string(v) for v in yc] :
+                 _rclass(yc) == 3 ? collect(yc) : _hy_format(yc)
+            out.cols[j] = Union{Missing,String}[isn[i] ? (ismissing(ys[i]) ? missing : String(ys[i])) :
+                                                (ismissing(xc[i]) ? missing : string(xc[i] isa AbstractString ? xc[i] : _hy_str(xc[i]))) for i in eachindex(xc)]
+        else
+            out.cols[j] = _hreplmiss(x.cols[j], y.cols[j])
+        end
     end
     out
 end
+_hy_str(v) = v isa Bool ? (v ? "TRUE" : "FALSE") : v isa Integer ? string(v) : v isa Real ? (isinteger(v) && abs(v) < 1e15 ? string(Int(round(v))) : string(v)) : string(v)
+# format() of a numeric column: every element padded on the left to the common width
+function _hy_format(v)
+    s = [ismissing(z) || (z isa AbstractFloat && isnan(z)) ? missing : _hy_str(z) for z in v]
+    w = maximum((length(z) for z in s if !ismissing(z)); init=0)
+    [ismissing(z) ? missing : lpad(z, w) for z in s]
+end
+
 function _hreplmiss(x::HFactor, y)
     codes = copy(x.codes)
     warned = false
@@ -602,11 +643,19 @@ function _hreplmiss(x::AbstractArray, y)
         _hisna(res[i]) && (res[i] = yv[i])
     end
     x isa Vector{Any} && return res
+    # R: x[is.na(x)] <- y[is.na(x)] gives the higher of the two types, also when nothing is replaced
+    cx = _rclass(x); cy = y isa HFactor ? 3 : _rclass(y)
+    cls = max(cx, cy)
+    cls == 4 && return res
     vals = [v for v in res if !ismissing(v)]
-    isempty(vals) && return x isa AbstractVector{<:Union{Missing,Float64}} || x isa AbstractVector{Missing} ?
-        Union{Missing,Float64}[missing for _ in res] : res
-    all(v -> v isa Float64, vals) && return Union{Missing,Float64}[v for v in res]
-    all(v -> v isa AbstractString, vals) && return Union{Missing,String}[v for v in res]
+    if cls == 3
+        return Union{Missing,String}[ismissing(v) ? missing : (v isa AbstractString ? String(v) : _hy_str(v)) for v in res]
+    elseif cls == 2
+        return Union{Missing,Float64}[ismissing(v) ? missing : Float64(v) for v in res]
+    elseif cls == 1
+        return Union{Missing,Int}[ismissing(v) ? missing : Int(v) for v in res]
+    end
+    isempty(vals) && return Union{Missing,Float64}[missing for _ in res]
     all(v -> v isa Bool, vals) && return Union{Missing,Bool}[v for v in res]
     res
 end

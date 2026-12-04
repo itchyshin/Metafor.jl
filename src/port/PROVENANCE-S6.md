@@ -1,7 +1,7 @@
 # PROVENANCE, slice S6 (rma_glmm)
 
 Julia port of `rma.glmm()` from R metafor 5.3-4 (pinned commit 0031b3e; `R/rma.glmm.r`), Copyright (C) Wolfgang
-Viechtbauer, GPL-2.0-or-later. Files: `rma_glmm.jl` (structure follows `rma.glmm.r` for `measure="OR"`,
+Viechtbauer, GPL (>= 2) in the original; this port is distributed under GPL-2.0-only (NOTICE). Files: `rma_glmm.jl` (structure follows `rma.glmm.r` for `measure="OR"`,
 `model="UM.FS"` / `"UM.RS"`), `glmm_engine.jl` (replacement for R's `glm()` and `lme4::glmer()`). The algorithms
 follow the already validated Python port (metafor-py, `_glmm.py`, `rma_glmm.py`).
 

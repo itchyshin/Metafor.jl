@@ -1,10 +1,11 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
 # Slice S2: rma_uni() (= rma()), the univariate / meta-regression / location-scale model.
-# Ported from metafor R/rma.uni.r (5.3-4), Copyright (C) Wolfgang Viechtbauer.
+# Translated from metafor R/rma.uni.r (5.3-4), Copyright (C) Wolfgang Viechtbauer.
 # NA is carried as NaN in vectors/matrices; scalar summary statistics use `missing` for NA.
 
-using Logging: with_logger, NullLogger
+using Logging: with_logger, NullLogger, @logmsg
+import Logging
 using Statistics: var, std
 using Distributions: Normal, logpdf
 
@@ -95,7 +96,7 @@ struct RmaUni <: Rma
     slab_null::Bool
 end
 
-# R fields that are aliases of stored ones (W2): k.eff = k, p.eff = p, ddf = dfs
+# R fields that are aliases of stored ones: k.eff = k, p.eff = p, ddf = dfs
 function Base.getproperty(x::RmaUni, s::Symbol)
     s === :k_eff && return getfield(x, :k)
     s === :p_eff && return getfield(x, :p)
@@ -134,7 +135,15 @@ struct RmaLs <: Rma
     link::String
     alphanames::Vector{String}
     H::Matrix{Float64}
-    alpha_fix::Vector{Bool}      # W2: which alpha were fixed by the user (R: x$alpha.fix)
+    alpha_fix::Vector{Bool}      # which alpha were fixed by the user (R: x$alpha.fix)
+    optbeta::Bool                # R: x$optbeta (beta estimated together with alpha)
+    randhet::Bool                # R: x$randhet (random residual heteroscedasticity, omega^2)
+    omega2::Float64              # R: x$omega2 (NaN unless randhet)
+    se_omega2::Float64
+    ci_lb_omega2::Float64
+    ci_ub_omega2::Float64
+    beta_fix::Vector{Bool}       # R: x$beta.fix (optbeta only; empty otherwise)
+    vcovmat::Matrix{Float64}     # R: x$vcovmat (optbeta only; empty otherwise)
 end
 
 function Base.getproperty(x::RmaLs, s::Symbol)
@@ -290,6 +299,12 @@ function _f_terms(n)
     elseif n isa Tuple && n[1] === :bin && n[2] == ":"
         tl, _ = _f_terms(n[3]); tr, _ = _f_terms(n[4])
         return _f_uniq([_f_merge(a, b) for a in tl for b in tr]), nothing
+    elseif n isa Tuple && n[1] === :bin && n[2] == "/"
+        # nesting: a/b = a + a:b, where the second term crosses every variable of `a` with each term of `b`
+        tl, _ = _f_terms(n[3]); tr, _ = _f_terms(n[4])
+        allv = Any[]
+        for t in tl; allv = _f_merge(allv, t); end
+        return _f_uniq(vcat(tl, [_f_merge(allv, b) for b in tr])), nothing
     elseif n isa Tuple && n[1] === :bin && n[2] == "^" && n[3] isa Tuple && n[3][1] === :paren && n[4] isa Float64
         tl, _ = _f_terms(n[3]); out = tl
         for _ in 2:Int(n[4]); out = _f_uniq(vcat(out, [_f_merge(a, b) for a in out for b in tl])); end
@@ -297,6 +312,21 @@ function _f_terms(n)
     else
         return Vector{Any}[Any[n]], nothing
     end
+end
+# the atoms of a formula tree in order of first appearance, removed terms included (R's variable list)
+function _f_atoms!(out, n)
+    if n isa Float64
+        return out
+    elseif n isa Tuple && n[1] === :paren
+        _f_atoms!(out, n[2])
+    elseif n isa Tuple && n[1] === :bin && n[2] == "^" && n[4] isa Float64
+        _f_atoms!(out, n[3])
+    elseif n isa Tuple && n[1] === :bin
+        _f_atoms!(out, n[3]); _f_atoms!(out, n[4])
+    else
+        d = _f_deparse(n); d in out || push!(out, d)
+    end
+    return out
 end
 _f_tkey(t) = join(sort(_f_deparse.(t)), ":")
 _f_merge(a, b) = (out = copy(a); for x in b; any(y -> _f_deparse(y) == _f_deparse(x), out) || push!(out, x); end; out)
@@ -339,6 +369,8 @@ function _f_col(v::String, data)
     catch
         throw(ArgumentError("Variable '$v' not found in 'data'."))
     end
+    all(x -> ismissing(x) || x isa Real, col) ||
+        throw(NotImplementedInPort("Variable '$v' is not numeric, so it cannot be used inside a function or operator in a formula; a categorical variable can only appear as a plain term, in factor(), or in an interaction."))
     return _numcol(col)
 end
 
@@ -366,13 +398,25 @@ function _f_var(n, data, k; full=false)
         return _f_factor(col, n[2] * "(" * a * ")", full; asnum=true)
     elseif n isa Tuple && n[1] === :call && n[2] == "poly"
         x = _f_eval(n[3][1], data, k)
-        deg = n[3][2] isa Float64 ? Int(n[3][2]) : throw(NotImplementedInPort("poly() needs a numeric degree."))
-        raw = any(a -> a isa Tuple && a[1] === :named && a[2] == "raw" && a[3] in ("TRUE", "T"), n[3])
-        nm = _f_deparse(n)
-        if raw
-            return [x .^ j for j in 1:deg], [nm * string(j) for j in 1:deg], false
+        # R: poly(x, 2), poly(x, degree = 2), poly(x) (degree 1); the named form may stand anywhere after x
+        dnum(v) = v isa Real ? Int(v) : v isa AbstractString && tryparse(Float64, v) !== nothing ? Int(parse(Float64, v)) : nothing
+        deg = nothing
+        for a in n[3][2:end]
+            a isa Tuple && a[1] === :named && a[2] == "degree" && (deg = dnum(a[3]))
         end
-        any(isnan, x) && return [fill(NaN, k) for _ in 1:deg], [nm * string(j) for j in 1:deg], false
+        deg === nothing && length(n[3]) >= 2 && !(n[3][2] isa Tuple && n[3][2][1] === :named) && (deg = dnum(n[3][2]))
+        deg === nothing && !any(a -> a isa Tuple && a[1] === :named && a[2] == "degree", n[3][2:end]) && length(n[3]) >= 1 &&
+            all(a -> a isa Tuple && a[1] === :named, n[3][2:end]) && (deg = 1)
+        deg === nothing && throw(NotImplementedInPort("poly() needs a numeric degree."))
+        raw = any(a -> a isa Tuple && a[1] === :named && a[2] == "raw" && a[3] in ("TRUE", "T"), n[3])
+        # R's model.matrix() names the columns of a matrix term by the term and the column name, except when the
+        # matrix has one column: poly(x, 1) gives the column "poly(x, 1)", poly(x, 2) gives "poly(x, 2)1", "poly(x, 2)2"
+        nm = _f_deparse(n)
+        cn = deg == 1 ? [nm] : [nm * string(j) for j in 1:deg]
+        if raw
+            return [x .^ j for j in 1:deg], cn, false
+        end
+        any(isnan, x) && return [fill(NaN, k) for _ in 1:deg], cn, false
         xc = x .- mean(x)
         B = hcat([xc .^ j for j in 0:deg]...)
         Q = Matrix{Float64}(undef, k, deg + 1)
@@ -386,9 +430,12 @@ function _f_var(n, data, k; full=false)
             end
             Q[:, j] = v ./ norm(v)
         end
-        return [Q[:, j+1] for j in 1:deg], [nm * string(j) for j in 1:deg], false
+        return [Q[:, j+1] for j in 1:deg], cn, false
     else
         # I(expr) or a function call such as log(x)
+        if n isa Tuple && (n[1] === :bin || n[1] === :un)
+            throw(NotImplementedInPort("Formula term '$(_f_deparse(n))' is not supported. Wrap arithmetic in I(), for example I(x^2); the operators + - * / : and ^ with parentheses are supported between terms."))
+        end
         inner = n isa Tuple && n[1] === :call && n[2] == "I" ? n[3][1] : n
         return [_f_eval(inner, data, k)], [_f_deparse(n)], false
     end
@@ -396,7 +443,7 @@ end
 
 function _f_factor(col, label, full; asnum=false)
     nonmiss = [x for x in col if !ismissing(x)]
-    lv = asnum && all(x -> x isa Real, nonmiss) ? [_rnum_lv(x) for x in sort(unique(Float64.(nonmiss)))] : sort(unique(string.(nonmiss)))
+    lv = asnum && all(x -> x isa Real, nonmiss) ? [_rnum_lv(x) for x in sort(unique(Float64.(nonmiss)))] : sort(unique(string.(nonmiss)); lt=_rcoll_lt)
     keyf(x) = asnum && x isa Real ? _rnum_lv(Float64(x)) : string(x)
     use = full ? lv : lv[2:end]
     return [Float64[ismissing(x) ? NaN : (keyf(x) == l ? 1.0 : 0.0) for x in col] for l in use], [label * l for l in use], true
@@ -422,14 +469,29 @@ function _formula_matrix(f::AbstractString, data)
     terms, ic = _f_terms(tree)
     intercept = ic === nothing ? true : ic
     # the sign of an explicit 0 / -1 is handled in _f_terms; a bare "+ 0" gives ic == false
-    sort!(terms; by=length, alg=MergeSort)             # R orders terms by interaction degree
+    # R orders the variables of an interaction by their first appearance in the formula (`~ x + f:x` names the
+    # columns `x:fb`, `x:fc`), and the terms by interaction degree
+    # (the order is that of the whole formula, so a variable of a removed term still comes first: `a*b - a`)
+    vorder = _f_atoms!(String[], tree)
+    terms = [sort(t; by=a -> findfirst(==(_f_deparse(a)), vorder)) for t in terms]
+    sort!(terms; by=length, alg=MergeSort)
     k = length(_first_col(data))
     cols = Vector{Vector{Float64}}(); names = String[]
     first_factor_done = false
+    term_keys = Set(_f_tkey.(terms))
     for t in terms
         vars = []
         for a in t
-            isfac_main = length(t) == 1 && !intercept && !first_factor_done
+            # R (model.matrix): a factor is coded by contrasts only when the term without it (its margin) is in the
+            # model; the empty margin counts only if there is an intercept, and without one the first main-effect
+            # factor gets a full set of dummies. A factor in `outcome:yearc` whose margin `yearc` is absent therefore
+            # gets full dummies, so `~ 0 + outcome + outcome:yearc` has one slope per level.
+            if length(t) == 1
+                isfac_main = !intercept && !first_factor_done
+            else
+                rest = [b for b in t if _f_deparse(b) != _f_deparse(a)]
+                isfac_main = !(_f_tkey(rest) in term_keys)
+            end
             cs, ns, isf = _f_var(a, data, k; full=isfac_main)
             isf && length(t) == 1 && (first_factor_done = true)
             push!(vars, (cs, ns))
@@ -477,6 +539,23 @@ function _design(spec, data, k)
         end
         return reduce(hcat, cols), nm, false, false
     end
+    # column names (Symbols) looked up in `data`: the coefficients are named after the columns, as in R when
+    # `mods = cbind(ablat, year)` or `mods = ~ ablat + year` is given
+    if spec isa Symbol || (spec isa Union{AbstractVector,Tuple} && !isempty(spec) && all(x -> x isa Symbol, spec))
+        syms = spec isa Symbol ? [spec] : collect(spec)
+        cols = Vector{Vector{Float64}}(); nm = String[]
+        for sy in syms
+            col = try
+                data === nothing ? throw(ArgumentError("A column name was specified but no 'data' were supplied.")) : data[sy]
+            catch e
+                e isa ArgumentError && throw(e)
+                throw(ArgumentError("Variable '$sy' not found in 'data'."))
+            end
+            any(x -> x isa AbstractString || x isa Symbol, col) && throw(ArgumentError("The model matrix contains character variables."))
+            push!(cols, _numcol(col)); push!(nm, String(sy))
+        end
+        return reduce(hcat, cols), nm, false, false
+    end
     if spec isa AbstractVector
         any(x -> x isa AbstractString || x isa Symbol, spec) && throw(ArgumentError("The model matrix contains character variables."))
         return reshape(_numcol(spec), :, 1), ["mods"], false, false
@@ -486,6 +565,10 @@ function _design(spec, data, k)
         M = Float64[ismissing(x) ? NaN : float(x) for x in spec]
         return M, ["X$j" for j in 1:size(M, 2)], false, false
     end
+    # a DataFrame (or any other Tables.jl table) of moderators: the columns, named as in the table
+    if !(spec isa AbstractArray) && Tables.istable(spec)
+        return _design(Tables.columntable(spec), data, k)
+    end
     throw(ArgumentError("Unsupported specification for 'mods'/'scale'."))
 end
 
@@ -494,7 +577,7 @@ function _set_btt(btt, p, int_incl, Xnames)
         return p > 1 ? (int_incl ? collect(2:p) : collect(1:p)) : [1]
     end
     if btt isa AbstractString
-        r = findall(n -> occursin(btt, n), Xnames)
+        r = findall(n -> occursin(Regex(btt), n), Xnames)          # R: grep(btt, Xnames), a regular expression
         isempty(r) && throw(ArgumentError("Cannot identify coefficient(s) corresponding to the specified 'btt' string."))
         return r
     end
@@ -509,50 +592,335 @@ end
 # a Float64 column from the test harness / user (NaN = NA) -> escalc() argument (missing = NA)
 _esc_na(v) = v isa AbstractVector{<:AbstractFloat} ? Union{Missing,Float64}[isnan(x) ? missing : x for x in v] : v
 
+# R: .chksubset() (misc.func.hidden.r). A logical subset (Bool, with `missing` for NA) must have length k and NA counts
+# as FALSE; a numeric subset has its NAs and zeros removed, is rounded, must not mix signs or go beyond k, and selects
+# rows as a mask (so the rows come in data order and a repeated index selects its row once).
+# Logical or numeric: a vector whose element type is numeric (`Union{Missing,Float64}[missing, missing]`, R's
+# `c(NA_real_, NA_real_)`) is numeric even when every value is missing; otherwise the values decide (`[missing]` and
+# `Any[missing, true]` are logical, as R's `NA` and `c(NA, TRUE)`).
+# An infinite value: R's as.integer() turns it into NA, and the next `if (any(x > 0L) && any(x < 0L))` then stops with
+# "missing value where TRUE/FALSE needed" unless both signs are present among the other values. Same here. A finite
+# value beyond R's integer range (1e10) does the same in R; here it keeps the message "includes values larger than k".
 function _subset_idx(subset, k)
-    if eltype(subset) <: Bool
-        length(subset) == k || throw(ArgumentError("Length of 'subset' does not match the data."))
-        return findall(subset)
+    x = subset isa Union{Number,Missing} ? Any[subset] : vec(collect(subset))
+    isempty(x) && throw(ArgumentError("Argument 'subset' is of length 0."))
+    any(v -> v isa Union{AbstractString,AbstractChar,Symbol}, x) &&
+        throw(ArgumentError("Argument 'subset' is not a logical or numeric vector."))
+    T = nonmissingtype(eltype(x))
+    na_numeric = T !== Union{} && T <: Number && !(T <: Bool) && all(ismissing, x)
+    if !na_numeric && all(v -> v isa Union{Missing,Bool}, x)
+        length(x) == k || throw(ArgumentError("Length of the 'subset' argument ($(length(x))) is not of length k = $k."))
+        ix = findall(v -> v === true, x)
+    else
+        r = Float64[round(Float64(v)) for v in x if !(ismissing(v) || (v isa AbstractFloat && isnan(v)))]
+        filter!(!=(0), r)
+        mixed = any(v -> isfinite(v) && v > 0, r) && any(v -> isfinite(v) && v < 0, r)
+        mixed && throw(ArgumentError("Cannot mix positive and negative values in 'subset' argument."))
+        any(isinf, r) && throw(ErrorException("missing value where TRUE/FALSE needed"))
+        any(v -> abs(v) > k, r) && throw(ArgumentError("Argument 'subset' includes values larger than k = $k."))
+        s = Int.(r)
+        ix = all(>(0), s) ? [i for i in 1:k if i in s] : [i for i in 1:k if !(-i in s)]
     end
-    s = collect(Int, subset)
-    any(<(0), s) ? [i for i in 1:k if !(-i in s)] : s
+    isempty(ix) && throw(ArgumentError("Stopped because k = 0 after subsetting."))
+    return ix
 end
+
+# R: stXWX %*% crossprod(X, W) %*% Y, evaluated from the left. With an infinite outcome and p > 1 the order matters:
+# R multiplies the p x k matrix by Y, so each coefficient is +-Inf by the sign of its entry for that study (NaN only
+# when two infinite outcomes pull in opposite directions); X' * (w .* Y) first would give Inf - Inf = NaN for all.
+# The order is changed for infinite outcomes only, so that finite fits keep their last digit.
+_wls_beta(S, X, w, Y) = any(isinf, Y) ? (S * (X' .* w')) * Y : S * (X' * (w .* Y))
 
 _ctrl_dict(c) = c === nothing ? Dict{Symbol,Any}() :
     Dict{Symbol,Any}(Symbol(replace(String(k), "." => "_")) => v for (k, v) in pairs(c))
 
+# R: con.pos <- pmatch(names(control), names(con)): exact names first, then unique partial names ("tau2.ma" ->
+# "tau2.max"); names are compared with `.` read as `_`. Returns (matched, unmatched) dictionaries. R drops unmatched
+# names silently; with `warn = true` they are reported (see planning/overnight/POSSIBLE-R-ISSUES.md).
+function _match_control(user::AbstractDict, known; warn::Bool=false, what::AbstractString="control")
+    kn = String.(collect(known))
+    matched = Dict{Symbol,Any}(); unmatched = Dict{Symbol,Any}()
+    used = falses(length(kn))
+    for (k, v) in user
+        s = String(k)
+        j = findfirst(==(s), kn)
+        if j === nothing
+            cand = findall(n -> startswith(n, s), kn)
+            j = length(cand) == 1 && !used[cand[1]] ? cand[1] : nothing
+        end
+        if j === nothing
+            unmatched[Symbol(s)] = v
+            msg = "Unknown $what argument ('$(replace(s, "_" => "."))') disregarded."
+            warn && @warn msg _id=Symbol(msg) maxlog=1
+        else
+            used[j] = true
+            matched[Symbol(kn[j])] = v
+        end
+    end
+    return matched, unmatched
+end
+
+# ---------------------------------------------------------------- data= column lookup (R: evaluation inside `data`)
+#
+# R evaluates `yi`, `vi`, `sei`, `weights`, `slab`, `subset`, `mods`, ... inside `data` (`rma(yi, vi, data = dat)`). In
+# Julia a column is named with a Symbol (`rma(:yi, :vi; data = dat)`); a String also names a column when `data` is
+# given and the string is not a formula. `data` may be a NamedTuple, a Dict, an `Escalc` (escalc() output), an
+# `EsFrame`, an `RFrame`, or a table with `propertynames`/`getproperty` columns (e.g. a DataFrame).
+
+# `data` -> NamedTuple of columns (or nothing)
+function _fit_data(data)
+    data === nothing && return nothing
+    data isa NamedTuple && return data
+    if data isa Union{Escalc,EsFrame}
+        f = es_frame(data)
+        return NamedTuple{Tuple(Symbol.(names(f)))}(Tuple(c.v for c in f.cols))
+    end
+    data isa AbstractDict && return NamedTuple{Tuple(Symbol.(collect(keys(data))))}(Tuple(collect(values(data))))
+    # a DataFrame or any other Tables.jl table
+    (!(data isa AbstractArray) && Tables.istable(data)) && return Tables.columntable(data)
+    if applicable(names, data) && !(data isa AbstractArray)
+        nms = String.(collect(names(data)))
+        if !isempty(nms) && applicable(getindex, data, nms[1])
+            return NamedTuple{Tuple(Symbol.(nms))}(Tuple(data[n] for n in nms))
+        end
+    end
+    pn = try
+        collect(propertynames(data))
+    catch
+        Symbol[]
+    end
+    if !isempty(pn) && all(p -> getproperty(data, p) isa AbstractVector, pn)
+        return NamedTuple{Tuple(pn)}(Tuple(getproperty(data, p) for p in pn))
+    end
+    throw(ArgumentError("Unsupported 'data' argument (use a NamedTuple, a Dict, an escalc() result or a table of columns)."))
+end
+
+# attributes of column `name` of an escalc() result (measure, slab, ni), or nothing
+function _fit_colattrs(data, name::AbstractString)
+    data isa Union{Escalc,EsFrame} || return nothing
+    f = es_frame(data)
+    i = findfirst(c -> c.name == name, f.cols)
+    i === nothing && return nothing
+    return Dict{String,Any}(p.first => p.second for p in f.cols[i].attrs)
+end
+
+# R .getx(): a column name (Symbol, or a String naming a column of `data`) -> that column; any other value unchanged
+function _fit_getx(x, cols, argname::AbstractString)
+    isname = x isa Symbol || (x isa AbstractString && cols !== nothing && haskey(cols, Symbol(x)))
+    isname || return x
+    (cols !== nothing && haskey(cols, Symbol(x))) ||
+        throw(ArgumentError("Cannot find the object/variable ('$(x)') specified for the '$argname' argument."))
+    return collect(cols[Symbol(x)])
+end
+
+const _FIT_IDENT = r"^[A-Za-z_.][A-Za-z0-9_.]*$"
+
+# split "y ~ x1 + x2" -> (:y, "~ x1 + x2"); nothing when `f` is not a two-sided formula string
+function _fit_split_formula(f)
+    f isa AbstractString && occursin('~', f) || return nothing
+    lhs, rhs = strip.(split(f, '~'; limit=2))
+    isempty(lhs) && return nothing
+    occursin(_FIT_IDENT, lhs) ||
+        throw(NotImplementedInPort("Only a variable name is supported on the left-hand side of the 'yi' formula (got '$lhs')."))
+    return Symbol(lhs), "~ " * rhs
+end
+
+# R: `subset = alloc == "random"` is evaluated inside `data`; Julia needs the vector itself
+function _fit_chk_subset(subset)
+    subset isa AbstractString &&
+        throw(ArgumentError("Argument 'subset' must be a logical or numeric vector. R's 'subset = alloc == \"random\"' " *
+                            "is written 'subset = dat.alloc .== \"random\"' (or a Symbol naming a logical column of 'data')."))
+    return subset
+end
+
+# the shared front end of the fitters: resolve yi / vi / column arguments against `data`.
+# Returns (yi, vi, kw, cols) where `cols` is the NamedTuple form of `data`.
+function _fit_resolve(yi, vi, data, kw; colargs=(:sei, :weights, :slab, :subset, :ni), modargs=(:mods, :scale))
+    kw = Dict{Symbol,Any}(kw)
+    # R: if (inherits(yi, "escalc")) data <- yi; yi and vi are then the 'yi.names' / 'vi.names' columns
+    if yi isa Escalc
+        em = yi.measure
+        data === nothing && (data = yi)
+        f = es_frame(yi)
+        yn = something(eattr(f, "yi.names"), ["yi"]); vn = something(eattr(f, "vi.names"), ["vi"])
+        vi === nothing && (vi = Symbol(first(vn)))
+        yi = Symbol(first(yn))
+        (haskey(kw, :measure) && kw[:measure] != "GEN") || (kw[:measure] = em)
+    end
+    cols = _fit_data(data)
+    # R: rma(yi ~ x, vi, data = dat): the response from the left-hand side, the moderators from the right-hand side
+    sp = _fit_split_formula(yi)
+    if sp !== nothing
+        yi = sp[1]; kw[:mods] = sp[2]
+    end
+    yattr = nothing
+    if yi isa Symbol || (yi isa AbstractString && cols !== nothing)
+        yattr = _fit_colattrs(data, String(yi))
+        yi = _fit_getx(yi, cols, "yi")
+    end
+    vi = _fit_getx(vi, cols, "vi")
+    haskey(kw, :subset) && (kw[:subset] = _fit_chk_subset(kw[:subset]))
+    for a in colargs
+        haskey(kw, a) && (kw[a] = _fit_getx(kw[a], cols, String(a)))
+    end
+    for a in modargs                  # a String here is a formula; only a Symbol names a column
+        haskey(kw, a) && kw[a] isa Symbol && (kw[a] = _fit_getx(kw[a], cols, String(a)))
+    end
+    for a in _ESC_COLARGS_FIT        # raw data for escalc() (rma(measure = "RR", ai = :tpos, ...))
+        haskey(kw, a) && kw[a] isa Symbol && (kw[a] = _fit_getx(kw[a], cols, String(a)))
+    end
+    if yattr !== nothing
+        m = get(yattr, "measure", nothing)
+        m isa AbstractVector && (m = isempty(m) ? nothing : first(m))
+        (m !== nothing && get(kw, :measure, "GEN") == "GEN") && (kw[:measure] = String(m))
+        sl = get(yattr, "slab", nothing)      # R: if (is.null(slab)) slab <- attr(yi, "slab")
+        (sl !== nothing && get(kw, :slab, nothing) === nothing && yi isa AbstractVector && length(sl) == length(yi)) &&
+            (kw[:slab] = collect(sl))
+    end
+    return yi, vi, kw, cols
+end
+const _ESC_COLARGS_FIT = (:ai, :bi, :ci, :di, :n1i, :n2i, :x1i, :x2i, :t1i, :t2i, :m1i, :m2i, :sd1i, :sd2i, :xi, :mi,
+                          :ri, :ti, :fi, :pi, :sdi, :r2i, :mini, :maxi)
+
 # ---------------------------------------------------------------- GENQM helpers
 
-# CompQuadForm::farebrother(q, lambda): P(sum(lambda_i * chisq_1) > q) by Ruben's series with beta = min(lambda)
-# (Farebrother 1984, mode = 1, eps = 1e-16, maxit = 100000); all lambda must be positive.
-function _farebrother(q, lambda)
-    m = length(lambda)
-    beta = minimum(lambda)
-    a = [prod(sqrt(beta / l) for l in lambda)]       # a_0
-    gam = 1 .- beta ./ lambda
-    g = Float64[]                                    # g_r = sum (1 - beta/lambda)^r
-    total = a[1]
-    surv = a[1] * _pchisq_upper(q / beta, m)
-    j = 0
-    while 1 - total > 1e-16 && j < 100000
-        j += 1
-        aprev = length(a) > 1 ? a[end] : 1.0
-        push!(g, sum(gam .^ j))
-        aj = sum(g[j-r] * a[r+1] for r in 0:j-1) / (2j)
-        push!(a, aj)
-        total += aj
-        surv += aj * _pchisq_upper(q / beta, m + 2j)
-        (aj < 1e-18 && j > 5 * m) && break      # terms have decayed: the remaining sum is below double precision
+# Translation of CompQuadForm::farebrother() (CompQuadForm 1.4.4, P. Lafaye de Micheaux, GPL-2+) and of its C routine
+# ruben(), i.e. Farebrother's (1984) Algorithm AS 204 (Appl. Statist. 33, 332-339): Ruben's series for the
+# distribution of Q = sum_i lambda_i * chisq(h_i, delta_i), all lambda_i > 0. Statement-by-statement translation of
+# AS 204 (same variable names, branches and fault codes). The R wrapper returns list(dnsty, ifault, Qq = 1 - res).
+function _ruben(lambda, mult, delta, n, c, mode, maxit, eps)
+    tol = -200.0
+    if n < 1 || c <= 0 || maxit < 1 || eps <= 0.0
+        return (res=-2.0, dnsty=0.0, ifault=2)
     end
-    return surv
+    # preliminaries
+    sum_ = lambda[1]
+    bbeta = sum_
+    for i in 1:n
+        hold = lambda[i]
+        if hold <= 0.0 || mult[i] < 1 || delta[i] < 0.0
+            return (res=-7.0, dnsty=0.0, ifault=-i)
+        end
+        bbeta > hold && (bbeta = hold)               # min(lambda)
+        sum_ < hold && (sum_ = hold)                 # max(lambda)
+    end
+    bbeta = mode > 0.0 ? mode * bbeta : 2.0 / (1.0 / bbeta + 1.0 / sum_)
+    k = 0
+    sum_ = 1.0
+    sum1 = 0.0
+    gamma = Vector{Float64}(undef, n); theta = Vector{Float64}(undef, n)
+    for i in 1:n
+        hold = bbeta / lambda[i]
+        gamma[i] = 1.0 - hold
+        sum_ = sum_ * hold^mult[i]
+        sum1 = sum1 + delta[i]
+        k = k + mult[i]
+        theta[i] = 1.0
+    end
+    ao = exp(0.5 * (log(sum_) - sum1))
+    ao <= 0.0 && return (res=0.0, dnsty=0.0, ifault=1)
+    z = c / bbeta
+    # probability and density of chi-squared on k degrees of freedom
+    if k % 2 == 0
+        i = 2
+        lans = -0.5 * z
+        dans = exp(lans)
+        pans = 1.0 - dans
+    else
+        i = 1
+        lans = -0.5 * (z + log(z)) - log(sqrt(pi / 2))
+        dans = exp(lans)
+        pans = cdf(Normal(), sqrt(z)) - cdf(Normal(), -sqrt(z))
+    end
+    k = k - 2
+    for j in i:2:k
+        if lans < tol
+            lans = lans + log(z / j)
+            dans = exp(lans)
+        else
+            dans = dans * z / j
+        end
+        pans = pans - dans
+    end
+    # successive terms of the expansion
+    prbty = pans
+    dnsty = dans
+    eps2 = eps / ao
+    aoinv = 1.0 / ao
+    sum_ = aoinv - 1.0
+    a = Vector{Float64}(undef, maxit); b = Vector{Float64}(undef, maxit)
+    ifault = 4
+    for m in 1:maxit
+        sum1 = 0.0
+        for i in 1:n
+            hold = theta[i]
+            hold2 = hold * gamma[i]
+            theta[i] = hold2
+            sum1 = sum1 + hold2 * mult[i] + m * delta[i] * (hold - hold2)
+        end
+        sum1 = 0.5 * sum1
+        b[m] = sum1
+        for i in (m - 1):-1:1
+            sum1 = sum1 + b[i] * a[m - i]
+        end
+        a[m] = sum1 / m
+        sum1 = a[m]
+        k = k + 2
+        if lans < tol
+            lans = lans + log(z / k)
+            dans = exp(lans)
+        else
+            dans = dans * z / k
+        end
+        pans = pans - dans
+        sum_ = sum_ - sum1
+        dnsty = dnsty + dans * sum1
+        sum1 = pans * sum1
+        prbty = prbty + sum1
+        prbty < -aoinv && return (res=-3.0, dnsty=dnsty, ifault=3)
+        if abs(pans * sum_) < eps2 && abs(sum1) < eps2
+            ifault = 0
+            break
+        end
+    end
+    dnsty = ao * dnsty / (bbeta + bbeta)
+    prbty = ao * prbty
+    if prbty < 0.0 || prbty > 1.0
+        ifault = ifault + 5
+    elseif dnsty < 0.0
+        ifault = ifault + 6
+    end
+    return (res=prbty, dnsty=dnsty, ifault=ifault)
+end
+
+# CompQuadForm::farebrother(q, lambda, h, delta, maxit = 100000, eps = 10^(-10), mode = 1)
+function _farebrother(q, lambda; h=fill(1, length(lambda)), delta=zeros(length(lambda)), maxit=100000,
+                      eps=10.0^(-10), mode=1)
+    r = length(lambda)
+    any(<(0), delta) && throw(ErrorException("All non centrality parameters in 'delta' should be positive!"))
+    length(h) != r && throw(ErrorException("lambda and h should have the same length!"))
+    length(delta) != r && throw(ErrorException("lambda and delta should have the same length!"))
+    out = _ruben(Float64.(lambda), trunc.(Int, h), Float64.(delta), r, float(q), float(mode), Int(maxit), float(eps))
+    return (dnsty=out.dnsty, ifault=out.ifault, Qq=1 - out.res)
+end
+
+# R: `if (any(tau2 + vi < 0))`: TRUE wins; NA without any TRUE is R's `if` error, which Julia's `NaN < 0 == false`
+# would otherwise skip silently. This fires when tau2 itself is NaN (e.g. yi = Inf with ML / REML / EB, where the
+# iterations turn tau2 into NaN). For the closed-form estimators (DL, HE, HS, HSk, SJ) a NaN tau2 never reaches this
+# check: R stops in .invcalc() instead, see `_invcalc`.
+function _negmarg(tau2, vi)
+    m = tau2 .+ vi
+    any(<(0), m) && return true
+    any(isnan, m) && throw(ErrorException("missing value where TRUE/FALSE needed"))
+    return false
 end
 
 # R: .GENQ.func(): objective for the median-unbiased generalised Q estimator (and for confint with method = "GENQ")
 function _genq_func(tau2val, P, vi, Q, level, k, p, getlower)
-    any(tau2val .+ vi .< 0) && throw(ErrorException("Some marginal variances are negative."))
+    _negmarg(tau2val, vi) && throw(ErrorException("Some marginal variances are negative."))
     S = Diagonal(sqrt.(vi .+ tau2val))
-    lam = eigvals(Symmetric(S * P * S))              # ascending; R keeps the k - p largest
-    Qq = _farebrother(Q, lam[end-(k-p)+1:end])
+    lam = reverse(eigvals(Symmetric(S * P * S)))     # decreasing, as R's eigen(); R keeps the k - p largest
+    Qq = _farebrother(Q, lam[1:(k-p)]).Qq
     return getlower ? Qq - level : (1 - Qq) - level
 end
 
@@ -563,23 +931,121 @@ end
             test="z", level=95, btt, att, tau2, intercept=true, control, knha, dfs, skipr2=false,
             i2def="1", r2def="1", link="log") -> RmaUni | RmaLs
 
-Port of R's `rma.uni()`. `rma` is an alias. `yi`/`vi` may contain `missing`; `yi` may also be an
+Translation of R's `rma.uni()`. `rma` is an alias. `yi`/`vi` may contain `missing`; `yi` may also be an
 [`Escalc`](@ref). `mods`/`scale` may be a vector, a matrix, a `NamedTuple` of numeric columns,
 or a formula string such as `"~ ablat + alloc"` (with `data=` a `NamedTuple`). Without a formula,
 `intercept=true` adds an intercept column. `control` is a `NamedTuple` or `Dict` with R's names
 (`threshold`, `maxiter`, `tol`, `tau2_init`, `tau2_min`, `tau2_max`, `stepadj`, `evtol`, `REMLf`,
-`ll0check`; `.` and `_` are interchangeable; no partial matching).
+`ll0check`; for location-scale models also `alpha_init`, `alpha_min`, `alpha_max`, `scaleZ`; `.` and `_` are
+interchangeable).
 
-Methods: FE/EE/CE, HS, HSk, HE (CO, VC), DL, DLIT, GENQ (needs `weights`), SJ, SJIT, PM (MP), PMM,
-ML, REML, EB. `GENQM` and options `optbeta`, `randhet`, fixed `alpha`, infinite `tau2` raise
-[`NotImplementedInPort`](@ref).
+Columns of `data` are named with Symbols, as R evaluates names inside `data`: `rma(:yi, :vi; mods="~ x", data=dat)`.
+`data` may be a `NamedTuple`, a `Dict`, an [`Escalc`](@ref) (escalc() result; its measure and study labels are
+used) or a table of columns. `yi` may be a two-sided formula string (`rma("yi ~ x", :vi; data=dat)`), and
+`rma(dat)` fits the `yi`/`vi` columns of an escalc() result. `method` may list several estimators
+(`["REML", "DL"]`): when one fails to converge the next is used, as in R. Control names are matched
+partially, as in R (`tau2_ma` is `tau2_max`); unknown names are reported. `na_action` ("na.omit",
+"na.exclude", "na.pass", "na.fail") stands for R's `options(na.action)`. `verbose=true` prints R's iteration
+trace for the iterative estimators. A symmetric `vi` matrix gives its diagonal (with R's warning).
+
+Methods: FE/EE/CE, HS, HSk, HE (CO, VC), DL, DLIT, GENQ, GENQM, SJ, SJIT, PM (MP), PMM,
+ML, REML, EB; GENQ and GENQM need `weights` (GENQM uses a translation of `CompQuadForm::farebrother`).
+
+Location-scale fits (`scale=`): `control` may set `optimizer` to "nlminb" (the default; the routine behind R's nlminb()), to "optim" with
+`optmethod` "Nelder-Mead", "BFGS", "CG" or "L-BFGS-B" (R's own algorithms with R's numerical gradient; the method names also
+work as `optimizer`), and, with `link="identity"`, to "constrOptim" (the default there) or "solnp" (a translation of
+`Rsolnp::solnp()`). Where R needs a package that is not installed on the machine that made the oracles (dfoptim, lbfgsb3c, BB,
+optimx), the same error is raised. The other optimizers ("uobyqa", "newuoa", "bobyqa", "nloptr", "nlm", "ucminf", "subplex",
+"optimParallel", "SANN", "Brent") are replaced by BFGS with a warning; "nloptr", "constrOptim.nl" and "auglag" with
+`link="identity"` raise [`NotImplementedInPort`](@ref).
 """
-function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=nothing, scale=nothing, data=nothing,
+function rma_uni(yi=nothing, vi=nothing; method="REML", data=nothing, kwargs...)
+    res = _rma_uni_entry(yi, vi; method=method, data=data, kwargs...)
+    _set_fit_digits!(res, get(kwargs, :digits, nothing))     # R: x$digits
+    # R: x$call, for update() and formula()
+    _record_fit_call!(res, rma_uni, (yi, vi), (; method=method, (data === nothing ? () : (:data => data,))..., kwargs...))
+    return res
+end
+
+function _rma_uni_entry(yi=nothing, vi=nothing; method="REML", data=nothing, kwargs...)
+    yi, vi, kw, cols = _fit_resolve(yi, vi, data, kwargs)
+    ms = method isa AbstractVector ? collect(method) : [method]
+    isempty(ms) && throw(ArgumentError("Unknown 'method' specified."))
+    (length(ms) == 1 || get(kw, :scale, nothing) !== nothing) &&
+        return _rma_uni_fit(yi, vi; method=ms[1], data=cols, kw...)
+    # R: method = c("REML", "DL"): when the tau^2 estimator fails to converge, the next method in the list is used
+    # (R: `method <- method[-1]`; the failure is reported as a warning only with verbose = TRUE)
+    for (i, m) in enumerate(ms)
+        i == length(ms) && return _rma_uni_fit(yi, vi; method=m, data=cols, kw...)
+        lg = _CollectLogger(Tuple{Logging.LogLevel,String}[])
+        res = try
+            with_logger(lg) do
+                _rma_uni_fit(yi, vi; method=m, data=cols, kw...)
+            end
+        catch e
+            (e isa ErrorException && e.msg in _FALLBACK_ERRS) || rethrow()
+            _verbose_level(get(kw, :verbose, false)) > 0 && @warn e.msg
+            nothing
+        end
+        if res !== nothing          # replay the warnings of the fit that is kept
+            for (lv, msg) in lg.recs
+                @logmsg lv msg
+            end
+            return res
+        end
+    end
+end
+
+# a logger that keeps the records, so that only the warnings of the fit that is kept are shown
+struct _CollectLogger <: Logging.AbstractLogger
+    recs::Vector{Tuple{Logging.LogLevel,String}}
+end
+Logging.min_enabled_level(::_CollectLogger) = Logging.Info
+Logging.shouldlog(::_CollectLogger, args...) = true
+Logging.catch_exceptions(::_CollectLogger) = false
+Logging.handle_message(l::_CollectLogger, level, message, args...; kwargs...) = (push!(l.recs, (level, string(message))); nothing)
+# R: a 'vi' matrix with one row or column is a vector; a symmetric square matrix gives its diagonal (with a warning
+# when it has non-zero off-diagonal elements); any other matrix is an error
+function _vi_from_matrix(vi)
+    vi isa AbstractMatrix || return vi
+    (size(vi, 1) == 1 || size(vi, 2) == 1) && return vec(vi)
+    M = Float64[ismissing(x) ? NaN : float(x) for x in vi]
+    # R: isSymmetric() (all.equal with tolerance 100 * .Machine$double.eps)
+    if size(M, 1) == size(M, 2) && !any(isnan, M) &&
+       maximum(abs.(M .- permutedims(M))) <= 100 * eps(Float64) * max(1.0, maximum(abs, M))
+        any(M[i, j] != 0 for i in axes(M, 1), j in axes(M, 2) if i != j) &&
+            @warn "Using only the diagonal elements from the 'vi' argument as the sampling variances."
+        return diag(M)
+    end
+    throw(ArgumentError("The object/variable specified for the 'vi' argument is a matrix with multiple rows/columns."))
+end
+
+# R: verbose = TRUE / 1, 2, 3 (control(verbose = ) too)
+_verbose_level(v) = v === true ? 1 : (v === false || v === nothing) ? 0 : Int(v)
+# R: message(): stage messages go to stderr
+_verbose_msg(m) = println(stderr, m)
+# R: cat(paste("Iteration", formatC(iter, width = 5, flag = "-", format = "f", digits = 0), "tau^2 =", fmtx(tau2, digits), "\n"))
+_verbose_iter(iter, tau2, d) = print(stdout, "Iteration ", rpad(string(iter), 5), " tau^2 = ", _fixed(tau2, d), " \n")
+
+const _FALLBACK_ERRS = ("Iterative DL estimator did not converge.",
+                        "Value of 'tau2.max' too low. Try increasing 'tau2.max' or switch to another 'method'.",
+                        "Error in iterative search for tau^2 using uniroot().",
+                        "Iterative SJ estimator did not converge.",
+                        "Fisher scoring algorithm did not converge. See 'help(rma)' for possible remedies.")
+
+function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=nothing, scale=nothing, data=nothing,
                  slab=nothing, subset=nothing, method="REML", weighted::Bool=true, test="z", level=95,
                  btt=nothing, att=nothing, tau2=nothing, intercept::Bool=true, control=nothing,
                  verbose=false, knha=nothing, dfs=nothing, skipr2::Bool=false, i2def="1", r2def="1",
                  link="log", measure="GEN", optbeta::Bool=false, randhet::Bool=false, alpha=nothing,
-                 skiphes::Bool=false, digits=nothing, _alpha_at=nothing, kwargs...)
+                 skiphes::Bool=false, digits=nothing, _alpha_at=nothing, na_action="na.omit", kwargs...)
+    # R: getOption("na.action"); here the 'na_action' argument
+    na_action = String(na_action)
+    na_action in ("na.omit", "na.exclude", "na.fail", "na.pass") ||
+        throw(ArgumentError("Unknown 'na.action' specified under options()."))
+    vlev = _verbose_level(verbose)
+    vlev > 0 && print(stdout, "\n")            # R: if (verbose) .space()
+    vlev > 1 && _verbose_msg("Extracting/computing the yi/vi values ...")
     # R: .chkdots(): arguments that rma.uni() does not know are disregarded with a warning
     _ESC_ARGS = (:ai, :bi, :ci, :di, :n1i, :n2i, :x1i, :x2i, :t1i, :t2i, :m1i, :m2i, :sd1i, :sd2i, :xi, :mi, :ri, :ti,
                  :fi, :pi, :sdi, :r2i, :mini, :maxi, :ni, :add, :to, :drop00, :vtype, :correct, :cutoff, :onlyo1, :addyi, :addvi)
@@ -588,7 +1054,7 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
         (k in _ESC_ARGS || k in (:beta, :abbrev, :time, :outlist, :retopt, :omega2, :pleasedonotreportI2thankyouverymuch)) ||
             @warn "Extra argument ('$k') disregarded."
     end
-    method isa AbstractVector && (method = method[1])      # R: only method[1] is used
+    method isa AbstractVector && (method = method[1])      # a list of methods is handled by rma_uni()
     method = String(method)
     test = lowercase(String(test))
     knha === false && (test = "z")
@@ -597,12 +1063,35 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
     test in ("z", "t", "knha", "adhoc") || throw(ArgumentError("Unknown option specified for the 'test' argument."))
     method in _METHODS || throw(ArgumentError("Unknown 'method' specified."))
     (measure isa AbstractString && (measure == "GEN" || measure in _MEASURES_R)) || throw(ArgumentError("Unknown 'measure' specified."))
-    (optbeta || randhet) && throw(NotImplementedInPort("optbeta/randhet are not ported."))
-    # R: 'beta' (fixed location coefficients) is only used together with optbeta = TRUE, which is not ported; otherwise ignored
+    # R: 'beta' (fixed location coefficients) is only used together with optbeta = TRUE, which is not translated; otherwise ignored
     link in ("log", "identity") || throw(ArgumentError("Unknown 'link' specified."))
-    link == "identity" && throw(NotImplementedInPort("link='identity' (needs constrained optimisation) is not ported."))
+    link = String(link)
     model = scale === nothing ? "rma.uni" : "rma.ls"
     isls = model == "rma.ls"
+    # R: both arguments only matter for location-scale models and are ignored (with a warning) otherwise
+    if !isls && optbeta
+        @warn "Argument 'optbeta' only relevant for location-scale models and hence ignored."
+        optbeta = false
+    end
+    optbeta && !weighted && throw(ArgumentError("Must use 'weighted=TRUE' when 'optbeta=TRUE'."))
+    # R: fixed location coefficients ('beta') and a fixed omega^2 ('omega2'); NA = estimate
+    beta_user = get(kwargs, :beta, nothing)
+    omega2_user = get(kwargs, :omega2, nothing)
+    if isls
+        randhet && link == "identity" && throw(ArgumentError("Cannot use identity link when allowing for residual heteroscedasticity."))
+        if randhet                       # R: randhet implies ML estimation and optimisation over beta
+            method = "ML"
+            optbeta = true
+        end
+    elseif randhet
+        # R 5.3-4 warns here and then stops with "object 'opt.res' not found" (POSSIBLE-R-ISSUES.md, JLFIX12);
+        # here the argument is ignored as the warning says
+        @warn "Argument 'randhet' only relevant for location-scale models and hence ignored."
+        randhet = false
+    end
+    optbeta && weights !== nothing && throw(ArgumentError("Cannot use custom weights when 'optbeta=TRUE'."))
+    # R: if (model == "rma.uni" && !missing(att)) warning(...)
+    !isls && att !== nothing && @warn "Argument 'att' only relevant for location-scale models and hence ignored."
     if isls && !(method in ("ML", "REML"))
         throw(ArgumentError("Location-scale models can only be fitted with ML or REML estimation."))
     end
@@ -639,6 +1128,8 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
     end
 
     # ----- extract yi / vi
+    # R: rma(vi = vi) without yi: the missing 'vi' of the internal call is what stops (R's own wording)
+    yi === nothing && vi !== nothing && throw(ErrorException("argument \"vi\" is missing, with no default"))
     if yi isa Escalc
         measure == "GEN" && (measure = yi.measure)
         vi === nothing && (vi = yi.vi)
@@ -646,15 +1137,15 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
     end
     yi = _tovec(yi)
     k_all = esc_presubset ? k_before : length(yi)
-    length(yi) == k_all || esc_presubset || throw(ArgumentError("Length of 'yi' and 'vi' (or 'sei') is not the same."))
+    length(yi) == k_all || esc_presubset || throw(ArgumentError("Length of 'yi' and 'vi' (or 'sei') are not the same."))
     if vi === nothing
         sei === nothing && throw(ArgumentError("Must specify 'vi' or 'sei' argument."))
         vi = _tovec(sei) .^ 2
     else
-        vi = _tovec(vi)
+        vi = _tovec(_vi_from_matrix(vi))
     end
     length(vi) == 1 && (vi = fill(vi[1], length(yi)))
-    length(vi) == length(yi) || throw(ArgumentError("Length of 'yi' and 'vi' (or 'sei') is not the same."))
+    length(vi) == length(yi) || throw(ArgumentError("Length of 'yi' and 'vi' (or 'sei') are not the same."))
     vi0 = all(x -> isnan(x) || x == 0, vi)
     wts = weights === nothing ? nothing : _tovec(weights)
     if wts !== nothing
@@ -665,6 +1156,7 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
     end
 
     # ----- moderators and scale model
+    vlev > 1 && _verbose_msg("Creating the model matrix ...")
     modsM, modnames, mods_formula, _ = _design(mods, data, k_all)
     if modsM !== nothing && size(modsM, 1) != k_all
         throw(ArgumentError("Number of rows in the model matrix ($(size(modsM, 1))) does not match the length of the outcome vector ($k_all)."))
@@ -710,6 +1202,7 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
         modsM === nothing || (modsM = modsM[not_na, :])
         Zm === nothing || (Zm = Zm[not_na, :])
         k = length(yi)
+        na_action == "na.fail" && throw(ArgumentError("Missing values in data."))
         @warn "$n $(n > 1 ? "studies" : "study") with NAs omitted from model fitting."
     end
     k < 1 && throw(ArgumentError("Processing terminated since k = 0."))
@@ -773,17 +1266,65 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
     m = length(btt)
 
     # ----- control
-    con = Dict{Symbol,Any}(:verbose => false, :evtol => 1e-7, :REMLf => true,
-                           :tau2_init => nothing, :tau2_min => 0.0, :tau2_max => 100.0,
-                           :threshold => 1e-5, :tol => eps(Float64)^0.25, :ll0check => true,
-                           :maxiter => 100, :stepadj => 1.0)
-    con[:tau2_max] = max(con[:tau2_max], 10 * _mad(yi)^2)
-    for (kk, vv) in user_control
-        haskey(con, kk) && (con[kk] = vv)
+    con = Dict{Symbol,Any}(:verbose => false, :evtol => 1e-7, :REMLf => true)
+    if !isls
+        merge!(con, Dict{Symbol,Any}(:tau2_init => nothing, :tau2_min => 0.0, :tau2_max => 100.0,
+                                     :threshold => 1e-5, :tol => eps(Float64)^0.25, :ll0check => true,
+                                     :maxiter => 100, :stepadj => 1.0))
+        con[:tau2_max] = max(con[:tau2_max], 10 * _mad(yi)^2)
+    else
+        # R: the rma.ls control list (tau2.max = Inf, bounds on the scale coefficients, optimizer settings)
+        merge!(con, Dict{Symbol,Any}(:beta_init => nothing, :hesspack => "numDeriv", :optimizer => "nlminb",
+                                     :optmethod => "BFGS", :parallel => nothing, :cl => nothing, :ncpus => 1,
+                                     :tau2_min => 0.0, :tau2_max => Inf, :alpha_init => nothing, :alpha_min => -Inf,
+                                     :alpha_max => Inf, :omega2_init => nothing, :hessianCtrl => nothing,
+                                     :htransf => false, :hes_beta_fix => false, :hes_alpha_fix => false,
+                                     :hes_omega2_fix => false, :omega2tol => 1e-5, :scaleZ => true, :mfmaxit => 10^5))
     end
-    if con[:tau2_min] < 0 && con[:tau2_min] < -minimum(vi)
-        con[:tau2_min] = -minimum(vi)
-        @warn "Value of 'tau2.min' constrained to -min(vi) = $(-minimum(vi))."
+    # R: pmatch() of the control names; rma.uni() drops unknown names, rma.ls() hands them to the optimizer
+    ucon, optcontrol = _match_control(user_control, keys(con); warn=!isls)
+    merge!(con, ucon)
+    # R: if (verbose) con$verbose <- verbose; verbose <- con$verbose
+    verbose in (false, 0) || (con[:verbose] = verbose)
+    vlev = _verbose_level(con[:verbose])
+    dvar = digits isa Integer ? Int(digits) : 4
+    if !isls
+        if con[:tau2_min] < 0 && con[:tau2_min] < -minimum(vi)
+            con[:tau2_min] = -minimum(vi)
+            @warn "Value of 'tau2.min' constrained to -min(vi) = $(-minimum(vi))."
+        end
+    else
+        haskey(ucon, :tau2_min) && con[:tau2_min] < 0 && (con[:tau2_min] = 0.0)
+        # R: optimizer="alabama" is a shortcut for "constrOptim.nl"; with link="identity" nlminb becomes constrOptim and
+        # optimizers that cannot handle the inequality constraint are reset to constrOptim (with a warning); with
+        # link="log" the constrained optimizers are refused
+        String(con[:optimizer]) == "alabama" && (con[:optimizer] = "constrOptim.nl")
+        # R: optimizer = "Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN" or "Brent" is a shortcut for optim() with that method
+        if String(con[:optimizer]) in ("Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent")
+            con[:optmethod] = String(con[:optimizer]); con[:optimizer] = "optim"
+        end
+        if link == "identity"
+            if String(con[:optimizer]) == "nlminb"
+                con[:optimizer] = "constrOptim"
+            elseif !(String(con[:optimizer]) in ("constrOptim", "solnp", "nloptr", "constrOptim.nl", "auglag"))
+                con[:optimizer] = "constrOptim"
+                @warn "Can only use optimizers 'constrOptim', 'solnp', 'nloptr', 'constrOptim.nl', or 'auglag' when link='identity' (resetting to 'constrOptim')."
+            end
+            String(con[:optimizer]) in ("constrOptim", "solnp") ||
+                throw(NotImplementedInPort("Optimizer '$(con[:optimizer])' is not available for link='identity'; use the default 'constrOptim' or 'solnp'."))
+        elseif String(con[:optimizer]) in ("constrOptim", "constrOptim.nl", "auglag")
+            throw(ArgumentError("Cannot use '$(con[:optimizer])' optimizer when using a log link."))
+        end
+        # the scale model is fitted by nlminb as in R (PORT routine DRMNF, with the optimizer controls); any other
+        # optimizer is replaced by a BFGS stand-in: say what cannot be honoured
+        # (no stand-in warning when R's optim() stops on a NULL control, below)
+        if !(String(con[:optimizer]) in ("nlminb", "constrOptim", "solnp", "hjk", "nmk", "mads", "lbfgsb3c", "BBoptim", "Rcgmin", "Rvmmin")) &&
+           !(String(con[:optimizer]) in _OPTIM_FAMILY && _optim_null_ctrl(optcontrol)) &&
+           !(link == "log" && String(con[:optimizer]) == "optim" && String(con[:optmethod]) in _OPTIM_TRANSLATED)
+            @warn "Optimizer '$(con[:optimizer])' is not available; a BFGS stand-in is used (see the provenance notes)."
+            isempty(optcontrol) ||
+                @warn "Optimizer control argument(s) ignored by the stand-in optimizer: $(join(sort([replace(String(k), "_" => ".") for k in keys(optcontrol)]), ", "))."
+        end
     end
     _chkpd(X' * X; tol=con[:evtol]) || throw(ArgumentError("Model matrix not of full rank. Cannot fit model."))
     vimaxmin = maximum(vi) / minimum(vi)
@@ -793,9 +1334,10 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
     se_tau2 = NaN; I2 = NaN; H2 = NaN; QE = NaN; QEp = NaN; s2w = 1.0
     alpha_level = _level(level)
     Y = yi
-    ymci = yi .- mean(yi)
+    ymci = yi .- _r_colmean(Float64.(vec(yi)))  # R: scale(yi, scale=FALSE) uses colMeans (no second pass)
     Ymc = ymci
 
+    (vlev > 1 && !isls && tau2fix_arg === nothing && !_isFE(method)) && _verbose_msg("Estimating the tau^2 value ...\n")
     # ----- heterogeneity estimation (rma.uni)
     tau2v = NaN           # scalar (rma.uni) -- vector for rma.ls is handled below
     tau2_fix = tau2fix_arg !== nothing && !_isFE(method)
@@ -806,7 +1348,7 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
         tau2e = NaN
         if k == 1
             meth = "k1"
-            tau2_fix || (tau2e = 0.0)
+            tau2e = tau2_fix ? tau2_arg : 0.0     # R: k == 1: tau2 <- 0 unless fixed (a fixed value is used by the later steps)
         end
         kp = k - p
         if meth in ("HS", "HSk")
@@ -841,10 +1383,11 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
             tau2e = con[:tau2_init] === nothing ? 0.0 : float(con[:tau2_init])
             change = con[:threshold] + 1; iter = 0; conv = true
             while change > con[:threshold]
+                vlev > 0 && _verbose_iter(iter, tau2e, dvar)
                 iter += 1
                 old2 = tau2e
                 wi = 1 ./ (vi .+ tau2e)
-                any(tau2e .+ vi .< 0) && throw(ArgumentError("Some marginal variances are negative."))
+                _negmarg(tau2e, vi) && throw(ArgumentError("Some marginal variances are negative."))
                 any(isinf, wi) && throw(ArgumentError("Division by zero when computing the inverse variance weights."))
                 W = Matrix(Diagonal(wi))
                 stXWX = _invcalc(X, wi)
@@ -855,6 +1398,7 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
                 tau2e = tau2_fix ? tau2_arg : (RSS - trPV) / trP
                 tau2e < con[:tau2_min] && (tau2e = con[:tau2_min])
                 change = abs(old2 - tau2e)
+                isnan(change) && throw(ErrorException("missing value where TRUE/FALSE needed"))   # R: while (NA > threshold)
                 if iter > con[:maxiter]
                     conv = false; break
                 end
@@ -899,7 +1443,7 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
             end
         end
         if meth == "SJ"
-            tau2_0 = con[:tau2_init] === nothing ? var(ymci; corrected=false) : float(con[:tau2_init])
+            tau2_0 = con[:tau2_init] === nothing ? _r_var(Float64.(vec(ymci))) * (k - 1) / k : float(con[:tau2_init])
             wi = 1 ./ (vi .+ tau2_0)
             W = Matrix(Diagonal(wi))
             stXWX = _invcalc(X, wi)
@@ -910,10 +1454,11 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
             tau2e = tau2_fix ? tau2_arg : tau2_0 * RSS / kp
         end
         if meth == "SJIT"
-            tau2e = con[:tau2_init] === nothing ? var(ymci; corrected=false) : float(con[:tau2_init])
+            tau2e = con[:tau2_init] === nothing ? _r_var(Float64.(vec(ymci))) * (k - 1) / k : float(con[:tau2_init])
             tau2_0 = tau2e
             change = con[:threshold] + 1; iter = 0; conv = true
             while change > con[:threshold]
+                vlev > 0 && _verbose_iter(iter, tau2e, dvar)
                 iter += 1
                 old2 = tau2e
                 wi = 1 ./ (vi .+ tau2e)
@@ -934,7 +1479,9 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
             allvipos || throw(ArgumentError("$meth estimator cannot be used when there are non-positive sampling variances in the data."))
             target = meth == "PMM" ? quantile(Chisq(kp), 0.5) : float(kp)
             if !tau2_fix
-                if _QE_func(con[:tau2_min], Ymc, vi, X, k) < target
+                qe_min = _QE_func(con[:tau2_min], Ymc, vi, X, k)
+                isnan(qe_min) && throw(ErrorException("missing value where TRUE/FALSE needed"))   # R: if (NA < crit)
+                if qe_min < target
                     tau2e = con[:tau2_min]
                 elseif _QE_func(con[:tau2_max], Ymc, vi, X, k) > target
                     throw(ErrorException("Value of 'tau2.max' too low. Try increasing 'tau2.max' or switch to another 'method'."))
@@ -954,10 +1501,11 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
             tau2e = con[:tau2_init] === nothing ? max(0.0, tau2e, con[:tau2_min]) : float(con[:tau2_init])
             change = con[:threshold] + 1; iter = 0; conv = true
             while change > con[:threshold]
+                vlev > 0 && _verbose_iter(iter, tau2e, dvar)
                 iter += 1
                 old2 = tau2e
                 wi = 1 ./ (vi .+ tau2e)
-                any(tau2e .+ vi .< 0) && throw(ArgumentError("Some marginal variances are negative."))
+                _negmarg(tau2e, vi) && throw(ArgumentError("Some marginal variances are negative."))
                 any(isinf, wi) && throw(ArgumentError("Division by zero when computing the inverse variance weights."))
                 W = Matrix(Diagonal(wi))
                 stXWX = _invcalc(X, wi)
@@ -983,6 +1531,10 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
                 end
             end
             conv || throw(ErrorException("Fisher scoring algorithm did not converge. See 'help(rma)' for possible remedies."))
+            if vlev > 0
+                _verbose_iter(iter, tau2e, dvar)
+                print(stdout, "Fisher scoring algorithm converged after ", iter, " iterations.\n")
+            end
             if meth in ("ML", "REML") && con[:ll0check] && allvipos && !tau2_fix
                 wi0 = 1 ./ vi
                 stXWX0 = _invcalc(X, wi0)
@@ -1004,7 +1556,7 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
                 end
             end
             wi = 1 ./ (vi .+ tau2e)
-            any(tau2e .+ vi .< 0) && throw(ArgumentError("Some marginal variances are negative."))
+            _negmarg(tau2e, vi) && throw(ArgumentError("Some marginal variances are negative."))
             any(isinf, wi) && throw(ArgumentError("Division by zero when computing the inverse variance weights."))
             W = Matrix(Diagonal(wi))
             stXWX = _invcalc(X, wi)
@@ -1041,6 +1593,7 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
     # ----- location-scale model: estimate alpha
     local alpha_hat, va, se_alpha, QS, QSdf, QSp, att_idx, m_alpha, ddf_alpha, Zfull, Z_incl, q, Hmat, znames_u, Zfull_f
     q_est = 0
+    ls_extra = nothing
     alpha_fix_v = Bool[]
     tau2 = tau2v
     if isls
@@ -1066,9 +1619,17 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
         Zfull = copy(Zm_); Zfull_f = Z_f_
         Zopt = copy(Zm_)
         mZ = nothing
-        if !Z_int_only && Z_incl
-            meanZ = vec(mean(Zm_[:, 2:q]; dims=1))
-            sdZ = vec(std(Zm_[:, 2:q]; dims=1))
+        # R: alpha.min / alpha.max (recycled to q values; both bounds or neither)
+        amin = _mv_expand1(con[:alpha_min] isa AbstractVector ? con[:alpha_min] : [con[:alpha_min]], q)
+        amax = _mv_expand1(con[:alpha_max] isa AbstractVector ? con[:alpha_max] : [con[:alpha_max]], q)
+        length(amin) == q || throw(ArgumentError("Length of the 'alpha.min' argument ($(length(amin))) does not match the actual number of parameters ($q)."))
+        length(amax) == q || throw(ArgumentError("Length of the 'alpha.max' argument ($(length(amax))) does not match the actual number of parameters ($q)."))
+        any(xor.(isinf.(amin), isinf.(amax))) &&
+            throw(ArgumentError("Constraints on the scale coefficients must be placed on both the lower and upper bound."))
+        unbounded = all(isinf, amin) && all(isinf, amax)
+        if !Z_int_only && Z_incl && con[:scaleZ] == true && unbounded && !optbeta
+            meanZ = [_r_colmean(Zm_[:, j]) for j in 2:q]
+            sdZ = [_r_sd(Zm_[:, j]) for j in 2:q]
             is_d = [_is_dummy(Zm_[:, j]) for j in 1:q]
             mZ = zeros(q, q)
             mZ[1, 1] = 1.0
@@ -1095,27 +1656,85 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
         if mZ !== nothing && any(!isnan, afix)
             afix = diag(inv(mZ)) .* afix
         end
+        if optbeta || link == "identity"
+            a_hat, vcov_a, H, ls_extra = _rma_ls_fit_general(yi, vi, X, Zm_, Zopt, mZ, afix, amin, amax, unbounded, con,
+                optcontrol, method, link, optbeta, randhet, beta_user, omega2_user, p, q, k, xnames, znames, skiphes, _alpha_at, alpha_level)
+            free = findall(isnan, afix)
+        else
         # starting values
-        fit0 = with_logger(NullLogger()) do
-            rma_uni(yi, vi; mods=X, intercept=false, method="HE", skipr2=true)
+        # R: if (k == 1L && Z.int.only) con$alpha.init <- -10000 (log link) / 1e-05 (identity link); the HE fit and the
+        # regression of the log squared residuals are then skipped
+        alpha_init_eff = (k == 1 && Z_int_only) ? -10000.0 : con[:alpha_init]
+        a0 = Float64[]
+        if alpha_init_eff === nothing
+            fit0 = with_logger(NullLogger()) do
+                rma_uni(yi, vi; mods=X, intercept=false, method="HE", skipr2=true)
+            end
+            rs = invoke(rstandard, Tuple{Rma}, fit0)
+            init = with_logger(NullLogger()) do
+                rma_uni(log.(rs.resid .^ 2), 4 ./ rs.resid .^ 2 .* rs.se .^ 2; mods=Zopt, intercept=false, method="FE")
+            end
+            a0 = copy(init.beta)
         end
-        rs = invoke(rstandard, Tuple{Rma}, fit0)
-        init = with_logger(NullLogger()) do
-            rma_uni(log.(rs.resid .^ 2), 4 ./ rs.resid .^ 2 .* rs.se .^ 2; mods=Zopt, intercept=false, method="FE")
+        if alpha_init_eff !== nothing                   # R: control alpha.init (on the original scale)
+            a0 = Float64.(collect(alpha_init_eff isa Number ? [alpha_init_eff] : alpha_init_eff))
+            mZ === nothing || (a0 = mZ \ a0)
         end
-        a0 = copy(init.beta)
+        length(a0) == q || throw(ArgumentError("Length of the 'alpha.init' argument ($(length(a0))) does not match the actual number of parameters ($q)."))
+        any(isnan, a0) && throw(ArgumentError("No missing values allowed in 'alpha.init'."))
+        # R: .mapfun.alpha / .mapinvfun.alpha: a bounded coefficient is optimised on the logit scale of (lb, ub)
+        a0 = min.(max.(a0, amin), amax)
+        mapf(u, lb, ub) = (isinf(lb) || isinf(ub)) ? u : lb + (ub - lb) / (1 + exp(-u))
+        mapinv(a, lb, ub) = (isinf(lb) || isinf(ub)) ? a : log((a - lb) / (ub - a))
+        dmap(u, lb, ub) = (isinf(lb) || isinf(ub)) ? 1.0 : (ub - lb) * exp(-u) / (1 + exp(-u))^2
         reml = method == "REML"
         negll(a) = _ll_rma_ls(a, yi, vi, X, Zopt, reml, con[:REMLf], con[:tau2_min], con[:tau2_max])
         grad(a) = _ll_rma_ls_grad(a, yi, vi, X, Zopt, reml)
         free = findall(isnan, afix)
         expand(af) = (a = copy(afix); a[free] = af; a)
+        fixa(a) = (b = copy(a); for j in 1:q; isnan(afix[j]) || (b[j] = afix[j]); end; b)
+        res_nl = nothing
+        if _alpha_at === nothing && !isempty(free) && String(con[:optimizer]) == "nlminb"
+            # R: nlminb(start = alpha.init, .ll.rma.ls, control = optcontrol) over all q coefficients (a bounded one on
+            # its logit scale); a fixed coefficient stays in the parameter vector and is overwritten inside the objective.
+            # Then .chkconv(): an error unless the convergence code is 0 (permutest and profile drop such a refit, as R does).
+            res_nl = _nlminb_fit(u -> negll(fixa(mapf.(u, amin, amax))), mapinv.(a0, amin, amax), optcontrol; verbose=vlev > 0, help="rma")
+        end
+        # R: optim(par = alpha.init, .ll.rma.ls, method = optmethod, control = optcontrol) with the default numerical
+        # gradient, over all q coefficients (a bounded one on its logit scale), then .chkconv(): an error unless the
+        # convergence code is 0. Nelder-Mead, BFGS, CG and L-BFGS-B are translated (optim.c, lbfgsb.c); SANN and Brent keep the stand-in.
+        res_opt = nothing
+        _alpha_at === nothing && !isempty(free) && _chk_optimizer_pkgs(String(con[:optimizer]))
+        if _alpha_at === nothing && !isempty(free) && res_nl === nothing && link == "log" &&
+           String(con[:optimizer]) == "optim" && String(con[:optmethod]) in _OPTIM_TRANSLATED && !_optim_null_ctrl(optcontrol)
+            fobj(u) = negll(fixa(mapf.(u, amin, amax)))
+            u0 = mapinv.(a0, amin, amax)
+            ux, fx, fail = _optim_run(fobj, u0, String(con[:optmethod]), optcontrol)
+            fail == 0 || throw(ErrorException("Optimizer (optim) did not achieve convergence (convergence = $fail)."))
+            res_opt = (par=ux, value=fx)
+        end
+        # R: optim() stops for control 'trace' or 'maxit' set to NULL (here `nothing`), and rma() gives its own message
+        if _alpha_at === nothing && !isempty(free) && res_nl === nothing && String(con[:optimizer]) in _OPTIM_FAMILY &&
+           _optim_null_ctrl(optcontrol)
+            throw(ErrorException("Error during the optimization. Use verbose=TRUE and see\n       help(rma) for more details on the optimization routines."))
+        end
         # `_alpha_at` (internal, for validation): skip the optimiser and evaluate everything at given alpha values
         a_hat = if _alpha_at !== nothing
             mZ === nothing ? float.(_alpha_at) : mZ \ float.(_alpha_at)
         elseif isempty(free)
             copy(afix)
-        else
+        elseif res_nl !== nothing
+            fixa(mapf.(res_nl.par, amin, amax))
+        elseif res_opt !== nothing
+            fixa(mapf.(res_opt.par, amin, amax))
+        elseif unbounded
             expand(_minimize_bfgs(af -> negll(expand(af)), af -> grad(expand(af))[free], a0[free]))
+        else
+            lbf = amin[free]; ubf = amax[free]
+            tomap(u) = mapf.(u, lbf, ubf)
+            u0 = mapinv.(a0[free], lbf, ubf)
+            u_hat = _minimize_bfgs(u -> negll(expand(tomap(u))), u -> grad(expand(tomap(u)))[free] .* dmap.(u, lbf, ubf), u0)
+            expand(tomap(u_hat))
         end
         # Hessian (numDeriv, r = 8) of -ll at the rescaled estimates (free parameters only)
         vcov_a = fill(NaN, q, q)
@@ -1130,6 +1749,8 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
                 vcov_a[free, free] = Matrix(iH)
             end
         end
+        ls_extra = nothing
+        end
         alpha_hat = copy(a_hat)
         va = vcov_a
         if mZ !== nothing
@@ -1143,8 +1764,12 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
                 va = mZ * va * mZ'
             end
         end
+        # R: warn when an estimate sits at one of its bounds
+        if any(alpha_hat .<= amin .+ 10 * eps(Float64)^0.25) || any(alpha_hat .>= amax .- 10 * eps(Float64)^0.25)
+            @warn "One or more 'alpha' estimates are (almost) equal to their lower or upper bound.\nTreat results with caution (or consider adjusting 'alpha.min' and/or 'alpha.max')."
+        end
         Hmat = H
-        q_est = length(free)
+        q_est = length(free) + (randhet && ls_extra !== nothing && isnan(ls_extra.omega2_arg) ? 1 : 0)
         alpha_fix_v = .!isnan.(afix)
         att_idx = _set_btt(att, q, Z_incl, znames)
         m_alpha = length(att_idx)
@@ -1166,7 +1791,7 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
         end
         ci_lb_alpha = alpha_hat .- crit_alpha .* se_alpha
         ci_ub_alpha = alpha_hat .+ crit_alpha .* se_alpha
-        tau2 = exp.(Zfull * alpha_hat)
+        tau2 = link == "log" ? exp.(Zfull * alpha_hat) : Zfull * alpha_hat
         znames_u = znames
     end
     _isFE(method) && (tau2 = 0.0)
@@ -1181,20 +1806,29 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
     if weighted
         if wts === nothing || test in ("knha", "adhoc")
             any(isinf, wi) && throw(ArgumentError("Division by zero when computing the inverse variance weights."))
+            if ls_extra !== nothing && optbeta
+                # R: beta and vb are not recomputed when optbeta=TRUE (estimated together with alpha)
+                beta = ls_extra.beta
+                vb = ls_extra.vb
+            else
             stXWX = _invcalc(X, wi)
-            beta = stXWX * (X' * (W * Y))
+            # wi .* Y, not W * Y: the zeros off the diagonal of W times an infinite outcome would give NaN, where R's
+            # crossprod(X, W) %*% Y gives +-Inf
+            beta = _wls_beta(stXWX, X, wi, Y)
             vb = stXWX
+            end
             RSS_f = sum(wi .* (yi .- X * beta) .^ 2)
             RSS_knha = RSS_f
         end
         if wts !== nothing
             A = Matrix(Diagonal(wts))
             stXAX = _invcalc(X, wts)
-            beta = stXAX * (X' * (A * Y))
+            beta = _wls_beta(stXAX, X, wts, Y)
             vb = stXAX * X' * A * Mmat * A * X * stXAX
             RSS_f = sum(wi .* (yi .- X * beta) .^ 2)
         end
         if test in ("knha", "adhoc")
+            isnan(RSS_knha) && throw(ErrorException("missing value where TRUE/FALSE needed"))   # R: if (NA <= eps)
             s2w = RSS_knha <= eps(Float64) ? 0.0 : RSS_knha / (k - p)
         end
     else
@@ -1205,8 +1839,9 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
         if test in ("knha", "adhoc")
             any(isinf, wi) && throw(ArgumentError("Division by zero when computing the inverse variance weights."))
             stXWX = _invcalc(X, wi)
-            beta_knha = stXWX * (X' * (W * Y))
+            beta_knha = stXWX * (X' * (wi .* Y))
             RSS_knha = sum(wi .* (yi .- X * beta_knha) .^ 2)
+            isnan(RSS_knha) && throw(ErrorException("missing value where TRUE/FALSE needed"))   # R: if (NA <= eps)
             s2w = RSS_knha <= eps(Float64) ? 0.0 : RSS_knha / (k - p)
         end
     end
@@ -1215,7 +1850,7 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
     beta = vec(beta)
 
     ddf = test in ("knha", "adhoc", "t") ? (dfs === nothing ? k - p : Int(dfs)) : missing
-    QM = _wald_form(beta[btt], vb[btt, btt])
+    QM = any(isnan, vb[btt, btt]) ? NaN : _wald_form(beta[btt], vb[btt, btt])
     se = sqrt.(diag(vb))
     zval = beta ./ se
     if test in ("knha", "adhoc", "t")
@@ -1244,7 +1879,7 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
             QE = max(0.0, Ymc' * Pq * Ymc)
             QEp = _pchisq_upper(QE, k - p)
             i2def in ("1", "2") || throw(ErrorException("object 'vt' not found"))
-            vt = i2def == "1" ? (k - p) / _tr(Pq) : 1 / mean(wf)
+            vt = i2def == "1" ? (k - p) / _tr(Pq) : 1 / _r_mean(Float64.(vec(wf)))
             if _isFE(method)
                 I2 = max(0.0, 100 * (QE - (k - p)) / QE)
                 H2 = QE / (k - p)
@@ -1261,13 +1896,17 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
 
     # ----- fit statistics
     parms = if isls
-        p + q_est
+        (ls_extra !== nothing && optbeta ? count(isnan, ls_extra.beta_arg) : p) + q_est
     else
         p + (_isFE(method) || tau2_fix ? 0 : 1)
     end
     ll_ML = -k / 2 * log(2π) - sum(log.(vi .+ tauk)) / 2 - RSS_f / 2
     ll_REML = -(k - p) / 2 * log(2π) + (con[:REMLf] ? logdet(Symmetric(X' * X)) / 2 : 0.0) -
               sum(log.(vi .+ tauk)) / 2 - logdet(Symmetric(X' * W * X)) / 2 - RSS_f / 2
+    if randhet && ls_extra !== nothing      # R: ll.ML <- -opt.res$value; ll.REML <- NA
+        ll_ML = -ls_extra.value
+        ll_REML = NaN
+    end
     dev_ML = k > p ? (allvipos ? -2 * (ll_ML - sum(logpdf.(Normal.(yi, sqrt.(vi)), yi))) : -2 * ll_ML) : 0.0
     AIC_ML = -2 * ll_ML + 2 * parms
     BIC_ML = -2 * ll_ML + parms * log(k)
@@ -1286,19 +1925,22 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
             if var(yi) == 0
                 R2 = 0.0
             else
+                # R: summary(lm(yi ~ X, weights=...)); lm stops for an infinite outcome (a NaN one is a missing study)
+                any(!isfinite, yi) && throw(ErrorException("error in evaluating the argument 'object' in selecting a method for function 'summary': NA/NaN/Inf in 'y'"))
                 wl = weighted ? (wts === nothing ? 1 ./ vi : wts) : ones(k)
                 R2 = max(0.0, 100 * _adj_r2(yi, X, wl))
             end
         else
             r2def in ("1", "1v", "3", "3v", "5", "6", "7", "8", "2", "2v", "4", "4w") || throw(ErrorException("object 'R2' not found"))
             Xb = X * beta
-            vXb = var(Xb)
-            vbar = 1 / mean(1 ./ vi)
+            vXb = _r_var(Float64.(vec(Xb)))
+            vbar = 1 / _r_mean(Float64.(vec(1 ./ vi)))
             R2raw = NaN
             if r2def in ("1", "1v", "3", "3v", "5", "6", "7", "8")
                 res0 = try
                     with_logger(NullLogger()) do
-                        rma_uni(yi, vi; weights=wts, method=method, weighted=weighted, test=test, control=con, skipr2=true)
+                        rma_uni(yi, vi; weights=wts, method=method, weighted=weighted, test=test, control=con, skipr2=true,
+                                verbose=vlev > 0)
                     end
                 catch
                     nothing
@@ -1347,9 +1989,16 @@ function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=noth
                  tau2 isa Number ? float(tau2) : (let t = fill(NaN, k_f); t[not_na] = tau2; t end),
                  Mmat, collect(Bool, not_na), ids, slabv, measure, method, model, weighted, test, ddf, s2w, btt, m,
                  alpha_level, con, user_control, fit_stats, xnames, slab === nothing)
+    vlev > 1 && _verbose_msg("Preparing the output ...")
+    vlev > 0 && print(stdout, "\n")            # R: if (verbose) cat("\n")
     if isls
         return RmaLs(uni, alpha_hat, va, se_alpha, zval_alpha, pval_alpha, ci_lb_alpha, ci_ub_alpha, _na(QS), QSdf, _na(QSp),
-                     q, att_idx, m_alpha, ddf_alpha, Zfull, Zfull_f, Z_incl, link, znames_u, Hmat, alpha_fix_v)
+                     q, att_idx, m_alpha, ddf_alpha, Zfull, Zfull_f, Z_incl, link, znames_u, Hmat, alpha_fix_v,
+                     ls_extra === nothing ? false : optbeta, ls_extra === nothing ? false : randhet,
+                     ls_extra === nothing ? NaN : ls_extra.omega2, ls_extra === nothing ? NaN : ls_extra.se_omega2,
+                     ls_extra === nothing ? NaN : ls_extra.ci_lb_omega2, ls_extra === nothing ? NaN : ls_extra.ci_ub_omega2,
+                     ls_extra === nothing ? Bool[] : .!isnan.(ls_extra.beta_arg),
+                     ls_extra === nothing ? Matrix{Float64}(undef, 0, 0) : ls_extra.vcovmat)
     end
     return uni
 end
@@ -1361,7 +2010,7 @@ const rma = rma_uni
 
 # .QE.func(): RSS of the (centred) outcomes under tau^2 = tau2val
 function _QE_func(tau2val, Y, vi, X, k)
-    any(tau2val .+ vi .< 0) && throw(ArgumentError("Some marginal variances are negative."))
+    _negmarg(tau2val, vi) && throw(ArgumentError("Some marginal variances are negative."))
     w = 1 ./ (vi .+ tau2val)
     W = Matrix(Diagonal(w))
     stXWX = _invcalc(X, w)

@@ -1,7 +1,7 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
 # Likelihood engine for rma_glmm(). It replaces the R calls glm() and lme4::glmer() used by rma.glmm() in
-# metafor 5.3-4 (pinned commit 0031b3e). See PROVENANCE-S6.md (slice S6) and PROVENANCE-W6-julia.md (wave W6).
+# metafor 5.3-4 (pinned commit 0031b3e). See PROVENANCE-S6.md (slice S6) and PROVENANCE-glmm-datasets-util.md .
 #
 # Every study i is a cluster of `m` cells (m = 2: group 1 and group 2 of the unconditional two-group models;
 # m = 1: conditional and one-group models). Conditional on the random effects u_i ~ N(0, I_d) (scaled as in
@@ -71,22 +71,32 @@ _gl_deviance(x, n, eta) = sum(_gl_dev_cell(:binom, x[i], n[i], eta[i]) for i in 
 const _GL_THRESH = 30.0
 const _GL_INVEPS = 1 / eps(Float64)
 
-function _gl_family(fam::Symbol)
+function _gl_family(fam::Symbol, link::Symbol=(fam === :binom ? :logit : :log))
     if fam === :binom
-        linkfun = mu -> log(mu / (1 - mu))
-        linkinv = function (eta)
-            t = eta < -_GL_THRESH ? eps(Float64) : (eta > _GL_THRESH ? _GL_INVEPS : exp(eta))
-            return t / (1 + t)
-        end
-        mueta = function (eta)
-            (eta > _GL_THRESH || eta < -_GL_THRESH) && return eps(Float64)
-            o = 1 + exp(eta)
-            return exp(eta) / (o * o)
+        if link === :logit
+            linkfun = mu -> log(mu / (1 - mu))
+            linkinv = function (eta)
+                t = eta < -_GL_THRESH ? eps(Float64) : (eta > _GL_THRESH ? _GL_INVEPS : exp(eta))
+                return t / (1 + t)
+            end
+            mueta = function (eta)
+                (eta > _GL_THRESH || eta < -_GL_THRESH) && return eps(Float64)
+                o = 1 + exp(eta)
+                return exp(eta) / (o * o)
+            end
+        elseif link === :log                      # R: make.link("log")
+            linkfun = mu -> log(mu)
+            linkinv = eta -> max(exp(eta), eps(Float64))
+            mueta = eta -> max(exp(eta), eps(Float64))
+        else                                      # R: make.link("identity")
+            linkfun = mu -> mu
+            linkinv = eta -> eta
+            mueta = eta -> 1.0
         end
         variance = mu -> mu * (1 - mu)
         validmu = mu -> isfinite(mu) && mu > 0 && mu < 1
-        devres = function (y, mu, wt)
-            ylogy(a, b) = a != 0 ? a * log(a / b) : 0.0
+        devres = function (y, mu, wt)             # R: binomial_dev_resids (NaN for a mean outside [0, 1])
+            ylogy(a, b) = a != 0 ? (a / b < 0 ? NaN : a * log(a / b)) : 0.0
             return 2 * wt * (ylogy(y, mu) + ylogy(1 - y, 1 - mu))
         end
         return (; linkfun, linkinv, mueta, variance, validmu, devres)
@@ -100,19 +110,150 @@ function _gl_family(fam::Symbol)
     return (; linkfun, linkinv, mueta, variance, validmu, devres)
 end
 
-"""
-    _gl_glm(fam, X, x, n, off=nothing; epsilon=1e-8, maxit=25) -> NamedTuple
+# ---------------------------------------------------------------- R's least-squares step of glm.fit()
 
-R's `glm(cbind(x, n - x) ~ 0 + X, family = binomial)` (`fam = :binom`) or `glm(x ~ 0 + X + offset(off), family = poisson)`
-(`fam = :pois`; `n` ignored), reproduced iteration by iteration (glm.fit: starting values `mustart`, IRLS, stopping
-rule `|dev - devold| / (|dev| + 0.1) < epsilon`, step halving, link clamping). Aliased columns (LINPACK dqrdc2 rule)
-are dropped and reported as NaN. Returns `(coef, vcov, ll, dev, kept, converged, iter, mu)`; `vcov` is q x q with NaN
-rows/columns for aliased terms, from the weights of the last IRLS step (as `vcov.glm`).
+# glm.fit() solves each IRLS step with .Call(C_Cdqrls, x * w, z * w, min(1e-7, epsilon / 1000)): LINPACK dqrdc2
+# (Householder QR with R's limited column pivoting) and dqrsl, on top of the BLAS routines dnrm2, ddot and daxpy, and
+# then forms eta <- x %*% start (dgemv). Translated here with the arithmetic of R's reference BLAS (R 4.6.0,
+# libRblas.0.dylib: dnrm2 is LAPACK 3.10's dnrm2.f90 with Blue's scaling; products are accumulated with fused
+# multiply-add, as gfortran compiles them on arm64). With this, the fitted probabilities of a saturated identity- or
+# log-link binomial model, which equal 0 or 1 exactly in exact arithmetic, carry the same rounding (sign and size) as
+# R with its reference BLAS, and so R's validity check (0 < mu < 1) gives the same verdict; checked bit for bit on
+# dat.egger2001, dat.laopaiboon2015 and dat.li2007 (JLFIX13.md). R with Apple's vecLib BLAS rounds differently.
+function _ref_dnrm2(x::AbstractVector{Float64})
+    tsml = 2.0^-511; tbig = 2.0^486; ssml = 2.0^537; sbig = 2.0^-538
+    notbig = true; asml = 0.0; amed = 0.0; abig = 0.0
+    @inbounds for v in x
+        ax = abs(v)
+        if ax > tbig
+            abig = fma(ax * sbig, ax * sbig, abig); notbig = false
+        elseif ax < tsml
+            notbig && (asml = fma(ax * ssml, ax * ssml, asml))
+        else
+            amed = fma(ax, ax, amed)
+        end
+    end
+    if abig > 0
+        (amed > 0 || isnan(amed)) && (abig = fma(amed * sbig, sbig, abig))
+        return (1 / sbig) * sqrt(abig)
+    elseif asml > 0
+        if amed > 0 || isnan(amed)
+            amed = sqrt(amed); asml = sqrt(asml) / ssml
+            ymin, ymax = asml > amed ? (amed, asml) : (asml, amed)
+            return sqrt(ymax^2 * (1 + (ymin / ymax)^2))
+        end
+        return (1 / ssml) * sqrt(asml)
+    end
+    return sqrt(amed)
+end
+function _ref_ddot(a::AbstractVector{Float64}, b::AbstractVector{Float64})
+    s = 0.0
+    @inbounds for i in eachindex(a, b)
+        s = fma(a[i], b[i], s)
+    end
+    return s
+end
+
+# Cdqrls(x, y, tol): coefficients (0 for the columns dqrdc2 pivots out) and the rank
+function _gl_dqrls(A::AbstractMatrix, y::AbstractVector; tol::Float64=1e-11)
+    x = Matrix{Float64}(A); n, p = size(x)
+    qraux = zeros(p); work1 = zeros(p); work2 = zeros(p); jpvt = collect(1:p)
+    for j in 1:p
+        qraux[j] = _ref_dnrm2(view(x, :, j)); work1[j] = qraux[j]; work2[j] = qraux[j] == 0 ? 1.0 : qraux[j]
+    end
+    k = p + 1
+    for l in 1:min(n, p)
+        while !(l >= k || qraux[l] >= work2[l] * tol)
+            for i in 1:n
+                t = x[i, l]
+                for j in (l + 1):p
+                    x[i, j - 1] = x[i, j]
+                end
+                x[i, p] = t
+            end
+            i = jpvt[l]; t = qraux[l]; tt = work1[l]; ttt = work2[l]
+            for j in (l + 1):p
+                jpvt[j - 1] = jpvt[j]; qraux[j - 1] = qraux[j]; work1[j - 1] = work1[j]; work2[j - 1] = work2[j]
+            end
+            jpvt[p] = i; qraux[p] = t; work1[p] = tt; work2[p] = ttt
+            k -= 1
+        end
+        l == n && break
+        nrmxl = _ref_dnrm2(view(x, l:n, l))
+        nrmxl == 0 && continue
+        x[l, l] != 0 && (nrmxl = copysign(nrmxl, x[l, l]))
+        sc = 1.0 / nrmxl
+        for i in l:n
+            x[i, l] *= sc
+        end
+        x[l, l] = 1.0 + x[l, l]
+        for j in (l + 1):p
+            t = -_ref_ddot(view(x, l:n, l), view(x, l:n, j)) / x[l, l]
+            for i in l:n
+                x[i, j] = fma(t, x[i, l], x[i, j])
+            end
+            if qraux[j] != 0
+                tt = max(1.0 - (abs(x[l, j]) / qraux[j])^2, 0.0)
+                if abs(tt) < 1e-6
+                    qraux[j] = _ref_dnrm2(view(x, (l + 1):n, j)); work1[j] = qraux[j]
+                else
+                    qraux[j] *= sqrt(tt)
+                end
+            end
+        end
+        qraux[l] = x[l, l]; x[l, l] = -nrmxl
+    end
+    k = min(k - 1, n)
+    qty = Vector{Float64}(y)
+    for j in 1:min(k, n - 1)
+        qraux[j] == 0 && continue
+        temp = x[j, j]; x[j, j] = qraux[j]
+        t = -_ref_ddot(view(x, j:n, j), view(qty, j:n)) / x[j, j]
+        for i in j:n
+            qty[i] = fma(t, x[i, j], qty[i])
+        end
+        x[j, j] = temp
+    end
+    b = qty[1:k]
+    for j in k:-1:1
+        b[j] /= x[j, j]
+        t = -b[j]
+        for i in 1:(j - 1)
+            b[i] = fma(t, x[i, j], b[i])
+        end
+    end
+    coef = zeros(p); coef[jpvt[1:k]] = b
+    return coef, k
+end
+
+# x %*% b with the reference dgemv (column by column, fused multiply-add)
+function _ref_dgemv(X::AbstractMatrix, b::AbstractVector)
+    y = zeros(size(X, 1))
+    for j in axes(X, 2)
+        t = b[j]
+        @inbounds for i in axes(X, 1)
+            y[i] = fma(t, X[i, j], y[i])
+        end
+    end
+    return y
+end
+
 """
-function _gl_glm(fam::Symbol, X::AbstractMatrix, x::AbstractVector, n::AbstractVector, off=nothing; epsilon=1e-8, maxit=25)
+    _gl_glm(fam, X, x, n, off=nothing; epsilon=1e-8, maxit=25, link) -> NamedTuple
+
+R's `glm(cbind(x, n - x) ~ 0 + X, family = binomial(link))` (`fam = :binom`; `link` is `:logit` (default), `:log` or
+`:identity`) or `glm(x ~ 0 + X + offset(off), family = poisson)` (`fam = :pois`; `n` ignored), reproduced iteration by
+iteration (glm.fit: starting values `mustart`, IRLS, stopping rule `|dev - devold| / (|dev| + 0.1) < epsilon`, step
+halving, link clamping). Aliased columns (LINPACK dqrdc2 rule) are dropped and reported as NaN. Returns
+`(coef, vcov, ll, dev, kept, converged, iter, mu, warnings)`; `vcov` is q x q with NaN rows/columns for aliased terms,
+from the weights of the last IRLS step (as `vcov.glm`); `warnings` holds the messages glm.fit() would give.
+"""
+function _gl_glm(fam::Symbol, X::AbstractMatrix, x::AbstractVector, n::AbstractVector, off=nothing; epsilon=1e-8, maxit=25,
+                 link::Symbol=(fam === :binom ? :logit : :log))
     N, q = size(X)
     off === nothing && (off = zeros(N))
-    F = _gl_family(fam)
+    F = _gl_family(fam, link)
+    gwarn = String[]
     if fam === :binom
         wts = Float64.(n); y = [wts[i] > 0 ? x[i] / wts[i] : 0.0 for i in 1:N]
         mustart = (wts .* y .+ 0.5) ./ (wts .+ 1)
@@ -126,7 +267,9 @@ function _gl_glm(fam::Symbol, X::AbstractMatrix, x::AbstractVector, n::AbstractV
     Xk = Matrix{Float64}(X[:, kept])
     eta = F.linkfun.(mustart)
     mu = F.linkinv.(eta)
+    all(F.validmu, mu) || throw(ErrorException("cannot find valid starting values: please specify some"))
     devfun(mu) = sum(F.devres(y[i], mu[i], wts[i]) for i in 1:N)
+    boundary = false
     devold = devfun(mu)
     start = zeros(length(kept)); coefold = nothing
     wlast = zeros(N)
@@ -134,32 +277,42 @@ function _gl_glm(fam::Symbol, X::AbstractMatrix, x::AbstractVector, n::AbstractV
     for it in 1:maxit
         iter = it
         me = F.mueta.(eta); varmu = F.variance.(mu)
+        any(isnan, varmu[wts .> 0]) && throw(ErrorException("NAs in V(mu)"))
+        any(==(0), varmu[wts .> 0]) && throw(ErrorException("0s in V(mu)"))
         good = (wts .> 0) .& (me .!= 0)
         z = (eta .- off)[good] .+ (y .- mu)[good] ./ me[good]
         w = sqrt.(wts[good] .* me[good] .^ 2 ./ varmu[good])
-        start = (Xk[good, :] .* w) \ (z .* w)
+        # identity / log link binomial: R's own least-squares step (see _gl_dqrls), as the validity check 0 < mu < 1
+        # of a saturated fit turns on the rounding of fitted values that are 0 or 1 in exact arithmetic
+        rls = fam === :binom && link in (:identity, :log)
+        start = rls ? _gl_dqrls(Xk[good, :] .* w, z .* w; tol=min(1e-7, epsilon / 1000))[1] : (Xk[good, :] .* w) \ (z .* w)
         wl = zeros(N); wl[good] = w .^ 2; wlast = wl
-        eta = Xk * start .+ off
+        eta = rls ? _ref_dgemv(Xk, start) .+ off : Xk * start .+ off
         mu = F.linkinv.(eta)
         dev = devfun(mu)
+        boundary = false
         if !isfinite(dev)
             coefold === nothing && throw(ErrorException("no valid set of coefficients has been found: please supply starting values"))
+            push!(gwarn, "step size truncated due to divergence")
+            boundary = true
             ii = 1
             while !isfinite(dev)
-                ii > 25 && throw(ErrorException("inner loop 1; cannot correct step size"))
+                ii > maxit && throw(ErrorException("inner loop 1; cannot correct step size"))
                 ii += 1
                 start = (start .+ coefold) ./ 2
-                eta = Xk * start .+ off; mu = F.linkinv.(eta); dev = devfun(mu)
+                eta = (rls ? _ref_dgemv(Xk, start) : Xk * start) .+ off; mu = F.linkinv.(eta); dev = devfun(mu)
             end
         end
         if !all(F.validmu.(mu))
             coefold === nothing && throw(ErrorException("no valid set of coefficients has been found: please supply starting values"))
+            push!(gwarn, "step size truncated: out of bounds")
+            boundary = true
             ii = 1
             while !all(F.validmu.(mu))
-                ii > 25 && throw(ErrorException("inner loop 2; cannot correct step size"))
+                ii > maxit && throw(ErrorException("inner loop 2; cannot correct step size"))
                 ii += 1
                 start = (start .+ coefold) ./ 2
-                eta = Xk * start .+ off; mu = F.linkinv.(eta); dev = devfun(mu)
+                eta = (rls ? _ref_dgemv(Xk, start) : Xk * start) .+ off; mu = F.linkinv.(eta); dev = devfun(mu)
             end
         end
         if abs(dev - devold) / (abs(dev) + 0.1) < epsilon
@@ -171,6 +324,14 @@ function _gl_glm(fam::Symbol, X::AbstractMatrix, x::AbstractVector, n::AbstractV
         coefold = copy(start)
     end
     dev = devold
+    conv || push!(gwarn, "glm.fit: algorithm did not converge")
+    boundary && push!(gwarn, "glm.fit: algorithm stopped at boundary value")
+    if fam === :binom
+        e10 = 10 * eps(Float64)
+        any(v -> v > 1 - e10 || v < e10, mu) && push!(gwarn, "glm.fit: fitted probabilities numerically 0 or 1 occurred")
+    else
+        any(v -> v < 10 * eps(Float64), mu) && push!(gwarn, "glm.fit: fitted rates numerically 0 occurred")
+    end
     A = Xk' * (wlast .* Xk)
     Vk = inv(Symmetric(A))
     coef = fill(NaN, q); coef[kept] = start
@@ -186,7 +347,7 @@ function _gl_glm(fam::Symbol, X::AbstractMatrix, x::AbstractVector, n::AbstractV
             ll += x[i] * log(mu[i]) - mu[i] - loggamma(x[i] + 1)
         end
     end
-    return (coef=coef, vcov=V, ll=ll, dev=dev, kept=kept, converged=conv, iter=iter, mu=mu)
+    return (coef=coef, vcov=V, ll=ll, dev=dev, kept=kept, converged=conv, iter=iter, mu=mu, warnings=gwarn)
 end
 
 # pilot name: logit-binomial glm, standard glm.fit settings

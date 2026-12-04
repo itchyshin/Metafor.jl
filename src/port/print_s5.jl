@@ -1,10 +1,10 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
 # Slice S5: text output ("print"/"summary") that reproduces R's console output character for character.
-# Ported from metafor R/print.rma.uni.r, print.summary.rma.r, print.escalc.r, print.list.rma.r,
+# Translated from metafor R/print.rma.uni.r, print.summary.rma.r, print.escalc.r, print.list.rma.r,
 # print.confint.rma.r, print.anova.rma.r, formatters.r (fmtx, fmtp, fmtt), misc.func.hidden.r
 # (.print.vector, .print.table, .format.btt, .space) (5.3-4), Copyright (C) Wolfgang Viechtbauer.
-# See PROVENANCE-S5.md for what is ported and the deviations.
+# See PROVENANCE-S5.md for what is translated and the deviations.
 #
 # R's console width is fixed at 80 columns (R's default `width` option); styling (crayon) is not applied.
 # `show(io, MIME"text/plain"(), x)` writes what R's print(x) writes to the console (including the blank
@@ -88,27 +88,47 @@ const _SIGNIF_LEGEND = "0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1
 
 _rline(io, s) = (print(io, s, " \n"))     # R: .print.table() does cat(line, "\n")
 
-# R: format() of a numeric column of a data frame (7 significant digits, common number of decimals, fixed notation)
+# R: format() of a numeric column of a data frame (7 significant digits, one common notation). As R's formatReal(), the
+# column is written in fixed notation unless the scientific form (a common number of mantissa digits, e.g. 5.821007e-08)
+# is strictly narrower.
 function _rformat_num(v)
     out = fill("NA", length(v))
     fin = [i for i in eachindex(v) if !_isna(v[i]) && isfinite(v[i])]
-    dec = 0
-    for i in fin
-        x = float(v[i])
-        x == 0 && continue
-        e = floor(Int, log10(abs(x)))
-        best = 0
-        for s in 1:7
-            r = round(x; sigdigits=s)
-            if round(x; sigdigits=7) == r
-                best = max(0, s - 1 - e)
-                break
+    if !isempty(fin)
+        neg = false; rgt = 0; mxsl = typemin(Int); mxl = typemin(Int); mxns = 1; mxe = typemin(Int); mne = typemax(Int)
+        for i in fin
+            x = float(v[i])
+            if x == 0
+                kp = 0; nsig = 1
+            else
+                m, e = split(Printf.format(Printf.Format("%.6e"), abs(x)), 'e')
+                kp = parse(Int, e)
+                nsig = max(1, length(rstrip(replace(m, "." => ""), '0')))
+            end
+            negi = x < 0
+            negi && (neg = true)
+            left = kp + 1
+            sleft = (negi ? 1 : 0) + (left <= 0 ? 1 : left)
+            rgt = max(rgt, nsig - kp - 1)
+            mxl = max(mxl, left); mxsl = max(mxsl, sleft); mxns = max(mxns, nsig)
+            mxe = max(mxe, kp); mne = min(mne, kp)
+        end
+        mxl < 0 && (mxsl = 1 + (neg ? 1 : 0))
+        rgt = max(rgt, 0)
+        wF = mxsl + rgt + (rgt != 0 ? 1 : 0)
+        ee = (mxe >= 100 || mne <= -100) ? 2 : 1
+        d = mxns - 1
+        wE = (neg ? 1 : 0) + (d > 0 ? 1 : 0) + d + 4 + ee
+        if wF <= wE
+            for i in fin
+                out[i] = _fixed(float(v[i]), rgt)
+            end
+        else
+            fmt = Printf.Format("%." * string(d) * "e")
+            for i in fin
+                out[i] = Printf.format(fmt, float(v[i]))
             end
         end
-        dec = max(dec, best)
-    end
-    for i in fin
-        out[i] = _fixed(float(v[i]), dec)
     end
     for i in eachindex(v)
         (!_isna(v[i]) && isinf(v[i])) && (out[i] = v[i] > 0 ? "Inf" : "-Inf")
@@ -126,8 +146,9 @@ end
 
 # R: print(<data frame or character matrix>, quote = FALSE, right = TRUE, print.gap = gap): right-justified columns,
 # left-justified row names, wrapped into blocks that fit in 80 columns (R's printMatrix logic).
-function _print_matrix(io::IO, rn::Vector{String}, cn::Vector{String}, cols::Vector{Vector{String}}; gap::Int=1, width::Int=_RWIDTH[])
+function _print_matrix(io::IO, rn::Vector{String}, cn::Vector{String}, cols::Vector{Vector{String}}; gap::Int=1, width::Int=_RWIDTH[], trail::Bool=true)
     nc = length(cn)
+    emit(io, l) = trail ? _rline(io, l) : println(io, l)   # R's print() of a data frame or matrix has no trailing blank
     rlabw = maximum(length, rn; init=0)
     w = [max(length(cn[j]), maximum(length, cols[j]; init=0)) for j in 1:nc]
     jmin = 1
@@ -138,9 +159,9 @@ function _print_matrix(io::IO, rn::Vector{String}, cn::Vector{String}, cols::Vec
             (jmax <= nc && wd + w[jmax] + gap < width) || break
         end
         js = jmin:jmax-1
-        _rline(io, repeat(" ", rlabw) * join(repeat(" ", gap) * lpad(cn[j], w[j]) for j in js))
+        emit(io, repeat(" ", rlabw) * join(repeat(" ", gap) * lpad(cn[j], w[j]) for j in js))
         for i in eachindex(rn)
-            _rline(io, rpad(rn[i], rlabw) * join(repeat(" ", gap) * lpad(cols[j][i], w[j]) for j in js))
+            emit(io, rpad(rn[i], rlabw) * join(repeat(" ", gap) * lpad(cols[j][i], w[j]) for j in js))
         end
         jmin = jmax
     end
@@ -254,7 +275,8 @@ function _print_rma(io::IO, x::RmaUni; digits=nothing, showfit::Bool=false)
     nothing
 end
 
-Base.show(io::IO, ::MIME"text/plain", x::RmaUni) = _print_rma(io, x)
+# digits: the fit's own, then setmfopt(digits = ...), then an IOContext's :digits (show_r.jl)
+Base.show(io::IO, ::MIME"text/plain", x::RmaUni) = _print_rma(io, x; digits=_show_digits(io, x))
 
 """
     SummaryRma
@@ -264,11 +286,13 @@ Result of `summary(x::RmaUni)` (R's `summary.rma`): the model with its fit stati
 """
 struct SummaryRma
     x::RmaUni
+    digits::Any    # R: summary(x, digits=); nothing: the digits of the fit
 end
-Base.summary(x::RmaUni) = SummaryRma(x)
+SummaryRma(x::RmaUni) = SummaryRma(x, nothing)
+Base.summary(x::RmaUni; digits=nothing) = SummaryRma(x, digits)
 Base.getproperty(s::SummaryRma, n::Symbol) = getproperty(getfield(s, :x), n)
 Base.propertynames(s::SummaryRma, private::Bool=false) = propertynames(getfield(s, :x), private)
-Base.show(io::IO, ::MIME"text/plain", s::SummaryRma) = _print_rma(io, getfield(s, :x); showfit=true)
+Base.show(io::IO, ::MIME"text/plain", s::SummaryRma) = _print_rma(io, getfield(s, :x); showfit=true, digits=_summary_digits(io, getfield(s, :x), getfield(s, :digits)))
 Base.show(io::IO, s::SummaryRma) = show(io, getfield(s, :x))
 
 # ---------------------------------------------------------------- escalc
@@ -376,8 +400,12 @@ end
 
 const _LIST_PUBLIC = (PredictRma=(:pred, :se, :ci_lb, :ci_ub, :pi_lb, :pi_ub, :slab),
                       Leave1outRma=(:estimate, :se, :zval, :pval, :ci_lb, :ci_ub, :Q, :Qp, :tau2, :I2, :H2, :slab))
+# R drops pi.lb / pi.ub (and cr.lb, cr.ub, pi.se, the level elements) from the predict() result of an rma.mv fit with
+# struct GEN or GDIAG; the struct keeps the vectors, the flag `nopi` in the side table hides them
+_pred_nopi(x::PredictRma) = get(get(_PRED_EXTRA, getfield(x, :pred), (;)), :nopi, false) === true
 function _nt(x::ListRma)
-    ks = [k for k in getproperty(_LIST_PUBLIC, nameof(typeof(x))) if getfield(x, k) !== nothing]
+    ks = [k for k in getproperty(_LIST_PUBLIC, nameof(typeof(x))) if getfield(x, k) !== nothing &&
+          !(x isa PredictRma && k in (:pi_lb, :pi_ub) && _pred_nopi(x))]
     NamedTuple{Tuple(ks)}(Tuple(getfield(x, k) for k in ks))
 end
 Base.keys(x::ListRma) = keys(_nt(x))
@@ -431,45 +459,31 @@ end
 
 # ---------------------------------------------------------------- confint, anova
 
-function Base.show(io::IO, ::MIME"text/plain", x::Confint; digits=nothing)
-    d = _rdigits(digits)
-    println(io)
-    if x.fixed !== nothing
-        rn = isempty(x.fixed_names) ? string.(1:size(x.fixed, 1)) : x.fixed_names
-        cols = [[_rfmtx(v, d.est) for v in x.fixed[:, 1]], [_rfmtx(v, d.ci) for v in x.fixed[:, 2]], [_rfmtx(v, d.ci) for v in x.fixed[:, 3]]]
-        _print_matrix(io, rn, ["estimate", "ci.lb", "ci.ub"], cols; gap=1)
-    end
-    if x.random !== nothing
-        x.fixed !== nothing && println(io)
-        r = x.random
-        cols = [[_rfmtx(v, d.var) for v in r[:, 1]], x.lb_sign .* [_rfmtx(v, d.var) for v in r[:, 2]],
-                x.ub_sign .* [_rfmtx(v, d.var) for v in r[:, 3]]]
-        _print_matrix(io, ["tau^2", "tau", "I^2(%)", "H^2"], ["estimate", "ci.lb", "ci.ub"], cols; gap=1)
-    end
-    println(io)
-end
+# R: print.confint.rma(x, digits = x$digits); the row names of the variance components are the fit's (tau^2, tau,
+# I^2(%), H^2 for rma.uni; sigma^2.1, sigma.1, ... for rma.mv), and the digits follow x$digits, setmfopt() and an
+# IOContext (show_r.jl)
+Base.show(io::IO, ::MIME"text/plain", x::Confint; digits=nothing) =
+    _print_confint2(io, x; digits=digits === nothing ? _show_digits(io, x.digits) : digits)
 
+# R: print.anova.rma(x, digits = x$digits) for every type of test (Wald.btt, Wald.att, Wald.Xb, Wald.Za and LRT); the
+# printing itself is `_print_anova2` (print_rma.jl)
 function Base.show(io::IO, ::MIME"text/plain", x::AnovaWald; digits=nothing)
-    d = _rdigits(digits)
-    x.type == "Wald.btt" || throw(NotImplementedInPort("Printing of anova results of type '$(x.type)' is not ported."))
-    println(io)
-    println(io, "Test of Moderators (coefficient", x.m == 1 ? " " : "s ", _format_btt(x.btt), "):")
-    println(io, x.QMdf[2] !== missing ? _rfmtt(x.QM, "F"; df1=x.QMdf[1], df2=x.QMdf[2], pval=x.QMp, digits=d) :
-                                         _rfmtt(x.QM, "QM"; df=x.QMdf[1], pval=x.QMp, digits=d))
-    println(io)
+    _print_anova2(io, x; digits=digits === nothing ? _show_digits(io, get(getfield(x, :extra), :digits, nothing)) : digits)
 end
 
-# ---------------------------------------------------------------- W2 additions (appended)
+# ---------------------------------------------------------------- additions (appended)
 
 # further R list elements of predict() / leave1out() results live in side tables keyed by the first result vector
 # (defined in uni_methods.jl), so the structs above stay unchanged.  `x.pi_se`, `x.cr_lb`, `x.tval`, ... read them.
 function Base.getproperty(x::PredictRma, s::Symbol)
+    s in (:pi_lb, :pi_ub) && _pred_nopi(x) && return nothing   # R: NULL
     hasfield(PredictRma, s) && return getfield(x, s)
     ex = get(_PRED_EXTRA, getfield(x, :pred), (;))
     haskey(ex, s) && return ex[s]
     throw(ErrorException("type PredictRma has no field $s"))
 end
-Base.propertynames(x::PredictRma, private::Bool=false) = (fieldnames(PredictRma)..., keys(get(_PRED_EXTRA, getfield(x, :pred), (;)))...)
+Base.propertynames(x::PredictRma, private::Bool=false) =
+    (filter(f -> !(_pred_nopi(x) && f in (:pi_lb, :pi_ub)), collect(fieldnames(PredictRma)))..., filter(!=(:nopi), collect(keys(get(_PRED_EXTRA, getfield(x, :pred), (;)))))...)
 function Base.getproperty(x::Leave1outRma, s::Symbol)
     hasfield(Leave1outRma, s) && return getfield(x, s)
     ex = get(_L1O_EXTRA, getfield(x, :estimate), (;))

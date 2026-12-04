@@ -1,0 +1,131 @@
+{
+  "name": "dat.axfors2021",
+  "title": "Mortality Outcomes with Hydroxychloroquine and Chloroquine in COVID-19 from an International Collaborative Meta-Analysis of Randomized Trials",
+  "description": "Results from 33 trials examining the effectiveness of hydroxychloroquine or chloroquine in patients with COVID-19.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.axfors2021.csv",
+  "nrow": 33,
+  "ncol": 13,
+  "columns": [
+    {
+      "name": "id",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "registry number",
+      "n_missing": 0
+    },
+    {
+      "name": "acronym",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "shortened registry number",
+      "n_missing": 0
+    },
+    {
+      "name": "patient_setting",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "patient setting",
+      "n_missing": 0
+    },
+    {
+      "name": "covid_status",
+      "r_class": "character",
+      "csv_type": "string",
+      "n_missing": 0,
+      "description_note": "this column is not listed in the \\format table of the Rd file"
+    },
+    {
+      "name": "blinding_exact",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study blinding",
+      "n_missing": 0
+    },
+    {
+      "name": "high_dose",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "high or low dose of medication",
+      "n_missing": 0
+    },
+    {
+      "name": "Published",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "publication status",
+      "n_missing": 0
+    },
+    {
+      "name": "hcq_cq",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "medication type (hcq = hydroxychloroquine or cq = chloroquine)",
+      "n_missing": 0
+    },
+    {
+      "name": "hcq_arm_total",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in the treatment group",
+      "n_missing": 0
+    },
+    {
+      "name": "hcq_arm_event",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of deaths in the treatment group",
+      "n_missing": 0
+    },
+    {
+      "name": "control_arm_total",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in the control group",
+      "n_missing": 0
+    },
+    {
+      "name": "control_arm_event",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of deaths in the control group",
+      "n_missing": 0
+    },
+    {
+      "name": "Control",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "control group type (Standard of Care or Placebo)",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "covid-19", "odds ratios"],
+  "details": "The dataset includes the results from 33 published and unpublished randomized clinical trials that examined the effectiveness of hydroxychloroquine or chloroquine in patients with COVID-19. The results given here are focused on the total mortality in the treatment versus control groups.",
+  "source": "Axfors, C., Schmitt, A., Janiaud, P., van ’t Hooft, J., Moher, D., Goodman, S., … Hemkens, L. G. (2021, March 9). Hydroxychloroquine and chloroquine for survival in COVID-19: An international collaborative meta-analysis of randomized trials. https://doi.org/10.17605/OSF.IO/QESV4",
+  "source_rd": "\\source{\n   Axfors, C., Schmitt, A., Janiaud, P., van ’t Hooft, J., Moher, D., Goodman, S., … Hemkens, L. G. (2021, March 9). Hydroxychloroquine and chloroquine for survival in COVID-19: An international collaborative meta-analysis of randomized trials. \\verb{https://doi.org/10.17605/OSF.IO/QESV4}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

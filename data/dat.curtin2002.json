@@ -1,0 +1,76 @@
+{
+  "name": "dat.curtin2002",
+  "title": "Studies on Potassium Supplementation to Reduce Diastolic Blood Pressure",
+  "description": "Results from 21 cross-over studies evaluating the effect of potassium supplementation to reduce diastolic blood pressure.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.curtin2002.csv",
+  "nrow": 21,
+  "ncol": 6,
+  "columns": [
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "first author",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "year of publication",
+      "n_missing": 0
+    },
+    {
+      "name": "N",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "total sample size",
+      "n_missing": 0
+    },
+    {
+      "name": "mean",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean difference in diastolic blood pressure",
+      "n_missing": 0
+    },
+    {
+      "name": "SE",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard error",
+      "n_missing": 0
+    },
+    {
+      "name": "corr",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "within-patient correlation",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["raw mean differences"],
+  "details": "Results from 21 cross-over studies evaluating the effect of potassium supplementation to reduce diastolic blood pressure (Curtin et al., 2002, Table II).\n\nThis data set is used as an example in Schwarzer et al. (2015), Chapter 2.",
+  "source": "Curtin, F., Altman, D. G., & Elbourne, D. (2002). Meta-analysis combining parallel and cross-over clinical trials. I: Continuous outcomes. Statistics in Medicine, 21(15), 2131–2144. https://doi.org/10.1002/sim.1205",
+  "source_rd": "\\source{\n   Curtin, F., Altman, D. G., & Elbourne, D. (2002). Meta-analysis combining parallel and cross-over clinical trials. I: Continuous outcomes. \\emph{Statistics in Medicine}, \\bold{21}(15), 2131--2144. \\verb{https://doi.org/10.1002/sim.1205}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

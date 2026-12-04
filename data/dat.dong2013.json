@@ -1,0 +1,60 @@
+{
+  "name": "dat.dong2013",
+  "title": "Studies on Safety of Inhaled Medications for Chronic Obstructive Pulmonary Disease",
+  "description": "Results from 41 trials examining the safety of inhaled medications in patients with chronic obstructive pulmonary disease.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.dong2013.csv",
+  "nrow": 99,
+  "ncol": 4,
+  "columns": [
+    {
+      "name": "id",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "study ID",
+      "n_missing": 0
+    },
+    {
+      "name": "treatment",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "treatment",
+      "n_missing": 0
+    },
+    {
+      "name": "death",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "mortality",
+      "n_missing": 0
+    },
+    {
+      "name": "randomized",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of individuals",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "odds ratios", "network meta-analysis", "Mantel-Haenszel method"],
+  "details": "This network meta-analysis compared the safety of inhaled medications in patients with chronic obstructive pulmonary disease (Dong et al., 2013).\n\nMortality was reported in 41 randomized trials, with a total of 52 462 patients. Mortality was low, with 2 408 deaths (4.6%) reported across all studies. There were nine studies that reported zero events in at least one of the treatment arms and three additional studies had zero events in all treatment arms.\n\nThis dataset was used in Efthimiou et al. (2019) to illustrate the Mantel-Haenszel method for network meta-analysis.",
+  "source": "Dong, Y.-H., Lin, H.-H., Shau, W.-Y., Wu, Y.-C., Chang, C.-H., & Lai, M.-S. (2013). Comparative safety of inhaled medications in patients with chronic obstructive pulmonary disease: Systematic review and mixed treatment comparison meta-analysis of randomised controlled trials. Thorax, 68(1), 48–56. https://doi.org/10.1136/thoraxjnl-2012-201926",
+  "source_rd": "\\source{\n   Dong, Y.-H., Lin, H.-H., Shau, W.-Y., Wu, Y.-C., Chang, C.-H., & Lai, M.-S. (2013). Comparative safety of inhaled medications in patients with chronic obstructive pulmonary disease: Systematic review and mixed treatment comparison meta-analysis of randomised controlled trials. \\emph{Thorax}, \\bold{68}(1), 48--56. \\verb{https://doi.org/10.1136/thoraxjnl-2012-201926}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

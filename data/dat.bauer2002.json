@@ -1,0 +1,111 @@
+{
+  "name": "dat.bauer2002",
+  "title": "Studies on OM-89 (Uro-Vaxom) in Urinary Tract Infections",
+  "description": "Estimated Wilcoxon-Mann-Whitney (WMW) effect sizes from five studies on OM-89 (Uro-Vaxom) in patients with recurrent urinary tract infections.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.bauer2002.csv",
+  "nrow": 5,
+  "ncol": 10,
+  "row_names": ["1", "2", "5", "3", "4"],
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study identifier",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 1
+    },
+    {
+      "name": "threshold",
+      "r_class": "ordered factor",
+      "csv_type": "string",
+      "rd_type": "numeric",
+      "description": "threshold (for bacteriuria / UTI definition)",
+      "n_missing": 0,
+      "levels": ["1e4", "1e5"],
+      "ordered": true
+    },
+    {
+      "name": "n.treat",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in treatment group",
+      "n_missing": 0
+    },
+    {
+      "name": "n.control",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in control group",
+      "n_missing": 0
+    },
+    {
+      "name": "n.total",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "total number of patients",
+      "n_missing": 0
+    },
+    {
+      "name": "wmwstat",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Wilcoxon-Mann-Whitney statistic",
+      "n_missing": 0
+    },
+    {
+      "name": "lower",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "lower CI bound for the WMW-statistic",
+      "n_missing": 0
+    },
+    {
+      "name": "upper",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "upper CI bound for the WMW-statistic",
+      "n_missing": 0
+    },
+    {
+      "name": "stderr",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard error for the WMW-statistic",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "common language effect sizes", "proportions"],
+  "details": "Bauer et al. (2002) analyzed data from five randomized, placebo-controlled studies investigating the use of OM-89 (Uro-Vaxom) in recurrent urinary tract infections (UTI). Treatment effects were quantified in terms of the Wilcoxon-Mann-Whitney statistic computed based on the numbers of recurrences experienced by included patients from each study.\n\nThe WMW-statistic gives an estimate of the probability that a randomly selected patient from the treatment group is superior to a randomly selected control patient, also denoted as the common language effect size (CLES). \"Superiority\" in this case relates to fewer UTI recurrences experienced. A WMW-statistic >0.5 then suggests a beneficial treatment effect.",
+  "source": "Bauer, H. W., Rahlfs, V. W., Lauener, P. A., & Bleßmann, G. S. S. (2002). Prevention of recurrent urinary tract infections with immuno-active E. coli fractions: A meta-analysis of five placebo-controlled double-blind studies. International Journal of Antimicrobial Agents, 19(6), 451–456. https://doi.org/10.1016/s0924-8579(02)00106-1",
+  "source_rd": "\\source{\n   Bauer, H. W., Rahlfs, V. W., Lauener, P. A., & \\enc{Bleßmann}{Blessmann}, G. S. S. (2002). Prevention of recurrent urinary tract infections with immuno-active E. coli fractions: A meta-analysis of five placebo-controlled double-blind studies. \\emph{International Journal of Antimicrobial Agents}, \\bold{19}(6), 451--456. \\verb{https://doi.org/10.1016/s0924-8579(02)00106-1}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

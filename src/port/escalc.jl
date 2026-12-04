@@ -1,13 +1,13 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
-# Ported from metafor R/escalc.r, R/cmicalc.r, R/replmiss.r and R/misc.func.hidden{,.escalc}.r (5.3-4),
+# SPDX-License-Identifier: GPL-2.0-only
+# Translated from metafor R/escalc.r, R/cmicalc.r, R/replmiss.r and R/misc.func.hidden{,.escalc}.r (5.3-4),
 # Copyright (C) Wolfgang Viechtbauer.
 #
 # NA handling: inputs may contain `missing`; internally NA is carried as NaN
 # (R's is.na() treats NA and NaN alike) and `Inf`/`NaN` results are recoded to
 # `missing` at the end, as escalc() does.
 #
-# W1 (escalc-core) extends the pilot to all 90 measure codes, all vtype codes and every
-# argument of R's escalc(); see PROVENANCE-W1-escalc.md.
+# The escalc core extends the pilot to all 90 measure codes, all vtype codes and every
+# argument of R's escalc(); see PROVENANCE-escalc.md.
 
 using Distributions: cquantile, TDist, FDist, Beta, Poisson, logpdf
 
@@ -22,8 +22,10 @@ struct EsFactor <: AbstractVector{Union{Missing,String}}
     levels::Vector{String}
     vals::Vector{Union{Missing,String}}
 end
+# R's sort() of character values in a UTF-8 locale (Reshape._collate_cmp): the order of factor levels
+_rcoll_lt(a, b) = Reshape._collate_lt(a, b)
 EsFactor(x::AbstractVector) =
-    EsFactor(sort!(unique!(String[String(v) for v in x if !ismissing(v)])),
+    EsFactor(sort!(unique!(String[String(v) for v in x if !ismissing(v)]); lt=_rcoll_lt),
             Union{Missing,String}[ismissing(v) ? missing : String(v) for v in x])
 Base.size(f::EsFactor) = size(f.vals)
 Base.getindex(f::EsFactor, i::Integer) = f.vals[i]
@@ -105,7 +107,7 @@ mutable struct Escalc
     yi::Vector{Union{Missing,Float64}}
     vi::Vector{Union{Missing,Float64}}
     data::Union{Nothing,NamedTuple}      # optional data columns carried along for printing (R: the `data` argument)
-    frame::Union{Nothing,EsFrame}        # full R data frame (W1)
+    frame::Union{Nothing,EsFrame}        # full R data frame
 end
 Escalc(measure, columns, yi, vi) = Escalc(measure, columns, yi, vi, nothing, nothing)
 Escalc(measure, columns, yi, vi, data) = Escalc(measure, columns, yi, vi, data, nothing)
@@ -126,6 +128,11 @@ _chk(cond, msg) = cond && _fail(msg)
 # R-style numerics that return NaN instead of throwing
 # (a NaN argument is returned as it is, so that R's NA payload survives: see `_ES_NA`)
 _log(x) = isnan(x) ? x : x < 0 ? NaN : log(x)
+# R: log() of a vector with negative values returns NaN there and warns "NaNs produced" once per call
+function _logw(v)
+    any(x -> !isnan(x) && x < 0, v) && @warn "NaNs produced"
+    return _log.(v)
+end
 _sqrt(x) = isnan(x) ? x : x < 0 ? NaN : sqrt(x)
 _asin(x) = isnan(x) ? x : (x < -1 || x > 1) ? NaN : asin(x)
 _qnorm(p) = isnan(p) ? p : (p < 0 || p > 1) ? NaN : quantile(Normal(), p)
@@ -175,13 +182,44 @@ function _cmicalc(mi, correct)
     end
 end
 
-# .Fcalc(): Gaussian hypergeometric 2F1(a, b; g; x) by direct power series (NA unless g > a + b)
-function _Fcalc(a, b, g, x)
+# .Fcalc(): Gaussian hypergeometric 2F1(a, b; g; x) (NA unless g > a + b). R calls gsl::hyperg_2F1(), whose value is too
+# large for x above about 0.995 when g - a - b is a whole number (it then exceeds the value at x = 1), and which returns
+# the value at x = 1 whenever 1 - x < 1000 * eps (2.2e-13). In escalc("UCOR"), x = 1 - ri^2, so that is abs(ri) < 4.71e-7;
+# R's yi is then too large by up to 3.0e-7 (relative) at ni = 5, and by less than 1e-10 for ni of 6 and more.
+#   x <= 0.9, or g > 30 (the series then needs a few hundred terms at most, for every x), or a <= 0 or b <= 0:
+#     the Gauss series in x.
+#   0.9 < x < 1 and g <= 30: the two connection formulas to w = 1 - x (Abramowitz and Stegun 15.3.6 for g - a - b not a
+#     whole number, 15.3.11 for a whole number), whose series converge like w^n.
+#   x = 1 and g <= 30: Gauss's closed form.
+# `w` is 1 - x; a caller that knows it more exactly than the rounded difference passes it (escalc() passes ri^2, which
+# matters for abs(ri) below about 1e-5: 1 - ri^2 keeps few digits of ri^2).
+# Agreement with a 256-bit evaluation, with an adaptive quadrature of Euler's integral and with mpmath (50 digits):
+# 1e-13 or better for a whole g - a - b and for one that is 1e-3 or more away from a whole number
+# (test/port/runtests_jlfix4.jl, runtests_jlfix6.jl, runtests_jlfix7.jl).
+# Limit: for 0.9 < x < 1, g <= 30 and g - a - b within 1e-3 of a whole number without being one (a sample size that is
+# not a whole number), 15.3.6 cancels, and the Gauss series is used with a cap of 2e7 terms. Measured there: 7.1e-12
+# for F(1/2, 1/2; (ni-2)/2; x) and 1.1e-11 for F(1, 1; ni/2; x), the second factor (ni = 8.0004); stated bound 2e-11.
+# The series is short of that only if 1 - x is below about 1e-6 and g - a - b is below 1.5; the error is then at most
+# 2e-8 (relative).
+function _Fcalc(a, b, g, x, w=1 - x)
     (isnan(g) || isnan(x) || !(g > a + b)) && return _ES_NA
-    x == 1 && return exp(loggamma(g) + loggamma(g - a - b) - loggamma(g - a) - loggamma(g - b))
+    if x > 0.9 && x <= 1 && a > 0 && b > 0 && g <= 30
+        m = g - a - b
+        f1 = _es_gamma(g) * _es_gamma(m) / (_es_gamma(g - a) * _es_gamma(g - b))    # value at x = 1 (g <= 30: no overflow)
+        w == 0 && return f1
+        isinteger(m) && return _Fcalc_near1_int(a, b, g, Int(m), w, f1)
+        abs(m - round(m)) >= 1e-3 && return _Fcalc_near1(a, b, g, m, w, f1)
+    end
+    return _Fcalc_series(a, b, g, x, 20_000_000)
+end
+
+import Distributions.SpecialFunctions: gamma as _es_gamma
+
+# Gauss series of 2F1(a, b; g; x)
+function _Fcalc_series(a, b, g, x, nmax)
     term = 1.0
     s = 1.0
-    for n in 0:20_000_000
+    for n in 0:nmax
         term *= (a + n) * (b + n) / ((g + n) * (n + 1)) * x
         s += term
         abs(term) <= 1e-18 * abs(s) && break
@@ -189,8 +227,40 @@ function _Fcalc(a, b, g, x)
     return s
 end
 
+# A&S 15.3.6, m = g - a - b > 0 not a whole number, w = 1 - x < 0.1, f1 = the value at x = 1:
+# F = f1 F(a, b; 1 - m; w) + w^m Gamma(g) Gamma(-m) / (Gamma(a) Gamma(b)) F(g - a, g - b; m + 1; w)
+function _Fcalc_near1(a, b, g, m, w, f1)
+    c2 = w^m * _es_gamma(g) * _es_gamma(-m) / (_es_gamma(a) * _es_gamma(b))
+    return f1 * _Fcalc_series(a, b, 1 - m, w, 10_000) + c2 * _Fcalc_series(g - a, g - b, m + 1, w, 10_000)
+end
 
-# ------------------------------------------------ W1 helpers (R internals used by escalc)
+# A&S 15.3.11, m = g - a - b a whole number >= 1, w = 1 - x < 0.1:
+# F = f1 sum_{k<m} (a)_k (b)_k (m-k-1)! / ((m-1)! k!) (-w)^k
+#     - (-w)^m Gamma(g) / (Gamma(a) Gamma(b)) sum_k (a+m)_k (b+m)_k / (k! (k+m)!) w^k
+#       (log(w) - psi(k+1) - psi(k+m+1) + psi(a+k+m) + psi(b+k+m))
+function _Fcalc_near1_int(a, b, g, m::Int, w, f1)
+    t = f1
+    s = f1
+    for k in 0:(m - 2)
+        t *= -(a + k) * (b + k) / ((k + 1) * (m - k - 1)) * w
+        s += t
+        abs(t) <= 1e-18 * abs(s) && break
+    end
+    u = (iseven(m) ? -1.0 : 1.0) * w^m * _es_gamma(g) / (_es_gamma(a) * _es_gamma(b) * _es_gamma(m + 1.0))
+    h = log(w) - digamma(1.0) - digamma(m + 1.0) + digamma(a + m) + digamma(b + m)
+    s2 = 0.0
+    for k in 0:10_000
+        d = u * h
+        s2 += d
+        (abs(d) <= 1e-18 * abs(s + s2) && abs(u) <= 1e-18 * abs(s + s2)) && break
+        h += -1 / (k + 1) - 1 / (k + m + 1) + 1 / (a + k + m) + 1 / (b + k + m)
+        u *= (a + m + k) * (b + m + k) / ((k + 1) * (k + m + 1)) * w
+    end
+    return s + s2
+end
+
+
+# ------------------------------------------------ helpers (R internals used by escalc)
 
 _esna(x) = ismissing(x) || (x isa AbstractFloat && isnan(x))
 
@@ -955,7 +1025,7 @@ function _es_cont2(c::_EsCtx, measure)
     end
 
     if measure == "ROM"
-        yi = correct ? _log.(m1i ./ m2i) .+ 1/2 .* (sd1i.^2 ./ (n1i .* m1i.^2) .- sd2i.^2 ./ (n2i .* m2i.^2)) : _log.(m1i ./ m2i)
+        yi = correct ? _logw(m1i ./ m2i) .+ 1/2 .* (sd1i.^2 ./ (n1i .* m1i.^2) .- sd2i.^2 ./ (n2i .* m2i.^2)) : _logw(m1i ./ m2i)
         mn1wcvi = _wmean(sd1i ./ m1i, n1i)
         mn2wcvi = _wmean(sd2i ./ m2i, n2i)
         c1 = sd1i ./ m1i; c2 = sd2i ./ m2i
@@ -1142,7 +1212,7 @@ function _es_cor(c::_EsCtx, measure)
     vt = _es_expvt(c, k)
     yi = fill(_ES_NA, k); vi = fill(_ES_NA, k)
     measure == "COR" && (yi = copy(ri))
-    measure == "UCOR" && (yi = ri .* _Fcalc.(1/2, 1/2, (ni .- 2) ./ 2, 1 .- ri.^2))
+    measure == "UCOR" && (yi = ri .* _Fcalc.(1/2, 1/2, (ni .- 2) ./ 2, 1 .- ri.^2, ri.^2))
     if measure in ("COR", "UCOR")
         mnwyi = _wmean(yi, ni)
         measure == "COR" && _es_vtok(vt, ("LS", "UB", "AV", "H0", "H0a", "H0b"), "For this outcome measure, 'vtype' must be either 'LS', 'UB', 'AV', or 'H0'.")
@@ -1150,7 +1220,7 @@ function _es_cor(c::_EsCtx, measure)
         for i in 1:k
             v = _es_vtget(vt, i)
             v == "LS" && (vi[i] = (1-yi[i]^2)^2 / (ni[i]-1))
-            v == "UB" && (vi[i] = yi[i]^2 - (1 - (ni[i]-3) / (ni[i]-2) * (1-ri[i]^2) * _Fcalc(1, 1, ni[i]/2, 1-ri[i]^2)))
+            v == "UB" && (vi[i] = yi[i]^2 - (1 - (ni[i]-3) / (ni[i]-2) * (1-ri[i]^2) * _Fcalc(1, 1, ni[i]/2, 1-ri[i]^2, ri[i]^2)))
             v == "AV" && (vi[i] = (1-mnwyi^2)^2 / (ni[i]-1))
             (v == "H0" || v == "H0a") && (vi[i] = (1-yi[i]^2) / (ni[i]-2))
             v == "H0b" && (vi[i] = 1 / ni[i])
@@ -1220,7 +1290,7 @@ end
 
 # ====================================================== R^2
 
-# density of the noncentral F distribution (port of R's nmath dnf / dnbeta)
+# density of the noncentral F distribution (translation of R's nmath dnf / dnbeta)
 function _es_dnbeta(x, a, b, ncp)
     (x < 0 || x > 1) && return 0.0
     ncp2 = 0.5 * ncp
@@ -1580,11 +1650,11 @@ function _es_change(c::_EsCtx, measure)
             v == "LS" && (vi[i] = 2*(1-ri[i])/ni[i] + yi[i]^2 / (2*ni[i]))
             v == "LS2" && (vi[i] = cmi[i]^2 * (2*(1-ri[i])/ni[i] + di[i]^2 / (2*ni[i])))
             if v == "UB"
-                rui = ri[i] * _Fcalc(1/2, 1/2, (ni[i]-2)/2, 1-ri[i]^2)
+                rui = ri[i] * _Fcalc(1/2, 1/2, (ni[i]-2)/2, 1-ri[i]^2, ri[i]^2)
                 vi[i] = 2*(1-rui)/ni[i] + (1 - (mi[i]-2)/(mi[i]*cmi[i]^2)) * yi[i]^2
             end
             if v == "H0"
-                rui = ri[i] * _Fcalc(1/2, 1/2, (ni[i]-2)/2, 1-ri[i]^2)
+                rui = ri[i] * _Fcalc(1/2, 1/2, (ni[i]-2)/2, 1-ri[i]^2, ri[i]^2)
                 vi[i] = mi[i] > 2 ? cmi[i]^2 * 2*(1-rui) / ni[i] * mi[i] / (mi[i] - 2) : _ES_NA
             end
         end
@@ -1732,6 +1802,12 @@ end
 function es_frame(d::AbstractDict)
     EsFrame(EsCol[EsCol(String(k), collect(v)) for (k, v) in d])
 end
+# a DataFrame or any other Tables.jl table
+function es_frame(d)
+    (!(d isa AbstractArray) && Tables.istable(d)) ||
+        throw(ArgumentError("Unsupported 'data' argument (use a NamedTuple, a Dict, an escalc() result or a table of columns)."))
+    return es_frame(Tables.columntable(d))
+end
 function es_frame(x::Escalc)
     x.frame !== nothing && return x.frame
     cols = EsCol[]
@@ -1821,13 +1897,14 @@ const _ES_DEFAULT_ADD0 = ("AS", "PHI", "ZPHI", "RTET", "ZTET", "IRSD", "PAS", "P
            vtype="LS", correct=true, cutoff, var_names=["yi","vi"], add_measure=false, append=true, replace=true,
            digits, addyi, addvi, onlyo1)
 
-Port of metafor's `escalc()` (all 90 `measure` codes and `"GEN"`). Arguments mirror R's (`var.names` is `var_names`,
+Translation of metafor's `escalc()` (all 90 `measure` codes and `"GEN"`). Arguments mirror R's (`var.names` is `var_names`,
 `add.measure` is `add_measure`). Vector arguments may contain `missing`; a `Symbol` value names a column of `data`.
 `add = nothing` selects R's default (1/2, or 0 for AS, PHI, ZPHI, RTET, ZTET, IRSD, PAS, PFT, IRS, IRFT).
 Returns an [`Escalc`](@ref); its `frame` field is the full R data frame (with the `ni`, `slab` and `measure` column
 attributes, row names, `digits`, `yi.names`, `vi.names`).
 """
-function escalc(measure=nothing; yi=nothing, vi=nothing, sei=nothing, data=nothing, slab=nothing, flip=nothing,
+struct _NoMeasure end   # R's missing(measure): an omitted argument, told apart from an explicit measure = NULL (`nothing`)
+function escalc(measure=_NoMeasure(); yi=nothing, vi=nothing, sei=nothing, data=nothing, slab=nothing, flip=nothing,
                 subset=nothing, include=nothing, add=nothing, to="only0", drop00=false, vtype="LS", correct=true,
                 cutoff=nothing, var_names=["yi", "vi"], add_measure=false, append=true, replace=true, digits=nothing,
                 addyi=nothing, addvi=nothing, onlyo1=nothing, kwargs...)
@@ -1842,9 +1919,9 @@ function escalc(measure=nothing; yi=nothing, vi=nothing, sei=nothing, data=nothi
             push!(extra, k)
         end
     end
-    (measure === nothing && yi === nothing) &&
+    (measure isa _NoMeasure && yi === nothing) &&
         _fail("Must specify an effect size or outcome measure via the 'measure' argument.")
-    (yi !== nothing && measure === nothing) && (measure = "GEN")
+    (yi !== nothing && measure isa _NoMeasure) && (measure = "GEN")
     measure isa AbstractString || _fail("The 'measure' argument must be a character string.")
     measure = String(measure)
     measure in _MEASURES_R || _fail("Unknown 'measure' specified.")

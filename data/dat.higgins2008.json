@@ -1,0 +1,84 @@
+{
+  "name": "dat.higgins2008",
+  "title": "Trials on Haloperidol in Schizophrenia",
+  "description": "Results on clinical improvement after therapy from 17 trials evaluating haloperidol in patients with schizophrenia.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.higgins2008.csv",
+  "nrow": 17,
+  "ncol": 7,
+  "columns": [
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study label",
+      "n_missing": 0
+    },
+    {
+      "name": "resp.halo",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of responders (haloperidol group)",
+      "n_missing": 0
+    },
+    {
+      "name": "fail.halo",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of failures (haloperidol group)",
+      "n_missing": 0
+    },
+    {
+      "name": "miss.halo",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of missing observations (haloperidol group)",
+      "n_missing": 0
+    },
+    {
+      "name": "resp.plac",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of responders (placebo group)",
+      "n_missing": 0
+    },
+    {
+      "name": "fail.plac",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of failures (placebo group)",
+      "n_missing": 0
+    },
+    {
+      "name": "miss.plac",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of missing observations (placebo group)",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["psychiatry", "odds ratios", "missing data"],
+  "details": "Higgins et al. (2008) suggested several imputation methods for the meta-analysis of binary outcomes with missing data. The example data set with 17 trials comes originally from a Cochrane review comparing haloperidol with placebo for the treatment of schizophrenia. While the antipsychotic benefits of haloperidol were identified in the 1950s, trials in this patient population are prone to high proportions of missing outcome data, often due to insufficient compliance with randomized controlled trial protocols.\n\nThe outcome is clinical improvement after therapy. For each study, the number of responders, failures, and missing observations are available.",
+  "source": "Higgins, J. P. T., White, I. R., & Wood, A. M. (2008). Imputation methods for missing outcome data in meta-analysis of clinical trials. Clinical Trials, 5(3), 225–239. https://doi.org/10.1177/1740774508091600",
+  "source_rd": "\\source{\n   Higgins, J. P. T., White, I. R., & Wood, A. M. (2008). Imputation methods for missing outcome data in meta-analysis of clinical trials. \\emph{Clinical Trials}, \\bold{5}(3), 225--239. \\verb{https://doi.org/10.1177/1740774508091600}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

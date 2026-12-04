@@ -1,0 +1,92 @@
+{
+  "name": "dat.normand1999",
+  "title": "Studies on the Length of Hospital Stay of Stroke Patients",
+  "description": "Results from 9 studies on the length of the hospital stay of stroke patients under specialized care and under conventional/routine (non-specialist) care.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.normand1999.csv",
+  "nrow": 9,
+  "ncol": 8,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study number",
+      "n_missing": 0
+    },
+    {
+      "name": "source",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "source of data",
+      "n_missing": 0
+    },
+    {
+      "name": "n1i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients under specialized care",
+      "n_missing": 0
+    },
+    {
+      "name": "m1i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "mean length of stay (in days) under specialized care",
+      "n_missing": 0
+    },
+    {
+      "name": "sd1i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "standard deviation of the length of stay under specialized care",
+      "n_missing": 0
+    },
+    {
+      "name": "n2i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients under routine care",
+      "n_missing": 0
+    },
+    {
+      "name": "m2i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "mean length of stay (in days) under routine care",
+      "n_missing": 0
+    },
+    {
+      "name": "sd2i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "standard deviation of the length of stay under routine care",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "raw mean differences", "standardized mean differences"],
+  "details": "The 9 studies provide data in terms of the mean length of the hospital stay (in days) of stroke patients under specialized care and under conventional/routine (non-specialist) care. The goal of the meta-analysis was to examine the hypothesis whether specialist stroke unit care will result in a shorter length of hospitalization compared to routine management.",
+  "source": "Normand, S. T. (1999). Meta-analysis: Formulating, evaluating, combining, and reporting. Statistics in Medicine, 18(3), 321–359. https://doi.org/10.1002/(sici)1097-0258(19990215)18:3<321::aid-sim28>3.0.co;2-p",
+  "source_rd": "\\source{\n   Normand, S. T. (1999). Meta-analysis: Formulating, evaluating, combining, and reporting. \\emph{Statistics in Medicine}, \\bold{18}(3), 321--359. \\verb{https://doi.org/10.1002/(sici)1097-0258(19990215)18:3<321::aid-sim28>3.0.co;2-p}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

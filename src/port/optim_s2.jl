@@ -1,17 +1,18 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
 # Slice S2: numerical building blocks shared by rma_uni and its methods.
-# Ported from R (base/stats C sources, numDeriv) and metafor R/misc.func.hidden*.r
+# Translated from R (base/stats C sources, numDeriv) and metafor R/misc.func.hidden*.r
 # (5.3-4), Copyright (C) Wolfgang Viechtbauer and the R Core Team. See PROVENANCE.md.
 
 using LinearAlgebra
 using Statistics: median, mean
 using Distributions: Chisq, TDist, FDist, ccdf
+using Logging: with_logger, NullLogger
 
 # ---------------------------------------------------------------- errors
 
 """
-Raised for options of the R function that this port does not implement.
+Raised for options of the R function that this version does not implement.
 """
 struct NotImplementedInPort <: Exception
     msg::String
@@ -121,6 +122,8 @@ end
 """
 function _invcalc(X::AbstractMatrix, w::AbstractVector)
     sWX = sqrt.(w) .* X
+    # R: qr.solve(sWX, diag(k)) -> qr.default() stops on a non-finite entry (e.g. tau2 = NaN after yi = Inf)
+    all(isfinite, sWX) || throw(ErrorException("NA/NaN/Inf in foreign function call (arg 1)"))
     R = qr(sWX).R
     Ri = inv(UpperTriangular(R))
     return Matrix(Ri * Ri')
@@ -193,7 +196,7 @@ end
 """
     _numderiv_hessian(f, x; r=4, d=0.1, eps=1e-4, v=2)
 
-Port of `numDeriv::hessian(func, x, method="Richardson", method.args=list(r=r))` (genD) for a
+Translation of `numDeriv::hessian(func, x, method="Richardson", method.args=list(r=r))` (genD) for a
 scalar-valued function.
 """
 function _numderiv_hessian(f, x::AbstractVector; r=4, d=0.1, eps_=1e-4, v=2)
@@ -237,14 +240,75 @@ function _numderiv_hessian(f, x::AbstractVector; r=4, d=0.1, eps_=1e-4, v=2)
     return D
 end
 
+# ---------------------------------------------------------------- nlminb as metafor calls it
+
+"""
+    _nlminb_fit(f, start, optcontrol; verbose=false) -> result of `NlminbDrmnf.nlminb`
+
+R: `nlminb(start, f, control = optcontrol)` followed by metafor's `.chkconv()`: the PORT routine DRMNF without
+bounds or gradient, then (unless `check=false`) an error unless the convergence code is 0. `optcontrol` holds the control arguments
+that are not metafor's own (`rel_tol` or `rel.tol`, `iter_max`, `eval_max`, ...); an underscore in a name
+stands for R's dot. Warnings are muted unless `verbose`, as R's `suppressWarnings()` does.
+"""
+# R's nlminb() puts the control values in two vectors, the integer ones (eval.max, iter.max, trace, maxiter) with
+#   iv[port_cpos[pos[ivpars]]] <- as.integer(unlist(control[ivpars]))
+# and the others likewise into v. unlist() drops a NULL, so the values left are recycled over all positions of the
+# group (control=list(trace=NULL, maxiter=500) sets both trace and iter.max to 500, and R prints a trace), and a group
+# whose values are all NULL stops with "replacement has length zero" (returned here as `nothing`). Names that nlminb()
+# does not know are dropped (R warns; metafor mutes it). The order of the values matters only when a group has two or
+# more values besides a NULL; it is the order in which `optcontrol` gives them.
+function _nlminb_null_ctrl(optcontrol)
+    tbl = [c[1] for c in NlminbDrmnf._CPOS]
+    nms = String[replace(String(k), "_" => ".") for k in keys(optcontrol)]
+    vals = collect(Any, values(optcontrol))
+    pos = NlminbDrmnf._pmatch(nms, tbl)
+    out = Pair{String,Float64}[]
+    for grp in (p -> 1 <= p <= 4, p -> p > 4)
+        idx = [i for i in eachindex(pos) if pos[i] != 0 && grp(pos[i])]
+        isempty(idx) && continue
+        vs = Float64[Float64(vals[i]) for i in idx if vals[i] !== nothing]
+        isempty(vs) && return nothing
+        for (j, i) in enumerate(idx)
+            push!(out, tbl[pos[i]] => vs[mod1(j, length(vs))])
+        end
+    end
+    return out
+end
+
+# R's optim() (and the method names that metafor maps to it): a control 'trace' set to NULL stops at
+# `if (con$trace < 0)` ("argument is of length zero") and 'maxit' set to NULL stops in the C code ("'maxit' is not an
+# integer"), for every method. (Other control elements set to NULL behave differently by method and are not covered.)
+const _OPTIM_FAMILY = ("optim", "Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent")
+_optim_null_ctrl(optcontrol) = any(((k, v),) -> v === nothing && String(k) in ("trace", "maxit"), pairs(optcontrol))
+
+function _nlminb_fit(f, start::AbstractVector{<:Real}, optcontrol; verbose::Bool=false, check::Bool=true, help::String="")
+    # A control element set to NULL (here `nothing`): see _nlminb_null_ctrl. When R stops, rma() / rma.mv() turn the
+    # error of the optimizer into their own message (`help`: the help page it names)
+    if any(v -> v === nothing, values(optcontrol))
+        ctrl = _nlminb_null_ctrl(optcontrol)
+        if ctrl === nothing
+            isempty(help) && throw(ErrorException("replacement has length zero"))
+            throw(ErrorException("Error during the optimization. Use verbose=TRUE and see\n       help($help) for more details on the optimization routines."))
+        end
+    else
+        ctrl = Pair{String,Float64}[replace(String(k), "_" => ".") => Float64(v) for (k, v) in pairs(optcontrol)]
+        sort!(ctrl; by=first)
+    end
+    res = verbose ? NlminbDrmnf.nlminb(start, f; control=ctrl) :
+          with_logger(() -> NlminbDrmnf.nlminb(start, f; control=ctrl), NullLogger())
+    (!check || res.convergence == 0) ||
+        throw(ErrorException("Optimizer (nlminb) did not achieve convergence (convergence = $(res.convergence))."))
+    return res
+end
+
 # ---------------------------------------------------------------- minimiser for location-scale models
 
 """
     _minimize_bfgs(f, g, x0; gtol, maxiter) -> x
 
 BFGS with backtracking line search and an analytic gradient `g`, followed by Newton polishing
-steps (finite-difference Hessian of `g`). This stands in for R's `nlminb()` (PORT library),
-which is not ported; see PROVENANCE.md.
+steps (finite-difference Hessian of `g`). This stands in for the optimizers other than `nlminb`
+that are not translated; `nlminb` itself is `_nlminb_fit` above. See PROVENANCE.md.
 """
 function _minimize_bfgs(f, g, x0::Vector{Float64}; gtol=1e-11, maxiter=5000)
     x = copy(x0); n = length(x)

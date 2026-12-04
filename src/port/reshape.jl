@@ -1,10 +1,10 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
-# Slice W1 (reshape): port of to.long, to.table, to.wide, rcalc, blsplit and bldiag from R metafor
+# Reshape: translation of to.long, to.table, to.wide, rcalc, blsplit and bldiag from R metafor
 # 5.3-4 (pinned commit 0031b3e), R/to.long.r, to.table.r, to.wide.r, rcalc.r, blsplit.r, bldiag.r
 # and the internal helpers they use (.make.unique, .shorten, .psort, .chksubset, .getsubset,
 # .diag, .getx, replmiss ...). Copyright (C) Wolfgang Viechtbauer, GPL-2.0-or-later.
-# See PROVENANCE-W1-reshape.md for what follows R closely and what was adapted.
+# See PROVENANCE-reshape.md for what follows R closely and what was adapted.
 #
 # The file is a self-contained submodule so that its small R-like data types (RFrame, RFactor, RArray,
 # RList) cannot clash with names defined by other slices. Include it, then `using .Reshape`.
@@ -14,6 +14,7 @@ module Reshape
 using LinearAlgebra
 using SparseArrays
 using Printf
+import Tables
 
 export to_long, to_table, to_wide, rcalc, blsplit, bldiag,
        RFrame, RFactor, RArray, RList, RFormula, MatrixColumn
@@ -195,31 +196,62 @@ _str(x::Bool) = x ? "TRUE" : "FALSE"
 _aschar(v::AbstractVector) = Union{Missing,String}[_isna(x) && !(x isa AbstractString) ? missing : _str(x) for x in v]
 _aschar(f::RFactor) = labels(f)
 
-# ---- collation (approximation of R's locale collation, en_US-like: punctuation < digits < letters,
-# letters case-insensitive first, lower case before upper case as tie-break)
-function _ckey(c::Char)
-    if isletter(c)
-        (2, Int(lowercase(c)))
-    elseif isdigit(c)
-        (1, Int(c))
-    else
-        (0, Int(c))
+# ---- collation: R's sort() of character values in a UTF-8 locale with ICU (R's default on macOS and on most Linux
+# builds). This is the ICU root collation (CLDR; R's collator for English and most other locales) at its default
+# strength, with punctuation not ignored: three levels compared one after the other over the whole string
+# (primary: the letter; secondary: accents and letter variants such as ø, ł, ß; tertiary: case and forms such as ª, ²).
+# The weights of each character come from ICU itself (src/port/collation_root.jl, made by
+# test/port/make_collation_root.R): Latin (with ligatures and letters such as æ, œ, ß, ø, đ, ł, þ, ŋ), Greek, Cyrillic,
+# punctuation, symbols and digits. A precomposed letter is compared through its canonical decomposition (as ICU does).
+# Characters outside the table come after all of these, by code point. Equal at all three levels: code point order.
+# Checked against R 4.6.0 in en_AU.UTF-8 (ICU 78.1): test/port/runtests_jlfix10.jl, test/port/runtests_jlfix11.jl.
+# R in the C locale (LC_COLLATE=C) sorts by byte instead ("Banana" before "apple"); that is not followed.
+include("collation_root.jl")
+const _COLL_ROOT = Ref{Dict{Char,NTuple{3,Vector{UInt8}}}}()
+function _coll_root()
+    isassigned(_COLL_ROOT) && return _COLL_ROOT[]
+    d = Dict{Char,NTuple{3,Vector{UInt8}}}()
+    _hexbytes(s) = UInt8[parse(UInt8, s[i:i+1]; base=16) for i in 1:2:length(s)]
+    for ln in eachline(IOBuffer(_COLL_ROOT_DATA))
+        isempty(ln) && continue
+        f = split(ln, '|')
+        d[Char(parse(UInt32, f[1]; base=16))] = (_hexbytes(f[2]), _hexbytes(f[3]), _hexbytes(f[4]))
     end
+    _COLL_ROOT[] = d
 end
-function _collate_cmp(a::AbstractString, b::AbstractString)
-    ca, cb = collect(a), collect(b)
-    n = min(length(ca), length(cb))
-    for i in 1:n
-        ka, kb = _ckey(ca[i]), _ckey(cb[i])
-        ka == kb || return ka < kb ? -1 : 1
-    end
-    length(ca) == length(cb) || return length(ca) < length(cb) ? -1 : 1
-    for i in 1:n
-        if ca[i] != cb[i]
-            return islowercase(ca[i]) ? -1 : 1
+function _coll_levels(s::AbstractString)
+    tab = _coll_root()
+    p = UInt8[]; sec = UInt8[]; ter = UInt8[]
+    cs = collect(Base.Unicode.normalize(String(s); decompose=true))
+    i = 0
+    while i < length(cs)
+        i += 1
+        c = cs[i]
+        # ICU root contraction (CLDR): 'l' or 'L' followed by U+00B7 (middle dot; also U+0387, whose NFD is U+00B7)
+        # weighs as the single letter U+0140 / U+013F (Catalan "l·l"). Checked against R 4.6.0 (ICU 78.1): "l·" and
+        # "ŀ", "L·" and "Ŀ", "l·l" and "ŀl" compare equal (test/port/runtests_jlfix13.jl).
+        if (c == 'l' || c == 'L') && i < length(cs) && cs[i + 1] == '\u00b7'
+            c = c == 'l' ? '\u0140' : '\u013f'
+            i += 1
+        end
+        w = get(tab, c, nothing)
+        if w === nothing
+            u = UInt32(c)
+            append!(p, (0xfe, UInt8(u >> 16), UInt8((u >> 8) & 0xff), UInt8(u & 0xff)))
+            push!(sec, 0x05); push!(ter, 0x05)
+        else
+            append!(p, w[1]); append!(sec, w[2]); append!(ter, w[3])
         end
     end
-    0
+    (p, sec, ter)
+end
+function _collate_cmp(a::AbstractString, b::AbstractString)
+    la = _coll_levels(a); lb = _coll_levels(b)
+    for lev in 1:3
+        la[lev] == lb[lev] && continue
+        return isless(la[lev], lb[lev]) ? -1 : 1
+    end
+    a == b ? 0 : (isless(a, b) ? -1 : 1)
 end
 _collate_lt(a, b) = _collate_cmp(a, b) < 0
 
@@ -403,6 +435,11 @@ end
 _as_frame(d::RFrame) = d
 function _as_frame(d::NamedTuple)
     RFrame(String[string(k) for k in keys(d)], Any[_normcol(v) for v in values(d)])
+end
+# a DataFrame or any other Tables.jl table (load_dataset() returns a DataFrame): via its columns
+function _as_frame(d)
+    (!(d isa AbstractArray) && Tables.istable(d)) || throw(MethodError(_as_frame, (d,)))
+    return _as_frame(Tables.columntable(d))
 end
 function _as_frame(d::AbstractDict)
     RFrame(String[string(k) for k in keys(d)], Any[_normcol(v) for v in values(d)])
@@ -762,14 +799,14 @@ end
 function _setnames(defaults::Vector{String}, var_names)
     var_names === nothing && return defaults
     length(var_names) != length(defaults) && _stop("Variable names not of length $(length(defaults)).")
-    String.(var_names)
+    [v isa AbstractString ? String(v) : _str(v) for v in var_names]    # R: names(dat) <- var.names coerces numbers to character
 end
 
 """
     to_long(measure; ai, bi, ci, di, ..., data=nothing, slab=nothing, subset=nothing, add=0.5, to="none",
             drop00=false, vlong=false, append=true, var_names=nothing, na_action="na.omit")
 
-Port of R `to.long()`. Arguments are vectors (or `Symbol`s naming columns of `data`); R's non-standard
+Translation of R `to.long()`. Arguments are vectors (or `Symbol`s naming columns of `data`); R's non-standard
 evaluation is replaced by the caller evaluating expressions. `na_action` replaces `getOption("na.action")`.
 Returns an [`RFrame`](@ref).
 """
@@ -874,7 +911,7 @@ end
     to_table(measure; ai, bi, ci, di, ..., data=nothing, slab=nothing, subset=nothing, add=0.5, to="none",
              drop00=false, rows=nothing, cols=nothing, na_action="na.omit")
 
-Port of R `to.table()`. Returns an [`RArray`](@ref) of dimension (rows, cols, studies) with dimnames.
+Translation of R `to.table()`. Returns an [`RArray`](@ref) of dimension (rows, cols, studies) with dimnames.
 """
 function to_table(measure=nothing; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing,
                   x1i=nothing, x2i=nothing, t1i=nothing, t2i=nothing, m1i=nothing, m2i=nothing, sd1i=nothing,
@@ -988,7 +1025,7 @@ end
     to_wide(data; study, grp, ref=nothing, grpvars, postfix=[".1",".2"], addid=true, addcomp=true,
             adddesign=true, minlen=2, var_names=["id","comp","design"])
 
-Port of R `to.wide()`. `study`/`grp` are a column name (partial matching as `charmatch`) or a position;
+Translation of R `to.wide()`. `study`/`grp` are a column name (partial matching as `charmatch`) or a position;
 `grpvars` names or positions. Returns an [`RFrame`](@ref) (or, as R does when every study has a single
 arm, an [`RList`](@ref)).
 """
@@ -1102,7 +1139,8 @@ function to_wide(data=nothing; study=nothing, grp=nothing, ref=nothing, grpvars=
     arms_per_study = length.(groups)
     # R quirk: when every study has a single arm, do.call(rbind, ...) of plain lists returns a list-matrix
     if all(==(1), arms_per_study)
-        return _wide_all_onearm(df, gpos, outrows_main, nvars, postfix, addid, addcomp, adddesign, vn)
+        return _wide_all_onearm(df, gpos, outrows_main, nvars, postfix, addid, addcomp, adddesign, vn,
+                                String[_str(slabels[g[1]]) for g in groups])
     end
 
     newnames = vcat(copy(df.names), df.names[gpos])
@@ -1158,7 +1196,7 @@ function to_wide(data=nothing; study=nothing, grp=nothing, ref=nothing, grpvars=
 end
 
 # R returns an unnamed list-matrix flattened into a plain list in this degenerate case (see PROVENANCE)
-function _wide_all_onearm(df, gpos, rows, nvars, postfix, addid, addcomp, adddesign, vn)
+function _wide_all_onearm(df, gpos, rows, nvars, postfix, addid, addcomp, adddesign, vn, snames)
     n = length(rows)
     nc = nvars + length(gpos)
     items = Any[]
@@ -1185,12 +1223,14 @@ function _wide_all_onearm(df, gpos, rows, nvars, postfix, addid, addcomp, adddes
     if addid
         push!(items, collect(1:n)); push!(names, vn[1])
     end
-    nmc = Union{Missing,String}[string(i) for i in 1:n]
+    # R: unlist(sapply(split(grps, study), restruct)) keeps the study labels as names, and a list (unlike a data frame) keeps them
+    PM = parentmodule(@__MODULE__)
+    NV = isdefined(PM, :NamedVec) ? PM.NamedVec : (nms, v) -> v     # a standalone include of this file has no NamedVec
     if addcomp
-        push!(items, MatrixColumn(Union{Missing,Bool}[missing for _ in 1:n])); push!(names, vn[2])
+        push!(items, NV(snames, Union{Missing,Bool}[missing for _ in 1:n])); push!(names, vn[2])
     end
     if adddesign
-        push!(items, MatrixColumn(Union{Missing,Bool}[missing for _ in 1:n])); push!(names, vn[3])
+        push!(items, NV(snames, Union{Missing,Bool}[missing for _ in 1:n])); push!(names, vn[3])
     end
     RList(items, names)
 end
@@ -1212,10 +1252,30 @@ function _f64(x)
     Float64(x)
 end
 
+# R: as.numeric() of one element of a block: NA (missing) stays NA, NaN stays NaN; a string is parsed (NA with a warning if it fails)
+function _f64m(x)
+    (x === nothing || ismissing(x)) && return missing
+    x isa Bool && return Float64(x)
+    if x isa AbstractString
+        v = tryparse(Float64, strip(x))
+        v === nothing && (@warn "NAs introduced by coercion"; return missing)
+        return v
+    end
+    Float64(x)
+end
+# R: diag(list(...)): a list whose elements all have length one is coerced to a numeric vector; anything else cannot be
+function _listnum(l)
+    items = l isa RList ? l.items : l
+    all(e -> e isa Union{Number,Missing,AbstractString,Bool,Nothing}, items) || _stop("'list' object cannot be coerced to type 'double'")
+    Any[_f64m(e) for e in items]
+end
+_nomissing(m::AbstractMatrix{Float64}) = m
+_nomissing(m::AbstractMatrix) = any(ismissing, m) ? m : Matrix{Float64}(m)
+
 """
     bldiag(mats...; order=nothing, ordered=false)
 
-Port of R `bldiag()`: block-diagonal matrix from matrices, scalars (1x1), vectors (diagonal matrices) or a
+Translation of R `bldiag()`: block-diagonal matrix from matrices, scalars (1x1), vectors (diagonal matrices) or a
 single list of these. `order` permutes rows/columns; set `ordered=true` when `order` is itself the result
 of `order(...)` (R detects this by the deparsed expression). Returns a `Matrix{Float64}` (or an
 [`RArray`](@ref) with `vcovmat = true` when any argument is a `vcovmat`).
@@ -1227,21 +1287,26 @@ function bldiag(mats...; order=nothing, ordered::Bool=false)
         mlist = Any[x for x in (l isa RList ? l.items : l)]
     end
     vcm = any(x -> x isa RArray && x.vcovmat, mlist)
-    mm = Matrix{Float64}[]
+    mm = Matrix{Union{Missing,Float64}}[]
     for x in mlist
         if x isa AbstractMatrix
-            push!(mm, Float64[_f64(e) for e in _dense(x)])
+            push!(mm, Union{Missing,Float64}[_f64m(e) for e in _dense(x)])
         elseif x === nothing
             push!(mm, zeros(0, 0))
         elseif _is_rlist(x)
-            _stop("'list' object cannot be coerced to type 'double'")
+            v = _listnum(x)
+            m = Matrix{Union{Missing,Float64}}(zeros(length(v), length(v)))
+            for i in eachindex(v); m[i, i] = v[i]; end
+            push!(mm, m)
         elseif x isa AbstractString
-            @warn "NAs introduced by coercion"
-            push!(mm, fill(NaN, 1, 1))
+            push!(mm, fill(_f64m(x), 1, 1))
         elseif x isa AbstractVector
-            push!(mm, Matrix(Diagonal(Float64[_f64(e) for e in x])))
+            v = Any[_f64m(e) for e in x]
+            m = Matrix{Union{Missing,Float64}}(zeros(length(v), length(v)))
+            for i in eachindex(v); m[i, i] = v[i]; end
+            push!(mm, m)
         else
-            push!(mm, fill(_f64(x), 1, 1))
+            push!(mm, fill(_f64m(x), 1, 1))
         end
     end
     is00 = [size(m, 1) == 0 || size(m, 2) == 0 for m in mm]
@@ -1249,7 +1314,7 @@ function bldiag(mats...; order=nothing, ordered::Bool=false)
     mm = mm[.!is00]
     nr = sum(size(m, 1) for m in mm)
     nc = sum(size(m, 2) for m in mm)
-    out = zeros(nr, nc)
+    out = Matrix{Union{Missing,Float64}}(zeros(nr, nc))
     ro = co = 0
     for m in mm
         out[ro + 1:ro + size(m, 1), co + 1:co + size(m, 2)] = m
@@ -1263,11 +1328,20 @@ function bldiag(mats...; order=nothing, ordered::Bool=false)
         new[sv, sv] = out
         out = new
     end
+    out = _nomissing(out)
     vcm ? RArray(out; vcovmat=true) : out
 end
 
 _matchfun(f::Function) = f
+# R function names that mean something else in Julia (or live elsewhere): match.fun() finds R's version
+_rmat_t(x) = x isa AbstractMatrix ? Matrix(transpose(x)) : x
+_rmat_mean(x) = (v = [e for e in x]; any(ismissing, v) ? missing : sum(v) / length(v))
+_rmat_cov2cor(x) = (d = 1 ./ sqrt.(diag(x)); d .* x .* d')
+_RFUNS = Dict{String,Function}("t" => _rmat_t, "solve" => x -> inv(Matrix(x)), "mean" => _rmat_mean, "sqrt" => x -> sqrt.(x),
+                               "exp" => x -> exp.(x), "log" => x -> log.(x), "abs" => x -> abs.(x), "cov2cor" => _rmat_cov2cor,
+                               "sum" => x -> sum(x), "max" => x -> maximum(x), "min" => x -> minimum(x), "diag" => x -> diag(x))
 function _matchfun(s::AbstractString)
+    haskey(_RFUNS, s) && return _RFUNS[s]
     sym = Symbol(s)
     for m in (Base, LinearAlgebra)
         isdefined(m, sym) && return getfield(m, sym)
@@ -1292,6 +1366,7 @@ function _docall(f, x, args)
     f(x, pos...; kw...)
 end
 
+_na1(a) = ismissing(a) || (a isa AbstractFloat && isnan(a))
 function _issymm(x::AbstractMatrix)
     nr, nc = size(x)
     nr == nc || return false
@@ -1305,8 +1380,8 @@ function _issymm(x::AbstractMatrix)
     s = 0.0; t = 0.0; cnt = 0
     for i in 1:nr, j in 1:nc
         a, b = d[i, j], d[j, i]
-        (isnan(a) != isnan(b)) && return false
-        (isnan(a) || isnan(b)) && continue
+        (_na1(a) != _na1(b)) && return false
+        (_na1(a) || _na1(b)) && continue
         s += abs(a - b); t += abs(a); cnt += 1
     end
     cnt == 0 && return true
@@ -1318,7 +1393,7 @@ end
 """
     blsplit(x; cluster, fun=nothing, args=nothing, sort=false)
 
-Port of R `blsplit()`: split a symmetric matrix into its diagonal blocks by `cluster`; optionally apply
+Translation of R `blsplit()`: split a symmetric matrix into its diagonal blocks by `cluster`; optionally apply
 `fun` (a function or the name of one) to each block (`args`: positional values and `Symbol => value`
 pairs, or a `NamedTuple`). Returns an [`RList`](@ref) named by the clusters.
 """
@@ -1365,19 +1440,21 @@ function _subblock(x::AbstractMatrix, mask)
     end
     d = _dense(x)
     n = length(idx)
-    blk = fill(NaN, n, n)
+    # R: NA rows/columns for an NA cluster value, and NA stays NA (missing), not NaN
+    blk = Matrix{Union{Missing,Float64}}(undef, n, n)
     for (a, i) in enumerate(idx), (b, j) in enumerate(idx)
-        (i === nothing || j === nothing) || (blk[a, b] = d[i, j])
+        blk[a, b] = (i === nothing || j === nothing) ? missing : (ismissing(d[i, j]) ? missing : Float64(d[i, j]))
     end
+    any(ismissing, blk) || (blk = Matrix{Float64}(blk))
     if x isa RArray
         dn = ntuple(2) do d_
             nm = x.dimnames[d_]
             nm === nothing ? nothing : Union{Missing,String}[i === nothing ? missing : nm[i] for i in idx]
         end
-        data = x.data isa SparseMatrixCSC ? sparse(blk) : blk
+        data = x.data isa SparseMatrixCSC ? sparse(Matrix{Float64}(coalesce.(blk, NaN))) : blk
         return RArray(data; dimnames=dn, vcovmat=x.vcovmat)
     end
-    x isa SparseMatrixCSC ? sparse(blk) : blk
+    x isa SparseMatrixCSC ? sparse(Matrix{Float64}(coalesce.(blk, NaN))) : blk
 end
 
 # =============================================================================================
@@ -1391,7 +1468,7 @@ _numarg(x) = x === nothing ? nothing : x isa AbstractVector ? Float64[_isna(e) ?
     rcalc(x; ni, data=nothing, rtoz=false, nfun="min", sparse=false, upper=false, simplify=true, rowid=nothing,
           vnames=nothing, noid=nothing, extra...)
 
-Port of R `rcalc()`: from a correlation matrix, a list of matrices, or a formula (`RFormula`, e.g.
+Translation of R `rcalc()`: from a correlation matrix, a list of matrices, or a formula (`RFormula`, e.g.
 `RFormula("ri ~ var1 + var2 | study")`) plus `data`, compute the stacked correlations and the Olkin-Finn
 (1995) sampling covariance matrix. `ni` is a number/vector (or, with a formula, a `Symbol` naming a column
 of `data` or a vector of length nrow(data)). Unknown keyword arguments are disregarded with a warning, as
@@ -1585,7 +1662,7 @@ function rcalc(x; ni=nothing, data=nothing, rtoz::Bool=false, nfun="min", sparse
         x.dimnames[2] !== nothing && (dnames = String.(x.dimnames[2]))
     end
     dimsx <= 1 && return (dat = nothing, V = nothing)
-    xm = Matrix{Float64}(_dense(x))
+    xm = Matrix{Float64}(map(_f64, _dense(x)))      # a `missing` is R's NA, as NaN is
     xs = copy(xm)
     for i in 1:dimsx, j in 1:dimsx
         if upper

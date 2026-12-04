@@ -1,0 +1,308 @@
+{
+  "name": "dat.karner2014",
+  "title": "Studies on Tiotropium in Patients with COPD",
+  "description": "Data on several endpoints and risk-of-bias from a systematic review of studies on tiotropium in patients with chronic obstructive pulmonary disease (COPD).",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.karner2014.csv",
+  "nrow": 22,
+  "ncol": 33,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "publication identifier (first author and publication year)",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "duration",
+      "r_class": "factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "study duration (<1 year vs. >=1 year)",
+      "n_missing": 0,
+      "levels": ["1 year or longer", "up to 1 year"],
+      "ordered": false
+    },
+    {
+      "name": "inhaler",
+      "r_class": "factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "type of inhaler investigated (\"dry powder\" or \"soft mist\")",
+      "n_missing": 0,
+      "levels": ["dry powder", "soft mist"],
+      "ordered": false
+    },
+    {
+      "name": "baseline.age",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean age at baseline",
+      "n_missing": 0
+    },
+    {
+      "name": "baseline.males",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "proportion of males among study participants",
+      "n_missing": 5
+    },
+    {
+      "name": "baseline.fev1",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean FEV1 at baseline (L)",
+      "n_missing": 0
+    },
+    {
+      "name": "baseline.fev1pp",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean FEV1 (percent of predicted) at baseline",
+      "n_missing": 1
+    },
+    {
+      "name": "baseline.pyr",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean number of pack-years (smoking history)",
+      "n_missing": 5
+    },
+    {
+      "name": "tiotropium.total",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "total number of patients in the treatment group",
+      "n_missing": 0
+    },
+    {
+      "name": "tiotropium.exa",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of patients with >=1 exacerbation in the treatment group",
+      "n_missing": 0
+    },
+    {
+      "name": "tiotropium.sexa",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of patients with >=1 severe exacerbation in the treatment group",
+      "n_missing": 1
+    },
+    {
+      "name": "tiotropium.hospi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of patients with >=1 hospitalization (all-cause) in the treatment group",
+      "n_missing": 3
+    },
+    {
+      "name": "tiotropium.deaths",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of deaths in the treatment group",
+      "n_missing": 0
+    },
+    {
+      "name": "tiotropium.sae",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of patients with >=1 serious adverse event (non-fatal) in the treatment group",
+      "n_missing": 0
+    },
+    {
+      "name": "tiotropium.dropout",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of withdrawals in the treatment group",
+      "n_missing": 0
+    },
+    {
+      "name": "placebo.total",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "total number of patients in the control group",
+      "n_missing": 0
+    },
+    {
+      "name": "placebo.exa",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of patients with >=1 exacerbation in the control group",
+      "n_missing": 0
+    },
+    {
+      "name": "placebo.sexa",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of patients with >=1 severe exacerbation in the control group",
+      "n_missing": 1
+    },
+    {
+      "name": "placebo.hospi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of patients with >=1 hospitalization (all-cause) in the control group",
+      "n_missing": 3
+    },
+    {
+      "name": "placebo.deaths",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of deaths in the control group",
+      "n_missing": 0
+    },
+    {
+      "name": "placebo.sae",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of patients with >=1 serious adverse event (non-fatal) in the control group",
+      "n_missing": 0
+    },
+    {
+      "name": "placebo.dropout",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of withdrawals in the control group",
+      "n_missing": 0
+    },
+    {
+      "name": "sgrq.md",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean difference and associated standard error for St. George's respiratory questionnaire (SGRQ) total score",
+      "n_missing": 13
+    },
+    {
+      "name": "sgrq.se",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean difference and associated standard error for St. George's respiratory questionnaire (SGRQ) total score",
+      "n_missing": 13
+    },
+    {
+      "name": "fev1.md",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean difference and associated standard error for forced expiratory volume in 1 second (FEV1, mL)",
+      "n_missing": 0
+    },
+    {
+      "name": "fev1.se",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean difference and associated standard error for forced expiratory volume in 1 second (FEV1, mL)",
+      "n_missing": 0
+    },
+    {
+      "name": "rob.rand",
+      "r_class": "ordered factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "random sequence generation (selection bias)",
+      "n_missing": 0,
+      "levels": ["low", "unclear", "high"],
+      "ordered": true
+    },
+    {
+      "name": "rob.alloc",
+      "r_class": "ordered factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "allocation concealment (selection bias)",
+      "n_missing": 0,
+      "levels": ["low", "unclear", "high"],
+      "ordered": true
+    },
+    {
+      "name": "rob.perf",
+      "r_class": "ordered factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "blinding of participants and personnel (performance bias)",
+      "n_missing": 0,
+      "levels": ["low", "unclear", "high"],
+      "ordered": true
+    },
+    {
+      "name": "rob.det",
+      "r_class": "ordered factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "blinding of outcome assessment (detection bias)",
+      "n_missing": 0,
+      "levels": ["low", "unclear", "high"],
+      "ordered": true
+    },
+    {
+      "name": "rob.att",
+      "r_class": "ordered factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "incomplete outcome data (attrition bias)",
+      "n_missing": 0,
+      "levels": ["low", "unclear", "high"],
+      "ordered": true
+    },
+    {
+      "name": "rob.rep",
+      "r_class": "ordered factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "selective reporting bias (reporting bias)",
+      "n_missing": 0,
+      "levels": ["low", "unclear", "high"],
+      "ordered": true
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "pulmonology", "odds ratios", "raw mean differences", "meta-regression", "risk-of-bias"],
+  "details": "Chronic obstructive pulmonary disease (COPD) is a chronic and progressive condition characterized by recurrent exacerbation phases. Various treatment options are available, aimed at both providing relief during an acute exacerbation, and at delaying overall disease progression. A common drug used in the management of COPD is tiotropium, a long-acting muscarinic antagonist (LAMA), which is administered via an inhaler device.\n\nKarner et al. (2014) conducted a systematic review in order to evaluate the evidence on the effects of tiotropium in comparison to placebo. 22 placebo-controlled studies were found, and a range of endpoints and subgroups were considered. The data reproduced here relate to analyses 1.1, 1.9, 1.14, 1.15, 1.19, 1.26, 1.27, and 1.28 in the original investigation. The risk-of-bias assessments were shown in Fig. 2. A number of study-level covariables are also provided.",
+  "source": "Karner, C., Chong, J., & Poole, P. (2014). Tiotropium versus placebo for chronic obstructive pulmonary disease. Cochrane Database of Systematic Reviews, 7, CD009285. https://doi.org/10.1002/14651858.cd009285.pub3",
+  "source_rd": "\\source{\n   Karner, C., Chong, J., & Poole, P. (2014). Tiotropium versus placebo for chronic obstructive pulmonary disease. \\emph{Cochrane Database of Systematic Reviews}, \\bold{7}, CD009285. \\verb{https://doi.org/10.1002/14651858.cd009285.pub3}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

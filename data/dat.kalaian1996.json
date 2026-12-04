@@ -1,0 +1,124 @@
+{
+  "name": "dat.kalaian1996",
+  "title": "Studies on the Effectiveness of Coaching for the SAT",
+  "description": "Results from studies examining the effectiveness of coaching on the performance on the Scholastic Aptitude Test (SAT).",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.kalaian1996.csv",
+  "nrow": 67,
+  "ncol": 12,
+  "columns": [
+    {
+      "name": "id",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "row (effect) id",
+      "n_missing": 0
+    },
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study identifier",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "n1i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of participants in the coached group",
+      "n_missing": 0
+    },
+    {
+      "name": "n2i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of participants in the uncoached group",
+      "n_missing": 0
+    },
+    {
+      "name": "outcome",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "subtest (verbal or math)",
+      "n_missing": 0
+    },
+    {
+      "name": "yi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standardized mean difference",
+      "n_missing": 0
+    },
+    {
+      "name": "vi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "corresponding sampling variance",
+      "n_missing": 0
+    },
+    {
+      "name": "hrs",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "hours of coaching",
+      "n_missing": 2
+    },
+    {
+      "name": "ets",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study conducted by the Educational Testing Service (ETS) (0 = no, 1 = yes)",
+      "n_missing": 0
+    },
+    {
+      "name": "homework",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "assignment of homework outside of the coaching course (0 = no, 1 = yes)",
+      "n_missing": 0
+    },
+    {
+      "name": "type",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study type (1 = randomized study, 2 = matched study, 3 = nonequivalent comparison study)",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["education", "standardized mean differences", "multivariate models", "meta-regression"],
+  "details": "The effectiveness of coaching for the Scholastic Aptitude Test (SAT) has been examined in numerous studies. This dataset contains standardized mean differences comparing the performance of a coached versus uncoached group on the verbal and/or math subtest of the SAT. Studies may report a standardized mean difference for the verbal subtest, the math subtest, or both. In the latter case, the two standardized mean differences are not independent (since they were measured in the same group of subjects). The number of hours of coaching (variable hrs), whether the study was conducted by the Educational Testing Service (variable ets), whether homework was assigned outside of the coaching course (variable homework), and the study type (variable type) may be potential moderators of the treatment effect.",
+  "source": "Kalaian, H. A., & Raudenbush, S. W. (1996). A multivariate mixed linear model for meta-analysis. Psychological Methods, 1(3), 227–235. https://doi.org/10.1037/1082-989X.1.3.227",
+  "source_rd": "\\source{\n   Kalaian, H. A., & Raudenbush, S. W. (1996). A multivariate mixed linear model for meta-analysis. \\emph{Psychological Methods}, \\bold{1}(3), 227--235. \\verb{https://doi.org/10.1037/1082-989X.1.3.227}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

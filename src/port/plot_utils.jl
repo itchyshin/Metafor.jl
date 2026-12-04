@@ -1,7 +1,7 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
 # Slice S4: helpers shared by forest() and funnel(): R's pretty()/axTicks() algorithm, number
-# formatting, axis labels (R: .setlab) and the Makie loader. Ported from R base graphics
+# formatting, axis labels (R: .setlab) and the Makie loader. Translated from R base graphics
 # (src/appl/pretty.c, src/main/graphics.c; R Core Team, GPL-2+) and metafor
 # R/misc.func.hidden.r (5.3-4), Copyright (C) Wolfgang Viechtbauer. See PROVENANCE-S4S7.md.
 
@@ -90,7 +90,13 @@ function _axticks(lo, up; n::Int=5)
         mod != 0 && (nd = trunc(Int, nu - ns))
     end
     a = ns * unit; b = nu * unit
-    nd == 0 ? [a] : [a + i * ((b - a) / nd) for i in 0:nd]
+    nd == 0 && return [a]
+    at = [a + i * ((b - a) / nd) for i in 0:nd]
+    small = abs(b / (100 * nd) - a / (100 * nd))      # R: axTicks(), r[abs(r) < abs(axp[2L]/N - axp[1L]/N)] <- 0
+    for i in eachindex(at)
+        abs(at[i]) < small && (at[i] = 0.0)
+    end
+    at
 end
 
 # ---------------------------------------------------------------- formatting
@@ -154,6 +160,15 @@ function _setlab(measure, transf, atransf, gentype::Int; short::Bool=false)
     elseif haskey(simple, m)
         s, l = simple[m]
         plain ? (lab = short ? s : l) : (lab = short ? lab : "Transformed " * l)
+    elseif m in ("ZCOR", "ZTET", "ZBIS")
+        # R's short label of the untransformed case is the expression 'Fisher's ' * z[r]; the generic short label is kept for it
+        isztor(f) = f === transf_ztor || f === transf_ztor_int || f === tanh
+        if plain
+            short || (lab = "Fisher's z Transformed Correlation Coefficient")
+        else
+            short || (lab = "Transformed Fisher's z Transformed Correlation Coefficient")
+            (isztor(atransf) || isztor(transf)) && (lab = short ? "Correlation" : "Correlation Coefficient")
+        end
     end
     lab
 end

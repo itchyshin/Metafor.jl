@@ -1,0 +1,100 @@
+{
+  "name": "dat.colditz1994",
+  "title": "Studies on the Effectiveness of the BCG Vaccine Against Tuberculosis",
+  "description": "Results from 13 studies examining the effectiveness of the Bacillus Calmette-Guerin (BCG) vaccine against tuberculosis.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.colditz1994.csv",
+  "nrow": 13,
+  "ncol": 9,
+  "columns": [
+    {
+      "name": "trial",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "trial number",
+      "n_missing": 0
+    },
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "author(s)",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "tpos",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of TB positive cases in the treated (vaccinated) group",
+      "n_missing": 0
+    },
+    {
+      "name": "tneg",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of TB negative cases in the treated (vaccinated) group",
+      "n_missing": 0
+    },
+    {
+      "name": "cpos",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of TB positive cases in the control (non-vaccinated) group",
+      "n_missing": 0
+    },
+    {
+      "name": "cneg",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of TB negative cases in the control (non-vaccinated) group",
+      "n_missing": 0
+    },
+    {
+      "name": "ablat",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "absolute latitude of the study location (in degrees)",
+      "n_missing": 0
+    },
+    {
+      "name": "alloc",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "method of treatment allocation (random, alternate, or systematic assignment)",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "risk ratios", "meta-regression"],
+  "details": "The 13 studies provide data in terms of 2x2 tables in the form:\n| TB positive | TB negative\nvaccinated group | tpos | tneg\ncontrol group | cpos | cneg\nThe goal of the meta-analysis was to examine the overall effectiveness of the BCG vaccine for preventing tuberculosis and to examine moderators that may potentially influence the size of the effect.\n\nThe dataset has been used in several publications to illustrate meta-analytic methods (see 'References').",
+  "source": "Colditz, G. A., Brewer, T. F., Berkey, C. S., Wilson, M. E., Burdick, E., Fineberg, H. V., & Mosteller, F. (1994). Efficacy of BCG vaccine in the prevention of tuberculosis: Meta-analysis of the published literature. Journal of the American Medical Association, 271(9), 698–702. https://doi.org/10.1001/jama.1994.03510330076038",
+  "source_rd": "\\source{\n   Colditz, G. A., Brewer, T. F., Berkey, C. S., Wilson, M. E., Burdick, E., Fineberg, H. V., & Mosteller, F. (1994). Efficacy of BCG vaccine in the prevention of tuberculosis: Meta-analysis of the published literature. \\emph{Journal of the American Medical Association}, \\bold{271}(9), 698--702. \\verb{https://doi.org/10.1001/jama.1994.03510330076038}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

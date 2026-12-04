@@ -1,16 +1,19 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
 # rma_mv(), the multivariate / multilevel meta-analytic model, with logLik/predict.
-# Ported from metafor R/rma.mv.r, R/misc.func.hidden.rma.mv.r (.process.G.aftersub, .process.G.afterrmna,
+# Translated from metafor R/rma.mv.r, R/misc.func.hidden.rma.mv.r (.process.G.aftersub, .process.G.afterrmna,
 # .con.vcov.UN*, .con.E, .ll.rma.mv, .ddf.calc) and R/predict.rma.r (5.3-4), Copyright (C) Wolfgang Viechtbauer.
 # NA is carried as NaN in vectors/matrices; scalar summary statistics use `missing` for NA.
 #
-# Slice S3 (pilot) ported: random = ~ 1 | a, ~ 1 | a/b, one '~ inner | outer' term with CS, HCS, UN, ID, DIAG.
-# Wave W5 added: AR, HAR, CAR, SPEXP/SPGAU/SPLIN/SPRAT/SPSPH (with `dist`), GEN, GDIAG, a second
+# Slice S3 (pilot) translated: random = ~ 1 | a, ~ 1 | a/b, one '~ inner | outer' term with CS, HCS, UN, ID, DIAG.
+# Added later: AR, HAR, CAR, SPEXP/SPGAU/SPLIN/SPRAT/SPSPH (with `dist`), GEN, GDIAG, a second
 # '~ inner | outer' term (gamma2, phi), argument R with Rscale, W, sparse (accepted, dense algebra),
-# cvvc, removal of inner-factor levels by NAs, and R's optim() Nelder-Mead / BFGS / CG routines.
-# Not ported (raise NotImplementedInPort): optbeta/lambda1/lambda2, vccon, nearpd, restart, subset,
-# phylogenetic structures, dist="gcd".
+# cvvc, removal of inner-factor levels by NAs, R's optim() Nelder-Mead / BFGS / CG routines, dist="gcd"
+# (great-circle distances), factor(v) / as.factor(v) around the variables of a 'random' formula, and subset.
+# Added in JLFIX12: optbeta (with lambda1/lambda2 and fixed 'beta' values), vccon, control nearpd (Matrix::nearPD),
+# restart.
+# Not translated (raise NotImplementedInPort): phylogenetic structures, interaction() and other calls in a 'random'
+# formula.
 
 """
     RmaMv
@@ -104,7 +107,7 @@ Base.@kwdef struct RmaMv <: Rma
     coefnames::Vector{String}
     opt_res::NamedTuple
     robust::Union{Nothing,NamedTuple} = nothing
-    # ---- added in wave W5 (defaults keep older constructors, e.g. robust(), working)
+    # ---- added later (defaults keep older constructors, e.g. robust(), working)
     h_nlevels::Vector{Int} = Int[]
     h_nlevels_f::Vector{Int} = Int[]
     h_levels_f::Vector{String} = String[]
@@ -116,12 +119,17 @@ Base.@kwdef struct RmaMv <: Rma
     Rscale::String = "cor"
     sparse::Bool = false
     h_codes::Vector{Vector{Int}} = Vector{Int}[]
+    # R: x$formulas, the '~ inner | outer' formulas of 'random' (G term, then H term) as written; print needs them for
+    # the GEN / GDIAG / spatial structures (JLFIX14)
+    formulas::Union{Nothing,Vector{String}} = nothing
 end
 
 function Base.getproperty(x::RmaMv, s::Symbol)
     s === :g_nlevels_k && return getfield(x, :g_levels_k)   # name used by the task description; R's field is g.levels.k
     s === :k_eff && return getfield(x, :k)   # rma.mv sets k.eff <- k and p.eff <- p
     s === :p_eff && return getfield(x, :p)
+    # R: robust() stores the number of clusters in x$n
+    s === :n && return (x.robust === nothing ? throw(ErrorException("type RmaMv has no field n (only fits made with robust() have the number of clusters)")) : x.robust.n)
     return getfield(x, s)
 end
 Base.propertynames(x::RmaMv, private::Bool=false) = (fieldnames(RmaMv)..., :g_nlevels_k, :k_eff, :p_eff)
@@ -145,12 +153,15 @@ function _mv_factor(v, what)
         return [_lbl(x) for x in u], [searchsortedfirst(u, Float64(x)) for x in vals]
     end
     s = string.(vals)
-    u = sort(unique(s))
-    return u, [searchsortedfirst(u, x) for x in s]
+    u = sort(unique(s); lt=_rcoll_lt)          # R's factor(): levels in the locale order
+    pos = Dict(x => i for (i, x) in enumerate(u))
+    return u, [pos[x] for x in s]
 end
 
 function _mv_getvar(data, name)
     data === nothing && throw(ArgumentError("A 'random' formula was specified but no 'data' were supplied."))
+    fm = match(_FACTORCALL, String(name))      # factor(v) and as.factor(v): the grouping is that of v
+    fm === nothing || (name = fm.captures[1])
     try
         return collect(data[Symbol(name)])
     catch
@@ -159,6 +170,8 @@ function _mv_getvar(data, name)
 end
 
 const _IDENT = r"^[A-Za-z_.][A-Za-z0-9_.]*$"
+const _FACTORCALL = r"^(?:as\.)?factor\(([A-Za-z_.][A-Za-z0-9_.]*)\)$"
+_mv_isvar(v) = occursin(_IDENT, v) || occursin(_FACTORCALL, v)
 
 # -> vector of (kind = :s/:g, lhs, outer, dbl)
 function _parse_random(random)
@@ -180,20 +193,23 @@ function _parse_random(random)
         lhs, rhs = String(parts[1]), String(parts[2])
         rv = String.(split(rhs, "/"))
         for v in rv
-            occursin(_IDENT, v) || throw(NotImplementedInPort("Term '$v' in the 'random' formula is not supported (only plain variable names)."))
+            _mv_isvar(v) || throw(NotImplementedInPort("Term '$v' in the 'random' formula is not supported (only variable names and factor(variable))."))
         end
         if lhs == "1"
-            push!(terms, (kind=:s, lhs=lhs, outer=rv, dbl=dbl))
+            push!(terms, (kind=:s, lhs=lhs, outer=rv, dbl=dbl, src=String(f)))
         else
             length(rv) > 1 && throw(ArgumentError("Cannot use '~ inner | outer1/outer2' type terms in the 'random' argument."))
-            push!(terms, (kind=:g, lhs=lhs, outer=rv, dbl=dbl))
+            push!(terms, (kind=:g, lhs=lhs, outer=rv, dbl=dbl, src=String(f)))
         end
     end
     count(t -> t.kind == :g, terms) > 2 && throw(ArgumentError("Only up to two '~ inner | outer' formulas allowed in the 'random' argument."))
     return terms
 end
 
-_mv_expand1(x, n) = length(x) == 1 ? fill(float(ismissing(x[1]) ? NaN : x[1]), n) : Float64[ismissing(v) ? NaN : float(v) for v in x]
+# R's NA ('estimate this component') is `missing` or NaN here; `nothing` (also inside a vector) means the same.
+_mv_na2nan(v) = (v === missing || v === nothing) ? NaN : float(v)
+_mv_expand1(x, n) = (x === missing || x === nothing) ? fill(NaN, n) :
+                    length(x) == 1 ? fill(_mv_na2nan(first(x)), n) : Float64[_mv_na2nan(v) for v in x]
 
 # lower-triangle (column-major) positions of an n x n matrix
 _lowtri(n) = [(i, j) for j in 1:n for i in (j + 1):n]
@@ -323,6 +339,24 @@ function _proc_aftersub(isG::Bool, st::String, inner, innerM, outer, names, tau2
             values, tau2s, rhos, tau2=tau2v, rho=rhov, Z1, Z2, nin)
 end
 
+# Great-circle distance in km between two points given in decimal degrees, on the WGS-84 ellipsoid (the formula of
+# sp_gcdist() in the R package sp, which spDists(longlat=TRUE) calls).
+function _gcdist(lon1, lon2, lat1, lat2)
+    if abs(lat1 - lat2) < eps()
+        abs(lon1 - lon2) < eps() && return 0.0
+        abs((abs(lon1) + abs(lon2)) - 360.0) < eps() && return 0.0
+    end
+    a = 6378.137; f = 1.0 / 298.257223563; d2r = pi / 180
+    F = (lat1 + lat2) * d2r / 2; G = (lat1 - lat2) * d2r / 2; L = (lon1 - lon2) * d2r / 2
+    sinG2 = sin(G)^2; cosG2 = cos(G)^2; sinF2 = sin(F)^2; cosF2 = cos(F)^2; sinL2 = sin(L)^2; cosL2 = cos(L)^2
+    S = sinG2 * cosL2 + cosF2 * sinL2
+    C = cosG2 * cosL2 + sinF2 * sinL2
+    w = atan(sqrt(S / C))
+    R = sqrt(S * C) / w
+    H1 = (3 * R - 1) / (2 * C); H2 = (3 * R + 1) / (2 * S)
+    return 2 * w * a * (1 + f * H1 * sinF2 * cosG2 - f * H2 * cosF2 * sinG2)
+end
+
 # distance matrix of the (non-NA) inner variables for the spatial structures
 function _dist_matrix(spec, innerM_k, first_labels, st)
     if spec isa Tuple && length(spec) == 2 && spec[2] isa AbstractMatrix
@@ -336,9 +370,15 @@ function _dist_matrix(spec, innerM_k, first_labels, st)
         hit = filter(m -> startswith(m, meth), ms)
         isempty(hit) && throw(ArgumentError("Argument 'dist' must be one of 'euclidean', 'maximum', 'manhattan', or 'gcd'."))
         meth = hit[1]
-        meth == "gcd" && throw(NotImplementedInPort("dist='gcd' (needs the sp package) is not ported."))
         n = size(innerM_k, 1)
         D = zeros(n, n)
+        if meth == "gcd"   # R: sp::spDists(Cmat, longlat=TRUE), great-circle distances in km (columns: longitude, latitude)
+            size(innerM_k, 2) == 2 || throw(ArgumentError("dist='gcd' needs exactly two inner variables (longitude and latitude)."))
+            for i in 1:n, j in 1:n
+                D[i, j] = _gcdist(innerM_k[i, 1], innerM_k[j, 1], innerM_k[i, 2], innerM_k[j, 2])
+            end
+            return D
+        end
         for i in 1:n, j in 1:n
             d = abs.(innerM_k[i, :] .- innerM_k[j, :])
             D[i, j] = meth == "euclidean" ? sqrt(sum(abs2, d)) : meth == "maximum" ? maximum(d) : sum(d)
@@ -458,7 +498,7 @@ function _proc_afterna(AS, keep::AbstractVector{Bool}, tau2::Vector{Float64}, rh
         first_labels = [_lbl(x) for x in AS.innerM[keep, 1]]
         Dmat = _dist_matrix(distspec, innerM_k, first_labels, st)
         lt = [Dmat[i, j] for (i, j) in _lowtri(size(Dmat, 1))]
-        rho_init = quantile(lt, 0.25)
+        rho_init = _plot_quantile7(lt, 0.25)   # R quantile type 7, exact (Statistics.quantile differs in the last bits)
     end
     nlev_E = size(Z1, 2)
     chol = false   # set by the caller (control$cholesky)
@@ -469,7 +509,7 @@ end
 
 # ---------------------------------------------------------------- .con.E(): G or H matrix from (transformed) parameters
 
-function _con_E(v, r, T::_Term; vctransf::Bool=true, vccov::Bool=false, cholesky::Bool=T.chol)
+function _con_E(v, r, T::_Term; vctransf::Bool=true, vccov::Bool=false, cholesky::Bool=T.chol, nearpd::Bool=false)
     st = T.struct_
     v = Float64.(v); r = Float64.(r)
     sp = _isSP(st)
@@ -518,6 +558,12 @@ function _con_E(v, r, T::_Term; vctransf::Bool=true, vccov::Bool=false, cholesky
             for i in eachindex(r); isnan(T.rho_arg[i]) || (r[i] = T.rho_arg[i]); end
         end
         E = Matrix(_con_vcov_UN(v, r; vccov=vccov))
+        if nearpd                     # R: E <- as.matrix(nearPD(E)$mat); v <- diag(E); r <- cov2cor(E)[lower.tri(E)]
+            E = _nearpd(E)
+            nn = size(E, 1)
+            v = [E[i, i] for i in 1:nn]
+            r = [E[i, j] / sqrt(E[i, i] * E[j, j]) for (i, j) in _lowtri(nn)]
+        end
     elseif st == "GDIAG"
         E = Matrix(Diagonal(v))
     elseif st in ("ID", "DIAG")
@@ -575,6 +621,13 @@ struct _MvCtx
     H::Union{Nothing,_Term}
     REMLf::Bool
     reml::Bool
+    optbeta::Bool                     # R: optbeta (beta in the parameter vector, before the variance components)
+    beta_arg::Vector{Float64}         # R: beta.arg (NaN = estimate)
+    vccon::Dict{Symbol,Vector{Float64}}   # R: vccon (empty = none)
+    nearpd::Bool                      # R: control nearpd
+    lambda1::Float64
+    lambda2::Float64
+    intercept::Bool
 end
 
 # .ll.rma.mv() up to (and including) the construction of M; `par` is in R's layout
@@ -587,6 +640,7 @@ function _mv_build(par, c::_MvCtx; vctransf::Bool=true, vccov::Bool=false, chol=
                  [isnan(c.sigma2_arg[j]) ? vars[j] : c.sigma2_arg[j] for j in 1:c.sigma2s]
         vctransf || (sigma2 = [x < 0 ? 0.0 : x for x in sigma2])
         sigma2 = [x <= eps(Float64) * 10 ? 0.0 : x for x in sigma2]
+        haskey(c.vccon, :sigma2) && (sigma2 = _mv_vccon_avg(sigma2, c.vccon[:sigma2]))
         for j in 1:c.sigma2s
             M .+= sigma2[j] .* c.D_S[j]
         end
@@ -596,7 +650,12 @@ function _mv_build(par, c::_MvCtx; vctransf::Bool=true, vccov::Bool=false, chol=
         T = c.G
         vars = par[(pos + 1):(pos + c.tau2s)]
         cors = par[(pos + c.tau2s + 1):(pos + c.tau2s + c.rhos)]
-        tau2, rho, G = _con_E(vars, cors, T; vctransf=vctransf, vccov=vccov, cholesky=chol[1])
+        tau2, rho, G = _con_E(vars, cors, T; vctransf=vctransf, vccov=vccov, cholesky=chol[1], nearpd=c.nearpd)
+        if haskey(c.vccon, :tau2) || haskey(c.vccon, :rho)
+            haskey(c.vccon, :tau2) && (tau2 = _mv_vccon_avg(tau2, c.vccon[:tau2]))
+            haskey(c.vccon, :rho) && (rho = _mv_vccon_avg(rho, c.vccon[:rho]))
+            tau2, rho, G = _con_E(tau2, rho, T; vctransf=false, vccov=vccov, cholesky=false, nearpd=c.nearpd)
+        end
         M .+= (T.Z1 * G * T.Z1') .* T.Z2Z2t
     end
     pos += c.tau2s + c.rhos
@@ -604,16 +663,29 @@ function _mv_build(par, c::_MvCtx; vctransf::Bool=true, vccov::Bool=false, chol=
         T = c.H
         vars = par[(pos + 1):(pos + c.gamma2s)]
         cors = par[(pos + c.gamma2s + 1):(pos + c.gamma2s + c.phis)]
-        gamma2, phi, H = _con_E(vars, cors, T; vctransf=vctransf, vccov=vccov, cholesky=chol[2])
+        gamma2, phi, H = _con_E(vars, cors, T; vctransf=vctransf, vccov=vccov, cholesky=chol[2], nearpd=c.nearpd)
+        if haskey(c.vccon, :gamma2) || haskey(c.vccon, :phi)
+            haskey(c.vccon, :gamma2) && (gamma2 = _mv_vccon_avg(gamma2, c.vccon[:gamma2]))
+            haskey(c.vccon, :phi) && (phi = _mv_vccon_avg(phi, c.vccon[:phi]))
+            gamma2, phi, H = _con_E(gamma2, phi, T; vctransf=false, vccov=vccov, cholesky=false, nearpd=c.nearpd)
+        end
         M .+= (T.Z1 * H * T.Z1') .* T.Z2Z2t
     end
+    # R: if (nearpd) M <- as.matrix(nearPD(M)$mat)
+    c.nearpd && (M = _nearpd(M))
     return M, sigma2, tau2, rho, gamma2, phi, G, H
 end
 
 # returns (llML, llREML, beta, vb, M, ...) or `nothing` when M is not positive definite;
 # dofit: the final fit (uses the weight matrix A when given)
 function _mv_ll(par, c::_MvCtx; dofit::Bool=false, kw...)
+    pbeta = Float64[]
+    if c.optbeta                       # R: beta <- par[1:pX]; par <- par[-c(1:pX)]
+        pbeta = par[1:c.p]
+        par = par[(c.p + 1):end]
+    end
     M, sigma2, tau2, rho, gamma2, phi, G, H = _mv_build(par, c; kw...)
+    any(isnan, M) && return nothing        # R: chol() of a matrix with NaN fails
     C = try
         cholesky(Symmetric(M))
     catch
@@ -628,7 +700,8 @@ function _mv_ll(par, c::_MvCtx; dofit::Bool=false, kw...)
     end
     stXWX = inv(CX)
     if !dofit || c.A === nothing
-        beta = stXWX * (c.X' * W * c.Y)
+        beta = c.optbeta ? copy(pbeta) : stXWX * (c.X' * W * c.Y)
+        beta = [isnan(c.beta_arg[j]) ? beta[j] : c.beta_arg[j] for j in 1:c.p]
         vb = stXWX
     else
         CA = try
@@ -638,11 +711,16 @@ function _mv_ll(par, c::_MvCtx; dofit::Bool=false, kw...)
         end
         stXAX = inv(CA)
         beta = stXAX * (c.X' * c.A * c.Y)
+        beta = [isnan(c.beta_arg[j]) ? beta[j] : c.beta_arg[j] for j in 1:c.p]
         vb = stXAX * (c.X' * c.A * M * c.A * c.X) * stXAX
         vb = (vb .+ vb') ./ 2
     end
     res = c.Y .- c.X * beta
     RSS = dot(res, W * res)
+    if c.optbeta && (c.lambda1 > 0 || c.lambda2 > 0)   # R: penalty on the coefficients (not the intercept)
+        bpen = c.intercept ? beta[2:end] : beta
+        RSS += c.lambda1 * sum(abs.(bpen)) + c.lambda2 * dot(bpen, bpen)
+    end
     k, p = c.k, c.p
     ldM = logdet(C)
     llML = -k / 2 * log(2 * pi) - ldM / 2 - RSS / 2
@@ -713,7 +791,7 @@ function _mv_Rscale(Rscale)
     exact = filter(==(s), ["none", "cor", "cor0", "cov0"])
     !isempty(exact) && return exact[1]
     hit = filter(m -> startswith(m, s), ["none", "cor", "cor0", "cov0"])
-    length(hit) == 1 || throw(ArgumentError("'arg' should be one of 'none', 'cor', 'cor0', 'cov0'"))
+    length(hit) == 1 || throw(ArgumentError("'arg' should be one of “none”, “cor”, “cor0”, “cov0”"))
     return hit[1]
 end
 
@@ -777,6 +855,18 @@ function _mv_process_R(R, s_names, s_levels_lab, s_levels_f_lab, Rscale)
     return Rl, Rfix, true
 end
 
+# R: .anyNAv() (misc.func.hidden.rma.mv.r): rows of V with an NA, looking only at the columns with a non-NA diagonal
+function _mv_anyNAv(V::AbstractMatrix)
+    k = size(V, 1)
+    ok = [!isnan(V[i, i]) for i in 1:k]
+    idx = findall(ok)
+    out = .!ok
+    for i in idx
+        out[i] = any(isnan, V[i, idx])
+    end
+    out
+end
+
 # ---------------------------------------------------------------- rma_mv
 
 """
@@ -784,13 +874,15 @@ end
            dfs="residual", level=95, btt, R, Rscale="cor", sigma2, tau2, rho, gamma2, phi, W,
            cvvc=false, sparse=false, dist, control) -> RmaMv
 
-Port of R's `rma.mv()`. `V` is a `k x k` matrix (e.g. from [`vcalc`](@ref)), a vector of sampling
+Translation of R's `rma.mv()`. `V` is a `k x k` matrix (e.g. from [`vcalc`](@ref)), a vector of sampling
 variances, or a scalar. `mods` is a numeric matrix/vector or a formula string (`"~ outcome - 1"`; variables
 looked up in `data`, a `NamedTuple` or `Dict`). `random` is a formula string or a vector of strings:
 `"~ 1 | a"`, `"~ 1 | a/b"`, and up to two `"~ inner | outer"` terms (`struct_` is a string or a vector of
-two strings for the two terms; it replaces R's `struct`, a Julia keyword). Structures: CS, HCS, UN, AR, HAR,
+two strings for the two terms; it replaces R's `struct`, a Julia keyword); a variable may be written as
+`factor(a)`. Structures: CS, HCS, UN, AR, HAR,
 CAR, ID, DIAG, SPEXP, SPGAU, SPLIN, SPRAT, SPSPH (inner formula `"~ px + py | g"`; `dist` is a method name
-("euclidean", "maximum", "manhattan"), a distance matrix (rows/columns labelled `1:n` unless given as a
+("euclidean", "maximum", "manhattan", or "gcd" for great-circle distances in km between points given as
+longitude and latitude in decimal degrees), a distance matrix (rows/columns labelled `1:n` unless given as a
 `(labels, matrix)` tuple), or a vector of one or two such entries), GEN and GDIAG (inner formula expanded
 to a model matrix; `"~ x || id"` selects GDIAG). `R` is a `Dict` from a `~ 1 | factor` name to a matrix (or a
 `(labels, matrix)` tuple). `sigma2`, `tau2`, `rho`, `gamma2`, `phi` fix variance components (`NaN`/`missing`
@@ -801,19 +893,63 @@ dense algebra is used. `method` is "FE"/"EE"/"CE"/"ML"/"REML".
 The objective is R's, with R's parametrisation (log variances, atanh correlations, Cholesky factor for
 UN/GEN) and R's starting values. `control` may set `optimizer` ("nlminb" default, "optim" with `optmethod`
 "Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "nlm", "uobyqa", "newuoa", "bobyqa", "nloptr", "subplex", "ucminf").
-Nelder-Mead, BFGS and CG are R's own `optim()` algorithms; every other optimizer, including the default
-`nlminb`, is mapped to BFGS plus Newton polishing (see `PROVENANCE-W5-mv.md`).
-Not ported (raise [`NotImplementedInPort`](@ref)): `optbeta`, `vccon`, `subset`, phylogenetic structures.
+The default `nlminb` is R's own algorithm (the PORT library's routine DRMNF, with the optimizer controls such as `rel_tol`,
+`iter_max`, `eval_max`), and Nelder-Mead, BFGS, CG and L-BFGS-B are R's own `optim()` algorithms; hjk, nmk, mads, lbfgsb3c,
+BBoptim, Rcgmin and Rvmmin stop with R's "Please install the '...' package" error (those packages are not installed on the machine
+that made the oracles); every other optimizer is replaced by BFGS plus Newton polishing, which differs from R (see `PROVENANCE-rma-mv.md`). When `nlminb` reports singular or false
+convergence (code 7 or 8), R may stop with an error; here the fit is retried with the BFGS plus Newton optimizer and
+a warning is given. The fits where R stops and the fits where the warning appears are close but not identical
+(see `COMPATIBILITY.md`).
+`yi`, `V`, `W`, `slab` and `subset` may be column names (`Symbol`) of `data` (a `NamedTuple`, `Dict`, an
+[`Escalc`](@ref) or a table); `yi` may also be a two-sided formula string (`"yi ~ x"`). `subset` is a logical or
+(1-based) index vector, applied after the model matrix is built from all rows, as in R. `tdist = true` is
+`test = "t"`. `na_action` ("na.omit", "na.exclude", "na.pass", "na.fail") is R's `options(na.action)`.
+`optbeta = true` puts the coefficients into the optimised parameter vector; `lambda1` / `lambda2` (penalties on the
+coefficients other than the intercept) imply `optbeta`; `beta` fixes coefficients (`NaN` = estimate); `vccon` makes
+variance components equal; `control` may set `nearpd` (Matrix::nearPD); `restart = true` starts at the estimates of
+the previous fit. All as in R.
+Not implemented (an error is raised): phylogenetic structures, `interaction()` and other calls in a `random` formula.
 """
-function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing, struct_="CS", intercept::Bool=true,
+function rma_mv(yi=nothing, V=nothing; data=nothing, W=nothing, test="z", tdist=nothing, digits=nothing, kwargs...)
+    yi0, V0, W0 = yi, V, W
+    yi, V, kw, cols = _fit_resolve(yi, V, data, kwargs; colargs=(:slab, :subset), modargs=(:mods,))
+    W = _fit_getx(W, cols, "W")
+    # R: tdist = TRUE / FALSE (older spelling of test = "t" / "z")
+    tdist === true && (test = "t")
+    tdist === false && (test = "z")
+    res = _rma_mv_fit(yi, V; data=cols, W=W, test=test, kw...)
+    _set_fit_digits!(res, digits)                       # R: x$digits
+    # R: x$call, for update() and formula()
+    _record_fit_call!(res, rma_mv, (yi0, V0),
+                      (; (k => v for (k, v) in ((:data, data), (:W, W0), (:test, test),
+                                                 (:tdist, tdist), (:digits, digits)) if v !== nothing)..., kwargs...))
+    return res
+end
+
+function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing, struct_="CS", intercept::Bool=true,
                 method="REML", test="z", dfs="residual", level=95, btt=nothing, sigma2=nothing, tau2=nothing,
                 rho=nothing, gamma2=nothing, phi=nothing, W=nothing, R=nothing, Rscale="cor", cvvc=false,
                 dist=nothing, control=nothing, verbose=false, sparse::Bool=false, subset=nothing, measure="GEN",
-                optbeta::Bool=false)
+                optbeta::Bool=false, na_action="na.omit", vccon=nothing, restart::Bool=false, beta=nothing,
+                lambda1=0.0, lambda2=0.0)
+    na_action = String(na_action)
+    na_action in ("na.omit", "na.exclude", "na.fail", "na.pass") ||
+        throw(ArgumentError("Unknown 'na.action' specified under options()."))
+    yi === nothing && throw(ArgumentError("Must specify the 'yi' argument."))
     method = String(method)
     method in ("FE", "EE", "CE", "ML", "REML") || throw(ArgumentError("Unknown 'method' specified."))
-    optbeta && throw(NotImplementedInPort("optbeta=true is not ported."))
-    subset === nothing || throw(NotImplementedInPort("'subset' is not ported."))
+    # R: .chkvccon() on the user's values of the variance components (before they are expanded)
+    vcc = Dict{Symbol,Vector{Float64}}()
+    if vccon !== nothing
+        for (kk, vv) in pairs(vccon)
+            vcc[Symbol(kk)] = Float64.(collect(vv isa AbstractVector ? vv : [vv]))
+        end
+        sigma2 = _mv_chkvccon(get(vcc, :sigma2, nothing), sigma2, "sigma2")
+        tau2 = _mv_chkvccon(get(vcc, :tau2, nothing), tau2, "tau2")
+        rho = _mv_chkvccon(get(vcc, :rho, nothing), rho, "rho")
+        gamma2 = _mv_chkvccon(get(vcc, :gamma2, nothing), gamma2, "gamma2")
+        phi = _mv_chkvccon(get(vcc, :phi, nothing), phi, "phi")
+    end
     struct_ = struct_ isa AbstractString ? [String(struct_), String(struct_)] : String.(collect(struct_))
     allst = ("CS", "HCS", "UN", "AR", "HAR", "CAR", "ID", "DIAG", "SPEXP", "SPGAU", "SPLIN", "SPRAT", "SPSPH", "GEN", "GDIAG")
     any(s -> !(s in allst), struct_) && throw(ArgumentError("Unknown 'struct' specified."))
@@ -841,13 +977,13 @@ function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing,
     known_con = (:verbose, :optimizer, :optmethod, :parallel, :cl, :ncpus, :REMLf, :evtol, :nearpd, :hessianCtrl, :hesstol,
                  :hesspack, :check_k_gtr_1, :mfmaxit, :sigma2_init, :tau2_init, :rho_init, :gamma2_init, :phi_init, :cholesky)
     uc_all = _ctrl_dict(control)
-    uc = Dict{Symbol,Any}(k => v for (k, v) in uc_all if k in known_con)
-    optcontrol = Dict{Symbol,Any}(k => v for (k, v) in uc_all if !(k in known_con))
+    # R: con.pos <- pmatch(names(control), names(con)); unmatched names are passed to the optimizer
+    uc, optcontrol = _match_control(uc_all, known_con)
     REMLf = get(uc, :REMLf, true)
     evtol = get(uc, :evtol, 1e-7)
     hesstol = get(uc, :hesstol, sqrt(eps(Float64)))
     chk_k1 = get(uc, :check_k_gtr_1, true)
-    get(uc, :nearpd, false) && throw(NotImplementedInPort("control nearpd=TRUE is not ported."))
+    nearpd = get(uc, :nearpd, false) == true
     alpha = _level(level)
 
     # ----- yi, V
@@ -894,8 +1030,24 @@ function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing,
         throw(ArgumentError("Number of rows in the model matrix ($(size(modsM, 1))) does not match the length of the outcome vector ($k_all)."))
     end
     mods_formula && (intercept = false)
+    if slab !== nothing
+        any(ismissing, slab) && throw(ArgumentError("NAs in study labels."))
+        length(slab) == k_all || throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not correspond to the size of the dataset ($k_all)."))
+    end
     slabv = slab === nothing ? string.(1:k_all) : string.(slab)
     ids = collect(1:k_all)
+
+    # ----- subset (R: after the model matrix is built from the full data, before the random-effects structures)
+    if subset !== nothing
+        ix = _subset_idx(_fit_chk_subset(subset), k_all)
+        yi = yi[ix]; Vm = Vm[ix, ix]
+        Am === nothing || (Am = Am[ix, ix])
+        modsM === nothing || (modsM = modsM[ix, :])
+        slabv = slabv[ix]; ids = ids[ix]
+        data isa NamedTuple && (data = map(c -> (c isa AbstractVector && length(c) == k_all) ? c[ix] : c, data))
+        k_all = length(yi)
+    end
+    allunique(slabv) || (slabv = _make_unique(slabv))
 
     # ----- random effects structure (before NA removal)
     terms = _parse_random(!(method in ("FE", "EE", "CE")) ? random : nothing)
@@ -949,7 +1101,7 @@ function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing,
             nmi = [all(x -> abs(x - 1) < 1e-8, Mi[:, j]) ? "intrcpt" : nmi[j] for j in 1:size(Mi, 2)]
             AS[ti] = _proc_aftersub(ti == 1, gs, nothing, Mi, outer, vcat(nmi, t.outer[1]), tau2a, rhoa, k_all)
         else
-            occursin(_IDENT, t.lhs) || throw(NotImplementedInPort("Term '$(t.lhs)' in the 'random' formula is not supported (only plain variable names)."))
+            _mv_isvar(t.lhs) || throw(NotImplementedInPort("Term '$(t.lhs)' in the 'random' formula is not supported (only variable names and factor(variable))."))
             inner = _mv_getvar(data, t.lhs)
             length(inner) == k_all || throw(ArgumentError("Length of the variables specified via the 'random' argument does not match the length of the data."))
             AS[ti] = _proc_aftersub(ti == 1, gs, inner, nothing, outer, [t.lhs, t.outer[1]], tau2a, rhoa, k_all)
@@ -959,12 +1111,16 @@ function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing,
     gamma2s = withH ? AS[2].tau2s : 1; phis = withH ? AS[2].rhos : 1
 
     # ----- NAs
-    has_na = [isnan(yi[i]) || (modsM !== nothing && any(isnan, modsM[i, :])) || (!V0 && any(isnan, Vm[i, :])) ||
+    # R: .anyNAv(V) checks row i of V only over the columns whose diagonal is not NA (a row with an NA variance is
+    # dropped, but its NA covariances do not drop the rows it is correlated with)
+    Vna = V0 ? falses(k_all) : _mv_anyNAv(Vm)
+    has_na = [isnan(yi[i]) || (modsM !== nothing && any(isnan, modsM[i, :])) || Vna[i] ||
               (Am !== nothing && any(isnan, Am[i, :])) for i in 1:k_all]
     not_na = .!has_na
     yi_f = copy(yi)
     k_f = k_all
     if any(has_na)
+        na_action == "na.fail" && throw(ArgumentError("Missing values in data."))
         @warn "$(sum(has_na)) row$(sum(has_na) > 1 ? "s" : "") with NAs omitted from model fitting."
     end
     yi = yi[not_na]; Vk = Vm[not_na, not_na]
@@ -1016,6 +1172,16 @@ function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing,
     int_only = p == 1 && _is_intercept(X[:, 1])
     btt = _set_btt(btt, p, int_incl, xn)
     m = length(btt)
+    # R: fixed fixed-effects ('beta'; NA = estimate), optbeta, lambda1 / lambda2 (imply optbeta)
+    beta_arg = fill(NaN, p)
+    if beta !== nothing
+        bv = Float64[ismissing(z) ? NaN : float(z) for z in (beta isa AbstractVector ? beta : [beta])]
+        length(bv) == p || throw(ArgumentError("Length of the 'beta' argument ($(length(bv))) does not match the actual number of fixed effects ($p)."))
+        beta_arg = bv
+    end
+    beta_est = isnan.(beta_arg)
+    optbeta && W !== nothing && throw(ArgumentError("Cannot use custom weights when 'optbeta=TRUE'."))
+    (lambda1 > 0 || lambda2 > 0) && (optbeta = true)
 
     # ----- random effects design after NA removal
     s_codes = Vector{Vector{Int}}(); s_levels = Vector{Vector{String}}(); D_S = Matrix{Float64}[]
@@ -1095,12 +1261,12 @@ function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing,
             bb = X \ Y
             total = sum(abs2, Y .- X * bb) / (k - p)
         else
-            total = var(Y) / 100
+            total = _r_var(Float64.(vec(Y))) / 100
         end
     else
         sX = U * X; sY = U * Y
         beta_FE = (sX' * sX) \ (sX' * sY)
-        total = max(0.001 * (sig_s + tau_s + gam_s), var(Y .- X * beta_FE) - 1 / mean(1 ./ [Vk[i, i] for i in 1:k]))
+        total = max(0.001 * (sig_s + tau_s + gam_s), _r_var(Float64.(vec(Y .- X * beta_FE))) - 1 / _r_mean(Float64[1 / Vk[i, i] for i in 1:k]))
         QE = sum(abs2, sY .- sX * beta_FE)
     end
     init_each = total / (sig_s + tau_s + gam_s)
@@ -1113,6 +1279,21 @@ function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing,
     haskey(uc, :rho_init) && (rho_init = _mv_expand1(uc[:rho_init], length(rho_init)))
     haskey(uc, :gamma2_init) && (gamma2_init = _mv_expand1(uc[:gamma2_init], gam_s))
     haskey(uc, :phi_init) && (phi_init = _mv_expand1(uc[:phi_init], length(phi_init)))
+    if restart     # R: restart at the estimates of the last rma.mv() fit (same type/number of components only)
+        lp = _MV_LAST_PARS[]
+        bad(v, n) = v === nothing || length(v) != n
+        okr = !(withS && (lp === nothing || bad(lp.sigma2, sigma2s))) && !(withG && (lp === nothing || bad(lp.tau2, tau2s))) &&
+              !(withG && (lp === nothing || bad(lp.rho, rhos))) && !(withH && (lp === nothing || bad(lp.gamma2, gamma2s))) &&
+              !(withH && (lp === nothing || bad(lp.phi, phis)))
+        okr || throw(ArgumentError("Restarting for a different model than the initial one."))
+        if lp !== nothing
+            lp.sigma2 === nothing || (sigma2_init = _mv_expand1(copy(lp.sigma2), sig_s))
+            lp.tau2 === nothing || (tau2_init = _mv_expand1(copy(lp.tau2), tau_s))
+            lp.rho === nothing || (rho_init = _mv_expand1(copy(lp.rho), length(rho_init)))
+            lp.gamma2 === nothing || (gamma2_init = _mv_expand1(copy(lp.gamma2), gam_s))
+            lp.phi === nothing || (phi_init = _mv_expand1(copy(lp.phi), length(phi_init)))
+        end
+    end
     withS && any(<=(0), sigma2_init) && throw(ArgumentError("Value(s) of 'sigma2.init' must be > 0."))
     function _chk_init(w, st, vi_, ri_, vn, rn)
         w || return
@@ -1159,7 +1340,16 @@ function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing,
     ft, fr = _free_block(withG, G_T); append!(free, ft); append!(free, fr)
     ft, fr = _free_block(withH, H_T); append!(free, ft); append!(free, fr)
 
-    ctx = _MvCtx(Y, Vk, Ak, X, k, p, withS, sigma2s, tau2s, rhos, gamma2s, phis, D_S, sigma2_arg, G_T, H_T, REMLf, method == "REML")
+    ctx = _MvCtx(Y, Vk, Ak, X, k, p, withS, sigma2s, tau2s, rhos, gamma2s, phis, D_S, sigma2_arg, G_T, H_T, REMLf, method == "REML",
+                 optbeta, beta_arg, vcc, nearpd, Float64(lambda1), Float64(lambda2), intercept)
+    # R: every objective evaluation outside a Hessian puts the current variance components into .metafor (restart=TRUE)
+    _store_pars(r) = (_MV_LAST_PARS[] = (sigma2=withS ? copy(r.sigma2) : nothing, tau2=withG ? copy(r.tau2) : nothing,
+                                         rho=withG ? copy(r.rho) : nothing, gamma2=withH ? copy(r.gamma2) : nothing,
+                                         phi=withH ? copy(r.phi) : nothing))
+    if optbeta                         # R: par = c(rep(0, p), variance components); beta values always in the vector
+        par0 = vcat(zeros(p), par0)
+        free = vcat(fill(true, p), free)
+    end
     reml = method == "REML"
 
     # ----- optimisation
@@ -1170,21 +1360,23 @@ function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing,
     end
     par = copy(par0)
     opt_res = (par=par0, converged=true, value=NaN, optimizer=optimizer, optmethod=optmethod, mapped=false, algorithm="none")
-    if !(method in ("FE", "EE", "CE")) && (withS || withG) && any(free)
+    if optbeta || (!(method in ("FE", "EE", "CE")) && (withS || withG) && any(free))
         fidx = findall(free)
         function negll_full(pr)
             r = _mv_ll(pr, ctx)
             r === nothing && return Inf
+            _store_pars(r)
             v = reml ? -r.llREML : -r.llML
             return isnan(v) ? Inf : v
         end
         negll(z) = (pr = copy(par0); pr[fidx] = z; negll_full(pr))
-        res = _mv_optimize(optimizer, optmethod, negll_full, negll, par0, fidx, optcontrol)
+        res = _mv_optimize(optimizer, optmethod, negll_full, negll, par0, fidx, optcontrol;
+                           explicit=haskey(uc, :optimizer), verbose=_verbose_level(get(uc, :verbose, verbose)) > 0)
         # spatial range parameters make the likelihood multimodal: also start from other ranges, keep the best
         if res.mapped && ((withG && _isSP(gstruct[1])) || (withH && _isSP(gstruct[2])))
             rpos = Int[]
-            withG && _isSP(gstruct[1]) && push!(rpos, sigma2s + tau2s + 1)
-            withH && _isSP(gstruct[2]) && push!(rpos, sigma2s + tau2s + rhos + gamma2s + 1)
+            withG && _isSP(gstruct[1]) && push!(rpos, (optbeta ? p : 0) + sigma2s + tau2s + 1)
+            withH && _isSP(gstruct[2]) && push!(rpos, (optbeta ? p : 0) + sigma2s + tau2s + rhos + gamma2s + 1)
             # Restart from other ranges only when the single-start fit sits on the flat plateau (the objective does not change
             # when the range is shrunk towards 0): there nlminb moves away, our line search does not.  A fit that is already a
             # genuine local optimum is kept, because R stops at such optima too (e.g. sp-SPGAU, where a higher mode exists).
@@ -1214,13 +1406,58 @@ function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing,
             @warn "Saturated model: estimated variance components set to 0 as in R."
         end
         opt_res = res
+        # R: with an objective that is never finite (M not positive definite everywhere), nlminb() returns and the final
+        # fit stops with "Final variance-covariance matrix is not positive definite."
+        isfinite(res.value) || (_mv_ll(par, ctx; dofit=true) === nothing &&
+                                throw(ErrorException("Final variance-covariance matrix is not positive definite.")))
         isfinite(res.value) || throw(ErrorException("Optimizer failed to find a finite objective value."))
-        res.converged || throw(ErrorException("Optimizer ($optimizer) did not achieve convergence."))
+        # R's message carries the optimizer's code; for nlminb every case that gets here (PORT codes 7 and 8, retried by
+        # the stand-in above) is convergence = 1 there
+        res.converged || throw(ErrorException("Optimizer ($optimizer) did not achieve convergence" *
+                                              (optimizer == "nlminb" ? " (convergence = 1)." :
+                                               hasproperty(res, :convergence) ? " (convergence = $(res.convergence))." : ".")))
     end
 
     fit = _mv_ll(par, ctx; dofit=true)
     fit === nothing && throw(ErrorException("Final variance-covariance matrix is not positive definite."))
+    _store_pars(fit)
     beta = fit.beta; vb = fit.vb; M = fit.M
+    if optbeta
+        # R: vb from the inverse Hessian (numDeriv, at the optimum, transformed scale) of all parameters; rows and
+        # columns that are (essentially) all zero (fixed elements) are dropped first
+        vb = fill(NaN, p, p)
+        hfb(x) = (r = _mv_ll(x, ctx); r === nothing ? Inf : (v = reml ? -r.llREML : -r.llML; isnan(v) ? Inf : v))
+        hcr = 8
+        hc = get(uc, :hessianCtrl, nothing)
+        if hc !== nothing
+            for (kk, vv) in pairs(hc)
+                String(kk) == "r" && (hcr = Int(vv))
+            end
+        end
+        hb = try
+            _numderiv_hessian(hfb, par; r=hcr)
+        catch
+            nothing
+        end
+        if hb === nothing
+            @warn "Error when trying to compute the Hessian."
+        else
+            hest = [!all(abs.(hb[i, :]) .<= hesstol) for i in 1:size(hb, 1)]
+            if any(hest)
+                hs = hb[hest, hest]
+                vv = _chol2inv(hs)
+                if vv === nothing || any(isnan, vv) || any(isinf, vv)
+                    @warn "Error when trying to invert the Hessian."
+                else
+                    sel = findall(hest[1:p])           # beta columns among the kept ones come first
+                    vb[sel, sel] = Matrix(vv)[1:length(sel), 1:length(sel)]
+                end
+            end
+        end
+    else
+        vb = copy(vb)
+        vb[.!beta_est, :] .= NaN; vb[:, .!beta_est] .= NaN
+    end
     sigma2_hat = withS ? fit.sigma2 : [0.0]
     tau2_hat = withG ? fit.tau2 : [0.0]
     rho_hat = withG ? fit.rho : [0.0]
@@ -1252,7 +1489,7 @@ function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing,
     vb = s2w .* vb
     QM = try
         bb = beta[btt]
-        dot(bb, cholesky(Symmetric(vb[btt, btt])) \ bb)
+        any(isnan, vb[btt, btt]) ? NaN : dot(bb, cholesky(Symmetric(vb[btt, btt])) \ bb)
     catch
         NaN
     end
@@ -1362,7 +1599,19 @@ function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing,
     n_free_r = withG ? count(isnan, G_T.rho_arg) : 0
     n_free_g = withH ? count(isnan, H_T.tau2_arg) : 0
     n_free_p = withH ? count(isnan, H_T.rho_arg) : 0
-    parms = p + n_free_s + n_free_t + n_free_r + n_free_g + n_free_p
+    if !isempty(vcc)
+        # with vccon, a group of constrained components is one parameter. R 5.3-4 counts
+        # length(unique(vccon$x)) - sum(x.fix) for each component named in vccon and 0 for the others (so an estimated
+        # rho is not counted and fixed values can make the count negative; POSSIBLE-R-ISSUES.md, JLFIX12); here each
+        # component counts its estimated groups
+        ngrp(argv, key) = (haskey(vcc, key) && length(vcc[key]) == length(argv)) ? length(unique(vcc[key][isnan.(argv)])) : count(isnan, argv)
+        n_free_s = withS ? ngrp(sigma2_arg, :sigma2) : 0
+        n_free_t = withG ? ngrp(G_T.tau2_arg, :tau2) : 0
+        n_free_r = withG ? ngrp(G_T.rho_arg, :rho) : 0
+        n_free_g = withH ? ngrp(H_T.tau2_arg, :gamma2) : 0
+        n_free_p = withH ? ngrp(H_T.rho_arg, :phi) : 0
+    end
+    parms = count(beta_est) + n_free_s + n_free_t + n_free_r + n_free_g + n_free_p
     llML = fit.llML; llREML = fit.llREML
     devML = allvipos ? -2 * (llML - ll_QE) : -2 * llML
     AICML = -2 * llML + 2 * parms
@@ -1370,8 +1619,11 @@ function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing,
     AICcML = -2 * llML + 2 * parms * max(k, parms + 2) / (max(k, parms + 2) - parms - 1)
     devREML = -2 * (llREML - 0)
     AICREML = -2 * llREML + 2 * parms
-    BICREML = -2 * llREML + parms * log(k - p)
-    AICcREML = -2 * llREML + 2 * parms * max(k - p, parms + 2) / (max(k - p, parms + 2) - parms - 1)
+    # R: p <- sum(beta.est) before the fit statistics (rma.mv.r), so coefficients fixed with 'beta' are not counted; this
+    # reduced p is also the stored x$p / x$p.eff that methods read (df.residual, ranef's ddf, predict, anova, robust, ...)
+    p_est = count(beta_est)
+    BICREML = -2 * llREML + parms * log(k - p_est)
+    AICcREML = -2 * llREML + 2 * parms * max(k - p_est, parms + 2) / (max(k - p_est, parms + 2) - parms - 1)
     fit_stats = (ML=[llML, devML, AICML, BICML, AICcML], REML=[llREML, devREML, AICREML, BICREML, AICcREML])
 
     vc_fix = (sigma2=withS ? .!isnan.(sigma2_arg) : Bool[], tau2=withG ? .!isnan.(G_T.tau2_arg) : Bool[],
@@ -1385,10 +1637,11 @@ function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing,
         a = AS[1]
         g_inner_f = (a.sp || a.gen) ? a.keys : [a.inner_lv[c] for c in a.inner_codes]
     end
+    # p = p_est: R stores the reduced p <- sum(beta.est) (and p.eff <- p) when 'beta' fixes coefficients (JLFIX14)
     return RmaMv(; beta=beta, se=se, zval=zval, pval=pval, ci_lb=ci_lb, ci_ub=ci_ub, vb=vb,
         sigma2=sigma2_hat, tau2=tau2_hat, rho=rho_hat, gamma2=gamma2_hat, phi=phi_hat,
         QE=QE, QEdf=QEdf, QEp=QEp, QM=QM, QMdf=QMdf, QMp=QMp,
-        k=k, k_f=k_f, k_all=k_all, p=p, parms=parms, int_only=int_only, int_incl=int_incl, intercept=intercept,
+        k=k, k_f=k_f, k_all=k_all, p=p_est, parms=parms, int_only=int_only, int_incl=int_incl, intercept=intercept,
         allvipos=allvipos, coef_na=collect(coef_na), yi=yi, vi=vi, V=Vk, X=X, yi_f=yi_f, X_f=Xf, M=M,
         G=G, H=H, not_na=collect(not_na), ids=ids, slab=slabv, measure=String(measure), method=method,
         weighted=true, test=test, dfs=dfs_out, ddf=ddf, s2w=s2w, btt=btt, m=m, level=alpha, fit_stats=fit_stats,
@@ -1402,24 +1655,24 @@ function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing,
         h_nlevels=withH ? [hI.nlev_k, hI.nout_k] : Int[], h_nlevels_f=withH ? [hI.nlev_f, hI.nout_f] : Int[],
         h_levels_f=withH ? String.(hI.inner_lv) : String[], h_levels_k=withH ? hI.levels_k : Int[],
         h_levels_comb_k=withH ? hI.comb : Int[], vvc=vvc, W=Ak, withR=withR, Rscale=Rscale, sparse=sparse,
-        h_codes=h_codes)
+        h_codes=h_codes, formulas=withG ? String[t.src for t in g_terms] : nothing)
 end
 
 # ---------------------------------------------------------------- predict
 
 """
-    predict(x::RmaMv; newmods=nothing, intercept=nothing, tau2_levels=nothing, level=nothing,
+    _predict_rma_mv_core(x::RmaMv; newmods=nothing, intercept=nothing, tau2_levels=nothing, level=nothing,
             adjust=false, pi_type="default") -> NamedTuple
 
-Port of `predict.rma()` for `rma.mv` objects: `pred`, `se`, `ci_lb`, `ci_ub`, `pi_lb`, `pi_ub` (the
+Translation of `predict.rma()` for `rma.mv` objects: `pred`, `se`, `ci_lb`, `ci_ub`, `pi_lb`, `pi_ub` (the
 prediction interval adds `sum(sigma2)` and, for a single `tau2`, `tau2`; with several `tau2` values it
 needs `tau2_levels`, else the bounds are `NaN`). Without `newmods`, intercept-only models give one
 prediction per `tau2` (one without a G term) and models with moderators give fitted values for all `k_f`
-rows. Not ported: `hetvar`, `prob`, `transf`, `gamma2_levels`, `pi_type = "riley"/"t"`.
+rows. Not translated: `hetvar`, `prob`, `transf`, `gamma2_levels`, `pi_type = "riley"/"t"`.
 """
-function predict(x::RmaMv; newmods=nothing, intercept=nothing, tau2_levels=nothing, level=nothing,
+function _predict_rma_mv_core(x::RmaMv; newmods=nothing, intercept=nothing, tau2_levels=nothing, level=nothing,
                  adjust::Bool=false, pi_type::AbstractString="default")
-    pi_type in ("default", "simple") || throw(NotImplementedInPort("pi_type='$pi_type' is not ported."))
+    pi_type in ("default", "simple") || throw(NotImplementedInPort("pi_type='$pi_type' is not implemented here; use predict()."))
     alpha = level === nothing ? x.level : _level(level)
     x.int_only && newmods !== nothing && throw(ArgumentError("Cannot specify new moderator values for models without moderators."))
     int_spec = intercept !== nothing

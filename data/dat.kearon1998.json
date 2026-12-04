@@ -1,0 +1,92 @@
+{
+  "name": "dat.kearon1998",
+  "title": "Studies on the Accuracy of Venous Ultrasonography for the Diagnosis of Deep Venous Thrombosis",
+  "description": "Results from diagnostic accuracy studies examining the accuracy of venous ultrasonography for the diagnosis of deep venous thrombosis.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.kearon1998.csv",
+  "nrow": 34,
+  "ncol": 8,
+  "columns": [
+    {
+      "name": "id",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study id",
+      "n_missing": 0
+    },
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "n_missing": 0,
+      "description_note": "this column is not listed in the \\format table of the Rd file"
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "patients",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "patient group (either symptomatic or asymptomatic patients)",
+      "n_missing": 0
+    },
+    {
+      "name": "tp",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of true positives",
+      "n_missing": 3
+    },
+    {
+      "name": "np",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of positive patients (cases)",
+      "n_missing": 3
+    },
+    {
+      "name": "tn",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of true negatives",
+      "n_missing": 3
+    },
+    {
+      "name": "nn",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of negative patients (non-cases)",
+      "n_missing": 3
+    }
+  ],
+  "rd_rows_without_column": ["author"],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "odds ratios", "diagnostic accuracy studies", "multivariate models", "publication bias"],
+  "details": "The studies included in the dataset examined the accuracy of venous ultrasonography for the diagnossis of a first deep venous thrombosis in symptomatic and asymptomatic patients. Cases and non-cases were determined based on contrast venography. Venous ultrasonography was then used to make a diagnosis, leading to a given number of true positives and negatives.\n\nA subset of this dataset (using only the studies with asymptomatic patients) was used by Deeks et al. (2005) to illustrate methods for detecting publication bias (or small-study effects) in meta-analyses of diagnostic accuracy studies.",
+  "source": "Kearon, C., Julian, J. A., Math, M., Newman, T. E., & Ginsberg, J. S. (1998). Noninvasive diagnosis of deep venous thrombosis. Annals of Internal Medicine, 128(8), 663–677. https://doi.org/10.7326/0003-4819-128-8-199804150-00011",
+  "source_rd": "\\source{\n   Kearon, C., Julian, J. A., Math, M., Newman, T. E., & Ginsberg, J. S. (1998). Noninvasive diagnosis of deep venous thrombosis. \\emph{Annals of Internal Medicine}, \\bold{128}(8), 663--677. \\verb{https://doi.org/10.7326/0003-4819-128-8-199804150-00011}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

@@ -1,7 +1,7 @@
-<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-only -->
 # PROVENANCE, slice S5 (text output) and the S4 figure fixes
 
-Derived from metafor 5.3-4 (pinned commit 0031b3e), Copyright (C) Wolfgang Viechtbauer, GPL-2.0-or-later.
+Derived from metafor 5.3-4 (pinned commit 0031b3e), Copyright (C) Wolfgang Viechtbauer, GPL (>= 2) in the original; this port is distributed under GPL-2.0-only (NOTICE).
 
 ## R files ported (to `print_s5.jl`)
 

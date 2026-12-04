@@ -1,18 +1,18 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
-# Slice W1 (escalc-methods): port of the methods of the "escalc" class of R metafor 5.3-4
+# Escalc-methods: translation of the methods of the "escalc" class of R metafor 5.3-4
 # (pinned commit 0031b3e): R/methods.escalc.r (`[.escalc`, `$<-.escalc`, cbind.escalc, rbind.escalc),
 # R/summary.escalc.r, R/print.escalc.r, R/aggregate.escalc.r and the internal helpers they use
 # (.get.digits, .level, .psort, .applyolim, .chksubset, .getsubset, .make.unique, .getx, .chkpd,
 # .anyNAv ...). Copyright (C) Wolfgang Viechtbauer, GPL-2.0-or-later.
-# See PROVENANCE-W1-escalc-methods.md for what follows R closely and what was adapted.
+# See PROVENANCE-escalc-methods.md for what follows R closely and what was adapted.
 #
 # HOW THIS FILE IS INCLUDED. It is a self-contained submodule (`EscalcMethods`) so that its R-like data
 # types cannot clash with names of other slices. It must be included INSIDE `module Metafor`, after
 # `print_s5.jl` (it imports `Escalc`, `head` and the print helpers from the parent module):
 #
 #     include("escalc_methods.jl")        # in Metafor.jl, after include("print_s5.jl")
-#     using .EscalcMethods               # (optional) re-export names listed in W1-EXPORTS-escalc-methods.txt
+#     using .EscalcMethods               # (optional) re-export names listed in EXPORTS-escalc-methods.txt
 #
 # The pilot struct `Escalc` (src/port/escalc.jl) holds only yi/vi (+ data columns); an R "escalc" object is a
 # data frame carrying attributes (yi.names, digits, ni/slab/measure on the yi column, row names ...). The faithful
@@ -21,6 +21,7 @@
 
 module EscalcMethods
 
+import .._rcoll_lt
 import ..Escalc, ..EsFrame, ..EsCol, ..EsFactor, ..es_rownames_auto, ..head, .._RWIDTH, .._rfmtx, .._rfmtp, .._rformat_num, .._rline, .._RDIGITS, .._rnum, .._make_unique
 using Distributions: Normal, quantile, ccdf
 using LinearAlgebra: Symmetric, cholesky, issuccess, eigvals, inv
@@ -46,7 +47,7 @@ struct EFactor <: AbstractVector{Union{Missing,String}}
 end
 function EFactor(x::AbstractVector; levels=nothing)
     vals = Union{Missing,String}[ismissing(v) ? missing : String(v) for v in x]
-    lv = levels === nothing ? sort(unique(String[v for v in vals if !ismissing(v)])) : String.(levels)
+    lv = levels === nothing ? sort(unique(String[v for v in vals if !ismissing(v)]); lt=_rcoll_lt) : String.(levels)
     codes = Union{Missing,Int}[ismissing(v) ? missing : something(findfirst(==(v), lv), missing) for v in vals]
     EFactor(codes, lv)
 end
@@ -87,6 +88,8 @@ function _coltype(v)
 end
 _norm(v::EFactor) = v
 _norm(v::ECol) = _norm(v.data)
+# a single value is a length-one column (R recycles it to the number of rows when it is added to a data frame)
+_norm(v::Union{Real,AbstractString}) = _norm([v])
 function _norm(v::AbstractVector)
     T = _coltype(v)
     if T === Float64
@@ -162,8 +165,8 @@ Number of rows (studies) of an escalc object, like `nrow()` in R.
 
 # Example
 ```julia
-d = escalc(measure="SMD", m1i=[10.0, 12.0], sd1i=[2.0, 2.5], n1i=[20, 25],
-           m2i=[9.0, 10.5], sd2i=[2.0, 2.4], n2i=[20, 25])   # made-up data
+d = escalc("SMD"; m1i=[10.0, 12.0], sd1i=[2.0, 2.5], n1i=[20, 25],
+           m2i=[9.0, 10.5], sd2i=[2.0, 2.4], n2i=[20, 25])   # made-up data; the measure comes first
 nrow(d)    # 2
 ```
 
@@ -182,7 +185,7 @@ Number of columns of an escalc object, like `ncol()` in R. For an `Escalc` the c
 
 # Example
 ```julia
-ncol(d)    # d as in the `nrow` example; counts data columns plus yi and vi
+ncol(d)    # 2 for d as in the `nrow` example (only yi and vi; data columns passed via `data` add to this)
 ```
 """
 ncol(x::EscalcFrame) = length(getfield(x, :_names))
@@ -215,7 +218,7 @@ The R-style class vector of an escalc object (a copy), like `class(x)` in R; for
 
 # Example
 ```julia
-rclass(d)    # e.g. ["escalc", "data.frame"]
+rclass(d)    # ["escalc", "data.frame"] for d as in the `nrow` example
 ```
 """
 rclass(x::EscalcFrame) = copy(getfield(x, :_class))
@@ -224,7 +227,10 @@ rclass(x::EscalcFrame) = copy(getfield(x, :_class))
     attr(x::Escalc, name::AbstractString)
 
 Value of the attribute `name` of an escalc object, or `nothing` if it is not set, like `attr(x, "name")`
-in R. Typical attributes are `"yi.names"`, `"vi.names"` and `"digits"`.
+in R. Typical attributes are `"yi.names"`, `"vi.names"` and `"digits"`. The structural attributes R
+keeps on every data frame are also answered: `"names"` (column names), `"class"` (a string when the class
+has one element, as for `attr()` of a factor) and `"row.names"` (integers for automatic or integer row
+names whose labels are integers, otherwise strings).
 
 # Arguments
 - `x`: an `EscalcFrame` or an `Escalc`.
@@ -232,11 +238,24 @@ in R. Typical attributes are `"yi.names"`, `"vi.names"` and `"digits"`.
 
 # Example
 ```julia
-attr(d, "digits")      # the stored digits setting, if any
+attr(d, "digits")      # (est = 4, se = 4, ...) for d as in the `nrow` example
 attr(d, "no.such")     # nothing
 ```
 """
-attr(x::EscalcFrame, name::AbstractString) = get(getfield(x, :_attrs), String(name), nothing)
+function attr(x::EscalcFrame, name::AbstractString)
+    nm = String(name)
+    nm == "names" && return copy(getfield(x, :_names))
+    if nm == "class"
+        c = getfield(x, :_class)
+        return length(c) == 1 ? c[1] : copy(c)
+    end
+    if nm == "row.names"
+        rn = getfield(x, :_rn)
+        ints = getfield(x, :_rnkind) == :chr ? nothing : tryparse.(Int, rn)
+        return ints === nothing || any(isnothing, ints) ? copy(rn) : Int.(ints)
+    end
+    get(getfield(x, :_attrs), nm, nothing)
+end
 """
     setattr!(x::EscalcFrame, name::AbstractString, value)
     setattr!(x::Escalc, name::AbstractString, value)
@@ -257,6 +276,7 @@ The `EscalcFrame` method returns `x`; the `Escalc` method returns `value`.
 setattr!(d, "digits", 3)
 attr(d, "digits")      # 3
 setattr!(d, "digits", nothing)
+attr(d, "digits")      # nothing
 ```
 """
 function setattr!(x::EscalcFrame, name::AbstractString, value)
@@ -284,7 +304,9 @@ _wrap(c, a) = isempty(a) ? c : ECol(c, copy(a))
     colattrs(x::Escalc, name::AbstractString)
 
 Attributes attached to one column, as a `Dict{String,Any}`. In R these are the attributes of the column
-vector, e.g. `attributes(x\$yi)` (`ni`, `slab`, `measure`). Returns the stored dictionary itself, not a copy.
+vector, e.g. `attributes(x\$yi)` (`ni`, `slab`, `measure`). Returns the stored dictionary itself, not a copy,
+except for a factor column: R's `attributes()` of a factor also holds `levels` and `class`, so a new
+dictionary with those two entries added to the stored ones is returned.
 
 # Arguments
 - `x`: an `EscalcFrame` (or an `Escalc`, by name only).
@@ -293,12 +315,16 @@ vector, e.g. `attributes(x\$yi)` (`ni`, `slab`, `measure`). Returns the stored d
 
 # Example
 ```julia
-colattrs(d, "yi")      # e.g. Dict("measure" => "SMD", ...)
-colattrs(d, 1)         # same, by position of the first column (if it is yi)
+colattrs(d, "yi")      # Dict("measure" => "SMD", "ni" => [40.0, 50.0]) for d as in the `nrow` example
+# by position (EscalcFrame only): colattrs(frame, 1)
 ```
 """
-colattrs(x::EscalcFrame, name::AbstractString) = (j = _colidx(x, name); j === nothing ? nothing : getfield(x, :_colattrs)[j])
-colattrs(x::EscalcFrame, j::Integer) = getfield(x, :_colattrs)[j]
+colattrs(x::EscalcFrame, name::AbstractString) = (j = _colidx(x, name); j === nothing ? nothing : colattrs(x, j))
+function colattrs(x::EscalcFrame, j::Integer)
+    a = getfield(x, :_colattrs)[j]; c = getfield(x, :_cols)[j]
+    c isa EFactor || return a
+    merge(a, Dict{String,Any}("levels" => copy(c.levels), "class" => "factor"))
+end
 
 Base.propertynames(x::EscalcFrame, private::Bool=false) = Tuple(Symbol.(getfield(x, :_names)))
 function Base.getproperty(x::EscalcFrame, s::Symbol)
@@ -980,7 +1006,7 @@ function _fun_mode(narm::Bool)
     x -> begin
         vals = narm ? String[a for a in x if !ismissing(a)] : x
         hasna = !narm && any(ismissing, vals)
-        keys_ = sort(unique(String[a for a in vals if !ismissing(a)]))
+        keys_ = sort(unique(String[a for a in vals if !ismissing(a)]); lt=_rcoll_lt)
         cnt = Dict(k => count(==(k), vals) for k in keys_)
         tab = Pair{Union{Missing,String},Int}[k => cnt[k] for k in keys_]
         hasna && push!(tab, missing => count(ismissing, vals))
@@ -1241,8 +1267,13 @@ function _fmt_df_col(c)
     String[lpad(a, w) for a in s]
 end
 
+# One output line. `table=true`: metafor's .print.table() does cat(line, "\n"), so the line ends in a space
+# (print.escalc); `table=false`: plain print.data.frame / print.default output, no trailing space.
+_dfline(io::IO, s::AbstractString, table::Bool) = table ? _rline(io, s) : println(io, s)
+
 # R: print.data.frame() core (cols already formatted); `width` is R's `width` option
-function _print_df(io::IO, rn::Vector{String}, cn::Vector{String}, cols::Vector{Vector{String}}; right::Bool=true, width::Int=_RWIDTH[])
+function _print_df(io::IO, rn::Vector{String}, cn::Vector{String}, cols::Vector{Vector{String}}; right::Bool=true, width::Int=_RWIDTH[],
+                   table::Bool=true)
     nc = length(cn)
     rlabw = maximum(length, rn; init=0)
     w = [max(length(cn[j]), maximum(length, cols[j]; init=0)) for j in 1:nc]
@@ -1255,16 +1286,16 @@ function _print_df(io::IO, rn::Vector{String}, cn::Vector{String}, cols::Vector{
             (jmax <= nc && wd + w[jmax] + 1 < width) || break
         end
         js = jmin:jmax-1
-        _rline(io, repeat(" ", rlabw) * join(" " * just(cn[j], w[j]) for j in js))
+        _dfline(io, repeat(" ", rlabw) * join(" " * just(cn[j], w[j]) for j in js), table)
         for r in eachindex(rn)
-            _rline(io, rpad(rn[r], rlabw) * join(" " * just(cols[j][r], w[j]) for j in js))
+            _dfline(io, rpad(rn[r], rlabw) * join(" " * just(cols[j][r], w[j]) for j in js), table)
         end
         jmin = jmax
     end
 end
 
 function _print_frame(io::IO, x::EscalcFrame, cols::Vector{Vector{String}}; row_names::Bool=true, right::Bool=true,
-                      max=nothing, width::Int=_RWIDTH[])
+                      max=nothing, width::Int=_RWIDTH[], table::Bool=true)
     cn = getfield(x, :_names); n = nrow(x)
     if n == 0
         # print.default(names(x), quote = FALSE) followed by the "<0 rows>" line
@@ -1272,8 +1303,8 @@ function _print_frame(io::IO, x::EscalcFrame, cols::Vector{Vector{String}}; row_
         lab = "[1]"
         items = [rpad(s, w) for s in cn]
         lw = length(string("[", length(items), "]"))
-        _rline(io, string(lpad(lab, lw), " ", join(items, " ")))
-        _rline(io, "<0 rows> (or 0-length row.names)")
+        _dfline(io, string(lpad(lab, lw), " ", join(items, " ")), table)
+        _dfline(io, "<0 rows> (or 0-length row.names)", table)
         return
     end
     mx = max === nothing ? 99999 : max
@@ -1281,8 +1312,8 @@ function _print_frame(io::IO, x::EscalcFrame, cols::Vector{Vector{String}}; row_
     omit = n0 < n
     rows = omit ? (1:n0) : (1:n)
     rn = row_names ? getfield(x, :_rn)[rows] : fill("", length(rows))
-    _print_df(io, rn, cn, [c[rows] for c in cols]; right=right, width=width)
-    omit && _rline(io, " [ reached 'max' / getOption(\"max.print\") -- omitted $(n - n0) rows ]")
+    _print_df(io, rn, cn, [c[rows] for c in cols]; right=right, width=width, table=table)
+    omit && _dfline(io, " [ reached 'max' / getOption(\"max.print\") -- omitted $(n - n0) rows ]", table)
     nothing
 end
 
@@ -1328,7 +1359,7 @@ function Base.show(io::IO, ::MIME"text/plain", x::EscalcFrame; kwargs...)
         print_escalc(io, x; kwargs...)
     else
         cols = [_fmt_df_col(c) for c in getfield(x, :_cols)]
-        _print_frame(io, x, cols; kwargs...)
+        _print_frame(io, x, cols; table=false, kwargs...)   # plain data.frame: print.data.frame, no .print.table
     end
 end
 Base.show(io::IO, x::EscalcFrame) = show(io, MIME"text/plain"(), x)

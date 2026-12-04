@@ -1,0 +1,564 @@
+{
+  "name": "dat.besson2016",
+  "title": "Dataset on How Maternal Diet Impacts Copying Styles in Rodents",
+  "description": "Results from 46 studies synthesising maternal nutritional effects on coping styles in rodents.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.besson2016.csv",
+  "nrow": 473,
+  "ncol": 67,
+  "columns": [
+    {
+      "name": "comp_ID",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "effect-size unique identifier",
+      "n_missing": 0
+    },
+    {
+      "name": "study_ID",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study unique identifier",
+      "n_missing": 0
+    },
+    {
+      "name": "dam_ID",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "dam unique identifier (group of dams subjected to the same treatment)",
+      "n_missing": 0
+    },
+    {
+      "name": "animal_ID",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "offspring unique identifier (group of offspring from the same dam group subjected to the same treatment)",
+      "n_missing": 0
+    },
+    {
+      "name": "Reference",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "author’s names and date",
+      "n_missing": 0
+    },
+    {
+      "name": "species",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "species [rats or mice]",
+      "n_missing": 0
+    },
+    {
+      "name": "strain",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "strain",
+      "n_missing": 0
+    },
+    {
+      "name": "manip_type",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "maternal nutritional manipulation type [protein or calorie]",
+      "n_missing": 0
+    },
+    {
+      "name": "manip_direction",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "direction of maternal nutritional manipulation [- = restriction, + = overfeeding]",
+      "n_missing": 0
+    },
+    {
+      "name": "nom_manip_val",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "degree of maternal nutritional manipulation as described in the original publications [% = percentage of caloric or protein restriction, # = increase in caloric intake]",
+      "n_missing": 0
+    },
+    {
+      "name": "exp",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "percentage of caloric or protein maternal restriction or increase in caloric intake of the experimental group",
+      "n_missing": 3
+    },
+    {
+      "name": "control",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "percentage of caloric or protein maternal restriction or increase in caloric intake for the control group",
+      "n_missing": 3
+    },
+    {
+      "name": "manip_parameter",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "protein content, percentage fat or intake",
+      "n_missing": 0
+    },
+    {
+      "name": "vitmin_eql",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "were vitamins equalized across maternal diets? [yes or no]",
+      "n_missing": 123
+    },
+    {
+      "name": "adlib_con",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "were maternal control groups fed ad libitum? [yes or no]",
+      "n_missing": 17
+    },
+    {
+      "name": "adlib_exp",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "were maternal experimental groups fed ad libitum? [yes or no]",
+      "n_missing": 17
+    },
+    {
+      "name": "diet_con",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "name of maternal control diet?",
+      "n_missing": 0
+    },
+    {
+      "name": "diet_exp",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "name of maternal experimental diet?",
+      "n_missing": 0
+    },
+    {
+      "name": "dam_diet_start_dPC",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "start of the dam diet [in days post-conception]",
+      "n_missing": 0
+    },
+    {
+      "name": "dam_diet_end_dPC",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "end of the dam diet [in days post-conception]",
+      "n_missing": 0
+    },
+    {
+      "name": "diet_label",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "period of maternal diet manipulation [pregestation = pre-gestation, pre = pregnancy, lact = lactation, or pre+lact = pregnancy and lactation]",
+      "n_missing": 0
+    },
+    {
+      "name": "age_mating",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "dam age at mating if known",
+      "n_missing": 216
+    },
+    {
+      "name": "n_con_dam",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "sample size of the control dam groups",
+      "n_missing": 133
+    },
+    {
+      "name": "n_exp_dam",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "sample size of the experimental dam groups",
+      "n_missing": 133
+    },
+    {
+      "name": "multi_use_con",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "were control groups used multiple time? [yes or no]",
+      "n_missing": 5
+    },
+    {
+      "name": "dam_housing",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "how were dams housed? [pair, group, or single]",
+      "n_missing": 171
+    },
+    {
+      "name": "temperature",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "temperature during the experiment [°C]",
+      "n_missing": 225
+    },
+    {
+      "name": "photoperiod",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "photoperiod during the experiment [number of hours of light]",
+      "n_missing": 68
+    },
+    {
+      "name": "litter_size",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "size of the litter [number of pups per dam]",
+      "n_missing": 37
+    },
+    {
+      "name": "litter_size_equalized",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "has litter size been equalized? [yes or no]",
+      "n_missing": 32
+    },
+    {
+      "name": "crossfostered",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "have pups been cross-fostered? [yes or no]",
+      "n_missing": 4
+    },
+    {
+      "name": "sex",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "sex of the offspring that were tested [m = male, f = female, both = mixed sex]",
+      "n_missing": 0
+    },
+    {
+      "name": "housing",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "offspring housing during the test period [dam, pair, single, or group]",
+      "n_missing": 211
+    },
+    {
+      "name": "bodymass_mean_contr",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean body mass of control offspring close to or during the testing period [g]",
+      "n_missing": 95
+    },
+    {
+      "name": "bodymass_SE_contr",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "S.E. for body mass of control offspring close to or during the testing period",
+      "n_missing": 151
+    },
+    {
+      "name": "bodymass_mean_exp",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean body mass of experimental offspring close to or during the testing period [g]",
+      "n_missing": 95
+    },
+    {
+      "name": "bodymass_SE_exp",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "S.E. for body mass of experimental offspring close to or during the testing period",
+      "n_missing": 147
+    },
+    {
+      "name": "bm_N_contr",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "sample size for body mass of control offspring close to or during the testing period",
+      "n_missing": 109
+    },
+    {
+      "name": "bm_N_exp",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "sample size for body mass of experimental offspring close to or during the testing period",
+      "n_missing": 109
+    },
+    {
+      "name": "bm_dPP",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "age of offspring when body mass was measured [in days post-parturition]",
+      "n_missing": 108
+    },
+    {
+      "name": "offspring_diet",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "offspring diet after weaning [type of control diet]",
+      "n_missing": 31
+    },
+    {
+      "name": "offspring_con_adlib",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "were control offspring fed ad libitum after weaning? [yes or no]",
+      "n_missing": 52
+    },
+    {
+      "name": "offspring_diet_level",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "name of offspring diet after weaning",
+      "n_missing": 31
+    },
+    {
+      "name": "offspring_diet_end_dPP",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "end of the offspring diet [in days post-parturition]",
+      "n_missing": 31
+    },
+    {
+      "name": "post_diet_adlib",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "were experimental offspring fed ad libitum after weaning? [yes or no]",
+      "n_missing": 56
+    },
+    {
+      "name": "response_age_dPP",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "offspring age when behavioural testing started [in days post-parturition]",
+      "n_missing": 0
+    },
+    {
+      "name": "authors_behaviour_classification",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "author's classification of offspring behaviour [anxiety, exploration, or activity]",
+      "n_missing": 0
+    },
+    {
+      "name": "our_behaviour_classification",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "our classification of offspring behaviour [anxiety, exploration, or activity]",
+      "n_missing": 0
+    },
+    {
+      "name": "response_test",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "type of test used [elevated T-maze (ETM), open field, etc.] to measure offspring behaviour",
+      "n_missing": 0
+    },
+    {
+      "name": "time_trial",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "duration of the testing [min]",
+      "n_missing": 0
+    },
+    {
+      "name": "measure",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "measures taken during testing [total distance moved, time spent in open arm, etc.]",
+      "n_missing": 0
+    },
+    {
+      "name": "unit",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "unit of the behavioural measure taken [min, s, m, number (#), etc.]",
+      "n_missing": 0
+    },
+    {
+      "name": "high_better",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "for activity and exploration, a higher number is assumed to be better (i.e., animals were more active), but the opposite was assumed for anxiety (i.e., they were more anxious) [yes or no]",
+      "n_missing": 0
+    },
+    {
+      "name": "night.day",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "time of day when behaviours were measured [night or day]",
+      "n_missing": 0
+    },
+    {
+      "name": "comparison",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "for a given control-treatment group comparison, animal group codes as used in the original article [e.g., LP, HP]. This field allows identification of exactly which data (i.e., comparison of which pairs of groups) were extracted from the original paper, and is not used in our analyses. For our analyses the groups were re-coded as control/experimental.",
+      "n_missing": 0
+    },
+    {
+      "name": "exp_mean",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean of the offspring behaviour measured for the experimental group",
+      "n_missing": 0
+    },
+    {
+      "name": "exp_se",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "S.E. of the offspring behaviour measured for the experimental group",
+      "n_missing": 84
+    },
+    {
+      "name": "exp_n",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "sample size for the offspring experimental group",
+      "n_missing": 4
+    },
+    {
+      "name": "con_mean",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean of offspring behaviour measured for the control group",
+      "n_missing": 0
+    },
+    {
+      "name": "con_se",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "S.E. of the offspring behaviour measured for the control group",
+      "n_missing": 84
+    },
+    {
+      "name": "con_n",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "sample size for the offspring control group",
+      "n_missing": 4
+    },
+    {
+      "name": "con_ID",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "identifier for shared control groups within experiment",
+      "n_missing": 0
+    },
+    {
+      "name": "percentage",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "is the offspring behaviour measure a percentage? [yes or no]",
+      "n_missing": 0
+    },
+    {
+      "name": "Data_source",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "figure or table number in the original paper from which the data were extracted",
+      "n_missing": 0
+    },
+    {
+      "name": "measure_comments",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "any comments on the offspring behaviour measures",
+      "n_missing": 331
+    },
+    {
+      "name": "SE_imputed",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "was S.E. imputed for the offspring behaviour measure? [yes or no]",
+      "n_missing": 2
+    },
+    {
+      "name": "Comments",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "any comments on the data",
+      "n_missing": 62
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["ecology", "evolution", "standardized mean differences"],
+  "details": "Data from experiments where dams were subject to caloric or protein restriction or were overfed around gestation were included. Offspring activity, exploration, or anxiety were measured outcomes variables from maternal experimental treatments. Multilevel meta-analysis and meta-regression models were used to analyze the meta-analytic data.",
+  "source": "Besson, A. A., Lagisz, M., Senior, A. M., Hector, K. L., & Nakagawa, S. (2016). Effect of maternal diet on offspring coping styles in rodents: A systematic review and meta-analysis. Biological Reviews, 91(4), 1065–1080. https://doi.org/10.1111/brv.12210",
+  "source_rd": "\\source{\n   Besson, A. A., Lagisz, M., Senior, A. M., Hector, K. L., & Nakagawa, S. (2016). Effect of maternal diet on offspring coping styles in rodents: A systematic review and meta-analysis. \\emph{Biological Reviews}, \\bold{91}(4), 1065--1080. \\verb{https://doi.org/10.1111/brv.12210}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

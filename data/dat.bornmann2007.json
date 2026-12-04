@@ -1,0 +1,132 @@
+{
+  "name": "dat.bornmann2007",
+  "title": "Studies on Gender Differences in Grant and Fellowship Awards",
+  "description": "Results from 21 studies on gender differences in grant and fellowship awards.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.bornmann2007.csv",
+  "nrow": 66,
+  "ncol": 13,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study reference",
+      "n_missing": 0
+    },
+    {
+      "name": "obs",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "observation within study",
+      "n_missing": 0
+    },
+    {
+      "name": "doctype",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "document type",
+      "n_missing": 0
+    },
+    {
+      "name": "gender",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "gender of the study authors",
+      "n_missing": 8
+    },
+    {
+      "name": "year",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "(average) cohort year",
+      "n_missing": 0
+    },
+    {
+      "name": "org",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "funding organization / program",
+      "n_missing": 0
+    },
+    {
+      "name": "country",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "country of the funding organization / program",
+      "n_missing": 0
+    },
+    {
+      "name": "type",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "fellowship or grant application",
+      "n_missing": 0
+    },
+    {
+      "name": "discipline",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "discipline / field",
+      "n_missing": 0
+    },
+    {
+      "name": "waward",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of women who received a grant/fellowship award",
+      "n_missing": 0
+    },
+    {
+      "name": "wtotal",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of women who applied for an award",
+      "n_missing": 0
+    },
+    {
+      "name": "maward",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of men who received a grant/fellowship award",
+      "n_missing": 0
+    },
+    {
+      "name": "mtotal",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of men who applied for an award",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["sociology", "odds ratios", "multilevel models"],
+  "details": "The studies in this dataset examine whether the chances of receiving a grant or fellowship award differs for men and women. Note that many studies provide multiple comparisons (e.g., for different years / cohorts / disciplines). A multilevel meta-analysis model can be used to account for the multilevel structure in these data.",
+  "source": "Bornmann, L., Mutz, R., & Daniel, H. (2007). Gender differences in grant peer review: A meta-analysis. Journal of Informetrics, 1(3), 226–238. https://doi.org/10.1016/j.joi.2007.03.001",
+  "source_rd": "\\source{\n   Bornmann, L., Mutz, R., & Daniel, H. (2007). Gender differences in grant peer review: A meta-analysis. \\emph{Journal of Informetrics}, \\bold{1}(3), 226--238. \\verb{https://doi.org/10.1016/j.joi.2007.03.001}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

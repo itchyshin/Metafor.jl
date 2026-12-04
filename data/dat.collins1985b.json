@@ -1,0 +1,156 @@
+{
+  "name": "dat.collins1985b",
+  "title": "Studies on the Effects of Diuretics in Pregnancy",
+  "description": "Results from 9 studies examining the effects of diuretics in pregnancy on various outcomes.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.collins1985b.csv",
+  "nrow": 9,
+  "ncol": 16,
+  "columns": [
+    {
+      "name": "id",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study number",
+      "n_missing": 0
+    },
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study author(s)",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "pre.nti",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of women in treatment group followed up for pre-eclampsia outcome",
+      "n_missing": 0
+    },
+    {
+      "name": "pre.nci",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of women in control/placebo group followed up for pre-eclampsia outcome",
+      "n_missing": 0
+    },
+    {
+      "name": "pre.xti",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of women in treatment group with any form of pre-eclampsia",
+      "n_missing": 0
+    },
+    {
+      "name": "pre.xci",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of women in control/placebo group with any form of pre-eclampsia",
+      "n_missing": 0
+    },
+    {
+      "name": "oedema",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "dummy variable indicating whether oedema was a diagnostic criterion",
+      "n_missing": 0
+    },
+    {
+      "name": "fup.nti",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of women in treatment group followed up for mortality outcomes",
+      "n_missing": 0
+    },
+    {
+      "name": "fup.nci",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of women in control/placebo group followed up for mortality outcomes",
+      "n_missing": 0
+    },
+    {
+      "name": "ped.xti",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of perinatal deaths in treatment group",
+      "n_missing": 0
+    },
+    {
+      "name": "ped.xci",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of perinatal deaths in control/placebo group",
+      "n_missing": 0
+    },
+    {
+      "name": "stb.xti",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of stillbirths in treatment group",
+      "n_missing": 1
+    },
+    {
+      "name": "stb.xci",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of stillbirths in control/placebo group",
+      "n_missing": 1
+    },
+    {
+      "name": "ned.xti",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of neonatal deaths in treatment group",
+      "n_missing": 1
+    },
+    {
+      "name": "ned.xci",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of neonatal deaths in control/placebo group",
+      "n_missing": 1
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "obstetrics", "odds ratios", "Peto's method"],
+  "details": "The 9 studies in this dataset examined the effects of diuretics in pregnancy on various outcomes, including the presence of any form of pre-eclampsia, perinatal death, stillbirth, and neonatal death.",
+  "source": "Collins, R., Yusuf, S., & Peto, R. (1985). Overview of randomised trials of diuretics in pregnancy. British Medical Journal, 290(6461), 17–23. https://doi.org/10.1136/bmj.290.6461.17",
+  "source_rd": "\\source{\n   Collins, R., Yusuf, S., & Peto, R. (1985). Overview of randomised trials of diuretics in pregnancy. \\emph{British Medical Journal}, \\bold{290}(6461), 17--23. \\verb{https://doi.org/10.1136/bmj.290.6461.17}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

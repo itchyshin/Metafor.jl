@@ -1,7 +1,7 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
-# Ported from metafor R/conv.2x2.r, R/conv.delta.r, R/conv.wald.r, R/conv.fivenum.r and
+# SPDX-License-Identifier: GPL-2.0-only
+# Translated from metafor R/conv.2x2.r, R/conv.delta.r, R/conv.wald.r, R/conv.fivenum.r and
 # R/misc.func.hidden.conv.2x2.r (Wolfgang Viechtbauer), R 5.3-4, pinned commit 0031b3e.
-# See PROVENANCE-W1-helpers.md. Needs fmt.jl (HelperFrame, _hgetx helpers) and transf.jl.
+# See PROVENANCE-helpers.md. Needs fmt.jl (HelperFrame, _hgetx helpers) and transf.jl.
 #
 # Conventions inside this file:
 #  * Numeric inputs are converted to Vector{Float64} where R's NA is the NaN with payload 1954
@@ -360,7 +360,19 @@ end
 _hqnorm_upper(p::Float64) = isnan(p) ? p : (p <= 0 ? Inf : p >= 1 ? -Inf : -quantile(Normal(), p))
 
 # sapply(x, transf) for a scalar; errors propagate
-_apply_transf(f, v::Float64) = _isnapay(v) ? v : (r = f(v); r isa Real ? Float64(r) : (ismissing(r) ? NA_REAL : _stopf("transf returned a non-scalar")))
+# (R's math functions return NaN with the warning "NaNs produced" outside their domain, e.g. log(-0.2); Julia's throw a
+# DomainError, which is turned into R's result here)
+function _apply_transf(f, v::Float64)
+    _isnapay(v) && return v
+    r = try
+        f(v)
+    catch e
+        e isa DomainError || rethrow()
+        @warn "NaNs produced"
+        return NaN
+    end
+    r isa Real ? Float64(r) : (ismissing(r) ? NA_REAL : _stopf("transf returned a non-scalar"))
+end
 
 # ------------------------------------------------------------------------------------------------
 # conv.delta (with numDeriv::grad, method "Richardson")
@@ -604,7 +616,7 @@ function conv_2x2(; ori=nothing, ri=nothing, x2i=nothing, ni=nothing, n1i=nothin
                 obs = [sensv[i], specv[i], ppvv[i], npvv[i]]
                 start = [sensv[i], specv[i], ppvv[i]]
                 try
-                    res = _optim_bfgs(p -> _funconv2x2diag(p, obs, niv[i]), start)
+                    res = _sel_optim_bfgs(p -> _funconv2x2diag(p, obs, niv[i]), start)
                     tmp = _rec2x2diag(res.par[1], res.par[2], res.par[3], niv[i]; round_=false)
                 catch
                     tmp = fill(NA_REAL, 4)
@@ -699,8 +711,12 @@ end
     conv_fivenum(; min, q1, median, q3, max, n, data, include, method="default", dist="norm",
                  transf=true, test=true, var_names=["mean","sd"], append=true, replace="ifna", kwargs...)
 
-R `conv.fivenum()`. Methods "qe", "bc", "mln" and "blue" need R packages (estmeansd, metaBLUE)
-and throw `NotImplementedInPort`.
+R `conv.fivenum()`. The method "blue" is a translation of the R package metaBLUE 1.0.0 (conv_blue.jl). The methods "qe", "bc" and "mln"
+are translations of the R package estmeansd 1.0.1 and are in the optional add-on package MetaforEstmeansd
+(addons/MetaforEstmeansd, GPL-3.0-or-later); without it they stop with a message that says how to add it. "bc" and "mln" draw random numbers with this package's copy of R's generator:
+`seed = s` gives R's `conv.fivenum(..., seed = s)` result; without it the result is not reproducible, as in R.
+For "qe", the beta fit and the Weibull starting value use stand-ins (COMPATIBILITY.md). With `verbose = true` the
+messages and warnings of estmeansd are not shown (R shows them).
 """
 function conv_fivenum(; min=nothing, q1=nothing, median=nothing, q3=nothing, max=nothing, n=nothing,
                       data=nothing, include=nothing, method="default", dist="norm", transf::Bool=true,
@@ -709,6 +725,7 @@ function conv_fivenum(; min=nothing, q1=nothing, median=nothing, q3=nothing, max
         _stopf("Must specify at least some of these arguments: 'min', 'q1', 'median', 'q3', 'max'.")
     replace = _replarg(replace)
     _chkdots(kwargs, [:verbose, :seed])
+    haskey(kwargs, :seed) && kwargs[:seed] !== nothing && RRngCore.set_seed(Int(kwargs[:seed]))   # R: set.seed(ddd$seed)
     testarg = test
     x, has_data = _workframe(data)
     var_names = _chkvarnames!(collect(String.(var_names)), 2)
@@ -759,16 +776,46 @@ function conv_fivenum(; min=nothing, q1=nothing, median=nothing, q3=nothing, max
             _warnr("Switching to method='luo/wan/shi' (since dist='lnorm' for one or more studies).")
         end
     end
-    if m1 in ("qe", "bc", "mln", "blue")
+    em_fun = nothing
+    if m1 in ("qe", "bc", "mln")
         m1 != m2 && _stopf("Must use the same 'method' for estimating means and SDs.")
-        throw(NotImplementedInPort("conv.fivenum(method='$m1') needs the R package " *
-              (m1 == "blue" ? "metaBLUE" : "estmeansd") * ", which is not available in the port."))
+        em_fun = _estmeansd_impl(m1)    # stops with a message when the add-on MetaforEstmeansd is not loaded
+        test = false
     end
-    m2 in ("qe", "bc", "mln", "blue") && throw(NotImplementedInPort("conv.fivenum(method='$m2') needs an R package not available in the port."))
+    m1 == "blue" && m1 != m2 && _stopf("Must use the same 'method' for estimating means and SDs.")
+    # R: a second method of "qe"/"bc"/"mln"/"blue" with another first method reads `tmp`, which does not exist, when a
+    # row reaches the SD step
+    m2bad = m2 in ("qe", "bc", "mln", "blue") && m1 != m2
     means = na(); sds = na(); tval = na(); crit = na()
     sig = Vector{Union{Missing,Bool}}(missing, k)
-    dists = fill("norm", k)
+    dists = Union{Missing,String}["norm" for _ in 1:k]
+    # estmeansd / metaBLUE result of row i (R's `tmp`; an estmeansd error is R's try-error: NA mean and SD)
+    function _ext(i, mnv, q1x, mdv, q3x, mxv)
+        nan = NaN
+        a = (mnv, q1x, mdv, q3x, mxv)
+        if m1 == "blue"
+            sc = !isnan(q1x) && !isnan(mnv) ? "S3" : isnan(q1x) ? "S1" : "S2"
+            mu, sg = _mb_blue_s(filter(!isnan, collect(a)), nv[i], sc)
+            return (mu, sg, missing, true)
+        end
+        r = try
+            Base.invokelatest(em_fun, a..., nv[i])
+        catch e
+            e isa InterruptException && rethrow()
+            nothing
+        end
+        r === nothing && return (nan, nan, missing, false)
+        return (r.est_mean, r.est_sd, m1 == "qe" ? r.selected_dist : "norm", true)
+    end
     for i in 1:k
+        if m1 in ("bc", "mln") && any(v -> !isnan(v) && v <= 0, (mn[i], q1v[i], md[i], q3v[i], mx[i]))
+            _stopf("Cannot use method with non-positive values (found in row $i).")
+        end
+        # R: with "qe" and a negative value the skewness test is applied (if test=TRUE); reset at the end of the row,
+        # which a skipped row (next) does not reach
+        if m1 == "qe" && any(v -> !isnan(v) && v < 0, (mn[i], q1v[i], md[i], q3v[i], mx[i])) && testarg
+            test = true
+        end
         iunsorted = false
         vals = filter(!isnan, [mn[i], q1v[i], md[i], q3v[i], mx[i]])
         for j in 1:(length(vals) - 1)
@@ -785,7 +832,7 @@ function conv_fivenum(; min=nothing, q1=nothing, median=nothing, q3=nothing, max
         local xi, eta, weight
         if case1[i]
             tval[i] = abs((mn[i] + mx[i] - 2 * md[i]) / (mx[i] - mn[i]))
-            crit[i] = 1 / log(ni_ + 9) + 2.5 / (ni_ + 1)
+            crit[i] = 1 / log(ni_ + 9) + 2.5 / (ni_ + 1); isnan(ni_) && (crit[i] = NA_REAL)   # libm does not keep the NA payload
             sig[i] = tval[i] >= crit[i]
             if test && sig[i] === true
                 continue
@@ -799,6 +846,12 @@ function conv_fivenum(; min=nothing, q1=nothing, median=nothing, q3=nothing, max
             end
             m1 == "wan2014" && (means[i] = (mn[i] + 2 * md[i] + mx[i]) / 4)
             m1 == "walter2007" && (means[i] = md[i])
+            if m1 in ("qe", "bc", "mln", "blue")
+                em, es, ed, eok = _ext(i, mn[i], NaN, md[i], NaN, mx[i])
+                means[i] = em; sds[i] = es
+                m1 == "qe" && (dists[i] = ed)
+            end
+            m2bad && _stopf("object 'tmp' not found")
             if m2 in ("luo/wan/shi", "wan2014")
                 xi = 2 * _qn((ni_ - 0.375) / (ni_ + 0.25))
                 z1 = dst[i] == "norm" ? 1.0 : 1.01 + 0.25 / log(ni_)^2
@@ -836,7 +889,7 @@ function conv_fivenum(; min=nothing, q1=nothing, median=nothing, q3=nothing, max
         end
         if case2[i]
             tval[i] = abs((q1v[i] + q3v[i] - 2 * md[i]) / (q3v[i] - q1v[i]))
-            crit[i] = 2.65 / sqrt(ni_) - 6 / ni_^2
+            crit[i] = 2.65 / sqrt(ni_) - 6 / ni_^2; isnan(ni_) && (crit[i] = NA_REAL)   # libm does not keep the NA payload
             sig[i] = tval[i] >= crit[i]
             if test && sig[i] === true
                 continue
@@ -846,6 +899,12 @@ function conv_fivenum(; min=nothing, q1=nothing, median=nothing, q3=nothing, max
                 means[i] = w * (q1v[i] + q3v[i]) / 2 + (1 - w) * md[i]
             end
             m1 == "wan2014" && (means[i] = (q1v[i] + md[i] + q3v[i]) / 3)
+            if m1 in ("qe", "bc", "mln", "blue")
+                em, es, ed, eok = _ext(i, NaN, q1v[i], md[i], q3v[i], NaN)
+                means[i] = em; sds[i] = es
+                m1 == "qe" && (dists[i] = ed)
+            end
+            m2bad && _stopf("object 'tmp' not found")
             if m2 in ("luo/wan/shi", "wan2014")
                 eta = 2 * _qn((0.75 * ni_ - 0.125) / (ni_ + 0.25))
                 z2 = dst[i] == "norm" ? 1.0 : 1 + 1.58 / ni_
@@ -865,7 +924,7 @@ function conv_fivenum(; min=nothing, q1=nothing, median=nothing, q3=nothing, max
             a = 2.65 * log(0.6 * ni_) / sqrt(ni_) * abs((mn[i] + mx[i] - 2 * md[i]) / (mx[i] - mn[i]))
             b = abs((q1v[i] + q3v[i] - 2 * md[i]) / (q3v[i] - q1v[i]))
             tval[i] = (isnan(a) || isnan(b)) ? (isnan(a) ? a : b) : Base.max(a, b)
-            crit[i] = 3 / sqrt(ni_) - 40 / ni_^3
+            crit[i] = 3 / sqrt(ni_) - 40 / ni_^3; isnan(ni_) && (crit[i] = NA_REAL)   # libm does not keep the NA payload
             sig[i] = tval[i] >= crit[i]
             if test && sig[i] === true
                 continue
@@ -876,6 +935,12 @@ function conv_fivenum(; min=nothing, q1=nothing, median=nothing, q3=nothing, max
                 means[i] = w1 * (mn[i] + mx[i]) / 2 + w2 * (q1v[i] + q3v[i]) / 2 + (1 - w1 - w2) * md[i]
             end
             m1 in ("wan2014", "bland2015") && (means[i] = (mn[i] + 2 * q1v[i] + 2 * md[i] + 2 * q3v[i] + mx[i]) / 8)
+            if m1 in ("qe", "bc", "mln", "blue")
+                em, es, ed, eok = _ext(i, mn[i], q1v[i], md[i], q3v[i], mx[i])
+                means[i] = em; sds[i] = es
+                m1 == "qe" && (dists[i] = ed)
+            end
+            m2bad && _stopf("object 'tmp' not found")
             if m2 in ("luo/wan/shi", "shi2020", "wan2014")
                 xi = 2 * _qn((ni_ - 0.375) / (ni_ + 0.25))
                 eta = 2 * _qn((0.75 * ni_ - 0.125) / (ni_ + 0.25))
@@ -901,6 +966,7 @@ function conv_fivenum(; min=nothing, q1=nothing, median=nothing, q3=nothing, max
                 means[i] = btmean; sds[i] = btsd
             end
         end
+        m1 == "qe" && (test = false)      # R: reset at the end of the row ([a])
     end
     # assemble
     local out::HelperFrame
@@ -938,4 +1004,5 @@ function conv_fivenum(; min=nothing, q1=nothing, median=nothing, q3=nothing, max
     out.colattrs[i1] = at
     out
 end
-replace_str(d) = [s == "log-normal" ? "lnorm" : s for s in d]
+replace_str(d) = any(ismissing, d) ? Union{Missing,String}[(!ismissing(s) && s == "log-normal") ? "lnorm" : s for s in d] :
+                                    String[s == "log-normal" ? "lnorm" : s for s in d]

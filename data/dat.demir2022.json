@@ -1,0 +1,108 @@
+{
+  "name": "dat.demir2022",
+  "title": "Studies on the Reliability of the MIBS Scale",
+  "description": "Results from 26 studies on the reliability of the Mother-to-Infant Bonding Scale (MIBS).",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.demir2022.csv",
+  "nrow": 33,
+  "ncol": 10,
+  "columns": [
+    {
+      "name": "studyid",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study ID",
+      "n_missing": 0
+    },
+    {
+      "name": "esid",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "effect size ID",
+      "n_missing": 0
+    },
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "author(s) of the study",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "pubtype",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "publication type (Article or Thesis)",
+      "n_missing": 0
+    },
+    {
+      "name": "country",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "country",
+      "n_missing": 0
+    },
+    {
+      "name": "participants",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "participant characteristics",
+      "n_missing": 0
+    },
+    {
+      "name": "n",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "sample size",
+      "n_missing": 0
+    },
+    {
+      "name": "alpha",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Cronbach's alpha",
+      "n_missing": 0
+    },
+    {
+      "name": "items",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of items in the scale",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["psychology", "Cronbach's alpha", "reliability generalization"],
+  "details": "The Mother-to-Infant Bonding Scale (MIBS) is an 8-item Likert-type questionnaire to evaluate caregiver-infant attachment. Demir et al. (2022) carried out a meta-analysis of 26 studies (reporting 33 Cronbach's alpha values) to assess the reliability of the scale.",
+  "source": "Demir, E., Öz, S., Aral, N., & Gürsoy, F. (2022). A reliability generalization meta-analysis of the Mother-to-Infant Bonding Scale. Psychological Reports, 127(1), 447–464. https://doi.org/10.1177/00332941221114413",
+  "source_rd": "\\source{\n   Demir, E., Öz, S., Aral, N., & Gürsoy, F. (2022). A reliability generalization meta-analysis of the Mother-to-Infant Bonding Scale. \\emph{Psychological Reports}, \\bold{127}(1), 447--464. \\verb{https://doi.org/10.1177/00332941221114413}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

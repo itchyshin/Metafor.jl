@@ -1,0 +1,168 @@
+{
+  "name": "dat.moura2021",
+  "title": "Studies on Assortative Mating",
+  "description": "Results from 457 studies on assortative mating in various species.",
+  "r_class": ["list"],
+  "kind": "list",
+  "format_note": "The object is a list containing a data frame called dat that contains the following columns and a phylogenetic tree called tree:",
+  "list_note": "The R object is a list of 2 elements (dat, tree). Each element is stored in its own file named <dataset>.<element>.<ext>: data frames and numeric vectors as CSV, matrices as CSV with row names in the first column and column names in the header, phylogenetic trees (class phylo) as Newick (.nwk). In R the object is accessed as dat.moura2021$<element>.",
+  "elements": [
+    {
+      "name": "dat",
+      "r_class": ["data.frame"],
+      "kind": "data.frame",
+      "file": "dat.moura2021.dat.csv",
+      "nrow": 1828,
+      "ncol": 15,
+      "columns": [
+        {
+          "name": "study.id",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "study id",
+          "n_missing": 0
+        },
+        {
+          "name": "effect.size.id",
+          "r_class": "integer",
+          "csv_type": "integer",
+          "rd_type": "numeric",
+          "description": "effect size id",
+          "n_missing": 0
+        },
+        {
+          "name": "species",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "species",
+          "n_missing": 0
+        },
+        {
+          "name": "species.id",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "species id (as in the Open Tree of Life reference taxonomy)",
+          "n_missing": 0
+        },
+        {
+          "name": "subphylum",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "the subphyla of the species",
+          "n_missing": 0
+        },
+        {
+          "name": "phylum",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "the phyla of the species",
+          "n_missing": 0
+        },
+        {
+          "name": "assortment.trait",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "the measure of body size",
+          "n_missing": 0
+        },
+        {
+          "name": "trait.dimensions",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "dimensionality of the measure",
+          "n_missing": 0
+        },
+        {
+          "name": "field.collection",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "whether data were collected in the field",
+          "n_missing": 0
+        },
+        {
+          "name": "publication.year",
+          "r_class": "integer",
+          "csv_type": "integer",
+          "rd_type": "numeric",
+          "description": "publication year of the study",
+          "n_missing": 0
+        },
+        {
+          "name": "pooled.data",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "whether data were pooled either spatially and/or temporally",
+          "n_missing": 0
+        },
+        {
+          "name": "spatially.pooled",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "whether data were pooled spatially",
+          "n_missing": 0
+        },
+        {
+          "name": "temporally.pooled",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "whether data were pooled temporally",
+          "n_missing": 0
+        },
+        {
+          "name": "ri",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "correlation coefficient",
+          "n_missing": 0
+        },
+        {
+          "name": "ni",
+          "r_class": "integer",
+          "csv_type": "integer",
+          "rd_type": "numeric",
+          "description": "sample size",
+          "n_missing": 0
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "r_class": ["phylo"],
+      "kind": "phylo",
+      "file": "dat.moura2021.tree.nwk",
+      "format": "Newick (ape::write.tree)",
+      "n_tips": 341,
+      "n_nodes": 272,
+      "has_branch_lengths": true,
+      "rooted": true,
+      "ultrametric": false
+    }
+  ],
+  "concepts": ["ecology", "evolution", "correlation coefficients", "multivariate models", "phylogeny", "meta-regression"],
+  "details": "The 457 studies included in this dataset provide 1828 correlation coefficients describing the similarity in some measure of body size in mating couples in 341 different species.",
+  "source": "Rios Moura, R., Oliveira Gonzaga, M., Silva Pinto, N., Vasconcellos-Neto, J., & Requena, G. S. (2021). Assortative mating in space and time: Patterns and biases. Ecology Letters, 24(5), 1089–1102. https://doi.org/10.1111/ele.13690",
+  "source_rd": "\\source{\n   Rios Moura, R., Oliveira Gonzaga, M., Silva Pinto, N., Vasconcellos-Neto, J., & Requena, G. S. (2021). Assortative mating in space and time: Patterns and biases. \\emph{Ecology Letters}, \\bold{24}(5), 1089--1102. \\verb{https://doi.org/10.1111/ele.13690}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

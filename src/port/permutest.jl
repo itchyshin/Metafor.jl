@@ -1,18 +1,18 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
 # Slice S7: permutest() for rma.uni models.
-# Ported from metafor R/permutest.rma.uni.r and R/misc.func.hidden.permutest.r (5.3-4, pinned
+# Translated from metafor R/permutest.rma.uni.r and R/misc.func.hidden.permutest.r (5.3-4, pinned
 # commit 0031b3e), Copyright (C) Wolfgang Viechtbauer. See PROVENANCE-S4S7.md.
 #
 # The exact test (all 2^k sign flips for intercept-only models; all distinct row permutations of
 # the model matrix otherwise) follows R's algorithm and gives R's p-values. The random-draw test
-# draws from `rng` (an AbstractRNG); R's Mersenne-Twister stream under set.seed() is NOT
-# reproduced (documented gap), so it only agrees with R up to Monte Carlo error.
+# draws from R's own generator (Mersenne-Twister, set.seed() scrambling, "Rejection" sampling; r_rng.jl), so the
+# p-values equal R's under the same seed; an AbstractRNG passed as `rng` gives the earlier non-R stream.
 
 using Random: AbstractRNG, default_rng, randperm, MersenneTwister
-# W4: port of R's own generator (set.seed / runif / sample, "Rejection" sampling), so seed= reproduces R
-include("w4_rrng.jl")
-using .W4RRNG: W4RRNG
+# translation of R's own generator (set.seed / runif / sample, "Rejection" sampling), so seed= reproduces R
+include("r_rng.jl")
+using .RRngCore: RRngCore
 
 """
     PermutestRmaUni
@@ -52,6 +52,22 @@ struct PermutestRmaUni
     beta_perm::Matrix{Float64}
     coefnames::Vector{String}
 end
+
+# R elements that are aliases or constants of the fit: `ddf` (= dfs) and `skip.beta` (FALSE for rma.uni fits), and
+# `digits` (R: .get.digits(xdigits=x$digits, dmiss=TRUE), the digits of the fit; `beta` is the fit's own array, the
+# key of the digits store). The fields `exact` and `coefnames` are internal: R's result has no such elements.
+function Base.getproperty(x::PermutestRmaUni, s::Symbol)
+    s === :ddf && return getfield(x, :dfs)
+    s === :skip_beta && return false
+    if s === :digits
+        fd = _fit_digits(x)
+        return fd === nothing ? fill(4.0, 9) : fd
+    end
+    return getfield(x, s)
+end
+Base.propertynames(x::PermutestRmaUni, private::Bool=false) =
+    private ? (fieldnames(PermutestRmaUni)..., :ddf, :skip_beta, :digits) :
+              ((f for f in fieldnames(PermutestRmaUni) if !(f in (:exact, :coefnames)))..., :ddf, :skip_beta, :digits)
 
 function Base.show(io::IO, x::PermutestRmaUni)
     print(io, "PermutestRmaUni(", x.exact ? "exact" : "random", ", iter=", size(x.zval_perm, 1),
@@ -111,7 +127,7 @@ function _row_classes(X::AbstractMatrix)
     lab
 end
 
-# W4: class labels = rank of the row among the sorted distinct rows (R: X sorted by do.call(order, ...))
+# class labels = rank of the row among the sorted distinct rows (R: X sorted by do.call(order, ...))
 function _row_classes_sorted(X::AbstractMatrix)
     rows = [Float64.(X[i, :]) for i in axes(X, 1)]
     u = sort(unique(rows))
@@ -177,10 +193,11 @@ end
     permutest(x::RmaUni; exact=false, iter=1000, btt=nothing, permci=false, control=nothing,
               rng=default_rng(), seed=nothing, tol=nothing, fixed=false) -> PermutestRmaUni
 
-Port of R's `permutest.rma.uni()`. With `exact=true` (or when the number of exact permutations is
+Translation of R's `permutest.rma.uni()`. With `exact=true` (or when the number of exact permutations is
 at most `iter`) all permutations are enumerated and the result equals R's. Otherwise `iter` random
-permutations are drawn from `rng` (or from `MersenneTwister(seed)` when `seed` is given); R's own
-random stream is not reproduced. `exact="i"` returns the number of iterations an exact test needs.
+permutations are drawn from R's generator (`RRngCore`): `seed=s` equals R's `permutest(x, seed = s)` and
+[`set_seed`](@ref)`(s)` before the call equals R's `set.seed(s)` before it (R draws its own seed from the stream when
+`seed` is not given). A `rng` argument (an `AbstractRNG`) uses that generator instead (not R's stream). `exact="i"` returns the number of iterations an exact test needs.
 `permci=true` (or a vector of coefficient numbers) searches for permutation-based confidence
 intervals with the same `uniroot` as R. `control` takes R's names (`comptol`, `tol`, `maxiter`,
 `alternative`, `p2defn`, `stat`, `cialt`, `distfac`; `extendInt` only `"no"`). Progress bars are not
@@ -189,13 +206,14 @@ implemented.
 function permutest(x::RmaUni; exact=false, iter=1000, btt=nothing, permci=false, control=nothing,
                    rng::Union{Nothing,AbstractRNG}=nothing, seed=nothing, tol=nothing, fixed::Bool=false,
                    progbar::Bool=false, digits=nothing, kwargs...)
-    # W4: other keywords = R's `...` (R .chkdots() warning)
+    # other keywords = R's `...` (R .chkdots() warning)
     if !isempty(kwargs)
         nm = [String(a) for a in keys(kwargs)]
         @warn "Extra argument" * (length(nm) > 1 ? "s " : " ") * "(" * join(["'$a'" for a in nm], ", ") * ") disregarded."
     end
     iter = round(Int, iter)
     iter <= 1 && throw(ArgumentError("Argument 'iter' must be >= 2."))
+    coefnames = x.coefnames          # R: the refit with `btt` gets mods = x$X, whose column names are kept
     if btt !== nothing
         bt = _set_btt(btt, x.p, x.int_incl, x.coefnames)
         x = _perm_refit(x, x.yi, x.X, false, bt)
@@ -209,24 +227,24 @@ function permutest(x::RmaUni; exact=false, iter=1000, btt=nothing, permci=false,
         X_iter = isfinite(X_exact_iter) ? Int(X_exact_iter) : throw(ArgumentError("Too many iterations required for an exact permutation test."))
     end
     X_iter == Inf && throw(ArgumentError("Too many iterations required for an exact permutation test."))
-    # W4: random draws come from the port of R's generator unless an AbstractRNG is passed as `rng`
+    # random draws come from this version of R's generator unless an AbstractRNG is passed as `rng`
     # (the earlier non-R path). As in R, a seed is drawn first (as.integer(runif(1)*2e9)) and used when
     # `seed` is not given.
     use_jl = rng !== nothing
     if !X_exact && !use_jl
-        s0 = W4RRNG.seed_draw()
-        W4RRNG.set_seed(seed === nothing ? s0 : seed)
+        s0 = RRngCore.seed_draw()
+        RRngCore.set_seed(seed === nothing ? s0 : seed)
     end
 
     con = Dict{String,Any}("comptol" => eps()^0.5, "tol" => eps()^0.25, "maxiter" => 100,
                            "alternative" => "two.sided", "p2defn" => "abs", "stat" => "test",
                            "cialt" => "one.sided", "distfac" => 1, "extendInt" => "no")
     _pmatch_control!(con, control)
-    con["alternative"] = _match_arg(String(con["alternative"]), ["two.sided", "less", "greater"])   # W4: R match.arg
+    con["alternative"] = _match_arg(String(con["alternative"]), ["two.sided", "less", "greater"])   # R match.arg
     con["p2defn"] = _match_arg(String(con["p2defn"]), ["abs", "px2"])
     con["stat"] = _match_arg(String(con["stat"]), ["test", "coef"])
     tol === nothing || (con["comptol"] = tol)
-    con["extendInt"] == "no" || throw(NotImplementedInPort("uniroot(extendInt=) is not ported for permci."))
+    con["extendInt"] == "no" || throw(NotImplementedInPort("uniroot(extendInt=) is not implemented for permci."))
 
     k, p = x.k, x.p
     yi = x.yi
@@ -246,7 +264,7 @@ function permutest(x::RmaUni; exact=false, iter=1000, btt=nothing, permci=false,
         else
             i = 1
             while i <= X_iter
-                signs = use_jl ? rand(rng, (-1.0, 1.0), k) : W4RRNG.sample_replace([-1.0, 1.0], k)
+                signs = use_jl ? rand(rng, (-1.0, 1.0), k) : RRngCore.sample_replace([-1.0, 1.0], k)
                 res = try _perm_refit(x, signs .* yi, nothing, true, [1]) catch; continue end
                 store!(i, res); i += 1
             end
@@ -254,7 +272,7 @@ function permutest(x::RmaUni; exact=false, iter=1000, btt=nothing, permci=false,
     else
         Xm = x.X
         if X_exact
-            cls = _row_classes_sorted(Xm)       # W4: labels in R's order (sorted rows), so zval_perm rows follow R
+            cls = _row_classes_sorted(Xm)       # labels in R's order (sorted rows), so zval_perm rows follow R
             cnt = [count(==(c), cls) for c in 1:maximum(cls)]
             rep = [findfirst(==(c), cls) for c in 1:maximum(cls)]
             i = 0
@@ -268,7 +286,7 @@ function permutest(x::RmaUni; exact=false, iter=1000, btt=nothing, permci=false,
             Xs = Xm[sortperm(collect(eachrow(Xm)); alg=Base.Sort.DEFAULT_STABLE), :]
             i = 1
             while i <= X_iter
-                perm = use_jl ? randperm(rng, k) : W4RRNG.sample_perm(k) .+ 1
+                perm = use_jl ? randperm(rng, k) : RRngCore.sample_perm(k) .+ 1
                 res = try _perm_refit(x, yi, Xs[perm, :], false, x.btt) catch; continue end
                 store!(i, res); i += 1
             end
@@ -286,7 +304,7 @@ function permutest(x::RmaUni; exact=false, iter=1000, btt=nothing, permci=false,
     if permci === true || (permci isa AbstractVector{<:Real}) || (permci isa Real && !(permci isa Bool))
         level = _level(x.level)
         if 1 / X_iter > level / (con["cialt"] == "one.sided" ? 1 : 2)
-            @warn "Cannot obtain $(_rnum(100 * (1 - x.level)))% permutation-based CI; number of permutations ($X_iter) too low."   # W4: R number format
+            @warn "Cannot obtain $(_rnum(100 * (1 - x.level)))% permutation-based CI; number of permutations ($X_iter) too low."   # R number format
         else
             if permci === true
                 coefs = collect(1:p)
@@ -319,12 +337,12 @@ function permutest(x::RmaUni; exact=false, iter=1000, btt=nothing, permci=false,
     end
     PermutestRmaUni(pval, x.QMdf, QMp, x.beta, x.se, x.zval, ci_lb, ci_ub, x.QM, x.k, x.p, x.btt, x.m,
                     x.test, x.dfs, x.int_only, x.int_incl, X_exact_iter, X_exact, permci_out,
-                    con["alternative"], con["p2defn"], con["stat"], QMperm, zperm, bperm, x.coefnames)
+                    con["alternative"], con["p2defn"], con["stat"], QMperm, zperm, bperm, coefnames)
 end
 
 _na2nan(v) = ismissing(v) ? NaN : float(v)
 
-# W4: R's uniroot() also evaluates f at the root (f.root = f(root)); with the random permutation test every
+# R's uniroot() also evaluates f at the root (f.root = f(root)); with the random permutation test every
 # evaluation draws from R's RNG stream, so the extra call is needed to keep the stream in step with R
 function _uniroot_froot(f, lower, upper; kw...)
     r = _uniroot(f, lower, upper; kw...)
@@ -340,3 +358,23 @@ function _permci(val, obj::RmaUni, j, exact, iter, level, con, rng)
     diff = pv - level / (con["alternative"] == "two.sided" ? 1 : 2)
     diff < 0 ? diff * 10 : diff
 end
+
+"""
+    permutest(x::RmaLs; exact=false, iter=1000, btt, att, control, seed)
+
+R: `permutest(x)` for a location-scale model (`permutest.rma.ls`); see [`permutest_ls`](@ref).
+"""
+permutest(x::RmaLs; kwargs...) = permutest_ls(x; kwargs...)
+
+# R: permutest() is a generic with methods for rma.uni and rma.ls only
+permutest(x::RmaMv; kwargs...) = throw(ArgumentError(_r_nomethod_msg(x, "permutest")))
+
+"""
+    set_seed(seed)
+
+R's `set.seed(seed)` for the random number stream used by [`permutest`](@ref) (Mersenne-Twister, R's seed scrambling
+and "Rejection" sampling). `set_seed(s)` followed by `permutest(x)` (no `seed` argument) draws the permutations that
+R draws after `set.seed(s); permutest(x)`; `permutest(x; seed=s)` is R's `permutest(x, seed = s)`, which re-seeds
+inside the call and so gives different draws than the first form.
+"""
+set_seed(seed::Integer) = (RRngCore.set_seed(seed); nothing)

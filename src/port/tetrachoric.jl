@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # Support for measure = "RTET". Re-implementations of the numerical pieces R relies on:
 #   * bivariate normal probabilities (mvtnorm::pmvnorm, bivariate case, accuracy ~1e-15)
 #   * stats::optimize()  (Brent's fmin, R's optimize.c)
@@ -7,7 +7,7 @@
 
 using LinearAlgebra: cholesky, Symmetric, isposdef
 
-# --- mvtnorm::pmvnorm() for the bivariate case, ported from mvtnorm's mvt.f (GPL) ---
+# --- mvtnorm::pmvnorm() for the bivariate case, translated from mvtnorm's mvt.f (GPL) ---
 # For two dimensions pmvnorm (GenzBretz) is deterministic: MVTDST -> MVSORT (variable
 # reordering + Cholesky) -> MVSPCL (2-d nonsingular case) -> MVBVN -> MVBVU
 # (Drezner & Wesolowsky 1989, as modified by Genz & Ge).

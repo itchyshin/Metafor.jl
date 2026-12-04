@@ -1,0 +1,68 @@
+{
+  "name": "dat.aloe2013",
+  "title": "Studies on the Association Between Supervision Quality and Various Outcomes in Social, Mental Health, and Child Welfare Workers",
+  "description": "Results from 5 studies examining the association between various measures of supervision quality and various work-related outcomes in social, mental health, and child welfare workers.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.aloe2013.csv",
+  "nrow": 5,
+  "ncol": 5,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study author(s) and year",
+      "n_missing": 0
+    },
+    {
+      "name": "n",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "sample size",
+      "n_missing": 0
+    },
+    {
+      "name": "tval",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "t-statistic for the test of the association/predictor",
+      "n_missing": 0
+    },
+    {
+      "name": "preds",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of predictors included in the regression model",
+      "n_missing": 0
+    },
+    {
+      "name": "R2",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "the coefficient of determination (i.e., R-squared value) of the regression model",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["social work", "(semi-)partial correlations", "meta-regression"],
+  "details": "The dataset is based on studies that used regression models to examine the association between some measure of perceived supervision quality (e.g., the quality of the relationship with one's supervisor) and some work-related outcome (e.g., job satisfaction) in social, mental health, and child welfare workers. The dataset was extracted from Aloe and Thompson (2013), which in turn is a subset of the studies included in the meta-analysis by Mor Barak et al. (2009).\n\nThe dataset can be used to illustrate the meta-analysis of regression models, using measures such as the (semi-)partial correlation coefficient. For this, the t-statistic from the regression model for the association (i.e., predictor) of interest was extracted from each regression model (tval), as well as the sample size (n), the number of predictors included in the regression model (preds), and the coefficient of determination (i.e., R-squared value) of the regression model (R2). Based on this information, the (semi-)partial correlation coefficient can be computed for each study, as well as its corresponding sampling variance. These values can then be meta-analyzed using standard methods.",
+  "source": "Aloe, A. M., & Thompson, C. G. (2013). The synthesis of partial effect sizes. Journal of the Society for Social Work and Research, 4(4), 390–405. https://doi.org/10.5243/jsswr.2013.24",
+  "source_rd": "\\source{\n   Aloe, A. M., & Thompson, C. G. (2013). The synthesis of partial effect sizes. \\emph{Journal of the Society for Social Work and Research}, \\bold{4}(4), 390--405. \\verb{https://doi.org/10.5243/jsswr.2013.24}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

@@ -1,6 +1,6 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
-# Port of QUADPACK dqagie / dqk15i / dqelg / dqpsrt as used by R's integrate() for infinite ranges
+# Translation of QUADPACK dqagie / dqk15i / dqelg / dqpsrt as used by R's integrate() for infinite ranges
 # (R: src/appl/integrate.c, R Core Team, GPL-2+). Needed so that the selection-model likelihood
 # (integrals over the density in selmodel) is evaluated with the same quadrature (and thus the same
 # integration error) as R.

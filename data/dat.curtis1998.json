@@ -1,0 +1,188 @@
+{
+  "name": "dat.curtis1998",
+  "title": "Studies on the Effects of Elevated CO2 Levels on Woody Plant Mass",
+  "description": "Results from studies examining the effects of elevated CO2 levels on woody plant mass.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.curtis1998.csv",
+  "nrow": 102,
+  "ncol": 20,
+  "columns": [
+    {
+      "name": "id",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "observation number",
+      "n_missing": 0
+    },
+    {
+      "name": "paper",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "paper number",
+      "n_missing": 0
+    },
+    {
+      "name": "genus",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "genus name",
+      "n_missing": 0
+    },
+    {
+      "name": "species",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "species name",
+      "n_missing": 0
+    },
+    {
+      "name": "fungrp",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "plant functional group",
+      "n_missing": 0
+    },
+    {
+      "name": "co2.ambi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "ambient CO2 level (control group)",
+      "n_missing": 0
+    },
+    {
+      "name": "co2.elev",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "elevated CO2 level (treatment group)",
+      "n_missing": 0
+    },
+    {
+      "name": "units",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "units for CO2 exposure levels",
+      "n_missing": 0
+    },
+    {
+      "name": "time",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "maximum length of time (days) of CO2 exposure",
+      "n_missing": 0
+    },
+    {
+      "name": "pot",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "growing method (see 'Details')",
+      "n_missing": 0
+    },
+    {
+      "name": "method",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "CO2 exposure facility (see 'Details')",
+      "n_missing": 0
+    },
+    {
+      "name": "stock",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "planting stock code",
+      "n_missing": 0
+    },
+    {
+      "name": "xtrt",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "interacting treatment code (see 'Details')",
+      "n_missing": 0
+    },
+    {
+      "name": "level",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "interacting treatment level codes (see 'Details')",
+      "n_missing": 0
+    },
+    {
+      "name": "m1i",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean plant mass under elevated CO2 level (treatment group)",
+      "n_missing": 0
+    },
+    {
+      "name": "sd1i",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard deviation of plant mass underelevated CO2 level (treatment group)",
+      "n_missing": 0
+    },
+    {
+      "name": "n1i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of observations under elevated CO2 level (treatment group)",
+      "n_missing": 0
+    },
+    {
+      "name": "m2i",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean plant mass under ambient CO2 level (control group)",
+      "n_missing": 0
+    },
+    {
+      "name": "sd2i",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard deviation of plant mass under ambient CO2 level (control group)",
+      "n_missing": 0
+    },
+    {
+      "name": "n2i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of observations under ambient CO2 level (control group)",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["ecology", "ratios of means"],
+  "details": "The studies included in this dataset compared the total above- plus below-ground biomass (in grams) for plants that were either exposed to ambient (around 35 Pa) and elevated CO2 levels (around twice the ambient level). The co2.ambi and co2.elev variables indicate the CO2 levels in the control and treatment groups, respectively (with the units variable specifying the units for the CO2 exposure levels). Many of the studies also varied one or more additional environmental variables (defined by the xtrt and level variables):\n\n- NONE = no additional treatment factor\n- FERT = soil fertility (either a CONTROL, HIGH, or LOW level)\n- LIGHT = light treatment (always a LOW light level)\n- FERT+L = soil fertility and light (a LOW light and soil fertility level)\n- H2O = well watered vs drought (either a WW or DRT level)\n- TEMP = temperature treatment (either a HIGH or LOW level)\n- OZONE = ozone exposure (either a HIGH or LOW level)\n- UVB = ultraviolet-B radiation exposure (either a HIGH or LOW level)\nIn addition, the studies differed with respect to various design variables, including CO2 exposure duration (time), growing method (pot: number = pot size in liters; GRND = plants rooted in ground; HYDRO = solution or aeroponic culture), CO2 exposure facility (method: GC = growth chamber; GH = greenhouse; OTC = field-based open-top chamber), and planting stock (stock: SEED = plants started from seeds; SAP = plants started from cuttings). The goal of the meta-analysis was to examine the effects of elevated CO2 levels on plant physiology and growth and the interacting effects of the environmental (and design) variables.",
+  "source": "Hedges, L. V., Gurevitch, J., & Curtis, P. S. (1999). The meta-analysis of response ratios in experimental ecology. Ecology, 80(4), 1150–1156. https://doi.org/10.1890/0012-9658(1999)080[1150:TMAORR]2.0.CO;2 (data obtained from Ecological Archives, E080-008-S1, at: https://doi.org/10.6084/m9.figshare.c.3297278)",
+  "source_rd": "\\source{\n   Hedges, L. V., Gurevitch, J., & Curtis, P. S. (1999). The meta-analysis of response ratios in experimental ecology. \\emph{Ecology}, \\bold{80}(4), 1150--1156. \\verb{https://doi.org/10.1890/0012-9658(1999)080[1150:TMAORR]2.0.CO;2} (data obtained from \\emph{Ecological Archives}, E080-008-S1, at: \\verb{https://doi.org/10.6084/m9.figshare.c.3297278})\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

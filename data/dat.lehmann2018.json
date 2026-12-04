@@ -1,0 +1,418 @@
+{
+  "name": "dat.lehmann2018",
+  "title": "The Effect of Red on Perceived Attractiveness",
+  "description": "Results from studies in which participants rated the attractiveness of photos that featured red or a control color. See OSF project at https://osf.io/xy47p/.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.lehmann2018.csv",
+  "nrow": 81,
+  "ncol": 49,
+  "columns": [
+    {
+      "name": "Short_Title",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Shortened citation formatted as: Author name(s), year of publication - Experiment number. All cells in the column are unique for use as labels in the meta-analysis.",
+      "n_missing": 0
+    },
+    {
+      "name": "Full_Citation",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Full citation in APA format.",
+      "n_missing": 0
+    },
+    {
+      "name": "Year",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Year study published (whether in journal or published online).",
+      "n_missing": 0
+    },
+    {
+      "name": "PRPublication",
+      "r_class": "character",
+      "csv_type": "string",
+      "n_missing": 0,
+      "description_note": "this column is not listed in the \\format table of the Rd file"
+    },
+    {
+      "name": "Source_Type",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Location where experiment is available, including journal articles, conference proceedings, online-only, and other options. More specific than whether peer-reviewed or not.",
+      "n_missing": 0
+    },
+    {
+      "name": "Preregistered",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Whether experiment was pre-registered or not.",
+      "n_missing": 0
+    },
+    {
+      "name": "Moderator_Group",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "In some studies, a moderator was intentionally investigated that was meant to reduce the red-romance effect. Data for studies where the red-romance effect is expected to be moderated are marked 'Yes' in this column. All others are blank.",
+      "n_missing": 0
+    },
+    {
+      "name": "Context",
+      "r_class": "character",
+      "csv_type": "string",
+      "n_missing": 0,
+      "description_note": "this column is not listed in the \\format table of the Rd file"
+    },
+    {
+      "name": "Gender",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Gender of rater (male or female). In all cases, gender of stimuli will be opposite.",
+      "n_missing": 0
+    },
+    {
+      "name": "Color_Contrast",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "The color used as the contrast against red. In some cases, not every contrast color was listed. We chose to examine only contrasts that were present in the original studies, when possible. This column contains only the contrasts we examined in this meta-analysis.",
+      "n_missing": 0
+    },
+    {
+      "name": "Color_Form",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Location of color in photo. Background = background or border color manipulated; Face = facial redness manipulated; Shirt, Dress, Item = color of specified object manipulated; Dot = a dot of color on shirt manipulated.",
+      "n_missing": 0
+    },
+    {
+      "name": "Photo_Type",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Amount of body visible in photo. Head Shot = head only; Bust = head, shoulders, sometimes torso; Full Body = entire body visible.",
+      "n_missing": 3
+    },
+    {
+      "name": "Photo_Similarity",
+      "r_class": "character",
+      "csv_type": "string",
+      "n_missing": 0,
+      "description_note": "this column is not listed in the \\format table of the Rd file"
+    },
+    {
+      "name": "DV_Type",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Scale used for DV. 'Perceived attractiveness' = the perceived attractiveness scale used in the original studies; alternate scales are differentiated.",
+      "n_missing": 0
+    },
+    {
+      "name": "DV_Items",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "Number of items in DV scale.",
+      "n_missing": 3
+    },
+    {
+      "name": "DV_Scale",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Full length of DV scale, if clear.",
+      "n_missing": 0
+    },
+    {
+      "name": "DV_ScaleBottom",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "Lower anchor of DV scale.",
+      "n_missing": 0
+    },
+    {
+      "name": "DV_ScaleTop",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "Upper anchor of DV scale.",
+      "n_missing": 0
+    },
+    {
+      "name": "Location",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Country where study took place, if clear. 'Worldwide' in some cases of online participation without IP filtering of participants.",
+      "n_missing": 0
+    },
+    {
+      "name": "Continent",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Continent where study took place, for the sake of creating larger categories for analysis.",
+      "n_missing": 0
+    },
+    {
+      "name": "Participants",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Basic notes about participants. Students = high school, undergraduate, or graduate students; Online = participants were gathered online; Adult = no other common identifying factor given.",
+      "n_missing": 0
+    },
+    {
+      "name": "Participant_Notes",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "A finer grained description of participant characteristics.",
+      "n_missing": 6
+    },
+    {
+      "name": "Design",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Whether study was a between- or within-subjects design.",
+      "n_missing": 0
+    },
+    {
+      "name": "Eth_Majority",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Basic notes about participant ethnicity for ease of analysis. This represents the ethnic majority within the sample.",
+      "n_missing": 15
+    },
+    {
+      "name": "Eth_Majority_Detail",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "A finer grained description of participant characteristics, including in some cases participant counts when the ethnic majority was close to another category.",
+      "n_missing": 17
+    },
+    {
+      "name": "Eth_Stim",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Ethnicity of the people pictured in the stimulus materials.",
+      "n_missing": 7
+    },
+    {
+      "name": "Eth_Match",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Whether the ethnic majority of the participant pool matched the ethnicity of stimulus photos.",
+      "n_missing": 15
+    },
+    {
+      "name": "Red_Age",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Mean age of participants in red group. If not given for specific group, then mean age overall.",
+      "n_missing": 13
+    },
+    {
+      "name": "Control_Age",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Mean age of participants in control group. If not given for specific group, then mean age overall.",
+      "n_missing": 16
+    },
+    {
+      "name": "Color_Red",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Specific values of red color, if given.",
+      "n_missing": 13
+    },
+    {
+      "name": "Color_Control",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Specific values of control color, if given.",
+      "n_missing": 15
+    },
+    {
+      "name": "Red_Original",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Whether the red color used in the study is within 5 units of the LCh values for red used in the original study.",
+      "n_missing": 0
+    },
+    {
+      "name": "Color_Match",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Whether the control color used in the study is within 5 units of the red color on the L and C parameters. In cases where the control color used was white, it was not possible for the L and C parameters to match.",
+      "n_missing": 0
+    },
+    {
+      "name": "Presentation_Control",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Whether the color of the stimulus viewed by each participant was consistent, as in participants viewing everything on paper or the same computer, versus uncontrolled presentation of the stimulus, as in viewing stimulus on different computers.",
+      "n_missing": 0
+    },
+    {
+      "name": "Stimuli_Presentation",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Method for presenting stimuli. 'Paper' = stimuli printed on paper, shown in-person; 'Screen' = stimuli shown on-screen, not carefully controlled; 'Screen Control' = stimuli shown on-screen, but screen carefully color-matched.",
+      "n_missing": 1
+    },
+    {
+      "name": "Red_N",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "Number of participants in red group.",
+      "n_missing": 0
+    },
+    {
+      "name": "Red_M",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Mean rating of DV in red group.",
+      "n_missing": 0
+    },
+    {
+      "name": "Red_SD",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Standard deviation of DV in red group.",
+      "n_missing": 0
+    },
+    {
+      "name": "Control_N",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "Number of participants in control group.",
+      "n_missing": 0
+    },
+    {
+      "name": "Control_M",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Mean rating of DV in control group.",
+      "n_missing": 0
+    },
+    {
+      "name": "Control_SD",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Standard deviation of DV in control group.",
+      "n_missing": 0
+    },
+    {
+      "name": "SD_diff",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Calculated for within-subjects studies, standard deviation of difference scores.",
+      "n_missing": 76
+    },
+    {
+      "name": "RM_r",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Calculated for within-subjects studies, correlation between participant ratings of red and control attractiveness.",
+      "n_missing": 69
+    },
+    {
+      "name": "Control_Attractiveness",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Attractiveness of stimuli in control condition, calculated as (Control_M - DV_ScaleBottom) / DV_ScaleTop, in order to compare attractiveness ratings across different scales.",
+      "n_missing": 2
+    },
+    {
+      "name": "Notes",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Any additional notes on the study.",
+      "n_missing": 49
+    },
+    {
+      "name": "Total.SampleSize",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "Total unique participants in the study.",
+      "n_missing": 0
+    },
+    {
+      "name": "pooled",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Pooled standard deviation for within-subjects studies.",
+      "n_missing": 69
+    },
+    {
+      "name": "yi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Standardized mean difference.",
+      "n_missing": 0
+    },
+    {
+      "name": "vi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Corresponding sampling variance.",
+      "n_missing": 0
+    }
+  ],
+  "rd_rows_without_column": ["Short_Citation", "Study", "Peer_Reviewed"],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["psychology", "attraction", "standardized mean differences"],
+  "details": "This is data from a meta-analysis of studies that test the red-romance hypothesis, which is that the color red enhances heterosexual attraction in romantic contexts. Analyzing male participants only, the meta-analysis should show a small, statistically significant effect (d = 0.26 [0.12, 0.40], p = .0004, N = 2,961). Analyzing female participants only should show a very small effect (d = 0.13 [0.01, 0.25], p = .03, N = 2,739). The analyses in the published meta-analysis found clear evidence of upward bias in the estimate for female participants and equivocal evidence for male participants. Moderator analyses suggest effect sizes may have declined over time (both genders), may be largest when an original shade of red is used (men only), and may be smaller in pre-registered studies (women only).",
+  "source": "Lehmann, G. K., Elliot, A. J., & Calin-Jageman, R. J. (2018). Meta-analysis of the effect of red on perceived attractiveness. Evolutionary Psychology, 16(4). https://doi.org/10.1177/1474704918802412 https://osf.io/xy47p/",
+  "source_rd": "\\source{\n   Lehmann, G. K., Elliot, A. J., & Calin-Jageman, R. J. (2018). Meta-analysis of the effect of red on perceived attractiveness. \\emph{Evolutionary Psychology}, \\bold{16}(4). \\verb{https://doi.org/10.1177/1474704918802412} \\verb{https://osf.io/xy47p/}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

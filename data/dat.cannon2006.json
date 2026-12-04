@@ -1,0 +1,156 @@
+{
+  "name": "dat.cannon2006",
+  "title": "Studies on the Effectiveness of Intensive Versus Moderate Statin Therapy for Preventing Coronary Death or Myocardial Infarction",
+  "description": "Results from 4 trials examining the effectiveness of intensive (high dose) versus moderate (standard dose) statin therapy for preventing coronary death or myocardial infarction.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.cannon2006.csv",
+  "nrow": 4,
+  "ncol": 16,
+  "columns": [
+    {
+      "name": "trial",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "trial name",
+      "n_missing": 0
+    },
+    {
+      "name": "pop",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study population (post-ACS: post acute coronary syndrome; stable CAD: stable coronary artery disease)",
+      "n_missing": 0
+    },
+    {
+      "name": "nt",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in the high dose group",
+      "n_missing": 0
+    },
+    {
+      "name": "nc",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in the standard dose group",
+      "n_missing": 0
+    },
+    {
+      "name": "ep1t",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of events in the high dose group for end point 1: coronary death or non-fatal myocardial infarction",
+      "n_missing": 0
+    },
+    {
+      "name": "ep1c",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of events in the standard dose group for end point 1: coronary death or non-fatal myocardial infarction",
+      "n_missing": 0
+    },
+    {
+      "name": "ep2t",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of events in the high dose group for end point 2: coronary death or any cardiovascular event (MI, stroke, hospitalization for unstable angina, or revascularization)",
+      "n_missing": 0
+    },
+    {
+      "name": "ep2c",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of events in the standard dose group for end point 2: coronary death or any cardiovascular event (MI, stroke, hospitalization for unstable angina, or revascularization)",
+      "n_missing": 0
+    },
+    {
+      "name": "ep3t",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of events in the high dose group for end point 3: cardiovascular death",
+      "n_missing": 0
+    },
+    {
+      "name": "ep3c",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of events in the standard dose group for end point 3: cardiovascular death",
+      "n_missing": 0
+    },
+    {
+      "name": "ep4t",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of events in the high dose group for end point 4: non-cardiovascular death",
+      "n_missing": 0
+    },
+    {
+      "name": "ep4c",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of events in the standard dose group for end point 4: non-cardiovascular death",
+      "n_missing": 0
+    },
+    {
+      "name": "ep5t",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of events in the high dose group for end point 5: deaths (all-cause mortality)",
+      "n_missing": 0
+    },
+    {
+      "name": "ep5c",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of events in the standard dose group for end point 5: deaths (all-cause mortality)",
+      "n_missing": 0
+    },
+    {
+      "name": "ep6t",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of events in the high dose group for end point 6: stroke",
+      "n_missing": 0
+    },
+    {
+      "name": "ep6c",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of events in the standard dose group for end point 6: stroke",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "cardiology", "odds ratios", "Mantel-Haenszel method"],
+  "details": "The data were obtained from Figures 2, 3, 4, and 5 in Cannon et al. (2006). The authors used the Mantel-Haenszel method for combining the results from the 4 trials. This approach is implemented in the rma.mh function.",
+  "source": "Cannon, C. P., Steinberg, B. A., Murphy, S. A., Mega, J. L., & Braunwald, E. (2006). Meta-analysis of cardiovascular outcomes trials comparing intensive versus moderate statin therapy. Journal of the American College of Cardiology, 48(3), 438–445. https://doi.org/10.1016/j.jacc.2006.04.070",
+  "source_rd": "\\source{\n   Cannon, C. P., Steinberg, B. A., Murphy, S. A., Mega, J. L., & Braunwald, E. (2006). Meta-analysis of cardiovascular outcomes trials comparing intensive versus moderate statin therapy. \\emph{Journal of the American College of Cardiology}, \\bold{48}(3), 438--445. \\verb{https://doi.org/10.1016/j.jacc.2006.04.070}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

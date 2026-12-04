@@ -1,0 +1,84 @@
+{
+  "name": "dat.yusuf1985",
+  "title": "Studies of Beta Blockers During and After Myocardial Infarction",
+  "description": "Results from studies examining the effectiveness of beta blockers for reducing mortality and reinfarction.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.yusuf1985.csv",
+  "nrow": 130,
+  "ncol": 7,
+  "columns": [
+    {
+      "name": "table",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "table number",
+      "n_missing": 0
+    },
+    {
+      "name": "id",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "trial id number",
+      "n_missing": 0
+    },
+    {
+      "name": "trial",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "trial name or first author",
+      "n_missing": 0
+    },
+    {
+      "name": "ai",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of deaths/reinfarctions in treatment group",
+      "n_missing": 12
+    },
+    {
+      "name": "n1i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in treatment group",
+      "n_missing": 12
+    },
+    {
+      "name": "ci",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of deaths/reinfarctions in control group",
+      "n_missing": 12
+    },
+    {
+      "name": "n2i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in control group",
+      "n_missing": 12
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "cardiology", "odds ratios", "Peto's method"],
+  "details": "The dataset contains table 6 (total mortality from short-term trials of oral beta blockers), 9 (total mortality at one week from trials with an initial IV dose of a beta blocker), 10 (total mortality from long-term trials with treatment starting late and mortality from day 8 onwards in long-term trials that began early and continued after discharge), 11 (nonfatal reinfarction from long-term trials of beta blockers), 12a (sudden death in long-term beta blocker trials), and 12b (nonsudden death in long-term beta blocker trials) from the meta-analysis by Yusuf et al. (1985) on the effectiveness of of beta blockers for reducing mortality and reinfarction.\n\nThe article also describes what is sometimes called Peto's one-step method for meta-analyzing 2x2 table data. This method is implemented in the rma.peto function.",
+  "source": "Yusuf, S., Peto, R., Lewis, J., Collins, R., & Sleight, P. (1985). Beta blockade during and after myocardial infarction: An overview of the randomized trials. Progress in Cardiovascular Disease, 27(5), 335–371. https://doi.org/10.1016/s0033-0620(85)80003-7",
+  "source_rd": "\\source{\n   Yusuf, S., Peto, R., Lewis, J., Collins, R., & Sleight, P. (1985). Beta blockade during and after myocardial infarction: An overview of the randomized trials. \\emph{Progress in Cardiovascular Disease}, \\bold{27}(5), 335--371. \\verb{https://doi.org/10.1016/s0033-0620(85)80003-7}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

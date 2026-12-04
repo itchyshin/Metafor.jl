@@ -1,0 +1,138 @@
+{
+  "name": "dat.knapp2017",
+  "title": "Studies on Differences in Planning Performance in Schizophrenia Patients versus Healthy Controls",
+  "description": "Results from 31 studies examining differences in planning performance in schizophrenia patients versus healthy controls.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.knapp2017.csv",
+  "nrow": 66,
+  "ncol": 14,
+  "columns": [
+    {
+      "name": "authors",
+      "r_class": "character",
+      "csv_type": "string",
+      "n_missing": 0,
+      "description_note": "this column is not listed in the \\format table of the Rd file"
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "study",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study id number",
+      "n_missing": 0
+    },
+    {
+      "name": "task",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "type of task",
+      "n_missing": 0
+    },
+    {
+      "name": "difficulty",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "task difficulty",
+      "n_missing": 9
+    },
+    {
+      "name": "group1",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "identifier for patient group within studies",
+      "n_missing": 0
+    },
+    {
+      "name": "group2",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "identifier for control group within studies",
+      "n_missing": 0
+    },
+    {
+      "name": "comp",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "identifier for comparisons within studies",
+      "n_missing": 0
+    },
+    {
+      "name": "yi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standardized mean difference for planning performance",
+      "n_missing": 0
+    },
+    {
+      "name": "vi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "corresponding sampling variance",
+      "n_missing": 0
+    },
+    {
+      "name": "n_sz",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of schizophrenic patients",
+      "n_missing": 0
+    },
+    {
+      "name": "n_hc",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of healthy controls",
+      "n_missing": 0
+    },
+    {
+      "name": "yi_iq",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "n_missing": 34,
+      "description_note": "this column is not listed in the \\format table of the Rd file"
+    },
+    {
+      "name": "vi_iq",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "n_missing": 34,
+      "description_note": "this column is not listed in the \\format table of the Rd file"
+    }
+  ],
+  "rd_rows_without_column": ["author"],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["psychology", "standardized mean differences", "multilevel models", "multivariate models", "cluster-robust inference", "meta-regression"],
+  "details": "The studies included in this dataset examined differences between schizophrenia patients and healthy controls with respect to their performance on the tower of London test (https://en.wikipedia.org/wiki/Tower_of_London_test) or a similar cognitive tasks measuring planning ability. The outcome measure for this meta-analysis was the standardized mean difference (with positive values indicating better performance in the healthy controls compared to the schizophrenia patients).\n\nThe dataset has a more complex structure for several reasons:\n\n1. Studies 2, 3, 9, and 20 included more than one schizophrenia patient group and the standardized mean differences were computed by comparing these groups against a single healthy control group.\n2. Studies 6, 12, 14, 15, 18, 19, 22, and 26 had the patients and controls complete different tasks of varying complexity (essentially the average number of moves required to complete a task). Study 6 also included two different task types.\n3. Study 24 provides two standardized mean differences, one for men and the other for women.\n4. Study 29 provides three standardized mean differences, corresponding to the three different COMT Val158Met genotypes (val/val, val/met, and met/met).\nAll 4 issues described above lead to a multilevel structure in the dataset, with multiple standardized mean differences nested within some of the studies. Issues 1. and 2. also lead to correlated sampling errors.",
+  "source": "Knapp, F., Viechtbauer, W., Leonhart, R., Nitschke, K., & Kaller, C. P. (2017). Planning performance in schizophrenia patients: A meta-analysis of the influence of task difficulty and clinical and sociodemographic variables. Psychological Medicine, 47(11), 2002–2016. https://doi.org/10.1017/S0033291717000459",
+  "source_rd": "\\source{\n   Knapp, F., Viechtbauer, W., Leonhart, R., Nitschke, K., & Kaller, C. P. (2017). Planning performance in schizophrenia patients: A meta-analysis of the influence of task difficulty and clinical and sociodemographic variables. \\emph{Psychological Medicine}, \\bold{47}(11), 2002--2016. \\verb{https://doi.org/10.1017/S0033291717000459}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

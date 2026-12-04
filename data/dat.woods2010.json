@@ -1,0 +1,60 @@
+{
+  "name": "dat.woods2010",
+  "title": "Studies on Treatments for Chronic Obstructive Pulmonary Disease",
+  "description": "Results from 3 trials examining the mortality risk of three treatments and placebo in patients with chronic obstructive pulmonary disease.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.woods2010.csv",
+  "nrow": 8,
+  "ncol": 4,
+  "columns": [
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "first author / study name",
+      "n_missing": 0
+    },
+    {
+      "name": "treatment",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "treatment",
+      "n_missing": 0
+    },
+    {
+      "name": "r",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of deaths",
+      "n_missing": 0
+    },
+    {
+      "name": "N",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of patients",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "odds ratios", "network meta-analysis"],
+  "details": "Count mortality statistics in randomised controlled trials of treatments for chronic obstructive pulmonary disease (Woods et al., 2010, Table 1).",
+  "source": "Woods, B. S., Hawkins, N., & Scott, D. A. (2010). Network meta-analysis on the log-hazard scale, combining count and hazard ratio statistics accounting for multi-arm trials: A tutorial. BMC Medical Research Methodology, 10, 54. https://doi.org/10.1186/1471-2288-10-54",
+  "source_rd": "\\source{\n   Woods, B. S., Hawkins, N., & Scott, D. A. (2010). Network meta-analysis on the log-hazard scale, combining count and hazard ratio statistics accounting for multi-arm trials: A tutorial. \\emph{BMC Medical Research Methodology}, \\bold{10}, 54. \\verb{https://doi.org/10.1186/1471-2288-10-54}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "name": "dat.tian2009",
+  "title": "Studies on the Effect of Rosiglitazone on the Risk of Myocardial Infarction and Death from Cardiovascular Causes",
+  "description": "Results from 48 trials examining the effect of rosiglitazone on the risk of myocardial infarction and death from cardiovascular causes.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.tian2009.csv",
+  "nrow": 96,
+  "ncol": 16,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Study ID",
+      "n_missing": 0
+    },
+    {
+      "name": "group",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Treatment group (rosiglitazone or control)",
+      "n_missing": 0
+    },
+    {
+      "name": "intervention",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Intervention group, i.e., combination of drug classes",
+      "n_missing": 0
+    },
+    {
+      "name": "detailed.intervention",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Intervention group with drug names instead of classes",
+      "n_missing": 0
+    },
+    {
+      "name": "phase",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "Phase of clinical trial",
+      "n_missing": 0
+    },
+    {
+      "name": "duration",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "Duration of the trial (in weeks)",
+      "n_missing": 0
+    },
+    {
+      "name": "n.all",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "Number of patients",
+      "n_missing": 12
+    },
+    {
+      "name": "n",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "Number of patients with information on outcomes",
+      "n_missing": 0
+    },
+    {
+      "name": "deaths",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "Number of deaths",
+      "n_missing": 0
+    },
+    {
+      "name": "infarcts",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "Number of myocardial infarctions",
+      "n_missing": 0
+    },
+    {
+      "name": "type",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Study types as in Table 1 from Nissen and Wolski (2007)",
+      "n_missing": 0
+    },
+    {
+      "name": "population",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Details on the trial population",
+      "n_missing": 0
+    },
+    {
+      "name": "period",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "Trial period",
+      "n_missing": 0
+    },
+    {
+      "name": "age",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Mean age (in years)",
+      "n_missing": 12
+    },
+    {
+      "name": "male",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Percentage of males",
+      "n_missing": 12
+    },
+    {
+      "name": "hemoglobin",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Mean baseline glycated hemoglobin level",
+      "n_missing": 26
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "cardiology", "odds ratios", "Peto's method", "generalized linear models"],
+  "details": "Nissen and Wolski (2007) performed a meta-analysis of trials examining the effect of rosiglitazone on the risk of myocardial infarction and death from cardiovascular causes. The present dataset by Tian et al. (2009) is based on this meta-analysis, but includes six additional trials where no event was observed in either group for both outcomes. The data set is in long arm-based format. See dat.nissen2007 for the original dataset.",
+  "source": "Tian, L., Cai, T., Pfeffer, M. A., Piankov, N., Cremieux, P.-Y., & Wei, L. J. (2009). Exact and efficient inference procedure for meta-analysis and its application to the analysis of independent 2 x 2 tables with all available data but without artificial continuity correction. Biostatistics, 10(2), 275–281. https://doi.org/10.1093/biostatistics/kxn034",
+  "source_rd": "\\source{\n   Tian, L., Cai, T., Pfeffer, M. A., Piankov, N., Cremieux, P.-Y., & Wei, L. J. (2009). Exact and efficient inference procedure for meta-analysis and its application to the analysis of independent 2 x 2 tables with all available data but without artificial continuity correction. \\emph{Biostatistics}, \\bold{10}(2), 275--281. \\verb{https://doi.org/10.1093/biostatistics/kxn034}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

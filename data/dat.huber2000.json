@@ -1,0 +1,56 @@
+{
+  "name": "dat.huber2000",
+  "title": "Individual Participant Data (IPD) from Five Studies on Uro-Vaxom in Urinary Tract Infections",
+  "description": "Individual participant data (IPD) of 601 patients from 5 studies comparing Uro-Vaxom versus placebo in recurrent urinary tract infections (UTI) based on the numbers of recurrences experienced.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.huber2000.csv",
+  "nrow": 601,
+  "ncol": 3,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "study identifier",
+      "n_missing": 0,
+      "levels": ["Frey (1986)", "Tammen (1990)", "Schulman (1993)", "Magasi (1994)", "Pisani (2000)"],
+      "ordered": false
+    },
+    {
+      "name": "treatment",
+      "r_class": "factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "treatment (Uro-Vaxom or Placebo)",
+      "n_missing": 0,
+      "levels": ["Placebo", "Uro-Vaxom"],
+      "ordered": false
+    },
+    {
+      "name": "recurrences",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of recurrences (relapses)",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns (one row per patient):",
+  "concepts": ["medicine", "proportions", "individual participant data"],
+  "details": "Huber et al. (2000) jointly analyzed data from five randomized, placebo-controlled studies investigating the use of OM-89 (Uro-Vaxom) in recurrent urinary tract infections (UTI). Treatment efficacy was evaluated based on the numbers of recurrences experienced by study participants.\n\nThe eventual analysis was carried out based on nonparametric Wilcoxon-Mann-Whitney (WMW) tests applied for each study individually and then synthesizing the five resulting test statistic values. The WMW test statistics may be expressed in terms of common language effect sizes (CLES), that is, the estimated probability that a patient in the treatment group has a better outcome than a control patient.",
+  "source": "Huber, M., Krauter, K., Winkelmann, G., Bauer, H. W., Rahlfs, V. W., Lauener, P. A., Bleßmann, G. S. S., & Bessler, W. G. (2000). Immunostimulation by bacterial components: II. Efficacy studies and meta-analysis of the bacterial extract OM-89. International Journal of Immunopharmacology, 22(12), 1103–1111. https://doi.org/10.1016/s0192-0561(00)00070-9",
+  "source_rd": "\\source{\n   Huber, M., Krauter, K., Winkelmann, G., Bauer, H. W., Rahlfs, V. W., Lauener, P. A., Bleßmann, G. S. S., & Bessler, W. G. (2000). Immunostimulation by bacterial components: II. Efficacy studies and meta-analysis of the bacterial extract OM-89. \\emph{International Journal of Immunopharmacology}, \\bold{22}(12), 1103--1111. \\verb{https://doi.org/10.1016/s0192-0561(00)00070-9}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

@@ -1,7 +1,7 @@
 # Provenance: slice S1 (effect sizes)
 
 Ported from R metafor 5.3-4 (pinned commit 0031b3e), Copyright (C) Wolfgang Viechtbauer,
-GPL-2.0-or-later. Module name `MetaforPort` is provisional.
+GPL (>= 2) in the original; this port is distributed under GPL-2.0-only (NOTICE). Module name `MetaforPort` is provisional.
 
 ## Follows the R structure (statement by statement)
 
@@ -26,8 +26,17 @@ GPL-2.0-or-later. Module name `MetaforPort` is provisional.
   IRS, IRFT), because R detects an explicit `add` via `match.call()`.
 - NA is carried internally as `NaN`; `missing` appears in inputs and results. R's warnings use `@warn`.
 - Out-of-domain `log`, `sqrt`, `asin`, `qnorm` return `NaN` (as R does) instead of throwing.
-- `.Fcalc()` (R: `gsl::hyperg_2F1`): direct power series of 2F1 for UCOR, up to 2e7 terms; slow
-  only when 1 - r^2 is close to 1 and ni is tiny.
+- `.Fcalc()` (R: `gsl::hyperg_2F1`): 2F1 for UCOR. The Gauss series for x = 1 - r^2 up to 0.9 and for ni above 62;
+  for x above 0.9 the two connection formulas to 1 - x (Abramowitz and Stegun 15.3.6 and 15.3.11), which need a few
+  terms however close x is to 1. `escalc()` hands over r^2 itself, since 1 - r^2 keeps few digits of it for a small r.
+  Checked against a 256-bit sum of the series on dat.cohen1981 (2e-14) and against an adaptive quadrature of Euler's
+  integral for ni from 5 to 40001 and abs(r) from 1e-7 to 0.9999 (1e-13 for ni up to 22, 3e-12 overall;
+  `test/port/runtests_jlfix6.jl`). Before, the series was cut after 2e7 terms, which was off by up to 8e-5 (relative)
+  for ni = 5 and abs(r) below 0.0005. R's value from gsl is too large where 1 - r^2 is above about 0.995 and ni is
+  even and between 8 and 22, and it is the value at r = 0 for abs(r) below 4.71e-7, which makes R's yi too large by up
+  to 3.0e-7 (relative, at ni = 5; below 1e-10 for ni of 6 and more) (COMPATIBILITY.md, `escalc("UCOR")`), so the two
+  differ there. Limit that is left: a sample size that is not a whole number and lies
+  within 0.002 of an even number, with abs(r) below 0.001, uses the cut series (error at most 2e-8, relative).
 - RTET: R uses `mvtnorm::pmvnorm` (exact bivariate normal, error ~1e-15). `_bvn` evaluates the same
   probabilities by Plackett's identity with a composite Gauss-Legendre rule (checked against
   `pmvnorm`, max abs diff 1.3e-15). Because R's optimiser and its finite-difference Hessian work
@@ -46,7 +55,7 @@ PRZ, MNLN/SDLN/CVLN/SMN, ARAW/AHW/ABT, REH, HR/HD, GEN. These raise an `Argument
 
 # Provenance: slice S2 (univariate meta-analysis)
 
-Ported from R metafor 5.3-4 (pinned commit 0031b3e), Copyright (C) Wolfgang Viechtbauer, GPL-2.0-or-later.
+Ported from R metafor 5.3-4 (pinned commit 0031b3e), Copyright (C) Wolfgang Viechtbauer, GPL (>= 2) in the original; this port is distributed under GPL-2.0-only (NOTICE).
 Files: `rma_uni.jl` (`rma.uni.r`, `misc.func.hidden.rma.ls.r`), `optim_s2.jl` (numerical helpers),
 `uni_methods.jl` (`predict.rma.r`, `confint.rma.uni.r`, `anova.rma.r`, `fitstats.rma.r`, `logLik.rma.r`,
 `leave1out.rma.uni.r`, `blup.rma.uni.r`, `ranef.rma.uni.r`, `rstandard.rma.uni.r`, `hatvalues.rma.uni.r`,
@@ -100,13 +109,16 @@ Test: `test/port/runtests_s2.jl` against `planning/p5/oracle-s2.json` (R 5.3-4 o
 - `confint` returns a `Confint` struct (`random` is the 4 x 3 matrix tau^2, tau, I^2, H^2 by estimate, ci_lb,
   ci_ub); `anova` returns `AnovaWald` / `AnovaLRT`; `predict`, `blup`, `ranef`, `rstandard`, `rstudent`,
   `leave1out`, `influence` return `NamedTuple`s.
-- **Location-scale optimiser.** R maximises the (REML/ML) likelihood with `nlminb()` (PORT library, numerical
-  gradient, `rel.tol` 1e-10). PORT is not ported. The port runs BFGS with the analytic gradient plus Newton
-  polishing (`_minimize_bfgs`) and therefore reaches the exact optimum, whereas R's estimate sits ~5e-6
-  (relative) away along a flat direction (log-likelihoods agree to 1.4e-14; the port's is higher by that
-  amount). The Hessian is evaluated, as in R, with numDeriv's Richardson scheme at the rescaled estimates, but
-  its round-off differs from R's (changing the order of floating point operations alone moves `se.alpha` by
-  ~2e-5 relative), so Hessian-based quantities cannot be reproduced to better than ~1e-4.
+- **Location-scale optimiser (changed 2026-11-30).** R maximises the (REML/ML) likelihood with `nlminb()` (PORT
+  library, numerical gradient). `nlminb` is now R's own algorithm: `src/port/nlminb_drmnf.jl` is a line-by-line
+  translation of the PORT routine DRMNF and of the nlminb call loop (see the section "nlminb" at the end of this
+  file), called through `_nlminb_fit` with the optimizer controls and followed by R's convergence check. alpha is
+  optimised over all q coefficients, as in R (a fixed coefficient stays in the parameter vector). alpha, beta, tau2
+  and the log-likelihood agree with R to 1e-8 or better. The BFGS stand-in with Newton polishing (`_minimize_bfgs`)
+  is kept for the other optimizers, which are not translated. The Hessian is evaluated, as in R, with numDeriv's
+  Richardson scheme at the rescaled estimates, but its round-off differs from R's (changing the order of floating
+  point operations alone moves `se.alpha` by ~2e-5 relative), so Hessian-based quantities cannot be reproduced to
+  better than ~1e-4.
 
 ### Tolerance exceptions (all in `test/port/runtests_s2.jl`, `TOL`)
 
@@ -154,7 +166,7 @@ of the optimiser is exact.
 
 # Provenance: slice S3 (dependent effects: vcalc, rma_mv, robust)
 
-Ported from R metafor 5.3-4 (pinned commit 0031b3e), Copyright (C) Wolfgang Viechtbauer, GPL-2.0-or-later:
+Ported from R metafor 5.3-4 (pinned commit 0031b3e), Copyright (C) Wolfgang Viechtbauer, GPL (>= 2) in the original; this port is distributed under GPL-2.0-only (NOTICE):
 `vcalc.r`; `rma.mv.r`; `misc.func.hidden.rma.mv.r` (`.process.G.aftersub/afterrmna`, `.con.E`,
 `.con.vcov.UN[.chol]`, `.ll.rma.mv`, `.ddf.calc`); `robust.r`, `robust.rma.mv.r`; the `rma.mv` branches of
 `predict.rma.r` and `logLik.rma.r` (`logLik` is the S2 method, which reads `fit_stats`).
@@ -191,16 +203,16 @@ JSON contains no raw data. 15 significant digits are kept by `write.csv`; the or
   string (or vector of strings) with plain variable names, `mods` a numeric matrix or the S2 formula parser
   (`"~ outcome - 1"` works). `struct` is a Julia keyword, so the argument is `struct_`. `vcalc` returns a dense
   `Matrix{Float64}`. `robust(x, cluster)` takes the cluster vector (R: column name evaluated in `x$data`).
-- **Optimiser.** R uses `nlminb()` (PORT library) on the transformed parameters with `rel.tol = 1e-10` (the oracle
-  setting). This is not ported. `optim_mv.jl` minimises the identical objective with R's starting values by BFGS
-  with a five-point finite-difference gradient (S2's `_minimize_bfgs`, which adds Newton polishing), reaching
-  gradient sup-norm < 1e-9 (most fits ~1e-11). Differences to R therefore have two possible sources:
-  (a) the objective, which is excluded by the test "log-likelihood at R's variance components": R's estimates are
-  passed as fixed values and the log-likelihood, deviance, GLS `beta`, `vb` and `QM` are compared
-  (log-likelihood agreement <= 1.6e-14 absolute in all 8 fitted cases; `beta`/`vb`/`QM` to 1e-8);
-  (b) nlminb stopping early: the log-likelihood of this port is >= R's in every case (higher by up to 3e-11,
-  berkey-HCS; kon-ML is lower by 1.2e-14, round-off), and the two-level UN and HCS fits of the same data agree
-  to 1e-10 here but differ by 3e-6 in R, so the gaps below are R's, not the port's.
+- **Optimiser (changed 2026-11-30).** R uses `nlminb()` (PORT library) on the transformed parameters. The default
+  optimizer is now R's own algorithm (`src/port/nlminb_drmnf.jl`, the PORT routine DRMNF, called through
+  `_nlminb_fit` with the optimizer controls `rel.tol`, `iter.max`, `eval.max`, ...), run on R's full parameter vector
+  from R's starting values, so a fit stops where R stops (variance components within 1e-9 of R in most cases).
+  When PORT returns singular (7) or false (8) convergence, the earlier stand-in (BFGS with a five-point
+  finite-difference gradient and Newton polishing, `_optimize_mv`) decides instead of R's error, because on a flat
+  likelihood (a variance component at zero) the last bits of the objective decide which code comes out; details and
+  measurements in `PROVENANCE-rma-mv.md`. The stand-in also serves the optimizers that are not translated. The test
+  "log-likelihood at R's variance components" (R's estimates passed as fixed values; log-likelihood, deviance, GLS
+  `beta`, `vb` and `QM` compared) still separates the objective from the optimizer.
 - Not ported (raise `NotImplementedInPort`): `W`, `R`/`Rscale`, `sparse`, `subset`, a second `~ inner | outer`
   term (`gamma2`, `phi`), structures AR/HAR/CAR/SP*/GEN/GDIAG/PHY*, `optbeta`, `cvvc`, `vccon`, `dist`;
   inner-factor levels lost to NAs, UN/HCS with a level occurring in a single outer group or never together
@@ -242,3 +254,40 @@ rtol 1e-6 / atol 1e-8 (p-values purely relative). Largest gap among the checks a
   is `NA` unless the model went through `robust()` (then `n - p`).
 - In `make-s3.R`, `predict(f3)` for an intercept-only model returns a single value, so the oracle's `pred[1:5]`
   is `[value, null, null, null, null]`.
+
+## nlminb (PORT routine DRMNF), added 2026-11-30
+
+`src/port/nlminb_drmnf.jl` (submodule `NlminbDrmnf`) is R's `nlminb()` without bounds, gradient or Hessian, which
+is the only form metafor 5.3-4 uses.
+
+- **Source and credit.** Translated line by line from the Fortran of the PORT library by David M. Gay (AT&T Bell
+  Laboratories, distributed through netlib) as shipped in R 4.6.0 (`src/library/stats/src/portsrc.f`): DRMNF, DRMNG,
+  DA7SST, DPARCK, DS7GRD, DD7DOG, DL7UPD, DW7ZBF, DV7DFL, DL7TVM, DL7ITV, DL7IVM, DL7VML, DRLDST, DV7VMP. The C glue
+  is from `src/library/stats/src/port.c` (R Core Team): `Rf_divset`, the call loop, the trace output, DV7SCP,
+  DV7CPY, DV2AXY, and DD7TPR and DV2NRM, which R maps to the BLAS routines `ddot` and `dnrm2` (written here in the
+  operation order of the reference BLAS, LAPACK 3.12). The R interface `nlminb()` (control list, partial name
+  matching, messages) is by Douglas Bates and Deepayan Sarkar (`src/library/stats/R/nlminb.R`). Reference: Gay, D. M.
+  (1990), Usage summary for selected optimization routines, Computing Science Technical Report 153, AT&T Bell
+  Laboratories.
+- **Licence of the original PORT code: UNRESOLVED.** `portsrc.f` has no licence header; the netlib PORT readme calls
+  these routines "publicly available" without stating redistribution terms. The package owner approved crediting
+  David M. Gay on 2026-11-30. The licence question is still open (see `NOTICE`).
+- **What follows the source statement by statement.** Everything: the goto structure is kept with labels of the same
+  number, the reverse communication is kept, subscripts are those of the Fortran. Not translated: the bounded drivers
+  (DRMNFB, DRMNGB), the drivers with a supplied gradient or Hessian as entry points (DRMNG itself is translated, DRMNF
+  calls it), and DRMNH.
+- **Floating point.** The compiled R code on arm64 fuses `a*b + c`; Julia's `fma` is placed exactly where the
+  disassembly of `stats.so` shows a fused instruction (three places in DS7GRD, and in DD7DOG, DL7UPD, DW7ZBF, DL7TVM,
+  DL7ITV, DL7VML, DV2AXY, `ddot`, `dnrm2`). `DMAX1` is the instruction `fmaxnm` (a NaN operand is ignored). `pow` is
+  the function of the system math library. No other expression is contracted.
+- **Test.** `test/port/runtests_nlminb_drmnf.jl`: 44 named cases and 2,300 seeded random objectives; par and
+  objective as bit patterns, convergence code, iteration and evaluation counts, message, NaN count. Expected values:
+  `test/port/oracle_nlminb_drmnf/expected.json`, produced by `make_expected.py` there from a Python translation of the
+  same Fortran and checked case by case against real R 4.6.0 `nlminb()` (arm64, reference BLAS). Result: 2344 of 2344
+  identical on arm64 macOS; on x86_64 Linux (glibc) 2279 identical, and all 65 that differ are in the four families
+  whose objective calls `exp` or `log` (the system math library rounds some values differently there).
+- **Limit of agreement with R on metafor fits.** nlminb here is R's algorithm bit for bit, but the objective is
+  not R's bit for bit (R evaluates it with its BLAS, vecLib on the machine that made the reference values). A
+  relative change of 1e-16 in the objective moves the stopping point by 1e-10 to 3e-8 in most fits and by 1e-6 to
+  4e-5 in fits with a flat likelihood (measured, see `PROVENANCE-rma-uni.md` and `PROVENANCE-rma-mv.md`).
+

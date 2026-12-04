@@ -1,7 +1,7 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
 # Slice S3: robust() for rma_mv objects (cluster-robust sandwich estimator, clubSandwich = FALSE).
-# Ported from metafor R/robust.r and R/robust.rma.mv.r (5.3-4), Copyright (C) Wolfgang Viechtbauer.
+# Translated from metafor R/robust.r and R/robust.rma.mv.r (5.3-4), Copyright (C) Wolfgang Viechtbauer.
 
 function robust end
 
@@ -11,17 +11,17 @@ _order(x) = sortperm(x; alg=MergeSort)
 """
     _pilot_robust_mv(x::RmaMv, cluster; adjust=true, clubSandwich=false) -> RmaMv
 
-The slice S3 version (kept for reference and for the W4 pilot check; `robust` now uses W4Robust).
+The slice S3 version (kept for reference and for the pilot check; `robust` now uses RobustCore).
 
 Cluster-robust inference (sandwich estimator) for an [`rma_mv`](@ref) fit, as `robust.rma.mv()` with
 `clubSandwich = FALSE`. `cluster` has one value per row of the original data. `adjust = true` applies
 the factor `n / (n - p)` (CR1), `"Stata"`/`"Stata1"`/`"Stata2"` the Stata variants. Tests and confidence
 intervals use `t` distributions with `n - p` degrees of freedom. `clubSandwich = true` (CR2, Satterthwaite
-degrees of freedom) is not ported and raises `NotImplementedInPort`. The returned object has
+degrees of freedom) is not translated and raises `NotImplementedInPort`. The returned object has
 `test == "t"`, `dfs == n - p` and `robust = (n, tcl, vbest, robumethod, cluster, meat)`.
 """
 function _pilot_robust_mv(x::RmaMv, cluster; adjust=true, clubSandwich::Bool=false)
-    clubSandwich && throw(NotImplementedInPort("robust(clubSandwich=true) (CR2 / Satterthwaite) needs the clubSandwich package and is not ported."))
+    clubSandwich && throw(NotImplementedInPort("robust(clubSandwich=true) (CR2 / Satterthwaite) needs the clubSandwich package and is not available."))
     cl = collect(cluster)
     length(cl) == x.k_all || throw(ArgumentError("Length of the variable specified via 'cluster' ($(length(cl))) does not correspond to the size of the original dataset ($(x.k_all))."))
     cl = cl[x.not_na]
@@ -64,11 +64,11 @@ function _pilot_robust_mv(x::RmaMv, cluster; adjust=true, clubSandwich::Bool=fal
         vbest = "CR1.S2"
     end
     vb = (vb .+ vb') ./ 2     # R's as.matrix() symmetrisation is implicit in chol(); keep exact symmetry
-    is0 = [vb[i, i] < 100 * eps(Float64) for i in 1:x.p]
+    is0 = [vb[i, i] < 100 * eps(Float64) for i in 1:size(vb, 1)]   # R: diag(vb) (x.p counts only estimated coefficients)
     vb[is0, :] .= NaN; vb[:, is0] .= NaN
 
     beta = x.beta
-    se = sqrt.([vb[i, i] for i in 1:x.p])
+    se = sqrt.([vb[i, i] for i in 1:size(vb, 1)])
     zval = beta ./ se
     pval = [_pt_two_sided(z, dfs) for z in zval]
     crit = _qt_upper(x.level / 2, dfs)
@@ -86,20 +86,20 @@ function _pilot_robust_mv(x::RmaMv, cluster; adjust=true, clubSandwich::Bool=fal
     meat[ocl, ocl] = meat_o
     tcl = Dict(string(c) => count(==(c), cl_o) for c in ucl_o)
     base = NamedTuple(f => getfield(x, f) for f in fieldnames(RmaMv))
-    new = (ddf=fill(float(dfs), x.p), dfs=float(dfs), vb=vb, se=se, zval=zval, pval=pval, ci_lb=ci_lb, ci_ub=ci_ub,
+    new = (ddf=fill(float(dfs), length(x.beta)), dfs=float(dfs), vb=vb, se=se, zval=zval, pval=pval, ci_lb=ci_lb, ci_ub=ci_ub,
            QM=QM, QMdf=(x.m, float(dfs)), QMp=QMp, test="t", s2w=1.0,
            robust=(n=n, tcl=tcl, vbest=vbest, robumethod="default", cluster=cl, meat=meat))
     return RmaMv(; merge(base, new)...)
 end
 
-# ---------------------------------------------------------------- wave W4: all options, rma.uni and rma.mv
-include("w4_robust.jl")   # submodule W4Robust (core on R-named Dicts, clubSandwich=true maths)
+# ---------------------------------------------------------------- All options, rma.uni and rma.mv
+include("robust_methods.jl")   # submodule RobustCore (core on R-named Dicts, clubSandwich=true maths)
 
-function _robust_w4_call(x, cluster; kw...)
+function _robust_dict_call(x, cluster; kw...)
     try
-        return W4Robust.robust_w4(x, cluster; kw...)
+        return RobustCore.robust_dict(x, cluster; kw...)
     catch e
-        e isa W4Robust.RobustError && throw(ArgumentError(e.msg))   # R stop() -> ArgumentError (pilot convention)
+        e isa RobustCore.RobustError && throw(ArgumentError(e.msg))   # R stop() -> ArgumentError (pilot convention)
         rethrow()
     end
 end
@@ -111,22 +111,30 @@ end
 R's `robust.rma.uni()`: cluster-robust tests and confidence intervals. `cluster` has one value per row of the
 original data. `adjust`: `true` (CR1), `false` (CR0), `"Stata"`/`"Stata1"`/`"Stata2"`. `clubSandwich=true`:
 CR2 (or `vcov=` "CR0", "CR1", "CR1p", "CR1S", "CR3") with Satterthwaite (or `coef_test=`, `conf_test=`,
-`wald_test=`) tests, computed as the R package clubSandwich does. Returns R's names ("ci.lb", "QMdf", ...).
+`wald_test=`) tests, computed as the R package clubSandwich does. The cluster variable can also be given by keyword, as
+in R's `robust(res, cluster = study)`. Returns a [`RobustRma`](@ref) with R's names ("ci.lb", "QMdf", ...) that also
+answers the fields of the fit (`r.tau2`) and displays as R's print() does.
 """
-robust(x::RmaUni, cluster=nothing; kw...) = _robust_w4_call(x, cluster; kw...)
+robust(x::RmaUni, cl=nothing; cluster=nothing, kw...) = RobustRma(_robust_dict_call(x, _robust_cluster(cl, cluster); kw...), x)
+
+# R: robust(x, cluster, ...): the cluster variable given by position or by keyword (not both)
+function _robust_cluster(cl, cluster)
+    cl !== nothing && cluster !== nothing && throw(ArgumentError("Specify the 'cluster' variable either by position or by keyword, not both."))
+    return cl === nothing ? cluster : cl
+end
 
 """
     robust(x::RmaMv, cluster; adjust=true, clubSandwich=false, digits=nothing, kw...) -> RmaMv
 
 R's `robust.rma.mv()` with all options (see the RmaUni method). The returned RmaMv carries the robust
-estimates in its usual fields and `robust = (n, tcl, vbest, robumethod, cluster, meat, w4)`, where `w4` is the
+estimates in its usual fields and `robust = (n, tcl, vbest, robumethod, cluster, meat, wrapfit)`, where `wrapfit` is the
 full Dict of R-named results (including `sandwiches` for clubSandwich=true).
 """
-function robust(x::RmaMv, cluster=nothing; kw...)
-    r = _robust_w4_call(x, cluster; kw...)
-    p = x.p
+function robust(x::RmaMv, cl=nothing; cluster=nothing, kw...)
+    r = _robust_dict_call(x, _robust_cluster(cl, cluster); kw...)
+    p = length(x.beta)
     dd = r["ddf"]
-    ddf = dd isa Number ? fill(float(dd), p) : (length(dd) == p ? Float64.(dd) : fill(NaN, p))
+    ddf = dd isa Number ? [float(dd)] : (length(dd) == p ? Float64.(dd) : fill(NaN, p))   # R: x$ddf <- dfs (one value unless clubSandwich)
     qd = r["QMdf"]
     QMdf = (isnan(qd[1]) ? x.m : Int(qd[1]), float(qd[2]))
     QMp = r["QMp"] === nothing ? missing : r["QMp"]
@@ -135,6 +143,6 @@ function robust(x::RmaMv, cluster=nothing; kw...)
     new = (ddf=ddf, dfs=(dd isa Number ? float(dd) : Float64.(dd)), vb=r["vb"], se=r["se"], zval=r["zval"],
            pval=r["pval"], ci_lb=r["ci.lb"], ci_ub=r["ci.ub"], QM=r["QM"], QMdf=QMdf, QMp=QMp, test="t", s2w=1.0,
            robust=(n=r["n"], tcl=tcl, vbest=r["vbest"], robumethod=r["robumethod"], cluster=r["cluster"],
-                   meat=r["meat"], w4=r))
+                   meat=r["meat"], wrapfit=r))
     return RmaMv(; merge(base, new)...)
 end

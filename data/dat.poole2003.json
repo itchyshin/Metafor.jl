@@ -1,0 +1,100 @@
+{
+  "name": "dat.poole2003",
+  "title": "Trials on Mucolytic Agents in Chronic Bronchitis or Chronic Obstructive Pulmonary Disease",
+  "description": "Results from 19 trials evaluating mucolytic agents in patients with chronic bronchitis or chronic obstructive pulmonary disease.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.poole2003.csv",
+  "nrow": 19,
+  "ncol": 9,
+  "columns": [
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "first author",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "Ne",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "sample size (mucolytic agents)",
+      "n_missing": 0
+    },
+    {
+      "name": "Me",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean exacerbations per months (mucolytic agents)",
+      "n_missing": 0
+    },
+    {
+      "name": "Se",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard deviation (mucolytic agents)",
+      "n_missing": 0
+    },
+    {
+      "name": "Nc",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "sample size (placebo)",
+      "n_missing": 0
+    },
+    {
+      "name": "Mc",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean exacerbations per months (placebo)",
+      "n_missing": 0
+    },
+    {
+      "name": "Sc",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard deviation (placebo)",
+      "n_missing": 0
+    },
+    {
+      "name": "duration",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study duration",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "pulmonology", "raw mean differences", "subgroup analysis"],
+  "details": "Poole and Black (2003) conducted a Cochrane review to evaluate mucolytic agents versus placebo for patients with chronic bronchitis or chronic obstructive pulmonary disease. The outcome used here is the mean number of acute exacerbations per month. Acute exacerbation is defined as an increase in cough and in the volume or purulence of sputum. All 17 studies included in the meta-analysis report a mean number of exacerbations and we can work with mean differences, rather than standardised mean differences. Note, later versions of this Cochrane review no longer evaluate the mean number of exacerbations per month.\n\nThis data set is used as an example in Schwarzer et al. (2015).",
+  "source": "Poole, P. J., & Black, P. N. (2003). Mucolytic agents for chronic bronchitis or chronic obstructive pulmonary disease. Cochrane Database of Systematic Reviews, 1, CD001287. https://doi.org/10.1002/14651858.cd001287",
+  "source_rd": "\\source{\n   Poole, P. J., & Black, P. N. (2003). Mucolytic agents for chronic bronchitis or chronic obstructive pulmonary disease. \\emph{Cochrane Database of Systematic Reviews}, \\bold{1}, CD001287. \\verb{https://doi.org/10.1002/14651858.cd001287}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

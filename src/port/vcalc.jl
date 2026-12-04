@@ -1,7 +1,7 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
 # Slice S3: vcalc(), construction of the var-cov matrix of dependent sampling errors.
-# Ported from metafor R/vcalc.r (5.3-4), Copyright (C) Wolfgang Viechtbauer.
+# Translated from metafor R/vcalc.r (5.3-4), Copyright (C) Wolfgang Viechtbauer.
 # Returns a dense Matrix{Float64} (R's `sparse=FALSE`).
 
 # a variable argument: vector, or column name (Symbol/String) looked up in `data`
@@ -65,9 +65,9 @@ end
     vcalc(vi, cluster; subgroup, obs, type, time1, time2, grp1, grp2, w1, w2, data, rho, phi,
           rvars, checkpd=true) -> Matrix{Float64}
 
-Port of R's `vcalc()`: the `k x k` var-cov matrix of the sampling errors, block-diagonal over
-`cluster`. Variable arguments are vectors, or column names (`Symbol`) of `data` (a `NamedTuple` or
-`Dict`); `vi` may be a scalar (recycled). `rho` is a scalar (within-construct correlation when only
+R's `vcalc()`: the `k x k` var-cov matrix of the sampling errors, block-diagonal over
+`cluster` (given by position or as `cluster = ...`). Variable arguments are vectors, or column names (`Symbol`)
+of `data` (a `NamedTuple`, `Dict`, an [`Escalc`](@ref) or a table); `vi` may be a scalar (recycled). `rho` is a scalar (within-construct correlation when only
 `obs` is given, between-construct correlation when only `type` is given, a 2-vector `[within, between]`
 when both are given) and `phi` the autocorrelation for `time1`/`time2`. `rvars` (column names of
 `data`, or a `k x m` matrix) gives the correlation matrices of each cluster directly; as in R, the
@@ -75,10 +75,22 @@ blocks are then assembled in order of first appearance of the clusters, so rows 
 cluster. `rho` may also be a labelled matrix `(mat=M, names=[...])` or a two-element Vector of those (R's list). `nearpd=true`
 replaces a non positive definite block by Matrix::nearPD(corr=TRUE); `sparse=true` is accepted and returns the same dense matrix.
 """
-function vcalc(vi, cluster; subgroup=nothing, obs=nothing, type=nothing, time1=nothing, time2=nothing,
+function vcalc(vi=nothing, cluster_=nothing; cluster=nothing, subgroup=nothing, obs=nothing, type=nothing, time1=nothing,
+               time2=nothing, grp1=nothing, grp2=nothing, w1=nothing, w2=nothing, data=nothing, rho=nothing, phi=nothing,
+               rvars=nothing, checkpd::Bool=true, nearpd::Bool=false, sparse::Bool=false)
+    # R: vcalc(vi, cluster = study, obs = esid, data = dat): 'cluster' may be given by position or by name
+    (cluster !== nothing && cluster_ !== nothing) && throw(ArgumentError("Specify 'cluster' either by position or by name, not both."))
+    cluster === nothing && (cluster = cluster_)
+    data = _fit_data(data)
+    return _vcalc(vi, cluster; subgroup=subgroup, obs=obs, type=type, time1=time1, time2=time2, grp1=grp1,
+                  grp2=grp2, w1=w1, w2=w2, data=data, rho=rho, phi=phi, rvars=rvars, checkpd=checkpd,
+                  nearpd=nearpd, sparse=sparse)
+end
+
+function _vcalc(vi, cluster; subgroup=nothing, obs=nothing, type=nothing, time1=nothing, time2=nothing,
                grp1=nothing, grp2=nothing, w1=nothing, w2=nothing, data=nothing, rho=nothing, phi=nothing,
                rvars=nothing, checkpd::Bool=true, nearpd::Bool=false, sparse::Bool=false)
-    # sparse=true: R returns a Matrix::sparseMatrix; this port returns the same values as a dense Matrix{Float64}.
+    # sparse=true: R returns a Matrix::sparseMatrix; this version returns the same values as a dense Matrix{Float64}.
     vi === nothing && throw(ArgumentError("Must specify the 'vi' variable."))
     cluster === nothing && throw(ArgumentError("Must specify the 'cluster' variable."))
     (data === nothing && rvars !== nothing && !(rvars isa AbstractMatrix)) &&
@@ -92,12 +104,14 @@ function vcalc(vi, cluster; subgroup=nothing, obs=nothing, type=nothing, time1=n
     end
     k = length(vi)
     k == 1 && throw(ErrorException("Processing terminated since k = 1."))
-    any(ismissing, cluster) && throw(ArgumentError("No missing values allowed in 'cluster' variable."))
+    # NA is `missing` or NaN (this version's NA convention for numeric vectors)
+    _vc_hasna(v) = any(ismissing, v) || (eltype(v) <: Union{Missing,Real} && any(x -> !ismissing(x) && isnan(x), v))
+    _vc_hasna(cluster) && throw(ArgumentError("No missing values allowed in 'cluster' variable."))
     length(cluster) == k || throw(ArgumentError("Length of the variable specified via 'cluster' ($(length(cluster))) does not match the length of 'vi' ($k)."))
 
     if subgroup !== nothing
         sg = _vc_get(subgroup, data)
-        any(ismissing, sg) && throw(ArgumentError("No missing values allowed in 'subgroup' variable."))
+        _vc_hasna(sg) && throw(ArgumentError("No missing values allowed in 'subgroup' variable."))
         length(sg) == k || throw(ArgumentError("Length of the variable specified via 'subgroup' ($(length(sg))) does not match the length of 'vi' ($k)."))
         cluster = [string(c, ".", s) for (c, s) in zip(cluster, sg)]
     end
@@ -108,7 +122,7 @@ function vcalc(vi, cluster; subgroup=nothing, obs=nothing, type=nothing, time1=n
         type_spec = type !== nothing; obs_spec = obs !== nothing
         grp1_spec = grp1 !== nothing; grp2_spec = grp2 !== nothing
         time1_spec = time1 !== nothing; time2_spec = time2 !== nothing
-        w1_spec = w1 !== nothing; w2_spec = w2 !== nothing
+        wt1_spec = w1 !== nothing; wt2_spec = w2 !== nothing
         chk(name, v) = (any(ismissing, v) || (eltype(v) <: Real && any(isnan, v))) &&
             throw(ArgumentError("No missing values allowed in '$name' variable."))
         lenchk(name, v) = length(v) == k ||
@@ -149,10 +163,10 @@ function vcalc(vi, cluster; subgroup=nothing, obs=nothing, type=nothing, time1=n
         (all(x -> x isa Real, t1) && all(x -> x isa Real, t2)) || throw(ArgumentError("Variable 'time1'/'time2' must be a numeric variable."))
         t1 = Float64.(t1); t2 = Float64.(t2)
 
-        (w2_spec && !w1_spec) && throw(ArgumentError("Either specify only 'w1', both 'w1' and 'w2', or neither."))
-        (w2_spec && !grp2_spec) && throw(ArgumentError("Must specify 'grp2' when 'w2' is specified."))
-        ww1 = w1_spec ? Float64.(_vc_get(w1, data)) : fill(1.0, k)
-        ww2 = w2_spec ? Float64.(_vc_get(w2, data)) : ww1
+        (wt2_spec && !wt1_spec) && throw(ArgumentError("Either specify only 'w1', both 'w1' and 'w2', or neither."))
+        (wt2_spec && !grp2_spec) && throw(ArgumentError("Must specify 'grp2' when 'w2' is specified."))
+        ww1 = wt1_spec ? Float64.(_vc_get(w1, data)) : fill(1.0, k)
+        ww2 = wt2_spec ? Float64.(_vc_get(w2, data)) : ww1
         chk("w1", ww1); chk("w2", ww2); lenchk("w1", ww1); lenchk("w2", ww2)
 
         # rho -> [obs part, type part]; each is a scalar or a labelled matrix (NamedTuple (mat=, names=)); R: .is.vector / is.matrix / list
@@ -299,7 +313,9 @@ function vcalc(vi, cluster; subgroup=nothing, obs=nothing, type=nothing, time1=n
         end
     end
 
-    s = sqrt.(vi)
+    # R: sqrt(vi) of a negative variance is NaN with one "NaNs produced" warning (the row and column become NA)
+    any(v -> !isnan(v) && v < 0, vi) && @warn "NaNs produced"
+    s = [!isnan(v) && v < 0 ? NaN : sqrt(v) for v in vi]
     V = Matrix{Float64}(undef, k, k)
     for j in 1:k, i in 1:k
         V[i, j] = (s[i] * R[i, j]) * s[j]      # S %*% R %*% S

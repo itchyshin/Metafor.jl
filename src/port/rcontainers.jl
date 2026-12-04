@@ -1,8 +1,8 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 # R-style `rclass`, `head`, `rownames`, `attr` and text `show` for the non-frame containers
 # (RList, RArray, RFactor, NamedVec, plain vectors and matrices). Behaviour follows the R 5.0-1
 # cross-check output (test/port/oracle_r50/r_style_frame_and_vector_containers.json).
-# Part of the Julia port of the R package metafor (GPL >= 2); see the package LICENSE.
+# Part of the Julia version of the R package metafor (GPL >= 2); see the package LICENSE.
 #
 # Included in the top-level Metafor module after escalc_methods.jl (uses _rformat_num from print_s5.jl).
 
@@ -177,7 +177,7 @@ function _rc_print_list(io::IO, x::RList; prefix::String="")
         tag = (nm === nothing || ismissing(nm) || nm == "") ? string(prefix, "[[", i, "]]") : string(prefix, "\$", nm)
         println(io, tag)
         _rc_print_item(io, v; prefix=tag)
-        v isa RList && !isempty(v.items) || println(io)
+        println(io)    # R: a blank line after every element, also after a nested list (which ends in its own blank)
     end
     nothing
 end

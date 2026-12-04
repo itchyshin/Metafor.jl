@@ -1,0 +1,132 @@
+{
+  "name": "dat.michael2013",
+  "title": "The Non-Persuasive Power of a Brain Image",
+  "description": "Results from studies exploring how a superfluous fMRI brain image influences the persuasiveness of a scientific claim.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.michael2013.csv",
+  "nrow": 12,
+  "ncol": 13,
+  "columns": [
+    {
+      "name": "Study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "name of the study: Citation - Experiment - Subgroup",
+      "n_missing": 0
+    },
+    {
+      "name": "No_brain_n",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "sample size for no-brain-image condition",
+      "n_missing": 0
+    },
+    {
+      "name": "No_brain_m",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean agreement rating for no-brain-image condition",
+      "n_missing": 0
+    },
+    {
+      "name": "No_brain_s",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard deviation for no-brain-image condition",
+      "n_missing": 0
+    },
+    {
+      "name": "Brain_n",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "sample size for brain-image condition",
+      "n_missing": 0
+    },
+    {
+      "name": "Brain_m",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean agreement rating for brain-image condition",
+      "n_missing": 0
+    },
+    {
+      "name": "Brain_s",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard deviation for brain-image condition",
+      "n_missing": 0
+    },
+    {
+      "name": "Included_Critique",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "'Critique' if article included critical commentary on conclusions, otherwise 'No_critique'",
+      "n_missing": 0
+    },
+    {
+      "name": "Medium",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "'Paper' if conducted in person; 'Online' if conducted online",
+      "n_missing": 0
+    },
+    {
+      "name": "Compensation",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "notes on compensation provided to participants",
+      "n_missing": 0
+    },
+    {
+      "name": "Participant_Pool",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "notes on where participants were recruited",
+      "n_missing": 0
+    },
+    {
+      "name": "yi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "raw mean difference, calculated as Brain_m - No_brain_m",
+      "n_missing": 0
+    },
+    {
+      "name": "vi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "corresponding sampling variance",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["psychology", "persuasion", "raw mean differences"],
+  "details": "The dataset contains the data from the meta-analysis by Michael et al. (2013) of experiments on the persuasive power of a brain image. The meta-analysis analyzed an original study by McCabe and Castel (2008) as well as 10 replication attempts conducted by the authors of the meta-analysis.\n\nIn each study, participants read an article about using brain imaging as a lie detector. The article either included a superfluous fMRI image of a brain (brain) or not (no_brain). After reading the article, all participants responded to the statement \"Do you agree or disagree with the conclusion that brain imaging can be used as a lie detector?\" on a scale from 1 (strongly disagree) to 4 (strongly agree).\n\nThe original study by McCabe and Castel (2008) reported a relatively large increase in agreement due to the presence of brain images. Meta-analysis of the original study with the 10 replications suggests, however, a small, possibly null effect: an estimated average raw mean difference of 0.07 points, 95% CI [-0.00, 0.14], under a random-effects model.\n\nIn some studies, the article included a passage critiquing the primary claims made in the article; this is coded in the Included_Critique column for analysis as a possible moderator. Note that Experiment 3 by McCabe and Castel (2008) was a 2x2 between subjects design: brain image presence was manipulated as well as the inclusion of a critique. The two different critique conditions are recorded as separate rows in this dataset. Analysis of this dataset with metafor yields the same results (given rounding) reported in the manuscript.",
+  "source": "Michael, R. B., Newman, E. J., Vuorre, M., Cumming, G., & Garry, M. (2013). On the (non)persuasive power of a brain image. Psychonomic Bulletin & Review, 20(4), 720–-725. https://doi.org/10.3758/s13423-013-0391-6",
+  "source_rd": "\\source{\n   Michael, R. B., Newman, E. J., Vuorre, M., Cumming, G., & Garry, M. (2013). On the (non)persuasive power of a brain image. \\emph{Psychonomic Bulletin & Review}, \\bold{20}(4), 720–-725. \\verb{https://doi.org/10.3758/s13423-013-0391-6}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

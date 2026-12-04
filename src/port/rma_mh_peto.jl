@@ -1,7 +1,7 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-only
 #
-# Slice S2 / W2: rma_mh() (Mantel-Haenszel) and rma_peto() (Peto's one-step method) for 2x2 tables / person-time data.
-# Ported line by line from metafor R/rma.mh.r and R/rma.peto.r (5.3-4), Copyright (C) Wolfgang Viechtbauer.
+# Slice S2: rma_mh() (Mantel-Haenszel) and rma_peto() (Peto's one-step method) for 2x2 tables / person-time data.
+# Translated line by line from metafor R/rma.mh.r and R/rma.peto.r (5.3-4), Copyright (C) Wolfgang Viechtbauer.
 # Arguments are given as keywords (vectors, or column names looked up in `data`).
 
 """
@@ -46,7 +46,7 @@ struct RmaMh <: Rma
     yi::Vector{Float64}
     vi::Vector{Float64}
     fit_stats::NamedTuple{(:ML, :REML),Tuple{Vector{Float64},Vector{Float64}}}
-    # W2 additions
+    # additions
     k_all::Int
     yi_f::Vector{Float64}
     vi_f::Vector{Float64}
@@ -95,7 +95,7 @@ struct RmaPeto <: Rma
     yi::Vector{Float64}
     vi::Vector{Float64}
     fit_stats::NamedTuple{(:ML, :REML),Tuple{Vector{Float64},Vector{Float64}}}
-    # W2 additions
+    # additions
     k_all::Int
     yi_f::Vector{Float64}
     vi_f::Vector{Float64}
@@ -114,7 +114,7 @@ struct RmaPeto <: Rma
 end
 
 const _MHLike = Union{RmaMh,RmaPeto}
-# R fields that are aliases of stored ones (W2)
+# R fields that are aliases of stored ones
 function Base.getproperty(x::_MHLike, s::Symbol)
     s === :k_eff && return getfield(x, :k)
     s === :p_eff && return getfield(x, :p)
@@ -142,6 +142,8 @@ function _getx(v, data)
     v === nothing && return nothing
     if v isa Symbol || v isa AbstractString
         data === nothing && throw(ArgumentError("Cannot find the object/variable ('$v') specified."))
+        # a DataFrame, an escalc() result or another table: its columns (as rma_uni() reads 'data')
+        data isa Union{AbstractDict,NamedTuple} || (data = _fit_data(data))
         haskey(data, Symbol(v)) || throw(ArgumentError("Cannot find the object/variable ('$v') specified."))
         v = data[Symbol(v)]
     end
@@ -149,26 +151,11 @@ function _getx(v, data)
     return _tovec(v)
 end
 
-# R: .chksubset() -> logical mask of length k
+# R: .chksubset() -> logical mask of length k (the checks and messages of `_subset_idx`, rma_uni.jl)
 function _chksubset(x, k::Int)
     x === nothing && return nothing
-    xv = x isa AbstractVector ? x : [x]
-    isempty(xv) && throw(ArgumentError("Argument 'subset' is of length 0."))
-    any(z -> z isa AbstractString, xv) && throw(ArgumentError("Argument 'subset' is not a logical or numeric vector."))
-    if all(z -> z isa Bool || ismissing(z), xv) && any(z -> z isa Bool, xv)
-        length(xv) == k || throw(ArgumentError("Length of the 'subset' argument ($(length(xv))) is not of length k = $k."))
-        return Bool[ismissing(z) ? false : z for z in xv]
-    end
-    s = Int[round(Int, z) for z in xv if !(ismissing(z) || (z isa Real && isnan(z)))]
-    filter!(!=(0), s)
-    (any(>(0), s) && any(<(0), s)) && throw(ArgumentError("Cannot mix positive and negative values in 'subset' argument."))
-    if isempty(s) || all(>(0), s)
-        any(>(k), s) && throw(ArgumentError("Argument 'subset' includes values larger than k = $k."))
-        return Bool[i in s for i in 1:k]
-    else
-        any(<(-k), s) && throw(ArgumentError("Argument 'subset' includes values larger than k = $k."))
-        return Bool[!(-i in s) for i in 1:k]
-    end
+    ix = _subset_idx(x, k)
+    return Bool[i in ix for i in 1:k]
 end
 
 # R: slab handling shared by rma.mh / rma.peto (and rma.uni)
@@ -252,7 +239,7 @@ end
            drop00=true, correct=true, level=95, verbose=false, digits) -> RmaMh
 
 Mantel-Haenszel meta-analysis for `measure` in `"OR"`, `"RR"`, `"RD"` (2x2 tables) and `"IRR"`, `"IRD"` (person-time data).
-Port of R's `rma.mh()`. `add`, `to`, `drop00` may be scalars or 2-element vectors (1st: for `escalc`, 2nd: for the MH
+Translation of R's `rma.mh()`. `add`, `to`, `drop00` may be scalars or 2-element vectors (1st: for `escalc`, 2nd: for the MH
 method). Vectors may be given directly or as column names (Symbol / String) of `data`.
 """
 function rma_mh(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing,
@@ -448,19 +435,21 @@ function rma_mh(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n
     else
         QE = 0.0; QEp = 1.0; I2 = 0.0; H2 = 1.0
     end
-    return RmaMh(beta, se, zval, pval, ci_lb, ci_ub, fill(se^2, 1, 1), 0.0, QE, QEp, I2, H2,
+    res = RmaMh(beta, se, zval, pval, ci_lb, ci_ub, fill(se^2, 1, 1), 0.0, QE, QEp, I2, H2,
                  CO, COp, MH, MHp, BD, BDp, TA, TAp, k, k_f, k_yi, k_pos, 1, 1, measure, "FE", alpha, yi, vi,
                  _fixed_fitstats(yi, vi, QE, k_yi),
                  k_all, yi_f, vi_f, ni, ni_f, Bool.(not_na), Bool.(not_na_yivi), ids, slabv, slab_null,
                  addv, tov, dropv, correct, outdat_f,
                  measure in ("IRR", "IRD") ? (x1i=x1_, x2i=x2_, t1i=t1_, t2i=t2_) : (ai=ai_, bi=bi_, ci=ci_, di=di_))
+    _set_fit_digits!(res, digits)                      # R: x$digits
+    return res
 end
 
 """
     rma_peto(; ai, bi, ci, di, n1i, n2i, data, slab, subset, add=1/2, to="only0", drop00=true, level=95, verbose=false,
              digits) -> RmaPeto
 
-Peto's one-step method for the odds ratio of 2x2 tables. Port of R's `rma.peto()`.
+Peto's one-step method for the odds ratio of 2x2 tables. Translation of R's `rma.peto()`.
 """
 function rma_peto(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing,
                   data=nothing, slab=nothing, subset=nothing,
@@ -533,9 +522,11 @@ function rma_peto(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing,
     end
     wi = 1 ./ vi
     RSS = sum(wi .* (yi .- beta) .^ 2)
-    return RmaPeto(beta, se, zval, pval, beta - zc * se, beta + zc * se, fill(se^2, 1, 1), 0.0, QE, QEp, I2, H2,
+    res = RmaPeto(beta, se, zval, pval, beta - zc * se, beta + zc * se, fill(se^2, 1, 1), 0.0, QE, QEp, I2, H2,
                    k, k_f, k_yi, k_pos, 1, 1, "PETO", "FE", alpha, yi, vi, _fixed_fitstats(yi, vi, RSS, k_yi),
                    k_all, yi_f, vi_f, ni, ni_f, Bool.(not_na), Bool.(not_na_yivi), ids, slabv, slab_null, addv, tov, dropv, outdat_f, (ai=ai, bi=bi, ci=ci, di=di))
+    _set_fit_digits!(res, digits)                      # R: x$digits
+    return res
 end
 
-include("w2_print.jl")   # W2: R-faithful printing (rtext)
+include("print_rma.jl")   # R-faithful printing (rtext)

@@ -1,0 +1,124 @@
+{
+  "name": "dat.moore1998",
+  "title": "Trials on Non-Steroidal Anti-Inflammatory Drugs in Acute Pain",
+  "description": "Results from 37 trials evaluating non-steroidal anti-inflammatory drugs (NSAIDS) in patients with acute pain.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.moore1998.csv",
+  "nrow": 37,
+  "ncol": 12,
+  "columns": [
+    {
+      "name": "id",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "study ID",
+      "n_missing": 0
+    },
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "first author",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "publication year",
+      "n_missing": 2
+    },
+    {
+      "name": "Ee",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of treatment successes (NSAIDS group)",
+      "n_missing": 0
+    },
+    {
+      "name": "Ne",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of patients (NSAIDS group)",
+      "n_missing": 0
+    },
+    {
+      "name": "Ec",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of treatment successes (control group)",
+      "n_missing": 0
+    },
+    {
+      "name": "Nc",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of patients (control group)",
+      "n_missing": 0
+    },
+    {
+      "name": "nonenglish",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "non-English publication",
+      "n_missing": 0
+    },
+    {
+      "name": "medline",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "listed in Medline",
+      "n_missing": 0
+    },
+    {
+      "name": "grey",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "grey literature",
+      "n_missing": 0
+    },
+    {
+      "name": "samecont",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "same control group",
+      "n_missing": 0
+    },
+    {
+      "name": "journal",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "journal",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "odds ratios", "publication bias"],
+  "details": "Moore et al. (1998) conducted a systematic review of 37 randomized placebo-controlled trials on the effectiveness and safety of topical non-steroidal anti-inflammatory drugs (NSAIDS) in acute pain. The main outcome was treatment success, defined as a reduction in pain of at least 50%.\n\nThis data set is used as an example in Schwarzer et al. (2015).",
+  "source": "Moore, R. A., Tramèr, M. R., Carroll, D., Wiffen, P. J., & McQuay, H. J. (1998). Quantitive systematic review of topically applied non-steroidal anti-inflammatory drugs. British Medical Journal, 316(7128), 333–338. https://doi.org/10.1136/bmj.316.7128.333",
+  "source_rd": "\\source{\n   Moore, R. A., Tramèr, M. R., Carroll, D., Wiffen, P. J., & McQuay, H. J. (1998). Quantitive systematic review of topically applied non-steroidal anti-inflammatory drugs. \\emph{British Medical Journal}, \\bold{316}(7128), 333--338. \\verb{https://doi.org/10.1136/bmj.316.7128.333}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}
