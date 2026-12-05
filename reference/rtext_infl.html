@@ -212,7 +212,17 @@ Dict{String, Any} with 5 entries:
 <p>The text R&#39;s <code>print.infl.rma.uni&#40;&#41;</code> writes for a result of <a href="influence.html"><code>influence</code></a>.</p>
 </div></article>
 <h3>Compared with R</h3>
-<div class="status-nv"><p><strong>Status: <span class="badge nv">Not verified</span></strong>. No comparison with R is on record for this name. It does not mean the function is wrong; it means nobody has checked.</p></div>
+<div class="notice"><p><strong>Status: <span class="badge match">Matches R, tolerance not recorded</span></strong>. This label follows from the figures of the group below. The labels are explained in the key at the top of the Reference index. (<a href="index.html#label-key">Key to the labels</a> on the Reference index; <a href="../verification.html#how-to-read">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>rtext_infl (print.infl.rma.uni)</dd>
+<dt>R reference cases</dt><dd>24 (fresh R 5.3-4 calls: influence() of fits with 0, 1 and 2 moderators, print digits, influence(digits), infonly = TRUE (also with no influential study), NA in yi under na.omit and na.exclude, k = 3 and 2, ties, zero vi, constant yi, FE and DL fits, and the error for k = 1; 1 of them is an R error); printed text exact after white-space normalisation (trailing blanks of each line removed, leading and trailing empty lines dropped)</dd>
+<dt>Matched by Julia</dt><dd>24 of 24 matched (fresh run, same inputs both sides). 23 of 23 successful R results matched. 1 of 1 R errors raised in Julia with R's text.</dd>
+<dt>Unmatched, measured gap</dt><dd>none</dd>
+<dt>Tolerance recorded</dt><dd>not recorded</dd>
+<dt>Source</dt><dd><code>fresh run 5 Dec 2026 (reference of 5 Dec 2026): results-jl-bias-infl-prints.json</code></dd>
+</dl>
+<p class="note">One case is one R call chain (FN(x, ...) then print(), or x[i]); data: dat.bcg (escalc RR), dat.hackshaw1998, dat.molloy2014 (escalc ZCOR) and made-up sets (k = 1, 2, 3, tied yi, one vi = 0, constant yi, an NA in yi), 17 significant digits on both sides. Errors: Julia must stop where R stops, with R's text (white space collapsed). R warnings and messages are not compared. Case design, record assignment and tolerances were written in the comparison plan and the two scripts before the first run.</p>
+<p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#rtext_infl_fresh">this group on the Verification page</a>.</p>
 <h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.uni.html"><code>influence.rma.uni</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/influence.rma.uni.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/render_infl.html"><code>render_infl</code></a></li></ul></div></section>
 
   </main>

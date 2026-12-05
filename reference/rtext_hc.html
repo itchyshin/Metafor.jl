@@ -103,7 +103,17 @@
 <p>The text R&#39;s <code>print.hc.rma.uni&#40;&#41;</code> writes for a result of <a href="hc.html"><code>hc</code></a>.</p>
 </div></article>
 <h3>Compared with R</h3>
-<div class="status-nv"><p><strong>Status: <span class="badge nv">Not verified</span></strong>. No comparison with R is on record for this name. It does not mean the function is wrong; it means nobody has checked.</p></div>
+<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (16 of 17 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 16 of 17 recorded cases matched. The labels are explained in the key at the top of the Reference index. (<a href="index.html#label-key">Key to the labels</a> on the Reference index; <a href="../verification.html#how-to-read">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>rtext_hc (print.hc.rma.uni)</dd>
+<dt>R reference cases</dt><dd>17 (fresh R 5.3-4 calls: hc() on rma.uni fits (REML, DL, ML, FE) without moderators, k = 3 and 2, print digits, hc(digits), and the errors for a fit with a moderator, k = 1, zero vi and an rma.mv fit; 4 of them are R errors); printed text exact after white-space normalisation (trailing blanks of each line removed, leading and trailing empty lines dropped)</dd>
+<dt>Matched by Julia</dt><dd>16 of 17 matched (fresh run, same inputs both sides). 12 of 13 successful R results matched. 4 of 4 R errors raised in Julia with R's text.</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case does not match. (1) 1 case, a Julia gap: metafor for Julia function has no <code>digits</code> keyword (R: fsn(), hc() and hettest() take digits and store it for print()), so the call stops with a MethodError where R prints. Case id and first recorded difference: rtext_hc/F_bcg-digits3-arg: result produced where R succeeds: Julia error: MethodError: no method matching hc(::RmaUni; digits::Int64) This method does not support all of the given keyword argumen....</dd>
+<dt>Tolerance recorded</dt><dd>not recorded</dd>
+<dt>Source</dt><dd><code>fresh run 5 Dec 2026 (reference of 5 Dec 2026): results-jl-bias-infl-prints.json</code></dd>
+</dl>
+<p class="note">One case is one R call chain (FN(x, ...) then print(), or x[i]); data: dat.bcg (escalc RR), dat.hackshaw1998, dat.molloy2014 (escalc ZCOR) and made-up sets (k = 1, 2, 3, tied yi, one vi = 0, constant yi, an NA in yi), 17 significant digits on both sides. Errors: Julia must stop where R stops, with R's text (white space collapsed). R warnings and messages are not compared. Case design, record assignment and tolerances were written in the comparison plan and the two scripts before the first run.</p>
+<p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#rtext_hc_fresh">this group on the Verification page</a>.</p>
 <h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/print.hc.rma.uni.html"><code>print.hc.rma.uni</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/print.hc.rma.uni.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/render_hc.html"><code>render_hc</code></a></li></ul></div></section>
 
   </main>
