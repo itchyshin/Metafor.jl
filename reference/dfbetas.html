@@ -27,9 +27,9 @@
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
     <p class="docs-version">early preview &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
-      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search titles and headings" autocomplete="off">
     </form>
   </div>
   <div class="docs-search-results" id="docs-search-results" hidden></div>
@@ -66,7 +66,7 @@
     <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../reference/index.html">Reference</a></li><li><a href="dfbetas.html" aria-current="page">dfbetas</a></li></ol></nav>
     <div class="docs-right">
-      <button class="docs-search-button" id="docs-search-button" type="button" aria-controls="docs-sidebar" aria-label="Search the page titles"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="docs-search-button" id="docs-search-button" type="button" aria-controls="docs-sidebar" aria-label="Search the page titles and headings"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
       <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
@@ -248,16 +248,16 @@ Dict{String, Any} with 5 entries:
 <pre><code>dfbetas&#40;x::RmaUni; na_action&#61;&quot;na.omit&quot;&#41; -&gt; RmaList</code></pre>
 </div></article>
 <h3>Compared with R</h3>
-<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (26 of 35 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 26 of 35 recorded cases matched. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (32 of 35 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 32 of 35 recorded cases matched. The labels are explained in the key at the top of the Reference index. (<a href="index.html#label-key">Key to the labels</a> on the Reference index; <a href="../verification.html#how-to-read">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>dfbetas</dd>
 <dt>R reference cases</dt><dd>35 (fresh R 5.3-4 calls, na.action, cluster; rma.uni, rma.mh, rma.peto, rma.mv; 8 of them are R errors); rtol 1e-9 (plus atol 1e-12) for closed-form values; rtol 1e-4 (plus atol 1e-6) only for rma.mv fits with estimated variance components and re-estimating refits</dd>
-<dt>Matched by Julia</dt><dd>26 of 35 matched (fresh run): 25 of 27 successes within tolerance; 1 of 8 R errors reproduced with R's exact message.</dd>
-<dt>Unmatched, measured gap</dt><dd>9 cases. (1) rma.mh and rma.peto, 6 cases: R has no method; metafor for Julia stops with its own text. (2) na.fail, 1 case: R &quot;object 'out' not found&quot;, Julia &quot;Missing values in results.&quot;. (3) 2 numeric cases above rtol 1e-9, largest relative gap 8.9e-9 (absolute 6.8e-11): rma.mv with fixed sigma2 = (0.06, 0.03), mods = ~ year, reestimate = FALSE, default and cluster = district.</dd>
+<dt>Matched by Julia</dt><dd>32 of 35 matched (fresh run, same inputs both sides): 25 of 27 successful R results within tolerance (largest relative gap among this function's matching cases, values with |R| &gt;= 1e-3: 5.9e-5; 2 of the cases use the rma.mv tolerance); 7 of 8 R errors reproduced with R's exact message.</dd>
+<dt>Unmatched, measured gap</dt><dd>3 cases do not match. (1) 1 case, an R fault that metafor for Julia does not copy: with na.action = na.fail R 5.3-4 stops with its own internal error &quot;object 'out' not found&quot;, also on data without missing values; metafor for Julia returns the result, or stops with &quot;Missing values in results.&quot; where there are missing values (the project's fix notes of December 2026, 'Not fixed'; the R error text is in the reference). Case id and first recorded difference: influence-dfbetas-u_bcgna-194: error text: R 'object 'out' not found' | Julia 'Missing values in results.'. (2) 2 cases, rma.mv with fixed sigma2 and the uncentred moderator year, reestimate = FALSE: R's own Cook's distance moves by 1.1e-8 relative when one outcome is changed in its last bit, which is more than the gap between R and metafor for Julia (the project's fix notes of December 2026, checked for cooks.distance; the dfbetas cases are on the same fits and were not checked separately; not rerun here). Case id and first recorded difference: influence-dfbetas-mv_fix-332: .year[5]: R=-0.00235608868389003 Julia=-0.002356088662931566 (rel 8.895447898105712e-9) ; .year[7]: R=-0.00664219739302694 Julia=-0.006642197361254834 (rel 4.78337271533...; influence-dfbetas-mv_fix-333: .year[2]: R=0.0224700432567779 Julia=0.022470043292655208 (rel 1.5966728527789372e-9) ; .year[9]: R=0.0239421216979259 Julia=0.023942121739529733 (rel 1.7376835693969623....</dd>
 <dt>Tolerance recorded</dt><dd>rtol 1e-9; rtol 1e-4</dd>
-<dt>Source</dt><dd><code>fresh run 3 Dec 2026: results-jl-influence-bias.json</code></dd>
+<dt>Source</dt><dd><code>fresh run 4 Dec 2026 (rerun on current source; reference written 3 Dec 2026, 914 cases): results-jl-influence-bias.json</code></dd>
 </dl>
-<p class="note">Scope: rma.uni (FE, DL, REML, ML, moderators, knha, unweighted; bcg, hackshaw1998, molloy2014; NA rows, k = 1, 2, 3, ties, large heterogeneity), rma.mh and rma.peto (OR, RR, RD, zero cells), rma.mv (konstantopoulos2011, fixed and estimated variance components); na.action na.omit, na.exclude, na.pass and na.fail. The Julia version returns an R logical (is.infl, inf flags) as 0/1; the truth values agree in every compared element. Cluster ids, orders and slab are compared as text. Not covered: rma.ls and rma.glmm fits, rma.mv with random slopes or structured covariances, progbar, plot data (plot_infl, plot_cumul are separate groups), x86-64.</p>
+<p class="note">Scope: rma.uni (FE, DL, REML, ML, moderators, knha, unweighted; bcg, hackshaw1998, molloy2014; NA rows, k = 1, 2, 3, ties, large heterogeneity), rma.mh and rma.peto (OR, RR, RD, zero cells), rma.mv (konstantopoulos2011, fixed and estimated variance components); na.action na.omit, na.exclude, na.pass and na.fail. The Julia version returns an R logical (is.infl, inf flags) as 0/1; the truth values agree in every compared element. Cluster ids, orders and slab are compared as text. Printed tables are compared at width 200 on both sides. Not covered: rma.ls and rma.glmm fits, rma.mv with random slopes or structured covariances, progbar, plot data (plot_infl, plot_cumul are separate groups), x86-64.</p>
 <p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#infl_dfbetas_fresh">this group on the Verification page</a>.</p>
 <h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.mv.html"><code>influence.rma.mv</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/influence.rma.mv.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.uni.html"><code>influence.rma.uni</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/influence.rma.uni.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/dfbetas_mv.html"><code>dfbetas_mv</code></a></li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/dfbetas.html"><code>dfbetas</code></a></li></ul></div></section>
 
@@ -279,6 +279,13 @@ Dict{String, Any} with 5 entries:
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
     doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
   }
+  // a link to a folded part (<details id=...>, or something inside one) opens it
+  function openTarget() {
+    var id = decodeURIComponent((window.location.hash || "").slice(1)), el = id && doc.getElementById(id);
+    for (var d = el; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    if (el && el.scrollIntoView) el.scrollIntoView();
+  }
+  window.addEventListener("hashchange", openTarget); openTarget();
   // phones: the search button in the top bar opens the page list and puts the cursor in the search box
   var sbtn = doc.getElementById("docs-search-button"), sq = doc.getElementById("docs-search-query");
   if (sbtn && sb && sq) sbtn.addEventListener("click", function (e) {
@@ -309,25 +316,26 @@ Dict{String, Any} with 5 entries:
       else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
     });
   }
-  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  // search: page titles, then headings and summary lines, of the whole site (assets/search-index.js); results replace the tree while typing
   var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
   if (q && res && menu) {
     var base = q.getAttribute("data-root") || "";
     function run() {
       var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
       if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
-      var words = s.split(/\s+/), hits = [];
+      var words = s.split(/\s+/), hits = [], more = [];
+      function all(t) { for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) return false; return true; }
       for (var i = 0; i < pages.length; i++) {
-        var t = pages[i][1].toLowerCase(), ok = true;
-        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
-        if (ok) hits.push(pages[i]);
+        var t = pages[i][1].toLowerCase();
+        if (all(t)) hits.push(pages[i]);
+        else if (pages[i][3] && all(t + " " + pages[i][3].toLowerCase())) more.push(pages[i]);   // the page's headings and its summary line
       }
       hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
       res.textContent = "";
       var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
-      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title' + (more.length ? ", then " + more.length + " with it in a heading or the summary line" : "");
       var ul = doc.createElement("ul");
-      hits.slice(0, 60).forEach(function (p) {
+      hits.concat(more).slice(0, 60).forEach(function (p) {
         var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
         a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
         a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);

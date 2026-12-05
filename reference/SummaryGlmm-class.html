@@ -25,9 +25,9 @@
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
     <p class="docs-version">early preview &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
-      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search titles and headings" autocomplete="off">
     </form>
   </div>
   <div class="docs-search-results" id="docs-search-results" hidden></div>
@@ -64,7 +64,7 @@
     <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../reference/index.html">Reference</a></li><li><a href="SummaryGlmm-class.html" aria-current="page">SummaryGlmm</a></li></ol></nav>
     <div class="docs-right">
-      <button class="docs-search-button" id="docs-search-button" type="button" aria-controls="docs-sidebar" aria-label="Search the page titles"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="docs-search-button" id="docs-search-button" type="button" aria-controls="docs-sidebar" aria-label="Search the page titles and headings"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
       <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
@@ -98,10 +98,10 @@ end</pre><p class="lead docstring-summary">Result of <code>summary&#40;x::RmaGlm
 <dl class="ev">
 <dt>Group</dt><dd>rma.glmm methods (print, summary, predict, coef, vcov, fitted, residuals, logLik, AIC, BIC, nobs, df.residual, deviance, fitstats, and the S3 errors)</dd>
 <dt>R reference cases</dt><dd>171 (fresh R 5.3-4 calls on 6 rma.glmm fits: print and summary with digits and showfit, predict with level and transf and newmods, confint, anova and anova between two fits, weights, ranef, blup, residuals types, vcov types, and the accessors; 58 of them are R errors, most of them methods R does not have for rma.glmm); rtol 1e-6 (plus atol 1e-8) for every numeric element, printed text compared line by line</dd>
-<dt>Matched by Julia</dt><dd>148 of 171 matched (fresh run). 690 finite numeric values compared, 620 within rtol 1e-6 (largest relative gap among the ones that matched: 8.0e-7). 28 printed texts compared line by line, 23 identical. 58 R errors: metafor for Julia raised an error in 58 of 58 and gave R's exact message in 54.</dd>
-<dt>Unmatched, measured gap</dt><dd>23 cases do not match. (1) 4 cases: vcov(x, type = &quot;obs&quot;) on rma.glmm fits: R &quot;Extraction of marginal var-cov matrix not available for objects of this class.&quot;, metafor for Julia stops with an internal &quot;FieldError: type RmaGlmm has no field <code>M</code>&quot;. (2) 19 cases follow from the fit gaps under the glmm fits group: UM.FS coef, fitted, residuals, vcov, deviance, fitstats, predict (relative gaps 2e-5 to 1.2e-4), UM.RS predict and vcov (2e-6 to 4e-6), CM.EL predict and vcov (3.5e-5, 6.9e-5), and 5 printed texts that differ in the last digit or more: CM.EL print and summary give the Wald test QE (df = 12) as 163.0895 where R gives 268.4537; UM.FS print and summary differ in the fourth decimal of tau and of the deviance. Minimal reproduction of the QE difference: rma_glmm(ai = d.tpos, bi = d.tneg, ci = d.cpos, di = d.cneg, measure = &quot;OR&quot;, model = &quot;CM.EL&quot;).QE_Wld is 163.0895 in metafor for Julia and 268.4537 in R.</dd>
+<dt>Matched by Julia</dt><dd>152 of 171 matched (fresh run). 620 of 690 finite numeric values within rtol 1e-6 (largest relative gap among the cases that matched: 8e-7). 28 printed texts compared line by line, 23 identical. 58 R errors: metafor for Julia raised an error in 58 of 58 and gave R's exact message in 58.</dd>
+<dt>Unmatched, measured gap</dt><dd>19 cases do not match. (1) 12 cases, UM.FS on dat.bcg (R fits it with lme4::glmer): beta -0.7450010 against R -0.7450233, 3.0e-5 relative, and everything computed from it; R's own beta moves by 9e-5 with another lme4 optimiser setting (the project's fix notes of December 2026; not rerun here). Case id and first recorded difference: G_UM.FS/coef: [1]: got -0.7450010268001079, R -0.745023325525543 (rel gap 2.9930237981867096e-5); G_UM.FS/vcov: [1]: got 0.030822181701141423, R 0.0308231025986454 (rel gap 2.9876859444248946e-5); G_UM.FS/fitted: [1]: got -0.7450010268001079, R -0.745023325525543 (rel gap 2.9930237981867096e-5); [2]: got -0.7450010268001079, R -0.745023325525543 (rel gap 2.9930237981867096e-5);...; G_UM.FS/residuals: [1]: got -0.19369311407028422, R -0.19367081534485 (rel gap 0.00011513725180797915); [2]: got -0.9211897022264417, R -0.921167403501007 (rel gap 2.4207028331592603e-5)...; G_UM.FS/deviance: [1]: got 3.593305588618506, R 3.59336913887165 (rel gap 1.7685422980023133e-5); G_UM.FS/fitstats: [2]: got 3.593305588618506, R 3.59336913887165 (rel gap 1.7685422980023133e-5); G_UM.FS/predict: pred[1]: got -0.7450010268001079, R -0.745023325525543 (rel gap 2.9930237981867096e-5); se[1]: got 0.17556247235995917, R 0.175565095046383 (rel gap 1.49385413037211e-...; G_UM.FS/print: text differs: line 6: Julia 'tau (square root of estimated τ² value): 0.5431' | R 'tau (square root of estimated τ² value): 0.5430'; G_UM.FS/summary: text differs: line 6: Julia '-70.9676 3.5933 171.9352 190.8066 219.9352' | R '-70.9676 3.5934 171.9353 190.8067 219.9353'; G_UM.FS/predict-lvl90: pred[1]: got -0.7450010268001079, R -0.745023325525543 (rel gap 2.9930237981867096e-5); se[1]: got 0.17556247235995917, R 0.175565095046383 (rel gap 1.49385413037211e-...; G_UM.FS/predict-exp: pred[1]: got 0.4747338124829323, R 0.474723226642019 (rel gap 2.229897405309274e-5); ci.lb[1]: got 0.3365201839543627, R 0.336510950271288 (rel gap 2.74394728231155e-5...; G_UM.FS/print-showfit: text differs: line 6: Julia '-70.9676 3.5933 171.9352 190.8066 219.9352' | R '-70.9676 3.5934 171.9353 190.8067 219.9353'. (2) 3 cases, UM.RS on dat.bcg: se differs by 2.2e-6 relative and vcov by 4.5e-6 (optimiser stopping point; the project's fix notes of December 2026; not rerun here). Case id and first recorded difference: G_UM.RS/vcov: [1]: got 0.03292922118578609, R 0.0329293688153181 (rel gap 4.48321778764657e-6); G_UM.RS/predict: se[1]: got 0.18146410440025346, R 0.181464511173171 (rel gap 2.2416114033211257e-6); ci.ub[1]: got -0.4059209320512376, R -0.405920129098553 (rel gap 1.978105117249234...; G_UM.RS/predict-lvl90: se[1]: got 0.18146410440025346, R 0.181464511173171 (rel gap 2.2416114033211257e-6); ci.ub[1]: got -0.463102150878294, R -0.463101476103968 (rel gap 1.4570766037010603.... (3) 4 cases, CM.EL on dat.bcg: R's default numDeriv Hessian (r = 16) is noise-dominated here, so R's se (0.180066 against 0.180072) and its Wald-type heterogeneity statistic (268.4537 against 163.0895) are R numerical noise that metafor for Julia does not copy; R with hessianCtrl = list(r = 4) gives 163.0902 (the project's fix notes of December 2026; not rerun here). Case id and first recorded difference: G_CM.EL/vcov: [1]: got 0.032426020975304386, R 0.0324237786045701 (rel gap 6.91582175424493e-5); G_CM.EL/predict: se[1]: got 0.18007226598036796, R 0.18006603956485 (rel gap 3.457851093408998e-5); ci.lb[1]: got -1.1067455324446889, R -1.10673346148236 (rel gap 1.0906837778840654e-...; G_CM.EL/print: text differs: line 11: Julia 'Wld(df = 12) = 163.0895, p-val &lt; .0001' | R 'Wld(df = 12) = 268.4537, p-val &lt; .0001'; G_CM.EL/summary: text differs: line 14: Julia 'Wld(df = 12) = 163.0895, p-val &lt; .0001' | R 'Wld(df = 12) = 268.4537, p-val &lt; .0001'.</dd>
 <dt>Tolerance recorded</dt><dd>rtol 1e-6</dd>
-<dt>Source</dt><dd><code>fresh run 3 Dec 2026: results-jl-mh-methods.json</code></dd>
+<dt>Source</dt><dd><code>fresh run 4 Dec 2026 (rerun on current source; reference of 3 Dec 2026): results-jl-mh-methods.json</code></dd>
 </dl>
 <p class="note">Counts here are of reference cases, not of Julia test assertions. Not covered: labels, update, emmprep, to_long style helpers and plots of rma.glmm fits; the old record's 36 not-implemented cases are not re-run here. Run on arm64 only.</p>
 <p class="note">This name is listed as a member of the group above (the group has 2 names), but the report gives it no figures of its own. Read the group figures as context, not as a claim about this function.</p>
@@ -124,6 +124,13 @@ end</pre><p class="lead docstring-summary">Result of <code>summary&#40;x::RmaGlm
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
     doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
   }
+  // a link to a folded part (<details id=...>, or something inside one) opens it
+  function openTarget() {
+    var id = decodeURIComponent((window.location.hash || "").slice(1)), el = id && doc.getElementById(id);
+    for (var d = el; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    if (el && el.scrollIntoView) el.scrollIntoView();
+  }
+  window.addEventListener("hashchange", openTarget); openTarget();
   // phones: the search button in the top bar opens the page list and puts the cursor in the search box
   var sbtn = doc.getElementById("docs-search-button"), sq = doc.getElementById("docs-search-query");
   if (sbtn && sb && sq) sbtn.addEventListener("click", function (e) {
@@ -154,25 +161,26 @@ end</pre><p class="lead docstring-summary">Result of <code>summary&#40;x::RmaGlm
       else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
     });
   }
-  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  // search: page titles, then headings and summary lines, of the whole site (assets/search-index.js); results replace the tree while typing
   var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
   if (q && res && menu) {
     var base = q.getAttribute("data-root") || "";
     function run() {
       var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
       if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
-      var words = s.split(/\s+/), hits = [];
+      var words = s.split(/\s+/), hits = [], more = [];
+      function all(t) { for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) return false; return true; }
       for (var i = 0; i < pages.length; i++) {
-        var t = pages[i][1].toLowerCase(), ok = true;
-        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
-        if (ok) hits.push(pages[i]);
+        var t = pages[i][1].toLowerCase();
+        if (all(t)) hits.push(pages[i]);
+        else if (pages[i][3] && all(t + " " + pages[i][3].toLowerCase())) more.push(pages[i]);   // the page's headings and its summary line
       }
       hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
       res.textContent = "";
       var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
-      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title' + (more.length ? ", then " + more.length + " with it in a heading or the summary line" : "");
       var ul = doc.createElement("ul");
-      hits.slice(0, 60).forEach(function (p) {
+      hits.concat(more).slice(0, 60).forEach(function (p) {
         var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
         a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
         a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);

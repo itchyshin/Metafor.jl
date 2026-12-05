@@ -27,9 +27,9 @@
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
     <p class="docs-version">early preview &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
-      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search titles and headings" autocomplete="off">
     </form>
   </div>
   <div class="docs-search-results" id="docs-search-results" hidden></div>
@@ -66,7 +66,7 @@
     <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../reference/index.html">Reference</a></li><li><a href="leave1out.html" aria-current="page">leave1out</a></li></ol></nav>
     <div class="docs-right">
-      <button class="docs-search-button" id="docs-search-button" type="button" aria-controls="docs-sidebar" aria-label="Search the page titles"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="docs-search-button" id="docs-search-button" type="button" aria-controls="docs-sidebar" aria-label="Search the page titles and headings"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
       <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
@@ -94,6 +94,7 @@ leave1out(x::TrimfillRma, args...; cluster=nothing, digits=nothing,
     transf=nothing, targs=nothing, na_action=&quot;na.omit&quot;)
 leave1out(x::Rma; transf=nothing, targs=nothing, digits=nothing,
     na_action=&quot;na.omit&quot;)</pre><p class="lead docstring-summary">Leave-One-Out Diagnostics for 'rma' Objects</p></div></article>
+<div class="plainbox has-title"><header class="admonition-header">In plain words</header><p>Refits your meta-analysis once for each study, leaving that study out, and reports the pooled effect, its interval and the heterogeneity (Q, τ², I², H²) each time. Use it to see whether one study drives your result. It works for models without moderators. In Julia, <code>leave1out(...)</code> and <code>Metafor.leave1out(...)</code> are the same exported function. The test figures below are for a group of functions tested together, not for this function alone.</p></div>
 <h2 id="description">Description</h2><p>Functions that perform a 'leave-one-out analysis': the specified model is fitted again and again, each time with one study (or cluster level) left out.</p>
 <h2 id="usage">Usage</h2><p class="small">The Julia signature is at the top of this page. R's own usage is on <a id="r-usage" href="https://wviechtb.github.io/metafor/reference/leave1out.html#ref-usage">R's reference page</a>.</p>
 <h2 id="arguments">Arguments</h2><table class="ref args" id="arguments-table"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th><th>Description</th></tr></thead><tbody><tr><td class="argname"><code>x</code></td><td class="rname"><code>x</code></td><td class="default">(required)</td><td>a fitted model: the result of rma_uni (equal- or random-effects model, no moderators), rma_mh or rma_peto.</td></tr><tr><td class="argname"><code>cluster</code></td><td class="rname"><code>cluster</code></td><td class="default"><code>nothing</code></td><td>optional vector to specify a clustering variable.<br><span class="small">In Julia: Available for rma_uni fits; not available yet for rma_mh and rma_peto fits, where only one study at a time can be left out.</span></td></tr><tr><td class="argname"><code>digits</code></td><td class="rname"><code>digits</code></td><td class="default"><code>nothing</code></td><td>optional integer: number of decimal places to which the printed results are rounded. If unspecified, the value stored in the model is used.</td></tr><tr><td class="argname"><code>transf</code></td><td class="rname"><code>transf</code></td><td class="default"><code>nothing</code></td><td>optional function to transform the estimates and interval bounds (e.g., transf=exp; see also the transf_* functions). If unspecified, no transformation is used.</td></tr><tr><td class="argname"><code>targs</code></td><td class="rname"><code>targs</code></td><td class="default"><code>nothing</code></td><td>optional arguments needed by the function given to transf.</td></tr><tr><td class="argname"><em>(no Julia argument)</em></td><td class="rname"><code>progbar</code></td><td class="default"><em>(not applicable)</em></td><td><strong>Not available yet in Julia.</strong> logical: whether a progress bar should be shown.<br><span class="small">In Julia: Not available yet in Julia: no progress bar is shown.</span></td></tr><tr><td class="argname"><code>args</code>, <code>kw...</code></td><td class="rname"><code>...</code></td><td class="default">(any number)</td><td>other arguments.<br><span class="small">In Julia: Further positional values are collected by the positional splat. No further arguments are accepted.</span></td></tr><tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td><td>Native argument: how studies with missing values are handled (&quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot; or &quot;na.fail&quot;), replacing R's global na.action option.</td></tr></tbody></table><h3 id="arguments-by-method">Arguments of each Julia method</h3><p class="small">The arguments and defaults each method has, as written in the source code of the package. What each argument means is in the table above.</p>
@@ -343,23 +344,22 @@ leave1out(res; transf=exp)</pre>
 <p class="small r-example-link">Wolfgang Viechtbauer's version of this example, in R: <a href="https://wviechtb.github.io/metafor/reference/leave1out.html#ref-examples">leave1out in the metafor reference</a>. <a href="../r-check/reference/leave1out.html">R code of the example and the calls it makes</a>.</p>
 
 
-<section class="julia-notes"><h2 id="notes-for-julia-users">Notes for Julia users</h2><h3>In plain words</h3><div class="plainbox"><p>Refits your meta-analysis once for each study, leaving that study out, and reports the pooled effect, its interval and the heterogeneity (Q, τ², I², H²) each time. Use it to see whether one study drives your result. It works for models without moderators. In Julia, <code>leave1out(...)</code> and <code>Metafor.leave1out(...)</code> are the same exported function. The test figures below are for a group of functions tested together, not for this function alone.</p></div>
-<p class="small">R help topic <code>leave1out</code> (R metafor 5.3-4), translated for Julia; R name(s): <code>leave1out</code>, <code>leave1out.rma.mh</code>, <code>leave1out.rma.peto</code>, <code>leave1out.rma.uni</code>. R's own page: <a href="https://wviechtb.github.io/metafor/reference/leave1out.html">wviechtb.github.io/metafor</a> (an outside website, not checked automatically). Section: <a href="index.html#model-diagnostics">Model Diagnostics</a>.</p>
+<section class="julia-notes"><h2 id="notes-for-julia-users">Notes for Julia users</h2><p class="small">R help topic <code>leave1out</code> (R metafor 5.3-4), translated for Julia; R name(s): <code>leave1out</code>, <code>leave1out.rma.mh</code>, <code>leave1out.rma.peto</code>, <code>leave1out.rma.uni</code>. R's own page: <a href="https://wviechtb.github.io/metafor/reference/leave1out.html">wviechtb.github.io/metafor</a> (an outside website, not checked automatically). Section: <a href="index.html#model-diagnostics">Model Diagnostics</a>.</p>
 <h3>Help text in the Julia package</h3>
 <p class="small">The docstring of the Julia function, which you get with <code>?leave1out</code> in Julia.</p><article class="docstring"><header class="docstring-header"><a class="docstring-binding" href="#Metafor.leave1out"><code>Metafor.leave1out</code></a><span class="docstring-category">Function</span></header><div class="docstring-body"><pre><code>leave1out&#40;x; transf&#61;nothing, digits, na_action&#61;&quot;na.omit&quot;&#41; -&gt; RmaList</code></pre>
 <p>Leave-one-out analysis for intercept-only models &#40;R: <code>leave1out.rma.uni</code>, <code>.rma.mh</code>, <code>.rma.peto</code>&#41;: <code>estimate, se, zval &#40;tval&#41;, pval, ci_lb, ci_ub, Q, Qp, tau2, I2, H2, slab</code>. Each model is refitted with the original <code>control</code>.</p>
 </div></article>
 <h3>Compared with R</h3>
-<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (32 of 37 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 32 of 37 recorded cases matched. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<div class="status-ok"><p><strong>Status: <span class="badge ok">Measured</span></strong>. This label follows from the figures of the group below. The labels are explained in the key at the top of the Reference index. (<a href="index.html#label-key">Key to the labels</a> on the Reference index; <a href="../verification.html#how-to-read">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>leave1out</dd>
-<dt>R reference cases</dt><dd>37 (fresh R 5.3-4 calls, transf, digits, cluster, na.action; rma.uni, rma.mh, rma.peto; 3 of them are R errors; 4 printed tables); rtol 1e-9 (plus atol 1e-12) for closed-form values; rtol 1e-4 (plus atol 1e-6) only for rma.mv fits with estimated variance components and re-estimating refits</dd>
-<dt>Matched by Julia</dt><dd>32 of 37 matched (fresh run): 30 of 34 successes within tolerance (printed text equal in 0 of 4 printed tables), 2 of 3 R errors with R's exact message.</dd>
-<dt>Unmatched, measured gap</dt><dd>5 cases. (1) Printed text, 4 of 4 printed tables (bcg REML, hackshaw REML, rma.mh, rma.peto): metafor for Julia's table lacks the last columns (I2 and H2 for rma.uni, H2 for rma.mh and rma.peto); the values match. (2) rma.mv: R has no method, metafor for Julia stops with its own text (1 case).</dd>
+<dt>R reference cases</dt><dd>37 (fresh R 5.3-4 calls, transf, digits, cluster, na.action; rma.uni, rma.mh, rma.peto; 3 of them are R errors; 4 printed outputs); rtol 1e-9 (plus atol 1e-12) for closed-form values; rtol 1e-4 (plus atol 1e-6) only for rma.mv fits with estimated variance components and re-estimating refits</dd>
+<dt>Matched by Julia</dt><dd>37 of 37 matched (fresh run, same inputs both sides): 34 of 34 successful R results within tolerance (largest relative gap among this function's matching cases, values with |R| &gt;= 1e-3: 5.2e-14); printed text equal in 4 of 4 printed calls; 3 of 3 R errors reproduced with R's exact message.</dd>
+<dt>Unmatched, measured gap</dt><dd>none</dd>
 <dt>Tolerance recorded</dt><dd>rtol 1e-9; rtol 1e-4</dd>
-<dt>Source</dt><dd><code>fresh run 3 Dec 2026: results-jl-influence-bias.json</code></dd>
+<dt>Source</dt><dd><code>fresh run 4 Dec 2026 (rerun on current source; reference written 3 Dec 2026, 914 cases): results-jl-influence-bias.json</code></dd>
 </dl>
-<p class="note">Scope: rma.uni (FE, DL, REML, ML, moderators, knha, unweighted; bcg, hackshaw1998, molloy2014; NA rows, k = 1, 2, 3, ties, large heterogeneity), rma.mh and rma.peto (OR, RR, RD, zero cells), rma.mv (konstantopoulos2011, fixed and estimated variance components); na.action na.omit, na.exclude, na.pass and na.fail. The Julia version returns an R logical (is.infl, inf flags) as 0/1; the truth values agree in every compared element. Cluster ids, orders and slab are compared as text. Not covered: rma.ls and rma.glmm fits, rma.mv with random slopes or structured covariances, progbar, plot data (plot_infl, plot_cumul are separate groups), x86-64.</p>
+<p class="note">Scope: rma.uni (FE, DL, REML, ML, moderators, knha, unweighted; bcg, hackshaw1998, molloy2014; NA rows, k = 1, 2, 3, ties, large heterogeneity), rma.mh and rma.peto (OR, RR, RD, zero cells), rma.mv (konstantopoulos2011, fixed and estimated variance components); na.action na.omit, na.exclude, na.pass and na.fail. The Julia version returns an R logical (is.infl, inf flags) as 0/1; the truth values agree in every compared element. Cluster ids, orders and slab are compared as text. Printed tables are compared at width 200 on both sides. Not covered: rma.ls and rma.glmm fits, rma.mv with random slopes or structured covariances, progbar, plot data (plot_infl, plot_cumul are separate groups), x86-64.</p>
 <p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#infl_leave1out_fresh">this group on the Verification page</a>.</p>
 <h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/leave1out.html"><code>leave1out</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/leave1out.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/leave1out.html"><code>leave1out</code></a></li></ul><p class="note-on-r"><strong>Note on R:</strong> leave1out(transf=&lt;not a function&gt;): the result cannot be printed</p></div></section>
 
@@ -381,6 +381,13 @@ leave1out(res; transf=exp)</pre>
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
     doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
   }
+  // a link to a folded part (<details id=...>, or something inside one) opens it
+  function openTarget() {
+    var id = decodeURIComponent((window.location.hash || "").slice(1)), el = id && doc.getElementById(id);
+    for (var d = el; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    if (el && el.scrollIntoView) el.scrollIntoView();
+  }
+  window.addEventListener("hashchange", openTarget); openTarget();
   // phones: the search button in the top bar opens the page list and puts the cursor in the search box
   var sbtn = doc.getElementById("docs-search-button"), sq = doc.getElementById("docs-search-query");
   if (sbtn && sb && sq) sbtn.addEventListener("click", function (e) {
@@ -411,25 +418,26 @@ leave1out(res; transf=exp)</pre>
       else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
     });
   }
-  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  // search: page titles, then headings and summary lines, of the whole site (assets/search-index.js); results replace the tree while typing
   var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
   if (q && res && menu) {
     var base = q.getAttribute("data-root") || "";
     function run() {
       var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
       if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
-      var words = s.split(/\s+/), hits = [];
+      var words = s.split(/\s+/), hits = [], more = [];
+      function all(t) { for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) return false; return true; }
       for (var i = 0; i < pages.length; i++) {
-        var t = pages[i][1].toLowerCase(), ok = true;
-        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
-        if (ok) hits.push(pages[i]);
+        var t = pages[i][1].toLowerCase();
+        if (all(t)) hits.push(pages[i]);
+        else if (pages[i][3] && all(t + " " + pages[i][3].toLowerCase())) more.push(pages[i]);   // the page's headings and its summary line
       }
       hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
       res.textContent = "";
       var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
-      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title' + (more.length ? ", then " + more.length + " with it in a heading or the summary line" : "");
       var ul = doc.createElement("ul");
-      hits.slice(0, 60).forEach(function (p) {
+      hits.concat(more).slice(0, 60).forEach(function (p) {
         var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
         a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
         a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);

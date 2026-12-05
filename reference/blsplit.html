@@ -25,9 +25,9 @@
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
     <p class="docs-version">early preview &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
-      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search titles and headings" autocomplete="off">
     </form>
   </div>
   <div class="docs-search-results" id="docs-search-results" hidden></div>
@@ -64,7 +64,7 @@
     <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../reference/index.html">Reference</a></li><li><a href="blsplit.html" aria-current="page">blsplit</a></li></ol></nav>
     <div class="docs-right">
-      <button class="docs-search-button" id="docs-search-button" type="button" aria-controls="docs-sidebar" aria-label="Search the page titles"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="docs-search-button" id="docs-search-button" type="button" aria-controls="docs-sidebar" aria-label="Search the page titles and headings"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
       <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
@@ -84,7 +84,7 @@
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>blsplit</code></h1>
 <p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/blsplit.html">blsplit on the metafor reference site</a>.</p>
-<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.blsplit" href="#Metafor.blsplit"><code>Metafor.blsplit</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 1393 to 1434</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">blsplit(x; cluster=nothing, fun=nothing, args=nothing, sort=false)</pre><p class="lead docstring-summary">Split Block Diagonal Matrix</p></div></article>
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.blsplit" href="#Metafor.blsplit"><code>Metafor.blsplit</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 1432 to 1473</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">blsplit(x; cluster=nothing, fun=nothing, args=nothing, sort=false)</pre><p class="lead docstring-summary">Split Block Diagonal Matrix</p></div></article>
 <h2 id="description">Description</h2><p>Cuts a matrix with block diagonal structure into a list of its sub-matrices.</p>
 <h2 id="usage">Usage</h2><p class="small">The Julia signature is at the top of this page. R's own usage is on <a id="r-usage" href="https://wviechtb.github.io/metafor/reference/blsplit.html#ref-usage">R's reference page</a>.</p>
 <h2 id="arguments">Arguments</h2><table class="ref args" id="arguments-table"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th><th>Description</th></tr></thead><tbody><tr><td class="argname"><code>x</code></td><td class="rname"><code>x</code></td><td class="default">(required)</td><td>a block diagonal matrix.<br><span class="small">In Julia: An AbstractMatrix.</span></td></tr><tr><td class="argname"><code>cluster</code></td><td class="rname"><code>cluster</code></td><td class="default"><code>nothing</code></td><td>vector to specify the clustering variable to use for splitting.<br><span class="small">In Julia: Must be given (keyword).</span></td></tr><tr><td class="argname"><code>fun</code></td><td class="rname"><code>fun</code></td><td class="default"><code>nothing</code></td><td>optional argument to specify a function to apply to each sub-matrix.<br><span class="small">In Julia: A Function or the name of one.</span></td></tr><tr><td class="argname"><code>args</code></td><td class="rname"><code>args</code></td><td class="default"><code>nothing</code></td><td>optional argument to specify any additional argument(s) for the function specified via fun.<br><span class="small">In Julia: Positional values and Symbol =&gt; value pairs, or a NamedTuple.</span></td></tr><tr><td class="argname"><code>sort</code></td><td class="rname"><code>sort</code></td><td class="default"><code>false</code></td><td>logical to specify whether to sort the list by the unique cluster values (the default is false).</td></tr></tbody></table>
@@ -132,17 +132,17 @@ first2(blsplit(V; cluster=Float64.(dat.study), fun=(m, d) -&gt; round.(m; digits
 <p>Translation of R <code>blsplit&#40;&#41;</code>: split a symmetric matrix into its diagonal blocks by <code>cluster</code>; optionally apply <code>fun</code> &#40;a function or the name of one&#41; to each block &#40;<code>args</code>: positional values and <code>Symbol &#61;&gt; value</code> pairs, or a <code>NamedTuple</code>&#41;. Returns an <a href="RList-class.html"><code>RList</code></a> named by the clusters.</p>
 </div></article>
 <h3>Compared with R</h3>
-<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (26 of 29 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 26 of 29 recorded cases matched. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<div class="status-ok"><p><strong>Status: <span class="badge ok">Measured</span></strong>. This label follows from the figures of the group below. The labels are explained in the key at the top of the Reference index. (<a href="index.html#label-key">Key to the labels</a> on the Reference index; <a href="../verification.html#how-to-read">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>blsplit</dd>
 <dt>R reference cases</dt><dd>29 (fresh R 5.3-4 calls: numeric, character and factor cluster, sort, NA in cluster, fun given by name with and without args, a matrix with dimnames, and the error cases; 6 of them are R errors); rtol 1e-10 (plus atol 1e-14) for every numeric value; NA, NaN, Inf and -Inf told apart; names, row names, factor levels, text and logical values exact</dd>
-<dt>Matched by Julia</dt><dd>26 of 29 matched (fresh run, same inputs both sides). 23 successful R results: 134 of 174 numeric values within rtol 1e-10 (largest relative gap among the matching values: 2e-16); 0 of 0 text or logical values equal. 6 R errors: metafor for Julia raised an error in 6 of 6 and gave R's exact message in 6. The failures are the two kinds described in the gap column.</dd>
-<dt>Unmatched, measured gap</dt><dd>3 cases, 2 kinds. (1) 2 cases with NA in cluster: R returns NA entries for the rows selected by NA, metafor for Julia returns NaN there. Minimal reproduction: blsplit(S, cluster = c(1, NA, 1, NA)) for a symmetric 4x4 S. (2) 1 case with NA in the matrix: blsplit(matrix(c(1, NA, NA, 1), 2, 2), cluster = c(1, 1)) returns the single block in R; metafor for Julia stops with a TypeError (non-boolean Missing used in boolean context).</dd>
+<dt>Matched by Julia</dt><dd>29 of 29 matched (fresh run, same inputs both sides). 23 successful R results: 178 of 178 numeric values within rtol 1e-10 (largest relative gap among the matching values: 2e-16); 0 of 0 text or logical values equal. 6 R errors: metafor for Julia raised an error in 6 of 6 and gave R's exact message in 6.</dd>
+<dt>Unmatched, measured gap</dt><dd>none</dd>
 <dt>Tolerance recorded</dt><dd>rtol 1e-10</dd>
-<dt>Source</dt><dd><code>fresh run 3 Dec 2026: results-jl-helpers-reshape.json</code></dd>
+<dt>Source</dt><dd><code>fresh run 4 Dec 2026 (rerun on current source; reference of 3 Dec 2026): results-jl-helpers-reshape.json</code></dd>
 </dl>
 <p class="notice">A second fresh record covers this function too: blsplit (20 of 20 matched; label Measured). Its figures are in the note below. The most cautious label of the records is the one shown for this function.</p>
-<p class="note">fun was given as a Julia callable in 5 cases where the R name (t, solve, mean, round) is not a name metafor for Julia resolves (its string lookup covers Base and LinearAlgebra only; R's t, solve and mean give 'object not found', and Base.round does not take a matrix); the names it does resolve (sum, det, diag) were passed as strings. A second fresh record of the same function from another test own suite (December 2026), blsplit: R cases 20 (fresh R 5.3-4 calls: numeric, character, factor and NA clusters, sort, fun det/diag/sum/round with args, dimnames; 5 are R errors); rtol 1e-10 for values Result: 20 of 20 matched (fresh run): block names, dimensions, dimnames and values equal to R (largest relative gap 4.9e-15); 5 R errors raised with R's exact message in 5 of 5.</p>
+<p class="note">fun is given by its R name as text (t, solve, mean, sum, det, diag), as in R. One R name, round, has no entry in metafor for Julia's table of R function names; the 2 cases that use it pass an equivalent Julia callable. A second fresh record of the same function from another test own suite (December 2026), blsplit: R cases 20 (fresh R 5.3-4 calls: numeric, character, factor and NA clusters, sort, fun det/diag/sum/round with args, dimnames; 5 of them are R errors); rtol 1e-10 for values Result: 20 of 20 matched (fresh run, same inputs both sides). 15 of 15 successful R results within the tolerance (largest relative gap among the matching cases 4.9e-15). 5 R errors: metafor for Julia raised an error in 5 of 5 and gave R's exact message in 5.</p>
 <p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#reshape_blsplit">this group on the Verification page</a>.</p>
 <h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/blsplit.html"><code>blsplit</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/blsplit.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/blsplit.html"><code>blsplit</code></a></li></ul></div></section>
 
@@ -164,6 +164,13 @@ first2(blsplit(V; cluster=Float64.(dat.study), fun=(m, d) -&gt; round.(m; digits
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
     doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
   }
+  // a link to a folded part (<details id=...>, or something inside one) opens it
+  function openTarget() {
+    var id = decodeURIComponent((window.location.hash || "").slice(1)), el = id && doc.getElementById(id);
+    for (var d = el; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    if (el && el.scrollIntoView) el.scrollIntoView();
+  }
+  window.addEventListener("hashchange", openTarget); openTarget();
   // phones: the search button in the top bar opens the page list and puts the cursor in the search box
   var sbtn = doc.getElementById("docs-search-button"), sq = doc.getElementById("docs-search-query");
   if (sbtn && sb && sq) sbtn.addEventListener("click", function (e) {
@@ -194,25 +201,26 @@ first2(blsplit(V; cluster=Float64.(dat.study), fun=(m, d) -&gt; round.(m; digits
       else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
     });
   }
-  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  // search: page titles, then headings and summary lines, of the whole site (assets/search-index.js); results replace the tree while typing
   var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
   if (q && res && menu) {
     var base = q.getAttribute("data-root") || "";
     function run() {
       var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
       if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
-      var words = s.split(/\s+/), hits = [];
+      var words = s.split(/\s+/), hits = [], more = [];
+      function all(t) { for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) return false; return true; }
       for (var i = 0; i < pages.length; i++) {
-        var t = pages[i][1].toLowerCase(), ok = true;
-        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
-        if (ok) hits.push(pages[i]);
+        var t = pages[i][1].toLowerCase();
+        if (all(t)) hits.push(pages[i]);
+        else if (pages[i][3] && all(t + " " + pages[i][3].toLowerCase())) more.push(pages[i]);   // the page's headings and its summary line
       }
       hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
       res.textContent = "";
       var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
-      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title' + (more.length ? ", then " + more.length + " with it in a heading or the summary line" : "");
       var ul = doc.createElement("ul");
-      hits.slice(0, 60).forEach(function (p) {
+      hits.concat(more).slice(0, 60).forEach(function (p) {
         var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
         a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
         a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);

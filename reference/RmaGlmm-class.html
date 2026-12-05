@@ -25,9 +25,9 @@
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
     <p class="docs-version">early preview &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
-      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search titles and headings" autocomplete="off">
     </form>
   </div>
   <div class="docs-search-results" id="docs-search-results" hidden></div>
@@ -64,7 +64,7 @@
     <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../reference/index.html">Reference</a></li><li><a href="RmaGlmm-class.html" aria-current="page">RmaGlmm</a></li></ol></nav>
     <div class="docs-right">
-      <button class="docs-search-button" id="docs-search-button" type="button" aria-controls="docs-sidebar" aria-label="Search the page titles"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="docs-search-button" id="docs-search-button" type="button" aria-controls="docs-sidebar" aria-label="Search the page titles and headings"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
       <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
@@ -168,14 +168,14 @@ end</pre><p class="lead docstring-summary">Result of <a href="rma_glmm.html"><co
 <p>Julia type for the R class <code>rma.glmm</code>. There is no R function of this name.</p>
 <p>R metafor is by Wolfgang Viechtbauer, GPL (>= 2). The Julia version translates it and may differ in defaults and options; see Limitations.</p>
 <h2 id="compared-with-r">Compared with R</h2>
-<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (3 of 6 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 3 of 6 recorded cases matched. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (3 of 6 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 3 of 6 recorded cases matched. The labels are explained in the key at the top of the Reference index. (<a href="index.html#label-key">Key to the labels</a> on the Reference index; <a href="../verification.html#how-to-read">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>rma.glmm fits (UM.FS, UM.RS, CM.AL, CM.EL, a moderator model, method FE; odds ratios, dat.bcg)</dd>
 <dt>R reference cases</dt><dd>6 (fresh R 5.3-4 fits, comparing beta, se, zval, pval, ci, tau2, QE (Wald and LRT), QM, k, p and vb; the other elements of the fits are in the glmm methods group); rtol 1e-6 (plus atol 1e-8) for every numeric element</dd>
-<dt>Matched by Julia</dt><dd>3 of 6 matched (fresh run). 111 finite numeric values compared, 89 within rtol 1e-6 (largest relative gap among the ones that matched: 5.0e-8).</dd>
-<dt>Unmatched, measured gap</dt><dd>3 cases do not match. UM.FS (glmer): beta -0.745001 in metafor for Julia, -0.745023 in R (relative 3.0e-5), deviance 3.593306 against 3.593369. UM.RS: se 0.18146410 against R's 0.18146451 (relative 2.2e-6). CM.EL: se 0.18007227 against 0.18006604 (3.5e-5). Minimal reproduction: rma_glmm(ai = d.tpos, bi = d.tneg, ci = d.cpos, di = d.cneg, measure = &quot;OR&quot;, model = &quot;UM.FS&quot;).beta with d = load_dataset(&quot;dat.bcg&quot;). The earlier record reported gaps of 0.4 to 3.7 percent for UM.RS standard errors; here they are 2e-6.</dd>
+<dt>Matched by Julia</dt><dd>3 of 6 matched (fresh run). 89 of 111 finite numeric values within rtol 1e-6 (largest relative gap among the cases that matched: 5e-8).</dd>
+<dt>Unmatched, measured gap</dt><dd>3 cases do not match. (1) 1 case, UM.FS on dat.bcg (R fits it with lme4::glmer): beta -0.7450010 against R -0.7450233, 3.0e-5 relative, and everything computed from it; R's own beta moves by 9e-5 with another lme4 optimiser setting (the project's fix notes of December 2026; not rerun here). Case id and first recorded difference: G_UM.FS/fit: beta[1]: got -0.7450010268001079, R -0.745023325525543 (rel gap 2.9930237981867096e-5); se[1]: got 0.17556247235995917, R 0.175565095046383 (rel gap 1.49385413037211e-.... (2) 1 case, UM.RS on dat.bcg: se differs by 2.2e-6 relative and vcov by 4.5e-6 (optimiser stopping point; the project's fix notes of December 2026; not rerun here). Case id and first recorded difference: G_UM.RS/fit: se[1]: got 0.18146410440025346, R 0.181464511173171 (rel gap 2.2416114033211257e-6); zval[1]: got -4.196885349196851, R -4.19687591004147 (rel gap 2.2490908912247393e-.... (3) 1 case, CM.EL on dat.bcg: R's default numDeriv Hessian (r = 16) is noise-dominated here, so R's se (0.180066 against 0.180072) and its Wald-type heterogeneity statistic (268.4537 against 163.0895) are R numerical noise that metafor for Julia does not copy; R with hessianCtrl = list(r = 4) gives 163.0902 (the project's fix notes of December 2026; not rerun here). Case id and first recorded difference: G_CM.EL/fit: se[1]: got 0.18007226598036796, R 0.18006603956485 (rel gap 3.457851093408998e-5); zval[1]: got -4.186154777387165, R -4.18630026471486 (rel gap 3.475319936356263e-5);....</dd>
 <dt>Tolerance recorded</dt><dd>rtol 1e-6</dd>
-<dt>Source</dt><dd><code>fresh run 3 Dec 2026: results-jl-mh-methods.json</code></dd>
+<dt>Source</dt><dd><code>fresh run 4 Dec 2026 (rerun on current source; reference of 3 Dec 2026): results-jl-mh-methods.json</code></dd>
 </dl>
 <p class="notice">A second fresh record covers this function too: rma.glmm fits and the result methods applied to them (243 of 284 matched; label Partly matches R). Its figures are in the note below. The most cautious label of the records is the one shown for this function.</p>
 <p class="note">Only OR on dat.bcg; no RR, RD, PR, IRR, IRLN, PLO or MH-type data. CM.EL used R's default control. Run on arm64 only. A second fresh record of the same function from another test own suite (December 2026), rma.glmm fits and the result methods applied to them: R cases 284 (fresh R 5.3-4 cases: 15 fits (UM.FS, UM.RS, CM.AL, CM.EL on bcg OR; with moderators; FE; test t; level 90; zero cells; IRR on hart1999 with UM.FS, UM.RS, CM.EL; 2 error paths) with fit elements, coef, vcov, fitted, residuals, logLik, AIC, BIC, deviance, fitstats, predict, confint, anova, print, summary; 61 of them are R errors); rtol 1e-6 (plus atol 1e-8) for every numeric element Result: 243 of 284 matched (fresh run, same inputs both sides). 1192 of 1380 numeric values within the tolerance in the cases compared (largest relative gap among the cases that matched, where the R value is at least 1e-3: 9.5e-07); text and logical elements exact in the matching cases. 61 of 61 R errors are also errors in metafor for Julia, 61 with R's exact message. Unmatched: 41 cases do not match. (1) 32 cases, UM.FS on bcg OR (also with level 90 and test t): beta -0.7450010 against R -0.7450233 (3.0e-5 relative); deviance 3.59331 against 3.59337; printed values differ in the last digit. R fits this model with lme4, and R's own beta moves by 9e-5 with another lme4 optimiser setting. (2) 4 cases, UM.RS: se differs by 2.2e-6, vcov by 4.5e-6. (3) 5 cases, CM.EL: se 0.180072 against R 0.180066 (3.5e-5); the Wald-type heterogeneity statistic is 163.0895 in metafor for Julia and 268.4537 in R's default output. R's value is a fault in R and is not copied: R takes the Hessian from numDeriv with r = 16, whose step for a coefficient near zero is about 5e-8; R's value changes with the order of the studies (177.6 to 275.0); the exact value is 163.0895, and R with hessianCtrl = list(r = 4) gives 163.0902, with r = 2 163.0895. Not covered: nAGQ, control, CM.AL with moderators beyond one, measures other than OR and IRR.</p>
@@ -199,6 +199,13 @@ end</pre><p class="lead docstring-summary">Result of <a href="rma_glmm.html"><co
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
     doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
   }
+  // a link to a folded part (<details id=...>, or something inside one) opens it
+  function openTarget() {
+    var id = decodeURIComponent((window.location.hash || "").slice(1)), el = id && doc.getElementById(id);
+    for (var d = el; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    if (el && el.scrollIntoView) el.scrollIntoView();
+  }
+  window.addEventListener("hashchange", openTarget); openTarget();
   // phones: the search button in the top bar opens the page list and puts the cursor in the search box
   var sbtn = doc.getElementById("docs-search-button"), sq = doc.getElementById("docs-search-query");
   if (sbtn && sb && sq) sbtn.addEventListener("click", function (e) {
@@ -229,25 +236,26 @@ end</pre><p class="lead docstring-summary">Result of <a href="rma_glmm.html"><co
       else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
     });
   }
-  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  // search: page titles, then headings and summary lines, of the whole site (assets/search-index.js); results replace the tree while typing
   var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
   if (q && res && menu) {
     var base = q.getAttribute("data-root") || "";
     function run() {
       var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
       if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
-      var words = s.split(/\s+/), hits = [];
+      var words = s.split(/\s+/), hits = [], more = [];
+      function all(t) { for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) return false; return true; }
       for (var i = 0; i < pages.length; i++) {
-        var t = pages[i][1].toLowerCase(), ok = true;
-        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
-        if (ok) hits.push(pages[i]);
+        var t = pages[i][1].toLowerCase();
+        if (all(t)) hits.push(pages[i]);
+        else if (pages[i][3] && all(t + " " + pages[i][3].toLowerCase())) more.push(pages[i]);   // the page's headings and its summary line
       }
       hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
       res.textContent = "";
       var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
-      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title' + (more.length ? ", then " + more.length + " with it in a heading or the summary line" : "");
       var ul = doc.createElement("ul");
-      hits.slice(0, 60).forEach(function (p) {
+      hits.concat(more).slice(0, 60).forEach(function (p) {
         var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
         a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
         a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);

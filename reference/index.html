@@ -25,9 +25,9 @@
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
     <p class="docs-version">early preview &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
-      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search titles and headings" autocomplete="off">
     </form>
   </div>
   <div class="docs-search-results" id="docs-search-results" hidden></div>
@@ -64,7 +64,7 @@
     <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html" aria-current="page">Reference</a></li></ol></nav>
     <div class="docs-right">
-      <button class="docs-search-button" id="docs-search-button" type="button" aria-controls="docs-sidebar" aria-label="Search the page titles"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="docs-search-button" id="docs-search-button" type="button" aria-controls="docs-sidebar" aria-label="Search the page titles and headings"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
       <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
@@ -84,7 +84,7 @@
 <h1>Reference</h1>
 <p class="small r-link-line">R's own documentation: <a href="https://wviechtb.github.io/metafor/reference/index.html">every R function, one page each</a> (Wolfgang Viechtbauer's site).</p>
 <p>Every function and result type in the package (327 in all: 260 functions and 67 types, of which 17 are data types listed last), grouped as in R's metafor documentation. Click a name to see how to call it. Each name is listed once, in the section of its main R topic; a section near the end holds names that have no R counterpart, and the last section, Data types, holds the building blocks that hold your data.</p>
-<p class="small">The Status column uses one rule on every page; it is explained on the <a href="../verification.html">Verification</a> page.</p>
+<details id="label-key" open><summary>Key to the Status labels</summary><table class="ref label-key"><thead><tr><th>Label</th><th>What it means</th></tr></thead><tbody><tr><td><span class="badge ok">Measured</span></td><td>Every recorded R case matched within a recorded tolerance, and no gap is listed.</td></tr><tr><td><span class="badge match">Matches R, tolerance not recorded</span></td><td>Every recorded case matched, but no tolerance is recorded, so how closely is not known.</td></tr><tr><td><span class="badge partial">Partly matches R</span></td><td>At least one recorded case did not match, or a gap, a failed test or a missing feature is listed. The function's page says how many cases matched.</td></tr><tr><td><span class="badge tr">Translation test against R</span></td><td>A test file compared the function with stored R 5.3-4 output. The label is shown with its counts (N of M assertions passed).</td></tr><tr><td><span class="badge caution">Recorded comparison, counts not reconciled</span></td><td>A comparison is on record, but its counts conflict, so they are not a match count.</td></tr><tr><td><span class="badge caution">Group result only; this function itself not verified</span></td><td>The function's group was compared, but the record is not shown to cover this function's own code.</td></tr><tr><td><span class="badge caution">Group member, not itemised</span></td><td>Listed as a member of a tested group, with no figures of its own.</td></tr><tr><td><span class="badge nv">Not verified</span></td><td>No comparison with R is on record. This does not mean the function is wrong.</td></tr></tbody></table><p class="small">A function gets the label of the group it was tested in, or a more cautious one. The Status column uses one rule on every page; the full rule is on the <a href="../verification.html#how-to-read">Verification</a> page.</p></details>
 <p>The section counts below can differ from those on the <a href="../compared-with-r.html">Compared with R</a> page because the two pages count different things: this page counts Julia names, once each, in the section of their main R topic; that page has one entry per R function, and methods for one result type, such as <code>forest.rma</code>, are separate entries.</p>
 <ul class="toc-list"><li><a href="#effect-sizes-outcome-measures-data-prep">Effect Sizes / Outcome Measures / Data Prep</a> (7)</li>
 <li><a href="#model-fitting">Model Fitting</a> (6)</li>
@@ -102,9 +102,9 @@
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
 <tr><td><a href="conv_2x2.html"><code>conv_2x2</code></a></td><td>conv.2x2</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="conv_delta.html"><code>conv_delta</code></a></td><td>conv.delta</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="conv_fivenum.html"><code>conv_fivenum</code></a></td><td>conv.fivenum</td><td><span class="badge match">Matches R, tolerance not recorded</span></td></tr>
+<tr><td><a href="conv_fivenum.html"><code>conv_fivenum</code></a></td><td>conv.fivenum</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="conv_wald.html"><code>conv_wald</code></a></td><td>conv.wald</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="escalc.html"><code>escalc</code></a></td><td>escalc</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="escalc.html"><code>escalc</code></a></td><td>escalc</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="rcalc.html"><code>rcalc</code></a></td><td>rcalc</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="vcalc.html"><code>vcalc</code></a></td><td>vcalc</td><td><span class="badge ok">Measured</span></td></tr>
 </tbody></table>
@@ -112,9 +112,9 @@
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
 <tr><td><a href="rma.html"><code>rma</code></a></td><td>rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="rma_glmm.html"><code>rma_glmm</code></a></td><td>rma.glmm</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="rma_mh.html"><code>rma_mh</code></a></td><td>rma.mh</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="rma_mh.html"><code>rma_mh</code></a></td><td>rma.mh</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="rma_mv.html"><code>rma_mv</code></a></td><td>rma.mv</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="rma_peto.html"><code>rma_peto</code></a></td><td>rma.peto</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="rma_peto.html"><code>rma_peto</code></a></td><td>rma.peto</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="rma_uni.html"><code>rma_uni</code></a></td><td>rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
 </tbody></table>
 <h2 id="plots-figures">Plots / Figures</h2><p>Functions for creating various types of plots and figures.</p>
@@ -128,9 +128,9 @@
 <tr><td><a href="forest_cumul_trace.html"><code>forest_cumul_trace</code></a></td><td>forest.cumul.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="forest_default_trace.html"><code>forest_default_trace</code></a></td><td>forest.default</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="forest_trace.html"><code>forest_trace</code></a></td><td>forest.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="funnel.html"><code>funnel</code></a></td><td>funnel, funnel.default, funnel.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="funnel_default_trace.html"><code>funnel_default_trace</code></a></td><td>funnel.default</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="funnel_trace.html"><code>funnel_trace</code></a></td><td>funnel.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="funnel.html"><code>funnel</code></a></td><td>funnel, funnel.default, funnel.rma</td><td><span class="badge ok">Measured</span></td></tr>
+<tr><td><a href="funnel_default_trace.html"><code>funnel_default_trace</code></a></td><td>funnel.default</td><td><span class="badge ok">Measured</span></td></tr>
+<tr><td><a href="funnel_trace.html"><code>funnel_trace</code></a></td><td>funnel.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="gosh.html"><code>gosh</code></a></td><td>gosh, gosh.rma</td><td><span class="badge caution">Group result only; this function itself not verified</span></td></tr>
 <tr><td><a href="labbe.html"><code>labbe</code></a></td><td>labbe, labbe.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="llplot.html"><code>llplot</code></a></td><td>llplot</td><td><span class="badge partial">Partly matches R</span></td></tr>
@@ -161,33 +161,33 @@
 <h2 id="publication-bias">Publication Bias</h2><p>Functions for detecting, assessing the impact of, and correcting for publication bias (funnel plot asymmetry / small-study effects).</p>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
 <tr><td><a href="fsn.html"><code>fsn</code></a></td><td>fsn</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="hc.html"><code>hc</code></a></td><td>hc, hc.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="hc.html"><code>hc</code></a></td><td>hc, hc.rma.uni</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="ranktest.html"><code>ranktest</code></a></td><td>ranktest</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="regtest.html"><code>regtest</code></a></td><td>regtest</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="rtext_tes.html"><code>rtext_tes</code></a></td><td>print.tes</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="selmodel.html"><code>selmodel</code></a></td><td>selmodel, selmodel.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="tes.html"><code>tes</code></a></td><td>tes</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="trimfill.html"><code>trimfill</code></a></td><td>trimfill, trimfill.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="tes.html"><code>tes</code></a></td><td>tes</td><td><span class="badge ok">Measured</span></td></tr>
+<tr><td><a href="trimfill.html"><code>trimfill</code></a></td><td>trimfill, trimfill.rma.uni</td><td><span class="badge ok">Measured</span></td></tr>
 </tbody></table>
 <h2 id="inference-methods">Inference Methods</h2><p>Functions for drawing inferences based on meta-analytic models and for assessing the model fit.</p>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
 <tr><td><a href="anova.html"><code>anova</code></a></td><td>anova.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="anova_list.html"><code>anova_list</code></a></td><td>anova.rma</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="blup.html"><code>blup</code></a></td><td>blup, blup.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="blup.html"><code>blup</code></a></td><td>blup, blup.rma.uni</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="confint.html"><code>confint</code></a></td><td>confint.matreg, confint.rma.glmm, confint.rma.ls, ...</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="confint_rma_mv.html"><code>confint_rma_mv</code></a></td><td>confint.rma.mv</td><td><span class="badge tr">Translation test against R: 94 of 94 assertions passed</span></td></tr>
 <tr><td><a href="confint_selmodel.html"><code>confint_selmodel</code></a></td><td>confint.rma.uni.selmodel</td><td><span class="badge tr">Translation test against R: 466 of 466 assertions passed</span></td></tr>
-<tr><td><a href="cumul.html"><code>cumul</code></a></td><td>cumul, cumul.rma.mh, cumul.rma.peto, ...</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="deviance.html"><code>deviance</code></a></td><td>deviance.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
-<tr><td><a href="df_residual.html"><code>df_residual</code></a></td><td>df.residual.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
+<tr><td><a href="cumul.html"><code>cumul</code></a></td><td>cumul, cumul.rma.mh, cumul.rma.peto, ...</td><td><span class="badge ok">Measured</span></td></tr>
+<tr><td><a href="deviance.html"><code>deviance</code></a></td><td>deviance.rma</td><td><span class="badge ok">Measured</span></td></tr>
+<tr><td><a href="df_residual.html"><code>df_residual</code></a></td><td>df.residual.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="fitstats.html"><code>fitstats</code></a></td><td>fitstats, fitstats.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="fitted.html"><code>fitted</code></a></td><td>fitted.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
-<tr><td><a href="hettest.html"><code>hettest</code></a></td><td>hettest</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="nobs.html"><code>nobs</code></a></td><td>nobs.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
+<tr><td><a href="fitted.html"><code>fitted</code></a></td><td>fitted.rma</td><td><span class="badge ok">Measured</span></td></tr>
+<tr><td><a href="hettest.html"><code>hettest</code></a></td><td>hettest</td><td><span class="badge ok">Measured</span></td></tr>
+<tr><td><a href="nobs.html"><code>nobs</code></a></td><td>nobs.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="permutest.html"><code>permutest</code></a></td><td>permutest, permutest.rma.ls, permutest.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="permutest_ls.html"><code>permutest_ls</code></a></td><td>permutest.rma.ls</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="predict.html"><code>predict</code></a></td><td>predict.matreg, predict.rma, predict.rma.ls</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="ranef.html"><code>ranef</code></a></td><td>ranef, ranef.rma.mv, ranef.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="ranef.html"><code>ranef</code></a></td><td>ranef, ranef.rma.mv, ranef.rma.uni</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="robust.html"><code>robust</code></a></td><td>robust, robust.rma.mv, robust.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="rtext_hettest.html"><code>rtext_hettest</code></a></td><td>print.hettest</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="simulate.html"><code>simulate</code></a></td><td>simulate.rma</td><td><span class="badge nv">Not verified</span></td></tr>
@@ -201,14 +201,14 @@
 <tr><td><a href="dfbetas.html"><code>dfbetas</code></a></td><td>dfbetas.rma.mv, dfbetas.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="hatvalues.html"><code>hatvalues</code></a></td><td>hatvalues.rma.mv, hatvalues.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="influence.html"><code>influence</code></a></td><td>influence.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="leave1out.html"><code>leave1out</code></a></td><td>leave1out, leave1out.rma.mh, leave1out.rma.peto, ...</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="residuals.html"><code>residuals</code></a></td><td>residuals.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="leave1out.html"><code>leave1out</code></a></td><td>leave1out, leave1out.rma.mh, leave1out.rma.peto, ...</td><td><span class="badge ok">Measured</span></td></tr>
+<tr><td><a href="residuals.html"><code>residuals</code></a></td><td>residuals.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="rstandard.html"><code>rstandard</code></a></td><td>rstandard.rma.mh, rstandard.rma.mv, rstandard.rma.peto, ...</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="rstudent.html"><code>rstudent</code></a></td><td>rstudent.rma.mh, rstudent.rma.mv, rstudent.rma.peto, ...</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="rtext_infl.html"><code>rtext_infl</code></a></td><td>print.infl.rma.uni</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="rtext_vif.html"><code>rtext_vif</code></a></td><td>print.vif.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="vif.html"><code>vif</code></a></td><td>vif, vif.rma</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="weights.html"><code>weights</code></a></td><td>weights.rma.glmm, weights.rma.mh, weights.rma.mv, ...</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="weights.html"><code>weights</code></a></td><td>weights.rma.glmm, weights.rma.mh, weights.rma.mv, ...</td><td><span class="badge ok">Measured</span></td></tr>
 </tbody></table>
 <h2 id="print-methods">Print Methods</h2><p>Print methods.</p>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
@@ -229,13 +229,13 @@
 </tbody></table>
 <h2 id="extractor-functions">Extractor Functions</h2><p>Functions to extract various elements from model objects.</p>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
-<tr><td><a href="AIC.html"><code>AIC</code></a></td><td>AIC.matreg, AIC.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
-<tr><td><a href="BIC.html"><code>BIC</code></a></td><td>BIC.matreg, BIC.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
-<tr><td><a href="coef.html"><code>coef</code></a></td><td>coef.deltamethod, coef.matreg, coef.permutest.rma.uni, ...</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="AIC.html"><code>AIC</code></a></td><td>AIC.matreg, AIC.rma</td><td><span class="badge ok">Measured</span></td></tr>
+<tr><td><a href="BIC.html"><code>BIC</code></a></td><td>BIC.matreg, BIC.rma</td><td><span class="badge ok">Measured</span></td></tr>
+<tr><td><a href="coef.html"><code>coef</code></a></td><td>coef.deltamethod, coef.matreg, coef.permutest.rma.uni, ...</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="coef_deltamethod.html"><code>coef_deltamethod</code></a></td><td>coef.deltamethod</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="formula.html"><code>formula</code></a></td><td>formula.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="formula_rma.html"><code>formula_rma</code></a></td><td>formula.rma</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="logLik.html"><code>logLik</code></a></td><td>logLik.matreg, logLik.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
+<tr><td><a href="logLik.html"><code>logLik</code></a></td><td>logLik.matreg, logLik.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="matreg_AIC.html"><code>matreg_AIC</code></a></td><td>AIC.matreg</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="matreg_BIC.html"><code>matreg_BIC</code></a></td><td>BIC.matreg</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="matreg_coef.html"><code>matreg_coef</code></a></td><td>coef.matreg</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
@@ -247,14 +247,14 @@
 <tr><td><a href="se.html"><code>se</code></a></td><td>se</td><td><span class="badge caution">Group result only; this function itself not verified</span></td></tr>
 <tr><td><a href="se_rma.html"><code>se_rma</code></a></td><td>se.rma</td><td><span class="badge nv">Not verified</span></td></tr>
 <tr><td><a href="sigma.html"><code>sigma</code></a></td><td>sigma.matreg</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="vcov.html"><code>vcov</code></a></td><td>vcov.deltamethod, vcov.matreg, vcov.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="vcov.html"><code>vcov</code></a></td><td>vcov.deltamethod, vcov.matreg, vcov.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="vcov_deltamethod.html"><code>vcov_deltamethod</code></a></td><td>vcov.deltamethod</td><td><span class="badge nv">Not verified</span></td></tr>
 </tbody></table>
 <h2 id="convenience-functions">Convenience Functions</h2><p>Miscellaneous convenience functions.</p>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
 <tr><td><a href="aggregate.html"><code>aggregate</code></a></td><td>aggregate.escalc</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="bldiag.html"><code>bldiag</code></a></td><td>bldiag</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="blsplit.html"><code>blsplit</code></a></td><td>blsplit</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="bldiag.html"><code>bldiag</code></a></td><td>bldiag</td><td><span class="badge ok">Measured</span></td></tr>
+<tr><td><a href="blsplit.html"><code>blsplit</code></a></td><td>blsplit</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="cmicalc.html"><code>cmicalc</code></a></td><td>cmicalc</td><td><span class="badge caution">Group result only; this function itself not verified</span></td></tr>
 <tr><td><a href="contrmat.html"><code>contrmat</code></a></td><td>contrmat</td><td><span class="badge caution">Group result only; this function itself not verified</span></td></tr>
 <tr><td><a href="deltamethod.html"><code>deltamethod</code></a></td><td>deltamethod</td><td><span class="badge caution">Group result only; this function itself not verified</span></td></tr>
@@ -267,14 +267,14 @@
 <tr><td><a href="fmtx.html"><code>fmtx</code></a></td><td>fmtx</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="getmfopt.html"><code>getmfopt</code></a></td><td>getmfopt</td><td><span class="badge caution">Group result only; this function itself not verified</span></td></tr>
 <tr><td><a href="matreg.html"><code>matreg</code></a></td><td>matreg</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="matreg_predict.html"><code>matreg_predict</code></a></td><td>predict.matreg</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="matreg_predict.html"><code>matreg_predict</code></a></td><td>predict.matreg</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="pairmat.html"><code>pairmat</code></a></td><td>pairmat</td><td><span class="badge caution">Group result only; this function itself not verified</span></td></tr>
-<tr><td><a href="replmiss.html"><code>replmiss</code></a></td><td>replmiss</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="replmiss.html"><code>replmiss</code></a></td><td>replmiss</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="reporter.html"><code>reporter</code></a></td><td>reporter, reporter.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="reset_mfopt.html"><code>reset_mfopt</code></a></td><td>mfopt</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="set_mfopt_raw.html"><code>set_mfopt_raw</code></a></td><td>mfopt</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="setmfopt.html"><code>setmfopt</code></a></td><td>setmfopt</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="to_long.html"><code>to_long</code></a></td><td>to.long</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="to_long.html"><code>to_long</code></a></td><td>to.long</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="to_table.html"><code>to_table</code></a></td><td>to.table</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="to_wide.html"><code>to_wide</code></a></td><td>to.wide</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="transf_abt.html"><code>transf_abt</code></a></td><td>transf.abt</td><td><span class="badge ok">Measured</span></td></tr>
@@ -305,16 +305,16 @@
 <tr><td><a href="transf_iarcsin.html"><code>transf_iarcsin</code></a></td><td>transf.iarcsin</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_iarcsin_int.html"><code>transf_iarcsin_int</code></a></td><td>transf.iarcsin.int</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_iarcsin_mode.html"><code>transf_iarcsin_mode</code></a></td><td>transf.iarcsin.mode</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="transf_iirft.html"><code>transf_iirft</code></a></td><td>transf.iirft</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="transf_iirft.html"><code>transf_iirft</code></a></td><td>transf.iirft</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_ilogit.html"><code>transf_ilogit</code></a></td><td>transf.ilogit</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_ilogit_int.html"><code>transf_ilogit_int</code></a></td><td>transf.ilogit.int</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_ilogit_mode.html"><code>transf_ilogit_mode</code></a></td><td>transf.ilogit.mode</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="transf_ipft.html"><code>transf_ipft</code></a></td><td>transf.ipft</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="transf_ipft_hm.html"><code>transf_ipft_hm</code></a></td><td>transf.ipft.hm</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="transf_ipft.html"><code>transf_ipft</code></a></td><td>transf.ipft</td><td><span class="badge ok">Measured</span></td></tr>
+<tr><td><a href="transf_ipft_hm.html"><code>transf_ipft_hm</code></a></td><td>transf.ipft.hm</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_iprobit.html"><code>transf_iprobit</code></a></td><td>transf.iprobit</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_iprobit_int.html"><code>transf_iprobit_int</code></a></td><td>transf.iprobit.int</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_iprobit_mode.html"><code>transf_iprobit_mode</code></a></td><td>transf.iprobit.mode</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="transf_irft.html"><code>transf_irft</code></a></td><td>transf.irft</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="transf_irft.html"><code>transf_irft</code></a></td><td>transf.irft</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_isqrt.html"><code>transf_isqrt</code></a></td><td>transf.isqrt</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_lnortod_logis.html"><code>transf_lnortod_logis</code></a></td><td>transf.lnortod.logis</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_lnortod_norm.html"><code>transf_lnortod_norm</code></a></td><td>transf.lnortod.norm</td><td><span class="badge ok">Measured</span></td></tr>
@@ -323,7 +323,7 @@
 <tr><td><a href="transf_lnortortet_digby.html"><code>transf_lnortortet_digby</code></a></td><td>transf.lnortortet.digby</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_lnortortet_pearson.html"><code>transf_lnortortet_pearson</code></a></td><td>transf.lnortortet.pearson</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_logit.html"><code>transf_logit</code></a></td><td>transf.logit</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="transf_pft.html"><code>transf_pft</code></a></td><td>transf.pft</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="transf_pft.html"><code>transf_pft</code></a></td><td>transf.pft</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_probit.html"><code>transf_probit</code></a></td><td>transf.probit</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_r2toz.html"><code>transf_r2toz</code></a></td><td>transf.r2toz</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_rpbtod.html"><code>transf_rpbtod</code></a></td><td>transf.rpbtod</td><td><span class="badge ok">Measured</span></td></tr>
@@ -416,9 +416,9 @@
 <tr><td><a href="RmaGlmm-class.html"><code>RmaGlmm</code></a> <span class="tag">type</span></td><td>class rma.glmm</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="RmaList-class.html"><code>RmaList</code></a> <span class="tag">type</span></td><td>class list.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="RmaLs-class.html"><code>RmaLs</code></a> <span class="tag">type</span></td><td>class rma.ls</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="RmaMh-class.html"><code>RmaMh</code></a> <span class="tag">type</span></td><td>class rma.mh</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="RmaMh-class.html"><code>RmaMh</code></a> <span class="tag">type</span></td><td>class rma.mh</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="RmaMv-class.html"><code>RmaMv</code></a> <span class="tag">type</span></td><td>class rma.mv</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="RmaPeto-class.html"><code>RmaPeto</code></a> <span class="tag">type</span></td><td>class rma.peto</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="RmaPeto-class.html"><code>RmaPeto</code></a> <span class="tag">type</span></td><td>class rma.peto</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="RmaUni-class.html"><code>RmaUni</code></a> <span class="tag">type</span></td><td>class rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="RmaUniSelmodel-class.html"><code>RmaUniSelmodel</code></a> <span class="tag">type</span></td><td>class rma.uni.selmodel</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="rnorm_r.html"><code>rnorm_r</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
@@ -603,6 +603,13 @@
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
     doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
   }
+  // a link to a folded part (<details id=...>, or something inside one) opens it
+  function openTarget() {
+    var id = decodeURIComponent((window.location.hash || "").slice(1)), el = id && doc.getElementById(id);
+    for (var d = el; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    if (el && el.scrollIntoView) el.scrollIntoView();
+  }
+  window.addEventListener("hashchange", openTarget); openTarget();
   // phones: the search button in the top bar opens the page list and puts the cursor in the search box
   var sbtn = doc.getElementById("docs-search-button"), sq = doc.getElementById("docs-search-query");
   if (sbtn && sb && sq) sbtn.addEventListener("click", function (e) {
@@ -633,25 +640,26 @@
       else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
     });
   }
-  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  // search: page titles, then headings and summary lines, of the whole site (assets/search-index.js); results replace the tree while typing
   var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
   if (q && res && menu) {
     var base = q.getAttribute("data-root") || "";
     function run() {
       var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
       if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
-      var words = s.split(/\s+/), hits = [];
+      var words = s.split(/\s+/), hits = [], more = [];
+      function all(t) { for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) return false; return true; }
       for (var i = 0; i < pages.length; i++) {
-        var t = pages[i][1].toLowerCase(), ok = true;
-        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
-        if (ok) hits.push(pages[i]);
+        var t = pages[i][1].toLowerCase();
+        if (all(t)) hits.push(pages[i]);
+        else if (pages[i][3] && all(t + " " + pages[i][3].toLowerCase())) more.push(pages[i]);   // the page's headings and its summary line
       }
       hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
       res.textContent = "";
       var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
-      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title' + (more.length ? ", then " + more.length + " with it in a heading or the summary line" : "");
       var ul = doc.createElement("ul");
-      hits.slice(0, 60).forEach(function (p) {
+      hits.concat(more).slice(0, 60).forEach(function (p) {
         var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
         a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
         a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);

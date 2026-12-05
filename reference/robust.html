@@ -25,9 +25,9 @@
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
     <p class="docs-version">early preview &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
-      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search titles and headings" autocomplete="off">
     </form>
   </div>
   <div class="docs-search-results" id="docs-search-results" hidden></div>
@@ -64,7 +64,7 @@
     <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../reference/index.html">Reference</a></li><li><a href="robust.html" aria-current="page">robust</a></li></ol></nav>
     <div class="docs-right">
-      <button class="docs-search-button" id="docs-search-button" type="button" aria-controls="docs-sidebar" aria-label="Search the page titles"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="docs-search-button" id="docs-search-button" type="button" aria-controls="docs-sidebar" aria-label="Search the page titles and headings"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
       <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
@@ -405,18 +405,18 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <p>R&#39;s <code>robust.rma.uni&#40;&#41;</code>: cluster-robust tests and confidence intervals. <code>cluster</code> has one value per row of the original data. <code>adjust</code>: <code>true</code> &#40;CR1&#41;, <code>false</code> &#40;CR0&#41;, <code>&quot;Stata&quot;</code>/<code>&quot;Stata1&quot;</code>/<code>&quot;Stata2&quot;</code>. <code>clubSandwich&#61;true</code>: CR2 &#40;or <code>vcov&#61;</code> &quot;CR0&quot;, &quot;CR1&quot;, &quot;CR1p&quot;, &quot;CR1S&quot;, &quot;CR3&quot;&#41; with Satterthwaite &#40;or <code>coef_test&#61;</code>, <code>conf_test&#61;</code>, <code>wald_test&#61;</code>&#41; tests, computed as the R package clubSandwich does. The cluster variable can also be given by keyword, as in R&#39;s <code>robust&#40;res, cluster &#61; study&#41;</code>. Returns a <a href="RobustRma-class.html"><code>RobustRma</code></a> with R&#39;s names &#40;&quot;ci.lb&quot;, &quot;QMdf&quot;, ...&#41; that also answers the fields of the fit &#40;<code>r.tau2</code>&#41; and displays as R&#39;s print&#40;&#41; does.</p>
 </div></article>
 <h3>Compared with R</h3>
-<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (195 of 196 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 195 of 196 recorded cases matched. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (195 of 196 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 195 of 196 recorded cases matched. The labels are explained in the key at the top of the Reference index. (<a href="index.html#label-key">Key to the labels</a> on the Reference index; <a href="../verification.html#how-to-read">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>robust (including clubSandwich CR2 and Satterthwaite)</dd>
-<dt>R reference cases</dt><dd>196 (fresh R 5.3-4 calls with clubSandwich 0.6.1: rma.uni 10 fits and rma.mv 6 fits; adjust, digits, vcov CR0 to CR3, coef_test, conf_test, wald_test, NA, subset, weights, level, character clusters; 87 use clubSandwich = TRUE; 11 are R errors); rtol 1e-10 (plus atol 1e-12) for every numeric value</dd>
-<dt>Matched by Julia</dt><dd>195 of 196 matched (fresh run, public robust() on metafor for Julia's own fits; rma.mv variance components fixed at the values R used). 185 successful results: se, ci, pvals, QM, vb, meat and all clubSandwich tables within rtol 1e-10 (largest relative gap among matching cases 3.0e-12); vbest, test, tcl, digits exact. 11 R errors: metafor for Julia raised an error in 10 of 11, with R's exact message in 10.</dd>
-<dt>Unmatched, measured gap</dt><dd>1 case: rma.mv with mods = ~deltype on assink2016, robust(clubSandwich = TRUE, vcov = &quot;CR3&quot;): R stops with &quot;Could not obtain the cluster-robust variance-covariance matrix&quot;; metafor for Julia returns a result. Known rounding-level tie on a singular matrix (see repro-other.R and .jl).</dd>
+<dt>R reference cases</dt><dd>196 (fresh R 5.3-4 calls: with clubSandwich 0.6.1: rma.uni 10 fits and rma.mv 6 fits; adjust, digits, vcov CR0 to CR3, coef_test, conf_test, wald_test, NA, subset, weights, level, character clusters; 11 of them are R errors); rtol 1e-10 (plus atol 1e-12) for every numeric value</dd>
+<dt>Matched by Julia</dt><dd>195 of 196 matched (fresh run, same inputs both sides; metafor for Julia fits every model itself). 185 of 185 successful R results within the tolerance (largest relative gap among the matching cases 3e-12). 11 R errors: metafor for Julia raised an error in 10 of 11 and gave R's exact message in 10.</dd>
+<dt>Unmatched, measured gap</dt><dd>1 case does not match. (1) 1 case, a rounding-level tie on a singular matrix (rma.mv with mods = ~ deltype on assink2016, clubSandwich = TRUE, vcov = &quot;CR3&quot;): R's reciprocal condition number falls just below machine epsilon and R stops with &quot;Could not obtain the cluster-robust variance-covariance matrix&quot;; metafor for Julia returns a result (the project's fix notes of December 2026, repro-other.R and .jl; not rerun here). Case id and first recorded difference: M_assmod/CS/vcov=CR3: error raised where R stops: R error 'Could not obtain the cluster-robust variance-covariance matrix (use verbose=TRUE for more details).' but metafor for Julia returned a result.</dd>
 <dt>Tolerance recorded</dt><dd>rtol 1e-10</dd>
-<dt>Source</dt><dd><code>fresh run 3 Dec 2026: results-jl-robust.json</code></dd>
+<dt>Source</dt><dd><code>fresh run 4 Dec 2026 (rerun on current source; reference of 3 Dec 2026): results-jl-robust.json</code></dd>
 </dl>
 <p class="notice">A second fresh record covers this function too: robust() on rma.uni and rma.mv fits and the result methods (136 of 136 matched; label Partly matches R). Its figures are in the note below. The most cautious label of the records is the one shown for this function.</p>
 <p class="notice">A second fresh record covers this function too: robust with clubSandwich = TRUE (CR2, Satterthwaite degrees of freedom) (6 of 6 matched; label Measured). Its figures are in the note below. The most cautious label of the records is the one shown for this function.</p>
-<p class="note">clubSandwich 0.6.1 was loaded from the R 4.5 user library (pure R; not in the 5.3-4 library). rma.mv variance components were fixed so the comparison does not depend on the optimizer. Not covered: rma.ls (error path not run), cluster given as a column name, warning texts. A second fresh record of the same function from another test own suite (December 2026), robust() on rma.uni and rma.mv fits and the result methods: R cases 136 (fresh R 5.3-4 cases: 18 fits (cluster-robust fits of REML, DL, ML, FE, moderators, intercept off, adjust = FALSE; of nested, crossed and berkey rma.mv fits; 2 error paths) with fit elements, coef, vcov, predict, confint, anova, print, summary; clubSandwich is not installed in the R library used, so no clubSandwich = TRUE case was run; 3 of them are R errors); rtol 1e-6 (plus atol 1e-8) for every numeric element Result: 136 of 136 matched (fresh run, same inputs both sides). 2971 of 2971 numeric values within the tolerance in the cases compared (largest relative gap among the cases that matched, where the R value is at least 1e-3: 2.5e-07); text and logical elements exact in the matching cases. 3 of 3 R errors are also errors in metafor for Julia, 3 with R's exact message. Unmatched: none found in the cases run (no case fails). Not covered here: clubSandwich = TRUE (it has its own record). A second fresh record of the same function from another test own suite (December 2026), robust with clubSandwich = TRUE (CR2, Satterthwaite degrees of freedom): R cases 6 (fresh R calls with clubSandwich = TRUE: 4 REML rma.uni fits on bcg and 2 rma.mv fits on konstantopoulos2011, clustered; 141 numbers compared (beta, se, zval, pval, ci, vb, QM, ddf, dfs, n); made with R version 4.5.2 (2025-10-31), clubSandwich 0.6.1, metafor 5.3.4); rtol 1e-6 (plus atol 1e-8) for every number Result: 6 of 6 matched (fresh run, same inputs both sides). 141 of 141 numbers within the tolerance (largest relative gap among the numbers that matched, where the R value is at least 1e-3: 7.0e-8).</p>
+<p class="note">clubSandwich 0.6.1 was loaded from the R 4.5 user library (pure R; not in the 5.3-4 library). rma.mv variance components were fixed at the values R used, so the comparison does not depend on the optimizer. Compared: se, ci, pvals, QM, vb, meat and the clubSandwich tables; vbest, test, tcl, digits exact. Not covered: rma.ls (error path not run), cluster given as a column name, warning texts. A second fresh record of the same function from another test own suite (December 2026), robust() on rma.uni and rma.mv fits and the result methods: R cases 136 (fresh R 5.3-4 cases: 18 fits (cluster-robust fits of REML, DL, ML, FE, moderators, intercept off, adjust = FALSE; of nested, crossed and berkey rma.mv fits; 2 error paths) with fit elements, coef, vcov, predict, confint, anova, print, summary; clubSandwich is not installed in the R library used, so no clubSandwich = TRUE case was run; 3 of them are R errors); rtol 1e-6 (plus atol 1e-8) for every numeric element Result: 136 of 136 matched (fresh run, same inputs both sides). 2971 of 2971 numeric values within the tolerance in the cases compared (largest relative gap among the cases that matched, where the R value is at least 1e-3: 2.5e-07); text and logical elements exact in the matching cases. 3 of 3 R errors are also errors in metafor for Julia, 3 with R's exact message. Unmatched: none found in the cases run (no case fails). Not covered here: clubSandwich = TRUE (it has its own record). A second fresh record of the same function from another test own suite (December 2026), robust with clubSandwich = TRUE (CR2, Satterthwaite degrees of freedom): R cases 6 (fresh R calls with clubSandwich = TRUE: 4 REML rma.uni fits on bcg and 2 rma.mv fits on konstantopoulos2011, clustered; 141 numbers compared (beta, se, zval, pval, ci, vb, QM, ddf, dfs, n); made with R version 4.5.2 (2025-10-31), clubSandwich 0.6.1, metafor 5.3.4); rtol 1e-6 (plus atol 1e-8) for every number Result: 6 of 6 matched (fresh run, same inputs both sides). 141 of 141 numbers within the tolerance (largest relative gap among the numbers that matched, where the R value is at least 1e-3: 7.0e-8).</p>
 <p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#robust_fresh">this group on the Verification page</a>.</p>
 <h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/robust.html"><code>robust</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/robust.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/robust.html"><code>robust</code></a></li></ul></div></section>
 
@@ -438,6 +438,13 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
     doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
   }
+  // a link to a folded part (<details id=...>, or something inside one) opens it
+  function openTarget() {
+    var id = decodeURIComponent((window.location.hash || "").slice(1)), el = id && doc.getElementById(id);
+    for (var d = el; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    if (el && el.scrollIntoView) el.scrollIntoView();
+  }
+  window.addEventListener("hashchange", openTarget); openTarget();
   // phones: the search button in the top bar opens the page list and puts the cursor in the search box
   var sbtn = doc.getElementById("docs-search-button"), sq = doc.getElementById("docs-search-query");
   if (sbtn && sb && sq) sbtn.addEventListener("click", function (e) {
@@ -468,25 +475,26 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
       else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
     });
   }
-  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  // search: page titles, then headings and summary lines, of the whole site (assets/search-index.js); results replace the tree while typing
   var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
   if (q && res && menu) {
     var base = q.getAttribute("data-root") || "";
     function run() {
       var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
       if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
-      var words = s.split(/\s+/), hits = [];
+      var words = s.split(/\s+/), hits = [], more = [];
+      function all(t) { for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) return false; return true; }
       for (var i = 0; i < pages.length; i++) {
-        var t = pages[i][1].toLowerCase(), ok = true;
-        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
-        if (ok) hits.push(pages[i]);
+        var t = pages[i][1].toLowerCase();
+        if (all(t)) hits.push(pages[i]);
+        else if (pages[i][3] && all(t + " " + pages[i][3].toLowerCase())) more.push(pages[i]);   // the page's headings and its summary line
       }
       hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
       res.textContent = "";
       var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
-      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title' + (more.length ? ", then " + more.length + " with it in a heading or the summary line" : "");
       var ul = doc.createElement("ul");
-      hits.slice(0, 60).forEach(function (p) {
+      hits.concat(more).slice(0, 60).forEach(function (p) {
         var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
         a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
         a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);

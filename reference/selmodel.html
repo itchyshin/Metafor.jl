@@ -27,9 +27,9 @@
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
     <p class="docs-version">early preview &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
-      <label class="sr-only" for="docs-search-query">Search page titles</label>
+      <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-      <input type="search" id="docs-search-query" data-root="../" placeholder="Search docs" autocomplete="off">
+      <input type="search" id="docs-search-query" data-root="../" placeholder="Search titles and headings" autocomplete="off">
     </form>
   </div>
   <div class="docs-search-results" id="docs-search-results" hidden></div>
@@ -66,7 +66,7 @@
     <button class="docs-sidebar-button" id="docs-sidebar-button" type="button" aria-controls="docs-sidebar" aria-expanded="false" aria-label="Show or hide the page list"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <nav class="docs-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../reference/index.html">Reference</a></li><li><a href="selmodel.html" aria-current="page">selmodel</a></li></ol></nav>
     <div class="docs-right">
-      <button class="docs-search-button" id="docs-search-button" type="button" aria-controls="docs-sidebar" aria-label="Search the page titles"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="docs-search-button" id="docs-search-button" type="button" aria-controls="docs-sidebar" aria-label="Search the page titles and headings"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <a class="docs-navbar-link" href="https://github.com/itchyshin/Metafor.jl" title="The package repository on GitHub"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="docs-navbar-label">GitHub</span></a>
       <button class="docs-settings-button" id="docs-settings-button" type="button" aria-controls="docs-settings" aria-expanded="false" aria-label="Settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <div class="docs-settings" id="docs-settings" role="dialog" aria-label="Settings" hidden>
@@ -583,7 +583,7 @@ sav
 <p>Translation of R&#39;s <code>selmodel.rma.uni&#40;&#41;</code>. <code>type</code> is one of <code>&quot;beta&quot;</code>, <code>&quot;halfnorm&quot;</code>, <code>&quot;negexp&quot;</code>, <code>&quot;logistic&quot;</code>, <code>&quot;power&quot;</code>, <code>&quot;negexppow&quot;</code>, <code>&quot;halfnorm1&quot;</code>, <code>&quot;negexp1&quot;</code>, <code>&quot;logistic1&quot;</code>, <code>&quot;power1&quot;</code>, <code>&quot;halfnorm2&quot;</code>, <code>&quot;negexp2&quot;</code>, <code>&quot;logistic2&quot;</code>, <code>&quot;power2&quot;</code>, <code>&quot;stepfun&quot;</code>, <code>&quot;stepcon&quot;</code>, <code>&quot;trunc&quot;</code>, <code>&quot;truncest&quot;</code> &#40;R&#39;s <code>grep&#40;&#41;</code> on the list&#41;. <code>&quot;stepcon&quot;</code> &#40;a step function with delta1 &gt;&#61; delta2 &gt;&#61; ...&#41; is fitted, as in R, with Rsolnp&#39;s <code>solnp&#40;&#41;</code> &#40;translated in solnp.jl&#41;; <code>control&#61;&#40;optimizer&#61;&quot;solnp&quot;,&#41;</code> uses it for the other types too. The optimizers nloptr, constrOptim.nl and auglag are not available. A model not fitted with ML/FE is first refitted with ML, as R does. <code>control</code> takes R&#39;s names &#40;<code>delta_init</code>, <code>beta_init</code>, <code>tau2_init</code>, <code>delta_min</code>, <code>delta_max</code>, <code>tau2_max</code>, <code>tau2tol</code>, <code>deltatol</code>, <code>pval_min</code>, <code>hes_beta_fix</code>, <code>hes_tau2_fix</code>, <code>hes_delta_fix</code>, <code>htransf</code>, <code>hessianCtrl</code>, <code>scaleX</code>, <code>intCtrl</code> and the <code>optim</code> options <code>maxit</code>, <code>reltol</code>, <code>abstol</code>, <code>ndeps</code>&#41;. <code>subset</code> &#40;a logical vector or row numbers&#41; and <code>pval</code> take one value per row of the original data, before the fit&#39;s own <code>subset</code> and missing values, as in R; for a fit that is refitted with ML &#40;R refits from the studies used, as here&#41; one value per study of the fit. If the optimiser does not converge an error with R&#39;s message is thrown, as in R. <code>digits</code> &#40;one number or a named set&#41; sets the digits of the printed result; by default those of <code>x</code>. Returns an <a href="RmaUniSelmodel-class.html"><code>RmaUniSelmodel</code></a> &#40;with <code>ptable&#61;true</code>, only the table of p-value counts&#41;.</p>
 </div></article>
 <h3>Compared with R</h3>
-<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (142 of 156 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 142 of 156 recorded cases matched. The rule for all labels is explained once, on the Reference index. (The full rule is on the <a href="index.html">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<div class="notice"><p><strong>Status: <span class="badge partial">Partly matches R</span></strong> (142 of 156 matched for the group). This label follows from the figures of the group below; here: the record lists gaps (the Unmatched, measured gap line); 142 of 156 recorded cases matched. The labels are explained in the key at the top of the Reference index. (<a href="index.html#label-key">Key to the labels</a> on the Reference index; <a href="../verification.html#how-to-read">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
 <dl class="ev">
 <dt>Group</dt><dd>selmodel() on rma.uni fits and the result methods</dd>
 <dt>R reference cases</dt><dd>156 (fresh R 5.3-4 cases: 20 fits (types beta, halfnorm, negexp, logistic, power, negexppow, stepfun with 1 to 3 steps, alternative greater, less, two.sided, base fits REML, ML, DL, FE, with moderators, level 90, k = 8; 2 error paths, 1 R convergence error) with fit elements, coef, vcov, predict, confint, anova, print, summary; 9 of them are R errors); rtol 1e-6 (plus atol 1e-8) for every numeric element</dd>
@@ -613,6 +613,13 @@ sav
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && sb.classList.contains("is-open")) { closeSidebar(); btn.focus(); } });
     doc.addEventListener("click", function (e) { if (sb.classList.contains("is-open") && !sb.contains(e.target) && !btn.contains(e.target)) closeSidebar(); });
   }
+  // a link to a folded part (<details id=...>, or something inside one) opens it
+  function openTarget() {
+    var id = decodeURIComponent((window.location.hash || "").slice(1)), el = id && doc.getElementById(id);
+    for (var d = el; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+    if (el && el.scrollIntoView) el.scrollIntoView();
+  }
+  window.addEventListener("hashchange", openTarget); openTarget();
   // phones: the search button in the top bar opens the page list and puts the cursor in the search box
   var sbtn = doc.getElementById("docs-search-button"), sq = doc.getElementById("docs-search-query");
   if (sbtn && sb && sq) sbtn.addEventListener("click", function (e) {
@@ -643,25 +650,26 @@ sav
       else { root.setAttribute("data-theme", v); try { localStorage.setItem("mf-theme", v); } catch (e) {} }
     });
   }
-  // search: page titles of the whole site (assets/search-index.js), results replace the tree while typing
+  // search: page titles, then headings and summary lines, of the whole site (assets/search-index.js); results replace the tree while typing
   var q = doc.getElementById("docs-search-query"), res = doc.getElementById("docs-search-results"), menu = sb && sb.querySelector(".docs-menu-scroll");
   if (q && res && menu) {
     var base = q.getAttribute("data-root") || "";
     function run() {
       var s = q.value.trim().toLowerCase(), pages = window.MF_PAGES || [];
       if (!s) { res.hidden = true; menu.hidden = false; res.innerHTML = ""; return; }
-      var words = s.split(/\s+/), hits = [];
+      var words = s.split(/\s+/), hits = [], more = [];
+      function all(t) { for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) return false; return true; }
       for (var i = 0; i < pages.length; i++) {
-        var t = pages[i][1].toLowerCase(), ok = true;
-        for (var j = 0; j < words.length; j++) if (t.indexOf(words[j]) === -1) { ok = false; break; }
-        if (ok) hits.push(pages[i]);
+        var t = pages[i][1].toLowerCase();
+        if (all(t)) hits.push(pages[i]);
+        else if (pages[i][3] && all(t + " " + pages[i][3].toLowerCase())) more.push(pages[i]);   // the page's headings and its summary line
       }
       hits.sort(function (a, b) { var x = a[1].toLowerCase().indexOf(words[0]) === 0, y = b[1].toLowerCase().indexOf(words[0]) === 0; return (y ? 1 : 0) - (x ? 1 : 0) || a[1].length - b[1].length; });
       res.textContent = "";
       var cnt = doc.createElement("p"); cnt.className = "docs-search-count";
-      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title';
+      cnt.textContent = hits.length + (hits.length === 1 ? " page" : " pages") + ' with "' + q.value.trim() + '" in the title' + (more.length ? ", then " + more.length + " with it in a heading or the summary line" : "");
       var ul = doc.createElement("ul");
-      hits.slice(0, 60).forEach(function (p) {
+      hits.concat(more).slice(0, 60).forEach(function (p) {
         var li = doc.createElement("li"), a = doc.createElement("a"), l = doc.createElement("span"), w = doc.createElement("span");
         a.setAttribute("href", base + p[0]); l.className = "docs-label"; l.textContent = p[1]; w.className = "docs-search-path"; w.textContent = p[2] || "";
         a.appendChild(l); a.appendChild(w); li.appendChild(a); ul.appendChild(li);
