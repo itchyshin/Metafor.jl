@@ -84,7 +84,7 @@
 <h1>Reference</h1>
 <p class="small r-link-line">R's own documentation: <a href="https://wviechtb.github.io/metafor/reference/index.html">every R function, one page each</a> (Wolfgang Viechtbauer's site).</p>
 <p>Every function and result type in the package (327 in all: 260 functions and 67 types, of which 17 are data types listed last), grouped as in R's metafor documentation. Click a name to see how to call it. Each name is listed once, in the section of its main R topic; a section near the end holds names that have no R counterpart, and the last section, Data types, holds the building blocks that hold your data.</p>
-<details id="label-key" open><summary>Key to the Status labels</summary><table class="ref label-key"><thead><tr><th>Label</th><th>What it means</th></tr></thead><tbody><tr><td><span class="badge ok">Measured</span></td><td>Every recorded R case matched within a recorded tolerance, and no gap is listed.</td></tr><tr><td><span class="badge match">Matches R, tolerance not recorded</span></td><td>Every recorded case matched, but no tolerance is recorded, so how closely is not known.</td></tr><tr><td><span class="badge partial">Partly matches R</span></td><td>At least one recorded case did not match, or a gap, a failed test or a missing feature is listed. The function's page says how many cases matched.</td></tr><tr><td><span class="badge tr">Translation test against R</span></td><td>A test file compared the function with stored R 5.3-4 output. The label is shown with its counts (N of M assertions passed).</td></tr><tr><td><span class="badge caution">Recorded comparison, counts not reconciled</span></td><td>A comparison is on record, but its counts conflict, so they are not a match count.</td></tr><tr><td><span class="badge caution">Group result only; this function itself not verified</span></td><td>The function's group was compared, but the record is not shown to cover this function's own code.</td></tr><tr><td><span class="badge caution">Group member, not itemised</span></td><td>Listed as a member of a tested group, with no figures of its own.</td></tr><tr><td><span class="badge nv">Not verified</span></td><td>No comparison with R is on record. This does not mean the function is wrong.</td></tr></tbody></table><p class="small">A function gets the label of the group it was tested in, or a more cautious one. The Status column uses one rule on every page; the full rule is on the <a href="../verification.html#how-to-read">Verification</a> page.</p></details>
+<details id="label-key" open><summary>Key to the Status labels</summary><table class="ref label-key"><thead><tr><th>Label</th><th>What it means</th></tr></thead><tbody><tr><td><span class="badge ok">Measured</span></td><td>Every recorded R case matched within a recorded tolerance, and no gap is listed.</td></tr><tr><td><span class="badge match">Matches R, tolerance not recorded</span></td><td>Every recorded case matched, but no tolerance is recorded, so how closely is not known.</td></tr><tr><td><span class="badge partial">Partly matches R</span></td><td>At least one recorded case did not match, or a gap, a failed test or a missing feature is listed. The function's page says how many cases matched.</td></tr><tr><td><span class="badge tr">Translation test against R</span></td><td>A test file compared the function with stored R 5.3-4 output. The label is shown with its counts (N of M assertions passed).</td></tr><tr><td><span class="badge caution">Recorded comparison, counts not reconciled</span></td><td>A comparison is on record, but its counts conflict, so they are not a match count.</td></tr><tr><td><span class="badge caution">Group result only; this function itself not verified</span></td><td>The function's group was compared, but the record is not shown to cover this function's own code.</td></tr><tr><td><span class="badge caution">Group member, not itemised</span></td><td>Listed as a member of a tested group, with no figures of its own.</td></tr><tr><td><span class="badge nv">Not verified</span></td><td>No comparison with R is on record. This does not mean the function is wrong.</td></tr><tr><td><span class="badge caution">No R counterpart</span></td><td>There is no R function or R behaviour of this name to compare (a type, constant, loader or Julia-only helper), and no record compares it.</td></tr></tbody></table><p class="small">A function gets the label of the group it was tested in, or a more cautious one. The Status column uses one rule on every page; the full rule is on the <a href="../verification.html#how-to-read">Verification</a> page.</p></details>
 <p>The section counts below can differ from those on the <a href="../compared-with-r.html">Compared with R</a> page because the two pages count different things: this page counts Julia names, once each, in the section of their main R topic; that page has one entry per R function, and methods for one result type, such as <code>forest.rma</code>, are separate entries.</p>
 <ul class="toc-list"><li><a href="#effect-sizes-outcome-measures-data-prep">Effect Sizes / Outcome Measures / Data Prep</a> (7)</li>
 <li><a href="#model-fitting">Model Fitting</a> (6)</li>
@@ -369,10 +369,10 @@
 <tr><td><a href="attr.html"><code>attr</code></a></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="colattrs.html"><code>colattrs</code></a></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="Confint-class.html"><code>Confint</code></a> <span class="tag">type</span></td><td>class confint.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
-<tr><td><a href="ConfintMvError-class.html"><code>ConfintMvError</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="CumulRma-class.html"><code>CumulRma</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="ConfintMvError-class.html"><code>ConfintMvError</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="CumulRma-class.html"><code>CumulRma</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
 <tr><td><a href="dataset_info.html"><code>dataset_info</code></a></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="DeltaMethod-class.html"><code>DeltaMethod</code></a> <span class="tag">type</span></td><td>class deltamethod</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="DeltaMethod-class.html"><code>DeltaMethod</code></a> <span class="tag">type</span></td><td>class deltamethod</td><td><span class="badge caution">No R counterpart</span></td></tr>
 <tr><td><a href="deparse_formula.html"><code>deparse_formula</code></a></td><td>no R equivalent</td><td><span class="badge match">Matches R, tolerance not recorded</span></td></tr>
 <tr><td><a href="eattr.html"><code>eattr</code></a></td><td>no R equivalent</td><td><span class="badge caution">Recorded comparison, counts not reconciled</span></td></tr>
 <tr><td><a href="es_frame.html"><code>es_frame</code></a></td><td>no R equivalent</td><td><span class="badge caution">Recorded comparison, counts not reconciled</span></td></tr>
@@ -380,39 +380,39 @@
 <tr><td><a href="fit_call.html"><code>fit_call</code></a></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="FitStats-class.html"><code>FitStats</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="format_real.html"><code>format_real</code></a></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="FsnResult-class.html"><code>FsnResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="HcResult-class.html"><code>HcResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="HettestResult-class.html"><code>HettestResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="ICTable-class.html"><code>ICTable</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="InflRma-class.html"><code>InflRma</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="FsnResult-class.html"><code>FsnResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="HcResult-class.html"><code>HcResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="HettestResult-class.html"><code>HettestResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="ICTable-class.html"><code>ICTable</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="InflRma-class.html"><code>InflRma</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
 <tr><td><a href="Leave1outRma-class.html"><code>Leave1outRma</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="list_datasets.html"><code>list_datasets</code></a></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="ListAnovaRma-class.html"><code>ListAnovaRma</code></a> <span class="tag">type</span></td><td>class list.anova.rma</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="ListRma-class.html"><code>ListRma</code></a> <span class="tag">type</span></td><td>class list.rma</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="ListSelmodelConfint-class.html"><code>ListSelmodelConfint</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="ListAnovaRma-class.html"><code>ListAnovaRma</code></a> <span class="tag">type</span></td><td>class list.anova.rma</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="ListRma-class.html"><code>ListRma</code></a> <span class="tag">type</span></td><td>class list.rma</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="ListSelmodelConfint-class.html"><code>ListSelmodelConfint</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
 <tr><td><a href="load_dataset.html"><code>load_dataset</code></a></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="Matreg-class.html"><code>Matreg</code></a> <span class="tag">type</span></td><td>class matreg</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="MatregConfint-class.html"><code>MatregConfint</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="MatregPredict-class.html"><code>MatregPredict</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="MatregSummary-class.html"><code>MatregSummary</code></a> <span class="tag">type</span></td><td>class summary.matreg</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="MatregConfint-class.html"><code>MatregConfint</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="MatregPredict-class.html"><code>MatregPredict</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="MatregSummary-class.html"><code>MatregSummary</code></a> <span class="tag">type</span></td><td>class summary.matreg</td><td><span class="badge caution">No R counterpart</span></td></tr>
 <tr><td><a href="ncol.html"><code>ncol</code></a></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="NotImplementedInPort-class.html"><code>NotImplementedInPort</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="NotImplementedInPort-class.html"><code>NotImplementedInPort</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
 <tr><td><a href="nrow.html"><code>nrow</code></a></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="PermutestRmaUni-class.html"><code>PermutestRmaUni</code></a> <span class="tag">type</span></td><td>class permutest.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="plot.html"><code>plot</code></a></td><td>no R equivalent</td><td><span class="badge match">Matches R, tolerance not recorded</span></td></tr>
 <tr><td><a href="PredictRma-class.html"><code>PredictRma</code></a> <span class="tag">type</span></td><td>class predict.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
-<tr><td><a href="ProfileRma-class.html"><code>ProfileRma</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="ProfileRma-class.html"><code>ProfileRma</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
 <tr><td><a href="r_abbreviate.html"><code>r_abbreviate</code></a></td><td>no R equivalent</td><td><span class="badge match">Matches R, tolerance not recorded</span></td></tr>
-<tr><td><a href="RanktestResult-class.html"><code>RanktestResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="RCall-class.html"><code>RCall</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="rcall.html"><code>rcall</code></a></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="RanktestResult-class.html"><code>RanktestResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="RCall-class.html"><code>RCall</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="rcall.html"><code>rcall</code></a></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
 <tr><td><a href="rclass.html"><code>rclass</code></a></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="read_metadat.html"><code>read_metadat</code></a></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="RegtestResult-class.html"><code>RegtestResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="RFormula-class.html"><code>RFormula</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="RFun-class.html"><code>RFun</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="RFormula-class.html"><code>RFormula</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="RFun-class.html"><code>RFun</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
 <tr><td><a href="Rma-class.html"><code>Rma</code></a> <span class="tag">type</span></td><td>class rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="RmaCall-class.html"><code>RmaCall</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="RmaCall-class.html"><code>RmaCall</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
 <tr><td><a href="RmaGlmm-class.html"><code>RmaGlmm</code></a> <span class="tag">type</span></td><td>class rma.glmm</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="RmaList-class.html"><code>RmaList</code></a> <span class="tag">type</span></td><td>class list.rma</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="RmaLs-class.html"><code>RmaLs</code></a> <span class="tag">type</span></td><td>class rma.ls</td><td><span class="badge partial">Partly matches R</span></td></tr>
@@ -421,23 +421,23 @@
 <tr><td><a href="RmaPeto-class.html"><code>RmaPeto</code></a> <span class="tag">type</span></td><td>class rma.peto</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="RmaUni-class.html"><code>RmaUni</code></a> <span class="tag">type</span></td><td>class rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="RmaUniSelmodel-class.html"><code>RmaUniSelmodel</code></a> <span class="tag">type</span></td><td>class rma.uni.selmodel</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="rnorm_r.html"><code>rnorm_r</code></a></td><td>no R equivalent</td><td><span class="badge match">Matches R, tolerance not recorded</span></td></tr>
+<tr><td><a href="rnorm_r.html"><code>rnorm_r</code></a></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="RobustRma-class.html"><code>RobustRma</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="rownames.html"><code>rownames</code></a></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="RResult-class.html"><code>RResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="RResult-class.html"><code>RResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
 <tr><td><a href="rtext_selmodel.html"><code>rtext_selmodel</code></a></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="rwidth.html"><code>rwidth</code></a></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="SelmodelCIError-class.html"><code>SelmodelCIError</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="SelmodelConfint-class.html"><code>SelmodelConfint</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="set_seed.html"><code>set_seed</code></a></td><td>no R equivalent</td><td><span class="badge match">Matches R, tolerance not recorded</span></td></tr>
+<tr><td><a href="SelmodelCIError-class.html"><code>SelmodelCIError</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="SelmodelConfint-class.html"><code>SelmodelConfint</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="set_seed.html"><code>set_seed</code></a></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="setattr_bang.html"><code>setattr!</code></a></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="SummaryGlmm-class.html"><code>SummaryGlmm</code></a> <span class="tag">type</span></td><td>class summary.rma (glmm)</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="SummaryRma-class.html"><code>SummaryRma</code></a> <span class="tag">type</span></td><td>class summary.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="SummaryRmaMv-class.html"><code>SummaryRmaMv</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="SummaryRmaMv-class.html"><code>SummaryRmaMv</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
 <tr><td><a href="SummaryRmaX-class.html"><code>SummaryRmaX</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="SummarySelmodel-class.html"><code>SummarySelmodel</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="TesResult-class.html"><code>TesResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="TrimfillRma-class.html"><code>TrimfillRma</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="SummarySelmodel-class.html"><code>SummarySelmodel</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="TesResult-class.html"><code>TesResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="TrimfillRma-class.html"><code>TrimfillRma</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
 <tr><td><a href="update_formula.html"><code>update_formula</code></a></td><td>no R equivalent</td><td><span class="badge match">Matches R, tolerance not recorded</span></td></tr>
 <tr><td><a href="vcov_mat.html"><code>vcov_mat</code></a></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="vcv_phylo.html"><code>vcv_phylo</code></a></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
@@ -446,23 +446,23 @@
 <h2 id="data-types">Data types</h2><p>These types hold your data table and its columns (for example, the table that escalc returns, and the columns inside it). You rarely type their names yourself: functions that return a data table, such as escalc, create them for you. Each has its own page, listed here.</p>
 <details><summary>Show the 17 data types (you rarely call these directly)</summary>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
-<tr><td><a href="ECol-class.html"><code>ECol</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="EFactor-class.html"><code>EFactor</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="ECol-class.html"><code>ECol</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="EFactor-class.html"><code>EFactor</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
 <tr><td><a href="Escalc-class.html"><code>Escalc</code></a> <span class="tag">type</span></td><td>class escalc</td><td><span class="badge caution">Recorded comparison, counts not reconciled</span></td></tr>
 <tr><td><a href="EscalcFrame-class.html"><code>EscalcFrame</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="EsCol-class.html"><code>EsCol</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">Recorded comparison, counts not reconciled</span></td></tr>
 <tr><td><a href="EsFactor-class.html"><code>EsFactor</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">Recorded comparison, counts not reconciled</span></td></tr>
 <tr><td><a href="EsFrame-class.html"><code>EsFrame</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">Recorded comparison, counts not reconciled</span></td></tr>
-<tr><td><a href="FmtChar-class.html"><code>FmtChar</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="HelperFrame-class.html"><code>HelperFrame</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="HFactor-class.html"><code>HFactor</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="HMatrix-class.html"><code>HMatrix</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="MatrixColumn-class.html"><code>MatrixColumn</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="NamedVec-class.html"><code>NamedVec</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="RArray-class.html"><code>RArray</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="RFactor-class.html"><code>RFactor</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="RFrame-class.html"><code>RFrame</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
-<tr><td><a href="RList-class.html"><code>RList</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge nv">Not verified</span></td></tr>
+<tr><td><a href="FmtChar-class.html"><code>FmtChar</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="HelperFrame-class.html"><code>HelperFrame</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="HFactor-class.html"><code>HFactor</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="HMatrix-class.html"><code>HMatrix</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="MatrixColumn-class.html"><code>MatrixColumn</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="NamedVec-class.html"><code>NamedVec</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="RArray-class.html"><code>RArray</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="RFactor-class.html"><code>RFactor</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="RFrame-class.html"><code>RFrame</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
+<tr><td><a href="RList-class.html"><code>RList</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge caution">No R counterpart</span></td></tr>
 </tbody></table>
 </details>
 <h2 id="r-help-topics">R help topics</h2><p>All 114 help topics of R metafor 5.3-4, translated for Julia, with the page that shows each one. A topic is shown on the page of the Julia function it mainly describes; 11 topics that no exported function has as its main topic have a page of their own.</p>
