@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-05 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-05, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Teacher expectancy: random effects, a moderator, predictions and BLUPs</p><h1>Teacher expectancy: random effects, a moderator, predictions and BLUPs</h1><p class="check-badge">Checked against R metafor 5.3-4: 76 values, largest difference 3.6e-14 (tolerance 1.0e-6). <a href="../r-check/analyses/raudenbush1985.html">Details</a></p><h2 id="description">Description</h2>
 <p>Do teachers&#39; expectations about pupils change pupils&#39; measured ability? A classic meta-analysis of 19 experiments &#40;the data set <code>dat.raudenbush1985</code>, from Metadat.jl&#41; asks exactly that. Each study reports a standardised mean difference <code>yi</code> between pupils whose teachers were told to expect a gain and pupils whose teachers were not, with sampling variance <code>vi</code>. The data also record how many weeks the teacher had known the pupils before the expectancy was induced &#40;<code>weeks</code>&#41;.</p>
 <p>This page works through four standard steps on those data: a random-effects model with the REML estimator of the between-study variance, a meta-regression on <code>weeks</code>, predictions of the average effect at chosen values of <code>weeks</code>, and best linear unbiased predictions &#40;BLUPs&#41; of each study&#39;s true effect. It ends with a regression plot.</p>

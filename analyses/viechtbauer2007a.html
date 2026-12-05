@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-05 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-05, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Confidence intervals for the between-study variance</p><h1>Confidence intervals for the between-study variance</h1><p class="check-badge">Checked against R metafor 5.3-4: 82 values, largest difference 1.2e-11 (tolerance 1.0e-6). <a href="../r-check/analyses/viechtbauer2007a.html">Details</a></p><h2 id="description">Description</h2>
 <p>The between-study variance tau2 is estimated with considerable uncertainty when a meta-analysis has only a handful of studies, yet most reports give a point estimate alone. This page shows three ways to get an interval for tau2 in metafor. The Q-profile method &#40;Viechtbauer, 2007, Statistics in Medicine&#41; finds the values of tau2 for which the generalised Q statistic equals the relevant chi-square quantiles; the profile likelihood method collects the values of tau2 that a likelihood ratio test does not reject; a parametric bootstrap simulates new data sets from the fitted model and takes percentiles of the re-estimated tau2. A Wald interval is not offered for tau2 because its sampling distribution is skewed and bounded at zero.</p>
 <p>The data are nine trials of corticosteroid treatment before preterm birth, from the <code>dat.collins1985b</code> data set of Metadat.jl, analysed as log odds ratios of preterm birth.</p>

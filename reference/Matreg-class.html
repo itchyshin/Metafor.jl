@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-05 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-05, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Type</p>
 <h1><code>Matreg</code></h1>
 <article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.Matreg" href="#Metafor.Matreg"><code>Metafor.Matreg</code></a><span class="docstring-category">Type</span><span class="docstring-source">Defined in the package source, lines 10 to 22</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">struct Matreg
@@ -104,8 +104,8 @@ end</pre></div></article>
 <dt>Tolerance recorded</dt><dd>rtol 1e-10</dd>
 <dt>Source</dt><dd><code>fresh run 4 Dec 2026 (rerun on current source; reference of 3 Dec 2026): results-jl-matreg.json</code></dd>
 </dl>
-<p class="note">One case is one matreg() call; coef, sigma, logLik, AIC, BIC, confint, print and summary are evaluated inside that case and have no case count of their own. vcov() of a matreg fit is not called in R by the reference (the element vb is compared). Until 4 Dec 2026 the predict() calls were counted in this record (35 cases); they now have their own record (26 + 9 = 35).</p>
-<p class="note">These figures are for the whole group of 10 names tested together (the Group line above); they are not a count for this function alone. See <a href="../verification.html#matreg_fresh">this group on the Verification page</a>.</p>
+<p class="note">One case is one matreg() call; coef, sigma, logLik, AIC, BIC, confint, print and summary are also evaluated inside that case. Since 5 Dec 2026 coef, vcov, sigma, AIC and BIC of the same fits have records of their own, one case per call (the names matreg_coef, matreg_vcov, matreg_sigma, matreg_AIC, matreg_BIC were loose members of this record until then). Until 4 Dec 2026 the predict() calls were counted in this record (35 cases); they now have their own record (26 + 9 = 35).</p>
+<p class="note">These figures are for the whole group of 5 names tested together (the Group line above); they are not a count for this function alone. See <a href="../verification.html#matreg_fresh">this group on the Verification page</a>.</p>
 <h2 id="same-function-elsewhere">Same function elsewhere</h2><div class="same-elsewhere"><ul><li>R metafor has no function of this name: it is a Julia-side type. R metafor: <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>.</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/index.html">the reference index of the Python version</a></li></ul></div>
   </main>
   

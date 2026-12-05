@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-05 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-05, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
 <h1>Compared with R</h1>
 <p class="project">For each R function: what it is called here, which arguments were renamed, how the results differ, and what was actually compared with R.</p>
 <p>The <strong>status</strong> says what has been measured. Each entry shows one label, the same one its function has on every page; the recorded details below it are quoted without the record's own status words. The label is derived from the records by one rule that is also used on the <a href="reference/index.html">Reference</a> and <a href="verification.html">Verification</a> pages, so one function has one label everywhere. An entry that describes several Julia names shows the weakest of their labels. An entry with no Julia name of its own takes its label from its recorded wording, and is never shown stronger than Group result only. A group of functions gets the label of the first step that applies:</p>
@@ -1380,8 +1380,8 @@
 <tr><th>Argument renames</th><td><code>object</code> becomes <code>x</code></td></tr>
 <tr><th>How results differ</th><td>With one object both return a number. With several objects R returns a data frame (df, AIC or AICc) with row names taken from the call; Julia accepts only one object.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Call matreg_AIC(fit). Comparing several matreg fits in one call is not available.</li><li>The arguments k and correct (small-sample AICc) are not available; the AICc value is stored in the fit-statistics table of the fitted object.</li><li>For models fitted without n R warns and returns nothing; Julia stops with an error (&quot;Cannot compute AIC for this type of model object.&quot;).</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group member, not itemised</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised.</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-bic-matreg" data-native="matreg_BIC">
 <h3><code>BIC.matreg</code></h3>
@@ -1391,8 +1391,8 @@
 <tr><th>Argument renames</th><td><code>object</code> becomes <code>x</code></td></tr>
 <tr><th>How results differ</th><td>With one object both return a number. With several objects R returns a data frame (df, BIC); Julia accepts only one object.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Call matreg_BIC(fit). Comparing several matreg fits in one call is not available.</li><li>For models fitted without n R warns and returns nothing; Julia stops with an error (&quot;Cannot compute BIC for this type of model object.&quot;).</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group member, not itemised</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised.</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-coef-deltamethod" data-native="coef(DeltaMethod) / coef_deltamethod">
 <h3><code>coef.deltamethod</code></h3>
@@ -1413,8 +1413,8 @@
 <tr><th>Argument renames</th><td><code>object</code> becomes <code>x</code></td></tr>
 <tr><th>How results differ</th><td>R returns a numeric vector named by the rows of the coefficient table; Julia returns an unnamed copy of tab.beta (the row names are in the result's rownames).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Call matreg_coef(fit); plain coef(fit) is meant for rma fits and does not accept a matreg result.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group member, not itemised</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised.</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-coef-permutest-rma-uni" data-native="coef(PermutestRmaUni)">
 <h3><code>coef.permutest.rma.uni</code></h3>
@@ -1490,8 +1490,8 @@
 <tr><th>Argument renames</th><td><code>object</code> becomes <code>x</code></td></tr>
 <tr><th>How results differ</th><td>R returns a number, or with a warning an invisible NULL when the model has no sigma; Julia returns a number or throws an error.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Call matreg_sigma(fit). For models fitted without n (z-test models) R warns &quot;Model does not contain a 'sigma' estimate.&quot; and returns nothing; Julia stops with an error carrying the same text.</li><li>A negative variance gives NaN.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group member, not itemised</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised.</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-vcov-deltamethod" data-native="vcov(DeltaMethod) / vcov_deltamethod">
 <h3><code>vcov.deltamethod</code></h3>
@@ -1512,8 +1512,8 @@
 <tr><th>Argument renames</th><td><code>object</code> becomes <code>x</code></td></tr>
 <tr><th>How results differ</th><td>Both return the matrix vb; in Julia it is the stored matrix itself, not a copy.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Call matreg_vcov(fit). Because the stored matrix is returned without copying, changing the result also changes the fitted object.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group member, not itemised</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised.</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-vcov-rma" data-native="vcov">
 <h3><code>vcov.rma</code></h3>

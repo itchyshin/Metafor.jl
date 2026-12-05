@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-05 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-05, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a></p><h1>Outliers and influential studies: residuals, leave-one-out, Cook's distance and DFBETAS</h1><p class="check-badge">Checked against R metafor 5.3-4: 16 values, largest difference 3.0e-12 (tolerance 1.0e-6). <a href="../r-check/analyses/influence.html">Details</a></p><h2 id="description">Description</h2>
 <p><strong>The question.</strong> A pooled estimate can be dominated by one study that does not look like the others. Before trusting a random-effects result we ask three things: which studies fit the model poorly &#40;outliers&#41;, which studies move the result most when they are removed &#40;influential studies&#41;, and what happens to the conclusions if we set the worst offender aside.</p>
 <p><strong>The data.</strong> Nine trials of a treatment compared with a control, with the standardised mean difference &#40;Hedges&#39; g, <code>measure &#61; &quot;SMD&quot;</code>&#41; as the effect size, from the data set <code>dat.normand1999</code> that ships with the Julia version. A negative value means a lower outcome in the treated group. The model is a random-effects model fitted by REML &#40;the same model as the random-effects fit on the equal-effects versus random-effects page&#41;.</p>

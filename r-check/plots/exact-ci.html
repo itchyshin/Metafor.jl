@@ -76,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-05 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-05, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="../../r-check/index.html">R checks</a> / Wald and exact confidence intervals</p>
 <h1>Figures checked against R: Wald and exact confidence intervals</h1><p>This page is for readers who want to see the Julia figure beside R's. The lesson <a href="../../plots/exact-ci.html">Wald and exact confidence intervals</a> shows the Julia figure, the Julia code and how to read the plot. Here both figures, both scripts and the known differences are shown.</p>
 <h2 id="what-it-shows">What it shows</h2><p>Odds ratios from 13 BCG trials, each drawn twice: a black square with the usual Wald interval (log odds ratio plus or minus 1.96 standard errors) and a red dot with the exact conditional interval, the one behind Fisher's exact test, which uses the conditional maximum likelihood estimate. The diamond at the bottom is the random-effects pooled odds ratio from the Wald-based REML fit. The scale is logarithmic.</p><p><strong>What to look for.</strong> That the two kinds of interval nearly coincide when events are plentiful, and that the exact interval is wider (and not symmetric on the log scale) for small trials.</p><p>R function: <code>forest() and addpoly()</code>.</p>
@@ -220,7 +220,7 @@ dev.off()
 </div>
 </div>
 <h2 id="parity-note">Parity note</h2><ul>
-<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-30, R 2026-11-30; this page was built on 2026-12-04.</li>
+<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-30, R 2026-11-30; this page was built on 2026-12-05.</li>
 <li>Julia: metafor for Julia (Metafor 0.1.0), Julia 1.13.4, CairoMakie 0.15.17.</li>
 <li>Julia redraws the list of drawing steps that R makes, so fonts and marker sizes differ a little even when the content agrees.</li>
 <li><strong>Known differences.</strong> Both figures compute the same 13 exact intervals, each by its own route (R <code>fisher.test</code>; Julia a root search on the non-central hypergeometric distribution from Distributions), and they agree to the two decimals printed. Real differences: the Julia script needs Distributions, which the package itself does not wrap; fonts, line weights and margins differ. The &quot;(exact)&quot; row labels and their numbers are red like their dots and intervals in both figures. Headers are bold in both. The Julia axis title is placed under the axis by a helper in the script (<code>xlab_under_axis.jl</code>, shown under the Julia tab), because the Julia renderer centres it on the whole panel; the same helper scales the Julia tick labels by <code>cex</code> as R does. This figure is 9 x 9 in (26 rows), not the 9 x 7 in used for other forest plots. An exact pooled estimate from <code>rma.glmm(model=&quot;CM.EL&quot;)</code> is not drawn in either, because that R model needs the BiasedUrn package, which is not installed in the R library used here.</li>

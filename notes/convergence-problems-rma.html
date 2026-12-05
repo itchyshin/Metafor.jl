@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-04 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-05 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-04, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-05, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Convergence problems with the rma() function</p><h1>Convergence problems with the rma() function</h1><p class="check-badge">Checked against R metafor 5.3-4: 25 values, largest difference 8.1e-12 (tolerance 1.0e-6). <a href="../r-check/notes/convergence-problems-rma.html">Details</a></p><h2 id="description">Description</h2>
 <p>The <code>rma&#40;&#41;</code> function estimates the between-study variance &#40;τ²&#41; with an iterative search: Fisher scoring for the REML, ML and empirical Bayes estimators, and a root finder for Paule-Mandel. An iterative search can stop without having settled, and then <code>rma&#40;&#41;</code> reports that the algorithm did not converge. This page shows, on a small invented data set, which controls change the search &#40;<code>tau2.init</code>, <code>stepadj</code>, <code>maxiter</code>, <code>threshold</code>, <code>tau2.max</code>&#41;, how the other estimators compare, how to fit the same model through the optimiser-based <code>rma.mv&#40;&#41;</code>, and how to look at the likelihood directly with <code>logLik&#40;&#41;</code> and <code>profile&#40;&#41;</code> so that you can see where the maximum is. The same steps are run.</p>
 <p>The data are 12 effect sizes with known sampling variances that were typed in for this page. They converge without trouble, so the page cannot show a failure; it shows the tools, and what a change of starting value or step length does to a model that does converge.</p>
