@@ -243,7 +243,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: no native generic.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>There is no single `addpoly` function in Julia. Use `addpoly_default` for plain numbers, `addpoly_rma` for a fitted model and `addpoly_predict` for a prediction object.</li><li>These add a polygon to a forest plot recorded by `forest_trace` or `forest_cumul_trace`, not to a live graphics device.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge tr">Translation test against R: 162 of 162 assertions passed</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded as a generic (no native generic exists); the three methods are recorded separately, see addpoly.default, addpoly.rma and addpoly.predict.rma</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-addpoly-default" data-native="addpoly_default">
@@ -419,8 +419,8 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns the recorded drawing calls of the histograms, as the other plot functions do.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Histogram break rules other than 'Scott', 'Sturges', a number or break points raise a not-implemented error.</li><li>Drawing needs CairoMakie, loaded on demand; the tests compare the recorded graphics calls with R's, not pixels.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group result only; this function itself not verified</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output).</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-plot-profile-rma" data-native="plot_profile">
 <h3><code>plot.profile.rma</code></h3>
@@ -452,8 +452,8 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns the recorded drawing calls of the selection-function plot.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Drawing needs CairoMakie, loaded on demand; the tests compare the recorded graphics calls with R's, not pixels.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group result only; this function itself not verified</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output).</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-plot-vif-rma" data-native="plot_vif">
 <h3><code>plot.vif.rma</code></h3>
@@ -1233,7 +1233,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Julia prints one short line (exact or random, iterations, p-values, QMp), not R's coefficient table.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The text will not look like R's printout; the numbers are in the object's fields.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge tr">Translation test against R: 80 of 80 assertions passed</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. (the permutest numbers are measured: 50 of 50 R cases matched; the print text is not compared)</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-ranktest" data-native="rtext_ranktest">
@@ -1288,8 +1288,8 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Showing an rma_mv fit at the console prints R's full multi-section text (model description, fit statistics, variance components, tests, coefficient table); rtext_mv returns the same text as a string.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>GEN, GDIAG, GEN plus an extra term, SPEXP, SPGAU plus an extra term and SPLIN fits print exactly as R, also with digits=3 (6 fresh fits); the fit stores R's formulas, so show() no longer throws for random-slope fits.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group result only; this function itself not verified</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output).</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-rma-peto" data-native="rtext">
 <h3><code>print.rma.peto</code></h3>
@@ -1479,8 +1479,8 @@
 <tr><th>Argument renames</th><td><code>object</code> becomes <code>x</code></td></tr>
 <tr><th>How results differ</th><td>R returns a named numeric vector (list(beta, alpha) for location-scale models, list(beta, delta) for selection models). Julia returns an unnamed copy of the standard errors.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>In Julia se() is exported and works for all rma fits (se_rma is R's se.rma with its class check); independently checked on 8 fresh checks.</li><li>The type argument of R (beta, alpha, delta) is accepted; se(type=&quot;alpha&quot;) of a location-scale fit is compared with R at 1e-6.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group result only; this function itself not verified</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output).</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-sigma-matreg" data-native="matreg_sigma">
 <h3><code>sigma.matreg</code></h3>
@@ -1568,8 +1568,8 @@
 <tr><th>Argument renames</th><td><code>method</code> becomes <code>correct</code></td></tr>
 <tr><th>How results differ</th><td>R returns a numeric vector with NA where mi &lt;= 1; Julia documents NaN for NA and returns a Vector{Float64}. A single number in is wrapped into a vector.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The argument is called correct in Julia and method in R. Julia's docstring lists true/false and &quot;exact&quot;/&quot;approx&quot;; R accepts &quot;exact&quot;, &quot;approx&quot; and a logical (TRUE means exact). Whether Julia treats false exactly as R does was not checked.</li><li>Missing values are returned as NaN, not as missing.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group result only; this function itself not verified</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. (no comparison recorded for cmicalc)</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. (no comparison recorded for cmicalc) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-contrmat" data-native="contrmat">
 <h3><code>contrmat</code></h3>
@@ -1579,8 +1579,8 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns the contrast matrix of two group variables, as R does.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Implemented.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group result only; this function itself not verified</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output).</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-deltamethod" data-native="deltamethod">
 <h3><code>deltamethod</code></h3>
@@ -1667,8 +1667,8 @@
 <tr><th>Argument renames</th><td><code>x</code> becomes <code>name</code></td></tr>
 <tr><th>How results differ</th><td>R returns the option value, the whole list of options (no argument), or default. Julia returns the value, a Vector of name =&gt; value pairs for the whole list, or default.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Pass the option name as a string, getmfopt(&quot;space&quot;); R takes the name unquoted, getmfopt(space).</li><li>With no argument the whole option list is a vector of pairs, not an R list.</li><li>The options live in a variable of the Julia module, not in R's options(&quot;metafor&quot;).</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group result only; this function itself not verified</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">Group result for utilities (getmfopt, setmfopt, reporter, emmprep): 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented in the older record, 129 others counted elsewhere (257 R cases); recorded gaps: reporter to PDF needs pdflatex; emmprep: 34 cases not implemented in Julia.</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">Group result for utilities (getmfopt, setmfopt, reporter, emmprep): 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented in the older record, 129 others counted elsewhere (257 R cases); recorded gaps: reporter to PDF needs pdflatex; emmprep: 34 cases not implemented in Julia. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-matreg" data-native="matreg">
 <h3><code>matreg</code></h3>
@@ -1700,8 +1700,8 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: not a function.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>This is a documentation page in R, not a function; there is nothing to compare.</li><li>The related option functions getmfopt and setmfopt exist natively (the source the package source); recorded group result for them: 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group result only; this function itself not verified</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. (no function)</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. (no function) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-pairmat" data-native="pairmat">
 <h3><code>pairmat</code></h3>
@@ -1711,8 +1711,8 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns the matrix of pairwise comparison contrasts.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Implemented.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group result only; this function itself not verified</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output).</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-replmiss" data-native="replmiss">
 <h3><code>replmiss</code></h3>
@@ -2426,8 +2426,8 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns the symmetric matrix built from a vector.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Implemented.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group result only; this function itself not verified</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output).</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <h2 id="cmp-other-methods">Other Methods</h2>
 <div class="cmp-entry" id="cmp-fn--escalc" data-native="setproperty! (x.name = value)">
