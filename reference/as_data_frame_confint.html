@@ -84,7 +84,7 @@
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>as_data_frame_confint</code></h1>
 <p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/methods.confint.rma.html">methods.confint.rma on the metafor reference site</a>.</p>
-<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.as_data_frame_confint" href="#Metafor.as_data_frame_confint"><code>Metafor.as_data_frame_confint</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 408 to 424</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">as_data_frame_confint(x::Confint; fixed=x.fixed !== nothing,
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.as_data_frame_confint" href="#Metafor.as_data_frame_confint"><code>Metafor.as_data_frame_confint</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 415 to 431</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">as_data_frame_confint(x::Confint; fixed=x.fixed !== nothing,
     random=x.random !== nothing)</pre><p class="lead docstring-summary">Methods for confint.rma Objects</p></div></article>
 <h2 id="description">Description</h2><p>Helper methods for the two kinds of result that confint() gives back for a fitted model, R classes &quot;confint.rma&quot; and &quot;list.confint.rma&quot;.</p>
 <h2 id="usage">Usage</h2><p class="small">The Julia signature is at the top of this page. R's own usage is on <a id="r-usage" href="https://wviechtb.github.io/metafor/reference/methods.confint.rma.html#ref-usage">R's reference page</a>.</p>
@@ -172,7 +172,17 @@ rho     0.60879858 -0.5996186150 1.0000000</pre>
 <p>R: as.data.frame.confint.rma&#40;&#41;: the fixed and/or random tables stacked &#40;rbind&#41; into one matrix.</p>
 </div></article>
 <h3>Compared with R</h3>
-<div class="status-nv"><p><strong>Status: <span class="badge nv">Not verified</span></strong>. No comparison with R is on record for this name. It does not mean the function is wrong; it means nobody has checked.</p></div>
+<div class="status-ok"><p><strong>Status: <span class="badge ok">Measured</span></strong>. This label follows from the figures of the group below. The labels are explained in the key at the top of the Reference index. (<a href="index.html#label-key">Key to the labels</a> on the Reference index; <a href="../verification.html#how-to-read">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>as_data_frame_confint</dd>
+<dt>R reference cases</dt><dd>4 (fresh R 5.3-4 calls: as.data.frame() of confint() on rma.uni with fixed and random parts in every combination, and on k = 2; 0 of them are R errors); rtol 1e-8 (plus atol 1e-10) for numbers from rma.uni fits, rtol 1e-6 (plus atol 1e-8) for numbers from rma.mv and rma.ls fits, and rtol 1e-3 (plus atol 1e-4) for the variance-component rows of confidence-interval tables (bounds found by a root search with R's tolerance 1.2e-4)</dd>
+<dt>Matched by Julia</dt><dd>4 of 4 matched (fresh run, same inputs both sides). 4 of 4 successful R results matched (largest relative gap among the matching cases 1.1e-14).</dd>
+<dt>Unmatched, measured gap</dt><dd>none</dd>
+<dt>Tolerance recorded</dt><dd>rtol 1e-8; rtol 1e-6; rtol 1e-3</dd>
+<dt>Source</dt><dd><code>fresh run 5 Dec 2026 (reference of 5 Dec 2026): results-jl-listrma.json</code></dd>
+</dl>
+<p class="note">One case is one R call on dat.bcg (yi, vi from escalc RR, 17 significant digits in the reference); fits rma.uni with and without moderators, a factor, test = knha, ML fits, rma.ls (scale ~ ablat), rma.mv (random ~ 1 | alloc/trial), a fit with a missing moderator and k = 2. Exact: column names, row names, character columns, dimensions, names, NA positions, printed text (trailing blanks and outer empty lines removed), error texts. R warnings are not compared. Case design, record assignment and tolerances were written in the two scripts before the first run. Before metafor for Julia fixes of 5 Dec 2026 (as.matrix of a one-row result after transf, the error text of [.vcovmat) 86 of the 92 cases matched (results-jl-listrma.before-fix.json).</p>
+<p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#as_data_frame_confint_fresh">this group on the Verification page</a>.</p>
 <h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/methods.confint.rma.html"><code>methods.confint.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/methods.confint.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/as_data_frame_confint.html"><code>as_data_frame_confint</code></a></li></ul></div></section>
 
   </main>

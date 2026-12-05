@@ -174,7 +174,17 @@ Dict{String, Array{Float64, 1}} with 5 entries:
 <h3>Help text in the Julia package</h3>
 <p class="note">This name has no built-in help text (docstring) yet.</p>
 <h3>Compared with R</h3>
-<div class="status-nv"><p><strong>Status: <span class="badge nv">Not verified</span></strong>. No comparison with R is on record for this name. It does not mean the function is wrong; it means nobody has checked.</p></div>
+<div class="status-ok"><p><strong>Status: <span class="badge ok">Measured</span></strong>. This label follows from the figures of the group below. The labels are explained in the key at the top of the Reference index. (<a href="index.html#label-key">Key to the labels</a> on the Reference index; <a href="../verification.html#how-to-read">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>simulate on rma fits</dd>
+<dt>R reference cases</dt><dd>16 (fresh R 5.3-4 calls: simulate(fit, nsim, seed, olim) on rma.uni, rma.ls, rma.mv, k = 1, k = 2, a fit with a missing moderator under na.omit and na.exclude, the restored generator state after a seeded call, a call without a seed; errors for nsim = 0, olim of length 1, rma.mh and rma.glmm; 4 of them are R errors); rtol 1e-8 (plus atol 1e-10) for refits and draws from rma.uni, rma.mh and rma.peto fits and rtol 1e-6 (plus atol 1e-8) for those from rma.mv and rma.ls fits</dd>
+<dt>Matched by Julia</dt><dd>16 of 16 matched (fresh run, same inputs both sides). 12 of 12 successful R results matched (largest relative gap among the matching cases 1.2e-9). 4 of 4 R errors raised in Julia with R's text.</dd>
+<dt>Unmatched, measured gap</dt><dd>none</dd>
+<dt>Tolerance recorded</dt><dd>rtol 1e-8; rtol 1e-6</dd>
+<dt>Source</dt><dd><code>fresh run 5 Dec 2026 (reference of 5 Dec 2026): results-jl-model-utils.json</code></dd>
+</dl>
+<p class="note">One case is one R call; the R side uses dat.bcg (yi, vi from escalc RR, 17 significant digits in the reference) with fits F0 (no moderators), ~ ablat, ~ ablat * alloc, a moderator matrix, yi ~ ablat, a location-scale fit (scale ~ year), rma.mv (random ~ 1 | trial), rma.mh, rma.peto, rma.glmm (OR, ~ ablat), a fit with a missing moderator, k = 2, k = 1 and a robust rma.mv fit. Errors: Julia must stop where R stops, with R's text (white space collapsed). R warnings are not compared. Case design, record assignment and tolerances were written in the two scripts before the first run. Before metafor for Julia fixes of 5 Dec 2026 (set_seed, rnorm_r, update of rma.mh / rma.peto fits) 168 of the 176 cases matched (results-jl-model-utils.before-fix.json). Compared: the k x nsim values, row names, column names and the draws after the call. The same R cases are run through simulate_rma (its own record).</p>
+<p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#simulate_fresh">this group on the Verification page</a>.</p>
 <h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/simulate.rma.html"><code>simulate.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/simulate.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/simulate_rma.html"><code>simulate_rma</code></a></li></ul></div></section>
 
   </main>

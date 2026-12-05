@@ -84,7 +84,7 @@
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>as_data_frame</code></h1>
 <p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/methods.anova.rma.html">methods.anova.rma on the metafor reference site</a>.</p>
-<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.as_data_frame" href="#Metafor.as_data_frame"><code>Metafor.as_data_frame</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 462 to 463</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">as_data_frame(x::Union{AnovaWald, AnovaLRT})
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.as_data_frame" href="#Metafor.as_data_frame"><code>Metafor.as_data_frame</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 469 to 470</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">as_data_frame(x::Union{AnovaWald, AnovaLRT})
 as_data_frame(x::ListAnovaRma)
 as_data_frame(x::Confint; fixed=x.fixed !== nothing,
     random=x.random !== nothing)
@@ -215,7 +215,17 @@ Reduced 0.28002817 89.49674</pre>
 <p class="small">The docstring of the Julia function, which you get with <code>?as_data_frame</code> in Julia.</p><article class="docstring"><header class="docstring-header"><a class="docstring-binding" href="#Metafor.as_data_frame"><code>Metafor.as_data_frame</code></a><span class="docstring-category">Function</span></header><div class="docstring-body"><p>R: as.data.frame&#40;&#41; for list.rma, anova.rma, list.anova.rma, confint.rma, list.confint.rma and vif.rma objects.</p>
 </div></article>
 <h3>Compared with R</h3>
-<div class="status-nv"><p><strong>Status: <span class="badge nv">Not verified</span></strong>. No comparison with R is on record for this name. It does not mean the function is wrong; it means nobody has checked.</p></div>
+<div class="status-ok"><p><strong>Status: <span class="badge ok">Measured</span></strong>. This label follows from the figures of the group below. The labels are explained in the key at the top of the Reference index. (<a href="index.html#label-key">Key to the labels</a> on the Reference index; <a href="../verification.html#how-to-read">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>as_data_frame on metafor results</dd>
+<dt>R reference cases</dt><dd>25 (fresh R 5.3-4 calls: as.data.frame() of 9 list.rma results (predict with new moderators, transf, addx, rma.mv, k = 2; rstandard, rstudent, a missing moderator), 5 anova results (Wald btt, X, knha, LRT, att), 3 list.anova results, 4 confint results, 2 list.confint results and 2 vif results; 0 of them are R errors); rtol 1e-8 (plus atol 1e-10) for numbers from rma.uni fits, rtol 1e-6 (plus atol 1e-8) for numbers from rma.mv and rma.ls fits, and rtol 1e-3 (plus atol 1e-4) for the variance-component rows of confidence-interval tables (bounds found by a root search with R's tolerance 1.2e-4)</dd>
+<dt>Matched by Julia</dt><dd>25 of 25 matched (fresh run, same inputs both sides). 25 of 25 successful R results matched (largest relative gap among the matching cases 0.0068).</dd>
+<dt>Unmatched, measured gap</dt><dd>none</dd>
+<dt>Tolerance recorded</dt><dd>rtol 1e-8; rtol 1e-6; rtol 1e-3</dd>
+<dt>Source</dt><dd><code>fresh run 5 Dec 2026 (reference of 5 Dec 2026): results-jl-listrma.json</code></dd>
+</dl>
+<p class="note">One case is one R call on dat.bcg (yi, vi from escalc RR, 17 significant digits in the reference); fits rma.uni with and without moderators, a factor, test = knha, ML fits, rma.ls (scale ~ ablat), rma.mv (random ~ 1 | alloc/trial), a fit with a missing moderator and k = 2. Exact: column names, row names, character columns, dimensions, names, NA positions, printed text (trailing blanks and outer empty lines removed), error texts. R warnings are not compared. Case design, record assignment and tolerances were written in the two scripts before the first run. Before metafor for Julia fixes of 5 Dec 2026 (as.matrix of a one-row result after transf, the error text of [.vcovmat) 86 of the 92 cases matched (results-jl-listrma.before-fix.json). The same R cases are run through the class-specific as_data_frame_* functions (their own records).</p>
+<p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#as_data_frame_fresh">this group on the Verification page</a>.</p>
 <h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor help page: <a href="https://wviechtb.github.io/metafor/reference/methods.anova.rma.html"><code>methods.anova.rma</code></a> (<a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/index.html">the reference index of the Python version</a></li></ul></div></section>
 
   </main>

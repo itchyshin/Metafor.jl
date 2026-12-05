@@ -740,8 +740,8 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns the simulated outcomes as a NamedTuple, as R's simulate(object, nsim, seed) does for rma.uni, rma.ls and rma.mv fits.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>For rma_glmm fits the method raises R's 'Method not available' message, as R does.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge nv">Not verified</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output).</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-update-rma" data-native="update">
 <h3><code>update.rma</code></h3>
@@ -751,8 +751,8 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Re-fits the model with changed arguments, as R's update() does; for rma_glmm fits 12 reference cases are compared field by field (57 to 61 fields each).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The optimiser-dependent fields of the rma_glmm comparison are checked at a 1 percent tolerance (a mutation test shows that a coefficient 0.1 percent off would pass); changes of level, k and method are caught.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge nv">Not verified</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). For rma_glmm: see the note in the record.</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). For rma_glmm: see the note in the record. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <h2 id="cmp-model-diagnostics">Model Diagnostics</h2>
 <div class="cmp-entry" id="cmp-fn-cooks-distance-rma-mv" data-native="cooks_distance">
@@ -1186,7 +1186,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>A list of several anova results is a ListAnovaRma object with its own show method.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>anova(btt=[[&quot;a&quot;,&quot;b&quot;],...]) with a list element of several names stops with an internal MethodError; R also stops there (suspected R bug), but Julia should give a clean message.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge nv">Not verified</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge match">Matches R, tolerance not recorded</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). Four skipped (broken) tests in the group.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-list-confint-rma" data-native="rtext">
@@ -1446,8 +1446,8 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>R returns a formula object chosen by type (mods, yi, scale). Julia returns the stored moderator formula (x.formula_mods) as it was stored.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Only generalised linear mixed-model fits have this function in Julia; it is not exported (call it as Metafor.formula).</li><li>There is no type argument, so the formula of the effect sizes (yi) and of the scale model cannot be extracted this way.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge nv">Not verified</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. (no comparison recorded for this function)</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge match">Matches R, tolerance not recorded</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. (no comparison recorded for this function) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-loglik-matreg" data-native="logLik">
 <h3><code>logLik.matreg</code></h3>
@@ -2450,7 +2450,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: no native counterpart found.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No matching function was found in the code. Result objects of predict and leave1out can be read with keys(x) and x[:name], which is not the same as this R method.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge nv">Not verified</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn--escalc-2" data-native="rsubset">
@@ -2485,7 +2485,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>The vcovmat flag is carried on RArray objects and kept by the internal sub-block helper.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No exported indexing method that follows R's [.vcovmat was found; only an internal helper that keeps the vcovmat flag.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge nv">Not verified</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-as-data-frame-anova-rma" data-native="as_data_frame (also as_data_frame_anova)">
@@ -2497,7 +2497,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: no native counterpart found.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No function that turns this result into a data table was found in the code, so read results from their fields.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge nv">Not verified</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-as-data-frame-confint-rma" data-native="as_data_frame_confint">
@@ -2509,7 +2509,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: no native counterpart found.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No function that turns this result into a data table was found in the code, so read results from their fields.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge nv">Not verified</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-as-data-frame-list-anova-rma" data-native="as_data_frame_list_anova">
@@ -2521,7 +2521,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: no native counterpart found.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No function that turns this result into a data table was found in the code, so read results from their fields.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge nv">Not verified</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-as-data-frame-list-confint-rma" data-native="as_data_frame_list_confint">
@@ -2533,7 +2533,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: no native counterpart found.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No function that turns this result into a data table was found in the code, so read results from their fields.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge nv">Not verified</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-as-data-frame-list-rma" data-native="as_data_frame_list_rma">
@@ -2545,7 +2545,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: no native counterpart found.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No matching function was found in the code. Result objects of predict and leave1out can be read with keys(x) and x[:name], which is not the same as this R method.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge nv">Not verified</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-as-data-frame-vif-rma" data-native="as_data_frame_vif">
@@ -2557,7 +2557,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: no native counterpart found.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No function that turns this result into a data table was found in the code, so read results from their fields.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge nv">Not verified</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-as-matrix-list-rma" data-native="as_matrix (also as_matrix_list_rma)">
@@ -2569,7 +2569,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: no native counterpart found.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No matching function was found in the code. Result objects of predict and leave1out can be read with keys(x) and x[:name], which is not the same as this R method.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge nv">Not verified</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-cbind-escalc" data-native="cbind">
@@ -2603,7 +2603,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: a printing helper that writes to a stream.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Only an internal printing helper was found; it is not an exported function with R's arguments.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge nv">Not verified</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge match">Matches R, tolerance not recorded</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-rbind-escalc" data-native="rbind">

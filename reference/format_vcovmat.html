@@ -84,7 +84,7 @@
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>format_vcovmat</code></h1>
 <p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/methods.vcovmat.html">methods.vcovmat on the metafor reference site</a>.</p>
-<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.format_vcovmat" href="#Metafor.format_vcovmat"><code>Metafor.format_vcovmat</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 239 to 260</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">format_vcovmat(x::AbstractMatrix; digits=4, tol=10 * eps(Float64),
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.format_vcovmat" href="#Metafor.format_vcovmat"><code>Metafor.format_vcovmat</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 246 to 267</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">format_vcovmat(x::AbstractMatrix; digits=4, tol=10 * eps(Float64),
     zero=&quot;.&quot;, na=&quot;NA&quot;)</pre><p class="lead docstring-summary">Methods for 'vcovmat' Objects</p></div></article>
 <h2 id="description">Description</h2><p>Methods that apply to objects of class &quot;vcovmat&quot;.</p>
 <h2 id="usage">Usage</h2><p class="small">The Julia signature is at the top of this page. R's own usage is on <a id="r-usage" href="https://wviechtb.github.io/metafor/reference/methods.vcovmat.html#ref-usage">R's reference page</a>.</p>
@@ -104,7 +104,17 @@
 <p>R: print.vcovmat&#40;&#41;: the text that print&#40;&#41; writes &#40;row and column names taken separately from the dimnames&#41;.</p>
 </div></article>
 <h3>Compared with R</h3>
-<div class="status-nv"><p><strong>Status: <span class="badge nv">Not verified</span></strong>. No comparison with R is on record for this name. It does not mean the function is wrong; it means nobody has checked.</p></div>
+<div class="notice"><p><strong>Status: <span class="badge match">Matches R, tolerance not recorded</span></strong>. This label follows from the figures of the group below. The labels are explained in the key at the top of the Reference index. (<a href="index.html#label-key">Key to the labels</a> on the Reference index; <a href="../verification.html#how-to-read">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>format_vcovmat</dd>
+<dt>R reference cases</dt><dd>4 (fresh R 5.3-4 calls: print() of vcovmat blocks (zeros shown as dots, negative values, digits = 2, labels after a missing study); 0 of them are R errors); exact comparison of printed text only</dd>
+<dt>Matched by Julia</dt><dd>4 of 4 matched (fresh run, same inputs both sides). 4 of 4 successful R results matched.</dd>
+<dt>Unmatched, measured gap</dt><dd>none</dd>
+<dt>Tolerance recorded</dt><dd>not recorded</dd>
+<dt>Source</dt><dd><code>fresh run 5 Dec 2026 (reference of 5 Dec 2026): results-jl-listrma.json</code></dd>
+</dl>
+<p class="note">One case is one R call on dat.bcg (yi, vi from escalc RR, 17 significant digits in the reference); fits rma.uni with and without moderators, a factor, test = knha, ML fits, rma.ls (scale ~ ablat), rma.mv (random ~ 1 | alloc/trial), a fit with a missing moderator and k = 2. Exact: column names, row names, character columns, dimensions, names, NA positions, printed text (trailing blanks and outer empty lines removed), error texts. R warnings are not compared. Case design, record assignment and tolerances were written in the two scripts before the first run. Before metafor for Julia fixes of 5 Dec 2026 (as.matrix of a one-row result after transf, the error text of [.vcovmat) 86 of the 92 cases matched (results-jl-listrma.before-fix.json).</p>
+<p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#format_vcovmat_fresh">this group on the Verification page</a>.</p>
 <h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/methods.vcovmat.html"><code>methods.vcovmat</code></a> (<a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/format_vcovmat.html"><code>format_vcovmat</code></a></li></ul></div></section>
 
   </main>

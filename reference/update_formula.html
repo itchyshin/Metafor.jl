@@ -93,7 +93,17 @@
 <p class="note"><strong>No R help page: this is a Julia-only helper.</strong> You rarely call it directly.</p>
 <p>R metafor is by Wolfgang Viechtbauer, GPL (>= 2). The Julia version translates it and may differ in defaults and options; see Limitations.</p>
 <h2 id="compared-with-r">Compared with R</h2>
-<div class="status-nv"><p><strong>Status: <span class="badge nv">Not verified</span></strong>. No comparison with R is on record for this name. It does not mean the function is wrong; it means nobody has checked.</p></div>
+<div class="notice"><p><strong>Status: <span class="badge match">Matches R, tolerance not recorded</span></strong>. This label follows from the figures of the group below. The labels are explained in the key at the top of the Reference index. (<a href="index.html#label-key">Key to the labels</a> on the Reference index; <a href="../verification.html#how-to-read">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>update_formula</dd>
+<dt>R reference cases</dt><dd>22 (fresh R 5.3-4 calls: update.formula(old, new) for 22 pairs given as text (dots, interactions, powers, nesting, intercept removal, left-hand sides, function terms); compared as R's deparsed text; 0 of them are R errors); exact comparison only (texts, NULL, error texts), no numeric values</dd>
+<dt>Matched by Julia</dt><dd>22 of 22 matched (fresh run, same inputs both sides). 22 of 22 successful R results matched. 0 of 0 R errors raised in Julia with R's text.</dd>
+<dt>Unmatched, measured gap</dt><dd>none</dd>
+<dt>Tolerance recorded</dt><dd>not recorded</dd>
+<dt>Source</dt><dd><code>fresh run 5 Dec 2026 (reference of 5 Dec 2026): results-jl-model-utils.json</code></dd>
+</dl>
+<p class="note">One case is one R call; the R side uses dat.bcg (yi, vi from escalc RR, 17 significant digits in the reference) with fits F0 (no moderators), ~ ablat, ~ ablat * alloc, a moderator matrix, yi ~ ablat, a location-scale fit (scale ~ year), rma.mv (random ~ 1 | trial), rma.mh, rma.peto, rma.glmm (OR, ~ ablat), a fit with a missing moderator, k = 2, k = 1 and a robust rma.mv fit. Errors: Julia must stop where R stops, with R's text (white space collapsed). R warnings are not compared. Case design, record assignment and tolerances were written in the two scripts before the first run. Before metafor for Julia fixes of 5 Dec 2026 (set_seed, rnorm_r, update of rma.mh / rma.peto fits) 168 of the 176 cases matched (results-jl-model-utils.before-fix.json).</p>
+<p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#update_formula_fresh">this group on the Verification page</a>.</p>
 <h2 id="same-function-elsewhere">Same function elsewhere</h2><div class="same-elsewhere"><ul><li>R metafor has no function of this name: it is a Julia-side helper. R metafor: <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>.</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/index.html">the reference index of the Python version</a></li></ul></div>
   </main>
   

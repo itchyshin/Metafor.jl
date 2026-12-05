@@ -167,7 +167,17 @@ subset_list_rma(sav, x -&gt; abs.(x.z) .&gt; 1.96)
 <p>R: as.data.frame.list.rma&#40;&#41;: the elements before <code>slab</code> as a data frame with the study labels as row names &#40;cr.lb/cr.ub dropped; <code>se</code> dropped when the values were transformed&#41;.</p>
 </div></article>
 <h3>Compared with R</h3>
-<div class="status-nv"><p><strong>Status: <span class="badge nv">Not verified</span></strong>. No comparison with R is on record for this name. It does not mean the function is wrong; it means nobody has checked.</p></div>
+<div class="status-ok"><p><strong>Status: <span class="badge ok">Measured</span></strong>. This label follows from the figures of the group below. The labels are explained in the key at the top of the Reference index. (<a href="index.html#label-key">Key to the labels</a> on the Reference index; <a href="../verification.html#how-to-read">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p></div>
+<dl class="ev">
+<dt>Group</dt><dd>as_data_frame_list_rma</dd>
+<dt>R reference cases</dt><dd>9 (fresh R 5.3-4 calls: as.data.frame() of 9 list.rma results from predict(), rstandard() and rstudent(); 0 of them are R errors); rtol 1e-8 (plus atol 1e-10) for numbers from rma.uni fits, rtol 1e-6 (plus atol 1e-8) for numbers from rma.mv and rma.ls fits, and rtol 1e-3 (plus atol 1e-4) for the variance-component rows of confidence-interval tables (bounds found by a root search with R's tolerance 1.2e-4)</dd>
+<dt>Matched by Julia</dt><dd>9 of 9 matched (fresh run, same inputs both sides). 9 of 9 successful R results matched (largest relative gap among the matching cases 1.5e-9).</dd>
+<dt>Unmatched, measured gap</dt><dd>none</dd>
+<dt>Tolerance recorded</dt><dd>rtol 1e-8; rtol 1e-6; rtol 1e-3</dd>
+<dt>Source</dt><dd><code>fresh run 5 Dec 2026 (reference of 5 Dec 2026): results-jl-listrma.json</code></dd>
+</dl>
+<p class="note">One case is one R call on dat.bcg (yi, vi from escalc RR, 17 significant digits in the reference); fits rma.uni with and without moderators, a factor, test = knha, ML fits, rma.ls (scale ~ ablat), rma.mv (random ~ 1 | alloc/trial), a fit with a missing moderator and k = 2. Exact: column names, row names, character columns, dimensions, names, NA positions, printed text (trailing blanks and outer empty lines removed), error texts. R warnings are not compared. Case design, record assignment and tolerances were written in the two scripts before the first run. Before metafor for Julia fixes of 5 Dec 2026 (as.matrix of a one-row result after transf, the error text of [.vcovmat) 86 of the 92 cases matched (results-jl-listrma.before-fix.json).</p>
+<p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#as_data_frame_list_rma_fresh">this group on the Verification page</a>.</p>
 <h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/methods.list.rma.html"><code>methods.list.rma</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/methods.list.rma.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/as_data_frame_list_rma.html"><code>as_data_frame_list_rma</code></a></li></ul></div></section>
 
   </main>
