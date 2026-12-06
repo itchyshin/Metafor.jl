@@ -1141,7 +1141,7 @@
 <tr><th>Argument renames</th><td><code>(implicit stdout)</code> becomes <code>io</code>; <code>(none)</code> becomes <code>row_names</code>; <code>(none)</code> becomes <code>right</code></td></tr>
 <tr><th>How results differ</th><td>Prints to the given IO; show(io, x) calls it.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>R's print.data.frame options row.names and right appear as row_names and right in Julia.</li><li>The digits default comes from the object when digits is nothing.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'escalc methods' (296 pass, 0 fail, plus 1 broken test; re-run, the project notes section 3 row 'escalc methods'). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-fsn" data-native="rtext_fsn">
@@ -1535,7 +1535,7 @@
 <tr><th>Argument renames</th><td><code>object (x)</code> becomes <code>x0</code>; <code>struct</code> becomes <code>struct_</code>; <code>na.rm</code> becomes <code>na_rm</code>; <code>var.names</code> becomes <code>var_names</code></td></tr>
 <tr><th>How results differ</th><td>R returns an escalc data frame with one row per cluster; Julia returns an EscalcFrame (wrapped back into Escalc, keeping the measure, when the input was an Escalc).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>aggregate is defined by the package itself (in its escalc-method code) for its own frame types.</li><li>struct is spelled struct_ because struct is a reserved word in Julia.</li><li>Cluster, time, obs and V are keywords; names can be Symbols or strings, or plain vectors.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">(group result for escalc-class methods: 296 pass, 0 fail, plus 1 broken test; the re-run) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-bldiag" data-native="bldiag">
@@ -2614,7 +2614,7 @@
 <tr><th>Argument renames</th><td><code>...</code> becomes <code>args...</code>; <code>deparse.level</code> becomes <code>(no counterpart found)</code></td></tr>
 <tr><th>How results differ</th><td>Returns an escalc table that keeps the attributes of the first argument.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Columns are matched by name; an error is raised if the number or names of columns differ.</li><li>Sample-size and study-label attributes are kept only when every argument has them.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Escalc-class methods group result, 296 pass, 0 fail, plus 1 broken test (group result for the whole escalc methods suite, not per function) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-tail-list-rma" data-native="tail (also tail_list_rma)">
