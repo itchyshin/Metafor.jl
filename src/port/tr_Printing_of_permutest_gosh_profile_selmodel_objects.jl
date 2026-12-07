@@ -145,6 +145,8 @@ object does not carry them (R: `rownames(x\$beta)`).
 """
 function rtext_permutest(x; digits=nothing, signif_stars::Bool=true, signif_legend=nothing, num::Bool=false, legend=nothing,
                          beta_names=nothing, alpha_names=nothing)
+    (x isa PermutestRmaUni || x isa AbstractDict || x isa NamedTuple) ||
+        throw(ArgumentError("Argument 'x' must be an object of class \"permutest.rma.uni\"."))
     sl = signif_legend === nothing ? signif_stars : Bool(signif_legend)
     d = _trdigits(_trget(x, :digits), digits)
     isls = _trget(x, :alpha) !== nothing
@@ -225,6 +227,8 @@ Translation of R's `print.gosh.rma()`; `g` has `res` (NamedTuple or ordered coll
 optionally `digits`.
 """
 function rtext_gosh(g; digits=nothing)
+    (hasproperty(g, :res) && hasproperty(g, :fit) && hasproperty(g, :method)) ||
+        throw(ArgumentError("Argument 'x' must be an object of class \"gosh.rma\"."))
     d = _trdigits(_trget(g, :digits), digits)
     res = g.res
     cn = String[string(k) for k in keys(res)]
@@ -282,6 +286,7 @@ Translation of R's `print.profile.rma()`: `data.frame(x[1], x[2])` (the profiled
 list of such data frames (`[[1]]`, `[[2]]`, ...) for several.
 """
 function rtext_profile(p)
+    (p isa AbstractDict || p isa ProfileRma) || throw(ArgumentError("Argument 'x' must be an object of class \"profile.rma\"."))
     io = IOBuffer()
     comps = p["comps"]
     if comps == 1
@@ -315,6 +320,10 @@ LRT for tau^2, the test of the selection model parameters and the table of the d
 """
 function rtext_selmodel(x; digits=nothing, showfit::Bool=false, signif_stars::Bool=true, signif_legend=nothing,
                         num::Bool=false, legend=nothing)
+    # R: print.rma.uni() prints an ordinary rma.uni (or location-scale) fit too; legend applies to selection models only
+    (x isa RmaUni || x isa RmaLs) &&
+        return rtext(x; digits=digits, showfit=showfit, signif_stars=signif_stars, signif_legend=signif_legend, num=num)
+    (x isa RmaUniSelmodel || x isa NamedTuple || x isa AbstractDict) || throw(ArgumentError("Argument 'x' must be an object of class \"rma.uni\"."))
     sl = signif_legend === nothing ? signif_stars : Bool(signif_legend)
     d = _trdigits(_trget(x, :digits), digits)
     leg = _trlegend(legend, false)

@@ -46,6 +46,21 @@ end
 Base.length(f::HFactor) = length(f.codes)
 Base.copy(f::HFactor) = HFactor(f.levels, copy(f.codes))
 Base.getindex(f::HFactor, i::Int) = ismissing(f.codes[i]) ? missing : f.levels[f.codes[i]]
+"""
+Positions selected by an R vector subscript `I` on a vector of length `n` (R: `[.factor`): a logical mask, positive integers
+(0 selects nothing) or negative integers (those positions are dropped; mixing positive and negative is an error).
+"""
+function _factor_pos(I, n::Integer)
+    I isa AbstractVector{Bool} && return findall(I)
+    p = collect(Int, I)
+    if any(<(0), p)
+        any(>(0), p) && throw(ArgumentError("only 0's may be mixed with negative subscripts"))
+        return [j for j in 1:n if !(-j in p)]
+    end
+    return filter(!=(0), p)
+end
+# a vector subscript keeps the levels, as `[.factor` does
+Base.getindex(f::HFactor, I::AbstractVector) = HFactor(f.levels, f.codes[_factor_pos(I, length(f.codes))])
 HFactor(x::AbstractVector{<:Union{Missing,AbstractString}}) = begin
     lv = sort(unique(String[v for v in x if !ismissing(v)]); lt=(a, b) -> Reshape._collate_lt(a, b))   # R's locale order
     HFactor(lv, Union{Missing,Int}[ismissing(v) ? missing : findfirst(==(v), lv) for v in x])
@@ -284,6 +299,11 @@ function fmtp(p; digits=4, pname="", equal=false, sep=false, add0=false, quote_=
     end
     return FmtChar(out, names; noquote=!quote_)
 end
+function fmtp(p::HMatrix; digits=4, kwargs...)
+    # R: a matrix keeps its dimensions and dimnames
+    r = fmtp(vec(p.data); digits=digits, kwargs...)
+    return FmtChar(reshape(r.values, size(p.data)), nothing, p.rownames, p.colnames, r.noquote)
+end
 _names_of(x) = x isa NamedVec ? x.names : nothing
 
 # ------------------------------------------------------------------------------------------------
@@ -368,6 +388,9 @@ function fmtx(x; digits=4, flag="", quote_=false, names=nothing, kwargs...)
         end
         return FmtChar(out, nothing, x.rownames, x.colnames, !quote_)
     end
+    # R: formatC() of character values returns them as they are
+    (x isa AbstractString || (x isa AbstractVector && !isempty(x) && all(v -> v isa AbstractString, x))) &&
+        (vals = String[String(v) for v in (x isa AbstractString ? [x] : x)]; return FmtChar(vals, names === nothing ? copy(vals) : names; noquote=!quote_))   # (R names the result by the values)
     kw = Dict{Symbol,Any}(kwargs)
     width = haskey(kw, :addwidth) ? digits .+ kw[:addwidth] : nothing
     drop0ifint = get(kw, :drop0ifint, false)

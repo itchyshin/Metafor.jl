@@ -22,8 +22,8 @@ for f in ("plot_trace.jl", "plot_render.jl", "radial.jl", "labbe.jl", "baujat.jl
     Base.include(MP, joinpath(@__DIR__, "..", "..", "src", "port", f))
 end
 
-const ORACLE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w3/oracle-w3-a.json"
-const OUTDIR = get(ENV, "PLOTS_OUT", "/private/tmp/claude-503/-Users-z3437171--claude-spares-spare-wRsNKE/890d0f3e-7962-4f8a-92c7-e3a9b7d4511d/scratchpad/w3-out")
+const ORACLE = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w3/oracle-w3-a.json")
+const OUTDIR = get(ENV, "PLOTS_OUT", mktempdir())
 mkpath(OUTDIR)
 const ONLY = Regex(get(ENV, "PLOTS_ONLY", "."))
 oracle = JSON.parsefile(ORACLE)

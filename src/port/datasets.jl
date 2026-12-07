@@ -348,10 +348,19 @@ function load_dataset(name::AbstractString; element=nothing)
 end
 
 # Newick parser: returns (parent, edge length, label) per node; node 1 is the root
+# As ape::read.tree(): spaces and tabs outside quoted labels are dropped (a new line is not, so it stays in a label), a
+# quoted label keeps its quotes, and text right before an opening parenthesis is ignored.
 function _data_newick(nwk::AbstractString)
-    s = strip(nwk); endswith(s, ";") && (s = s[1:end-1])
+    iseven(count(==('\''), nwk)) || throw(ArgumentError("wrong number of single quotes around labels"))
+    inq = false
+    s = strip(String([c for c in nwk if (c == '\'' && (inq = !inq); inq || !(c == ' ' || c == '\t'))]))
+    endswith(s, ";") && (s = s[1:end-1])
     parent = Int[0]; len = Float64[0.0]; lab = String[""]; stack = Int[1]; cur = 1; i = firstindex(s); n = lastindex(s)
-    readtok(stop) = (j = i; while i <= n && !(s[i] in stop); i = nextind(s, i); end; s[j:prevind(s, i)])
+    function readtok(stop)                             # up to the next structural character outside quotes
+        j = i; q = false
+        while i <= n && (q || !(s[i] in stop)); s[i] == '\'' && (q = !q); i = nextind(s, i); end
+        s[j:prevind(s, i)]
+    end
     newnode(p) = (push!(parent, p); push!(len, 0.0); push!(lab, ""); length(parent))
     expect_new = true                                # after '(' or ',' a new child of the top of the stack starts
     while i <= n
@@ -365,11 +374,12 @@ function _data_newick(nwk::AbstractString)
         elseif c == ':'
             i = nextind(s, i); len[cur] = parse(Float64, readtok(",():;"))
         else
+            t = readtok(",():;")
+            (i <= n && s[i] == '(') && continue
             if expect_new
                 cur = newnode(stack[end]); expect_new = false
             end
-            t = readtok(",():;")
-            lab[cur] = (startswith(t, "'") && endswith(t, "'")) ? t[2:end-1] : t
+            lab[cur] = t
         end
     end
     # the outer '(' created node 2 (the tree's root) as a child of a placeholder node 1; like ape::vcv, ignore a root edge
@@ -387,7 +397,7 @@ order they appear in the Newick string (ape's order). Requires branch lengths. U
 `load_dataset("dat.moura2021"; element = "tree")`, then reorder rows to match the data (e.g. by species).
 """
 function vcv_phylo(newick::AbstractString; corr::Bool=false)
-    occursin(':', newick) || throw(ArgumentError("The tree has no branch lengths (as ape::vcv); give it some first, e.g. ape::compute.brlen in R."))
+    occursin(':', newick) || throw(ArgumentError("the tree has no branch lengths"))   # ape's text
     parent, len, lab = _data_newick(newick)
     nn = length(parent)
     haschild = falses(nn); for k in 2:nn; haschild[parent[k]] = true; end

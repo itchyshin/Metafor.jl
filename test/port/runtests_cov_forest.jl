@@ -55,13 +55,11 @@ mvfit = with_logger(NullLogger()) do
     rma_mv(YI, VI; random=["~ 1 | trial"], data=(trial=TRIAL,), method="REML", slab=SLAB, sigma2=[MV_SIGMA2], measure="RR")
 end
 const R8 = 1e-8; const R10 = 1e-10
-# Differences from R found by this oracle (reported, not fixed: src is not touched here); recorded as @test_broken so the
-# suite stays green and turns red ("unexpected pass") when one is fixed.
-const KNOWN_BROKEN = Set(["rma.refline.NA",     # R draws no reference line for refline = NA; the port still draws one
-                          "rma.slab.NA",        # an NA study label prints as "NA" in R, the port keeps `missing`
-                          "def.NA.yi",          # forest.default: R drops the NA effect (na.omit) before drawing; the port draws a row for it
-                          "rma2.pred.dist.tail", "rma2.pred.dist.tail.lo",   # predtail = "upper"/"lower": the port draws empty polygons
-                          "rma2.clim"])         # R accepts clim (alias of olim); forest_trace() has no such keyword
+# Differences from R found by this oracle are recorded as @test_broken so the suite stays green and turns red ("unexpected
+# pass") when one is fixed. The six of 4 December 2026 (rma.refline.NA, rma.slab.NA, def.NA.yi, rma2.pred.dist.tail,
+# rma2.pred.dist.tail.lo, rma2.clim) were fixed under PARITY-PLAN.md WP4 (see runtests_w5_wp4_plots.jl): five in src; def.NA.yi
+# was an input error of this file (two NAs, at 2 and 9, where R's call had one, at 3), the port already dropped the row.
+const KNOWN_BROKEN = Set{String}()
 sub50 = YEAR .> 1950
 ord_year = sortperm(YEAR; alg=MergeSort)        # R: order(dat$year); in the oracle harness substitute(order) is the value, not the call, so R sorts by these keys
 
@@ -70,6 +68,7 @@ G(x; kw...) = MP.funnel_trace(x; kw...)
 FD(yi; kw...) = MP.forest_default_trace(yi; measure="RR", kw...)
 GD(yi; kw...) = MP.funnel_default_trace(yi; kw...)
 YINA = copy(YI); YINA[[2, 9]] .= NaN
+YI3NA = copy(YI); YI3NA[3] = NaN
 resNA = rma_uni(YINA, VI; method="DL", slab=SLAB, measure="RR")
 cu = MP.cumul_plot_data(resD); cuR = MP.cumul_plot_data(resR; order=sortperm(YEAR; alg=MergeSort))
 FC(x; kw...) = MP.forest_cumul_trace(x; kw...)
@@ -114,7 +113,7 @@ CASES = Pair{String,Tuple{Function,Float64}}[
     "def.shade.T" => (() -> FD(YI; vi=VI, slab=SLAB, shade=true, colshade="lightblue", lty=["solid", "dashed", "dotted"]), R10),
     "def.cex" => (() -> FD(YI; vi=VI, slab=SLAB, cex=0.7, cex_lab=0.9, cex_axis=0.8, fonts=["serif", "mono"], xlab="Effect", width=[7, 5, 5]), R10),
     "def.refline" => (() -> FD(YI; vi=VI, slab=SLAB, refline=-0.7, efac=[1, 2, 3], plim=(0.3, 2), steps=3), R10),
-    "def.NA.yi" => (() -> FD(YINA; vi=VI, slab=SLAB), R10),
+    "def.NA.yi" => (() -> FD(YI3NA; vi=VI, slab=SLAB), R10),       # R: forest.default(replace(dat$yi, 3, NA), dat$vi, slab=dat$slab)
     "def.noslab" => (() -> FD(YI; vi=VI), R10),
     "def.sei.ci" => (() -> FD(YI; sei=sqrt.(VI), slab=SLAB, level=99, digits=3.0, olim=[-3, 1]), R10),
     "def.subset.order" => (() -> FD(YI; vi=VI, slab=SLAB, subset=ABLAT .> 20, order="yi"), R10),

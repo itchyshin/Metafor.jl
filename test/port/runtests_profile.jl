@@ -14,8 +14,8 @@ using .Metafor
 isdefined(Metafor, :ProfileLikelihood) || include(joinpath(@__DIR__, "..", "..", "src", "port", "profile.jl"))
 const WP = isdefined(Metafor, :ProfileLikelihood) ? Metafor.ProfileLikelihood : ProfileLikelihood
 
-const ORACLE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w4/oracle-w4-profile.json"
-const JLOUT = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w4/jl-w4-profile.json"
+const ORACLE = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w4/oracle-w4-profile.json")
+const JLOUT = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w4/jl-w4-profile.json")
 O = JSON.parsefile(ORACLE)
 const CASES = O["cases"]; const INP = O["inputs"]; const MODELS = O["models"]
 const RTOL = 1e-10; const ATOL = 1e-12

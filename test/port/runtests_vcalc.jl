@@ -8,8 +8,8 @@ using JSON
 include(joinpath(@__DIR__, "..", "..", "src", "Metafor.jl"))
 using .Metafor
 
-const ORACLE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w5/oracle-w5-vcalc.json"
-const OUT = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w5/out-jl-vcalc.json"
+const ORACLE = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w5/oracle-w5-vcalc.json")
+const OUT = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w5/out-jl-vcalc.json")
 O = JSON.parsefile(ORACLE)
 
 col(v) = (all(x -> x isa Real, v) ? (all(x -> x isa Integer, v) ? Int.(v) : Float64.(v)) : String.(v))

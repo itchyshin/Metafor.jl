@@ -52,6 +52,29 @@ Base.show(io::IO, c::RmaCall) = print(io, nameof(c.fn), "(", join(["$(p.first) =
 # names of the positional arguments of the model functions (R: match.call() names them)
 _tr_posnames(fn) = fn === rma_uni ? (:yi, :vi) : fn === rma_mv ? (:yi, :V) : fn === selmodel ? (:x,) : ()
 
+# order of the formal arguments of R's functions: match.call() stores the call's arguments in this order
+const _TR_FORMALS = Dict{Any,Vector{Symbol}}()
+function _tr_formals(fn)
+    isempty(_TR_FORMALS) && merge!(_TR_FORMALS, Dict{Any,Vector{Symbol}}(
+        rma_uni => Symbol.(split("yi vi sei weights ai bi ci di n1i n2i x1i x2i t1i t2i m1i m2i sd1i sd2i xi mi ri ti fi pi sdi r2i mini maxi ni mods scale measure data slab subset add to drop00 intercept method weighted test level btt att tau2 verbose digits control")),
+        rma_mv => Symbol.(split("yi V W mods data slab subset random struct intercept method test dfs level btt R Rscale sigma2 tau2 rho gamma2 phi cvvc sparse verbose digits control")),
+        rma_mh => Symbol.(split("ai bi ci di n1i n2i x1i x2i t1i t2i measure data slab subset add to drop00 correct level verbose digits")),
+        rma_peto => Symbol.(split("ai bi ci di n1i n2i data slab subset add to drop00 level verbose digits")),
+        rma_glmm => Symbol.(split("ai bi ci di n1i n2i x1i x2i t1i t2i xi mi ti ni mods measure data slab subset add to drop00 intercept model method coding cor test level btt nAGQ verbose digits control")),
+        selmodel => Symbol.(split("x type alternative prec subset delta steps decreasing verbose digits control"))))
+    return get(_TR_FORMALS, fn, Symbol[])
+end
+
+# put the keyword arguments of a call in the order of R's formals (R: match.call()); unknown names keep their place at the end
+function _tr_order_args!(c::RmaCall)
+    f = _tr_formals(c.fn)
+    isempty(f) && return c
+    rank(p) = (i = findfirst(==(Symbol(rstrip(string(p.first), '_'))), f); i === nothing ? length(f) + 1 : i)
+    kw = c.args[c.npos+1:end]
+    c.args = vcat(c.args[1:c.npos], kw[sortperm(rank.(kw); alg=MergeSort)])
+    return c
+end
+
 const _TR_CALLS = IdDict{Any,RmaCall}()
 
 """
@@ -66,6 +89,7 @@ function fit_call(fn, args...; kwargs...)
     for (k, v) in kwargs
         push!(c.args, k => v)
     end
+    _tr_order_args!(c)
     res = c()
     _TR_CALLS[res] = c
     return res
@@ -98,7 +122,7 @@ function _record_fit_call!(res, fn, pos::Tuple, kw)
     for (k, v) in pairs(kw)
         push!(c.args, k => v)
     end
-    _FIT_CALLS[key] = c
+    _FIT_CALLS[key] = _tr_order_args!(c)
     return res
 end
 
@@ -198,11 +222,11 @@ function model_matrix_rma(x; asdf::Bool=false, na_action="na.omit")
     not_na = _tr_field(x, :not_na, trues(size(x isa RmaMh ? ones(x.k, 1) : x.X, 1)))
     if na_action == "na.fail"
         any(.!not_na) && throw(ArgumentError("Missing values in results."))
-        throw(UndefVarError(:out))                    # R: "object 'out' not found"
+        error("object 'out' not found")                # R's own text for this internal stop
     end
     f = na_action != "na.omit"
     out = Matrix{Float64}(_tr_X(x, f))
-    names = x isa RmaMh ? nothing : _tr_field(x, :coefnames, nothing)
+    names = _ismhp(x) ? nothing : _tr_field(x, :coefnames, nothing)    # R: X of rma.mh / rma.peto has no column names ("V1")
     asdf && (out = _tr_asdf(out, names))
     if "rma.ls" in cls
         Z = Matrix{Float64}(f ? x.Z_f : x.Z)
@@ -219,7 +243,7 @@ end
 
 # ---------------------------------------------------------------- update.formula (C_updateform + terms(simplify=TRUE))
 
-const _TR_TOKEN = r"\G\s*(?:(?<num>\d+\.?\d*(?:[eE][+-]?\d+)?|\.\d+)|(?<name>[A-Za-z.][A-Za-z0-9._]*|`[^`]*`)|(?<op>%[^%]*%|==|!=|<=|>=|&&|\|\||[-+*/^:~(),=<>!&|\[\]$@]))"
+const _TR_TOKEN = r"\G\s*(?:(?<num>\d+\.?\d*(?:[eE][+-]?\d+)?|\.\d+)|(?<str>\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*')|(?<name>[\p{L}.][\p{L}\p{N}._]*|`[^`]*`)|(?<op>%[^%]*%|==|!=|<=|>=|&&|\|\||[-+*/^:~(),=<>!&|\[\]$@]))"
 
 function _tr_tokens(s::AbstractString)
     s = strip(s)
@@ -228,11 +252,36 @@ function _tr_tokens(s::AbstractString)
     while pos <= ncodeunits(s)
         m = match(_TR_TOKEN, s, pos)
         (m === nothing || m.match == "") && throw(ArgumentError("Cannot parse formula \"$s\"."))
-        kind = m[:num] !== nothing ? :num : m[:name] !== nothing ? :name : :op
-        push!(out, (kind, String(m[kind])))
+        kind = m[:num] !== nothing ? :num : m[:str] !== nothing ? :str : m[:name] !== nothing ? :name : :op
+        txt = String(m[kind])
+        if kind === :str && txt[1] == '\''                 # R deparses a string with double quotes
+            txt = "\"" * replace(txt[2:end-1], "\\'" => "'", "\"" => "\\\"") * "\""
+        end
+        push!(out, (kind, txt))
         pos += ncodeunits(m.match)
     end
     return out
+end
+
+# R's deparse() of a numeric constant: 15 significant digits, fixed notation unless scientific is shorter ("1e3" -> "1000", "1e5" -> "1e+05")
+function _tr_deparse_number(t::AbstractString)
+    v = parse(Float64, t)
+    isfinite(v) || return t
+    v == 0 && return "0"
+    for d in 1:15
+        s = Base.Ryu.writeexp(v, d - 1)
+        parse(Float64, s) == round(v; sigdigits=15) && return _tr_rfmt(v, d)
+    end
+    return _tr_rfmt(v, 15)
+end
+function _tr_rfmt(v::Float64, d::Int)
+    e = floor(Int, log10(abs(v)))
+    mant = Base.Ryu.writeexp(v, d - 1)
+    mant = replace(mant, r"e[+-]?\d+$" => "")
+    sci = mant * "e" * (e < 0 ? "-" : "+") * lpad(string(abs(e)), 2, '0')
+    nd = max(0, d - 1 - e)
+    fixed = nd == 0 ? string(Int128(round(v))) : rstrip(rstrip(Base.Ryu.writefixed(v, nd), '0'), '.')
+    return length(fixed) <= length(sci) ? fixed : sci
 end
 
 const _TR_SPACED = ("+", "-", "*", "=", "==", "!=", "<", ">", "<=", ">=", "&", "&&", "|", "||", "~")
@@ -242,8 +291,12 @@ function _tr_deparse_tokens(toks)
     prev = nothing
     for (kind, t) in toks
         unary = t in ("+", "-") && kind === :op && (prev === nothing || (prev[1] === :op && !(prev[2] in (")", "]"))))
-        if kind === :op && ((t in _TR_SPACED && !unary) || startswith(t, "%"))
+        if kind === :op && t == "%%"                       # R deparses `x %% 2` as `x%%2`
+            print(io, t)
+        elseif kind === :op && ((t in _TR_SPACED && !unary) || startswith(t, "%"))
             print(io, " ", t, " ")
+        elseif kind === :num
+            print(io, _tr_deparse_number(t))
         elseif kind === :op && t == ","
             print(io, ", ")
         else
@@ -252,6 +305,19 @@ function _tr_deparse_tokens(toks)
         prev = (kind, t)
     end
     return String(strip(String(take!(io))))
+end
+
+# R's parse() stops on unbalanced brackets and on an expression that ends in an operator
+function _tr_chkparse(toks)
+    depth = 0
+    for (_, t) in toks
+        t in ("(", "[") && (depth += 1)
+        t in (")", "]") && (depth -= 1)
+        depth < 0 && throw(ArgumentError("unexpected ')'"))
+    end
+    depth == 0 || throw(ArgumentError("unexpected end of input"))
+    isempty(toks) || (toks[end][1] === :op && !(toks[end][2] in (")", "]"))) && throw(ArgumentError("unexpected end of input"))
+    return nothing
 end
 
 function _tr_split_tilde(s)
@@ -382,8 +448,38 @@ function _trp_power!(p)
     return base
 end
 
+# does the parenthesis at p.i hold an operator that is not a formula operator (`|`, `&`, comparisons) at its top level?
+function _trp_opaque_paren(p)
+    depth = 0
+    for j in p.i:length(p.toks)
+        t = p.toks[j][2]
+        if t in ("(", "[")
+            depth += 1
+        elseif t in (")", "]")
+            depth -= 1
+            depth == 0 && return false
+        elseif depth == 1 && p.toks[j][1] === :op && t in ("|", "||", "&", "&&", "==", "!=", "<", ">", "<=", ">=", "%%")
+            return true
+        end
+    end
+    return false
+end
+
 function _trp_primary!(p)
     k, t = _trp_peek(p)
+    if t == "(" && _trp_opaque_paren(p)                   # `(a | g)`: R keeps it as one variable
+        start = p.i
+        depth = 0
+        while true
+            _, u = _trp_take!(p)
+            u == "(" && (depth += 1)
+            u == ")" && (depth -= 1)
+            depth == 0 && break
+        end
+        label = _tr_deparse_tokens(p.toks[start:p.i-1])
+        label in p.vars || push!(p.vars, label)
+        return [Set([label])]
+    end
     if t == "("
         _trp_take!(p)
         save = p.intercept
@@ -392,7 +488,7 @@ function _trp_primary!(p)
         _trp_take!(p)[2] == ")" || throw(ArgumentError("Unbalanced parentheses in formula."))
         return terms
     end
-    if k in (:name, :num)
+    if k in (:name, :num, :str)
         start = p.i
         _trp_take!(p)
         if _trp_peek(p)[2] in ("(", "[")                    # a call such as I(x^2) or poly(x, 2)
@@ -449,13 +545,23 @@ R's `deparse()` of a formula given as text (spacing only, no simplification): `"
 """
 function deparse_formula(f::AbstractString)
     lhs, rhs = _tr_split_tilde(f)
+    _tr_chkparse(rhs)
+    lhs === nothing || _tr_chkparse(lhs)
     lhs === nothing ? "~" * _tr_deparse_tokens(rhs) : "$(_tr_deparse_tokens(lhs)) ~ $(_tr_deparse_tokens(rhs))"
 end
 
 # ---------------------------------------------------------------- update.rma
 
+# calls of rma.mh / rma.peto fits (their beta is a number, so they are keyed by vb), read only by update() through _tr_getcall
+const _MHPETO_CALLS = _IdWeakStore{RmaCall}()
+function _record_mhpeto_call!(res, fn, kw)
+    _MHPETO_CALLS[res.vb] = _tr_order_args!(RmaCall(fn, 0, Pair{Symbol,Any}[k => v for (k, v) in pairs(kw) if v !== nothing]))
+    return res
+end
+
 function _tr_getcall(x)
     c = rcall(x)
+    c === nothing && x isa Union{RmaMh,RmaPeto} && (c = get(_MHPETO_CALLS, x.vb, nothing))
     c !== nothing && return _rcall_copy(c)
     return nothing
 end
@@ -514,6 +620,7 @@ const _TR_BIG = 134217728.0
 R: `rnorm(n)` with `normal.kind = "Inversion"` on the Mersenne-Twister stream of `RRngCore`.
 """
 function rnorm_r(n::Integer)
+    n < 0 && throw(ArgumentError("invalid arguments"))       # R: rnorm(-1)
     out = Vector{Float64}(undef, n)
     for i in 1:n
         u = RRngCore.unif_rand()

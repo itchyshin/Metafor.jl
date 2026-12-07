@@ -38,10 +38,10 @@ bau(x; kw...) = MP.baujat(x; tables=tabs, draw=false, kw...)
 qq(x; kw...) = MP.qqnorm(x; envelope=false, draw=false, kw...)
 ll(m; kw...) = MP.llplot(m; draw=false, kw...)
 KNOWN_BROKEN = Set{String}(["rad.level",        # the port raises InexactError for a non-integer level (12.5)
-                            "lab.pi.legend",    # legend has 5 entries, R draws 4
+                            "lab.pi.legend",    # R FAULT, not copied: with lty of length 3 R's legend gets a fifth, NA entry; the port draws the 4 real ones (runtests_w5_wp4_plots.jl)
                             "qq.label.out",     # two qqnorm calls missing
                             "qq.lty",           # xlim/ylim keys missing in the trace
-                            "cum.tau",          # colour rounding differs
+                            # ("cum.tau", colour rounding, matches R now: it was an "unexpected pass" before the WP4 edits of 4 December 2026)
                             "cum.transf"])      # axis labels "0" where R has "0.00"
 CASES = Pair{String,Tuple{Function,Float64}}[
     "rad.zlim" => (() -> rad(resD; xlim=[0, 30], zlim=[-4, 4], xlab="Precision", zlab="Std effect"), R10),

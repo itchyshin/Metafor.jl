@@ -376,3 +376,5 @@ function rtext_mv(x::RmaMv; digits=nothing, showfit::Bool=false, signif_stars::B
               Rfix=Rfix, formulas=formulas)
     String(take!(io))
 end
+
+rtext_mv(x; kw...) = throw(ArgumentError("Argument 'x' must be an object of class \"rma.mv\"."))

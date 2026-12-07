@@ -64,8 +64,21 @@ function _plot_rec!(r::Recorder, fn::String, pos::Tuple, kw)
 end
 
 for fn in ("points", "lines", "segments", "text", "polygon", "axis", "abline", "arrows", "rect", "mtext",
-           "title", "legend", "box", "grid", "layout", "rug")
+           "title", "box", "grid", "layout", "rug")
     @eval $(Symbol(fn, "!"))(r::Recorder, pos...; kw...) = _plot_rec!(r, $fn, pos, kw)
+end
+
+const _PLOT_LEGEND_POS = ("bottomright", "bottom", "bottomleft", "left", "topleft", "top", "topright", "right", "center")
+
+# R: graphics::legend() stops for a character `x` that is not one of its position keywords:
+#    auto <- if (is.character(x)) match.arg(x, c("bottomright", ..., "center")) else NA
+# match.arg() takes an exact match, or else a unique partial match ("topr" is "topright"); the call is recorded with `x` as given.
+function legend!(r::Recorder, pos...; kw...)
+    x = haskey(kw, :x) ? kw[:x] : (isempty(pos) ? nothing : pos[1])
+    if x isa AbstractString && !(x in _PLOT_LEGEND_POS) && (isempty(x) || count(c -> startswith(c, x), _PLOT_LEGEND_POS) != 1)
+        throw(ArgumentError("'arg' should be one of " * join(("“" * c * "”" for c in _PLOT_LEGEND_POS), ", ")))
+    end
+    _plot_rec!(r, "legend", pos, kw)
 end
 
 """

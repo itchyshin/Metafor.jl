@@ -246,6 +246,7 @@ function rma_mh(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n
                 x1i=nothing, x2i=nothing, t1i=nothing, t2i=nothing,
                 measure::AbstractString="OR", data=nothing, slab=nothing, subset=nothing,
                 add=1 / 2, to="only0", drop00=true, correct::Bool=true, level=95, verbose=false, digits=nothing, kwargs...)
+    callkw = (; ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, measure, data, slab, subset, add, to, drop00, correct, level, verbose, digits, kwargs...)   # R: x$call
     measure = String(measure)
     measure in ("OR", "RR", "RD", "IRR", "IRD") ||
         throw(ArgumentError("Mantel-Haenszel method can only be used with measures OR, RR, RD, IRR, and IRD."))
@@ -442,7 +443,7 @@ function rma_mh(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n
                  addv, tov, dropv, correct, outdat_f,
                  measure in ("IRR", "IRD") ? (x1i=x1_, x2i=x2_, t1i=t1_, t2i=t2_) : (ai=ai_, bi=bi_, ci=ci_, di=di_))
     _set_fit_digits!(res, digits)                      # R: x$digits
-    return res
+    return _record_mhpeto_call!(res, rma_mh, callkw)
 end
 
 """
@@ -454,6 +455,7 @@ Peto's one-step method for the odds ratio of 2x2 tables. Translation of R's `rma
 function rma_peto(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing,
                   data=nothing, slab=nothing, subset=nothing,
                   add=1 / 2, to="only0", drop00=true, level=95, verbose=false, digits=nothing, kwargs...)
+    callkw = (; ai, bi, ci, di, n1i, n2i, data, slab, subset, add, to, drop00, level, verbose, digits, kwargs...)   # R: x$call
     pr = _mh_prepare(add, to, drop00)
     addv = [pr.add1, pr.add2]; tov = [pr.to1, pr.to2]; dropv = [pr.d1, pr.d2]
     ai_ = _getx(ai, data); bi_ = _getx(bi, data); ci_ = _getx(ci, data); di_ = _getx(di, data)
@@ -526,7 +528,7 @@ function rma_peto(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing,
                    k, k_f, k_yi, k_pos, 1, 1, "PETO", "FE", alpha, yi, vi, _fixed_fitstats(yi, vi, RSS, k_yi),
                    k_all, yi_f, vi_f, ni, ni_f, Bool.(not_na), Bool.(not_na_yivi), ids, slabv, slab_null, addv, tov, dropv, outdat_f, (ai=ai, bi=bi, ci=ci, di=di))
     _set_fit_digits!(res, digits)                      # R: x$digits
-    return res
+    return _record_mhpeto_call!(res, rma_peto, callkw)
 end
 
 include("print_rma.jl")   # R-faithful printing (rtext)

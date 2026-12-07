@@ -10,7 +10,7 @@ using JSON
 
 export RMA_DIR, load, build_args, pget, tolof, cmp_num, cmp_tree, tovec, RTOL, ATOL, PFIELDS, isnumcol, report
 
-const RMA_DIR = get(ENV, "RMA_ORACLE_DIR", "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w2")
+const RMA_DIR = get(ENV, "RMA_ORACLE_DIR", (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w2"))
 const SPECIAL = Dict("Inf" => Inf, "-Inf" => -Inf, "NA" => NaN, "NaN" => NaN)
 const RTOL = 1e-8
 const ATOL = 1e-10

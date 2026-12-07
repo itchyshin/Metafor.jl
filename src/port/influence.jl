@@ -70,13 +70,23 @@ function Base.show(io::IO, m::MIME"text/plain", p::PropDict)
         Metafor._L1O_EXTRA[est] = (transf = get(p, "transf", false) === true, digits = get(p, "digits", nothing))
         return show(io, m, obj)
     end
-    if haskey(p, "resid") && haskey(p, "se") && haskey(p, "z") && haskey(p, "slab")
+    if haskey(p, "obs") && haskey(p, "cluster") && length(p) == 2 && p["obs"] isa PropDict && p["cluster"] isa PropDict
+        # R: print() of the list(obs=, cluster=) that rstandard() / rstudent() of an rma.mv fit return with 'cluster'
+        dg = Metafor._show_digits(io, nothing)
+        return print(io, "\$obs\n", Metafor.rtext_listrma_pd(p["obs"]; digits=dg, rmspace=true), "\n\$cluster\n",
+                     Metafor.rtext_listrma_pd(p["cluster"]; digits=dg, rmspace=true), "\n")
+    end
+    if haskey(p, "resid") && haskey(p, "se") && haskey(p, "z") && haskey(p, "slab") && !haskey(p, "cluster")
         # R: print.list.rma() of rstandard() / rstudent(): a table with the columns resid, se, z
         dg = get(p, "digits", nothing)
         dnt = dg isa AbstractVector && length(dg) == 9 ?
               NamedTuple{(:est, :se, :test, :pval, :ci, :var, :sevar, :fit, :het)}(Tuple(Int(round(z)) for z in dg)) : nothing
         nt = (resid=Float64.(p["resid"]), se=Float64.(p["se"]), z=Float64.(p["z"]), slab=String.(p["slab"]), digits=dnt)
         return show(io, m, Metafor.RmaList(nt, "list.rma"))
+    end
+    if findfirst(==("slab"), getfield(p, :ord)) !== nothing && first(getfield(p, :ord)) != "slab"
+        # R: print.list.rma() of any other list.rma result with a known element order (dfbetas(), residuals with 'cluster')
+        return print(io, Metafor.rtext_listrma_pd(p; digits=Metafor._show_digits(io, nothing)))
     end
     return show(io, m, getfield(p, :d))
 end
@@ -88,7 +98,11 @@ function _na(a)
     return s
 end
 
-_digits(d) = d === nothing ? fill(4.0, 9) : (d isa Number ? fill(float(d), 9) : float.(collect(d)))
+function _digits(d)      # R: .get.digits(): nine values (est, se, test, pval, ci, var, sevar, fit, het); pval at least 2
+    v = d === nothing ? fill(4.0, 9) : (d isa Number ? fill(float(d), 9) : float.(collect(d)))
+    (length(v) == 9 && v[4] <= 1) && (v[4] = 2.0)
+    return v
+end
 _quiet(f) = with_logger(f, NullLogger())
 
 function _psort(lb, ub)
@@ -219,6 +233,39 @@ function _clusters(cluster, k_all, ids, not_na)
 end
 _clusters(cluster, f::RmaMv) = _clusters(cluster, Metafor._mv_kfull(f), f.ids, f.not_na)
 
+# ---------------------------------------------------------------- R's progbar / parallel / ncpus / cl arguments
+# The port fits the leave-one-out models one after another and draws no progress bar, so these arguments do not
+# change a result; they are accepted and checked as R does.
+struct _NoArg end      # marks an argument that the caller did not give
+const _NOARG = _NoArg()
+
+# R: cumul / leave1out / rstudent / influence / cooks.distance / dfbetas of rma.uni, rma.mh and rma.peto fits have
+# 'progbar' but not 'parallel', 'ncpus', 'cl'; these fall into '...' and .chkdots() warns (R lists them in call order)
+function _chk_par_dots(parallel, ncpus, cl)
+    ex = String[]
+    parallel isa _NoArg || push!(ex, "parallel"); ncpus isa _NoArg || push!(ex, "ncpus"); cl isa _NoArg || push!(ex, "cl")
+    isempty(ex) || @warn "Extra argument" * (length(ex) > 1 ? "s " : " ") * "(" * join(["'$e'" for e in ex], ", ") * ") disregarded."
+    return nothing
+end
+
+# R: the argument checks at the top of rstudent.rma.mv / cooks.distance.rma.mv / dfbetas.rma.mv (there is no
+# SOCKcluster in the port, so 'cl' is never a cluster). Returns the resolved 'parallel'; the caller runs serially.
+function _chk_par_mv(parallel, ncpus, cl)
+    choices = ("no", "snow", "multicore")
+    parallel isa AbstractVector && length(parallel) != 1 && throw(ArgumentError("'arg' must be of length 1"))
+    parallel isa AbstractVector && (parallel = first(parallel))
+    parallel isa AbstractString || throw(ArgumentError("'arg' must be NULL or a character vector"))
+    hit = parallel in choices ? [String(parallel)] : (isempty(parallel) ? String[] : [c for c in choices if startswith(c, parallel)])
+    length(hit) == 1 || throw(ArgumentError("'arg' should be one of " * join(["“" * c * "”" for c in choices], ", ")))
+    par = hit[1]
+    (par == "no" && ncpus > 1) && (par = "snow")
+    (par == "snow" && ncpus < 2) && (par = "no")
+    if par != "no"
+        trunc(Int, ncpus) < 1 && throw(ArgumentError("Argument 'ncpus' must be >= 1."))
+    end
+    return par
+end
+
 function _uni_refit_l1o(x::RmaUni, yi, vi, w, keep; cumul=false)
     return _quiet(() -> rma_uni(yi, vi; weights=w, intercept=true, method=x.method, weighted=x.weighted, test=x.test,
                                   level=x.level, tau2=x.tau2_fix ? x.tau2 : nothing, control=x.user_control,
@@ -232,8 +279,9 @@ function _store!(cols, i, r, mhp)
     cols["pval"][i] = first(r.pval); cols["ci.lb"][i] = first(r.ci_lb); cols["ci.ub"][i] = first(r.ci_ub)
     cols["QE"][i] = coalesce(r.QE, NaN); cols["QEp"][i] = coalesce(r.QEp, NaN)
     mhp || (cols["tau2"][i] = first(r.tau2))
-    cols["I2"][i] = coalesce(first(r.I2), NaN); cols["H2"][i] = coalesce(first(r.H2), NaN)
+    cols["I2"][i] = _first_or_nan(r.I2); cols["H2"][i] = _first_or_nan(r.H2)
 end
+_first_or_nan(v) = v === missing ? NaN : coalesce(first(v), NaN)     # a refit without I^2 / H^2 (a vi of 0) holds `missing`
 
 function _transf!(cols, transf, targs, n, mhp, measure)
     tflag = false
@@ -261,7 +309,8 @@ const _L1O_ORDER = ["estimate", "se", "zval", "tval", "pval", "ci.lb", "ci.ub", 
 leave1out(x::RmaUni; kw...) = _pd(_leave1out_u(x; kw...), _L1O_ORDER)
 leave1out(x::MhPetoRefit; kw...) = _pd(_leave1out_u(x; kw...), _L1O_ORDER)
 function _leave1out_u(x; cluster=nothing, digits=nothing, transf=nothing, targs=nothing,
-                   na_action="na.omit")
+                   na_action="na.omit", progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG)
+    _chk_par_dots(parallel, ncpus, cl)
     # R accepts any 'transf' here and then fails when the result is printed ("invalid 'y' type in 'x && y'")
     (transf === nothing || transf isa Bool || transf isa Function) || throw(ArgumentError("Argument 'transf' must be a function."))
     na = _na(na_action)
@@ -320,8 +369,11 @@ cumul(x::Union{RmaMh,RmaPeto}; kw...) = cumul(_mhpeto_refit_from(x); kw...)
 
 # R: leave1out.rma.mh / .rma.peto with 'cluster' (one value per row of the original data; the clusters are left out in
 # turn). Without 'cluster' the earlier method for Rma serves these fits, as before.
-leave1out(x::Union{RmaMh,RmaPeto}; cluster=nothing, kw...) =
-    cluster === nothing ? invoke(leave1out, Tuple{Metafor.Rma}, x; kw...) : leave1out(_mhpeto_refit_from(x); cluster=cluster, kw...)
+function leave1out(x::Union{RmaMh,RmaPeto}; cluster=nothing, progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG, kw...)
+    cluster === nothing || return leave1out(_mhpeto_refit_from(x); cluster=cluster, progbar=progbar, parallel=parallel, ncpus=ncpus, cl=cl, kw...)
+    _chk_par_dots(parallel, ncpus, cl)
+    return invoke(leave1out, Tuple{Metafor.Rma}, x; kw...)
+end
 
 # R: out$slab.null <- x$slab.null (whether the fit has study labels of its own); a refit wrapper asks the fit it holds
 function _cumul_slab_null(x)
@@ -337,7 +389,8 @@ end
 R: cumul.rma.uni / cumul.rma.mh / cumul.rma.peto (`order` is a vector of length k.all).
 """
 function cumul(x::Union{RmaUni,MhPetoRefit}; order=nothing, digits=nothing, transf=nothing, targs=nothing, collapse=false,
-               decreasing=false, na_action="na.omit")
+               decreasing=false, na_action="na.omit", progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG)
+    _chk_par_dots(parallel, ncpus, cl)
     na = _na(na_action)
     mhp = x isa MhPetoRefit
     (na == "na.fail" && !all(x.not_na)) && throw(ArgumentError("Missing values in data."))
@@ -404,7 +457,7 @@ function cumul(x::Union{RmaUni,MhPetoRefit}; order=nothing, digits=nothing, tran
         d = _cumul_fit_data(mhp ? x.fit : x)
         d === nothing || (out["data"] = (; (k => v[o[s]] for (k, v) in pairs(d))...))
     end
-    out["order"] = _str.(uorvar[s])
+    out["order"] = uorvar[s]           # R: the (sorted) values of 'order' as they are, whole numbers 1..k by default
     if !mhp && x.test in ("knha", "adhoc", "t")
         out["tval"] = pop!(out, "zval")
     end
@@ -540,10 +593,12 @@ end
     influence(x::RmaUni; btt=nothing, digits=nothing, measure="all", na_action="na.omit")
 
 R: influence.rma.uni.  Returns Dict with "inf" (rstudent, dffits, cook.d, cov.r, tau2.del, QE.del, hat, weight,
-inf, slab), "dfbs", "ids", "not.na", "is.infl" (NaN = R's NA), "tau2", "QE", "k", "p", "m".
+inf, slab), "dfbs", "ids", "not.na", "is.infl" (logical as in R; `missing` = R's NA), "tau2", "QE", "k", "p", "m".
 """
 influence(x::RmaUni; kw...) = (r = _influence_uni(x; kw...); r isa Metafor.RResult ? r : _pd(r))
-function _influence_uni(x::RmaUni; btt=nothing, digits=nothing, measure="all", na_action="na.omit")
+function _influence_uni(x::RmaUni; btt=nothing, digits=nothing, measure="all", na_action="na.omit", progbar=false,
+                        parallel=_NOARG, ncpus=_NOARG, cl=_NOARG)
+    _chk_par_dots(parallel, ncpus, cl)
     na = _na(na_action)
     x.k == 1 && throw(ArgumentError("Stopped because k = 1."))
     k, p = x.k, x.p
@@ -605,24 +660,24 @@ function _influence_uni(x::RmaUni; btt=nothing, digits=nothing, measure="all", n
     end
     dfbs_f = fill(NaN, kf, p); dfbs_f[nn, :] = dfbs
     # R's three-valued logic: NA | TRUE = TRUE, NA | FALSE = NA
-    isinfl = fill(NaN, kf)
+    isinfl = Vector{Union{Missing,Bool}}(missing, kf)
     for i in 1:kf
         parts = Any[abs(inf["dffits"][i]) > 3 * sqrt(p / (k - p)), cdf(Chisq(m), inf["cook.d"][i]) > 0.5,
                     inf["hat"][i] > 3 * p / k]
         anyna = isnan(inf["dffits"][i]) || isnan(inf["cook.d"][i]) || isnan(inf["hat"][i]) || any(isnan, dfbs_f[i, :])
         t = any(parts) || any(z -> !isnan(z) && abs(z) > 1, dfbs_f[i, :])
-        isinfl[i] = t ? 1.0 : (anyna ? NaN : 0.0)
+        isinfl[i] = t ? true : (anyna ? missing : false)
     end
     (na == "na.fail" && !all(nn)) && throw(ArgumentError("Missing values in results."))
     sel = na == "na.omit" ? nn : trues(kf)
     infd = Dict{String,Any}(nm => inf[nm][sel] for nm in names)
-    infd["inf"] = [z == 1.0 ? "*" : "" for z in isinfl[sel]]
+    infd["inf"] = [z === true ? "*" : "" for z in isinfl[sel]]
     infd["slab"] = x.slab[sel]; infd["digits"] = _digits(digits)
     dfbsd = Dict{String,Any}(n => dfbs_f[sel, j] for (j, n) in enumerate(x.coefnames))
     dfbsd["slab"] = x.slab[sel]; dfbsd["digits"] = _digits(digits)
     infd = _pd(infd, vcat(names, ["inf", "slab", "digits"])); dfbsd = _pd(dfbsd, vcat(string.(x.coefnames), ["slab", "digits"]))
     out = Dict{String,Any}("inf" => infd, "dfbs" => dfbsd, "ids" => x.ids[sel], "not.na" => nn[sel],
-                           "is.infl" => isinfl[sel], "tau2" => x.tau2, "QE" => x.QE, "k" => k, "p" => p, "m" => m,
+                           "is.infl" => (any(ismissing, isinfl[sel]) ? isinfl[sel] : Vector{Bool}(isinfl[sel])), "tau2" => x.tau2, "QE" => x.QE, "k" => k, "p" => p, "m" => m,
                            "digits" => _digits(digits))
     measure == "cooks.distance" && return infd["cook.d"]
     measure == "dfbetas" && return dfbsd
@@ -635,11 +690,23 @@ function _influence_uni(x::RmaUni; btt=nothing, digits=nothing, measure="all", n
     return Metafor.InflRma(out)        # R class "infl.rma.uni": prints as R does (show_r.jl)
 end
 
-rstudent(x::RmaUni; digits=nothing, na_action="na.omit") = influence(x; digits=digits, measure="rstudent", na_action=na_action)
-cooks_distance(x::RmaUni; btt=nothing, na_action="na.omit") = influence(x; btt=btt, measure="cooks.distance", na_action=na_action)
-dfbetas(x::RmaUni; na_action="na.omit") = influence(x; measure="dfbetas", na_action=na_action)
+# R: rstudent / cooks.distance / dfbetas of rma.uni pass 'progbar' and '...' on to influence.rma.uni
+rstudent(x::RmaUni; digits=nothing, na_action="na.omit", progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG) =
+    influence(x; digits=digits, measure="rstudent", na_action=na_action, progbar=progbar, parallel=parallel, ncpus=ncpus, cl=cl)
+cooks_distance(x::RmaUni; btt=nothing, na_action="na.omit", progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG) =
+    influence(x; btt=btt, measure="cooks.distance", na_action=na_action, progbar=progbar, parallel=parallel, ncpus=ncpus, cl=cl)
+dfbetas(x::RmaUni; na_action="na.omit", progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG) =
+    influence(x; measure="dfbetas", na_action=na_action, progbar=progbar, parallel=parallel, ncpus=ncpus, cl=cl)
 
-function rstudent(x::MhPetoRefit; digits=nothing, na_action="na.omit")
+# R: rstudent.rma.mh / .rma.peto(model, digits, progbar, ...). The method for plain fits lives in uni_methods.jl
+# (rstudent(::Rma)); this one takes R's extra arguments off and calls it.
+function rstudent(x::Union{RmaMh,RmaPeto}; progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG, kw...)
+    _chk_par_dots(parallel, ncpus, cl)
+    return invoke(rstudent, Tuple{Metafor.Rma}, x; kw...)
+end
+
+function rstudent(x::MhPetoRefit; digits=nothing, na_action="na.omit", progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG)
+    _chk_par_dots(parallel, ncpus, cl)
     na = _na(na_action)
     kf = x.k_f
     delpred = fill(NaN, kf); vdelpred = fill(NaN, kf)
@@ -705,6 +772,7 @@ function _mvfinish(f::RmaMv, ei, sei, miss, clf, ids, X2, kid, na, digits)
     out = Dict{String,Any}("resid" => r[sel], "se" => s[sel], "z" => z[sel])
     miss || (out["cluster"] = _str.(clf[sel]))
     out["slab"] = f.slab[sel]; out["digits"] = _digits(digits)
+    out = _pd(out, ["resid", "se", "z", "cluster", "slab", "digits"])      # R's element order
     miss && return out
     if na == "na.omit"
         o = _r_order(ids)
@@ -719,12 +787,12 @@ function _mvfinish(f::RmaMv, ei, sei, miss, clf, ids, X2, kid, na, digits)
         o = _r_order(idsf)
         cl2 = Dict{String,Any}("X2" => X2f[o], "k" => float.(kf[o]), "slab" => _str.(idsf[o]), "digits" => _digits(digits))
     end
-    return Dict{String,Any}("obs" => out, "cluster" => cl2)
+    return _pd(Dict{String,Any}("obs" => out, "cluster" => _pd(cl2, ["X2", "k", "slab", "digits"])), ["obs", "cluster"])
 end
 
 rstandard(x::RmaMv; kw...) = _rstandard_u(x; kw...)
 rstandard(x::MvRefit; kw...) = _rstandard_u(x; kw...)
-function _rstandard_u(x; cluster=nothing, digits=nothing, na_action="na.omit")
+function _rstandard_u(x; cluster=nothing, digits=nothing, na_action="na.omit", _...)   # R: rstandard.rma.mv(model, digits, cluster, ...) ignores other arguments
     na = _na(na_action)
     f = _mvfit(x)
     miss, clf, cl = _clusters(cluster, f)
@@ -754,7 +822,9 @@ function _rstandard_u(x; cluster=nothing, digits=nothing, na_action="na.omit")
 end
 
 """R: rstudent.rma.mv (`cluster`, `reestimate`); x must come from rma_mv_with_data."""
-function rstudent(x::MvRefit; cluster=nothing, reestimate=true, digits=nothing, na_action="na.omit")
+function rstudent(x::MvRefit; cluster=nothing, reestimate=true, digits=nothing, na_action="na.omit", progbar=false,
+                  parallel="no", ncpus=1, cl=nothing)
+    _chk_par_mv(parallel, ncpus, cl)
     na = _na(na_action)
     f = x.fit
     miss, clf, cl = _clusters(cluster, f)
@@ -805,7 +875,9 @@ function _mvnamed(f, vals, miss, clf, ids, na)
 end
 
 """R: cooks.distance.rma.mv (`cluster`, `reestimate`, `btt`); returns the vector (R names in a second value)."""
-function cooks_distance(x::MvRefit; cluster=nothing, reestimate=true, btt=nothing, na_action="na.omit")
+function cooks_distance(x::MvRefit; cluster=nothing, reestimate=true, btt=nothing, na_action="na.omit", progbar=false,
+                        parallel="no", ncpus=1, cl=nothing)
+    _chk_par_mv(parallel, ncpus, cl)
     na = _na(na_action)
     f = x.fit
     miss, clf, cl = _clusters(cluster, f)
@@ -828,7 +900,9 @@ function cooks_distance(x::MvRefit; cluster=nothing, reestimate=true, btt=nothin
 end
 
 """R: dfbetas.rma.mv (`cluster`, `reestimate`); Dict coefficient name => values."""
-function dfbetas(x::MvRefit; cluster=nothing, reestimate=true, na_action="na.omit")
+function dfbetas(x::MvRefit; cluster=nothing, reestimate=true, na_action="na.omit", progbar=false, parallel="no", ncpus=1,
+                 cl=nothing)
+    _chk_par_mv(parallel, ncpus, cl)
     na = _na(na_action)
     f = x.fit
     miss, clf, cl = _clusters(cluster, f)

@@ -86,6 +86,8 @@ function contrmat(data=nothing; grp1=nothing, grp2=nothing, last=nothing, shorte
     lpos = Reshape._charmatch(Reshape._str(last), lvls)
     (lpos === nothing || lpos == 0) && Reshape._stop("Could not find or uniquely identify group specified via the 'last' argument.")
     lvls = vcat(lvls[1:lpos-1], lvls[lpos+1:end], [lvls[lpos]])
+    # R: model.matrix() with contr.treatment stops for a factor with a single level
+    length(lvls) < 2 && Reshape._stop("contrasts can be applied only to factors with 2 or more levels")
 
     # model.matrix(~ 0 + grp1) - model.matrix(~ 0 + grp2)
     n = Reshape.nrow(df)
@@ -116,7 +118,8 @@ function _tr_set_btt(btt, p, int_incl, Xnames; fixed=false)
         return p > 1 ? (int_incl ? collect(2:p) : collect(1:p)) : [1]
     end
     if btt isa AbstractString
-        r = fixed ? findall(n -> occursin(btt, n), Xnames) : findall(n -> occursin(Regex(btt), n), Xnames)
+        pat = fixed ? String(btt) : _rregex(btt)
+        r = findall(n -> occursin(pat, n), Xnames)
         isempty(r) && Reshape._stop("Cannot identify coefficient(s) corresponding to the specified 'btt' string.")
         return r
     end
@@ -204,7 +207,8 @@ function vec2mat(x; diag::Bool=false, corr::Bool=!diag, dimnames=nothing)
     R = fill(NaN, d, d)
     dn = (nothing, nothing)
     if dimnames !== nothing
-        nm = String[string(s) for s in (dimnames isa AbstractVector ? dimnames : [dimnames])]
+        nm = String[s isa AbstractFloat && isfinite(s) && s == round(s) && abs(s) < 1e15 ? string(Int(s)) : string(s)   # as.character(2) is "2"
+                    for s in (dimnames isa AbstractVector ? dimnames : [dimnames])]
         length(nm) != d && Reshape._stop("Length of 'dimnames' ($(length(nm))) does not correspond to the dimensions of the matrix ($d).")
         dn = (nm, nm)
     end

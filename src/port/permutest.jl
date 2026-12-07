@@ -377,4 +377,10 @@ and "Rejection" sampling). `set_seed(s)` followed by `permutest(x)` (no `seed` a
 R draws after `set.seed(s); permutest(x)`; `permutest(x; seed=s)` is R's `permutest(x, seed = s)`, which re-seeds
 inside the call and so gives different draws than the first form.
 """
-set_seed(seed::Integer) = (RRngCore.set_seed(seed); nothing)
+set_seed(seed::Integer) = (abs(seed) < 2147483648 || throw(ArgumentError("supplied seed is not a valid integer")); RRngCore.set_seed(seed); nothing)
+# R: set.seed(seed) uses as.integer(seed): a number is truncated, a string is read as a number; NA (also out of range) stops
+function set_seed(seed::Union{Real,AbstractString})
+    v = seed isa AbstractString ? something(tryparse(Float64, strip(seed)), NaN) : Float64(seed)
+    (isfinite(v) && abs(v) < 2147483648) || throw(ArgumentError("supplied seed is not a valid integer"))
+    return set_seed(Int(trunc(v)))
+end

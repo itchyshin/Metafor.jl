@@ -312,6 +312,8 @@ zeros), as `Float64` mimic `2`.
   `transf_iarcsin`, `transf_iprobit`, `transf_iahw`, `transf_iabt`), otherwise an error as in R.
 - `predlim`: two limits on the plotted scale for the drawn density (mapped back through the inverse of `transf`).
 - `predtail`: for `"dist"`, the point at which the two tail colours switch, as a number or a string such as `"<0"`.
+- `clim`: the older name of `olim` (R reads it from `...`); when given it replaces `olim`. Also taken by
+  `forest_default_trace` and `forest_cumul_trace`.
 - `fonts`: the font families of the study labels, the annotations and the `ilab` columns (one, two or three names such as
   `"sans"`, `"serif"`, `"mono"`; pairs like `"serif" => 2` also set the font face, as a named vector does in R). R sets
   them with `par()`; here they are recorded as `family` (and `font`) on the calls that draw text, and `addpoly` reuses them.
@@ -327,7 +329,7 @@ Returns R's list (`xlim`, `alim`, `at`, `ylim`, `rows`, `cex`, `cex_lab`, `cex_a
 """
 function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, par_cex::Real=1.0, mfrow=(1, 1),
                       annotate::Bool=true, addfit::Bool=true, addpred=false, predstyle=nothing, header=true,
-                      xlim=nothing, alim=nothing, olim=nothing, ylim=nothing, at=nothing, steps::Int=5, level=nothing,
+                      xlim=nothing, alim=nothing, olim=nothing, clim=nothing, ylim=nothing, at=nothing, steps::Int=5, level=nothing,
                       refline=0, digits=2, width=nothing, xlab=nothing, slab=nothing, mlab=nothing, ilab=nothing,
                       ilab_lab=nothing, ilab_xpos=nothing, ilab_pos=nothing, order=nothing, transf=nothing,
                       atransf=nothing, targs=nothing, rows=nothing, efac=1, pch=15, psize=nothing, plim=(0.5, 1.5),
@@ -421,6 +423,7 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
         end
     end
     annotate || (header_right = nothing)
+    clim === nothing || (olim = clim)       # R: 'clim' (the older name, read from ...) replaces 'olim'
     if olim !== nothing
         length(olim) == 2 || throw(ArgumentError("Argument 'olim' must be of length 2."))
         any(isnan, olim) && throw(ArgumentError("Argument 'olim' cannot contain NAs."))
@@ -450,7 +453,7 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
             slabv = fill("", kall); slab_null = true
         else
             length(slab) == kall || throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not correspond to the size of the original dataset ($(kall))."))
-            slabv = String[string(s) for s in slab]
+            slabv = String[s === missing ? "NA" : string(s) for s in slab]     # R: an NA label is drawn as "NA"
         end
         slabv = _rsub(slabv, x)
     end
@@ -698,7 +701,7 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
     end
     abline!(r; h=ylimv[2] - (top - 1), lty=ltyv[3])
     usr = r.usr
-    if refline isa Real
+    if refline isa Real && !isnan(refline)       # R: if (is.numeric(refline)); refline = NA is logical, so no line
         segments!(r, refline, usr[3], refline, ylimv[2] - (top - 1); lty="dotted")
     end
     height = usr[4] - usr[3]
@@ -1192,7 +1195,14 @@ function _plot_predshade!(r, ps, rowy, drow; pred0, pse, pdist, pddf, pd, predli
         ys = ys .* efac4
         sel = sel .& (xs .>= alimv[1]) .& (xs .<= alimv[2])
         olim !== nothing && (sel = sel .& ((xs .> olim[1]) .& (xs .< olim[2])))
-        xl0 = xs[sel_l0 .& sel]; xg0 = xs[sel_g0 .& sel]; yl0 = ys[sel_l0 .& sel]; yg0 = ys[sel_g0 .& sel]
+        if isnan(ptail)
+            # R: a 'predtail' that is not a number (R: eval(parse()) fails, e.g. "upper") becomes NA_real_, so sel.l0 and
+            # sel.g0 are all NA and xs[sel.l0 & sel] is one NA for each selected point: R passes all-NA polygons, which
+            # draw nothing (the two tails are left unfilled)
+            xl0 = fill(NaN, count(sel)); xg0 = copy(xl0); yl0 = copy(xl0); yg0 = copy(xl0)
+        else
+            xl0 = xs[sel_l0 .& sel]; xg0 = xs[sel_g0 .& sel]; yl0 = ys[sel_l0 .& sel]; yg0 = ys[sel_g0 .& sel]
+        end
         xs = xs[sel]; ys = ys[sel]
         ys = ys .+ drow; yl0 = yl0 .+ drow; yg0 = yg0 .+ drow
         bd = c -> (ismissing(c) ? missing : borderv[2])
@@ -1637,7 +1647,7 @@ end
 Translation of R's `forest.cumul.rma()` for the list returned by [`cumul_plot_data`](@ref).
 """
 function forest_cumul_trace(x; rec=nothing, par_cex::Real=1.0, mfrow=(1, 1), annotate::Bool=true, header=true,
-                            xlim=nothing, alim=nothing, olim=nothing, ylim=nothing, at=nothing, steps::Int=5, refline=0,
+                            xlim=nothing, alim=nothing, olim=nothing, clim=nothing, ylim=nothing, at=nothing, steps::Int=5, refline=0,
                             digits=2, width=nothing, xlab=nothing, ilab=nothing, ilab_lab=nothing, ilab_xpos=nothing,
                             ilab_pos=nothing, transf=nothing, atransf=nothing, targs=nothing, rows=nothing, efac=1,
                             pch=15, psize=1, col=nothing, colci=nothing, shade=nothing, colshade=nothing, lty=nothing,
@@ -1673,7 +1683,10 @@ function forest_cumul_trace(x; rec=nothing, par_cex::Real=1.0, mfrow=(1, 1), ann
         header_left = header[1]; length(header) > 1 && (header_right = header[2])
     end
     annotate || (header_right = nothing)
+    clim === nothing || (olim = clim)       # R: 'clim' (the older name, read from ...) replaces 'olim'
     if olim !== nothing
+        length(olim) == 2 || throw(ArgumentError("Argument 'olim' must be of length 2."))
+        any(isnan, olim) && throw(ArgumentError("Argument 'olim' cannot contain NAs."))
         olim = sort(Float64.(collect(olim)))
     end
     rowadjv = rowadj === nothing ? [0.0, 0.0, 0.0] : (v = Float64.(rowadj isa AbstractVector ? rowadj : [rowadj]); length(v) == 1 ? [v[1], v[1], 0.0] : length(v) == 2 ? [v[1], v[2], 0.0] : v)
@@ -1804,7 +1817,7 @@ function forest_cumul_trace(x; rec=nothing, par_cex::Real=1.0, mfrow=(1, 1), ann
     end
     abline!(r; h=ylimv[2] - (top - 1), lty=ltyv[2])
     usr = r.usr
-    refline isa Real && segments!(r, refline, usr[3], refline, ylimv[2] - (top - 1); lty="dotted")
+    refline isa Real && !isnan(refline) && segments!(r, refline, usr[3], refline, ylimv[2] - (top - 1); lty="dotted")
     height = usr[4] - usr[3]
     local cexv, cex_labv, cex_axisv
     if cex === nothing

@@ -270,7 +270,8 @@ function _cmv_default_refit(x::RmaMv)
     return function (; sigma2=nothing, tau2=nothing, rho=nothing, gamma2=nothing, phi=nothing)
         rma_mv(x.yi, x.V; mods=x.X, intercept=false, random=wrapfit.random, struct_=x.struct_, data=wrapfit.data, W=x.W,
                method=x.method, test=x.test, dfs=x.dfs, level=x.level, sparse=x.sparse,
-               sigma2=x.withS ? sigma2 : nothing, tau2=x.withG ? tau2 : nothing, rho=x.withG ? rho : nothing)
+               sigma2=x.withS ? sigma2 : nothing, tau2=x.withG ? tau2 : nothing, rho=x.withG ? rho : nothing,
+               gamma2=x.withH ? gamma2 : nothing, phi=x.withH ? phi : nothing)
     end
 end
 

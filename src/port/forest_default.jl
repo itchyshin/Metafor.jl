@@ -15,7 +15,7 @@ then it is the permutation itself.
 """
 function forest_default_trace(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=nothing, ci_ub=nothing, measure=nothing,
                               rec=nothing, par_cex::Real=1.0, mfrow=(1, 1), annotate::Bool=true, showweights::Bool=false,
-                              header=true, xlim=nothing, alim=nothing, olim=nothing, ylim=nothing, at=nothing, steps::Int=5,
+                              header=true, xlim=nothing, alim=nothing, olim=nothing, clim=nothing, ylim=nothing, at=nothing, steps::Int=5,
                               level=95, refline=0, digits=2, width=nothing, xlab=nothing, slab=nothing, ilab=nothing,
                               ilab_lab=nothing, ilab_xpos=nothing, ilab_pos=nothing, order=nothing, order_call::Bool=false,
                               subset=nothing, transf=nothing, atransf=nothing, targs=nothing, rows=nothing, efac=1,
@@ -53,6 +53,7 @@ function forest_default_trace(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=
         header_left = hv[1]; length(hv) > 1 && (header_right = hv[2])
     end
     annotate || (header_right = nothing)
+    clim === nothing || (olim = clim)       # R: 'clim' (the older name, read from ...) replaces 'olim'
     if olim !== nothing
         length(olim) == 2 || throw(ArgumentError("Argument 'olim' must be of length 2."))
         any(isnan, olim) && throw(ArgumentError("Argument 'olim' cannot contain NAs."))
@@ -90,7 +91,7 @@ function forest_default_trace(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=
     elseif length(slab) == 1 && (slab[1] === missing || (slab[1] isa Number && isnan(slab[1])))
         slabv = fill("", k); slab_null = true
     else
-        slabv = String[string(s) for s in slab]
+        slabv = String[s === missing ? "NA" : string(s) for s in slab]     # R: an NA label is drawn as "NA"
     end
     length(slabv) == k || throw(ArgumentError("Length of the 'slab' argument ($(length(slabv))) does not correspond to the number of outcomes ($k)."))
     ilabm = nothing
@@ -266,7 +267,7 @@ function forest_default_trace(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=
     end
     abline!(r; h=ylimv[2] - (top - 1), lty=ltyv[2])
     usr = r.usr
-    refline isa Real && segments!(r, refline, usr[3], refline, ylimv[2] - (top - 1); lty="dotted")
+    refline isa Real && !isnan(refline) && segments!(r, refline, usr[3], refline, ylimv[2] - (top - 1); lty="dotted")
     height = usr[4] - usr[3]
     local cexv, cex_labv, cex_axisv
     if cex === nothing

@@ -10,7 +10,7 @@ using JSON
 include(joinpath(@__DIR__, "..", "..", "src", "Metafor.jl"))
 using .Metafor
 
-const ORACLE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/p5/oracle-s3.json"
+const ORACLE = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/p5/oracle-s3.json")
 oracle = JSON.parsefile(ORACLE)
 
 # ------------------------------------------------------------------ data (minimal CSV reader)

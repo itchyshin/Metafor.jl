@@ -12,7 +12,7 @@ using .Metafor
 const MP = Metafor
 Base.include(MP, joinpath(@__DIR__, "..", "..", "src", "port", "bias.jl"))
 
-const PLAN = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w4"
+const PLAN = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w4")
 const O = JSON.parsefile(joinpath(PLAN, "oracle-w4-bias.json"))
 const DS = O["meta"]["datasets"]
 const CTL = (threshold=1e-12, maxiter=1000)

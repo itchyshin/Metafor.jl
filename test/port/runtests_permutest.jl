@@ -14,7 +14,7 @@ using .Metafor
 const PermutestLs = Metafor.PermutestLs
 const RR = Metafor.RRngCore
 
-const ROOT = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w4/"
+const ROOT = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w4/")
 O = JSON.parsefile(ROOT * "oracle-w4-permutest.json")
 isnul(v) = v === nothing || (v isa AbstractDict && isempty(v))
 const CASES = O["cases"]; const MODELS = O["models"]

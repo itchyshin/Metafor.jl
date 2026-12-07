@@ -78,7 +78,9 @@ function _istargsfun(f)
                  transf_iarcsin_mode, transf_iahw_mode, transf_iabt_mode)
 end
 function _apptransf(f, v, targs)
-    [isnan(z) ? (targs === nothing ? NaN : NaN) : (targs === nothing ? f(z) : f(z; targs=targs)) for z in v]
+    # R: sapply(v, transf); a transformation that answers a one-element vector (the transf_*_int family) gives a number, a failed integral NA
+    one(r) = (r isa AbstractVector && length(r) == 1) ? (ismissing(r[1]) ? NaN : r[1]) : r
+    [isnan(z) ? NaN : one(targs === nothing ? f(z) : f(z; targs=targs)) for z in v]
 end
 
 # newmods / newscale -> design matrix (R predict.rma / predict.rma.ls)
@@ -995,7 +997,7 @@ function anova(x::Rma; btt=nothing, X=nothing, att=nothing, Z=nothing, rhs=nothi
             x.btt
         elseif btt isa AbstractString
             # R: grep(btt, Xnames, fixed = fixed): a regular expression, or a plain substring with fixed=TRUE
-            pat = fixed ? String(btt) : Regex(btt)
+            pat = fixed ? String(btt) : _rregex(btt)
             r = findall(n -> occursin(pat, n), x.coefnames)
             isempty(r) && throw(ArgumentError("Cannot identify coefficient(s) corresponding to the specified 'btt' string."))
             r
@@ -1082,7 +1084,7 @@ end
 function anova(object::Rma, object2::Rma; refit::Bool=false, df=nothing, test=nothing, digits=nothing, kwargs...)
     _ismhp(object) && throw(ArgumentError("Method not applicable to objects of class \"$(object isa RmaMh ? "rma.mh" : "rma.peto")\"."))
     (_ismhp(object2)) && throw(ArgumentError("Function not applicable to objects of class \"rma.mh\" or \"rma.peto\"."))
-    (object isa RmaLs) == (object2 isa RmaLs) || throw(ArgumentError("Class of 'object' must be the same as class of 'object2'."))
+    typeof(object) === typeof(object2) || throw(ArgumentError("Class of 'object' must be the same as class of 'object2'."))
     tst = test === nothing ? "LRT" : _matcharg(test, ["LRT", "Wald"])
     dg = _rdigits_arg(digits, object)
     mf, mr = object, object2
@@ -1153,6 +1155,10 @@ function _rdigits_arg(d, x)
     d isa Integer && return _rdigits(d)
     return _rdigits(merge(_rdigits(xd), NamedTuple(d)))
 end
+
+# R: the 'digits' element of a list.rma result: the named vector of nine values that .get.digits() returns (est, se, test,
+# pval, ci, var, sevar, fit, het), held as nine numbers in that order
+_digits9(d, x) = Float64[v for v in values(_rdigits_arg(d isa AbstractVector && length(d) == 9 ? NamedTuple{keys(_RDIGITS)}(Tuple(Int.(d))) : d, x))]
 
 # ---------------------------------------------------------------- common helpers
 
@@ -1323,7 +1329,7 @@ function rstandard(x::Rma; type="marginal", digits=nothing, na_action="na.omit")
     end
     na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
     return RmaList((resid=_expand_na(ei, x, na), se=_expand_na(sei, x, na), z=_expand_na(ei ./ sei, x, na),
-                    slab=_slab_out(x, na), digits=digits), "list.rma")
+                    slab=_slab_out(x, na), digits=_digits9(digits, x)), "list.rma")
 end
 # rma.mh / rma.peto: Pearson-type residuals of the individual yi
 function _rstandard_mhp(x; digits=nothing, na_action="na.omit")
@@ -1333,7 +1339,7 @@ function _rstandard_mhp(x; digits=nothing, na_action="na.omit")
     se = sqrt.(x.vi_f); z = resid ./ se
     na == :fail && any(.!x.not_na_yivi) && throw(ErrorException("Missing values in results."))
     sel(v) = na == :omit ? v[x.not_na_yivi] : v
-    return RmaList((resid=sel(resid), se=sel(se), z=sel(z), slab=sel(x.slab), digits=digits), "list.rma")
+    return RmaList((resid=sel(resid), se=sel(se), z=sel(z), slab=sel(x.slab), digits=_digits9(digits, x)), "list.rma")
 end
 
 # ---------------------------------------------------------------- coef, vcov, fitted, residuals, nobs, df.residual, fit statistics
@@ -1708,7 +1714,7 @@ function _blup_core(x, level, na_action, ranef_, transf, digits)
     pi_lb, pi_ub = _sortpairs(pi_lb, pi_ub)
     na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
     sel(v) = na == :omit ? v[x.not_na] : v
-    return RmaList((pred=sel(pred), se=sel(se), pi_lb=sel(pi_lb), pi_ub=sel(pi_ub), slab=sel(x.slab), digits=digits, transf=tf_on), "list.rma")
+    return RmaList((pred=sel(pred), se=sel(se), pi_lb=sel(pi_lb), pi_ub=sel(pi_ub), slab=sel(x.slab), digits=_digits9(digits, x), transf=tf_on), "list.rma")
 end
 
 """
@@ -1933,7 +1939,7 @@ function rstudent(x::Rma; digits=nothing, na_action="na.omit")
         seresid = sqrt.(x.vi_f .+ vdelpred); stresid = resid ./ seresid
         na == :fail && any(.!x.not_na_yivi) && throw(ErrorException("Missing values in results."))
         sel(v) = na == :omit ? v[x.not_na_yivi] : v
-        return RmaList((resid=sel(resid), se=sel(seresid), z=sel(stresid), slab=sel(x.slab), digits=digits), "list.rma")
+        return RmaList((resid=sel(resid), se=sel(seresid), z=sel(stresid), slab=sel(x.slab), digits=_digits9(digits, x)), "list.rma")
     end
     return invoke(influence, Tuple{Rma}, x; digits=digits, na_action=na_action, measure="rstudent")
 end

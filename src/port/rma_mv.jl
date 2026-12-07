@@ -122,6 +122,8 @@ Base.@kwdef struct RmaMv <: Rma
     # R: x$formulas, the '~ inner | outer' formulas of 'random' (G term, then H term) as written; print needs them for
     # the GEN / GDIAG / spatial structures (JLFIX14)
     formulas::Union{Nothing,Vector{String}} = nothing
+    # R: x$s.levels.f, the level labels of each '~ 1 | id' term before the rows with missing values were removed
+    s_levels_f::Vector{Vector{String}} = Vector{String}[]
 end
 
 function Base.getproperty(x::RmaMv, s::Symbol)
@@ -629,6 +631,15 @@ struct _MvCtx
     lambda2::Float64
     intercept::Bool
 end
+
+# R (rma.mv, p == k): sigma2[is.na(sigma2)] <- 0, and the same for tau2, rho, gamma2 and phi, before the final fit
+_mv_na0(v) = [isnan(x) ? 0.0 : x for x in v]
+_mv_term_na0(::Nothing) = nothing
+_mv_term_na0(T::_Term) = _Term(T.struct_, T.isG, T.Z1, T.Z2, T.Z2Z2t, T.Dmat, T.values, T.levels_r, T.nlev, T.tau2s, T.rhos,
+                               _mv_na0(T.tau2_arg), _mv_na0(T.rho_arg), T.chol)
+_mv_ctx_saturated(c::_MvCtx) = _MvCtx(c.Y, c.V, c.A, c.X, c.k, c.p, c.withS, c.sigma2s, c.tau2s, c.rhos, c.gamma2s, c.phis, c.D_S,
+                                      _mv_na0(c.sigma2_arg), _mv_term_na0(c.G), _mv_term_na0(c.H), c.REMLf, c.reml, c.optbeta,
+                                      c.beta_arg, c.vccon, c.nearpd, c.lambda1, c.lambda2, c.intercept)
 
 # .ll.rma.mv() up to (and including) the construction of M; `par` is in R's layout
 function _mv_build(par, c::_MvCtx; vctransf::Bool=true, vccov::Bool=false, chol=(c.G === nothing ? false : c.G.chol, c.H === nothing ? false : c.H.chol))
@@ -1359,6 +1370,7 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
         optmethod = optimizer; optimizer = "optim"
     end
     par = copy(par0)
+    ctx_fit = ctx                      # the context of the final fit (differs from ctx only for a saturated model)
     opt_res = (par=par0, converged=true, value=NaN, optimizer=optimizer, optmethod=optmethod, mapped=false, algorithm="none")
     if optbeta || (!(method in ("FE", "EE", "CE")) && (withS || withG) && any(free))
         fidx = findall(free)
@@ -1402,9 +1414,9 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
             end
         end
         par = res.par
-        if p == k   # saturated model: variance components stuck at initial values are set to 0
-            @warn "Saturated model: estimated variance components set to 0 as in R."
-        end
+        # R: if (p == k) the components that were to be estimated are set to 0 after the optimisation, so the final fit
+        # (and everything computed from it) uses 0 for them, not the optimiser's values
+        p == k && (ctx_fit = _mv_ctx_saturated(ctx))
         opt_res = res
         # R: with an objective that is never finite (M not positive definite everywhere), nlminb() returns and the final
         # fit stops with "Final variance-covariance matrix is not positive definite."
@@ -1418,7 +1430,7 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
                                                hasproperty(res, :convergence) ? " (convergence = $(res.convergence))." : ".")))
     end
 
-    fit = _mv_ll(par, ctx; dofit=true)
+    fit = _mv_ll(par, ctx_fit; dofit=true)
     fit === nothing && throw(ErrorException("Final variance-covariance matrix is not positive definite."))
     _store_pars(fit)
     beta = fit.beta; vb = fit.vb; M = fit.M
@@ -1647,7 +1659,7 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
         weighted=true, test=test, dfs=dfs_out, ddf=ddf, s2w=s2w, btt=btt, m=m, level=alpha, fit_stats=fit_stats,
         vc_fix=vc_fix, withS=withS, withG=withG, withH=withH, sigma2s=sigma2s, tau2s=tau2s,
         rhos=rhos, gamma2s=gamma2s, phis=phis, s_names=s_names, g_names=g_names, h_names=h_names,
-        s_levels=s_levels, s_nlevels=s_nlevels, s_nlevels_f=s_nlevels_f,
+        s_levels=s_levels, s_nlevels=s_nlevels, s_nlevels_f=s_nlevels_f, s_levels_f=s_full_labels,
         g_nlevels=withG ? [gI.nlev_k, gI.nout_k] : Int[], g_nlevels_f=withG ? [gI.nlev_f, gI.nout_f] : Int[],
         g_levels_f=withG ? String.(gI.inner_lv) : String[], g_levels_k=withG ? gI.levels_k : Int[],
         g_levels_comb_k=withG ? gI.comb : Int[], g_inner_f=g_inner_f,

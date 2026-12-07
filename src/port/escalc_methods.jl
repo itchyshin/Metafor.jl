@@ -21,7 +21,7 @@
 
 module EscalcMethods
 
-import .._rcoll_lt
+import .._rcoll_lt, .._factor_pos
 import ..Escalc, ..EsFrame, ..EsCol, ..EsFactor, ..es_rownames_auto, ..head, .._RWIDTH, .._rfmtx, .._rfmtp, .._rformat_num, .._rline, .._RDIGITS, .._rnum, .._make_unique
 using Distributions: Normal, quantile, ccdf
 using LinearAlgebra: Symmetric, cholesky, issuccess, eigvals, inv
@@ -53,6 +53,8 @@ function EFactor(x::AbstractVector; levels=nothing)
 end
 Base.size(f::EFactor) = size(f.codes)
 Base.getindex(f::EFactor, i::Int) = ismissing(f.codes[i]) ? missing : f.levels[f.codes[i]]
+# a vector subscript keeps the levels, as `[.factor` does
+Base.getindex(f::EFactor, I::AbstractVector) = EFactor(f.codes[_factor_pos(I, length(f.codes))], f.levels)
 
 """
     ECol(data, attrs)
@@ -298,6 +300,8 @@ function _getcol(x::EscalcFrame, name::AbstractString)
     _wrap(getfield(x, :_cols)[j], getfield(x, :_colattrs)[j])
 end
 _wrap(c, a) = isempty(a) ? c : ECol(c, copy(a))
+# a column returned by `[` of an `Escalc` (the second argument is then the measure, not the attributes)
+_wrap(c::AbstractVector, ::AbstractString) = c
 """
     colattrs(x::EscalcFrame, name::AbstractString)
     colattrs(x::EscalcFrame, j::Integer)
@@ -738,20 +742,21 @@ function rbind(args...)
         push!(cols, acc)
     end
     # row names (R: Make.row.names)
+    # (the flag `auto` is R's autoRnms: once a frame has row names of its own, later frames keep theirs as they are)
     labs = String[]; auto = true; nrw = 0
     for f in fr
         ri = getfield(f, :_rn); n = length(ri)
         isseq = getfield(f, :_rnkind) != :chr && ri == string.(1:n)
-        if nrw > 0 && isseq
+        if auto && nrw > 0 && isseq
             append!(labs, string.(nrw+1:nrw+n))
         else
+            auto && (nrw > 0 || !isseq) && (auto = false)
             append!(labs, ri)
-            isseq || (auto = false)
         end
         nrw += n
     end
     uniq = _make_unique_sep(labs; sep="")
-    kind = auto && uniq == labs ? :auto : (uniq != labs ? :chr : :int)
+    kind = auto && uniq == labs ? :auto : (uniq != labs || any(f -> getfield(f, :_rnkind) == :chr, fr)) ? :chr : :int
     dat = EscalcFrame(nm1, cols; colattrs=cattrs, rn=uniq, rnkind=kind, attrs=copy(getfield(f1, :_attrs)),
                       class=getfield(f1, :_class))
     if _iscls(f1)
@@ -1007,7 +1012,7 @@ function _fun_mode(narm::Bool)
         vals = narm ? String[a for a in x if !ismissing(a)] : x
         hasna = !narm && any(ismissing, vals)
         keys_ = sort(unique(String[a for a in vals if !ismissing(a)]); lt=_rcoll_lt)
-        cnt = Dict(k => count(==(k), vals) for k in keys_)
+        cnt = Dict(k => count(v -> !ismissing(v) && v == k, vals) for k in keys_)   # (missing == k is missing, not false)
         tab = Pair{Union{Missing,String},Int}[k => cnt[k] for k in keys_]
         hasna && push!(tab, missing => count(ismissing, vals))
         isempty(tab) && return missing
@@ -1299,11 +1304,15 @@ function _print_frame(io::IO, x::EscalcFrame, cols::Vector{Vector{String}}; row_
     cn = getfield(x, :_names); n = nrow(x)
     if n == 0
         # print.default(names(x), quote = FALSE) followed by the "<0 rows>" line
+        # (a vector longer than one line is wrapped at the option 'width', with the index of its first element in front)
         w = maximum(length, cn; init=0)
-        lab = "[1]"
         items = [rpad(s, w) for s in cn]
         lw = length(string("[", length(items), "]"))
-        _dfline(io, string(lpad(lab, lw), " ", join(items, " ")), table)
+        perline = Base.max(1, (width - lw) ÷ (w + 1))
+        for i in 1:perline:length(items)
+            _dfline(io, string(lpad(string("[", i, "]"), lw), " ", join(items[i:Base.min(i + perline - 1, end)], " ")), table)
+        end
+        isempty(items) && _dfline(io, "character(0)", table)
         _dfline(io, "<0 rows> (or 0-length row.names)", table)
         return
     end
@@ -1353,6 +1362,7 @@ function print_escalc(io::IO, x0::Union{EscalcFrame,Escalc}; digits=nothing, row
     println(io)
     nothing
 end
+print_escalc(io::IO, x; kw...) = _fail("Argument 'x' must be an object of class \"escalc\".")
 
 function Base.show(io::IO, ::MIME"text/plain", x::EscalcFrame; kwargs...)
     if _iscls(x)
@@ -1423,7 +1433,7 @@ function _esframe(x::EscalcFrame)
         push!(fa, k => (k == "digits" && v isa NamedTuple ? Pair{String,Any}[string(a) => b for (a, b) in pairs(v)] : v))
     end
     rk = getfield(x, :_rnkind)
-    EsFrame(cols, copy(getfield(x, :_rn)), rk != :chr, fa)
+    EsFrame(cols, copy(getfield(x, :_rn)), rk != :chr, fa, rk == :int)
 end
 
 _fvec(v) = Union{Missing,Float64}[(ismissing(a) || (a isa AbstractFloat && isnan(a))) ? missing : Float64(a) for a in v]

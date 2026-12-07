@@ -34,7 +34,8 @@ end
 
 # ---------------------------------------------------------------- R helpers
 
-_dm_isvector(x) = x isa Real || (x isa AbstractVector && eltype(x) <: Real)
+_dm_ischar(x) = x isa AbstractString || (x isa AbstractVector && eltype(x) <: AbstractString)
+_dm_isvector(x) = x isa Real || (x isa AbstractVector && eltype(x) <: Real) || _dm_ischar(x)   # R: .is.vector()
 
 # R: isTRUE(all.equal.numeric(target, current, tolerance = tol))
 function _dm_allequal(t, c, tol)
@@ -208,10 +209,11 @@ or 3 terms. `x` is a coefficient vector (then `vcov` is required: a matrix, or a
 model (its `coef`/`vcov` are used; for location-scale models the beta part).
 """
 function deltamethod(x, vcov=nothing; fun=nothing, order=1, level=nothing, H0=0, digits=nothing)
+    fun === nothing && throw(ArgumentError("argument \"fun\" is missing, with no default"))   # R's own text
     fun isa Function || throw(ArgumentError("Argument 'fun' must be a function."))
     order in (1, 2, 3) || throw(ArgumentError("Argument 'order' must be equal to 1, 2, or 3."))
     if _dm_isvector(x)
-        coef0 = x isa Real ? [Float64(x)] : Float64.(collect(x))
+        coef0 = _dm_ischar(x) ? (x isa AbstractString ? [String(x)] : String.(collect(x))) : x isa Real ? [Float64(x)] : Float64.(collect(x))
         vcov === nothing && throw(ArgumentError("Must specify the 'vcov' argument when 'x' is a vector."))
     else
         vcov !== nothing && @warn "Argument 'vcov' ignored when 'x' is a model object."
@@ -259,7 +261,9 @@ function deltamethod(x, vcov=nothing; fun=nothing, order=1, level=nothing, H0=0,
     end
     r0 = try call(coef0) catch; throw(ArgumentError("Error when applying the function to the coefficient(s).")) end
     at = _dm_atomic(r0)
-    at === nothing && throw(ArgumentError("Specified function does not return an atomic vector."))
+    (at === nothing && !_dm_ischar(r0)) && throw(ArgumentError("Specified function does not return an atomic vector."))
+    # R: a character 'x' is an atomic vector, so it gets this far; calculus::derivative() then stops on it
+    (_dm_ischar(x) || at === nothing) && throw(ArgumentError("Error when computing the gradient."))
     coef_transf, tnames = at
     q = length(coef_transf)
     f = v -> _dm_atomic(call(v))[1]
@@ -339,8 +343,15 @@ end
 "`coef(x::DeltaMethod)`: the transformed coefficients as a NamedVec (R: coef.deltamethod)."
 coef(x::DeltaMethod) = NamedVec(copy(x.tab.rownames), copy(x.tab.coef))
 
-"`vcov(x::DeltaMethod)`: var-cov matrix of the transformed coefficients (R: vcov.deltamethod); names in `x.vcov_names`."
-vcov(x::DeltaMethod) = copy(x.vcov)
+"""
+`vcov(x::DeltaMethod)`: var-cov matrix of the transformed coefficients (R: vcov.deltamethod). As in R, the matrix
+carries the names of the transformed coefficients as row and column names (an `RArray`) when the function returns
+names, and is a plain matrix otherwise.
+"""
+function vcov(x::DeltaMethod)
+    x.vcov_names === nothing && return copy(x.vcov)
+    return RArray(copy(x.vcov); dimnames=(x.vcov_names, x.vcov_names))
+end
 
 "`coef_deltamethod(x)` / `vcov_deltamethod(x)`: R's coef.deltamethod() / vcov.deltamethod() with their class check."
 coef_deltamethod(x::DeltaMethod) = coef(x)
@@ -388,6 +399,7 @@ function print_deltamethod(io::IO, x::DeltaMethod; digits=nothing, signif_stars:
     println(io)
     nothing
 end
+print_deltamethod(io::IO, x; kw...) = throw(ArgumentError("Argument 'x' must be an object of class \"deltamethod\"."))
 Base.show(io::IO, ::MIME"text/plain", x::DeltaMethod) = print_deltamethod(io, x)
 
 # ---------------------------------------------------------------- se generic

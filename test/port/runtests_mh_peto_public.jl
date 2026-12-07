@@ -10,7 +10,7 @@ using JSON
 include(joinpath(@__DIR__, "..", "..", "src", "Metafor.jl"))
 using .Metafor
 
-const BASE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w4/"
+const BASE = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w4/")
 O = JSON.parsefile(BASE * "oracle-w4-mhpeto.json")
 const CASES = O["cases"]; const INP = O["inputs"]
 const RTOL = 1e-10; const ATOL = 1e-12

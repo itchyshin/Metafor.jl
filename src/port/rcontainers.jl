@@ -33,6 +33,10 @@ function head(x::NamedVec, n::Integer=6)
     NamedVec(x.names[1:m], x.values[1:m])
 end
 EscalcMethods.rownames(x::NamedVec) = copy(x.names)
+# nrow/ncol/rownames of a data frame (Reshape keeps its own nrow/ncol for internal use; these are the package functions)
+EscalcMethods.nrow(x::Reshape.RFrame) = Reshape.nrow(x)
+EscalcMethods.ncol(x::Reshape.RFrame) = Reshape.ncol(x)
+EscalcMethods.rownames(x::Reshape.RFrame) = copy(x.rownames)
 
 EscalcMethods.attr(x::RArray, name::AbstractString) =
     name == "dim" ? collect(size(x.data)) :

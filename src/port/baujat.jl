@@ -11,11 +11,11 @@
 
 Translation of R's `baujat.rma()` for `RmaUni`, `RmaMh` and `RmaPeto` fits. Returns R's data frame as columns `x`, `y`,
 `ids`, `slab` plus `trace` and `fig`. Refits that fail give `NaN`, as R's `try()`. Not translated: the `code1`/`code2`
-hooks and `progbar`.
+hooks; `progbar` is accepted and ignored (no progress bar).
 """
 function baujat(x::Union{RmaUni,RmaMh,RmaPeto}; xlim=nothing, ylim=nothing, xlab=nothing, ylab=nothing, cex=nothing,
                 symbol="ids", grid=true, tables=nothing, slab=nothing, add=nothing, to=nothing, drop00=nothing,
-                correct::Bool=true, draw::Bool=true, file=nothing)
+                correct=nothing, draw::Bool=true, file=nothing, progbar::Bool=false)
     x.k == 1 && throw(ErrorException("Stopped because k = 1."))
     r = Recorder()
     gridcol = _grey(-0.2)
@@ -23,6 +23,12 @@ function baujat(x::Union{RmaUni,RmaMh,RmaPeto}; xlim=nothing, ylim=nothing, xlab
 
     isuni = x isa RmaUni
     kf = x.k_f
+    if !isuni                                            # arguments of the refits default to those of the fit
+        add === nothing && (add = x.add)
+        to === nothing && (to = x.to)
+        drop00 === nothing && (drop00 = x.drop00)
+        correct === nothing && hasproperty(x, :correct) && (correct = x.correct)
+    end
     if isuni
         not_na = x.not_na
         Xf = x.X_f; yif = x.yi_f; vif = x.vi_f
@@ -30,6 +36,8 @@ function baujat(x::Union{RmaUni,RmaMh,RmaPeto}; xlim=nothing, ylim=nothing, xlab
         pred_full = Xf * beta
         tau2f = x.tau2_f
     else
+        # R reads the tables from the fit (x$ai.f, ...): use the ones the fit keeps unless `tables` is given
+        tables === nothing && haskey(x.outdat_f, :ai) && (tables = x.outdat_f)
         tables === nothing && throw(ArgumentError("Information needed to construct the plot is not available in the model object (pass the 2x2 tables via 'tables')."))
         not_na = collect(Bool, x.not_na)       # R: x$not.na (NA in the tables only; a double-zero study stays, with yi.f = NA)
         Xf = ones(kf, 1); yif = x.yi_f; vif = x.vi_f
@@ -49,7 +57,7 @@ function baujat(x::Union{RmaUni,RmaMh,RmaPeto}; xlim=nothing, ylim=nothing, xlab
                             test=x.test, level=x.level, tau2=x.tau2_fix ? x.tau2 : nothing, control=x.user_control,
                             subset=keep, skipr2=true)
                 elseif x isa RmaMh
-                    kw = Dict{Symbol,Any}(:measure => x.measure, :correct => correct, :level => x.level)
+                    kw = Dict{Symbol,Any}(:measure => x.measure, :correct => something(correct, true), :level => x.level)
                     add === nothing || (kw[:add] = add); to === nothing || (kw[:to] = to); drop00 === nothing || (kw[:drop00] = drop00)
                     rma_mh(; ai=tables.ai[keep], bi=tables.bi[keep], ci=tables.ci[keep], di=tables.di[keep], kw...)
                 else
@@ -121,3 +129,7 @@ function baujat(x::Union{RmaUni,RmaMh,RmaPeto}; xlim=nothing, ylim=nothing, xlab
     fig = draw ? render_trace(r.calls; file=file) : nothing
     return (x=xhati[not_na], y=yhati[not_na], ids=ids_all[not_na], slab=slab_all[not_na], trace=r.calls, fig=fig)
 end
+
+# R: baujat.rma() stops for objects of class "rma.mv" (and rma.glmm, which also has no method) with .chkclass()'s text
+baujat(x::Union{RmaMv,RmaGlmm}, args...; kwargs...) =
+    throw(ArgumentError("Method not available for objects of class \"$(x isa RmaMv ? "rma.mv" : "rma.glmm")\"."))

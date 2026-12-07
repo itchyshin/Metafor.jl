@@ -17,7 +17,7 @@ using .Metafor
 const MP = Metafor
 
 const ORACLE = let p1 = joinpath(@__DIR__, "..", "..", "planning", "w1", "oracle-escalc.json"),
-                   p2 = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w1/oracle-escalc.json"
+                   p2 = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w1/oracle-escalc.json")
     isfile(p1) ? p1 : p2
 end
 const oracle = JSON.parsefile(ORACLE)

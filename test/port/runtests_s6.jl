@@ -30,7 +30,7 @@ include(joinpath(@__DIR__, "..", "..", "src", "Metafor.jl"))
 using .Metafor
 const MP = Metafor
 
-const ORACLE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/p5/oracle-s6.json"
+const ORACLE = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/p5/oracle-s6.json")
 oracle = JSON.parsefile(ORACLE)
 const CASES = Dict(c["id"] => c for c in oracle["cases"])
 const META = oracle["meta"]

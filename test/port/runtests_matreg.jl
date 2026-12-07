@@ -10,8 +10,8 @@ using .Metafor
 Base.include(Metafor, joinpath(@__DIR__, "..", "..", "src", "port", "matreg.jl"))
 const matreg = Metafor.matreg
 
-const ORACLE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w5/oracle-w5-matreg.json"
-const OUT = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w5/out-jl-matreg.json"
+const ORACLE = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w5/oracle-w5-matreg.json")
+const OUT = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w5/out-jl-matreg.json")
 O = JSON.parsefile(ORACLE)
 tomat(v) = v isa AbstractVector && !isempty(v) && v[1] isa AbstractVector ? reduce(vcat, [[x === nothing ? NaN : Float64(x) for x in r]' for r in v]) : reshape([v isa Number ? Float64(v) : (v[1] === nothing ? NaN : Float64(v[1]))], 1, 1)
 MATS = Dict(k => (mat=tomat(v["mat"]), names=v["names"] isa AbstractVector ? [string(q) for q in v["names"]] : nothing) for (k, v) in O["mats"])

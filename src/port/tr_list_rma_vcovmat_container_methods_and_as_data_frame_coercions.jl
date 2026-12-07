@@ -58,7 +58,8 @@ _rows_el(v, idx) = v[idx]
     subset_list_rma(x, i=nothing)
 
 R: `[.list.rma`: rows `i` of every element before `slab` (rows of matrix elements). Returns `nothing` when the
-selection is empty or reaches outside the object (R then gets an NA label). `i` may be a function of `x`.
+selection is empty or reaches outside the object (R then gets an NA label). Negative indices drop rows (R: `x[-1]`), 0 is
+ignored, and mixing positive and negative indices is an error. `i` may be a function of `x`.
 """
 function subset_list_rma(x, i=nothing)
     l = _as_rmalist(x)
@@ -68,9 +69,19 @@ function subset_list_rma(x, i=nothing)
     out = Dict{Symbol,Any}(k => nt[k] for k in keys(nt))
     if i !== nothing
         i isa Function && (i = i(l))
-        idx = i isa AbstractVector{Bool} ? (length(i) == n ? findall(i) : throw(ArgumentError("Logical index must have length $n."))) :
-              collect(Int, i isa Integer ? [i] : i)
-        any(j -> j < 1 || j > n, idx) && return nothing
+        if i isa AbstractVector{Bool}
+            idx = length(i) == n ? findall(i) : throw(ArgumentError("Logical index must have length $n."))
+        else
+            idx = collect(Int, i isa Integer ? [i] : i)
+            if any(<(0), idx)         # R: negative indices drop rows (those beyond the last row are ignored); 0 may be mixed in
+                any(>(0), idx) && throw(ArgumentError("only 0's may be mixed with negative subscripts"))
+                drop = Set(-j for j in idx)
+                idx = [j for j in 1:n if !(j in drop)]
+            else
+                filter!(!=(0), idx)   # R: an index of 0 selects nothing
+            end
+        end
+        any(j -> j > n, idx) && return nothing
         for k in cols
             out[k] = _rows_el(nt[k], idx)
         end
@@ -151,6 +162,9 @@ function as_data_frame_list_rma(x)
     return RFrame(names, cols, String.(nt.slab))
 end
 
+# R: head(x, 0) and x[0] of a list.rma object are NULL, and as.data.frame(NULL) is a data frame without rows and columns
+as_data_frame_list_rma(::Nothing) = RFrame(String[], Any[], String[])
+
 """
     as_matrix_list_rma(x) -> RArray
 
@@ -171,10 +185,17 @@ function as_matrix_list_rma(x)
             push!(names, _rcolname(k)); push!(cols, Float64.(vec(v)))
         end
     end
+    drop = false
     if _is_transf(nt) && "se" in names
         keep = findall(!=("se"), names); names = names[keep]; cols = cols[keep]
+        drop = true                                    # R: out[, -j] drops a matrix with one row or one column
     end
     m = isempty(cols) ? zeros(0, 0) : reduce(hcat, cols)
+    if drop && size(m, 1) == 1
+        return NamedVec(names, vec(m[1, :]))
+    elseif drop && size(m, 2) == 1
+        return NamedVec(String.(nt.slab), m[:, 1])
+    end
     return RArray(m; dimnames=(String.(nt.slab), names))
 end
 
@@ -202,16 +223,21 @@ end
 
 _axis_pos(::Nothing, nm, n) = collect(1:n)
 _axis_pos(s::Colon, nm, n) = collect(1:n)
-_axis_pos(s::Integer, nm, n) = (1 <= s <= n || throw(BoundsError("subscript out of bounds")); [Int(s)])
+_axis_pos(s::Integer, nm, n) = s <= 0 ? _axis_pos([s], nm, n) : (1 <= s <= n || throw(ErrorException("subscript out of bounds")); [Int(s)])
 _axis_pos(s::AbstractVector{Bool}, nm, n) = findall(s)
 _axis_pos(s::AbstractString, nm, n) = _axis_pos([s], nm, n)
 function _axis_pos(s::AbstractVector, nm, n)
     if !isempty(s) && all(a -> a isa AbstractString, s)
-        nm === nothing && throw(BoundsError("subscript out of bounds"))
-        return [something(findfirst(==(a), nm), 0) for a in s] |> p -> (any(==(0), p) ? throw(BoundsError("subscript out of bounds")) : p)
+        nm === nothing && throw(ErrorException("subscript out of bounds"))
+        return [something(findfirst(==(a), nm), 0) for a in s] |> p -> (any(==(0), p) ? throw(ErrorException("subscript out of bounds")) : p)
     end
     p = collect(Int, s)
-    any(j -> j < 1 || j > n, p) && throw(BoundsError("subscript out of bounds"))
+    if any(<(0), p)            # R: negative subscripts drop those positions (beyond the last are ignored); 0 may be mixed in
+        any(>(0), p) && throw(ErrorException("only 0's may be mixed with negative subscripts"))
+        return [j for j in 1:n if !(-j in p)]
+    end
+    filter!(!=(0), p)          # R: a 0 selects nothing
+    any(>(n), p) && throw(ErrorException("subscript out of bounds"))
     return p
 end
 
@@ -246,7 +272,10 @@ function format_vcovmat(x::AbstractMatrix; digits::Integer=4, tol=10 * eps(Float
     any(==(0), size(m)) && return "< table of extent $(size(m, 1)) x $(size(m, 2)) >\n"
     fc(v, dg, flag) = isnan(v) ? "NA" : ((flag && v >= 0 ? " " : "") * _fixed(v, dg))
     drop0(s) = occursin('.', s) ? replace(replace(s, r"0+$" => ""), r"\.$" => "") : s
-    dg = max(0, min(digits, maximum(length(drop0(fc(v, digits, true))) for v in m) - 3))
+    # R: formatC() pads NA, Inf and -Inf to a common width of at least digits + 1 characters
+    special(v) = isnan(v) ? "NA" : v > 0 ? "Inf" : "-Inf"
+    wsp = max(digits + 1, maximum((length(special(v)) for v in m if !isfinite(v)); init=0))
+    dg = max(0, min(digits, maximum(isfinite(v) ? length(drop0(fc(v, digits, true))) : wsp for v in m) - 3))
     flag = any(v -> !isnan(v) && v < 0, m)
     xx = [isnan(v) ? na : (zero != "0" && abs(v) <= tol ? zero : fc(v, dg, flag)) for v in m]
     dn = x isa RArray ? x.dimnames : (nothing, nothing)
@@ -402,6 +431,7 @@ function format_list_anova(x::ListAnovaRma; digits=nothing)
     println(io)
     return String(take!(io))
 end
+format_list_anova(x; kw...) = throw(ArgumentError("Argument 'x' must be an object of class \"list.anova.rma\"."))
 
 # ------------------------------------------------------------------------------------------------------------ confint
 
@@ -410,7 +440,10 @@ end
 
 R: as.data.frame.confint.rma(): the fixed and/or random tables stacked (rbind) into one matrix.
 """
-function as_data_frame_confint(x::Confint; fixed::Bool=x.fixed !== nothing, random::Bool=x.random !== nothing)
+as_data_frame_confint(x::Confint; fixed::Bool=x.fixed !== nothing, random::Bool=x.random !== nothing) = _confint_table(x, fixed, random)
+
+# shared by the confint.rma and the selection-model confint results (both hold fixed, random, fixed_names, random_names)
+function _confint_table(x, fixed::Bool, random::Bool)
     blocks = Matrix{Float64}[]; rows = String[]
     if fixed && x.fixed !== nothing
         push!(blocks, x.fixed)

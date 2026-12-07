@@ -35,7 +35,9 @@ const _RDIGITS = (est=4, se=4, test=4, pval=4, ci=4, var=4, sevar=4, fit=4, het=
 
 function _rdigits(d)
     d === nothing && return _RDIGITS
-    r = d isa Integer ? map(_ -> Int(d), _RDIGITS) : merge(_RDIGITS, NamedTuple(d))
+    r = d isa Real ? map(_ -> Int(d), _RDIGITS) :
+        d isa AbstractVector{<:Real} && length(d) == 9 ? NamedTuple{keys(_RDIGITS)}(Tuple(Int.(d))) :   # stored 9-vector
+        merge(_RDIGITS, NamedTuple(d))
     r.pval <= 1 ? merge(r, (pval=2,)) : r          # p-values are always given to at least 2 digits
 end
 
@@ -121,12 +123,12 @@ function _rformat_num(v)
         wE = (neg ? 1 : 0) + (d > 0 ? 1 : 0) + d + 4 + ee
         if wF <= wE
             for i in fin
-                out[i] = _fixed(float(v[i]), rgt)
+                out[i] = _fixed(float(v[i]) + 0.0, rgt)    # + 0.0: R prints a negative zero without the sign
             end
         else
             fmt = Printf.Format("%." * string(d) * "e")
             for i in fin
-                out[i] = Printf.format(fmt, float(v[i]))
+                out[i] = Printf.format(fmt, float(v[i]) + 0.0)
             end
         end
     end

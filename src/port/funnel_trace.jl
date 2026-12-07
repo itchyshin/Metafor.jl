@@ -50,6 +50,7 @@ function funnel_trace(x; rec=nothing, yaxis::AbstractString="sei", xlim=nothing,
     r = rec === nothing ? Recorder() : rec
     yaxis in ("sei", "vi", "seinv", "vinv", "ni", "ninv", "sqrtni", "sqrtninv", "lni", "wi") ||
         throw(ArgumentError("'arg' should be one of “sei”, “vi”, “seinv”, “vinv”, “ni”, “ninv”, “sqrtni”, “sqrtninv”, “lni”, “wi”"))
+    type in (:rstandard, :rstudent) || throw(ArgumentError("'arg' should be one of “rstandard”, “rstudent”"))   # R: match.arg()
     isuni = x isa RmaUni
     int_only = (isuni || x isa RmaMv || x isa RmaLs || x isa RmaGlmm) ? x.int_only : true
     atransf_f = atransf isa Function ? atransf : nothing
@@ -66,7 +67,7 @@ function funnel_trace(x; rec=nothing, yaxis::AbstractString="sei", xlim=nothing,
     # (of an rma_mv fit, R's x$k.all counts the rows before 'subset': _rkall)
     kall = k_all !== nothing ? Int(k_all) : x isa Union{Rma,_PlotFitView} ? _rkall(x) : hasproperty(x, :k_all) ? x.k_all : length(x.yi_f)
     istf = fill !== nothing                # R: inherits(x, "rma.uni.trimfill")
-    slabv = slab === nothing ? x.slab : String[string(s) for s in slab]
+    slabv = slab === nothing ? x.slab : String[s === missing ? "NA" : string(s) for s in slab]     # R: an NA label is drawn as "NA"
     if slab !== nothing && !istf           # (the labels of a trim-and-fill result are those of its studies already)
         length(slab) == kall || throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not correspond to the size of the original dataset ($kall)."))
     end

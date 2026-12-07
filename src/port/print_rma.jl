@@ -268,15 +268,15 @@ Base.show(io::IO, s::SummaryRmaX) = show(io, getfield(s, :x))
 The text R prints for `x`: a fitted model (`rma_uni`, `rma_ls`, `rma_mh`, `rma_peto`), its `summary`, or a result of `predict`,
 `confint`, `anova`, `leave1out`, `blup`, `ranef`.
 """
-function rtext(x; digits=nothing, showfit::Bool=false, signif_stars::Bool=true, signif_legend=nothing, num::Bool=false)
+function rtext(x; digits=nothing, showfit::Union{Bool,Nothing}=nothing, signif_stars::Bool=true, signif_legend=nothing, num::Bool=false)
+    x isa Union{Number,AbstractString,Nothing,Missing} && throw(ArgumentError("Argument 'x' must be an object of class \"rma.uni\"."))
     io = IOBuffer()
     sl = signif_legend === nothing ? signif_stars : signif_legend
-    if x isa SummaryRmaX
-        _print_any(io, getfield(x, :x); digits=digits, showfit=true, signif_stars=signif_stars, signif_legend=sl, num=num)
-    elseif x isa SummaryRma
-        _print_any(io, getfield(x, :x); digits=digits, showfit=true, signif_stars=signif_stars, signif_legend=sl, num=num)
+    if x isa SummaryRmaX || x isa SummaryRma
+        dg = digits === nothing ? getfield(x, :digits) : digits    # R: print(summary(x, digits = d)) uses d
+        _print_any(io, getfield(x, :x); digits=dg, showfit=something(showfit, true), signif_stars=signif_stars, signif_legend=sl, num=num)
     elseif x isa RmaUni || x isa RmaLs || _ismhp(x)
-        _print_any(io, x; digits=digits, showfit=showfit, signif_stars=signif_stars, signif_legend=sl, num=num)
+        _print_any(io, x; digits=digits, showfit=something(showfit, false), signif_stars=signif_stars, signif_legend=sl, num=num)
     else
         _print_result(io, x; digits=digits)
     end

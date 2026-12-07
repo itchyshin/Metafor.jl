@@ -28,8 +28,8 @@ function getmfopt(name=nothing; default=nothing)
         if opt isa AbstractVector
             i = findlast(p -> p.first == String(name), opt)
             opt = i === nothing ? nothing : opt[i].second
-        else
-            opt = nothing
+        elseif opt !== nothing
+            throw(ErrorException("subscript out of bounds"))   # R: opt[[x]] on a non-list option value
         end
     end
     return opt === nothing ? default : opt

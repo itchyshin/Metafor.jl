@@ -347,7 +347,15 @@ function _make_names1(s::AbstractString)
     out
 end
 "make.names(x, unique = TRUE)"
-_make_names(x::AbstractVector; unique=true) = (v = String[_make_names1(s) for s in x]; unique ? _make_unique(v) : v)
+function _make_names(x::AbstractVector; unique=true)
+    v = String[_make_names1(s) for s in x]
+    unique || return v
+    # R: o <- order(names != names0); names[o] <- make.unique(names[o]), so names that make.names left unchanged keep their form
+    o = sortperm(v .!= String[_str(s) for s in x])   # sortperm is stable, as order() is
+    out = copy(v)
+    out[o] = _make_unique(v[o])
+    out
+end
 
 "charmatch(): index, `0` when ambiguous, `nothing` when no match"
 function _charmatch(x::AbstractString, table::AbstractVector)
@@ -1335,11 +1343,50 @@ end
 _matchfun(f::Function) = f
 # R function names that mean something else in Julia (or live elsewhere): match.fun() finds R's version
 _rmat_t(x) = x isa AbstractMatrix ? Matrix(transpose(x)) : x
-_rmat_mean(x) = (v = [e for e in x]; any(ismissing, v) ? missing : sum(v) / length(v))
+# blsplit() hands `args` to the function (R: do.call(fun, c(block, args))), so mean, sum, max and min take R's own arguments:
+# mean(x, trim = 0, na.rm = FALSE, ...) and sum / max / min(..., na.rm = FALSE). `na.rm` can also be written `na_rm` (a NamedTuple key).
+_rna(e) = ismissing(e) || (e isa AbstractFloat && isnan(e))
+_rnarm(kw) = get(kw, Symbol("na.rm"), get(kw, :na_rm, false)) === true
+function _rmat_mean(x, pos...; kw...)
+    trim = length(pos) >= 1 ? pos[1] : get(kw, :trim, 0)       # R: the second and third positional arguments are trim and na.rm
+    narm = length(pos) >= 2 ? pos[2] === true : _rnarm(kw)
+    v = vec([e for e in x])
+    narm && (v = filter(!_rna, v))
+    any(ismissing, v) && return missing
+    n = length(v)
+    n == 0 && return NaN
+    if trim > 0                                                # R mean.default: NA if any NA, the median from trim = 0.5, else drop floor(n * trim) values at each end
+        any(_rna, v) && return missing
+        v = Base.sort(v)
+        trim >= 0.5 && return isodd(n) ? v[(n + 1) ÷ 2] : (v[n ÷ 2] + v[n ÷ 2 + 1]) / 2
+        lo = floor(Int, n * trim) + 1
+        v = v[lo:(n + 1 - lo)]
+    end
+    sum(v) / length(v)
+end
+# sum, max, min: any further value (named or not, except na.rm) is part of the data, as in R's sum(...), max(...), min(...)
+function _rmat_agg(f, empty, x, pos...; kw...)
+    isempty(pos) && isempty(kw) && return f(x)
+    v = Any[]; append!(v, x)
+    for a in pos; a isa Union{AbstractArray,Tuple} ? append!(v, a) : push!(v, a); end
+    for (k, a) in kw
+        k in (Symbol("na.rm"), :na_rm) && continue
+        a isa Union{AbstractArray,Tuple} ? append!(v, a) : push!(v, a)
+    end
+    _rnarm(kw) && (v = filter(!_rna, v))
+    any(ismissing, v) && return missing
+    if isempty(v)
+        f === sum || @warn "no non-missing arguments to $(f === maximum ? "max" : "min"); returning $(f === maximum ? "-Inf" : "Inf")"
+        return empty
+    end
+    f(Float64[e for e in v])
+end
 _rmat_cov2cor(x) = (d = 1 ./ sqrt.(diag(x)); d .* x .* d')
 _RFUNS = Dict{String,Function}("t" => _rmat_t, "solve" => x -> inv(Matrix(x)), "mean" => _rmat_mean, "sqrt" => x -> sqrt.(x),
                                "exp" => x -> exp.(x), "log" => x -> log.(x), "abs" => x -> abs.(x), "cov2cor" => _rmat_cov2cor,
-                               "sum" => x -> sum(x), "max" => x -> maximum(x), "min" => x -> minimum(x), "diag" => x -> diag(x))
+                               "sum" => (x, a...; kw...) -> _rmat_agg(sum, 0.0, x, a...; kw...),
+                               "max" => (x, a...; kw...) -> _rmat_agg(maximum, -Inf, x, a...; kw...),
+                               "min" => (x, a...; kw...) -> _rmat_agg(minimum, Inf, x, a...; kw...), "diag" => x -> diag(x))
 function _matchfun(s::AbstractString)
     haskey(_RFUNS, s) && return _RFUNS[s]
     sym = Symbol(s)

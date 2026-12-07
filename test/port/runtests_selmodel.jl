@@ -14,7 +14,7 @@ include(joinpath(@__DIR__, "..", "..", "src", "Metafor.jl"))
 using .Metafor
 const SM = Metafor
 
-const ROOT = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w4/"
+const ROOT = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w4/")
 O = JSON.parsefile(ROOT * "oracle-w4-selmodel.json")
 isnul(v) = v === nothing || (v isa AbstractDict && isempty(v))
 const ONLY = get(ENV, "SEL_ONLY", "")

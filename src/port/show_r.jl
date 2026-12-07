@@ -291,7 +291,7 @@ const _CUMUL_COLS = ("k", "estimate", "se", "zval", "tval", "pval", "ci.lb", "ci
 function _rtext_of(x::CumulRma, d)
     ks = [k for k in _CUMUL_COLS if haskey(x, k)]
     nt = NamedTuple{Tuple(Symbol.(replace.(ks, "." => "_")))}(Tuple(Float64.(x[k]) for k in ks))
-    nt = merge(nt, (slab=String.(x["slab"]), transf=get(x, "transf", false) === true))
+    nt = merge(nt, (slab=string.(x["slab"]), transf=get(x, "transf", false) === true))
     return rtext(RmaList(nt, "list.rma"); digits=d)
 end
 
@@ -323,6 +323,30 @@ robust(x::RmaLs, cl=nothing; kw...) = throw(ArgumentError("Method not available 
 robust(x::RmaUniSelmodel, cl=nothing; kw...) = throw(ArgumentError("Method not available for objects of class \"rma.uni.selmodel\"."))
 # rma.glmm has its own method (glmm_methods.jl, same R text); naming it here too made robust(::RmaGlmm) ambiguous
 robust(x::Union{RmaMh,RmaPeto}, cl=nothing; kw...) = throw(ArgumentError(_r_nomethod_msg(x, "robust")))
+
+# PARITY-PLAN work package 7 (5 Dec 2026): a sweep of R 5.3-4 over generic x model class found more calls where R stops with a fixed text and the
+# port stopped with a Julia MethodError, KeyError or FieldError, or (leave1out on rma.glmm) returned a result. The texts are R's.
+# R: UseMethod() finds no method for the class
+permutest(x::Union{RmaMh,RmaPeto}; kwargs...) = throw(ArgumentError(_r_nomethod_msg(x, "permutest")))
+profile(x::Union{RmaMh,RmaPeto}; kwargs...) = throw(ArgumentError(_r_nomethod_msg(x, "profile")))
+selmodel(x::Union{RmaMh,RmaPeto,RmaMv,RmaGlmm}, args...; kwargs...) = throw(ArgumentError(_r_nomethod_msg(x, "selmodel")))
+leave1out(x::RmaGlmm; kwargs...) = throw(ArgumentError(_r_nomethod_msg(x, "leave1out")))
+influence(x::RmaGlmm; kwargs...) = throw(ArgumentError(_r_nomethod_msg(x, "influence")))
+dfbetas(x::RmaGlmm; kwargs...) = throw(ArgumentError(_r_nomethod_msg(x, "dfbetas")))
+hc(x::RmaGlmm; kwargs...) = throw(ArgumentError(_r_nomethod_msg(x, "hc")))
+InfluenceFamily.cumul(x::RmaGlmm; kwargs...) = throw(ArgumentError(_r_nomethod_msg(x, "cumul")))
+# R: .chkclass(class(x), notav = ...) in regtest(), tes(), fsn(), hettest()
+_notavail_msg(cls) = "Method not available for objects of class \"$cls\"."
+for f in (:regtest, :tes, :fsn, :hettest)
+    @eval $f(x::RmaUniSelmodel, args...; kwargs...) = throw(ArgumentError(_notavail_msg("rma.uni.selmodel")))
+    @eval $f(x::RobustRma, args...; kwargs...) = throw(ArgumentError(_notavail_msg("robust.rma")))
+end
+tes(x::RmaGlmm, args...; kwargs...) = throw(ArgumentError(_notavail_msg("rma.glmm")))
+hettest(x::RmaGlmm, args...; kwargs...) = throw(ArgumentError(_notavail_msg("rma.glmm")))
+# R: llplot() takes a measure; given a model object it stops in .chkclass(class(measure), notap = "rma", type = "Function")
+_llplot_cls(x) = x isa RobustRma ? "robust.rma" : x isa RmaUniSelmodel ? "rma.uni.selmodel" : x isa RmaLs ? "rma.ls" : x isa RmaGlmm ? "rma.glmm" :
+                 x isa RmaMv ? "rma.mv" : x isa RmaMh ? "rma.mh" : x isa RmaPeto ? "rma.peto" : "rma.uni"
+llplot(x::Union{Rma,RobustRma}, args...; kwargs...) = throw(ArgumentError("Function not applicable to objects of class \"$(_llplot_cls(x))\"."))
 
 # R: confint.rma.uni() on a robust.rma object: the random-effects part is that of the fit, `fixed = TRUE` gives the
 # cluster-robust confidence intervals

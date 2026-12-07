@@ -572,12 +572,31 @@ function _design(spec, data, k)
     throw(ArgumentError("Unsupported specification for 'mods'/'scale'."))
 end
 
+# R: the regular expression of grep(btt, Xnames). R stops with "invalid regular expression '<p>', reason '<why>'"; the PCRE messages
+# with a clear counterpart in R's engine (TRE) are given R's text, any other PCRE message is passed on unchanged
+const _RREGEX_REASONS = ("missing terminating ]" => "Missing ']'", "missing closing parenthesis" => "Missing ')'",
+                         "\\ at end of pattern" => "Trailing backslash", "unknown POSIX class name" => "Unknown character class name",
+                         "reference to non-existent subpattern" => "Invalid back reference",
+                         "range out of order in character class" => "Invalid character range",
+                         "numbers out of order in {} quantifier" => "Invalid contents of {}")
+function _rregex(pattern::AbstractString)
+    try
+        return Regex(pattern)
+    catch err
+        msg = sprint(showerror, err)
+        for (pcre, why) in _RREGEX_REASONS
+            occursin(pcre, msg) && throw(ArgumentError("invalid regular expression '$pattern', reason '$why'"))
+        end
+        rethrow()
+    end
+end
+
 function _set_btt(btt, p, int_incl, Xnames)
     if btt === nothing
         return p > 1 ? (int_incl ? collect(2:p) : collect(1:p)) : [1]
     end
     if btt isa AbstractString
-        r = findall(n -> occursin(Regex(btt), n), Xnames)          # R: grep(btt, Xnames), a regular expression
+        rx = _rregex(btt); r = findall(n -> occursin(rx, n), Xnames)          # R: grep(btt, Xnames), a regular expression
         isempty(r) && throw(ArgumentError("Cannot identify coefficient(s) corresponding to the specified 'btt' string."))
         return r
     end

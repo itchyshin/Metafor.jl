@@ -29,9 +29,10 @@ EsFactor(x::AbstractVector) =
             Union{Missing,String}[ismissing(v) ? missing : String(v) for v in x])
 Base.size(f::EsFactor) = size(f.vals)
 Base.getindex(f::EsFactor, i::Integer) = f.vals[i]
-Base.getindex(f::EsFactor, I::AbstractVector) = EsFactor(f.levels, f.vals[I])
-Base.getindex(f::EsFactor, I::AbstractVector{Bool}) = EsFactor(f.levels, f.vals[I])
+Base.getindex(f::EsFactor, I::AbstractVector) = EsFactor(f.levels, f.vals[_factor_pos(I, length(f.vals))])
 Base.setindex!(f::EsFactor, v, i::Integer) = (f.vals[i] = v)
+# a copy keeps the levels (the default copy of an AbstractVector would give a plain vector of labels)
+Base.copy(f::EsFactor) = EsFactor(copy(f.levels), copy(f.vals))
 
 """
     EsCol(name, v, attrs)
@@ -59,7 +60,9 @@ struct EsFrame
     rownames::Vector{String}
     rn_int::Bool
     attrs::Vector{Pair{String,Any}}
+    rn_explicit::Bool      # integer row names stored as they are (R: after `[` on rows), so not R's automatic ones even if they are 1:n
 end
+EsFrame(cols, rownames, rn_int::Bool, attrs) = EsFrame(cols, rownames, rn_int, attrs, false)
 function EsFrame(cols::Vector{EsCol}; rownames=nothing, rn_int=true, attrs=Pair{String,Any}[])
     n = isempty(cols) ? (rownames === nothing ? 0 : length(rownames)) : length(cols[1].v)
     rn = rownames === nothing ? string.(1:n) : String.(rownames)
@@ -68,7 +71,7 @@ end
 Base.size(f::EsFrame) = (isempty(f.cols) ? length(f.rownames) : length(f.cols[1].v), length(f.cols))
 Base.names(f::EsFrame) = [c.name for c in f.cols]
 """`true` when the row names are R's automatic ones (`.row_names_info(x) < 0`)."""
-es_rownames_auto(f::EsFrame) = f.rn_int && f.rownames == string.(1:length(f.rownames))
+es_rownames_auto(f::EsFrame) = f.rn_int && !f.rn_explicit && f.rownames == string.(1:length(f.rownames))
 function Base.getindex(f::EsFrame, name::AbstractString)
     for c in f.cols
         c.name == name && return c.v
@@ -165,8 +168,8 @@ _vtypes(v::AbstractVector) = String.(v)
 
 # cmicalc(): small-sample bias correction for SMDs
 function _cmicalc(mi, correct)
-    if correct isa Bool
-        method = correct ? "exact" : "none"
+    if correct isa Bool || ismissing(correct)   # R: is.logical(method); ifelse(isTRUE(method), "exact", "none")
+        method = correct === true ? "exact" : "none"
     else
         cs = correct isa AbstractString ? String(correct) : ""
         opts = ["exact", "approx"]
@@ -1796,11 +1799,12 @@ _es_tovalues(v::AbstractVector{<:Real}) = Union{Missing,Float64}[float(x) for x 
 
 """`es_frame(data)`: convert a `NamedTuple`/`Dict` of columns (or an `Escalc`) to an [`EsFrame`](@ref) (R: `data.frame(data)`)."""
 es_frame(f::EsFrame) = f
+_es_colv(v) = v isa EsFactor ? v : collect(v)      # a factor column stays a factor (R: data.frame() keeps it)
 function es_frame(d::NamedTuple)
-    EsFrame(EsCol[EsCol(String(k), collect(v)) for (k, v) in pairs(d)])
+    EsFrame(EsCol[EsCol(String(k), _es_colv(v)) for (k, v) in pairs(d)])
 end
 function es_frame(d::AbstractDict)
-    EsFrame(EsCol[EsCol(String(k), collect(v)) for (k, v) in d])
+    EsFrame(EsCol[EsCol(String(k), _es_colv(v)) for (k, v) in d])
 end
 # a DataFrame or any other Tables.jl table
 function es_frame(d)
@@ -1836,7 +1840,7 @@ function _es_rowsub(f::EsFrame, mask::AbstractVector{Bool})
         end
         push!(cols, EsCol(c.name, c.v[mask], at))
     end
-    EsFrame(cols, f.rownames[mask], false, copy(f.attrs))
+    EsFrame(cols, f.rownames[mask], f.rn_int, copy(f.attrs), f.rn_int)
 end
 
 # dat[[name]][mask] <- vals  (the column is created, NA elsewhere, when it does not exist yet)
@@ -2093,7 +2097,7 @@ function escalc(measure=_NoMeasure(); yi=nothing, vi=nothing, sei=nothing, data=
     end
     local dat::EsFrame
     if has_data && append
-        dat = EsFrame(EsCol[EsCol(c.name, copy(c.v), copy(c.attrs)) for c in dframe.cols], copy(dframe.rownames), dframe.rn_int, Pair{String,Any}[])
+        dat = EsFrame(EsCol[EsCol(c.name, copy(c.v), copy(c.attrs)) for c in dframe.cols], copy(dframe.rownames), dframe.rn_int, Pair{String,Any}[], dframe.rn_explicit)
         has(nm) = any(c -> c.name == nm, dat.cols)
         colv(nm) = dat.cols[findfirst(c -> c.name == nm, dat.cols)].v
         yi_rep = (replace || !has(vn1)) ? trues(k) : Bool[ismissing(x) || (x isa Number && isnan(x)) for x in colv(vn1)]
@@ -2156,7 +2160,7 @@ function escalc(measure=_NoMeasure(); yi=nothing, vi=nothing, sei=nothing, data=
         v = _es_eattr(attrs_in, nm)
         v === nothing || push!(fa, nm => v)
     end
-    frame = EsFrame(dat.cols, dat.rownames, dat.rn_int, fa)
+    frame = EsFrame(dat.cols, dat.rownames, dat.rn_int, fa, dat.rn_explicit)
     ycol = frame.cols[findfirst(c -> c.name == vn1, frame.cols)].v
     vcol = frame.cols[findfirst(c -> c.name == vn2, frame.cols)].v
     carried = nothing

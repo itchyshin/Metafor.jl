@@ -9,7 +9,7 @@ using JSON
 include(joinpath(@__DIR__, "..", "..", "src", "Metafor.jl"))
 using .Metafor
 
-const ORACLE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/p5/oracle-s4s7.json"
+const ORACLE = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/p5/oracle-s4s7.json")
 oracle = JSON.parsefile(ORACLE)
 const YI = Float64.(oracle["yi"]); const VI = Float64.(oracle["vi"]); const ABLAT = Float64.(oracle["ablat"])
 const CTL = (threshold=1e-12, maxiter=1000)

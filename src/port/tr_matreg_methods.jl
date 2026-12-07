@@ -285,7 +285,7 @@ function sigma end
     vcov(x::Matreg)
     confint(x::Matreg; level, digits)
     predict(x::Matreg, newmods; intercept, addx, level, adjust, digits, ...)
-    AIC(x::Matreg; REML=false), BIC(x::Matreg; REML=false), sigma(x::Matreg; REML=true)
+    AIC(x::Matreg, others...; correct=false, REML=false, names), BIC(x::Matreg, others...; REML=false, names), sigma(x::Matreg; REML=true)
     summary(x::Matreg; digits)
 
 R's methods for `matreg` objects (see [`matreg_coef`](@ref), [`matreg_vcov`](@ref), [`matreg_confint`](@ref),
@@ -300,7 +300,7 @@ function predict(x::Matreg, newmods=nothing; kwargs...)
     nm = pop!(kw, :newmods, newmods)
     return matreg_predict(x, nm; kw...)
 end
-AIC(x::Matreg; REML::Bool=false) = matreg_AIC(x; REML=REML)
-BIC(x::Matreg; REML::Bool=false) = matreg_BIC(x; REML=REML)
+AIC(x::Matreg, others::Matreg...; kwargs...) = matreg_AIC(x, others...; kwargs...)
+BIC(x::Matreg, others::Matreg...; kwargs...) = matreg_BIC(x, others...; kwargs...)
 sigma(x::Matreg; REML::Bool=true) = matreg_sigma(x; REML=REML)
 Base.summary(x::Matreg; digits=nothing) = matreg_summary(x; digits=digits)

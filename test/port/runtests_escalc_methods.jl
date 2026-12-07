@@ -22,7 +22,7 @@ using .Metafor.EscalcMethods
 const EM = Metafor.EscalcMethods
 using Statistics: median, mean
 
-const ORACLE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w1/oracle-escalc.json"
+const ORACLE = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w1/oracle-escalc.json")
 const oracle = JSON.parsefile(ORACLE)
 const CASES = [c for c in oracle["cases"] if c["group"] in ("G-methods", "H-aggregate")]
 const BYID = Dict(c["id"] => c for c in CASES)

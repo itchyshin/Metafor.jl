@@ -18,7 +18,7 @@ include(joinpath(@__DIR__, "..", "..", "src", "port", "reshape.jl"))
 using .Reshape
 import .Reshape: nrow, labels
 
-const ORACLE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w1/oracle-reshape.json"
+const ORACLE = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w1/oracle-reshape.json")
 
 # =============================================================================================
 # R values used by the interpreter

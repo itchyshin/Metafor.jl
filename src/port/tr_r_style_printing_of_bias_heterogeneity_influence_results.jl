@@ -7,7 +7,8 @@
 # Each `rtext_*` function returns the text R's print() writes to the console (no colour styling), including the blank
 # lines of R's .space().  The bias and influence functions return plain dictionaries without a class or digits, so the printer is
 # chosen by name and `digits` defaults to R's 4.  Differences from R:
-#   * rtext_regtest(ret_fit=true) needs the fitted model, which regtest() does not keep: it throws.
+#   * rtext_regtest(ret_fit=true) prints the fitted model that regtest() keeps (the rma fit, or the summary of the weighted lm
+#     with its coefficient table; a lm with no residual degrees of freedom is not supported).
 #   * rtext_vif with a coefficient table needs the full table ("estimate", "se", "zval"/"tval", "df", "pval", "ci.lb",
 #     "ci.ub", "rownames"); vif(table=true) stores only estimate and se, so pass a completed table.
 #   * R's message("No values to print.") (infonly with no influential study) becomes a @warn and "" is returned.
@@ -41,6 +42,9 @@ function _trp_digits(xdigits=nothing, digits=nothing)
 end
 
 _trp_get(x, k, default=nothing) = haskey(x, k) ? x[k] : default
+# R: .chkclass(class(x), must = cls) of the print methods; a result is told by the elements that its print method reads
+_trp_chk(x, cls, ks...) = (applicable(haskey, x, "digits") && all(k -> haskey(x, k), ks)) ||
+    throw(ArgumentError("Argument 'x' must be an object of class \"$cls\"."))
 _trp_na(v) = v === nothing || ismissing(v) || (v isa AbstractFloat && isnan(v))
 _trp_fx(v, d; flag="") = fmtx(_trp_na(v) ? NaN : float(v); digits=d, flag=flag).values[1]
 _trp_fxv(v, d) = String[_trp_fx(z, d) for z in v]
@@ -126,6 +130,7 @@ end
 The text R's `print.fsn()` writes for a result of [`fsn`](@ref).
 """
 function rtext_fsn(x; digits=nothing)
+    _trp_chk(x, "fsn", "type", "pval", "alpha")
     d = _trp_digits(_trp_get(x, "digits"), digits)
     io = IOBuffer()
     typ = x["type"]; est = _trp_get(x, "est"); pval = x["pval"]; alpha = x["alpha"]; target = _trp_get(x, "target")
@@ -170,6 +175,147 @@ function rtext_fsn(x; digits=nothing)
     return String(take!(io))
 end
 
+# ------------------------------------------------------------------------------------------------- print.summary.lm
+# R: format(v, digits = digits) of a numeric vector: one common notation, the fewest decimals that show every element to
+# `digits` significant digits (fixed unless the scientific form is strictly narrower), as R's formatReal().
+function _trp_fmtd(v, digits::Integer)
+    out = fill("NA", length(v))
+    fin = [i for i in eachindex(v) if !_trp_na(v[i]) && isfinite(v[i])]
+    if !isempty(fin)
+        neg = false; rgt = 0; mxsl = typemin(Int); mxl = typemin(Int); mxns = 1; mxe = typemin(Int); mne = typemax(Int)
+        for i in fin
+            x = float(v[i])
+            if x == 0
+                kp = 0; nsig = 1
+            else
+                m, e = split(Printf.format(Printf.Format("%." * string(digits - 1) * "e"), abs(x)), 'e')
+                kp = parse(Int, e)
+                nsig = max(1, length(rstrip(replace(m, "." => ""), '0')))
+            end
+            negi = x < 0
+            negi && (neg = true)
+            left = kp + 1
+            sleft = (negi ? 1 : 0) + (left <= 0 ? 1 : left)
+            rgt = max(rgt, nsig - kp - 1)
+            mxl = max(mxl, left); mxsl = max(mxsl, sleft); mxns = max(mxns, nsig)
+            mxe = max(mxe, kp); mne = min(mne, kp)
+        end
+        mxl < 0 && (mxsl = 1 + (neg ? 1 : 0))
+        rgt = max(rgt, 0)
+        wF = mxsl + rgt + (rgt != 0 ? 1 : 0)
+        ee = (mxe >= 100 || mne <= -100) ? 2 : 1
+        d = mxns - 1
+        wE = (neg ? 1 : 0) + (d > 0 ? 1 : 0) + d + 4 + ee
+        for i in fin
+            out[i] = wF <= wE ? Printf.format(Printf.Format("%." * string(rgt) * "f"), float(v[i])) :
+                     Printf.format(Printf.Format("%." * string(d) * "e"), float(v[i]))
+        end
+    end
+    for i in eachindex(v)
+        (!_trp_na(v[i]) && isinf(v[i])) && (out[i] = v[i] > 0 ? "Inf" : "-Inf")
+    end
+    w = maximum(length, out; init=0)
+    return [lpad(o, w) for o in out]       # format() pads a vector to a common width
+end
+
+# R: format.pval(pv, digits, eps = .Machine$double.eps)
+function _trp_formatpval(pv, digits::Integer)
+    eps_ = Base.eps(Float64)
+    r = fill("", length(pv))
+    is0 = [!_trp_na(p) && p < eps_ for p in pv]
+    nn = [i for i in eachindex(pv) if !is0[i] && !_trp_na(pv[i])]
+    rr = String[]
+    if !isempty(nn)
+        expo = [floor(log10(pv[i] > 0 ? pv[i] : 1e-50)) for i in nn]
+        fixp = [e >= -3 || (e == -4 && digits > 1) for e in expo]
+        rr = fill("", length(nn))
+        any(fixp) && (rr[fixp] = _trp_fmtd(float.(pv[nn][fixp]), digits))
+        any(!, fixp) && (rr[.!fixp] = _trp_fmtd(float.(pv[nn][.!fixp]), digits))
+        r[nn] = rr
+    end
+    if any(is0)
+        dg = max(1, digits - 2)
+        if !isempty(nn)
+            nc = maximum(length, rr)
+            (dg > 1 && dg + 6 > nc) && (dg = max(1, nc - 7))
+            sep = (dg == 1 && nc <= 6) ? "" : " "
+        else
+            sep = dg == 1 ? "" : " "
+        end
+        r[is0] .= string("<", sep, strip(_trp_fmtd([eps_], dg)[1]))
+    end
+    for i in eachindex(pv)
+        _trp_na(pv[i]) && (r[i] = "NA")
+    end
+    return r
+end
+
+# R: print(<named numeric vector>, digits = digits): common width, `cell + " "`, wrapped at 80 columns
+function _trp_named_numeric(io, nm::Vector{String}, vals::Vector{String})
+    w = maximum(length, vcat(nm, vals); init=0)
+    per = max(1, div(80, w + 1))
+    for st in 1:per:length(nm)
+        js = st:min(st + per - 1, length(nm))
+        print(io, join((lpad(nm[j], w) * " " for j in js)), "\n")
+        print(io, join((lpad(vals[j], w) * " " for j in js)), "\n")
+    end
+end
+
+# R: print(summary(lm(yi ~ 0 + X, weights = 1/vi))) with digits = max(3, getOption("digits") - 3) = 4
+function _trp_print_summary_lm(io, fit; digits::Integer=4)
+    X = fit.X; yi = fit.yi; w = 1 ./ fit.vi
+    n, p = size(X)
+    rdf = n - p
+    rdf < 1 && throw(ArgumentError("print of a weighted lm with no residual degrees of freedom is not supported."))
+    inv = Symmetric(X' * (w .* X)) \ Matrix(1.0 * LinearAlgebra.I, p, p)
+    b = inv * (X' * (w .* yi))
+    fitted = X * b
+    res = yi .- fitted
+    rss = sum(w .* res .^ 2); resvar = rss / rdf
+    se = sqrt.(resvar .* diag(inv)); tv = b ./ se
+    pv = 2 .* ccdf.(TDist(rdf), abs.(tv))
+    cn = [string("X", nm) for nm in fit.names]
+    wres = sqrt.(w) .* res
+    print(io, "\nCall:\nlm(formula = yi ~ 0 + X, weights = 1/vi)\n\n")
+    print(io, (maximum(w) - minimum(w)) != 0 ? "Weighted " : "", "Residuals:\n")
+    if rdf > 5
+        q = [_plot_quantile7(sort(wres), pr) for pr in (0, 0.25, 0.5, 0.75, 1)]
+        mx = maximum(abs, q)
+        dz = mx > 0 ? max(0.0, (digits + 1) - log10(mx)) : digits + 1.0            # R 4.6: zapsmall(q, digits + 1)
+        q = [_rround(z, dz) for z in q]
+        _trp_named_numeric(io, ["Min", "1Q", "Median", "3Q", "Max"], _trp_fmtd(q, digits))
+    else
+        _trp_named_numeric(io, string.(1:n), _trp_fmtd(wres, digits))
+    end
+    print(io, "\nCoefficients:\n")
+    # printCoefmat(): Estimate / Std. Error formatted together, t value to dig.tst decimals, p-values by format.pval()
+    dig_tst = max(1, min(5, digits - 1))
+    cs = vcat(b, se); acs = filter(z -> isfinite(z) && z != 0, abs.(cs))
+    digmin = isempty(acs) ? [1, 1] : [1 + floor(log10(minimum(acs))), 1 + floor(log10(maximum(acs)))]
+    rd = max(1, maximum(digits .- digmin))
+    csf = _trp_fmtd([_rround(z, rd) for z in cs], digits)
+    tf = _trp_fmtd([_rround(z, dig_tst) for z in tv], digits)
+    pf_ = _trp_formatpval(pv, dig_tst)
+    cols = [csf[1:p], csf[p+1:end], tf, pf_]
+    cnm = ["Estimate", "Std. Error", "t value", "Pr(>|t|)"]
+    stars = any(<(0.1), pv)
+    if stars
+        sym = [z <= 0.001 ? "***" : z <= 0.01 ? "**" : z <= 0.05 ? "*" : z <= 0.1 ? "." : " " for z in pv]
+        sw = maximum(length, sym)
+        push!(cols, [rpad(z, sw) for z in sym]); push!(cnm, "")
+    end
+    _print_matrix(io, cn, cnm, cols; gap=1, trail=false)
+    stars && print(io, "---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n")
+    print(io, "\nResidual standard error: ", strip(_trp_fmtd([round(sqrt(resvar); sigdigits=digits)], 7)[1]), " on ", rdf, " degrees of freedom\n")
+    mss = sum(w .* fitted .^ 2)
+    r2 = mss / (mss + rss); adj = 1 - (1 - r2) * (n / rdf)
+    fstat = (mss / p) / resvar
+    pF = ccdf(FDist(p, rdf), fstat)
+    g(v) = Printf.format(Printf.Format("%." * string(digits) * "g"), v)
+    print(io, "Multiple R-squared:  ", g(r2), ",\tAdjusted R-squared:  ", g(adj), " \nF-statistic: ", g(fstat), " on ", p, " and ", rdf,
+          " DF,  p-value: ", strip(_trp_formatpval([pF], digits)[1]), "\n\n")
+end
+
 # ------------------------------------------------------------------------------------------------- print.regtest
 const _TRP_PRED = Dict("sei" => "Predictor: standard error", "vi" => "Predictor: sampling variance",
                        "ni" => "Predictor: sample size", "ninv" => "Predictor: inverse of the sample size",
@@ -183,8 +329,10 @@ const _TRP_LIMIT = Dict("sei" => "Limit Estimate (as sei -> 0):   ", "vi" => "Li
 
 The text R's `print.regtest()` writes for a result of [`regtest`](@ref).
 """
-function rtext_regtest(x; digits=nothing, ret_fit::Bool=false)
+function rtext_regtest(x; digits=nothing, ret_fit=nothing)
+    _trp_chk(x, "regtest", "model", "predictor", "zval")
     d = _trp_digits(_trp_get(x, "digits"), digits)
+    ret_fit = ret_fit === nothing ? _trp_get(x, "ret.fit") === true : ret_fit      # R: print(x, ret.fit = x$ret.fit)
     io = IOBuffer()
     model = x["model"]; pred = x["predictor"]; zval = x["zval"]; pval = x["pval"]
     ddf = _trp_get(x, "ddf"); est = _trp_get(x, "est")
@@ -196,8 +344,13 @@ function rtext_regtest(x; digits=nothing, ret_fit::Bool=false)
               " meta-regression model")
     end
     print(io, "\n", get(_TRP_PRED, pred, ""), "\n")
-    ret_fit && throw(ArgumentError("rtext_regtest(ret_fit=true) is not available: regtest() does not keep the fitted model."))
-    print(io, "\n")
+    if ret_fit
+        fit = _trp_get(x, "fit")
+        fit === nothing && throw(ArgumentError("This regtest result does not hold the fitted model."))
+        print(io, fit isa NamedTuple ? sprint(_trp_print_summary_lm, fit) : rtext(fit))
+    else
+        print(io, "\n")
+    end
     print(io, "Test for Funnel Plot Asymmetry: ")
     flag = (est !== nothing && _trp_sign(zval) != _trp_sign(est)) ? " " : ""
     dg = [d["test"], d["pval"]]
@@ -223,6 +376,7 @@ end
 The text R's `print.ranktest()` writes for a result of [`ranktest`](@ref).
 """
 function rtext_ranktest(x; digits=nothing)
+    _trp_chk(x, "ranktest", "tau", "pval")
     d = _trp_digits(_trp_get(x, "digits"), digits)
     return string("\n", "Rank Correlation Test for Funnel Plot Asymmetry", "\n\n", "Kendall's tau = ",
                   _trp_fx(x["tau"], d["est"]), ", p ", _trp_fp(x["pval"], d["pval"]; equal=true, sep=true), "\n", "\n")
@@ -238,6 +392,7 @@ _trp_quantile7(v, p) = _plot_quantile7(float.(collect(v)), p)
 The text R's `print.tes()` writes for a result of [`tes`](@ref).
 """
 function rtext_tes(x; digits=nothing)
+    _trp_chk(x, "tes", "O", "E", "theta")
     d = _trp_digits(_trp_get(x, "digits"), digits)
     io = IOBuffer()
     k = Int(x["k"]); theta = x["theta"]; theta = theta isa AbstractVector ? theta : [theta]
@@ -291,6 +446,7 @@ end
 The text R's `print.hc.rma.uni()` writes for a result of [`hc`](@ref).
 """
 function rtext_hc(x; digits=nothing)
+    _trp_chk(x, "hc.rma.uni", "tau2.rma", "method.rma")
     d = _trp_digits(_trp_get(x, "digits"), digits)
     sc(v) = v isa AbstractVector ? v[1] : v
     two(a, b, dg) = [_trp_fx(sc(x[a]), dg), _trp_fx(sc(x[b]), dg)]
@@ -318,6 +474,7 @@ const _TRP_HET = Dict("lrt" => "Likelihood ratio test", "wald" => "Wald-type tes
 The text R's `print.hettest()` writes for a result of [`hettest`](@ref).
 """
 function rtext_hettest(x; digits=nothing)
+    _trp_chk(x, "hettest", "test", "statistic", "boot")
     d = _trp_digits(_trp_get(x, "digits"), digits)
     io = IOBuffer()
     tests = x["test"] isa AbstractString ? [x["test"]] : x["test"]
@@ -353,6 +510,7 @@ end
 The text R's `print.vif.rma()` writes for a result of [`vif`](@ref).
 """
 function rtext_vif(x; digits=nothing, num::Bool=false)
+    _trp_chk(x, "vif.rma")
     d = _trp_digits(_trp_get(x, "digits"), digits)
     if haskey(x, "alpha") && x["alpha"] isa AbstractDict
         return string("\n", "Location Coefficients:\n", rtext_vif(x["beta"]; digits=d, num=num),
@@ -471,18 +629,33 @@ function _trp_listrma(io, names, cols, slab, d; select=nothing, rmspace::Bool=fa
 end
 
 """
+    rtext_listrma_pd(p; digits=nothing, rmspace=false) -> String
+
+The text R's `print.list.rma()` writes for a list.rma result that is held as an ordered dictionary (the elements before
+`slab` are the columns, `slab` the row names), such as `dfbetas()` of an `rma_uni` fit.
+"""
+function rtext_listrma_pd(p; digits=nothing, rmspace::Bool=false)
+    (applicable(haskey, p, "slab") && haskey(p, "slab")) || throw(ArgumentError("Argument 'x' must be an object of class \"list.rma\"."))
+    ks = String[k for (k, _) in p]
+    nm = ks[1:findfirst(==("slab"), ks)-1]
+    io = IOBuffer()
+    _trp_listrma(io, nm, Any[p[k] for k in nm], p["slab"], _trp_digits(_trp_get(p, "digits"), digits); rmspace=rmspace)
+    return String(take!(io))
+end
+
+"""
     rtext_infl(x; digits=nothing, infonly=false) -> String
 
 The text R's `print.infl.rma.uni()` writes for a result of [`influence`](@ref).
 """
 function rtext_infl(x; digits=nothing, infonly::Bool=false)
+    _trp_chk(x, "infl.rma.uni", "inf", "dfbs", "is.infl")
     d = _trp_digits(_trp_get(x, "digits"), digits)
     inf = x["inf"]; dfbs = x["dfbs"]
     skip = ("slab", "digits", "select")
     okeys(p) = String[k for (k, _) in p]           # iteration keeps R's element order (PropDict)
     dnames = [k for k in okeys(dfbs) if !(k in skip)]
-    isinfl = float.(collect(x["is.infl"]))
-    sel = infonly ? [!isnan(v) && v == 1 for v in isinfl] : nothing
+    sel = infonly ? [!ismissing(v) && v == 1 for v in x["is.infl"]] : nothing      # R: NA is not selected
     io = IOBuffer()
     keys_ = ["rstudent", "dffits", "cook.d", "cov.r", "tau2.del", "QE.del", "hat", "weight"]
     if Int(x["p"]) == 1

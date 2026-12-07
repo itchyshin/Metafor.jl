@@ -480,3 +480,6 @@ function plot_selmodel(f::RmaUniSelmodel; xlim=nothing, ylim=nothing, n::Integer
     fig = draw ? render_trace(r.calls; file=file) : nothing
     return (xs=ps, ys=ys, ys_lb=ys_lb, ys_ub=ys_ub, trace=r.calls, fig=fig)
 end
+
+# R: plot.rma.uni.selmodel() starts with .chkclass(class(x), must = "rma.uni.selmodel")
+plot_selmodel(x, args...; kwargs...) = throw(ArgumentError("Argument 'x' must be an object of class \"rma.uni.selmodel\"."))

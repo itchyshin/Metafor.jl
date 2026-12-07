@@ -57,14 +57,7 @@ keyword arguments replacing or adding arguments.
 """
 update(x::RmaGlmm, args...; kwargs...) = update_rma(x, args...; kwargs...)
 
-"""
-    emmprep(x::RmaGlmm; ...)
-
-R's `emmprep()` builds an `emmGrid` of the emmeans package. Only the class check of the oracle (`"emmGrid"`) can be
-mirrored; this version has no emmeans, so the reference grid itself is not translated.
-"""
-emmprep(x::RmaGlmm, args...; kwargs...) =
-    throw(NotImplementedInPort("emmprep() returns an 'emmGrid' of the emmeans package, which is not available here."))
+# emmprep(x::RmaGlmm; ...): the reference grid (EmmGrid) is built in emmprep.jl, together with rma.uni, rma.ls and rma.mv fits.
 
 # ---------------------------------------------------------------- simple accessors
 
@@ -100,7 +93,7 @@ end
 
 formula(x::RmaGlmm) = x.formula_mods
 model_matrix(x::RmaGlmm) = x.X
-se(x::RmaGlmm) = copy(x.se)
+se(x::RmaGlmm; type=nothing) = NamedVec(copy(x.coefnames), copy(x.se))   # R: named by the coefficient names
 
 # R: residuals.rma(); only type = "response" exists for rma.glmm
 function residuals(x::RmaGlmm; type="response", na_action="na.omit")
@@ -220,6 +213,7 @@ function print_rma_glmm(io::IO, x::RmaGlmm; digits=nothing, showfit::Bool=false,
     nothing
 end
 
+print_rma_glmm(io::IO, x; kw...) = throw(ArgumentError("Argument 'x' must be an object of class \"rma.glmm\"."))
 Base.show(io::IO, ::MIME"text/plain", x::RmaGlmm) = print_rma_glmm(io, x)
 
 """

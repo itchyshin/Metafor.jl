@@ -329,7 +329,7 @@ end
 # ---------------------------------------------------------------------------------------------- regtest
 """
     regtest(x; vi=nothing, sei=nothing, ni=nothing, subset=nothing, data=nothing, model="rma", predictor="sei",
-            level=nothing, method=nothing, test=nothing, digits=nothing)
+            level=nothing, method=nothing, test=nothing, digits=nothing, ret_fit=false)
 
 Egger-type regression test for funnel plot asymmetry. A regression of the effect size estimates on a
 chosen predictor (by default the standard error) is fitted; a clear relationship between the two suggests an
@@ -351,6 +351,8 @@ estimate" of the pooled effect under infinite precision. Counterpart of R's `reg
   used by the regression model.
 - `digits`: digits of the printed result (one number or a named set such as `(est=2, pval=3)`); by default the digits
   of the fit, or 4.
+- `ret_fit`: if `true`, printing the result (`rtext_regtest`) also shows the fitted model, as R's `ret.fit = TRUE`.
+  The fit is always kept in the result (`"fit"`).
 
 Returns a `Dict{String,Any}` keyed by R's element names (test statistic, p-value, fitted coefficients, ...).
 
@@ -363,11 +365,11 @@ res = regtest(yi; vi = vi, model = "lm", predictor = "vi")
 ```
 """
 function regtest(x; vi=nothing, sei=nothing, ni=nothing, subset=nothing, data=nothing, model="rma", predictor="sei", level=nothing,
-                 method=nothing, test=nothing, digits=nothing)
+                 method=nothing, test=nothing, digits=nothing, ret_fit::Bool=false)
     x, vi, sei, ni, subset = _diag_getx(data, (x, "x"), (vi, "vi"), (sei, "sei"), (ni, "ni"), (subset, "subset"))
     model = _diag_match(model, ["lm", "rma"])
     predictor = _diag_match(predictor, ["sei", "vi", "ni", "ninv", "sqrtni", "sqrtninv"])
-    local yi, vi_, ni_, X, p, lev, meth, tst, weights, weighted, tau2fix, ctl
+    local yi, vi_, ni_, X, p, lev, meth, tst, weights, weighted, tau2fix, ctl, xcn
     if _diag_isrma(x)
         _diag_chkclass(x; must="rma", notav=["robust.rma", "rma.glmm", "rma.mv", "rma.ls", "rma.gen", "rma.uni.selmodel"])
         (vi !== nothing || sei !== nothing || subset !== nothing) && @warn "Arguments 'vi', 'sei', and 'subset' ignored when 'x' is a model object."
@@ -385,6 +387,7 @@ function regtest(x; vi=nothing, sei=nothing, ni=nothing, subset=nothing, data=no
         end
         p = x.p
         X = (x isa RmaMh || x isa RmaPeto) ? ones(length(yi), 1) : copy(x.X)
+        xcn = (x isa RmaMh || x isa RmaPeto) ? [""] : String.(_diag_xnames(x))   # R: colnames(X), used by the lm fit
         lev = level === nothing ? x.level : _diag_level(level)
         meth = method === nothing ? x.method : method
         tst = test === nothing ? x.test : test
@@ -404,26 +407,32 @@ function regtest(x; vi=nothing, sei=nothing, ni=nothing, subset=nothing, data=no
         yi, vi_, ni_, _ = _diag_naomit(yi, vi_; ni=ni_)
         p = 1
         X = ones(length(yi), 1)
+        xcn = [""]                    # R: cbind(rep(1, k)) has no column name
         meth = method === nothing ? "REML" : method
         tst = test === nothing ? "z" : test
         weights = nothing; weighted = true; tau2fix = nothing; ctl = Dict{Symbol,Any}()
     end
-    predictor == "sei" && (X = hcat(X, sqrt.(vi_)))
-    predictor == "vi" && (X = hcat(X, vi_))
+    predictor == "sei" && (X = hcat(X, sqrt.(vi_)); push!(xcn, "sei"))
+    predictor == "vi" && (X = hcat(X, vi_); push!(xcn, "vi"))
     if predictor in ("ni", "ninv", "sqrtni", "sqrtninv")
         ni_ === nothing && error("No sample size information available to use this predictor.")
         f = Dict("ni" => identity, "ninv" => v -> 1 ./ v, "sqrtni" => v -> sqrt.(v), "sqrtninv" => v -> 1 ./ sqrt.(v))[predictor]
         X = hcat(X, f(ni_))
+        push!(xcn, predictor == "ninv" ? "ninv" : "ni")   # R: cbind(X, ninv = ), cbind(X, ni = ) for the other three
     end
     redundant = _redundant(X)
     any(redundant) && error("Model matrix no longer of full rank after addition of predictor. Cannot fit model.")
-    local zval, pval, ddf, fit_beta, fit_se, fit_tau2, est, ci_lb, ci_ub
+    local zval, pval, ddf, fit_beta, fit_se, fit_tau2, est, ci_lb, ci_ub, fitobj
     if model == "rma"
         (x isa RmaMh || x isa RmaPeto) && error("Argument 'tau2' must be a scalar.")
-        fit = _diag_fit(yi, vi_; weights=weights, mods=X, intercept=false, method=meth, weighted=weighted, test=tst, level=lev,
+        # R: mods = X keeps the column names of X (the unnamed intercept column becomes "intrcpt")
+        xsym = [Symbol(isempty(nm) ? "intrcpt" : nm) for nm in xcn]
+        Xnamed = allunique(xsym) ? NamedTuple{Tuple(xsym)}(Tuple(X[:, j] for j in 1:size(X, 2))) : X
+        fit = _diag_fit(yi, vi_; weights=weights, mods=Xnamed, intercept=false, method=meth, weighted=weighted, test=tst, level=lev,
                       tau2=tau2fix, control=ctl)
         zval = fit.zval[p + 1]; pval = fit.pval[p + 1]; ddf = fit.dfs
         fit_beta = fit.beta; fit_se = fit.se; fit_tau2 = _diag_tau2(fit)
+        fitobj = fit
     else
         w = 1 ./ vi_
         (all(isfinite, w) && all(isfinite, X) && all(isfinite, yi)) || error("NA/NaN/Inf in 'x'")   # R: lm(yi ~ 0 + X, weights = 1/vi)
@@ -439,6 +448,7 @@ function regtest(x; vi=nothing, sei=nothing, ni=nothing, subset=nothing, data=no
         pv = df > 0 ? 2 .* ccdf.(TDist(df), abs.(t)) : fill(NaN, length(t))
         zval = t[p + 1]; pval = pv[p + 1]; ddf = df
         fit_beta = b; fit_se = se; fit_tau2 = nothing
+        fitobj = (lm=true, X=copy(X), yi=copy(yi), vi=copy(vi_), names=copy(xcn))   # what print.regtest() needs of summary(lm())
     end
     est = ci_lb = ci_ub = nothing
     if predictor in ("sei", "vi", "ninv", "sqrtninv") && p == 1 && all(abs.(X[:, 1] .- 1) .< 1e-08)
@@ -453,7 +463,7 @@ function regtest(x; vi=nothing, sei=nothing, ni=nothing, subset=nothing, data=no
     end
     out = Dict{String,Any}("model" => model, "predictor" => predictor, "zval" => zval, "pval" => pval, "dfs" => ddf, "ddf" => ddf,
                             "method" => model == "rma" ? fit.method : nothing, "est" => est, "ci.lb" => ci_lb, "ci.ub" => ci_ub,
-                            "fit.beta" => fit_beta, "fit.se" => fit_se, "fit.tau2" => fit_tau2)
+                            "fit.beta" => fit_beta, "fit.se" => fit_se, "fit.tau2" => fit_tau2, "ret.fit" => ret_fit, "fit" => fitobj)
     xdig = _diag_resdigits(x, digits)
     xdig === nothing || (out["digits"] = xdig)
     return RegtestResult(out)
@@ -732,8 +742,9 @@ Adapted from the R help page for `fsn` (metafor 5.3-4, pinned commit 0031b3e).
 """
 function fsn(x; vi=nothing, sei=nothing, subset=nothing, data=nothing, type=nothing, alpha=0.05, target=nothing, method=nothing, exact=false,
              pool="stouffer", mumiss=0, maxint=10^7, tol=_DIAG_EPS^0.25, maxiter=1000, interval=nothing, tau2=nothing,
-             test=nothing, weighted=nothing)
+             test=nothing, weighted=nothing, digits=nothing)
     x, vi, sei, subset = _diag_getx(data, (x, "x"), (vi, "vi"), (sei, "sei"), (subset, "subset"))
+    xdig = _diag_resdigits(x, digits)    # R: .get.digits() / .set.digits(); the result carries the digits
     pool = _diag_match(lowercase(pool), ["stouffer", "fisher"])
     est = tau2_ = pval = NaN
     est_fsn = tau2_fsn = pval_fsn = NaN
@@ -897,9 +908,11 @@ function fsn(x; vi=nothing, sei=nothing, subset=nothing, data=nothing, type=noth
         end
         fsnum >= maxint && (ub_sign = ">")
     end
-    return FsnResult(Dict{String,Any}("type" => type, "fsnum" => fsnum, "est" => est, "tau2" => tau2_, "meanes" => est, "pval" => pval,
+    out = Dict{String,Any}("type" => type, "fsnum" => fsnum, "est" => est, "tau2" => tau2_, "meanes" => est, "pval" => pval,
                             "alpha" => alpha, "target" => target, "method" => type == "General" ? method : nothing,
-                            "est.fsn" => est_fsn, "tau2.fsn" => tau2_fsn, "pval.fsn" => pval_fsn, "ub.sign" => ub_sign))
+                            "est.fsn" => est_fsn, "tau2.fsn" => tau2_fsn, "pval.fsn" => pval_fsn, "ub.sign" => ub_sign)
+    xdig === nothing || (out["digits"] = xdig)
+    return FsnResult(out)
 end
 
 # ---------------------------------------------------------------------------------------------- tes
@@ -1115,7 +1128,7 @@ res = hc(fit)
 res = hc(fit; transf = exp)
 ```
 """
-function hc(object; transf=nothing, targs=nothing, control=nothing)
+function hc(object; transf=nothing, targs=nothing, control=nothing, digits=nothing)
     x = object
     _diag_nomethod(x, "hc")
     _diag_chkclass(x; must="rma.uni", notav=["rma.ls", "rma.gen", "rma.uni.selmodel"])
@@ -1187,9 +1200,12 @@ function hc(object; transf=nothing, targs=nothing, control=nothing)
     end
     ci_lb, ci_ub = min(ci_lb, ci_ub), max(ci_lb, ci_ub)
     ci_lb_rma, ci_ub_rma = min(ci_lb_rma, ci_ub_rma), max(ci_lb_rma, ci_ub_rma)
-    return HcResult(Dict{String,Any}("beta" => beta, "se" => se, "ci.lb" => ci_lb, "ci.ub" => ci_ub, "beta.rma" => beta_rma, "se.rma" => se_rma,
+    out = Dict{String,Any}("beta" => beta, "se" => se, "ci.lb" => ci_lb, "ci.ub" => ci_ub, "beta.rma" => beta_rma, "se.rma" => se_rma,
                             "ci.lb.rma" => ci_lb_rma, "ci.ub.rma" => ci_ub_rma, "method" => "DL", "method.rma" => x.method,
-                            "tau2" => tau2, "tau2.rma" => _diag_tau2(x)))
+                            "tau2" => tau2, "tau2.rma" => _diag_tau2(x))
+    xdig = _diag_resdigits(x, digits)    # R: .get.digits(); the result carries the digits
+    xdig === nothing || (out["digits"] = xdig)
+    return HcResult(out)
 end
 
 # R: do.call(transf, c(list(x), targs)) for a plain function: the extra arguments are passed positionally
@@ -1441,7 +1457,7 @@ res = hettest(yi; vi = vi, test = "lrt", boot = 500, seed = 1)
 ```
 """
 function hettest(x; vi=nothing, sei=nothing, subset=nothing, data=nothing, method="REML", test="score", boot=true, control=nothing, model=nothing,
-                 seed=nothing, mom=false, method_given=false, progbar=false)
+                 seed=nothing, mom=false, method_given=false, progbar=false, digits=nothing)
     tests = test isa AbstractString ? [lowercase(test)] : [lowercase(t) for t in test]
     for t in tests
         t in ("lrt", "wald", "score", "ksn", "ksx2", "adn", "adx2") || error("Unknown option specified for the 'test' argument.")
@@ -1455,11 +1471,15 @@ function hettest(x; vi=nothing, sei=nothing, subset=nothing, data=nothing, metho
         (vi !== nothing || sei !== nothing || subset !== nothing) && @warn "Arguments 'vi', 'sei', and 'subset' ignored when 'x' is a model object."
         method_given && @warn "Argument 'method' ignored when 'x' is a model object."
         yi = copy(x.yi); vi_ = copy(x.vi)
+        xdig = _diag_resdigits(x, digits)    # R: .get.digits(digits, xdigits = x$digits); the result carries the digits
         if x.method in ("ML", "REML")
-            return hettest(yi; vi=vi_, method=x.method, test=test, boot=boot, control=control, model=x, seed=seed, mom=mom)
+            res = hettest(yi; vi=vi_, method=x.method, test=test, boot=boot, control=control, model=x, seed=seed, mom=mom)
+        else
+            @warn "Model was not fitted with ML or REML estimation, but the test will be based on $method estimation."
+            res = hettest(yi; vi=vi_, method=method, test=test, boot=boot, control=control, seed=seed, mom=mom)
         end
-        @warn "Model was not fitted with ML or REML estimation, but the test will be based on $method estimation."
-        return hettest(yi; vi=vi_, method=method, test=test, boot=boot, control=control, seed=seed, mom=mom)
+        xdig === nothing || (res["digits"] = xdig)
+        return res
     end
     yi = _diag_xvec(x)
     vi_ = vi === nothing ? (sei === nothing ? nothing : _diag_vec(sei) .^ 2) : _diag_vec(vi)
@@ -1566,6 +1586,8 @@ function hettest(x; vi=nothing, sei=nothing, subset=nothing, data=nothing, metho
                            "iter" => iter, "tau2i" => tau2i)
     "wald" in tests && (res["se.tau2i"] = se_tau2i)
     any(bootv) && (res["statistic.boot"] = [sboot[:, j] for j in 1:size(sboot, 2)])
+    xdig = _diag_resdigits(x, digits)    # R: .set.digits() for a vector
+    xdig === nothing || (res["digits"] = xdig)
     return HettestResult(res)
 end
 
@@ -1607,7 +1629,7 @@ end
 # R: .set.btt (1-based); same rules as the Python/R version
 function _diag_setbtt(btt, p, int_incl, xnames; fixed=false)
     if btt isa AbstractString
-        hits = fixed ? [i for (i, n) in enumerate(xnames) if occursin(btt, n)] : [i for (i, n) in enumerate(xnames) if occursin(Regex(btt), n)]
+        hits = fixed ? [i for (i, n) in enumerate(xnames) if occursin(btt, n)] : (rx = _rregex(btt); [i for (i, n) in enumerate(xnames) if occursin(rx, n)])
         isempty(hits) && error("Cannot identify coefficient(s) corresponding to the specified 'btt' string.")
         return hits
     end
@@ -1769,12 +1791,14 @@ function vif(x; btt=nothing, att=nothing, table=false, reestimate=false, sim=fal
     bttmiss = btt === nothing; attmiss = att === nothing
     !attmiss && !isls && error("Argument 'att' only relevant for location-scale models.")
     res_loc = nothing; res = nothing
+    xdig = _diag_resdigits(x, digits)    # R: .get.digits(digits, xdigits = x$digits); kept in the result
     if vif_loc
         names = _diag_xnames(x)
         Xm = x isa RmaMv ? x.X : u.X
         items, bl_loc = _diag_vifblock(x, btt, bttmiss, u.p, u.int_incl, names, u.intercept, u.vb, "beta", fixed, intercept, reestimate, Xm, isls ? x.Z : nothing)
         res_loc = Dict{String,Any}("class" => ["vif.rma"], "vif" => items, "vifs" => [i["vif"] for i in items],
                                    "names" => bttmiss ? [i["coefname"] for i in items] : [i["coefs"] for i in items], "bttspec" => !bttmiss)
+        xdig === nothing || (res_loc["digits"] = xdig)
         table && bttmiss && (res_loc["table"] = _diag_coeftable(x, "beta"); res_loc["test"] = u.test)
         res = res_loc
         simn >= 2 && _diag_vifsim!(res_loc, x, bl_loc, names, intercept, simn, seed, reestimate)
@@ -1785,6 +1809,7 @@ function vif(x; btt=nothing, att=nothing, table=false, reestimate=false, sim=fal
         items, bl_scale = _diag_vifblock(x, att, attmiss, x.q, zint, zn, zint, x.va, "alpha", fixed, intercept, reestimate, u.X, x.Z)
         res_s = Dict{String,Any}("class" => ["vif.rma"], "vif" => items, "vifs" => [i["vif"] for i in items],
                                  "names" => attmiss ? [i["coefname"] for i in items] : [i["coefs"] for i in items], "attspec" => !attmiss)
+        xdig === nothing || (res_s["digits"] = xdig)
         table && attmiss && (res_s["table"] = _diag_coeftable(x, "alpha"); res_s["test"] = u.test)
         simn >= 2 && _diag_vifsim!(res_s, x, bl_scale, zn, intercept, simn, seed, reestimate; coef="alpha")
         res = vif_loc ? Dict{String,Any}("beta" => res_loc, "alpha" => res_s) : res_s

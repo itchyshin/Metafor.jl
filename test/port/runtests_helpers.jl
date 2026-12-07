@@ -21,7 +21,7 @@ for f in ("fmt.jl", "conv.jl")      # not yet in Metafor.jl: the lead merges the
         Base.include(MP, joinpath(@__DIR__, "..", "..", "src", "port", f))
 end
 
-const ORACLE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w1/oracle-helpers.json"
+const ORACLE = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w1/oracle-helpers.json")
 const RTOL = 1e-10
 
 const NumV = Vector{Union{Missing,Float64}}

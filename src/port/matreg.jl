@@ -336,9 +336,9 @@ matreg_vcov(res)
 """
 matreg_vcov(x::Matreg) = x.vb
 """
-    matreg_sigma(x::Matreg; REML=true) -> Float64
+    matreg_sigma(x::Matreg; REML=true) -> Float64 or nothing
 
-Extract the square root of the estimated error variance. Only available when the model was fitted with `n` (a single sample); a model fitted with `V` throws an error.
+Extract the square root of the estimated error variance. Only available when the model was fitted with `n` (a single sample); for a model fitted with `V` it gives a warning and returns `nothing`, as R's `sigma()` does (R returns `NULL`).
 
 # Arguments
 - `x`: a `Matreg` object returned by `matreg`.
@@ -353,22 +353,39 @@ matreg_sigma(res; REML = false)
 ```
 """
 function matreg_sigma(x::Matreg; REML::Bool=true)
-    x.test == "t" || throw(ErrorException("Model does not contain a 'sigma' estimate."))
-    return _mr_sqrt(REML ? x.sigma2_reml : x.sigma2_ml)
+    # R (sigma.matreg): a fit made with V has no error variance; R warns and returns NULL (invisibly), it does not stop
+    x.test == "t" || (@warn "Model does not contain a 'sigma' estimate."; return nothing)
+    s2 = REML ? x.sigma2_reml : x.sigma2_ml
+    s2 < 0 && @warn "NaNs produced"          # R: the warning of sqrt() for a negative error variance (a matrix repaired by nearpd)
+    return _mr_sqrt(s2)
 end
-function _mr_fs(x::Matreg, what, REML)
-    x.test == "t" || throw(ErrorException("Cannot compute $what for this type of model object."))
-    return getproperty(x.fit_stats[REML ? "REML" : "ML"], Symbol(what == "log-likelihood" ? "ll" : what))
+# R (logLik.matreg, AIC.matreg, BIC.matreg): for a fit made with V the method warns and returns NULL (invisibly); `what` is "ll", "AIC", "AICc" or "BIC"
+function _mr_fs(x::Matreg, what, REML, label=what)
+    x.test == "t" || (@warn "Cannot compute $label for this type of model object."; return nothing)
+    return getproperty(x.fit_stats[REML ? "REML" : "ML"], Symbol(what))
 end
-logLik(x::Matreg; REML::Bool=false) = _mr_fs(x, "log-likelihood", REML)
+# one fit: the number; several fits: R's data frame with the columns df and the criterion (an ICTable, as for rma fits). As in R, only the
+# first fit decides whether the criterion can be computed.
+function _mr_ic(x::Matreg, others, what, label, REML, names)
+    isempty(others) && return _mr_fs(x, what, REML, label)
+    x.test == "t" || (@warn "Cannot compute $label for this type of model object."; return nothing)
+    ms = (x, others...)
+    all(o -> o.test == "t", ms) || throw(ArgumentError("Cannot compute $label for a model fitted with 'V' (only models fitted with 'n' have fit statistics)."))
+    return ICTable(Int[o.parms for o in ms], Float64[getproperty(o.fit_stats[REML ? "REML" : "ML"], Symbol(what)) for o in ms], what, _model_names(names, length(ms)))
+end
+logLik(x::Matreg; REML::Bool=false) = _mr_fs(x, "ll", REML, "log-likelihood")
 """
-    matreg_AIC(x::Matreg; REML=false) -> Float64
+    matreg_AIC(x::Matreg, others::Matreg...; k=2, correct=false, REML=false, names=nothing)
 
-Extract Akaike's information criterion (AIC; lower is better when comparing models fitted to the same data). Only available when the model was fitted with `n`; a model fitted with `V` throws an error. Unlike R's `AIC()` method, there are no `k` or `correct` options.
+Extract Akaike's information criterion (AIC; lower is better when comparing models fitted to the same data). Only available when the model was fitted with `n`; for a model fitted with `V` it gives a warning and returns `nothing`, as R's `AIC()` does (R returns `NULL`). With one fit the result is a number; with several fits it is an [`ICTable`](@ref) with the number of parameters (`df`) and the criterion of each fit, as R's data frame.
 
 # Arguments
 - `x`: a `Matreg` object returned by `matreg`.
+- `others`: further `Matreg` objects to compare.
+- `k`: accepted as in R and not used; the penalty per parameter is always 2.
+- `correct`: `true` gives the small-sample corrected criterion (AICc).
 - `REML`: `false` (default) uses the maximum-likelihood fit; `true` uses the REML fit.
+- `names`: row names of the table for several fits (default `"1"`, `"2"`, ...; R takes them from the call).
 
 # Example
 ```julia
@@ -377,15 +394,18 @@ res = matreg(1, [2, 3]; R = R, n = 100)
 matreg_AIC(res)
 ```
 """
-matreg_AIC(x::Matreg; REML::Bool=false) = _mr_fs(x, "AIC", REML)
+matreg_AIC(x::Matreg, others::Matreg...; k=2, correct::Bool=false, REML::Bool=false, names=nothing) =
+    _mr_ic(x, others, correct ? "AICc" : "AIC", "AIC", REML, names)
 """
-    matreg_BIC(x::Matreg; REML=false) -> Float64
+    matreg_BIC(x::Matreg, others::Matreg...; REML=false, names=nothing)
 
-Extract the Bayesian information criterion (BIC; lower is better when comparing models fitted to the same data). Only available when the model was fitted with `n`; a model fitted with `V` throws an error.
+Extract the Bayesian information criterion (BIC; lower is better when comparing models fitted to the same data). Only available when the model was fitted with `n`; for a model fitted with `V` it gives a warning and returns `nothing`, as R's `BIC()` does (R returns `NULL`). With one fit the result is a number; with several fits it is an [`ICTable`](@ref) with the columns `df` and `BIC`.
 
 # Arguments
 - `x`: a `Matreg` object returned by `matreg`.
+- `others`: further `Matreg` objects to compare.
 - `REML`: `false` (default) uses the maximum-likelihood fit; `true` uses the REML fit.
+- `names`: row names of the table for several fits (default `"1"`, `"2"`, ...).
 
 # Example
 ```julia
@@ -394,4 +414,4 @@ res = matreg(1, [2, 3]; R = R, n = 100)
 matreg_BIC(res)
 ```
 """
-matreg_BIC(x::Matreg; REML::Bool=false) = _mr_fs(x, "BIC", REML)
+matreg_BIC(x::Matreg, others::Matreg...; REML::Bool=false, names=nothing) = _mr_ic(x, others, "BIC", "BIC", REML, names)

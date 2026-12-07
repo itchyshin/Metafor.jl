@@ -12,8 +12,7 @@
 # Top-level code of module Metafor; include after port/influence.jl (it uses InfluenceFamily.MvRefit).
 # R takes na.action from options(); here it is the `na_action` keyword, as elsewhere in this version.
 #
-# Limits of this version (raise NotImplementedInPort): the full level labels s.levels.f (needed by na.exclude/na.pass when NA
-# removal dropped a level), and the data of the '~ inner | outer' terms or the R matrices when the fit has no recorded
+# Limits of this version (raise NotImplementedInPort): the data of the '~ inner | outer' terms or the R matrices when the fit has no recorded
 # call and does not come from InfluenceFamily.rma_mv_with_data. The data, 'random', R and dist are read from the call
 # that made the fit (see port/rma_mv_diagnostics.jl).
 
@@ -149,17 +148,24 @@ function _tr_ranef(f::RmaMv, wrapfit; level=nothing, digits=nothing, transf=noth
             se = sqrt.(diag(vpred))
             fr = _tr_frame(pred, se, pred .- cj .* se, pred .+ cj .* se, lev)
             vj = vpred
-            if na != :omit
-                f.s_nlevels_f[j] == nl || throw(NotImplementedInPort(
-                    "ranef(na_action=\"na.exclude\"/\"na.pass\") when NA removal dropped levels needs s.levels.f, which the Julia rma_mv does not store."))
-                vj = nothing                               # R: vcov[[j]] is only filled under na.omit
+            if na == :exclude || na == :pass
+                if f.s_nlevels_f[j] != nl                  # R: rows of NA for the levels that the NA removal dropped
+                    levf = f.s_levels_f[j]
+                    at = [findfirst(==(l), levf) for l in lev]
+                    full(v) = (w = fill(NaN, length(levf)); w[at] = v; w)
+                    fr = _tr_frame(full(fr.intrcpt), full(fr.se), full(fr.pi_lb), full(fr.pi_ub), levf)
+                end
             end
+            na == :omit || (vj = nothing)                  # R: vcov[[j]] is only filled under na.omit
+            # R: out[[j]] is assigned under na.omit, na.exclude and na.pass only; under na.fail the element of
+            # a '~ 1 | id' term stays NULL (unless expand=TRUE, which assigns the expanded table)
+            frj = na == :fail ? nothing : fr
             if expand
                 rows = Int.(Z * collect(1:nl))
-                fr = _tr_rows(fr, rows)
-                fr = merge(fr, (rownames=_make_unique(String.(lev[rows])),))
+                fr = _tr_rows(fr, rows)                    # R indexes the (possibly NA-filled) table by the reduced rows
+                frj = merge(fr, (rownames=_make_unique(String.(lev[rows])),))
             end
-            push!(names, f.s_names[j]); push!(frames, fr); push!(vcs, vj)
+            push!(names, f.s_names[j]); push!(frames, frj); push!(vcs, vj)
         end
     end
     for (ti, with) in ((1, f.withG), (2, f.withH))
@@ -176,7 +182,8 @@ function _tr_ranef(f::RmaMv, wrapfit; level=nothing, digits=nothing, transf=noth
     end
     if transf isa Function
         tf(v) = targs === nothing ? Float64[transf(z) for z in v] : Float64[transf(z, targs) for z in v]
-        frames = Any[(intrcpt=tf(fr.intrcpt), pi_lb=tf(fr.pi_lb), pi_ub=tf(fr.pi_ub), rownames=fr.rownames)
+        frames = Any[fr === nothing ? nothing :
+                     (intrcpt=tf(fr.intrcpt), pi_lb=tf(fr.pi_lb), pi_ub=tf(fr.pi_ub), rownames=fr.rownames)
                      for fr in frames]
     end
     isempty(frames) && return nothing
@@ -279,8 +286,11 @@ residuals(x::InfluenceFamily.MvRefit; kw...) = _tr_residuals(x.fit, x; kw...)
 function _tr_residuals(f::RmaMv, wrapfit; type="response", na_action="na.omit")
     type = _matcharg(type, ("response", "rstandard", "rstudent", "pearson", "cholesky"))
     na = _naact(na_action)
-    type == "rstandard" && return collect(Float64, InfluenceFamily.rstandard(f)["z"])
-    type == "rstudent" && return collect(Float64, InfluenceFamily.rstudent(wrapfit === nothing ? _tr_as_refit(f) : wrapfit)["z"])
+    # R: out <- c(rstandard(object)$z) / c(rstudent(object)$z); the NA handling is that of rstandard.rma.mv /
+    # rstudent.rma.mv under the same na.action (NA rows kept under na.exclude and na.pass, error under na.fail)
+    type == "rstandard" && return collect(Float64, InfluenceFamily.rstandard(f; na_action=na_action)["z"])
+    type == "rstudent" && return collect(Float64, InfluenceFamily.rstudent(wrapfit === nothing ? _tr_as_refit(f) : wrapfit;
+                                                                            na_action=na_action)["z"])
     nn = f.not_na
     if type == "response"
         out = _tr_zap(f.yi_f .- f.X_f * f.beta)

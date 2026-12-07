@@ -30,8 +30,20 @@ _pnorm_two_sided(z) = 2 * ccdf(Normal(), abs(z))
 
 # R's .level(): confidence level in percent -> alpha
 function _level(level)
+    (level isa Real && !(level isa Bool)) || return _level_other(level)
     (level > 100 || level < 0) && throw(ArgumentError("Argument 'level' must be between 0 and 100."))
     level == 0 ? 1.0 : level >= 1 ? (100 - level) / 100 : level > 0.5 ? 1 - level : float(level)
+end
+# R's .level() for a level that is not one number: a vector (the range check comes first, then "a single value") or text
+# (R compares text with "100" and "0" as text, then asks for a number)
+function _level_other(level)
+    lv = level isa Union{AbstractVector,Tuple} ? collect(level) : Any[level]
+    all(l -> l isa Union{Real,AbstractString}, lv) || throw(ArgumentError("The 'level' argument must be numeric."))
+    out = any(l -> l isa AbstractString, lv) ? any(l -> string(l) > "100" || string(l) < "0", lv) : any(l -> l > 100 || l < 0, lv)
+    out && throw(ArgumentError("Argument 'level' must be between 0 and 100."))
+    length(lv) == 1 || throw(ArgumentError("Argument 'level' must specify a single value."))
+    (lv[1] isa Real && !(lv[1] isa Bool)) || throw(ArgumentError("The 'level' argument must be numeric."))
+    return _level(lv[1])
 end
 
 # R's mad(): constant 1.4826

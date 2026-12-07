@@ -15,9 +15,9 @@ using .Metafor
 isdefined(Metafor, :RobustCore) || include(joinpath(@__DIR__, "..", "..", "src", "port", "robust_methods.jl"))
 const SubMod = isdefined(Metafor, :RobustCore) ? Metafor.RobustCore : RobustCore
 
-const ORACLE = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w4/oracle-w4-robust.json"
-const JLOUT = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w4/jl-w4-robust.json"
-const PYOUT = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w4/py-w4-robust.json"
+const ORACLE = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w4/oracle-w4-robust.json")
+const JLOUT = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w4/jl-w4-robust.json")
+const PYOUT = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w4/py-w4-robust.json")
 O = JSON.parsefile(ORACLE)
 const CASES = O["cases"]; const INP = O["inputs"]; const MODELS = O["models"]
 const RTOL = 1e-10; const ATOL = 1e-12

@@ -188,7 +188,7 @@ end
 
 function _tr_coefnames(x, which, n)
     nm = _tr_get(x, which == "beta" ? "names" : "alpha.names")
-    nm === nothing && which == "beta" && (nm = _tr_get(x, "coefnames"))
+    nm === nothing && which == "beta" && (nm = x isa PermutestRmaUni ? getfield(x, :coefnames) : _tr_get(x, "coefnames"))
     nm === nothing && return ["X$j" for j in 1:n]
     nm isa AbstractString ? [String(nm)] : String.(collect(nm))
 end
@@ -196,7 +196,7 @@ end
 # R: .set.btt(btt, p, int.incl, Xnames)
 function _tr_setbtt(btt, p, int_incl, Xnames)
     if btt isa AbstractString
-        out = findall(n -> occursin(Regex(btt), n), Xnames)
+        rx = _rregex(btt); out = findall(n -> occursin(rx, n), Xnames)
         isempty(out) && throw(ArgumentError("Cannot identify coefficient(s) corresponding to the specified 'btt' string."))
         return out
     end
