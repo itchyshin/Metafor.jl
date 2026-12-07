@@ -215,6 +215,10 @@ function _emm_refgrid(formula::String, cols, coefnames; at=nothing, cov_reduce=t
     end
     size(X, 2) == length(coefnames) ||
         throw(ErrorException("Non-conformable elements in reference grid: the model matrix of the grid has $(size(X, 2)) columns ($(join(nms, ", "))), the model has $(length(coefnames)) coefficients."))
+    if isempty(levels)                              # R (ref_grid): a model without predictors gets a dummy variable "1"
+        levels = Pair{String,Vector{Any}}["1" => Any[1.0]]
+        grid = Pair{String,Vector{Any}}["1" => Any[1.0]]
+    end
     return levels, grid, Matrix{Float64}(X)
 end
 
@@ -273,7 +277,8 @@ function emmprep(x::Union{RmaUni,RmaLs,RmaMv,RmaGlmm}; verbose::Bool=false, data
         sp && println()
     end
     r2 = tran === nothing && x.measure in ("ZR2", "ZR2F")
-    return EmmGrid(f, a.bhat, a.V, a.names, a.df, a.sigma, tr, r2, levels, grid, X)
+    # R (qdrg): update.formula(formula, response ~ .) stores the expanded form, e.g. "~a * b" -> "~a + b + a:b"
+    return EmmGrid(update_formula(f, "~ ."), a.bhat, a.V, a.names, a.df, a.sigma, tr, r2, levels, grid, X)
 end
 
 # R: .chkclass(class(x), must = "rma")
@@ -311,6 +316,28 @@ function _emm_specs(specs)
     return ids(parts[1]), (length(parts) == 2 ? ids(parts[2]) : String[])
 end
 
+# R: the arguments that emmeans() / summary() act on: formals before `...` (matched partially), then emmeans' option names
+const _EMM_FORMALS = ("object", "specs", "by", "fac.reduce", "contr", "options", "weights", "offset")
+const _EMM_OPTIONS = ("adjust", "alpha", "avgd.over", "bias.adjust", "by.vars", "calc", "cross.adjust", "delta", "df",
+    "initMesg", "estName", "estType", "famSize", "frequentist", "infer", "inv.lbl", "level", "methDesc", "nesting", "null",
+    "predict.type", "pri.vars", "side", "sigma", "tran", "tran.mult", "tran.offset", "tran2", "type", "is.new.rg", "submodel")
+const _EMM_NOEFFECT = ("alpha", "famSize", "methDesc", "is.new.rg", "submodel")    # option names that leave R's result as it is
+
+_emm_pmatch(nm, tab) = nm in tab ? nm : (h = filter(t -> startswith(t, nm), collect(tab)); length(h) == 1 ? h[1] : nothing)
+
+# an extra keyword of emmeans(): warn where R ignores it, stop where R would use it
+function _emm_extra(k::Symbol, v)
+    nm = replace(String(k), "_" => ".")             # bias_adjust stands for R's bias.adjust
+    full = something(_emm_pmatch(nm, _EMM_FORMALS), _emm_pmatch(nm, _EMM_OPTIONS), Some(nothing))
+    if full === nothing || full in _EMM_NOEFFECT
+        @warn "emmeans(): argument '$k' ignored (R's emmeans() on a finished reference grid ignores it too)."
+        return nothing
+    end
+    v === nothing && full != "contr" && return nothing                                   # R: NULL is the default
+    full == "weights" && v isa AbstractString && !isempty(v) && startswith("equal", v) && return nothing
+    throw(NotImplementedInPort("emmeans(): the argument '$k'" * (full == String(k) ? "" : " (R: '$full')") * " is not implemented in this port."))
+end
+
 """
     emmeans(g::EmmGrid, specs="~1"; by=nothing, type="link", level=0.95) -> EmmSummary
 
@@ -319,13 +346,18 @@ formula text (`"~ alloc"`, `"~ alloc | ablat"`, `"~ a * b"`, `"~1"`), a name, or
 `|` (or in `by`) come after the others. The mean of a cell is the equally weighted average over the levels of the
 predictors not named. Columns: the variables, `emmean` (or `response` with `type="response"` and a transformation),
 `SE`, `df`, and `lower.CL`/`upper.CL` (finite df) or `asymp.LCL`/`asymp.UCL`. With `type="response"` the estimate and
-the bounds are back-transformed and SE is multiplied by the derivative of the inverse transformation. As in R, an
-`at` given here is ignored (the grid is fixed by `emmprep(x; at=...)`).
+the bounds are back-transformed and SE is multiplied by the derivative of the inverse transformation. Keywords that
+R ignores (such as `at`: the grid is fixed by `emmprep(x; at=...)`) are ignored with a warning; R arguments that this
+port does not implement (such as `weights` other than `"equal"`, `adjust`, `df`) raise `NotImplementedInPort`.
 """
-function emmeans(g::EmmGrid, specs="~1"; by=nothing, type::AbstractString="link", level::Real=0.95, at=nothing, kwargs...)
+function emmeans(g::EmmGrid, specs="~1"; by=nothing, type::AbstractString="link", level::Real=0.95, kwargs...)
+    for (k, v) in kwargs
+        _emm_extra(k, v)
+    end
     facs, byv = _emm_specs(specs)
     by === nothing || append!(byv, by isa Union{AbstractVector,Tuple} ? String.(collect(by)) : [String(by)])
     vars = vcat(facs, byv)
+    vars == ["1"] && empty!(vars)                   # R: specs "1" is the overall mean
     gn = String[p.first for p in g.levels]
     for v in vars
         v in gn || throw(ArgumentError("No variable named $v in the reference grid"))
