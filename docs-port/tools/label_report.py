@@ -11,11 +11,11 @@ Nothing here decides a label: all figures are read from the generator's own outp
 import json
 import sys
 
-ORDER = ["measured", "recorded", "gaps", "unrec", "trtest", "scope", "loose", "none"]
-RANK = {"none": 0, "loose": 1, "scope": 2, "trtest": 3, "unrec": 4, "gaps": 5, "recorded": 6, "measured": 7}
+ORDER = ["measured", "recorded", "gaps", "unrec", "trtest", "scope", "loose", "none", "norc"]
+RANK = {"norc": -1, "none": 0, "loose": 1, "scope": 2, "trtest": 3, "unrec": 4, "gaps": 5, "recorded": 6, "measured": 7}
 TITLE = {"measured": "Measured", "recorded": "Matches R, tolerance not recorded", "gaps": "Partly matches R",
          "unrec": "Recorded comparison, counts not reconciled", "trtest": "Translation test against R",
-         "scope": "Group result only; this function itself not verified", "loose": "Group member, not itemised", "none": "Not verified"}
+         "scope": "Group result only; this function itself not verified", "loose": "Group member, not itemised", "none": "Not verified", "norc": "No R counterpart"}
 
 
 def main():
@@ -57,6 +57,18 @@ def main():
         also = "".join(f"; also `{i}` ({groups[i]['label']}, {groups[i]['passes']} of {groups[i]['cases']})" for i in y.get("also_in", []) if i in groups)
         mark = "" if (x is not None and x["label"] == y["label"]) else "**"
         w(f"| `{n}` | {x['label'] if x else '(new name)'} | {mark}{y['label']}{mark} | `{x['group_id'] if x else ''}` | `{rec}`{cnt}{also} |")
+    w("")
+
+    sa = [g for g in after["groups"] if g.get("set_aside")]
+    nsa = [(n, y["set_aside"]) for n, y in sorted(after["names"].items()) if y.get("set_aside")]
+    w(f"## Measured with cases set aside as R numerical noise: {len(sa)} records, {len(nsa)} names")
+    w("")
+    for g in sa:
+        w(f"- `{g['id']}`: {g['passes']} matched + {g['set_aside']} set aside = {g['cases']}; case ids: " + ", ".join(g["set_aside_ids"]))
+    for n, k in nsa:
+        w(f"- name `{n}`: Measured, {k} set aside")
+    if not sa:
+        w("(none: no record has only noise-classified unmatched cases)")
     w("")
 
     w("## Every record after (in page order; folded = its names are shown under another record)")

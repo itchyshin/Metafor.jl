@@ -259,7 +259,7 @@ function plot_gallery_html(root)
         println(io, "<h2 id=\"$(gid)\">$(esc(gtitle))</h2><p>$(esc(gtext))</p><ul class=\"plotgrid\">")
         for s in gs
             tc = isfile(joinpath(PLOTS_SHARED, "img", "jl", "$(s.figs[1])-jl.png")) ? "jl" : "r"   # the port's own figure; R's only where Julia cannot draw it yet
-            println(io, "<li><a href=\"$(root)plots/$(s.id).html\"><img src=\"$(root)assets/plots/$(thumb_name("$(s.figs[1])-$(tc).png"))\" alt=\"Small copy of the $(tc == "jl" ? "Julia" : "R") figure: $(esc(lowercase(s.title)))\" loading=\"lazy\"><strong>$(esc(s.title))</strong><span><code>$(esc(s.rfun))</code></span></a></li>")
+            println(io, "<li><a href=\"$(root)plots/$(s.id).html\"><img src=\"$(root)assets/plots/$(thumb_name("$(s.figs[1])-$(tc).png"))\" alt=\"Small copy of the $(tc == "jl" ? "Julia" : "R") figure: $(esc(lowercase(s.title)))\" loading=\"lazy\"><strong>$(esc(s.title))</strong>$(tc == "jl" ? "<span>Julia: " * join(["<code>$(esc(j))</code>" for j in first(s.jl, 2)], ", ") * "</span>" : "")<span>R: <code>$(esc(s.rfun))</code></span></a></li>")
         end
         println(io, "</ul>")
     end

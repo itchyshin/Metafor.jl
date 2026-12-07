@@ -104,7 +104,7 @@ const LESSON_RULES = Pair{Regex,Any}[
         "&#40;<code>boot-normals.csv</code>&#41; so that the resampling is repeatable. The profile and interval functions are metafor&#39;s own.",
     r"\s*The printed output from metafor for (?:Python and metafor for )?Julia equals the R metafor 5\.3-4 reference text line by line[^.]*\." => "",
     r"[Tt]hese snippets run on their own once (?:the packages?(?: and the (?:data|metadat companion) packages?)?(?: \&#40;and the metadat companion for your language\&#41;)? (?:is|are) installed|the packages? and the two data files are in the working directory|the packages are installed and the files? (?:in this folder are|<code>[^<]*</code> is) in the working directory)(?: &#40;(?:(?!&#41;).)*&#41;)?\s?\." =>
-        "Run these snippets from a clone of the repository, as described in Getting started.",
+        "Run these snippets from the project folder, as described in Getting started.",
 ]
 function public_words(path, body)
     for (a, b) in PUBLIC_RULES; body = replace(body, a => b); end
@@ -149,11 +149,19 @@ function nav_tree()
     [haskey(kids, e[1]) && !isempty(kids[e[1]]) ? (e[1], e[2], kids[e[1]]) : e for e in NAV]
 end
 
-# search index: every page title, with the section it belongs to
+# search index: every page title, with the section it belongs to, and (fourth field, searched after the titles) the page's summary line
+# and its own headings. A heading that more than 25 pages share ("Arguments", "Compared with R", ...) says nothing about one page and is left out.
 function search_index_js(tree)
     secname(p) = (s = DocumenterLayout.section_of(tree, p); s === nothing ? (p == "index.html" ? "" : "Page") : s[2])
     js(s) = replace(string(s), "\\" => "\\\\", "\"" => "\\\"", "<" => "\\u003c", "\n" => " ")
-    rows = ["[\"$(js(p))\",\"$(js(sup_text(t)))\",\"$(js(secname(p)))\"]" for (p, t) in sort(collect(PAGE_TITLES))]
+    txt(h) = strip(replace(replace(replace(h, r"<[^>]+>" => ""), r"&#?\w+;" => " "), r"\s+" => " "))
+    heads = Dict(p => unique([txt(m.captures[1]) for m in eachmatch(r"<h[23][^>]*>(.*?)</h[23]>"s, get(PAGES_RAW, p, ""))]) for p in keys(PAGE_TITLES))
+    nuse = Dict{String,Int}(); for hs in values(heads), h in hs; nuse[h] = get(nuse, h, 0) + 1; end
+    function extra(p)
+        m = match(r"<p class=\"lead[^\"]*\">(.*?)</p>"s, get(PAGES_RAW, p, ""))
+        first(join(vcat(m === nothing ? String[] : [first(txt(m.captures[1]), 200)], [h for h in heads[p] if nuse[h] <= 25]), " | "), 500)
+    end
+    rows = ["[\"$(js(p))\",\"$(js(sup_text(t)))\",\"$(js(secname(p)))\",\"$(js(extra(p)))\"]" for (p, t) in sort(collect(PAGE_TITLES))]
     "window.MF_PAGES = [\n" * join(rows, ",\n") * "\n];\n"
 end
 
@@ -453,6 +461,8 @@ using JSON
 const SHARED = joinpath(ROOT, "shared")
 const PKG = JSON.parsefile(joinpath(SHARED, "pkgdown-0031b3e.json"))
 const NAMEMAP = JSON.parsefile(joinpath(SHARED, "name-map.json"))["names"]
+# An entry may carry a "jl" block: fields that hold for the Julia name only when the same spelling maps differently in the two versions (the file stays identical in both worktrees).
+for (_, v) in NAMEMAP; haskey(v, "jl") && for (k, x) in v["jl"]; k == "why" || (v[k] = x); end; end
 const SECTIONS = [(s["title"], s["desc"], String[]) for s in PKG["sections"]]
 const JULIA_SECTION = ("Julia-side types and helpers", "Names with no R function of the same name: result containers (the objects that functions return), plot-layout functions and data-frame helpers. For example, the not-implemented error is raised when an R option is not available in Julia yet.", String[])
 # Data containers that hold your data table or its columns. They are plain building blocks, so they are listed last, apart from the functions you call.
@@ -1542,6 +1552,51 @@ const FUNC_INTRO = Dict(
     "update" => "Updates a fitted model, changing some of its arguments, and refits it, as R's <code>update()</code> does for <code>rma</code> objects. The help text of R's page is on <a href=\"update_rma.html\"><code>update_rma</code></a>.",
 )
 
+# The arguments most people use, shown in the plain-words box at the top of the function's page (the full table is under Arguments).
+# Every name must be an argument of the live Julia methods; common_args_html() warns (and so fails the build) if one is not.
+const COMMON_ARGS = Dict(
+    "rma_uni" => [("yi", "the effect size of each study"),
+                  ("vi", "the sampling variance of each effect size (or give <code>sei</code>, the standard errors)"),
+                  ("method", "how the between-study variance tau^2 is estimated (default <code>\"REML\"</code>)"),
+                  ("mods", "moderators, for a meta-regression: a matrix, or a formula such as <code>\"~ ablat\"</code> together with <code>data</code>"),
+                  ("data", "a table that holds the columns, when you pass column names"),
+                  ("test", "<code>\"z\"</code> (default) or <code>\"t\"</code> for the tests and intervals of the coefficients; <code>\"knha\"</code> for the Knapp and Hartung method"),
+                  ("slab", "study labels"),
+                  ("level", "confidence level in percent (default 95)")],
+    "escalc" => [("measure", "which effect size to compute, for example <code>\"RR\"</code> (log risk ratio), <code>\"OR\"</code> (log odds ratio), <code>\"SMD\"</code> (standardized mean difference) or <code>\"ZCOR\"</code> (Fisher's z of a correlation)"),
+                 ("ai, bi, ci, di", "the four counts of a 2x2 table: group 1 with and without the event, then group 2"),
+                 ("m1i, sd1i, n1i, m2i, sd2i, n2i", "means, standard deviations and group sizes of two groups, for measures such as <code>\"SMD\"</code>"),
+                 ("ri, ni", "correlations and sample sizes, for measures such as <code>\"ZCOR\"</code>"),
+                 ("data", "a table that holds the columns, when you pass column names"),
+                 ("var_names", "the names of the two new columns (default <code>[\"yi\", \"vi\"]</code>)")],
+    "forest" => [("x", "the fitted model"),
+                 ("slab", "study labels"),
+                 ("transf", "a function applied to the estimates and interval bounds, for example <code>exp</code> to show ratios"),
+                 ("xlim", "the horizontal limits of the whole plot"),
+                 ("refline", "where the vertical reference line is drawn (default 0)"),
+                 ("header", "column headings above the plot (default <code>true</code>)")],
+    "predict" => [("x", "the fitted model"),
+                  ("newmods", "moderator values to predict at, for a meta-regression"),
+                  ("transf", "a function applied to the predictions and bounds, for example <code>exp</code>"),
+                  ("level", "confidence level in percent (default: the level of the fit)"),
+                  ("digits", "number of decimals printed")],
+    "confint" => [("x", "the fitted model"),
+                  ("fixed", "<code>true</code> gives intervals for the model coefficients (default <code>false</code>)"),
+                  ("random", "intervals for the variance components such as tau^2 (default <code>true</code>)"),
+                  ("level", "confidence level in percent (default: the level of the fit)"),
+                  ("digits", "number of decimals printed")],
+)
+function common_args_html(name)
+    haskey(COMMON_ARGS, name) || return ""
+    L = live_args([name]); known = Set(vcat(L.order, L.kwkeys))
+    for (a, _) in COMMON_ARGS[name], x in split(a, ", ")
+        x in known || warn!("COMMON_ARGS: $(name) has no argument '$(x)' in its live Julia methods")
+    end
+    "<p>The arguments most people use:</p><table class=\"ref common-args\"><thead><tr><th>Argument</th><th>What it is</th></tr></thead><tbody>" *
+    join(["<tr><td>" * join(["<code>$(esc(x))</code>" for x in split(a, ", ")], ", ") * "</td><td>$(d)</td></tr>" for (a, d) in COMMON_ARGS[name]]) *
+    "</tbody></table><p class=\"small\">Every argument, with its R name and default, is in the Arguments table further down.</p>"
+end
+
 # ---------------------------------------------------------------- ONE status policy
 # Every status label on this site (Reference index and pages, Compared with R, Verification, Plots, Python-and-Julia block)
 # is computed here from the same record, so one function never gets two labels.
@@ -1552,24 +1607,30 @@ const FUNC_INTRO = Dict(
 #   Group result only                 the group was compared, but not shown to be this function's own code, or its own record says not verified
 #   Group member, not itemised        listed in a tested group without figures of its own
 #   Not verified                      no R comparison on record (a one-example check or the R 5.3-4 cross-check is reported in text only)
+#   No R counterpart                  no R function or R behaviour of this name to compare (types, constants, loaders, Julia-only helpers) and no record compares it
+#   Measured, K cases set aside       step 4 where every unmatched case is classified in the record as R numerical noise (see noise_set_aside); K = their number
 const STATUS_LABEL = Dict(:measured => "Measured", :gaps => "Partly matches R", :recorded => "Matches R, tolerance not recorded",
     :unrec => "Recorded comparison, counts not reconciled", :scope => "Group result only; this function itself not verified",
-    :loose => "Group member, not itemised", :none => "Not verified", :trtest => "Translation test against R")
+    :loose => "Group member, not itemised", :none => "Not verified", :trtest => "Translation test against R", :norc => "No R counterpart")
 # weakest first; the weaker of two labels is the one shown when two records speak about the same name
-const KIND_RANK = Dict(:none => 0, :loose => 1, :scope => 2, :trtest => 3, :unrec => 4, :gaps => 5, :recorded => 6, :measured => 7)
+const KIND_RANK = Dict(:norc => -1, :none => 0, :loose => 1, :scope => 2, :trtest => 3, :unrec => 4, :gaps => 5, :recorded => 6, :measured => 7)
 # translation-test groups: (passing assertions, all assertions) per group id, and the group of each name in such a group
 const TRCOUNT = Dict{String,Tuple{Int,Int}}()
 const NAME_GROUP = Dict{String,String}()
 # the label of a kind; a translation-test label carries its counts ("N of M" assertions passed)
-klabel(k::Symbol, gid = nothing) = k == :trtest && gid !== nothing && haskey(TRCOUNT, gid) ? "Translation test against R: $(TRCOUNT[gid][1]) of $(TRCOUNT[gid][2]) assertions passed" : STATUS_LABEL[k]
-glabel(name) = klabel(KIND[name], get(NAME_GROUP, name, nothing))
+setaside_label(K::Int) = "Measured, $K case$(K == 1 ? "" : "s") set aside"
+klabel(k::Symbol, gid = nothing) = k == :trtest && gid !== nothing && haskey(TRCOUNT, gid) ? "Translation test against R: $(TRCOUNT[gid][1]) of $(TRCOUNT[gid][2]) assertions passed" :
+    k == :measured && gid !== nothing && (sa = setaside_of_id(gid)) !== nothing ? setaside_label(sa[1]) : STATUS_LABEL[k]
+# the Measured label of a name that has cases set aside: the cases of every record that covers it, added (NAME_SETASIDE is filled where the kind of the name is decided)
+const NAME_SETASIDE = Dict{String,Tuple{Int,Vector{String}}}()
+glabel(name) = KIND[name] == :measured && haskey(NAME_SETASIDE, name) ? setaside_label(NAME_SETASIDE[name][1]) : klabel(KIND[name], get(NAME_GROUP, name, nothing))
 # The one rule, as shown on the Verification, Reference and Compared with R pages (group_kind and ev_kind below implement it;
 # check.jl recomputes the group steps from the data attributes of each Verification row). Steps 1 to 4 are tried in order.
 const RULE_STEPS = [
     (:unrec, "Step 1. The recorded counts conflict: more matched than R cases, unmatched cases that the listed gaps do not explain, recorded outcomes that do not add up, or a second record of the same R cases (the other version's record, shown on the three-way comparison page) that gives more passes than there are cases."),
-    (:gaps, "Step 2. Otherwise, if any recorded case did not match, or the record lists a gap or a failed or broken test, or a caution on the row names a feature that is not available in Julia, a case outside the stated agreement, or records that disagree on whether the feature is ready to use. The page then states how many of the recorded cases matched (N of M matched). A recorded tolerance does not change this step."),
+    (:gaps, "Step 2. Otherwise, if any recorded case did not match, or the record lists a gap or a failed or broken test, or a caution on the row names a feature that is not available in Julia, a case outside the stated agreement, or records that disagree on whether the feature is ready to use. The page then states how many of the recorded cases matched (N of M matched). A recorded tolerance does not change this step. The one exception is a record whose every unmatched case is classified, in the record itself, as R numerical noise: see Step 4."),
     (:recorded, "Step 3. Otherwise every recorded case matched and no gap is listed, but no tolerance is recorded for the group, so how closely Julia agrees with R is not known."),
-    (:measured, "Step 4. Otherwise: a tolerance and an R case count are recorded for the group, the matched count is not larger than the case count, every case matched, and no gap is listed."),
+    (:measured, "Step 4. Otherwise: a tolerance and an R case count are recorded for the group, the matched count is not larger than the case count, every case matched, and no gap is listed. Also Step 4: every case that did not match is classified in the record itself as R numerical noise (R run against R with one input moved by 1e-12 fails the same tolerance for that case), the record has no other gap, and the recorded tolerance, counts and case ids are present. The label then reads Measured, K cases set aside, K is the number of those cases, and the Verification row lists each case id. A case is never set aside where the record calls it a Julia difference or bug, a difference in an error text, an R fault, a fault of the comparison script, a case where R's own movement under the 1e-12 change is smaller than the gap, or a difference whose cause is not established; a printed-text case counts only where the record itself calls it R noise. Any other unmatched case keeps the group at Step 2."),
     (:trtest, "Translation tests (the groups whose name starts with \"Translation tests\") do not go through steps 1 to 4. Their test files compare Julia with stored output of R metafor 5.3-4, one assertion at a time, at the tolerance written at the top of each file. Such a group gets this label with its own counts, N of M: N assertions passed out of M run. These are assertions, not R cases, so the label says nothing about how many R cases there were. A group whose run did not finish gets Not verified."),
 ]
 const NAME_STEPS = [
@@ -1583,9 +1644,26 @@ function rule_html(badgef)
     "<ol class=\"status-rule\">" * join(["<li>$(badgef(k)): $(esc(t))</li>" for (k, t) in RULE_STEPS], "") * "</ol>" *
     "<p>A function then gets its group's label, unless one of these applies (each gives the weaker label):</p><ul class=\"status-rule-names\">" *
     join(["<li>$(badgef(k)): $(esc(t))</li>" for (k, t) in NAME_STEPS], "") * "</ul>" *
+    "<p>$(badgef(:norc)): a name that has no R function and no R behaviour to compare (a type, a constant, a loader or a helper that exists only in Julia), and that no record compares, gets this label instead of Not verified. It is not a weaker label: there is nothing on the R side to check. A name that any record compares keeps the label of that record.</p>" *
     "<p>One more source can lower a function's label: the wording of its own entry on the Compared with R page. Those entries are hand-written records. If an entry calls the function not verified, not itemised or not reconciled, says it matched without a tolerance, or lists gaps, the function gets the matching more cautious label. The entry's own status words are not shown as a label; only the label from this rule is. This is the one place where the wording of a record, and not its figures, sets a label; the function's own page then names the entry and quotes it. Group labels (steps 1 to 4) come from the figures alone.</p>" *
-    "<p>Where two records speak about one function, the more cautious label is shown. The labels, from strongest to most cautious: $(join([esc(STATUS_LABEL[k]) * (k == :trtest ? " (shown with its counts: N of M assertions passed)" : "") for k in sort(collect(keys(KIND_RANK)); by = k -> -KIND_RANK[k])], "; ")). Only Measured says how close the agreement is. Matches R, tolerance not recorded means every recorded case matched, but how closely is not known. Partly matches R means at least one recorded case did not match, a test failed, or a gap or missing feature is listed; the page says how many cases matched. Translation test against R: N of M assertions passed means a test file compared the function with stored R 5.3-4 output and N of its M assertions passed; when N is less than M, some assertions failed.</p>"
+    "<p>Where two records speak about one function, the more cautious label is shown. The labels, from strongest to most cautious: $(join([esc(STATUS_LABEL[k]) * (k == :trtest ? " (shown with its counts: N of M assertions passed)" : "") for k in sort([k for k in keys(KIND_RANK) if k != :norc]; by = k -> -KIND_RANK[k])], "; ")). No R counterpart is listed apart, because it is not a degree of agreement. Only Measured says how close the agreement is. Matches R, tolerance not recorded means every recorded case matched, but how closely is not known. Partly matches R means at least one recorded case did not match, a test failed, or a gap or missing feature is listed; the page says how many cases matched. Translation test against R: N of M assertions passed means a test file compared the function with stored R 5.3-4 output and N of its M assertions passed; when N is less than M, some assertions failed.</p>"
 end
+# A short key to the labels, for the Reference index and the top of the Verification page: one line per label. It restates the rule above in
+# plain words and decides nothing; the rule is RULE_STEPS / NAME_STEPS (rule_html), shown in full on the Verification and Compared with R pages.
+# `counts` adds the number of names that carry each label (the same counts as kind_counts_html).
+const LABEL_KEY = [
+    (:measured, "Every recorded R case matched within a recorded tolerance, and no gap is listed."),
+    (:recorded, "Every recorded case matched, but no tolerance is recorded, so how closely is not known."),
+    (:gaps, "At least one recorded case did not match, or a gap, a failed test or a missing feature is listed. The function's page says how many cases matched."),
+    (:trtest, "A test file compared the function with stored R 5.3-4 output. The label is shown with its counts (N of M assertions passed)."),
+    (:unrec, "A comparison is on record, but its counts conflict, so they are not a match count."),
+    (:scope, "The function's group was compared, but the record is not shown to cover this function's own code."),
+    (:loose, "Listed as a member of a tested group, with no figures of its own."),
+    (:none, "No comparison with R is on record. This does not mean the function is wrong."),
+    (:norc, "There is no R function or R behaviour of this name to compare (a type, constant, loader or Julia-only helper), and no record compares it."),
+]
+label_key_html(; counts::Bool = false) = "<table class=\"ref label-key\"><thead><tr><th>Label</th>" * (counts ? "<th>Names</th>" : "") * "<th>What it means</th></tr></thead><tbody>" *
+    join(["<tr><td>$(badge(k))</td>" * (counts ? "<td>$(count(==(k), values(KIND)))</td>" : "") * "<td>$(esc(t))</td></tr>" for (k, t) in LABEL_KEY]) * "</tbody></table>"
 weaker(a::Symbol, b::Symbol) = KIND_RANK[a] <= KIND_RANK[b] ? a : b
 const KIND = Dict{String,Symbol}()
 const NEXPORTS = Ref(0)
@@ -1594,15 +1672,15 @@ const SUPERSEDED_ENTRIES = Set{String}()   # Compared with R entries that fresh 
 const TEXTSRC = Dict{String,Tuple{String,String}}()   # the entry (R name, record text) that gave TEXTKIND
 
 function statusbox(status, inner)
-    cls = status == :measured ? "status-ok" : status in (:loose, :unrec, :gaps, :recorded, :scope, :trtest) ? "notice" : "status-nv"
+    cls = status == :measured ? "status-ok" : status in (:loose, :unrec, :gaps, :recorded, :scope, :trtest, :norc) ? "notice" : "status-nv"
     "<div class=\"$cls\">$inner</div>"
 end
 
 # one colour per kind of label: Measured (green), Matches R (teal), Partly matches R (blue), translation test (purple),
 # the three cautious group labels (grey), Not verified (amber)
-const BADGE_CLASS = Dict(:measured => "ok", :recorded => "match", :gaps => "partial", :trtest => "tr", :unrec => "caution", :scope => "caution", :loose => "caution", :none => "nv")
+const BADGE_CLASS = Dict(:measured => "ok", :recorded => "match", :gaps => "partial", :trtest => "tr", :unrec => "caution", :scope => "caution", :loose => "caution", :none => "nv", :norc => "caution")
 badge(status, gid = nothing) = "<span class=\"badge $(BADGE_CLASS[status])\">$(esc(klabel(status, gid)))</span>"
-nbadge(name) = badge(KIND[name], get(NAME_GROUP, name, nothing))
+nbadge(name) = "<span class=\"badge $(BADGE_CLASS[KIND[name]])\">$(esc(glabel(name)))</span>"
 
 function evidence_for(exports)
     measured = Dict{String,Ev}(); loose = Dict{String,Ev}()
@@ -1711,11 +1789,47 @@ group_caution(ev::Ev) = haskey(GROUP_CAUTION, ev.id) ? GROUP_CAUTION[ev.id] : (o
 function group_kind(ev::Ev)
     istr(ev) && return get(TRCOUNT, ev.id, (0, 0))[2] > 0 ? :trtest : :none   # translation tests: their own rule
     isempty(count_conflict(ev)) || return :unrec                       # step 1
+    noise_set_aside(ev) !== nothing && return :measured                # step 4, set-aside cases (every unmatched case is recorded R numerical noise)
     cases, passes = ev_counts(ev)
     nocount = cases === nothing || passes === nothing
     (has_gaps(ev) || has_failures(ev) || is_limited(ev) || (!nocount && passes < cases)) && return :gaps   # step 2 (tolerance not used)
     (nocount || !has_tolerance(ev)) && return :recorded                 # step 3
     :measured                                                           # step 4
+end
+# Step 4, set-aside cases. A record whose ONLY unmatched cases are classified, in the record's own gap text, as R numerical noise (the pre-fixed R-against-R
+# check, one input moved by 1e-12, failed the same tolerance for that case) reads Measured with K = the number of those cases set aside. Recorded
+# classifications only; nothing is reclassified here. Every gap segment must read "(i) N case(s), R numerical noise ..." (or "R's own numerical noise"),
+# the clause before "Case id and first recorded difference" must not name a port difference or bug, an error text, an R fault, a fault of the comparison
+# script, a cause that is not established, or R moving by less than the gap, and the case ids listed must number N. The count of cases that did not match
+# must equal the sum of the N and cases - matched, and the record needs a tolerance, a matched-of-cases count, no failed or broken test and no carried limit.
+# Returns (K, case ids) or nothing.
+const NOISE_HEAD = r"^\((\d+)\) (\d+) cases?, (?:R numerical noise|R's own numerical noise)\b"
+const NOISE_NOT = r"port|error text|R fault|harness|not established|cause not|not shown|smaller than|less than the gap|weak"i
+const SETASIDE_MEMO = Dict{String,Any}()
+function noise_set_aside(ev::Ev)
+    istr(ev) && return nothing
+    (has_gaps(ev) && !has_failures(ev) && !is_limited(ev) && has_tolerance(ev)) || return nothing
+    cases, passes = ev_counts(ev)
+    (cases === nothing || passes === nothing || passes >= cases) && return nothing
+    m = match(r"^(\d+) cases? do(?:es)? not match\.\s*(.*)$"s, strip(ev.gaps))
+    (m === nothing || parse(Int, m[1]) != cases - passes) && return nothing
+    K = 0; ids = String[]
+    for sg in split(m[2], r"(?<=[.\)]) (?=\(\d+\) \d+ cases?, )")
+        sg = strip(sg)
+        h = match(NOISE_HEAD, sg); h === nothing && return nothing
+        parts = split(sg, "Case id and first recorded difference:"; limit = 2)
+        length(parts) == 2 || return nothing
+        occursin(NOISE_NOT, parts[1]) && return nothing
+        sid = unique([x.captures[1] for x in eachmatch(r"(?:^|; )\s*([A-Za-z0-9_.]+/[^\s:;]+):", strip(parts[2]))])
+        length(sid) == parse(Int, h[2]) || return nothing
+        K += length(sid); append!(ids, sid)
+    end
+    K == cases - passes ? (K, ids) : nothing
+end
+function setaside_of_id(gid::AbstractString)
+    haskey(SETASIDE_MEMO, gid) && return SETASIDE_MEMO[gid]
+    i = findfirst(e -> e.id == gid, EVIDENCE); i === nothing && (i = findfirst(e -> e.id == gid, FRESH_ALL); i === nothing && return nothing; return SETASIDE_MEMO[gid] = noise_set_aside(FRESH_ALL[i]))
+    SETASIDE_MEMO[gid] = noise_set_aside(EVIDENCE[i])
 end
 # which parts of step 2 apply to a group (shown on the function pages, so the reader sees why)
 function step2_reasons(ev::Ev)
@@ -1731,7 +1845,7 @@ matched_note(ev::Ev) = ((c, p) = ev_counts(ev); (c === nothing || p === nothing)
 # the inputs of steps 1 to 4, written on each Verification row so that check.jl can recompute the label
 function rule_attrs(ev::Ev)
     cases, passes = ev_counts(ev)
-    "data-conflict=\"$(isempty(count_conflict(ev)) ? 0 : 1)\" data-gaps=\"$(has_gaps(ev) ? 1 : 0)\" data-failed=\"$(has_failures(ev) ? 1 : 0)\" data-limit=\"$(is_limited(ev) ? 1 : 0)\" data-cases=\"$(something(cases, ""))\" data-matched=\"$(something(passes, ""))\" data-tol=\"$(esc(join(tol_tokens(ev), "|")))\" data-casetol=\"$(esc(join(case_tol_tokens(ev), "|")))\" data-tr=\"$(istr(ev) ? join(get(TRCOUNT, ev.id, (0, 0)), "|") : "")\""
+    "data-conflict=\"$(isempty(count_conflict(ev)) ? 0 : 1)\" data-gaps=\"$(has_gaps(ev) ? 1 : 0)\" data-failed=\"$(has_failures(ev) ? 1 : 0)\" data-limit=\"$(is_limited(ev) ? 1 : 0)\" data-cases=\"$(something(cases, ""))\" data-matched=\"$(something(passes, ""))\" data-tol=\"$(esc(join(tol_tokens(ev), "|")))\" data-casetol=\"$(esc(join(case_tol_tokens(ev), "|")))\" data-tr=\"$(istr(ev) ? join(get(TRCOUNT, ev.id, (0, 0)), "|") : "")\" data-setaside=\"$(let sa = noise_set_aside(ev); sa === nothing ? 0 : sa[1] end)\""
 end
 const SCOPE_NAMES = Set(["vif", "cumul"])   # the group record is not shown to be this function's own code, or its own cases are NOT VERIFIED
 function ev_kind(name::AbstractString, ev::Ev)
@@ -1739,6 +1853,11 @@ function ev_kind(name::AbstractString, ev::Ev)
     name in SCOPE_NAMES && !is_fresh(ev) && (k = weaker(k, :scope))   # not for a fresh record: it measures this function itself
     for s in get(SECOND_OF, name, Ev[]); k = weaker(k, group_kind(s)); end   # a second fresh record of the same function: the weakest label wins
     haskey(TEXTKIND, name) && (k = weaker(k, TEXTKIND[name] == :none ? :scope : TEXTKIND[name]))
+    if k == :measured      # cases set aside as R numerical noise: those of every record that covers the name, added
+        sas = [noise_set_aside(r) for r in vcat(ev, get(SECOND_OF, name, Ev[]))]
+        tot = sum((sa === nothing ? 0 : sa[1]) for sa in sas)
+        tot > 0 ? (NAME_SETASIDE[name] = (tot, vcat([sa[2] for sa in sas if sa !== nothing]...))) : delete!(NAME_SETASIDE, name)
+    end
     k
 end
 # why a function's label differs from its group's label (shown on the function page)
@@ -1759,6 +1878,17 @@ function label_reason(name::AbstractString, ev::Ev)
         return "This function's label is lower than its group's because its entry for R's <code>$(esc(rn))</code> on the <a href=\"../compared-with-r.html\">Compared with R</a> page $why (the extra source described under the rule). The entry records: \"$(esc(_xp_record_display(txt)))\""
     end
     ""
+end
+# one line for each name labelled No R counterpart: why there is nothing on the R side to compare (derived from the name map, not typed per name)
+function norc_reason(e)
+    n = e.name
+    n == "rcall" && return "It is a Julia-only helper that builds or runs a call from R-style pieces; R has no function of this name."
+    cls = nmget(n, "r_class")
+    cls !== nothing && return "It is the Julia type for the R class $(cls); R has no function of this name, and the class itself has no values to compare apart from what the functions that return it already show."
+    endswith(n, "Error") || n == "NotImplementedInPort" ? "It is an error type of this package; R reports errors as plain messages, so there is no R object of this kind." :
+    n in DATA_TYPES ? "It is a container for data in this package (R uses an ordinary data frame, vector, factor, matrix or list for the same thing); there is no R function or output of this name." :
+    e.istype ? "It is a result or helper type of this package that only exists on the Julia side; the functions that return it are compared with R under their own names." :
+    "It is a Julia-only name; R has no function of this name."
 end
 const DOC_NOTES = Dict(
     "read_metadat" => "The help text above writes the file name as <code>dat.&lt;name&gt;.csv</code>. In practice the file must be called <code>dat.bcg.csv</code> for the name <code>\"dat.bcg\"</code> or <code>\"bcg\"</code> (the prefix <code>dat.</code> is added once if it is missing; it is not doubled), as in the examples. This was read from the source code, not tested on this site.",
@@ -1824,7 +1954,7 @@ function rel_units(s)
     rw(s)
 end
 
-kind_counts_html() = join(["<strong>$(count(==(k), values(KIND)))</strong> $(esc(STATUS_LABEL[k]))" for k in (:measured, :recorded, :gaps, :trtest, :unrec, :scope, :loose, :none)], "; ")
+kind_counts_html() = join(["<strong>$(count(==(k), values(KIND)))</strong> $(esc(STATUS_LABEL[k]))" for k in (:measured, :recorded, :gaps, :trtest, :unrec, :scope, :loose, :none, :norc)], "; ")
 # every tolerance recorded in the rows, computed from the same tol_tokens as the Tolerance column (so the two always agree)
 function tolerance_list()
     items = ["<a href=\"#$(esc(ev.id))\"><strong>$(esc(ev.title))</strong></a> ($(esc(join(tol_tokens(ev), "; "))))" for ev in EVIDENCE if has_tolerance(ev)]
@@ -2048,8 +2178,11 @@ function function_page!(e::Export, refs, prim, status, ev, section)
         (isempty(summary) ? "" : "<p class=\"lead docstring-summary\">" * summary * "</p>") * "</div></article>"))
     # pages with an R help topic: R's sections first, then everything this site adds in one box (Notes for Julia users)
     nb = IOBuffer(); out = t === nothing ? io : nb
-    t === nothing ? (haskey(STUB_TEXT, e.name) && println(io, raw!("<div class=\"plainbox stub-text\">" * STUB_TEXT[e.name] * "</div>"))) : print(io, raw!(other_objects_box(e.name, t)))
-    haskey(FUNC_INTRO, e.name) && println(out, t === nothing ? "" : "<h3>In plain words</h3>", "<div class=\"plainbox\"><p>", t === nothing ? "<strong>In plain words.</strong> " : "", FUNC_INTRO[e.name], "</p></div>")
+    # what a new reader needs comes first (4 Dec 2026; before, pages with an R help topic had it at the end, under Notes for Julia users):
+    # the plain-words box and, where one is written, the table of the arguments most people use
+    t === nothing && haskey(STUB_TEXT, e.name) && println(io, raw!("<div class=\"plainbox stub-text\">" * STUB_TEXT[e.name] * "</div>"))
+    haskey(FUNC_INTRO, e.name) && println(io, "<div class=\"plainbox\"><p><strong>In plain words.</strong> ", FUNC_INTRO[e.name], "</p>", common_args_html(e.name), "</div>")
+    t === nothing || print(io, raw!(other_objects_box(e.name, t)))
     if t !== nothing
         # the R help page of this function, in R's order (R text as translated; not passed through the wording filter)
         rn = unique([r.rname for r in refs])
@@ -2106,12 +2239,12 @@ function function_page!(e::Export, refs, prim, status, ev, section)
     if status == :measured
         kind = KIND[e.name]; gk = group_kind(ev)
         gtxt(k) = (k == :unrec ? rule_text(k) * " " * NOT_RECONCILED * " The details are below." : rule_text(k)) * (k == :gaps ? " Here: " * join(step2_reasons(ev), "; ") * "." : "")
-        why = kind == gk ? "This label follows from the figures of the group below" * esc((kind == :gaps && !isempty(step2_reasons(ev)) ? "; here: " * join(step2_reasons(ev), "; ") : "") * (kind == :unrec ? ". " * NOT_RECONCILED : "")) * ". The rule for all labels is explained once, on the Reference index." :
+        why = kind == gk ? "This label follows from the figures of the group below" * esc((kind == :gaps && !isempty(step2_reasons(ev)) ? "; here: " * join(step2_reasons(ev), "; ") : "") * (kind == :unrec ? ". " * NOT_RECONCILED : "")) * ". The labels are explained in the key at the top of the Reference index." :
             "The group's figures below give the group label $(esc(klabel(gk, ev.id))) ($(esc(gtxt(gk)))) $(label_reason(e.name, ev))"
         allm = (cp = ev_counts(ev); cp[1] !== nothing && cp[2] !== nothing && cp[2] >= cp[1])
         lowered = kind != :gaps ? "" : kind != gk ? "; the group's own label is $(klabel(gk, ev.id)), and this function's label is lower for the reason given next" :
             (allm && !isempty(step2_reasons(ev))) ? "; every recorded case matched, and the label comes from: " * join(step2_reasons(ev), "; ") : ""
-        println(out, statusbox(kind, "<p><strong>Status: $(nbadge(e.name))</strong>$(kind == :gaps ? " ($(esc(matched_note(ev))) for the group$(esc(lowered)))" : ""). $why (The full rule is on the <a href=\"index.html\">Reference</a> index.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p>"))
+        println(out, statusbox(kind, "<p><strong>Status: $(nbadge(e.name))</strong>$(kind == :gaps ? " ($(esc(matched_note(ev))) for the group$(esc(lowered)))" : ""). $why (<a href=\"index.html#label-key\">Key to the labels</a> on the Reference index; <a href=\"../verification.html#how-to-read\">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p>"))
         println(out, ev_block(ev, e.name))
         nn = length(ev.names) + length(ev.loose)
         println(out, "<p class=\"note\">", nn == 1 ? "These are the figures of the group above, and this is the only name in that group." : "These figures are for the whole group of $nn names tested together (the Group line above); they are not a count for this function alone.", " See <a href=\"../verification.html#$(ev.id)\">this group on the Verification page</a>.</p>")
@@ -2119,6 +2252,8 @@ function function_page!(e::Export, refs, prim, status, ev, section)
         println(out, statusbox(status, "<p><strong>Status: $(badge(:loose))</strong>.</p>"))
         println(out, ev_block(ev, e.name))
         println(out, "<p class=\"note\">This name is listed as a member of the group above (the group has $(length(ev.names) + length(ev.loose)) names), but the report gives it no figures of its own. Read the group figures as context, not as a claim about this function.</p>")
+    elseif status == :norc
+        println(out, statusbox(status, "<p><strong>Status: $(badge(:norc))</strong>. There is no R function or R behaviour of this name to compare, and no record compares it. $(esc(norc_reason(e)))</p>"))
     else
         println(out, statusbox(status, "<p><strong>Status: $(badge(:none))</strong>. No comparison with R is on record for this name. It does not mean the function is wrong; it means nobody has checked.</p>" * (haskey(NV_NOTES, e.name) ? "<p>" * esc(NV_NOTES[e.name]) * "</p>" : "")))
     end
@@ -2151,8 +2286,8 @@ fm"""),
     ("Publication-bias and sensitivity helpers", "regtest is a regression test for funnel-plot asymmetry. Its result is a <code>RegtestResult</code>, which works like a lookup table (a Julia dictionary) in which each value is read by the name R uses, such as \"pval\". The numbers are rounded to four decimals here for readability.",
      raw"""rt = regtest(fit)
 (zval = round(rt["zval"]; digits=4), pval = round(rt["pval"]; digits=4))"""),
-    ("A forest plot layout", "forest(fit) is meant to draw a forest plot. Drawing needs the separate plotting package CairoMakie (run using CairoMakie first; install it once with Pkg.add(\"CairoMakie\") in the same project). CairoMakie was not available when this page was built, so the call returned only the numbers that position the plot (axis limits, row positions, labels), and printed the warning shown below. The warning is expected here; it is not an error.",
-     raw"""layout = forest(fit)
+    ("A forest plot layout", "forest(fit) is meant to draw a forest plot. Drawing needs the separate plotting package CairoMakie (run using CairoMakie first; install it once with Pkg.add(\"CairoMakie\") in the same project). CairoMakie was not available when this page was built, so the call returned only the numbers that position the plot (axis limits, row positions, labels), and printed the warning shown below. The warning is expected here; it is not an error. The semicolon at the end of the first line stops Julia from printing the whole layout, which is long.",
+     raw"""layout = forest(fit);
 keys(layout)"""),
 ]
 
@@ -2448,7 +2583,7 @@ function write_label_summary(exports, measured, loose)
         haskey(KIND, e.name) || continue
         ev = haskey(measured, e.name) ? measured[e.name] : get(loose, e.name, nothing)
         names[e.name] = Dict("kind" => string(KIND[e.name]), "label" => glabel(e.name), "group_id" => ev === nothing ? "" : ev.id,
-                             "also_in" => [s.id for s in get(SECOND_OF, e.name, Ev[])])
+                             "also_in" => [s.id for s in get(SECOND_OF, e.name, Ev[])], "set_aside" => KIND[e.name] == :measured && haskey(NAME_SETASIDE, e.name) ? NAME_SETASIDE[e.name][1] : 0)
     end
     counts = Dict(string(k) => count(v -> v["kind"] == string(k), values(names)) for k in keys(KIND_RANK))
     function grow(ev::Ev, shown::Bool)
@@ -2463,6 +2598,7 @@ function write_label_summary(exports, measured, loose)
         Dict("id" => ev.id, "title" => ev.title, "fresh" => ev.id in FRESH_IDS || haskey(FRESH_LANE, ev.id), "displayed" => shown, "lane" => get(FRESH_LANE, ev.id, ""),
              "source_file" => get(FRESH_SOURCE_FILE, ev.id, ""), "kind" => string(k), "label" => klabel(k, ev.id), "cases" => c, "passes" => p,
              "tolerance" => join(tol_tokens(ev), "; "), "case_tolerance" => join(case_tol_tokens(ev), "; "), "has_gaps" => has_gaps(ev),
+             "set_aside" => (sa = noise_set_aside(ev); sa === nothing ? 0 : sa[1]), "set_aside_ids" => (sa = noise_set_aside(ev); sa === nothing ? String[] : sa[2]),
              "n_names" => length(ev.names) + length(ev.loose), "reasons_not_measured" => reasons, "count_caveat" => (c === nothing || p === nothing) ? "" : count_caveat(ev.rcases, ev.julia, ev.gaps))
     end
     groups = Any[grow(ev, true) for ev in EVIDENCE]
@@ -2515,7 +2651,7 @@ function main()
     end
 
     # function pages
-    nmeas = 0; nloose = 0; nnv = 0
+    nmeas = 0; nloose = 0; nnv = 0; nnorc = 0
     status_of = Dict{String,Symbol}()
     # wording-based label of each Compared with R entry, folded into the one label per Julia name (extra_pages.jl)
     for ce in _xp_load_comparison()
@@ -2534,7 +2670,7 @@ function main()
     end
     if get(ENV, "METAFOR_LABELS_ONLY", "") == "1"      # labels only: no page is written
         for e in exports
-            st = haskey(measured, e.name) ? :measured : haskey(loose, e.name) ? :loose : :none
+            st = haskey(measured, e.name) ? :measured : haskey(loose, e.name) ? :loose : isempty(refs_of[e.name]) ? :norc : :none
             ev = st == :measured ? measured[e.name] : st == :loose ? loose[e.name] : nothing
             KIND[e.name] = st == :measured ? ev_kind(e.name, ev) : st
         end
@@ -2543,9 +2679,9 @@ function main()
         return
     end
     for e in exports
-        st = haskey(measured, e.name) ? :measured : haskey(loose, e.name) ? :loose : :none
+        st = haskey(measured, e.name) ? :measured : haskey(loose, e.name) ? :loose : isempty(refs_of[e.name]) ? :norc : :none
         status_of[e.name] = st
-        st == :measured ? (nmeas += 1) : st == :loose ? (nloose += 1) : (nnv += 1)
+        st == :measured ? (nmeas += 1) : st == :loose ? (nloose += 1) : st == :norc ? (nnorc += 1) : (nnv += 1)
         ev = st == :measured ? measured[e.name] : st == :loose ? loose[e.name] : nothing
         KIND[e.name] = st == :measured ? ev_kind(e.name, ev) : st
         body = function_page!(e, refs_of[e.name], prim_of[e.name], st, ev, sec_of[e.name])
@@ -2570,7 +2706,7 @@ function main()
     println(io, "<h1>Reference</h1>")
     println(io, "<p class=\"small r-link-line\">R's own documentation: <a href=\"https://wviechtb.github.io/metafor/reference/index.html\">every R function, one page each</a> (Wolfgang Viechtbauer's site).</p>")
     println(io, "<p>Every function and result type in the package ($(length(exports)) in all: $(nfun) functions and $(ntype) types, of which $(count(e -> e.name in DATA_TYPES, exports)) are data types listed last), grouped as in R's metafor documentation. Click a name to see how to call it. Each name is listed once, in the section of its main R topic; a section near the end holds names that have no R counterpart, and the last section, Data types, holds the building blocks that hold your data.</p>")
-    println(io, "<p class=\"small\">The Status column uses one rule on every page; it is explained on the <a href=\"../verification.html\">Verification</a> page.</p>")
+    println(io, "<details id=\"label-key\" open><summary>Key to the Status labels</summary>", label_key_html(), "<p class=\"small\">A function gets the label of the group it was tested in, or a more cautious one. The Status column uses one rule on every page; the full rule is on the <a href=\"../verification.html#how-to-read\">Verification</a> page.</p></details>")
     println(io, "<p>The section counts below can differ from those on the <a href=\"../compared-with-r.html\">Compared with R</a> page because the two pages count different things: this page counts Julia names, once each, in the section of their main R topic; that page has one entry per R function, and methods for one result type, such as <code>forest.rma</code>, are separate entries.</p>")
     toc = String[]
     for (title, desc, _) in vcat(SECTIONS, [JULIA_SECTION, DATA_SECTION], any(==(UNPLACED_SECTION[1]), values(sec_of)) ? [UNPLACED_SECTION] : Tuple{String,String,Vector{String}}[])
@@ -2610,41 +2746,54 @@ function main()
     println(io, "<h1>Verification against R</h1>")
     nfresh = count(is_fresh, EVIDENCE); nfreshnames = count(n -> haskey(measured, n) && is_fresh(measured[n]), [e.name for e in exports])
     unrec_eg = (i = findfirst(e -> group_kind(e) == :unrec && !endswith(e.title, RESIDUAL_SUFFIX), EVIDENCE); i === nothing ? "" : (let ev = EVIDENCE[i], (c, p) = ev_counts(ev); c === nothing || p === nothing ? "" : " (for example, for $(ev.title), $(p) passes are recorded against $(c) R cases)" end))
-    println(io, "<p><strong>Why this page and \"How closely we match R\" show different numbers.</strong> The two pages count different things. \"How closely we match R\" counts the 279 names that R metafor exports, one row each, and marks a name Done when an independent reviewer ran it against R 5.3-4 and found that it agreed (268 of 279). This page counts the $(length(exports)) named items that metafor for Julia exports (functions, result types and data types), and gives each the weakest label that the stored test reports allow. Most of those reports date from 27 November and record results for whole groups of functions, with a case count, a tolerance and a pass count; $(nfresh) groups (covering $(nfreshnames) names) were measured again against R 5.3-4 on 3 December, with a case count, a tolerance and the unmatched cases listed for each group. A name can therefore be Done on \"How closely we match R\" and still read \"Partly matches R\" or \"Not verified\" here: the reviewer's check is not written into these reports, or the counts in the report do not add up$(unrec_eg). \"Not verified\" here means that no stored report covers the name; it does not mean the name was not checked, and it does not mean it is wrong. Several labels (Recorded comparison, counts not reconciled; Group result only; Group member, not itemised) say how much of a group's record reaches a single name, not that the name disagrees with R. Where the two pages differ, \"How closely we match R\" was reviewed name by name on 2 December, while this page records group-level test reports (dated 27 November, and 3 December for the groups measured again).</p>")
-    println(io, "<p>We ran the same inputs through R's metafor (version 5.3-4, pinned commit 0031b3e) and through this package, and compared the answers. Each row below is one group of functions tested together. The figures in the R test cases, Result, gap and Tolerance columns are quoted from the project's verification reports of 2026-11-27 and, for the groups measured again, of 2026-12-03. The Status is not quoted: it is derived from those figures by the one rule below. Read each row on its own: its figures are for that group, not for every function in the package. Nothing was re-measured when this site was built, $(TR_RUNS === nothing ? "with no exception." : "with one exception: the rows whose group starts with \"Translation tests\" give one run, on $(TR_RUNS["run_date"]), of the translation test files that compare new functions with stored R 5.3-4 output. Those files count test assertions, not R cases, and the run used the working copy of the code while it was still being changed.")</p>")
-    println(io, "<div class=\"notice\"><p><strong>How to read the table.</strong></p><ul>",
+    println(io, "<p class=\"lead\">We ran the same inputs through R's metafor (version 5.3-4) and through this package, and compared the answers.</p>")
+    println(io, "<p>Each row of the large table below is one group of functions that were tested together: how many R cases were run, how many matched, and what did not match. Every one of the $(length(exports)) names in the package then gets one label from its group's figures, by one rule. The small table here counts the names per label.</p>")
+    println(io, label_key_html(counts = true))
+    println(io, "<p class=\"small\">A name that belongs to a compared group is not thereby shown to agree with R; read its label. The three folded parts below give the detail.</p>")
+    println(io, "<details id=\"why-different-numbers\"><summary>Why this page and \"How closely we match R\" show different numbers</summary><p>The two pages count different things. \"How closely we match R\" counts the 279 names that R metafor exports, one row each, and marks a name Done when an independent reviewer ran it against R 5.3-4 and found that it agreed (268 of 279). This page counts the $(length(exports)) named items that metafor for Julia exports (functions, result types and data types), and gives each the weakest label that the stored test reports allow. Most of those reports date from 27 November and record results for whole groups of functions, with a case count, a tolerance and a pass count; $(nfresh) groups (covering $(nfreshnames) names) were measured again against R 5.3-4 on 3 and 4 December, with a case count, a tolerance and the unmatched cases listed for each group. A name can therefore be Done on \"How closely we match R\" and still read \"Partly matches R\" or \"Not verified\" here: the reviewer's check is not written into these reports, or the counts in the report do not add up$(unrec_eg). \"Not verified\" here means that no stored report covers the name; it does not mean the name was not checked, and it does not mean it is wrong. Several labels (Recorded comparison, counts not reconciled; Group result only; Group member, not itemised) say how much of a group's record reaches a single name, not that the name disagrees with R. Where the two pages differ, \"How closely we match R\" was reviewed name by name on 2 December, while this page records group-level test reports (dated 27 November, and 3 and 4 December for the groups measured again).</p></details>")
+    println(io, "<details id=\"where-figures\"><summary>Where the figures come from, and what was not measured again</summary><p>We ran the same inputs through R's metafor (version 5.3-4, pinned commit 0031b3e) and through this package, and compared the answers. Each row below is one group of functions tested together. The figures in the R test cases, Result, gap and Tolerance columns are quoted from the project's verification reports of 2026-11-27 and, for the groups measured again, of 2026-12-03 and 2026-12-04. The Status is not quoted: it is derived from those figures by the one rule below. Read each row on its own: its figures are for that group, not for every function in the package. Nothing was re-measured when this site was built, $(TR_RUNS === nothing ? "with no exception." : "with one exception: the rows whose group starts with \"Translation tests\" give one run, on $(TR_RUNS["run_date"]), of the translation test files that compare new functions with stored R 5.3-4 output. Those files count test assertions, not R cases, and the run used the working copy of the code while it was still being changed.") One older figure is quoted on the Limitations page and has no row of its own here: a second set of the influence functions, which is not exported, matched R in $(evold("influence_family").passes) of $(evold("influence_family").cases) cases in the record of 27 November. The exported influence functions have their own rows below.</p></details>")
+    println(io, "<details id=\"how-to-read\"><summary>How to read the table: the columns, the tolerances and the full rule for the labels</summary><div class=\"notice\"><p><strong>How to read the table.</strong></p><ul>",
         "<li><strong>R test cases</strong> are the inputs run through R. <strong>Matched</strong> means the report records Julia's answer as agreeing with R's.</li>",
         "<li><strong>Tolerance</strong> (written rtol) is the largest relative difference from R that is accepted: 1e-4 means 0.01%. The Tolerance column shows the group's tolerance as the R test cases or Result column states it (\"rtol X\" or \"within X\"), or \"not recorded\". Where it says not recorded, the row says nothing about how close the agreement is for the group. A size of a difference, such as \"up to 9e-4\", is a gap, not a tolerance. A number in brackets next to a count without a word saying what it is, such as the (1e-10) of vcalc and matreg, is not read as a tolerance either: the record does not say whether it is a tolerance or the largest difference found, or whether it is relative or absolute. Different groups use different tolerances, so \"matched\" does not mean one common tolerance. The group tolerances recorded in the rows are: $(tolerance_list()) No other row records a group tolerance. A tolerance written in the gap column applies only to the cases named there (an override for those cases); the Tolerance column shows it after the group value, marked \"for the cases named in the gap column only\", and it does not count as the group's tolerance. These per-case tolerances are: $(case_tolerance_list())</li>",
         "<li><strong>Status</strong> is the label from the one rule used on every page of this site, computed from the row's own columns. $(esc(NOT_RECONCILED)) Where a name in the row has a weaker label of its own, the row says so. The rule:" * rule_html(badge) * "</li>",
         "<li><strong>Unmatched, measured gap</strong> lists the cases that did not match, with the size of the difference.</li>",
-        "<li><strong>Re-run</strong> means the test suite was run again when the report was written; <strong>report only</strong> means the figure is as reported and was not re-run.</li></ul></div>")
-    println(io, "<p>This package has $(length(exports)) named items you can call. Labels across all of them: $(kind_counts_html()). A name that belongs to a compared group is not thereby shown to agree with R; read its label.</p>")
+        "<li><strong>Re-run</strong> means the test suite was run again when the report was written; <strong>report only</strong> means the figure is as reported and was not re-run.</li></ul></div></details>")
     println(io, "<table class=\"ref verif\"><thead><tr><th>Group</th><th>Status</th><th>R test cases</th><th>Result for Julia</th><th>Unmatched, measured gap</th><th>Tolerance</th><th>Where the figure comes from</th></tr></thead><tbody>")
     for ev in EVIDENCE
         allnames = filter(n -> !(n in DATA_TYPES), vcat(ev.names, ev.loose))   # data types are listed under Reference > Data types
         names = join(first(allnames, 8), ", ")
         more = length(allnames) > 8 ? ", ..." : ""
         gk = group_kind(ev)
-        weakernames = sort([n for n in allnames if haskey(KIND, n) && KIND[n] != gk && KIND_RANK[KIND[n]] < KIND_RANK[gk]])
+        weakernames = sort([n for n in allnames if haskey(KIND, n) && ((KIND[n] != gk && KIND_RANK[KIND[n]] < KIND_RANK[gk]) ||
+                                                                    (gk == :measured && KIND[n] == :measured && glabel(n) != klabel(gk, ev.id)))])   # also a Measured name whose label counts cases set aside in a second record that this row does not show
         wn = isempty(weakernames) ? "" : "<br><span class=\"small\">Weaker label of their own ($(length(weakernames))): " * join(["<a href=\"reference/$(fname(n, any(e -> e.name == n && e.istype, exports)))\"><code>$(esc(n))</code></a> ($(esc(glabel(n))))" for n in weakernames], ", ") * ".</span>"
         cc = count_conflict(ev)
-        println(io, "<tr id=\"$(esc(ev.id))\" $(rule_attrs(ev))><td><strong>$(esc(ev.title))</strong><br><span class=\"small\">$(esc(names * more))</span></td><td>$(badge(gk, ev.id))$(gk == :gaps ? " <span class=\"small matched-note\">($(esc(matched_note(ev))))</span>" : "")$(wn)</td><td class=\"rcases\">$(esc(ev.rcases))</td><td class=\"result\">$(esc(ev.julia))$(isempty(cc) ? "" : "<br><strong>" * esc(NOT_RECONCILED) * "</strong> " * esc(cc))$(isempty(group_caution(ev)) ? "" : "<br><span class=\"small\">" * esc(group_caution(ev)) * "</span>")$(isempty(ambig_note(ev)) ? "" : "<br><span class=\"small\">" * esc(ambig_note(ev)) * "</span>")</td><td class=\"gapcell\">$(isempty(ev.gaps) ? "none recorded" : esc(rw(ev.gaps)))$(unbacked(ev) ? "<br><span class=\"small\">" * esc(UNBACKED_NOTE) * "</span>" : "")</td><td class=\"tolcell\">$(esc(tol_cell(ev)))</td><td class=\"srccell\">$(esc(ev.source))</td></tr>")
+        println(io, "<tr id=\"$(esc(ev.id))\" $(rule_attrs(ev))><td><strong>$(esc(ev.title))</strong><br><span class=\"small\">$(esc(names * more))</span></td><td>$(badge(gk, ev.id))$(gk == :gaps ? " <span class=\"small matched-note\">($(esc(matched_note(ev))))</span>" : "")$(let sa = noise_set_aside(ev); sa === nothing ? "" : "<br><span class=\"small setaside-note\">Set aside as R numerical noise ($(sa[1])): " * join(["<code>$(esc(i))</code>" for i in sa[2]], ", ") * ".</span>" end)$(wn)</td><td class=\"rcases\">$(esc(ev.rcases))</td><td class=\"result\">$(esc(ev.julia))$(isempty(cc) ? "" : "<br><strong>" * esc(NOT_RECONCILED) * "</strong> " * esc(cc))$(isempty(group_caution(ev)) ? "" : "<br><span class=\"small\">" * esc(group_caution(ev)) * "</span>")$(isempty(ambig_note(ev)) ? "" : "<br><span class=\"small\">" * esc(ambig_note(ev)) * "</span>")</td><td class=\"gapcell\">$(isempty(ev.gaps) ? "none recorded" : esc(rw(ev.gaps)))$(unbacked(ev) ? "<br><span class=\"small\">" * esc(UNBACKED_NOTE) * "</span>" : "")</td><td class=\"tolcell\">$(esc(tol_cell(ev)))</td><td class=\"srccell\">$(esc(ev.source))</td></tr>")
     end
     println(io, "</tbody></table>")
     println(io, "<p>The record of the same R cases in the other version of metafor, group by group, is on <a href=\"three-way.html#9-evidence-groups-the-python-record-beside-the-julia-record\">R, Python and Julia compared</a> (section 9).</p>")
-    nnv_types = count(e -> e.name in DATA_TYPES && status_of[e.name] == :none, exports)
-    println(io, "<h2>Names not yet compared with R</h2><p>These are <strong>Not verified</strong>: ", esc(NV_DEF), nnv_types > 0 ? " The $(nnv_types) data types that are also not yet compared are not repeated here; their status badges are in the Data types section of the <a href=\"reference/index.html#data-types\">Reference</a>." : "", "</p><ul class=\"cols\">")
-    for e in exports
-        (status_of[e.name] == :none && !(e.name in DATA_TYPES)) && println(io, "<li><a href=\"reference/$(fname(e.name, e.istype))\"><code>$(esc(e.name))</code></a></li>")
-    end
+    norcs = [e for e in exports if status_of[e.name] == :norc]
+    println(io, "<h2 id=\"no-r-counterpart\">Names with no R counterpart</h2><p>These $(length(norcs)) names are labelled <strong>No R counterpart</strong>: R has no function and no behaviour of this name that could be compared (a type, a constant, a loader or a helper that exists only in Julia), and no record compares them. They are listed apart because this is not a degree of agreement with R, and it does not mean the name was left unchecked for want of effort. Each line gives the reason.</p><ul class=\"cols norc-list\">")
+    for e in norcs; println(io, "<li><a href=\"reference/$(fname(e.name, e.istype))\"><code>$(esc(e.name))</code></a>: $(esc(norc_reason(e)))</li>"); end
     println(io, "</ul>")
+    nnv_types = count(e -> e.name in DATA_TYPES && status_of[e.name] == :none, exports)
+    if !any(e -> status_of[e.name] == :none, exports)
+        println(io, "<h2>Names not yet compared with R</h2><p>No name is in this state at present: every name that no record compares has no R counterpart, and is listed above. <strong>Not verified</strong> remains the label for a name that has an R counterpart but no recorded comparison. ", esc(NV_DEF), "</p>")
+    else
+        println(io, "<h2>Names not yet compared with R</h2><p>These are <strong>Not verified</strong>: ", esc(NV_DEF), nnv_types > 0 ? " The $(nnv_types) data types that are also not yet compared are not repeated here; their status badges are in the Data types section of the <a href=\"reference/index.html#data-types\">Reference</a>." : "", "</p><ul class=\"cols\">")
+        for e in exports
+            (status_of[e.name] == :none && !(e.name in DATA_TYPES)) && println(io, "<li><a href=\"reference/$(fname(e.name, e.istype))\"><code>$(esc(e.name))</code></a></li>")
+        end
+        println(io, "</ul>")
+
+    end
     write_page!("verification.html", "Verification", String(take!(io)))
 
     # plots
     io = IOBuffer()
     plot_pages!(write_page!, Set(e.name for e in exports))
     println(io, plot_gallery_html(""))
-    println(io, "<p>Two separate questions apply to every plot function. (1) Does the recorded graphics-call trace (the list of drawing steps) match R's? Each row below ends with its tolerance. Where it says \"not recorded\" (the older records of 27 November; some plot notes mention a tolerance, but the group rows do not state it), 'matched' means the record says the traces matched, not that they matched within a stated tolerance. The rows measured again on 3 December state a tolerance, and there 'matched' means within it. Cases that the cautions in the status column name as differing from R (for example llplot with odds ratios, 1.3e-10, and a free funnel.mv fit, 2.5e-8) are not shown to be inside any tolerance. The older records also do not say whether reproducing an R error counts as a match; in the records of 3 December an R error counts as matched when Julia stops with the same message. (2) Does the function draw a figure? The Julia figures on this page were drawn with CairoMakie (version 0.15.17) in a separate project environment, and each Julia figure was viewed next to the R figure. Each plot page lists the differences seen. The figures are re-draws, not pixel copies of R. The smoke calls in the table below run in the documentation build environment, which does not load CairoMakie, so there <code>forest()</code> returns the plot layout only and a warning says so (see Getting started).</p>")
+    println(io, "<p>Two separate questions apply to every plot function. (1) Does the recorded graphics-call trace (the list of drawing steps) match R's? Each row below ends with its tolerance. Where it says \"not recorded\" (the older records of 27 November; some plot notes mention a tolerance, but the group rows do not state it), 'matched' means the record says the traces matched, not that they matched within a stated tolerance. The rows measured again on 3 and 4 December state a tolerance, and there 'matched' means within it. Cases that the cautions in the status column name as differing from R (for example llplot with odds ratios, 1.3e-10, and a free funnel.mv fit, 2.5e-8) are not shown to be inside any tolerance. The older records also do not say whether reproducing an R error counts as a match; in the records of 3 and 4 December an R error counts as matched when Julia stops with the same message. (2) Does the function draw a figure? The Julia figures on this page were drawn with CairoMakie (version 0.15.17) in a separate project environment, and each Julia figure was viewed next to the R figure. Each plot page lists the differences seen. The figures are re-draws, not pixel copies of R. The smoke calls in the table below run in the documentation build environment, which does not load CairoMakie, so there <code>forest()</code> returns the plot layout only and a warning says so (see Getting started).</p>")
     println(io, "<table class=\"ref\"><thead><tr><th>Function</th><th>R counterpart</th><th>Trace comparison with R</th><th>Smoke call in this build</th></tr></thead><tbody>")
     # a fit for the smoke calls
     smokefit = rma_uni([-0.5, -0.9, -1.2, -0.3, -0.7, -0.4], [0.05, 0.08, 0.1, 0.06, 0.04, 0.07]; method = "REML")
@@ -2678,17 +2827,26 @@ function main()
     io = IOBuffer()
     println(io, "<h1>Getting started</h1>")
     println(io, "<p class=\"small r-link-line\">R's own documentation: <a href=\"https://wviechtb.github.io/metafor/reference/index.html\">every R function, one page each</a> (Wolfgang Viechtbauer's site).</p>")
-    println(io, """<div class="notice"><p><strong>This is an early local preview.</strong> The package is not on Julia's package registry yet, so <code>Pkg.add("Metafor")</code> does not work, and there is no one-line install. You run it from a copy of the project folder, cloned from <a href="https://github.com/itchyshin/Metafor.jl">github.com/itchyshin/Metafor.jl</a> (the folder that contains <code>Project.toml</code> and <code>src/</code>). The page was built with Julia $(VERSION).</p></div>""")
+    first_cmd = "rma_uni([-0.5, -0.9, -1.2, -0.3, -0.7, -0.4], [0.05, 0.08, 0.1, 0.06, 0.04, 0.07]; method=\"REML\")"   # step 4 below; its output is produced here, by the same call
+    first_out = rstrip(sprint(show, MIME"text/plain"(), Core.eval(Main.Metafor, Meta.parse(first_cmd))))
+    println(io, """<div class="notice"><p><strong>This is an early preview, and the source code is not published yet.</strong> Publication is pending. A clone or download of the public repository does not contain the code this site describes, so the commands on this page do not work there. The package is also not on Julia's package registry, so <code>Pkg.add("Metafor")</code> does not work, and there is no one-line install.</p><p>The commands below show what a reader who has a copy of the project folder (the folder that contains <code>Project.toml</code> and <code>src/Metafor.jl</code>) would run. The outputs shown on this page were produced from the developers' working copy, with Julia $(VERSION).</p></div>""")
     println(io, "<h2>Before you start: run it from a terminal</h2>")
-    println(io, """<ol>
+    println(io, """<p>Every command on this page is run in a terminal that is <strong>inside the project folder</strong>. From any other folder the commands fail.</p>
+<ol>
 <li>Install Julia (from julialang.org) so that the command <code>julia</code> works in your terminal.</li>
-<li>Get a copy of the project folder. The code is public on GitHub, so you can clone it: <code>git clone https://github.com/itchyshin/Metafor.jl.git</code>, then <code>cd Metafor.jl</code> (or download the repository as a zip file from that page and open a terminal in the unzipped folder).</li>
+<li>Go into the project folder. Replace <code>path/to/Metafor.jl</code> with the place where your copy of the folder is:
+<pre class="code shell">cd path/to/Metafor.jl</pre>
+Then check that the terminal is in the right folder:
+<pre class="code shell">julia --project=. -e 'println(isfile("src/Metafor.jl"))'</pre>
+<p class="small">Expected output:</p><pre class="out">true</pre>
+<p class="small">If this prints <code>false</code>, or if a later command stops with <code>No such file or directory</code> and a path that ends in <code>src/Metafor.jl</code>, the terminal is in the wrong folder. Go into the project folder with <code>cd</code> and run the check again.</p></li>
 <li>One-time set-up: download the packages that Metafor depends on.
 <pre class="code shell">julia --project=. -e 'using Pkg; Pkg.instantiate()'</pre></li>
 <li>Run a first model. This loads the package from your folder, fits a random-effects model to six invented studies and prints it in R's layout:
-<pre class="code shell">julia --project=. -e 'include("src/Metafor.jl"); using .Metafor; display(rma_uni([-0.5, -0.9, -1.2, -0.3, -0.7, -0.4], [0.05, 0.08, 0.1, 0.06, 0.04, 0.07]; method="REML"))'</pre></li>
+<pre class="code shell">julia --project=. -e 'include("src/Metafor.jl"); using .Metafor; display($(esc(first_cmd)))'</pre>
+<p class="small">Output (of the same call, run when this page was built):</p><pre class="out">$(esc(first_out))</pre></li>
 </ol>
-<p class="small">To work interactively, start <code>julia --project=.</code> and type the lines of the sections below one after another. In these pages <code>include("src/Metafor.jl")</code> reads the package source from your folder, and <code>using .Metafor</code> (with the dot in front of Metafor) makes its functions available. The Examples and Reference pages write <code>using Metafor</code> (no dot) instead. That works only when Julia was started with <code>julia --project=.</code> inside the project folder (Metafor loaded that way on the build machine); from any other folder it fails, because the package is not installed. Both forms load the same code.</p>""")
+<p class="small">To work interactively, start <code>julia --project=.</code> in the project folder and type the lines of the sections below one after another. In these pages <code>include("src/Metafor.jl")</code> reads the package source from your folder, and <code>using .Metafor</code> (with the dot in front of Metafor) makes its functions available. The Examples and Reference pages write <code>using Metafor</code> (no dot) instead. That works only when Julia was started with <code>julia --project=.</code> inside the project folder (Metafor loaded that way on the build machine); from any other folder it fails, because the package is not installed. Both forms load the same code.</p>""")
     println(io, "<p>Every block below, apart from loading the package, was run when this page was built, so the output is the package's real output on the day of the build. These are invented numbers, so there is no R comparison for them; the R comparisons are on the <a href=\"verification.html\">Verification</a> page and in the <a href=\"examples/index.html\">Examples</a>.</p>")
     for (title, text, code, output) in results
         println(io, "<h2>$(esc(title))</h2><p>$(startswith(text, "This loads") || occursin("<code>", text) ? text : esc(text))</p><pre class=\"code\">$(esc(code))</pre>")
@@ -2735,6 +2893,7 @@ function main()
     cp(joinpath(ROOT, "assets", "site.css"), joinpath(BUILD, "assets", "site.css"); force = true)
     cp(joinpath(ROOT, "assets", "extra.css"), joinpath(BUILD, "assets", "extra.css"); force = true)
     cp(joinpath(ROOT, "assets", "documenter-like.css"), joinpath(BUILD, "assets", "documenter-like.css"); force = true)   # the stylesheet the pages use
+    cp(joinpath(ROOT, "assets", "copy-code.js"), joinpath(BUILD, "assets", "copy-code.js"); force = true)   # copy buttons on code blocks (every page loads it)
     stylesource = isfile(PYCSS) ? "copied from the Python builder ($PYCSS)" : "vendored copy docs-port/assets/site.css (Python builder file not found at build time)"
 
     tree = nav_tree()
@@ -2790,11 +2949,11 @@ function main()
     println("R help topics: ", length(RD), " rendered (", length(RD) - length(standalone), " on function pages, ", length(standalone), " on pages of their own); functions with a topic: ", nwith, ", without: ", nfun - nwith, "; R names filled in from the help pages: ", naug)
     println("functions without a topic: ", join(sort([e.name for e in exports if e.isfun && primary_topic(e.name) === nothing]), ", "))
     println("exports: ", length(exports), " (functions ", nfun, ", types ", ntype, "); with docstring: ", ndoc, "; without: ", length(exports) - ndoc)
-    println("evidence: measured ", nmeas, ", group member not itemised ", nloose, ", NOT VERIFIED ", nnv)
+    println("evidence: measured ", nmeas, ", group member not itemised ", nloose, ", NOT VERIFIED ", nnv, ", NO R COUNTERPART ", nnorc)
     println("stylesheet: ", stylesource)
     open(joinpath(BUILDDIR, "gen-summary.txt"), "w") do f
         println(f, "pages ", length(PAGES)); println(f, "exports ", length(exports)); println(f, "functions ", nfun); println(f, "types ", ntype)
-        println(f, "docstrings ", ndoc); println(f, "measured ", nmeas); println(f, "loose ", nloose); println(f, "notverified ", nnv)
+        println(f, "docstrings ", ndoc); println(f, "measured ", nmeas); println(f, "loose ", nloose); println(f, "notverified ", nnv); println(f, "norcounterpart ", nnorc)
         println(f, "stylesheet ", stylesource); println(f, "warnings ", length(WARNINGS)); println(f, "notes ", length(BUILD_NOTES))
         for w in BUILD_NOTES; println(f, "NOTE ", w); end
         for w in WARNINGS; println(f, "WARN ", w); end
@@ -2826,7 +2985,7 @@ function limitations_body(exports, _unused, fun_rows)
             ("For location-scale models, the upper confidence limit of one scale coefficient is 2.3535 in Julia and 2.3114 in R (about 1.8% apart).",
              "The difference is small, but intervals from rma.ls may not match R exactly.",
              "confint for rma.ls ML/REML: upper bound 2.3535 vs R 2.3114 (relative 1.8e-2)."),
-            ("Permutation tests and likelihood profiles for location-scale models match R less closely: permutation p-values are up to 14% off ($(evx("permutest_ls").passes) of $(evx("permutest_ls").cases) test cases matched), and for profiles the older record had $(evold("profile_ls").passes) of $(evold("profile_ls").cases) cases matched, with one log-likelihood of -70.2 against R's -22.5 at an extreme setting; a fresh run of 3 December matched $(evx("profile_ls").passes) of $(evx("profile_ls").cases) cases (the default grid built from the numerical standard error can differ from R's by about 2e-4; every case with an explicit grid matched).",
+            ("Permutation tests and likelihood profiles for location-scale models match R less closely: permutation p-values are up to 14% off ($(evx("permutest_ls").passes) of $(evx("permutest_ls").cases) test cases matched), and for profiles the older record had $(evold("profile_ls").passes) of $(evold("profile_ls").cases) cases matched, with one log-likelihood of -70.2 against R's -22.5 at an extreme setting; a fresh run of 4 December matched $(evx("profile_ls").passes) of $(evx("profile_ls").cases) cases (the default grid built from the numerical standard error can differ from R's by about 2e-4; every case with an explicit grid matched).",
              "Do not rely on permutest or profile for rma.ls without checking against R.",
              "permutest.rma.ls: p-values up to 14% off. profile.rma.ls: log-likelihood -70.2 vs R -22.5 at extreme alpha."),
             ("R's optimiser nlminb has been rewritten in Julia (30 November) and equals R's bit for bit on 2,344 test problems; rma_mv and the location-scale models use it by default, and selmodel can use it.",
@@ -2836,7 +2995,7 @@ function limitations_body(exports, _unused, fun_rows)
              "They run, but nobody has checked them against R; treat GENQM results as not verified.",
              "Translation of CompQuadForm::farebrother in src/port/rma_uni.jl; GENQM could not be run in R (JLFIX6-VERIFY, JLFIX7-VERIFY).")]),
         ("Multilevel and multivariate models (rma.mv)", "", [
-            ("In the older record multilevel model fits agreed with R in most full-fit test cases ($(evold("rma_mv").passes) of $(evold("rma_mv").cases) matched)$(evx("rma_mv").ev.id == "rma_mv" ? "" : "; a fresh run of 3 December matched $(evx("rma_mv").passes) of $(evx("rma_mv").cases) cases (fits and the result methods applied to them; the cases that did not match are listed on the Verification page)"). The older report gives relative differences (fractions of R's value) in p-values and tau^2 (the between-study variance) where R's optimiser stops short; the sizes are in the details below. $(has_tolerance(evx("rma_mv").ev) ? "The fresh run records its tolerance, $(tol_cell(evx("rma_mv").ev)) (Verification page); the older record gives none, so its figures such as 9e-4 are sizes of differences, not tolerances." : "No tolerance is recorded for rma_mv (the Tolerance column on the Verification page says not recorded); the figures such as 9e-4 are sizes of differences, not tolerances.")",
+            ("In the older record multilevel model fits agreed with R in most full-fit test cases ($(evold("rma_mv").passes) of $(evold("rma_mv").cases) matched)$(evx("rma_mv").ev.id == "rma_mv" ? "" : "; a fresh run of 4 December matched $(evx("rma_mv").passes) of $(evx("rma_mv").cases) cases (fits and the result methods applied to them; the cases that did not match are listed on the Verification page)"). The older report gives relative differences (fractions of R's value) in p-values and tau^2 (the between-study variance) where R's optimiser stops short; the sizes are in the details below. $(has_tolerance(evx("rma_mv").ev) ? "The fresh run records its tolerance, $(tol_cell(evx("rma_mv").ev)) (Verification page); the older record gives none, so its figures such as 9e-4 are sizes of differences, not tolerances." : "No tolerance is recorded for rma_mv (the Tolerance column on the Verification page says not recorded); the figures such as 9e-4 are sizes of differences, not tolerances.")",
              "A relative difference of 9e-4 in a p-value of 0.05 is about 0.00005 in absolute terms. That only matters if the p-value sits right at a cut-off such as 0.05, but it does mean results are not guaranteed to match R digit for digit.",
              "Full fits agree with R to 1e-6 to 1e-4 in p-values and tau2 where R's nlminb stops short; berkey and kon optimizer cases up to 9e-4 in p-values."),
             ("Some spatial and unstructured-covariance multilevel models either fail to converge or reach a different answer than R.",
@@ -2863,7 +3022,7 @@ function limitations_body(exports, _unused, fun_rows)
              "RR, RD, PR and PLN work (9 fresh fits within 1.1e-7 of R; JLFIX12-VERIFY); the CM.EL ML warning and the scale() of the moderator are fixed and independently verified (JLFIX14-VERIFY); open: CM.EL ML near tau2 = 0, dorn2007 extra lme4 warning. For the methods, 36 older cases were recorded as not implemented (update, labels, the emmprep class); update works since.")]),
         ("Selection models, permutation tests, robust standard errors and bias tests", "", [
             ("Selection-model fits (selmodel) can use type=\"stepcon\" (a translation of Rsolnp); the optimizers nloptr, alabama and constrOptim.nl are not available. Only numDeriv is used for the Hessian. The older record (27 November, with $(evold("selmodel").cases) test cases; the Verification page now shows the fresh run instead) counted $(selmodel_notported()) of them as not available because it also listed Nelder-Mead and nlminb, which are available since; the 1 December ledger counts 2 (the stepcon cases, whose old oracle was made without Rsolnp; stepcon is fitted since JLFIX15).",
-             "The other cases of that older record are matched in the ledger (all but those 2).$(evx("selmodel").ev.id == "selmodel" ? "" : " A fresh run of 3 December, with other cases, matched $(evx("selmodel").passes) of $(evx("selmodel").cases); the cases that did not match are listed on the Verification page.") With subset= the standard error of beta can differ from R's by about 1.5e-4 relative; a check showed that R's own Hessian is unstable there.",
+             "The other cases of that older record are matched in the ledger (all but those 2).$(evx("selmodel").ev.id == "selmodel" ? "" : " A fresh run of 4 December, with other cases, matched $(evx("selmodel").passes) of $(evx("selmodel").cases); the cases that did not match are listed on the Verification page.") With subset= the standard error of beta can differ from R's by about 1.5e-4 relative; a check showed that R's own Hessian is unstable there.",
              "selmodel: type stepcon is fitted since JLFIX15 (Rsolnp translation; ridge fits can differ from R by up to 1.6e-2, R is unstable there); nloptr, alabama and constrOptim.nl are not available."),
             ("In one robust-variance test case the matrix is almost singular (it cannot be reliably inverted). R reports an error there, and Julia's check lands on a slightly different value.",
              "This is one unusual test case, and the two behave slightly differently there.",
@@ -2883,7 +3042,7 @@ function limitations_body(exports, _unused, fun_rows)
              "conv.fivenum qe/bc/mln/blue translated; blue/bc/mln to 4e-15, qe to 6.8e-8 (JLFIX15-VERIFY)."),
             ("The fresh reference run of escalc covers $(escalc_measures_run()) of the effect-size measures the Julia version accepts, with the option variants listed on the Verification page. The older record covered about 40 of 90 measures.",
              "The measures that were not run have no comparison with R yet.",
-             "Fresh run of 3 December 2026: $(evx("escalc_fresh").ev.rcases). Older record: MORNING.md describes escalc coverage as 'about 40 of 90 measures'."),
+             "Fresh run of 4 December 2026: $(evx("escalc_fresh").ev.rcases). Older record: MORNING.md describes escalc coverage as 'about 40 of 90 measures'."),
             ("For matreg (regression from a correlation matrix), print, summary, confint and predict are available as matreg_print, matreg_summary, matreg_confint and matreg_predict (and by show at the console). They were not in the first record and are counted Done in the 1 December ledger.",
              "Use them as you would in R; the AIC and BIC functions are called matreg_AIC and matreg_BIC.",
              "matreg: print, summary, confint and predict were not ported in the older record; they are ported now (Done in the 1 December ledger).")]),
@@ -2898,16 +3057,16 @@ function limitations_body(exports, _unused, fun_rows)
             ("The reports record that Julia's plot code makes the same sequence of drawing steps as R. No finished figure was compared with R's on this site, and nothing here was re-measured.",
              "Do not assume a Julia plot looks like R's. The picture is re-drawn, not copied pixel by pixel, and no figure has been compared by eye or by pixels.",
              "The comparison with R is of recorded graphics-call traces, not of pixels. Rendering is a re-draw."),
-            ("Two plot calculations differ from R by about 1e-10 (1.3e-10 for llplot with odds ratios and 3.7e-11 for forest.mods2; the older records give no tolerance for the plot comparisons, so it is not stated whether either counts as matched; the plot groups measured again on 3 December state their tolerance on the Verification page); a free funnel of a multilevel model differs by 2.5e-8. The envelope of normal Q-Q plots (qqnorm) and random-subset GOSH plots are available since these records were made.",
+            ("Two plot calculations differ from R by about 1e-10 (1.3e-10 for llplot with odds ratios and 3.7e-11 for forest.mods2; the older records give no tolerance for the plot comparisons, so it is not stated whether either counts as matched; the plot groups measured again on 3 and 4 December state their tolerance on the Verification page); a free funnel of a multilevel model differs by 2.5e-8. The envelope of normal Q-Q plots (qqnorm) and random-subset GOSH plots are available since these records were made.",
              "The tiny differences are unlikely to matter for a picture. qqnorm(fit) draws R's default envelope with R's random-number generator (checked on 6 fresh cases on an Apple-silicon Mac; on Linux the last bits of R's own random normal and smoother differ, about 1e-8), and gosh draws random subsets as R does (8 fresh runs equal R).",
              "llplot OR: 1.3e-10 (BiasedUrn rounding in R; 1.3e-12 in a later fresh check). forest.mods2: 3.7e-11 absolute (R's own fit is ill-conditioned). qqnorm envelope=TRUE and gosh random subsets were not ported in the older records and are ported since (second-person checks, 1 December ledger)."),
             ("Two reports disagree on whether the multi-panel plots and the radial plot are ready: the plot notes say they were fixed on 2026-11-27, but a later summary still lists them as not ready to ship.",
              "Treat these plots as unfinished until this is settled (see the Plots page).",
              "The Julia multi-panel renderer and radial plot are reported as fixed (2026-11-27) and, in a later summary, as not yet ready to ship. See the Plots page.")]),
         ("Influence functions (outlier and leave-one-out checks)", "", [
-            ("There are two versions of the influence functions (leave1out, hatvalues, rstandard, rstudent, influence, cooks_distance and dfbetas). The ones you get under these names are the earlier versions. A newer set matched R in $(evold("influence_family").passes) of $(evold("influence_family").cases) test cases in an older record, but it is not exported, so that older match says nothing about what you get when you call these names. A fresh run of 3 December compared the exported functions themselves with R 5.3-4: $(fresh_infl_counts()). Not every case matched; the unmatched cases are listed on the Verification page.",
-             "The exported functions are now measured against R by their own groups (the Verification page lists them, with the cases that differ: for example, no R method exists for rma.mh and rma.peto fits, and printed tables of rstandard, rstudent, leave1out and cumul differ in layout). The one worked example on record is also the leave1out BCG example on the Examples page, which agrees with R to about $(@sprintf("%.0e", maxdiff(JSON.parsefile(joinpath(ROOT, "examples", "leave1out-bcg.json"))))) (its largest recorded absolute difference). If you use these diagnostics to find outliers, read the unmatched cases for your kind of model, especially rma_mv. Which set becomes the default is still undecided.",
-             "Julia exports the first set of leave1out, hatvalues, rstandard, rstudent, influence, cooks_distance and dfbetas (written with the univariate models). The second set (446 of 446 against R in the older record, written with the other diagnostics) is in the unexported InfluenceFamily module. The second set was chosen; Julia's switch to it was rolled back because plot.infl and older tests read results shaped like the first set. Decision still open. Fresh run of the exported functions: 3 December 2026."),
+            ("There are two versions of the influence functions (leave1out, hatvalues, rstandard, rstudent, influence, cooks_distance and dfbetas). The ones you get under these names are the earlier versions. A newer set matched R in $(evold("influence_family").passes) of $(evold("influence_family").cases) test cases in an older record, but it is not exported, so that older match says nothing about what you get when you call these names. A fresh run of 4 December compared the exported functions themselves with R 5.3-4: $(fresh_infl_counts()). Not every case matched; the unmatched cases are listed on the Verification page.",
+             "The exported functions are now measured against R by their own groups (the Verification page lists them, with the cases that differ: for example, fits with an uncentred year moderator, where the differences are between about 1e-9 and 1e-7 and R's own result is poorly conditioned, and calls with na.action = na.fail, where R stops with an internal error and Julia does not). The one worked example on record is also the leave1out BCG example on the Examples page, which agrees with R to about $(@sprintf("%.0e", maxdiff(JSON.parsefile(joinpath(ROOT, "examples", "leave1out-bcg.json"))))) (its largest recorded absolute difference). If you use these diagnostics to find outliers, read the unmatched cases for your kind of model, especially rma_mv. Which set becomes the default is still undecided.",
+             "Julia exports the first set of leave1out, hatvalues, rstandard, rstudent, influence, cooks_distance and dfbetas (written with the univariate models). The second set (446 of 446 against R in the older record, written with the other diagnostics) is in the unexported InfluenceFamily module. The second set was chosen; Julia's switch to it was rolled back because plot.infl and older tests read results shaped like the first set. Decision still open. Fresh run of the exported functions: 4 December 2026."),
             ("In the newer set, the study ids of a model fitted on a subset of studies come out wrong (1, 2, 3 where 1, 3, 4 are expected), and the notes list a print method for leave1out results as missing (the leave1out example on this site does print a table).",
              "Check the ids when you use influence diagnostics on a subset fit.",
              "In the second set, the influence ids for a subset fit are wrong (got 1,2,3, want 1,3,4), and there is no print method for leave1out results.")]),
@@ -2976,8 +3135,8 @@ npages(prefix) = count(p -> startswith(p, prefix) && !endswith(p, "/index.html")
 function home!(exports, nfun, ntype, ndoc, nmeas, nloose, nnv)
     body = """
 <h1>Metafor.jl</h1>
-<p class="lead"><strong>metafor for Julia</strong> (the package <code>Metafor</code>) is the Julia version of the R package <strong>metafor</strong> (version 5.3-4). It is developed by Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer, the author of the original R package. It follows R's functions, arguments and results closely, and is checked against real R output wherever a comparison exists.</p>
-<p><strong>Status: early local preview.</strong> The package is called <code>Metafor</code>. It is not on Julia's package registry, so <code>Pkg.add("Metafor")</code> does not work yet; you run it from a copy of the project folder (steps on <a href="getting-started.html">Getting started</a>). Each page states what was compared with R and what was not.</p>
+<p class="lead"><strong>metafor for Julia</strong> (the package <code>Metafor</code>) brings the R package <strong>metafor</strong> (version 5.3-4), developed by Wolfgang Viechtbauer, to Julia users. It follows R's functions, arguments and results closely, and is checked against real R output wherever a comparison exists.</p>
+<p><strong>Status: early local preview.</strong> The package is called <code>Metafor</code>. It is not on Julia's package registry, so <code>Pkg.add("Metafor")</code> does not work yet. The source code is not published yet (publication is pending), so a clone of the public repository does not contain it. <a href="getting-started.html">Getting started</a> shows the commands that a reader with a copy of the project folder would run. Each page states what was compared with R and what was not.</p>
 <h2>Manual outline</h2>
 <ul class="outline">
 <li><a href="getting-started.html">Getting started</a>: real calls, run when this site was built.</li>
@@ -3002,8 +3161,8 @@ function home!(exports, nfun, ntype, ndoc, nmeas, nloose, nnv)
 <h2>What is in this build</h2>
 <ul>
 <li>$(length(exports)) named items you can call in all: $(nfun) functions and $(ntype) types. The $(ntype) types are $(ntype - count(e -> e.name in DATA_TYPES, exports)) result types (what the functions return) and $(count(e -> e.name in DATA_TYPES, exports)) data types (the containers that hold your data table and its columns, listed last in the Reference). $(ndoc) have built-in help text and $(length(exports) - ndoc) do not yet.</li>
-<li>Compared with R: $(kind_counts_html()). Belonging to a compared group is not the same as agreeing with R; each name's label comes from one rule and is the same on every page (see the key on the Reference index). Names marked Not verified have no comparison with R on record.</li>
-<li>These counts differ from <a href="match-r.html">How closely we match R</a> because they count different things; see the first paragraph of <a href="verification.html">Verification</a>.</li>
+<li>Compared with R: $(kind_counts_html()). Belonging to a compared group is not the same as agreeing with R; each name's label comes from one rule and is the same on every page (see the <a href="reference/index.html#label-key">key on the Reference index</a>). Names marked Not verified have no comparison with R on record.</li>
+<li>These counts differ from <a href="match-r.html">How closely we match R</a> because they count different things; see "Why this page and How closely we match R show different numbers" on <a href="verification.html#why-different-numbers">Verification</a>.</li>
 <li>Whether datasets are shipped is not decided yet (the default data folder of read_metadat is not part of the repository). Examples load data the way a user would and show results only.</li>
 </ul>
 <h2>Licence and credit</h2>

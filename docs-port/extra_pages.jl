@@ -250,7 +250,7 @@ function _xp_fix(e)
         if fi !== nothing
             # a fresh record measures the exported function itself: the older caution no longer applies
             g = EVIDENCE[fi]; (c, p) = ev_counts(g)
-            m *= " The 446 of 446 is the older record of a set of functions that is not exported. The exported $(nn) was compared with R directly on 3 December 2026 (group '$(g.title)': " * (c === nothing || p === nothing ? "see the Verification page" : "$p of $c cases matched") * "; Verification page)."
+            m *= " The 446 of 446 is the older record of a set of functions that is not exported. The exported $(nn) was compared with R directly on 4 December 2026 (group '$(g.title)': " * (c === nothing || p === nothing ? "see the Verification page" : "$p of $c cases matched") * "; Verification page)."
         else
         m *= nn in _XP_INFL ?
             " Caution: the influence-group match was measured through a newer set of functions that is not exported. The exported function of this name is the earlier version, which that match does not cover (see Limitations)." * (nn == "leave1out" ? " Apart from that, the only comparison with R of the exported leave1out is the worked BCG example on the Examples page; that is one example, not a test group." : " No test group measures the exported function of this name against R.") * _xp_home_group(nn) :
@@ -281,7 +281,7 @@ function compared_body(NAMEMAP, SECTIONS, exports, fname, kinds)
     page_of = Dict(e.name => fname(e.name, e.istype) for e in exports)
     for e in entries; _xp_effective!(e, page_of); end
     for e in entries
-        string(e["r_name"]) in SUPERSEDED_ENTRIES && (e["match_with_R"] = string(e["match_with_R"]) * " This entry records the comparison of 27 November. Its names have since been measured again (3 December); their label comes from that fresh group, not from this entry's wording.")
+        string(e["r_name"]) in SUPERSEDED_ENTRIES && (e["match_with_R"] = string(e["match_with_R"]) * " This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.")
     end
     OTHER = "Not placed in a reference section yet"
     function sec(e)
@@ -304,7 +304,7 @@ function compared_body(NAMEMAP, SECTIONS, exports, fname, kinds)
     println(io, "<p class=\"lead\">For each R function: what it is called here, which arguments were renamed, how the results differ, and what was actually compared with R.</p>")
     println(io, "<p>The <strong>status</strong> says what has been measured. Each entry shows one label, the same one its function has on every page; the recorded details below it are quoted without the record's own status words. The label is derived from the records by one rule that is also used on the <a href=\"reference/index.html\">Reference</a> and <a href=\"verification.html\">Verification</a> pages, so one function has one label everywhere. An entry that describes several Julia names shows the weakest of their labels. An entry with no Julia name of its own takes its label from its recorded wording, and is never shown stronger than Group result only. A group of functions gets the label of the first step that applies:</p>")
     println(io, rule_html(k -> "<strong>$(STATUS_LABEL[k])</strong>"))
-    let ev = _xp_ev("methods_fresh"), (c, p) = ev_counts(_xp_ev("methods_fresh"))
+    let ev = _xp_ev("rma_mh_peto_fresh"), (c, p) = ev_counts(_xp_ev("rma_mh_peto_fresh"))   # an example of a group record (methods_fresh, used here before, was split per function on 4 Dec 2026)
         println(io, "<p>Counts such as \"$p matched of $c R cases\" (the figures of one group on the Verification page) are the number of R test cases where Julia matched R, and they are usually for a whole group of functions, not for the one function in the row. A tolerance is the largest difference from R that is accepted; this site counts a number as a tolerance only where the record says so (\"rtol\", \"relative tolerance\" or \"within\"). A number written without that word, such as \"pass at 1e-10\" or \"(1e-10)\", may be a tolerance or the largest difference found, and the record does not say whether it is relative or absolute, so it is not used as a tolerance. Relative and absolute differences are different units; where an entry says which one is meant, it is stated.</p>")
     end
     allsecs = vcat(titles, [OTHER])

@@ -679,7 +679,7 @@ function three_way_pages!(write_page!, rows, known, warn!)
     tail = length(body) > 1 ? cs_html("## Where the numbers come from" * body[2]) : ""
     html = "<h1>R, Python and Julia compared</h1>" * intro * cs_html(body[1]) * sec7 * sec8 * THREE_WAY_EVIDENCE * sec10 * tail * CS_LICENCE
     write_page!("three-way.html", "R, Python and Julia compared", html; verbatim = true)
-    write_page!("match-r.html", "How closely we match R", replace(match_julia_html(mdir, ag), "</p>" => "</p><p><a href=\"verification.html\">Verification</a> counts exported names by recorded comparison with R (group reports of 27 November, and $(count(is_fresh, EVIDENCE)) groups measured again on 3 December); this page counts R's names by independent review.</p>"; count = 1) * "<p class=\"small\">The numbers behind each lesson page, set beside R, are on the <a href=\"r-check/index.html\">R checks</a> pages.</p>"; verbatim = true)
+    write_page!("match-r.html", "How closely we match R", replace(match_julia_html(mdir, ag), "</p>" => "</p><p><a href=\"verification.html\">Verification</a> counts exported names by recorded comparison with R (group reports of 27 November, and $(count(is_fresh, EVIDENCE)) groups measured again on 3 and 4 December); this page counts R's names by independent review.</p>"; count = 1) * "<p class=\"small\">The numbers behind each lesson page, set beside R, are on the <a href=\"r-check/index.html\">R checks</a> pages.</p>"; verbatim = true)
     2
 end
 

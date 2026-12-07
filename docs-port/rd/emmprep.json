@@ -41,11 +41,11 @@
   },
   {
    "r_name": "...",
-   "native_name": "df, sigma, tran",
+   "native_name": "df, sigma, tran, data, at, cov_reduce, cov_keep",
    "default": "nothing",
-   "description": "In R, other arguments are passed on to emmeans::qdrg. Julia accepts the overrides df (degrees of freedom), sigma (square root of tau^2) and tran (back-transformation name, e.g. \"log\").",
+   "description": "In R, other arguments are passed on to emmeans::qdrg and ref_grid. Julia accepts the overrides df (degrees of freedom), sigma (square root of tau^2) and tran (back-transformation name, e.g. \"log\"), and data (replaces the data of the fit), at (values of covariates), cov_reduce (true: the mean; false: all distinct values; a function; or functions by name) and cov_keep (a covariate with at most this many distinct values keeps its levels; the default is 2).",
    "availability": "available",
-   "note": "Other qdrg arguments (data, at, ...) are not available in Julia yet."
+   "note": "Other arguments of ref_grid, for example weights, are not translated."
   }
  ],
  "details": [

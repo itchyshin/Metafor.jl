@@ -37,10 +37,10 @@ for f in files
     end
 end
 nexp = 0
-# the one status policy: these seven labels, weakest first (must equal STATUS_LABEL and KIND_RANK in gen.jl)
-const LABELS = ["Not verified", "Group member, not itemised", "Group result only; this function itself not verified", "Translation test against R", "Recorded comparison, counts not reconciled", "Partly matches R", "Matches R, tolerance not recorded", "Measured"]
+# the one status policy: these labels, weakest first (No R counterpart last: it is not a degree of agreement) (must equal STATUS_LABEL and KIND_RANK in gen.jl)
+const LABELS = ["Not verified", "Group member, not itemised", "Group result only; this function itself not verified", "Translation test against R", "Recorded comparison, counts not reconciled", "Partly matches R", "Matches R, tolerance not recorded", "Measured", "No R counterpart"]
 # a translation-test label carries its counts: "Translation test against R: N of M assertions passed"
-normlab(l) = replace(string(l), r"^Translation test against R: \d+ of \d+ assertions passed$" => "Translation test against R")
+normlab(l) = replace(replace(string(l), r"^Translation test against R: \d+ of \d+ assertions passed$" => "Translation test against R"), r"^Measured, \d+ cases? set aside$" => "Measured")
 rank(l) = findfirst(==(normlab(l)), LABELS)
 unesc(x) = replace(string(x), "&amp;" => "&", "&lt;" => "<", "&gt;" => ">", "&quot;" => "\"")
 pagelabel = Dict{String,String}()
@@ -80,7 +80,7 @@ for line in eachline(joinpath(BUILDDIR, "exports.tsv"))
     n, p = split(line, '\t'); pg = read(joinpath(HTML, p), String)
     jm = match(r"<th>Status</th><td>[^<]*</td><td>([^<]*)</td>", pg)
     jm !== nothing && haskey(pagelabel, n) && unesc(jm.captures[1]) != pagelabel[n] && push!(bad, "label differs for $n: Julia column of the Python-and-Julia block '$(unesc(jm.captures[1]))' vs the page '$(pagelabel[n])'")
-    occursin(r"Julia is (?:Measured|Matches R|Partly matches|Recorded comparison|Group member|Group result|Not verified|Translation test against R)", pg) && !occursin("Julia is $(pagelabel[n]).", pg) && push!(bad, "$n: the Python-and-Julia detail line names a Julia label other than the page label")
+    occursin(r"Julia is (?:Measured|Matches R|Partly matches|Recorded comparison|Group member|Group result|Not verified|No R counterpart|Translation test against R)", pg) && !occursin("Julia is $(pagelabel[n]).", pg) && push!(bad, "$n: the Python-and-Julia detail line names a Julia label other than the page label")
 end
 let v = read(joinpath(HTML, "three-way.html"), String)   # the Python-and-Julia table of evidence groups is on the three-way page
     occursin("Julia is Measured against R (group result)", v) && push!(bad, "three-way: old Julia label 'Measured against R (group result)' in the Python-and-Julia table")
@@ -121,20 +121,20 @@ end
 # ---- the one status rule, recomputed for every Verification row from the figures written on the row (gen.jl rule_attrs)
 let v = read(joinpath(HTML, "verification.html"), String), nrule = 0, rowtol = Dict{String,String}(), rowctol = Dict{String,String}()
     strip_(x) = strip(replace(unesc(replace(x, r"<[^>]+>" => " ")), r"\s+" => " "))
-    for m in eachmatch(r"<tr id=\"([^\"]+)\" data-conflict=\"(\d)\" data-gaps=\"(\d)\" data-failed=\"(\d)\" data-limit=\"(\d)\" data-cases=\"(\d*)\" data-matched=\"(\d*)\" data-tol=\"([^\"]*)\" data-casetol=\"([^\"]*)\" data-tr=\"([^\"]*)\">(.*?)</tr>"s, v)
+    for m in eachmatch(r"<tr id=\"([^\"]+)\" data-conflict=\"(\d)\" data-gaps=\"(\d)\" data-failed=\"(\d)\" data-limit=\"(\d)\" data-cases=\"(\d*)\" data-matched=\"(\d*)\" data-tol=\"([^\"]*)\" data-casetol=\"([^\"]*)\" data-tr=\"([^\"]*)\" data-setaside=\"(\d+)\">(.*?)</tr>"s, v)
         nrule += 1
         id = m.captures[1]; conflict, gaps, failed, limit = m.captures[2] == "1", m.captures[3] == "1", m.captures[4] == "1", m.captures[5] == "1"
-        cases = tryparse(Int, m.captures[6]); matched = tryparse(Int, m.captures[7]); tol = unesc(m.captures[8]); casetol = unesc(m.captures[9]); trc = m.captures[10]; row = m.captures[11]
+        cases = tryparse(Int, m.captures[6]); matched = tryparse(Int, m.captures[7]); tol = unesc(m.captures[8]); casetol = unesc(m.captures[9]); trc = m.captures[10]; nset = parse(Int, m.captures[11]); row = m.captures[12]
         lab = match(r"<span class=\"badge [a-z]+\">([^<]*)</span>", row)
         nocount = cases === nothing || matched === nothing
-        want = conflict ? LABELS[5] : (gaps || failed || limit || (!nocount && matched < cases)) ? LABELS[6] : (nocount || isempty(tol)) ? LABELS[7] : LABELS[8]
+        want = conflict ? LABELS[5] : (nset > 0 && gaps && !failed && !limit && !isempty(tol) && !nocount && matched + nset == cases) ? LABELS[8] : (gaps || failed || limit || (!nocount && matched < cases)) ? LABELS[6] : (nocount || isempty(tol)) ? LABELS[7] : LABELS[8]
         # translation-test groups: their own rule, N of M assertions passed (a run that did not finish: Not verified)
         if !isempty(trc)
             tp, tt = parse.(Int, split(trc, "|"))
             want = tt == 0 ? LABELS[1] : "Translation test against R: $tp of $tt assertions passed"
             sum(parse.(Int, [x.captures[1] for x in eachmatch(r"(\d+) pass", strip_(row))]); init = 0) == tp || tt == 0 || push!(bad, "verification row $id: translation-test count $tp is not the sum of the passes in the row")
         end
-        (lab !== nothing && unesc(lab.captures[1]) == want) || push!(bad, "verification row $id: label '$(lab === nothing ? "" : unesc(lab.captures[1]))' but the rule gives '$want'")
+        (lab !== nothing && (nset > 0 ? (want == LABELS[8] && unesc(lab.captures[1]) == "Measured, $nset case$(nset == 1 ? "" : "s") set aside") : unesc(lab.captures[1]) == want)) || push!(bad, "verification row $id: label '$(lab === nothing ? "" : unesc(lab.captures[1]))' but the rule gives '$want'")
         # the rule inputs must be what the row shows
         rc = match(r"<td class=\"rcases\">(.*?)</td>"s, row); rs = match(r"<td class=\"result\">(.*?)</td>"s, row)
         gc = match(r"<td class=\"gapcell\">(.*?)</td>"s, row); tc = match(r"<td class=\"tolcell\">(.*?)</td>"s, row)
@@ -189,8 +189,8 @@ let h = read(joinpath(HTML, "index.html"), String)
         c = parse.(Int, m.captures)
         (c[1] == c[2] + c[3] && c[1] == nexp && c[3] == c[4] && c[4] == c[5] + c[6]) || push!(bad, "home: counts do not add up $c (exports $nexp)")
     end
-    ks = [parse(Int, x.captures[1]) for x in eachmatch(r"<strong>(\d+)</strong> (?:Measured|Partly matches R|Matches R, tolerance not recorded|Translation test against R|Recorded comparison, counts not reconciled|Group result only; this function itself not verified|Group member, not itemised|Not verified)", h)]
-    (length(ks) == 8 && sum(ks) == nexp) || push!(bad, "home: label counts $ks do not add up to $nexp")
+    ks = [parse(Int, x.captures[1]) for x in eachmatch(r"<strong>(\d+)</strong> (?:Measured|Partly matches R|Matches R, tolerance not recorded|Translation test against R|Recorded comparison, counts not reconciled|Group result only; this function itself not verified|Group member, not itemised|Not verified|No R counterpart)", h)]
+    (length(ks) == 9 && sum(ks) == nexp) || push!(bad, "home: label counts $ks do not add up to $nexp")
 end
 # every "N of M" in the prose of Limitations must use numbers that occur on the Verification page
 let v = replace(read(joinpath(HTML, "verification.html"), String) * read(joinpath(HTML, "three-way.html"), String), r"<[^>]+>" => " "), l = replace(read(joinpath(HTML, "limitations.html"), String), r"<[^>]+>" => " ")

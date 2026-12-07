@@ -36,12 +36,12 @@
    {
     "native_name": "matreg_AIC",
     "r_name": "AIC.matreg",
-    "signature": "matreg_AIC(x::Matreg; REML=false)"
+    "signature": "matreg_AIC(x::Matreg, others::Matreg...; k=2, correct=false, REML=false, names=nothing)"
    },
    {
     "native_name": "matreg_BIC",
     "r_name": "BIC.matreg",
-    "signature": "matreg_BIC(x::Matreg; REML=false)"
+    "signature": "matreg_BIC(x::Matreg, others::Matreg...; REML=false, names=nothing)"
    },
    {
     "native_name": "matreg_confint",
@@ -61,8 +61,8 @@
   "matreg_vcov(x::Matreg)",
   "matreg_sigma(x::Matreg; REML=true)",
   "logLik(x::Matreg; REML=false)",
-  "matreg_AIC(x::Matreg; REML=false)",
-  "matreg_BIC(x::Matreg; REML=false)",
+  "matreg_AIC(x::Matreg, others::Matreg...; k=2, correct=false, REML=false, names=nothing)",
+  "matreg_BIC(x::Matreg, others::Matreg...; REML=false, names=nothing)",
   "matreg_confint(x::Matreg; level=nothing, digits=nothing)",
   "matreg_print(io::IO, x::MatregConfint; digits=nothing)"
  ],
@@ -85,19 +85,19 @@
   },
   {
    "r_name": "k",
-   "native_name": null,
-   "default": null,
+   "native_name": "k",
+   "default": "2",
    "description": "numeric value to specify the penalty per parameter. The default (k=2) is the classical AIC.",
-   "availability": "not available yet",
-   "note": "Not an argument of the methods for matreg results; the classical AIC (k=2) is returned. (The keywords k and correct in the signature above belong to the method for fitted meta-analysis models.)"
+   "availability": "available",
+   "note": "Accepted by matreg_AIC and not used, as in R: the classical AIC (k=2) is always returned."
   },
   {
    "r_name": "correct",
-   "native_name": null,
-   "default": null,
+   "native_name": "correct",
+   "default": "false",
    "description": "logical to specify whether the regular (default) or corrected (i.e., AICc) should be extracted.",
-   "availability": "not available yet",
-   "note": "Not an argument of the methods for matreg results."
+   "availability": "available",
+   "note": "An argument of matreg_AIC."
   },
   {
    "r_name": "parm",
@@ -133,11 +133,11 @@
   },
   {
    "r_name": "...",
-   "native_name": null,
+   "native_name": "others",
    "default": null,
    "description": "other arguments.",
-   "availability": "not available yet",
-   "note": "No other arguments are accepted."
+   "availability": "partly available",
+   "note": "For matreg_AIC and matreg_BIC: further Matreg objects; the result is then a table with the number of parameters (df) and the criterion of each fit. No other arguments are accepted."
   },
   {
    "r_name": null,
@@ -150,7 +150,7 @@
  ],
  "details": [
   "matreg_coef pulls the estimated (standardized) regression coefficients out of Matreg objects, and matreg_vcov does the same for their variance-covariance matrix. The confidence intervals come from matreg_confint. The standard errors are sqrt.(diag(matreg_vcov(res))), and Julia's se() does not accept Matreg objects yet.",
-  "In matreg's 'Regular R Matrix' case, matreg_sigma gives the estimated error variance's square root (by default computed from the unbiased estimate of that variance). The functions logLik, matreg_AIC, and matreg_BIC return the matching values. These values are by default based on ML estimation, to be compatible with how lm objects behave in R.",
+  "In matreg's 'Regular R Matrix' case, matreg_sigma gives the estimated error variance's square root (by default computed from the unbiased estimate of that variance). The functions logLik, matreg_AIC, and matreg_BIC return the matching values. These values are by default based on ML estimation, to be compatible with how lm objects behave in R. For a fit made with V (which has no error variance and no likelihood) matreg_sigma, logLik, matreg_AIC and matreg_BIC give a warning and return nothing, as the R functions give a warning and return NULL.",
   "Julia calls them as functions with the prefix matreg_ (and logLik(res)), since fitted rma models already have generic definitions of coef, vcov, AIC and BIC."
  ],
  "value": {

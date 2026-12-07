@@ -72,11 +72,11 @@
   },
   {
    "r_name": "progbar",
-   "native_name": "",
-   "default": "",
+   "native_name": "progbar",
+   "default": "false",
    "description": "Logical to specify whether a progress bar should be shown (the default is FALSE).",
-   "availability": "not available yet",
-   "note": "Not available in Julia yet; no progress bar is shown."
+   "availability": "available",
+   "note": "Accepted: the models are fitted one after another and the result is the same as without it; no progress bar is drawn (progbar = true is accepted and ignored)."
   },
   {
    "r_name": "...",

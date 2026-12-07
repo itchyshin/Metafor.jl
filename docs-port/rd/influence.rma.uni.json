@@ -75,8 +75,8 @@
    "native_name": null,
    "default": "false",
    "description": "logical to specify whether a progress bar should be shown.",
-   "availability": "not available yet",
-   "note": "No progress bar is shown in Julia yet, and the exported functions do not accept this argument."
+   "availability": "available",
+   "note": "Accepted by influence(), rstudent(), cooks_distance() and dfbetas() of rma_uni fits (passed on as a keyword argument): the models are fitted one after another and the result is the same as without it; no progress bar is drawn (progbar = true is accepted and ignored)."
   },
   {
    "r_name": "infonly",

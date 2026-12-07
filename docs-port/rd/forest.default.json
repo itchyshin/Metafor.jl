@@ -619,5 +619,8 @@
   "file": "examples/rd/forest.default.jl",
   "note": "Every R example is translated with forest_default_trace."
  },
- "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "julia_only": {
+  "clim": "The older name of olim, kept because R still accepts it (R's help page does not list it). The same checks apply as for olim; when both are given, clim is used."
+ }
 }

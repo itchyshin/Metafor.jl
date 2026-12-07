@@ -664,7 +664,8 @@
  "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
  "julia_only": {
   "preddist": "A predictive distribution given by hand, drawn with predstyle=\"shade\" or \"dist\": a numeric vector of draws (smoothed as R's density() does), a pair (xs, ys) of vectors, or a NamedTuple or Dict with x, y (or samples) and optionally level, pi_lb, pi_ub. Its level replaces the confidence level for the interval label, and the interval bounds come from it.",
-  "predtail": "For predstyle=\"dist\", the point at which the two tail colours switch, as a number or a string such as \"<0\"."
+  "predtail": "For predstyle=\"dist\", the point at which the two tail colours switch, as a number or a string such as \"<0\".",
+  "clim": "The older name of olim, kept because R still accepts it (R's help page does not list it). The same checks apply as for olim; when both are given, clim is used."
  },
  "r_pre_after": {
   "1": 0,

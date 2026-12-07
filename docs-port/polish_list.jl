@@ -25,9 +25,9 @@ add_polish!(r">R check page</a>", ">evidence page</a>")
 add_polish!("Notes on R-only parts are on the", "Notes on the parts that are not available in Julia are on the")
 
 # ---- how to run the snippets ---------------------------------------------------------------------------------------------------
-add_polish!("These snippets run on their own once the package and its metadat companion are installed.", "Run these snippets from a clone of the repository, as described in Getting started.")
-add_polish!("The snippets run on their own once the packages are installed.", "Run these snippets from a clone of the repository, as described in Getting started.")
-add_polish!("The first three snippets run on their own once the packages are installed;", "The first three snippets run from a clone of the repository, as described in Getting started;")
+add_polish!("These snippets run on their own once the package and its metadat companion are installed.", "Run these snippets from the project folder, as described in Getting started.")
+add_polish!("The snippets run on their own once the packages are installed.", "Run these snippets from the project folder, as described in Getting started.")
+add_polish!("The first three snippets run on their own once the packages are installed;", "The first three snippets run from the project folder, as described in Getting started;")
 add_polish!(Regex("\\s*The scripts that produced the saved results $(_OP)(?:<code>[^<]*</code>(?:, )?)+$(_CP) run these snippets and also write the numbers to the results files\\."), "")
 add_polish!("On some pages these settings were tightened (threshold 1e-12, maxiter 1000) so that R and Julia reach the same answer;", "On some pages these settings were tightened (threshold 1e-12, maxiter 1000) so that the fit converges tightly;")
 
