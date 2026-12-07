@@ -115,7 +115,7 @@ norm(v::AbstractDict) = Dict{String,Any}(string(k) => norm(z) for (k, z) in v)
 norm(v::AbstractMatrix) = Dict{String,Any}("nrow" => size(v, 1), "ncol" => size(v, 2), "data" => [isnan(z) ? nothing : z for z in vec(float.(v))])
 norm(v::AbstractVector{<:AbstractString}) = String.(v)
 norm(v::AbstractVector{Bool}) = Float64.(v)
-norm(v::AbstractVector) = Any[z isa AbstractString ? z : (isnan(float(z)) ? nothing : float(z)) for z in v]
+norm(v::AbstractVector) = Any[z isa AbstractString ? z : (z === missing || isnan(float(z)) ? nothing : float(z)) for z in v]   # missing = R's NA
 norm(v::Bool) = float(v)
 norm(v::Number) = isnan(float(v)) ? nothing : float(v)
 norm(v::AbstractString) = v

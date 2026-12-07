@@ -115,8 +115,8 @@ errmsg(f) = try f(); "" catch e; e isa NotImplementedInPort ? "NotImplementedInP
     end
     chk_ranef(ranef(PIN["fitG"]; vcov=true), R["fitG_vcov"], "fitG vcov")
     @test occursin(R["fitW_error"], errmsg(() -> ranef(FITS["fitW"].fit)))
-    # port limit: s.levels.f is not stored, so na.exclude after a dropped level is refused (R: fit1_naexclude)
-    @test errmsg(() -> ranef(p1; na_action="na.exclude")) == "NotImplementedInPort"
+    # na.exclude after a dropped level (R: fit1_naexclude)
+    chk_ranef(ranef(p1; na_action="na.exclude"), R["fit1_naexclude"], "naexclude")
     # a plain fit now reads the data of its '~ inner | outer' term from the recorded call (see rma_mv_diagnostics.jl)
     chk_ranef(ranef(PIN["fitG"].fit), R["fitG"], "fitG plain fit")
 end
