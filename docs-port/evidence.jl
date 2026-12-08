@@ -160,7 +160,7 @@ const EVIDENCE = Ev[
        ["print_rma_glmm"], ["SummaryGlmm"],
        "677",
        "266 match, 18 last-digit differences, 33 errors reproduced, 324 intended R S3 errors, 36 not implemented (lead's re-run).",
-       "At the time of this record update, labels and the emmprep class were not implemented; update() works since (JLFIX14) and is compared field by field; labels and the emmprep class are still not implemented.",
+       "At the time of this record update, labels and the emmprep class were not implemented; update() works since (JLFIX14) and is compared field by field; emmprep() returns a reference grid since (compared in its own record); the cases on study labels were not run again.",
        "MORNING.md section 4"),
     Ev("utilities", "Utilities: getmfopt, setmfopt, reporter, emmprep",
        ["getmfopt", "setmfopt", "reporter", "emmprep"], ["reset_mfopt", "set_mfopt_raw", "emmprep_args"],

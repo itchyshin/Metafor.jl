@@ -496,7 +496,7 @@
   "behaviour_differences": [
    "Julia raises the error \"Method not available for objects of class rma.glmm\" (a deliberate copy of R's behaviour for this class)."
   ],
-  "match_with_R": "measured with gaps: group 'rma.glmm methods' (266 match, 18 last-digit differences, 33 errors reproduced, 324 intended R S3 errors, 36 not implemented in the older record; since then update() works and is compared field by field (JLFIX14), and in the 1 December run 307 cases match, 4 differ in the last digit, 18 are unmatched and 24 are not implemented). Group gap: study labels and the emmprep class are not implemented.",
+  "match_with_R": "measured with gaps: group 'rma.glmm methods' (266 match, 18 last-digit differences, 33 errors reproduced, 324 intended R S3 errors, 36 not implemented in the older record; since then update() works and is compared field by field (JLFIX14), and in the 1 December run 307 cases match, 4 differ in the last digit, 18 are unmatched and 24 are not implemented). Group gap at that time: study labels and the emmprep class were not implemented (emmprep() works since).",
   "where": "src/port/glmm_methods.jl:33",
   "status": "confirmed"
  },
@@ -743,7 +743,7 @@
   "behaviour_differences": [
    "The first argument is the output stream. Showing the object at the console calls it (show text/plain). Text is claimed to match R character for character, without colour styling."
   ],
-  "match_with_R": "measured with gaps: group 'rma.glmm methods' (266 match, 18 last-digit differences, 33 errors reproduced, 324 intended R S3 errors, 36 not implemented in the older record; since then update() works and is compared field by field (JLFIX14), and in the 1 December run 307 cases match, 4 differ in the last digit, 18 are unmatched and 24 are not implemented). Group gap: study labels and the emmprep class are not implemented.",
+  "match_with_R": "measured with gaps: group 'rma.glmm methods' (266 match, 18 last-digit differences, 33 errors reproduced, 324 intended R S3 errors, 36 not implemented in the older record; since then update() works and is compared field by field (JLFIX14), and in the 1 December run 307 cases match, 4 differ in the last digit, 18 are unmatched and 24 are not implemented). Group gap at that time: study labels and the emmprep class were not implemented (emmprep() works since).",
   "where": "src/port/glmm_methods.jl:115",
   "status": "confirmed"
  },
