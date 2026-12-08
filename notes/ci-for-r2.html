@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-06 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-06, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Confidence intervals for R2 in a meta-regression</p><h1>Confidence intervals for R2 in a meta-regression</h1><p class="check-badge">Checked against R metafor 5.3-4: 23 values, largest difference 6.6e-13 (tolerance 1.0e-6). <a href="../r-check/notes/ci-for-r2.html">Details</a></p><h2 id="description">Description</h2>
 <p>In a mixed-effects meta-regression, <code>rma</code> reports R2: the percentage by which the moderators reduce the among-study variance &#40;τ²&#41; compared with the model without moderators. It is a point estimate only, and no standard error or confidence interval is given. R2 is hard to give an interval for. It is truncated at zero, it is a ratio of two estimated variances, and with a few dozen studies the variances are imprecise, so the usual normal-theory interval is not appropriate. A common remedy is the bootstrap: resample whole studies with replacement, refit both models, recompute R2, and read an interval off the distribution of the resampled values.</p>
 <p>The data are the studies in <code>dat.bangertdrowns2004</code> &#40;writing-to-learn interventions, standardised mean differences&#41; from Metadat.jl, restricted to the 44 studies with complete values for the two moderators used: <code>length</code> &#40;number of weeks of the intervention&#41; and <code>meta</code> &#40;whether the intervention included metacognitive prompts&#41;. The data rows are not printed here.</p>

@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-06 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-06, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Two outcomes per study with missing outcomes: coaching for the SAT</p><h1>Two outcomes per study with missing outcomes: coaching for the SAT</h1><p class="check-badge">Checked against R metafor 5.3-4: 132 values, largest difference 2.9e-8 (tolerance 1.0e-6). <a href="../r-check/analyses/kalaian1996.html">Details</a></p><h2 id="description">Description</h2>
 <p>Coaching programmes for the Scholastic Aptitude Test &#40;SAT&#41; have been evaluated in many studies. Some studies report the effect of coaching on the verbal part of the test, some on the math part, and some on both. Two effects measured on the same students are not independent, and a study that reports only one of them still tells us something about the other when the two true effects are correlated. A bivariate random-effects model uses all of this at once: it estimates one average effect per outcome, lets the true effects of the two outcomes vary and correlate across studies, and takes the correlation of the sampling errors within a study as known. Kalaian and Raudenbush &#40;1996&#41; proposed a multivariate mixed linear model for exactly this situation; this page is an independent worked example written for this project.</p>
 <p>The data are the <code>dat.kalaian1996</code> data set of Metadat.jl &#40;47 studies, 67 effect sizes&#41;. There is one row per study and outcome: 27 studies contribute one row and 20 studies contribute two. <code>yi</code> is the standardized mean difference between coached and uncoached students, <code>vi</code> its sampling variance, <code>outcome</code> is <code>verbal</code> or <code>math</code>, and <code>hrs</code> is the length of the coaching in hours &#40;missing in two rows&#41;. The first rows:</p>

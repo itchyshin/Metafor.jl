@@ -76,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-06 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-06, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="../../r-check/index.html">R checks</a> / Forest plot in the style of a journal figure</p><h1>Numbers checked against R: Forest plot in the style of a journal figure</h1><p>This page is for readers who want to see how closely metafor for Julia matches R. The lesson <a href="../../plots/forest-plot-bmj.html">Forest plot in the style of a journal figure</a> shows how to run the analysis and how to read the Julia results; this page sets the Julia values beside R metafor 5.3-4 and gives the difference. The numbers are the ones the lesson was built from, written to <code>results_R.json</code> and <code>results_Julia.json</code> by the scripts of the page.</p><p class="check-badge">29 values compared; largest difference 4.6e-14; tolerance 1.0e-6; no value is above the tolerance.</p><h2 id="description">Description</h2>
 <p>Journals ask for different things in a forest plot: counts of events for each arm, the effect size with its confidence interval, the weight of each trial, a label for each side of the no-effect line, and a line with heterogeneity statistics under the pooled estimate. <code>forest&#40;&#41;</code> draws the basic layout, and the rest can be added with <code>text&#40;&#41;</code> and the other low-level drawing calls. This page builds such a figure step by step on a small set of invented data, so that the layout can be reused for real data.</p>
 <p>The invented data are eight small two-arm trials of a made-up treatment, with the number of events and the group size in each arm. The effect size is the risk difference &#40;events per person in the treatment arm minus events per person in the control arm&#41;, pooled with a DerSimonian-Laird random-effects model. A negative risk difference means fewer events with treatment. The page runs in R metafor 5.3-4 and metafor for Julia. The data are typed into each script, so nothing needs to be downloaded.</p>

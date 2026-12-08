@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-06 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-06, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Recovering effect sizes from incomplete reports</p><h1>Recovering effect sizes from incomplete reports</h1><p class="check-badge">Checked against R metafor 5.3-4: 10 values, largest difference 4.3e-15 (tolerance 1.0e-6). <a href="../r-check/notes/effect-size-conversion.html">Details</a></p><h2 id="description">Description</h2>
 <p>Published studies rarely report what a meta-analysis needs. One gives a two-by-two table, another only an odds ratio and the sample margins, a third a confidence interval, a fourth a median with a range. metafor has a family of <code>conv</code> functions that turn such partial reports into the inputs of <code>escalc&#40;&#41;</code> and <code>rma&#40;&#41;</code>: <code>conv.2x2&#40;&#41;</code> rebuilds cell counts, <code>conv.wald&#40;&#41;</code> gets sampling variances from confidence intervals and test statistics, <code>conv.fivenum&#40;&#41;</code> estimates means and standard deviations from five-number summaries, and <code>conv.delta&#40;&#41;</code> transforms an estimate and its variance to another scale. All four fill in only what is missing &#40;<code>replace &#61; &quot;ifna&quot;</code> is the default&#41; and return the data with the new columns appended.</p>
 <p>This page works through each function on small invented tables, so that no real study is misrepresented, and shows how the pieces fit together in a review where every study reports differently.jl in Julia. Treat reconstructed values as approximations: they are less certain than values reported directly, and a sensitivity analysis that leaves them out is good practice.</p>

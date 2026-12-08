@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-06 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-06, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Pooling proportions with the Freeman-Tukey double arcsine transformation</p><h1>Pooling proportions with the Freeman-Tukey double arcsine transformation</h1><p class="check-badge">Checked against R metafor 5.3-4: 16 values, largest difference 4.3e-14 (tolerance 1.0e-6). <a href="../r-check/analyses/miller1978.html">Details</a></p><h2 id="description">Description</h2>
 <p>A single-group study reports a count: how many of n units showed some outcome. The proportion x/n is awkward to pool, because its sampling variance depends on the proportion itself, and samples with zero or all events have a degenerate variance. A classic remedy is the Freeman-Tukey double arcsine transformation, which makes the sampling variance depend almost only on the sample size. The pooled estimate then lives on the transformed scale and has to be turned back into a proportion. The back-transformation needs a sample size, and Miller &#40;1978&#41; showed that the harmonic mean of the sample sizes is a sensible single choice for a pooled value.</p>
 <p>This page shows the whole sequence: <code>escalc</code> with <code>measure &#61; &quot;PFT&quot;</code>, a random-effects model, the back-transformation of the pooled value with <code>transf.ipft.hm</code>, the back-transformation of single samples with <code>transf.ipft</code>, and a forest plot on the proportion scale. The eight samples are made up for this page &#40;they are not from any study&#41;; sample 3 has no events and sample 7 has a single event, so the transformation does what it is meant to do at the edges.</p>

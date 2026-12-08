@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-06 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-06, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Standardized mean change in pre-post studies</p><h1>Standardized mean change in pre-post studies</h1><p class="check-badge">Checked against R metafor 5.3-4: 20 values, largest difference 9.0e-13 (tolerance 1.0e-6). <a href="../r-check/analyses/morris2008.html">Details</a></p><h2 id="description">Description</h2>
 <p>In a pre-post design the same participants are measured before and after an intervention, and the effect size of interest is the change in the mean divided by a standard deviation. Morris &#40;2008&#41; compared several ways to do that division and recommended standardizing by the pre-test SD, which gives the effect size <code>SMCR</code> in metafor. Its sampling variance needs the correlation between the before and after scores, and its small-sample bias is removed by multiplying by a correction factor that depends on the degrees of freedom. The factor is available by itself as <code>cmicalc</code>.</p>
 <p>This page works through that on seven made-up pre-post studies &#40;they are not from any real study&#41;: <code>escalc</code> with <code>measure &#61; &quot;SMCR&quot;</code>, the correction factor from <code>cmicalc</code> checked by hand, a random-effects model, and a sensitivity analysis in which the reported correlations are replaced by one assumed value.</p>

@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-06 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-06, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a></p><h1>Multilevel meta-analysis with a known sampling covariance matrix</h1><p class="check-badge">Checked against R metafor 5.3-4: 25 values, largest difference 2.2e-10 (tolerance 1.0e-6). <a href="../r-check/analyses/multilevel-vcalc.html">Details</a></p><h2 id="description">Description</h2>
 <p>Many studies report several effect sizes, so the effect sizes are not independent. A multilevel model for such data has two random effects: one for studies &#40;the among-study variance&#41; and one for each effect size &#40;the within-study variance&#41;. On top of that, effect sizes from the same study have sampling errors that are correlated, and the sampling variances are known. The usual approach, described for the glmmTMB R package by Williams, McGillycuddy, Brooks, Bolker, Mizuno, Yang, Viechtbauer, Warton and Nakagawa &#40;2026, Research Synthesis Methods, doi 10.1017/rsm.2026.10128&#41;, first builds an approximate sampling variance-covariance matrix from the known sampling variances and an assumed within-study correlation of 0.6, then fits the two random effects around it. In metafor this is <code>vcalc</code> followed by <code>rma.mv</code> with <code>random &#61; list&#40;~ 1 | study, ~ 1 | id&#41;</code>.</p>
 <p>The data are simulated here &#40;17 studies, 100 effect sizes, set.seed&#40;20260101&#41;; the generating script is <code>make_data.R</code> in this folder and the file is <code>sim-multilevel.csv</code>&#41;, with true overall mean 0.35, among-study variance 0.08, within-study variance 0.15 and within-study sampling correlation 0.6. No real data are used. The paper fits the same model to the published data set <code>dat.assink2016</code>; those values are quoted as text below, not shown as a table. The glmmTMB model of the paper is not shown, because there is no equivalent package in Julia here.</p>

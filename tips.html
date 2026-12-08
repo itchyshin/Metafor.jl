@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-06 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-06, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
 <h1>Tips</h1><p class="check-badge">Checked against R metafor 5.3-4: 44 values, largest difference 6.0e-6 (tolerance 1.0e-6); 2 of them differ by more than the tolerance (optimiser choice in Tip 11). <a href="r-check/tips.html">Details</a></p><p>The argument names that differ from the usual metafor names are listed on the <a href="cheat-sheet.html">Cheat sheet</a>.</p><p class="small r-link-line">Wolfgang Viechtbauer's pages: <a href="https://wviechtb.github.io/metafor/reference/index.html">every metafor function, one page each</a>; <a href="https://www.metafor-project.org/doku.php/metafor">the metafor project site</a>.</p><p>15 short tips for people who are new to metafor for Julia or to meta-analysis. Each snippet runs as it stands, in a fresh session, and the output under it is what it prints. Every number below comes from running that code.</p>
 <h3>Tip 1. Name columns with symbols</h3>
 <p>Julia does not look names up inside the data argument, so you pass the name as a value: a symbol &#40;a colon in front of the name&#41;. You can also pass the vectors themselves, which is handy for results computed on the fly. The same rule holds for every argument that points at a column, such as <code>ai</code>, <code>slab</code>, <code>mods</code> terms in a formula string or <code>cluster</code>. The values below are the effect size and variance of the first BCG study.</p>

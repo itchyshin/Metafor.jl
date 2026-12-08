@@ -76,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-06 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-06, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="../../r-check/index.html">R checks</a> / Normal quantile-quantile plot</p>
 <h1>Figures checked against R: Normal quantile-quantile plot</h1><p>This page is for readers who want to see the Julia figure beside R's. The lesson <a href="../../plots/qqnorm.html">Normal quantile-quantile plot</a> shows the Julia figure, the Julia code and how to read the plot. Here both figures, both scripts and the known differences are shown.</p>
 <h2 id="what-it-shows">What it shows</h2><p>The standardised residuals of the model are plotted against the values a normal distribution would give. Points near the straight line mean the residuals look normal.</p><p><strong>What to look for.</strong> Look for points that curve away from the line at either end, which suggest outlying studies or non-normal effects.</p><p>R function: <code>qqnorm()</code>.</p>
@@ -127,7 +127,7 @@ dev.off()
 </div>
 </div>
 <h2 id="parity-note">Parity note</h2><ul>
-<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-29, R 2026-11-29; this page was built on 2026-12-06.</li>
+<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-29, R 2026-11-29; this page was built on 2026-12-07.</li>
 <li>Julia: metafor for Julia (Metafor 0.1.0), Julia 1.13.4, CairoMakie 0.15.17.</li>
 <li>Same data (<code>dat.bcg</code>, log risk ratio), same random-effects model fitted by REML, and the same canvas size and axis limits in Julia and R. Julia redraws the list of drawing steps that R makes, so fonts and marker sizes differ a little even when the content agrees.</li>
 <li><strong>Known difference.</strong> The R title is Random-Effects Model. The Julia function has no title argument in this recipe, so its title reads Normal Q-Q Plot.</li>

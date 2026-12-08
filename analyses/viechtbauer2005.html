@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-06 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-06, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Eight estimators of the between-study variance in the random-effects model</p><h1>Eight estimators of the between-study variance in the random-effects model</h1><p class="check-badge">Checked against R metafor 5.3-4: 47 values, largest difference 1.8e-14 (tolerance 1.0e-6). <a href="../r-check/analyses/viechtbauer2005.html">Details</a></p><h2 id="description">Description</h2>
 <p>In a random-effects meta-analysis each study estimates its own true effect, and the true effects vary around an overall mean with variance tau2 &#40;the between-study variance&#41;. The size of tau2 is the main thing that distinguishes a random-effects analysis from an equal-effects one: it enters the weights of every study, so the choice of estimator for tau2 changes the pooled estimate, its standard error and the confidence interval. Several estimators are in common use. Viechtbauer &#40;2005, Journal of Educational and Behavioral Statistics&#41; compared the main ones for bias and efficiency; this page does not repeat that comparison, which needs a simulation study, but shows how to compute the estimators in metafor and what they give on two small data sets.</p>
 <p><code>rma</code> selects the estimator with the <code>method</code> argument. This page uses <code>HS</code> &#40;Hunter-Schmidt&#41;, <code>HE</code> &#40;Hedges&#41;, <code>DL</code> &#40;DerSimonian-Laird&#41;, <code>ML</code> &#40;maximum likelihood&#41;, <code>REML</code> &#40;restricted maximum likelihood&#41;, <code>EB</code> &#40;empirical Bayes&#41; and <code>SJ</code> &#40;Sidik-Jonkman&#41;, and adds <code>PM</code> &#40;Paule-Mandel&#41;. HS, HE, DL and SJ are non-iterative formulas; ML, REML, EB and PM are found by an iterative search. Every estimate is truncated at zero when the raw value would be negative.</p>
