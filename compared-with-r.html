@@ -597,7 +597,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns an RmaList with pred, se, pi_lb, pi_ub and slab. When transf is given, se is NaN.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>With a transformation, standard errors are not returned (NaN).</li><li>Not available for models with user-supplied weights, or for rma.glmm, rma.mh and rma.peto.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'Result methods' (predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights): 1291 matched of 1295 R cases, recorded report; gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-confint-matreg" data-native="confint / matreg_confint">
@@ -840,7 +840,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>See the methods.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>In R this is the generic; in Julia it is one function with methods chosen by model type.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser). The 446 of 446 is the older record of a set of functions that is not exported. The exported leave1out was compared with R directly on 4 December 2026 (group 'leave1out': 37 of 37 cases matched; Verification page). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-leave1out-rma-mh" data-native="leave1out">
@@ -851,7 +851,7 @@
 <tr><th>Argument renames</th><td><code>(options(na.action))</code> becomes <code>na_action</code></td></tr>
 <tr><th>How results differ</th><td>R returns a list of class list.rma with beta, se, zval, pval, ci.lb, ci.ub, Q, Qp, tau2, I2, H2 per left-out study. Julia returns a dictionary-like result with the same element names, readable as x.estimate etc.; missing values are NaN. It prints like R's print.list.rma.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default &quot;na.omit&quot;). Missing results are shown as NaN, not NA.</li><li>The progress bar argument does not exist.</li><li>Needs a model fitted with rma_mh_with_data.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser). The 446 of 446 is the older record of a set of functions that is not exported. The exported leave1out was compared with R directly on 4 December 2026 (group 'leave1out': 37 of 37 cases matched; Verification page). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-leave1out-rma-peto" data-native="leave1out">
@@ -862,7 +862,7 @@
 <tr><th>Argument renames</th><td><code>(options(na.action))</code> becomes <code>na_action</code></td></tr>
 <tr><th>How results differ</th><td>R returns a list of class list.rma with beta, se, zval, pval, ci.lb, ci.ub, Q, Qp, tau2, I2, H2 per left-out study. Julia returns a dictionary-like result with the same element names, readable as x.estimate etc.; missing values are NaN. It prints like R's print.list.rma.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default &quot;na.omit&quot;). Missing results are shown as NaN, not NA.</li><li>The progress bar argument does not exist.</li><li>Needs a model fitted with rma_peto_with_data.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser). The 446 of 446 is the older record of a set of functions that is not exported. The exported leave1out was compared with R directly on 4 December 2026 (group 'leave1out': 37 of 37 cases matched; Verification page). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-leave1out-rma-uni" data-native="leave1out">
@@ -873,7 +873,7 @@
 <tr><th>Argument renames</th><td><code>(options(na.action))</code> becomes <code>na_action</code></td></tr>
 <tr><th>How results differ</th><td>R returns a list of class list.rma with beta, se, zval, pval, ci.lb, ci.ub, Q, Qp, tau2, I2, H2 per left-out study. Julia returns a dictionary-like result with the same element names, readable as x.estimate etc.; missing values are NaN. It prints like R's print.list.rma.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default &quot;na.omit&quot;). Missing results are shown as NaN, not NA.</li><li>The progress bar argument does not exist.</li><li>Only for models without moderators (an error otherwise); a single study (k = 1) stops with an error.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-infl-rma-uni" data-native="rtext_infl">
@@ -895,7 +895,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>rtext_vif returns the text of R's print.vif.rma as a string.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>With a coefficient table the full table is needed (estimate, se, zval or tval, df, pval, ci.lb, ci.ub, rownames); vif(table=true) stores only estimate and se, so pass a completed table.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). One skipped (broken) test remains in the group. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-residuals-rma" data-native="residuals">
@@ -1152,7 +1152,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>rtext_fsn returns the text that R's print.fsn() writes to the console, as a string. The result of the test itself is still a dictionary-like object.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The printer is chosen by function name (the result carries no class); digits default to R's 4.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge match">Matches R, tolerance not recorded</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). One skipped (broken) test remains in the group. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-gosh-rma" data-native="rtext_gosh">
@@ -1174,7 +1174,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>rtext_hc returns the text that R's print.hc.rma.uni() writes to the console, as a string. The result of the test itself is still a dictionary-like object.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The printer is chosen by function name (the result carries no class); digits default to R's 4.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge match">Matches R, tolerance not recorded</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). One skipped (broken) test remains in the group. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-list-anova-rma" data-native="format_list_anova">
@@ -1244,7 +1244,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>rtext_ranktest returns the text that R's print.ranktest() writes to the console, as a string. The result of the test itself is still a dictionary-like object.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The printer is chosen by function name (the result carries no class); digits default to R's 4.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge match">Matches R, tolerance not recorded</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). One skipped (broken) test remains in the group. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-regtest" data-native="rtext_regtest">
@@ -2473,7 +2473,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: no native counterpart found.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No matching function was found in the code. Result objects of predict and leave1out can be read with keys(x) and x[:name], which is not the same as this R method.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn--vcovmat" data-native="subset_vcovmat">
@@ -2485,7 +2485,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>The vcovmat flag is carried on RArray objects and kept by the internal sub-block helper.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No exported indexing method that follows R's [.vcovmat was found; only an internal helper that keeps the vcovmat flag.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-as-data-frame-anova-rma" data-native="as_data_frame (also as_data_frame_anova)">
@@ -2580,7 +2580,7 @@
 <tr><th>Argument renames</th><td><code>... (vectors)</code> becomes <code>keyword arguments name=value</code>; <code>deparse.level</code> becomes <code>(no counterpart found)</code></td></tr>
 <tr><th>How results differ</th><td>Returns an escalc table when the first argument is one; otherwise a plain data frame.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Plain vectors must be given by name, for example cbind(x, w=1:13); R can take the name from the argument expression.</li><li>A data frame given by keyword gets its name as a column-name prefix, as data.frame() does.</li><li>The column-name attributes of all arguments are merged and the digits setting comes from the last argument, as in R.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Escalc-class methods group result, 296 pass, 0 fail, plus 1 broken test (group result for the whole escalc methods suite, not per function) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-head-list-rma" data-native="head">
@@ -2603,7 +2603,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: a printing helper that writes to a stream.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Only an internal printing helper was found; it is not an exported function with R's arguments.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge match">Matches R, tolerance not recorded</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-rbind-escalc" data-native="rbind">

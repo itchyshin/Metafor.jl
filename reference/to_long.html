@@ -86,7 +86,7 @@
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>to_long</code></h1>
 <p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/to.long.html">to.long on the metafor reference site</a>.</p>
-<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.to_long" href="#Metafor.to_long"><code>Metafor.to_long</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 813 to 916</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">to_long(measure=nothing; ai=nothing, bi=nothing, ci=nothing, di=nothing,
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.to_long" href="#Metafor.to_long"><code>Metafor.to_long</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 815 to 927</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">to_long(measure=nothing; ai=nothing, bi=nothing, ci=nothing, di=nothing,
     n1i=nothing, n2i=nothing, x1i=nothing, x2i=nothing, t1i=nothing,
     t2i=nothing, m1i=nothing, m2i=nothing, sd1i=nothing, sd2i=nothing,
     xi=nothing, mi=nothing, ri=nothing, ti=nothing, sdi=nothing,
@@ -143,7 +143,7 @@ dat_normand = load_dataset(&quot;dat.normand1999&quot;)
 dat_long = to_long(&quot;MD&quot;; m1i=:m1i, sd1i=:sd1i, n1i=:n1i, m2i=:m2i, sd2i=:sd2i, n2i=:n2i, data=dat_normand,
                    var_names=[&quot;id&quot;, &quot;group&quot;, &quot;mean&quot;, &quot;sd&quot;, &quot;n&quot;])
 dat_long</pre>
-<h3 id="example-output">Output</h3><p class="small">What Julia prints when the script above is run: the first line of each statement, then what it prints. Nothing is edited.</p><pre class="code output" id="julia-example-output"># dat_bcg
+<h3 id="example-output">Output</h3><p class="small">What Julia prints when the script above is run: the first line of each statement, then what it prints. Nothing is edited.</p><details><summary>Show the output (126 lines)</summary><pre class="code output" id="julia-example-output"># dat_bcg
 13×9 DataFrame
  Row │ trial     author                year      tpos      tneg      cpos      cneg      ablat     ⋯
      │ Float64?  String?               Float64?  Float64?  Float64?  Float64?  Float64?  Float64?  ⋯
@@ -161,7 +161,114 @@ dat_long</pre>
   11 │     11.0  Comstock et al          1974.0     186.0   50448.0     141.0   27197.0      18.0
   12 │     12.0  Comstock &amp; Webster      1969.0       5.0    2493.0       3.0    2338.0      33.0
   13 │     13.0  Comstock et al          1976.0      27.0   16886.0      29.0   17825.0      33.0  ⋯
-                                                                                    1 column omitted</pre>
+                                                                                    1 column omitted
+
+# dat_long
+                 author year study group out1  out2
+1               Aronson 1948     1     1    4   119
+2               Aronson 1948     1     2   11   128
+3      Ferguson &amp; Simes 1949     2     1    6   300
+4      Ferguson &amp; Simes 1949     2     2   29   274
+5       Rosenthal et al 1960     3     1    3   228
+6       Rosenthal et al 1960     3     2   11   209
+7     Hart &amp; Sutherland 1977     4     1   62 13536
+8     Hart &amp; Sutherland 1977     4     2  248 12619
+9  Frimodt-Moller et al 1973     5     1   33  5036
+10 Frimodt-Moller et al 1973     5     2   47  5761
+11      Stein &amp; Aronson 1953     6     1  180  1361
+12      Stein &amp; Aronson 1953     6     2  372  1079
+13     Vandiviere et al 1973     7     1    8  2537
+14     Vandiviere et al 1973     7     2   10   619
+15           TPT Madras 1980     8     1  505 87886
+16           TPT Madras 1980     8     2  499 87892
+17     Coetzee &amp; Berjak 1968     9     1   29  7470
+18     Coetzee &amp; Berjak 1968     9     2   45  7232
+19      Rosenthal et al 1961    10     1   17  1699
+20      Rosenthal et al 1961    10     2   65  1600
+21       Comstock et al 1974    11     1  186 50448
+22       Comstock et al 1974    11     2  141 27197
+23   Comstock &amp; Webster 1969    12     1    5  2493
+24   Comstock &amp; Webster 1969    12     2    3  2338
+25       Comstock et al 1976    13     1   27 16886
+26       Comstock et al 1976    13     2   29 17825
+
+# dat_long
+                 author year study group out1  out2
+1               Aronson 1948     1     1    4   119
+2               Aronson 1948     1     2   11   128
+3      Ferguson &amp; Simes 1949     2     1    6   300
+4      Ferguson &amp; Simes 1949     2     2   29   274
+5       Rosenthal et al 1960     3     1    3   228
+6       Rosenthal et al 1960     3     2   11   209
+7     Hart &amp; Sutherland 1977     4     1   62 13536
+8     Hart &amp; Sutherland 1977     4     2  248 12619
+9  Frimodt-Moller et al 1973     5     1   33  5036
+10 Frimodt-Moller et al 1973     5     2   47  5761
+11      Stein &amp; Aronson 1953     6     1  180  1361
+12      Stein &amp; Aronson 1953     6     2  372  1079
+13     Vandiviere et al 1973     7     1    8  2537
+14     Vandiviere et al 1973     7     2   10   619
+15           TPT Madras 1980     8     1  505 87886
+16           TPT Madras 1980     8     2  499 87892
+17     Coetzee &amp; Berjak 1968     9     1   29  7470
+18     Coetzee &amp; Berjak 1968     9     2   45  7232
+19      Rosenthal et al 1961    10     1   17  1699
+20      Rosenthal et al 1961    10     2   65  1600
+21       Comstock et al 1974    11     1  186 50448
+22       Comstock et al 1974    11     2  141 27197
+23   Comstock &amp; Webster 1969    12     1    5  2493
+24   Comstock &amp; Webster 1969    12     2    3  2338
+25       Comstock et al 1976    13     1   27 16886
+26       Comstock et al 1976    13     2   29 17825
+
+# dat_long
+   trial  study year x1i n1i t1i x2i n2i t2i compgrp  prevtype   trinr id group
+1      1 AFASAK 1989   9 335 413  19 336 398 placebo   primary 2.8-4.2  1     1
+2      1 AFASAK 1989   9 335 413  19 336 398 placebo   primary 2.8-4.2  1     2
+3      2   SPAF 1991   8 210 263  19 211 245 placebo   primary 2.0-4.5  2     1
+4      2   SPAF 1991   8 210 263  19 211 245 placebo   primary 2.0-4.5  2     2
+5      3 BAATAF 1990   3 212 487  13 208 435 control   primary 1.5-2.7  3     1
+6      3 BAATAF 1990   3 212 487  13 208 435 control   primary 1.5-2.7  3     2
+7      4   CAFA 1991   6 187 237   9 191 241 placebo   primary 2.0-3.0  4     1
+8      4   CAFA 1991   6 187 237   9 191 241 placebo   primary 2.0-3.0  4     2
+9      5 SPINAF 1992   7 281 489  23 290 483 placebo   primary 1.4-2.8  5     1
+10     5 SPINAF 1992   7 281 489  23 290 483 placebo   primary 1.4-2.8  5     2
+11     6   EAFT 1993  20 225 507  50 214 405 placebo secondary 2.5-4.0  6     1
+12     6   EAFT 1993  20 225 507  50 214 405 placebo secondary 2.5-4.0  6     2
+   events ptime
+1       9   413
+2      19   398
+3       8   263
+4      19   245
+5       3   487
+6      13   435
+7       6   237
+8       9   241
+9       7   489
+10     23   483
+11     20   507
+12     50   405
+
+# dat_long
+   study             source n1i m1i sd1i n2i m2i sd2i id group mean sd   n
+1      1          Edinburgh 155  55   47 156  75   64  1     1   55 47 155
+2      1          Edinburgh 155  55   47 156  75   64  1     2   75 64 156
+3      2     Orpington-Mild  31  27    7  32  29    4  2     1   27  7  31
+4      2     Orpington-Mild  31  27    7  32  29    4  2     2   29  4  32
+5      3 Orpington-Moderate  75  64   17  71 119   29  3     1   64 17  75
+6      3 Orpington-Moderate  75  64   17  71 119   29  3     2  119 29  71
+7      4   Orpington-Severe  18  66   20  18 137   48  4     1   66 20  18
+8      4   Orpington-Severe  18  66   20  18 137   48  4     2  137 48  18
+9      5      Montreal-Home   8  14    8  13  18   11  5     1   14  8   8
+10     5      Montreal-Home   8  14    8  13  18   11  5     2   18 11  13
+11     6  Montreal-Transfer  57  19    7  52  18    4  6     1   19  7  57
+12     6  Montreal-Transfer  57  19    7  52  18    4  6     2   18  4  52
+13     7          Newcastle  34  52   45  33  41   34  7     1   52 45  34
+14     7          Newcastle  34  52   45  33  41   34  7     2   41 34  33
+15     8               Umea 110  21   16 183  31   27  8     1   21 16 110
+16     8               Umea 110  21   16 183  31   27  8     2   31 27 183
+17     9            Uppsala  60  30   27  52  23   20  9     1   30 27  60
+18     9            Uppsala  60  30   27  52  23   20  9     2   23 20  52</pre></details>
 <p class="small">The examples of the R help page, translated line by line.</p>
 <p class="small r-example-link">Wolfgang Viechtbauer's version of this example, in R: <a href="https://wviechtb.github.io/metafor/reference/to.long.html#ref-examples">to.long in the metafor reference</a>. <a href="../r-check/reference/to_long.html">R code of the example and the calls it makes</a>.</p>
 
@@ -183,7 +290,7 @@ dat_long</pre>
 <dt>Source</dt><dd><code>fresh run 4 Dec 2026 (rerun on current source; reference of 3 Dec 2026): results-jl-helpers-reshape.json</code></dd>
 </dl>
 <p class="notice">A second fresh record covers this function too: to_long: argument sweep (every argument of the R function, one non-default value each) (30 of 30 matched; label Measured). Its figures are in the note below. The most cautious label of the records is the one shown for this function.</p>
-<p class="note">A second fresh record of the same function from another comparison (December 2026), to_long: argument sweep (every argument of the R function, one non-default value each): R cases 30 judged arguments (formal arguments of R's to.long in metafor 5.3-4; one R call per argument with ONE value that is not R's default, 25 swept and 5 supplied by the base call of the function; not judged: 0 (0 '...' and 0 with no value possible); 18 R calls, calls in R 4.6.0 with metafor 5.3-4). Compared: the numbers and character elements of the returned value, printed text where Julia prints the class as R does, graphics calls for plots; kind A rtol 1e-10 (plus atol 1e-12) for exact-arithmetic results; text equal after trailing blanks Result: 30 of 30 judged arguments match R (post-fix rerun, third run, not blind; same inputs both sides): match 30, both stop with the same error text 0 (counted as matches of the error path only), differs 0, rejected by Julia (R returns, Julia stops) 0, not comparable 0; in 5 of the 30 matching swept arguments R's compared output does not change with the argument (they show only that Julia accepts it)</p>
+<p class="note">A second fresh record of the same function from another comparison (December 2026), to_long: argument sweep (every argument of the R function, one non-default value each): R cases 30 judged arguments (formal arguments of R's to.long in metafor 5.3-4; one R call per argument with ONE value that is not R's default, 25 swept and 5 supplied by the base call of the function; not judged: 0 (0 '...' and 0 with no value possible); 18 R calls, calls in R 4.6.0 with metafor 5.3-4). Compared: the numbers and character elements of the returned value, printed text where Julia prints the class as R does, graphics calls for plots; kind A rtol 1e-10 (plus atol 1e-12) for exact-arithmetic results; text equal after trailing blanks Result: 30 of 30 judged arguments match R (post-fix rerun, not blind; same inputs both sides): match 30, both stop with the same error text 0 (counted as matches of the error path only), differs 0, rejected by Julia (R returns, Julia stops) 0, not comparable 0; in 5 of the 30 matching swept arguments R's compared output does not change with the argument (they show only that Julia accepts it)</p>
 <p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#reshape_to_long">this group on the Verification page</a>.</p>
 <h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/to.long.html"><code>to.long</code></a> (<a href="https://search.r-project.org/CRAN/refmans/metafor/html/to.long.html">CRAN manual</a>; <a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/to_long.html"><code>to_long</code></a></li></ul></div></section>
 
