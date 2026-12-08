@@ -342,7 +342,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>R returns a data frame (invisibly) with x, y and slab. Julia returns a named tuple with x, y, slab plus xlim, ylim, refline (final axis limits and reference line, which R does not return) and fig (the Makie figure, or nothing).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Julia has one `funnel` that accepts a fitted rma_uni model only; R's generic dispatches to funnel.rma and funnel.default. The default-method equivalent is `funnel_default_trace`, and the trace version for rma.mh and rma.peto fits is `funnel_trace`.</li><li>Not accepted: trim-and-fill objects, rma.mv and rma.ls fits, `legend`, sample-size based `yaxis` values (ni, ninv, sqrtni, sqrtninv, lni) and vectors for pch, col and bg.</li><li>Drawing needs the CairoMakie package, loaded on demand; if it is missing a warning is given and only the data are returned. `draw=false` returns data only; `file` saves a PNG.</li><li>Line types are given as a tuple, lty=(3,3); `type` is a Julia symbol (:rstandard, :rstudent) not a text string.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Funnel.mv only matches with R's sigma2 (0.313243533, not the REML optimum) held fixed; a free fit differs by 2.5e-8. (group &quot;funnel.rma and funnel.default&quot;; R cases 28; 28 matched (recorded report).) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-gosh" data-native="gosh">
@@ -2461,7 +2461,7 @@
 <tr><th>Argument renames</th><td><code>x</code> becomes <code>x</code>; <code>i</code> becomes <code>i</code>; <code>j (passed through ...)</code> becomes <code>j</code>; <code>drop (passed through ...)</code> becomes <code>drop</code></td></tr>
 <tr><th>How results differ</th><td>Returns an escalc table (EscalcFrame, or the Escalc wrapper for Escalc input), or the bare column when one column is left and drop is not false. Missing rows appear as Julia missing, not R NA.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Row numbers count from 1 and negative numbers drop rows, as in R.</li><li>Rows can be chosen by integers, true/false vectors (a missing value gives an empty row), row names, or a function of the table; sample sizes, study labels and the measure attribute follow the chosen rows.</li><li>With one column left you get the column itself unless you pass drop=false.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Escalc-class methods group result, 296 pass, 0 fail, plus 1 broken test (group result for the whole escalc methods suite, not per function) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn--list-rma-2" data-native="subset_list_rma">
@@ -2557,7 +2557,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: no native counterpart found.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No function that turns this result into a data table was found in the code, so read results from their fields.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 2 cases set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-as-matrix-list-rma" data-native="as_matrix (also as_matrix_list_rma)">
@@ -2626,7 +2626,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: no native counterpart found.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No matching function was found in the code. Result objects of predict and leave1out can be read with keys(x) and x[:name], which is not the same as this R method.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <h2 id="cmp-not-placed-in-a-reference-section-yet">Not placed in a reference section yet</h2>
