@@ -325,10 +325,15 @@ const _EMM_NOEFFECT = ("alpha", "famSize", "methDesc", "is.new.rg", "submodel") 
 
 _emm_pmatch(nm, tab) = nm in tab ? nm : (h = filter(t -> startswith(t, nm), collect(tab)); length(h) == 1 ? h[1] : nothing)
 
+# R's full name for a keyword, or nothing
+function _emm_name(k::Symbol)
+    nm = replace(String(k), "_" => ".")             # bias_adjust stands for R's bias.adjust
+    return something(_emm_pmatch(nm, _EMM_FORMALS), _emm_pmatch(nm, _EMM_OPTIONS), Some(nothing))
+end
+
 # an extra keyword of emmeans(): warn where R ignores it, stop where R would use it
 function _emm_extra(k::Symbol, v)
-    nm = replace(String(k), "_" => ".")             # bias_adjust stands for R's bias.adjust
-    full = something(_emm_pmatch(nm, _EMM_FORMALS), _emm_pmatch(nm, _EMM_OPTIONS), Some(nothing))
+    full = _emm_name(k)
     if full === nothing || full in _EMM_NOEFFECT
         @warn "emmeans(): argument '$k' ignored (R's emmeans() on a finished reference grid ignores it too)."
         return nothing
@@ -352,7 +357,13 @@ port does not implement (such as `weights` other than `"equal"`, `adjust`, `df`)
 """
 function emmeans(g::EmmGrid, specs="~1"; by=nothing, type::AbstractString="link", level::Real=0.95, kwargs...)
     for (k, v) in kwargs
-        _emm_extra(k, v)
+        full = _emm_name(k)
+        if full in ("by", "type", "level")          # abbreviations (b=, typ=, lev=), as R accepts them
+            v === nothing && continue
+            full == "by" ? (by = v) : full == "type" ? (type = v) : (level = v)
+        else
+            _emm_extra(k, v)
+        end
     end
     facs, byv = _emm_specs(specs)
     by === nothing || append!(byv, by isa Union{AbstractVector,Tuple} ? String.(collect(by)) : [String(by)])
