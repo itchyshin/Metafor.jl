@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Giving effect sizes to rma(): variances or standard errors</p><h1>Giving effect sizes to rma(): variances or standard errors</h1><p class="check-badge">Checked against R metafor 5.3-4: 32 values, largest difference 2.1e-14 (tolerance 1.0e-6). <a href="../r-check/notes/input-to-rma-function.html">Details</a></p><h2 id="description">Description</h2>
 <p><code>rma&#40;&#41;</code> needs two things for each study: the observed effect size and a measure of how precise it is. The first argument &#40;<code>yi</code>&#41; takes the effect sizes. The second argument &#40;<code>vi</code>&#41; takes the <strong>sampling variances</strong>, not the standard errors. A standard error is the square root of a sampling variance, so the two are easy to mix up, and a column of standard errors put in the second place is accepted without an error: the model is fitted, the output looks ordinary, and the numbers are wrong.</p>
 <p>This page shows the forms of input that are right, the one that is wrong, and how far apart the answers are. The data are six invented studies with a standardized mean difference &#40;<code>d</code>&#41;, its standard error &#40;<code>se</code>&#41; and its sampling variance &#40;<code>var</code>, which is <code>se</code> squared&#41;. They were made up for this page and come from no publication.</p>

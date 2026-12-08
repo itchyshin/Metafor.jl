@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Cumulative meta-analysis over time</p><h1>Cumulative meta-analysis over time</h1><p class="check-badge">Checked against R metafor 5.3-4: 18 values, largest difference 5.0e-14 (tolerance 1.0e-6). <a href="../r-check/analyses/cumulative-lau1992.html">Details</a></p><h2 id="description">Description</h2>
 <p>A cumulative meta-analysis asks how the pooled answer would have looked at each point in time. You line the studies up &#40;usually by publication year&#41;, pool the first one, then the first two, then the first three, and so on, and watch whether the estimate settles and when the confidence interval first leaves the line of no effect. This page does that for 33 randomised trials of intravenous streptokinase given after a myocardial infarction, and compares it with leave-one-out, which answers a different question &#40;how much does any single trial matter?&#41;. The trials were reported between 1959 and 1988; Lau and colleagues &#40;1992&#41; used them to argue that cumulating the evidence would have revealed the benefit years before the large trials of the late 1980s.</p>
 <p>The data are the <code>dat.lau1992</code> data set of Metadat.jl. Each row is one trial: <code>ai</code> and <code>n1i</code> are the deaths and the number of patients given streptokinase, <code>ci</code> and <code>n2i</code> the deaths and patients in the control group, and <code>year</code> the publication year. The first rows show the structure:</p>

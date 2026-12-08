@@ -76,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="../../r-check/index.html">R checks</a> / Funnel plot</p>
 <h1>Figures checked against R: Funnel plot</h1><p>This page is for readers who want to see the Julia figure beside R's. The lesson <a href="../../plots/funnel.html">Funnel plot</a> shows the Julia figure, the Julia code and how to read the plot. Here both figures, both scripts and the known differences are shown.</p>
 <h2 id="what-it-shows">What it shows</h2><p>Each study is a point, with its effect size across and its standard error up the side (small standard error means a large study, drawn at the top). The shaded regions mark where a study would fall if the true effect were the pooled value and only chance acted.</p><p><strong>What to look for.</strong> Look for symmetry. A lopsided cloud, with small studies missing on one side, is a warning of small-study effects or publication bias.</p><p>R function: <code>funnel()</code>.</p>
@@ -130,7 +130,7 @@ dev.off()
 </div>
 </div>
 <h2 id="parity-note">Parity note</h2><ul>
-<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-29, R 2026-11-29; this page was built on 2026-12-07.</li>
+<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-29, R 2026-11-29; this page was built on 2026-12-08.</li>
 <li>Julia: metafor for Julia (Metafor 0.1.0), Julia 1.13.4, CairoMakie 0.15.17.</li>
 <li>Same data (<code>dat.bcg</code>, log risk ratio), same random-effects model fitted by REML, and the same canvas size and axis limits in Julia and R. Julia redraws the list of drawing steps that R makes, so fonts and marker sizes differ a little even when the content agrees.</li>
 <li><strong>Known difference.</strong> The tick marks on the standard-error axis (0, 0.182, 0.365, 0.547, 0.73) are the same in R and Julia; they are not round numbers in either. The x label reads Log Risk Ratio in R and in Julia, because the Julia script sets it.</li>

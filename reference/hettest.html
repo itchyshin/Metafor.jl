@@ -77,16 +77,16 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>hettest</code></h1>
 <p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/hettest.html">hettest on the metafor reference site</a>.</p>
-<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.hettest" href="#Metafor.hettest"><code>Metafor.hettest</code></a><span class="docstring-category">Function</span><span class="docstring-source">Defined in the package source, lines 1433 to 1598</span></header><div class="docstring-body"><pre class="sig" id="julia-methods">hettest(x; vi=nothing, sei=nothing, subset=nothing, data=nothing,
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.hettest" href="#Metafor.hettest"><code>Metafor.hettest</code></a><span class="docstring-category">Function</span><a class="docstring-source" href="https://github.com/itchyshin/Metafor.jl/blob/main/src/port/bias.jl#L1433-L1598" title="The definition in the package source on GitHub">source</a></header><div class="docstring-body"><pre class="sig" id="julia-methods">hettest(x; vi=nothing, sei=nothing, subset=nothing, data=nothing,
     method=&quot;REML&quot;, test=&quot;score&quot;, boot=true, control=nothing, model=nothing,
     seed=nothing, mom=false, method_given=false, progbar=false,
     digits=nothing)
@@ -196,7 +196,7 @@ res &#61; hettest&#40;yi; vi &#61; vi, test &#61; &quot;lrt&quot;, boot &#61; 50
 <p class="notice">A second fresh record covers this function too: hettest: argument sweep (every argument of the R function, one non-default value each) (13 of 13 matched; label Measured). Its figures are in the note below. The most cautious label of the records is the one shown for this function.</p>
 <p class="note">Models: rma.uni on bcg, hackshaw1998, molloy2014 (FE, DL, REML, ML; moderators), rma.mh, rma.peto, rma.mv; vectors with vi or sei. boot = TRUE (bootstrap p-value, needs R's random numbers) was not run. A warning was given on one side only in 5 cases (presence only; warning texts are not compared). A second fresh record of the same function from another comparison (December 2026), hettest: argument sweep (every argument of the R function, one non-default value each): R cases 13 judged arguments (formal arguments of R's hettest, print.hettest in metafor 5.3-4; one R call per argument with ONE value that is not R's default, 10 swept and 3 supplied by the base call of the function; not judged: 2 (2 '...' and 0 with no value possible); 12 R calls, calls in R 4.6.0 with metafor 5.3-4). Compared: the numbers and character elements of the returned value, printed text where Julia prints the class as R does, graphics calls for plots; kind B rtol 1e-6 (plus atol 1e-8) for iterative fits; text equal after trailing blanks Some calls were written in Julia's own form (column names given as f(:yi; vi = :vi, data = dat), RFormula for rcalc, boot = false in the base call of hettest), so a match there does not show that R's literal call form works. Result: 13 of 13 judged arguments match R (post-fix rerun, not blind; same inputs both sides): match 13, both stop with the same error text 0 (counted as matches of the error path only), differs 0, rejected by Julia (R returns, Julia stops) 0, not comparable 0; in 4 of the 13 matching swept arguments R's compared output does not change with the argument (they show only that Julia accepts it)</p>
 <p class="note">These are the figures of the group above, and this is the only name in that group. See <a href="../verification.html#bias_hettest_fresh">this group on the Verification page</a>.</p>
-<h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/hettest.html"><code>hettest</code></a> (<a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="https://itchyshin.github.io/metafor-py/reference/hettest.html"><code>hettest</code></a></li></ul></div></section>
+<h3>Same function elsewhere</h3><div class="same-elsewhere"><ul><li>R metafor: <a href="https://wviechtb.github.io/metafor/reference/hettest.html"><code>hettest</code></a> (<a href="https://www.metafor-project.org/doku.php/metafor">metafor-project.org</a>)</li><li>Python: <a class="xport" href="http://127.0.0.1:8765/reference/hettest.html"><code>hettest</code></a></li></ul></div></section>
 
   </main>
   

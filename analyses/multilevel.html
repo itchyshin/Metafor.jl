@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a></p><h1>Multilevel model: schools nested in districts</h1><p class="check-badge">Checked against R metafor 5.3-4: 41 values, largest difference 2.0e-9 (tolerance 1.0e-6). <a href="../r-check/analyses/multilevel.html">Details</a></p><h2 id="description">Description</h2>
 <p>Effect sizes often come in clusters. In this classic data set, 56 studies of the effect of modified school calendars on student achievement come from 11 school districts. Studies in the same district resemble each other more than studies in different districts, so treating all 56 as independent understates the uncertainty. A three-level model separates three sources of variation: sampling error within each study &#40;known, supplied through the sampling variances&#41;, differences between studies within a district, and differences between districts.</p>
 <p>In <code>rma_mv</code>this is written <code>random &#61; ~ 1 | district/school</code>, which adds a random intercept for each district and a random intercept for each school &#40;study&#41; nested in it. Data set: <code>dat.konstantopoulos2011</code>.</p>

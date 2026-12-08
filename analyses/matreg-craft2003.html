@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Regression from pooled correlation matrices</p><h1>Regression from pooled correlation matrices</h1><p class="check-badge">Checked against R metafor 5.3-4: 164 values, largest difference 2.4e-7 (tolerance 1.0e-6). <a href="../r-check/analyses/matreg-craft2003.html">Details</a></p><h2 id="description">Description</h2>
 <p>Many primary studies report only a correlation matrix: how a handful of variables correlate with each other, not the raw data. A regression of one variable on the others can still be recovered from such a matrix, and the matrices of several studies can be pooled first. This is the idea behind two-stage meta-analytic structural equation modelling. Stage one pools the correlations across studies, with a covariance matrix that knows the correlations from one study are not independent. Stage two treats the pooled matrix as the data and fits standardized regression coefficients, carrying the uncertainty of stage one forward.</p>
 <p>This page runs both stages on a small sports-psychology example: 10 studies that correlate four measures taken before competition, cognitive anxiety &#40;<code>acog</code>&#41;, somatic anxiety &#40;<code>asom</code>&#41;, self-confidence &#40;<code>conf</code>&#41; and performance &#40;<code>perf</code>&#41;. Does anxiety or confidence predict performance once the other two are accounted for? The functions are <code>rcalc</code> &#40;data set and covariance matrix of the dependent correlations&#41;, <code>rma.mv</code> &#40;pooling&#41;, <code>vec2mat</code> &#40;from the six pooled values to a matrix&#41; and <code>matreg</code> &#40;the regression&#41;.</p>

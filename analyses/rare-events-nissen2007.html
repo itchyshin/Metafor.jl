@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Rare events: Mantel-Haenszel, Peto and exact models compared</p><h1>Rare events: Mantel-Haenszel, Peto and exact models compared</h1><p class="check-badge">Checked against R metafor 5.3-4: 153 values; 9 of them differ by more than the tolerance of 1.0e-6 (largest difference 1.0e+0), and the reason is recorded in the details. <a href="../r-check/analyses/rare-events-nissen2007.html">Details</a></p><h2 id="description">Description</h2>
 <p>When the outcome is rare, many trials in a meta-analysis have no event in one arm, and some have none in either arm. The usual two-step analysis, which computes a log odds ratio and a variance per trial and then takes a weighted average, cannot handle such trials as they are: the log odds ratio of a table with a zero cell is infinite. The standard repair is a continuity correction, a small number added to the cells. The correction is arbitrary, and with sparse data the result depends on it.</p>
 <p>Other methods avoid the per-trial log odds ratio altogether:</p>

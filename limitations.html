@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
 <h1>Limitations and documented gaps</h1>
 <p>Each item below says what is different or missing, then what that means for you. The measured sizes come from the project's verification reports; the original wording is kept under <em>Details</em>.</p>
 <div class="notice has-title"><header class="admonition-header">Not available is not Not verified</header><p>Not available means the feature does not exist in Julia yet; Not verified means it exists but no comparison with R is on record.</p></div>
@@ -116,6 +116,7 @@
 </ul>
 <h2 id="effect-sizes-and-helpers">Effect sizes and helpers</h2>
 <ul class="gaps">
+<li><p><strong>Assigning a column of an escalc() result into a DataFrame (df.yi = x.yi) stores a copy. A CategoricalArray column keeps its level order, which is used like the levels of an R factor; an ordered one gets polynomial contrasts.</strong></p><p class="impact"><em>What this means for you:</em> Changing or sorting the DataFrame does not change the escalc result. One known limit: a CategoricalArray column assigned that way is still shared, so changing it in place also changes the source.</p><details><summary>Details</summary><p class="small">Behaviour of the working copy of 8 December 2026, checked by tests of this package that were run with CategoricalArrays installed; the limit is open.</p></details></li>
 <li><p><strong>The tetrachoric correlation (RTET) agrees with R to about 0.000000002 on an Apple-silicon (arm64) Mac, and the comparison was only made on that kind of machine.</strong></p><p class="impact"><em>What this means for you:</em> R on that hardware uses a combined multiply-and-add instruction, and the Julia code copies it. On other computers (Intel, Windows) the answers may differ in the last digits; that was not measured. On the machine tested the difference is far below anything that would change a conclusion.</p><details><summary>Details</summary><p class="small">RTET agrees with R to 2e-9, on the same arm64 machine only. R on arm64 uses fused multiply-adds and the tetrachoric and conv_2x2 versions mirror them.</p></details></li>
 <li><p><strong>conv.fivenum methods qe, bc, mln and blue (estmeansd, metaBLUE) are translated and were compared with R. Methods qe, bc and mln are in the optional add-on package MetaforEstmeansd, which must be loaded; blue needs no add-on.</strong></p><p class="impact"><em>What this means for you:</em> blue, bc and mln agree to 4e-15, qe to 6.8e-8 (relative).</p><details><summary>Details</summary><p class="small">conv.fivenum qe/bc/mln/blue translated; blue/bc/mln to 4e-15, qe to 6.8e-8.</p></details></li>
 <li><p><strong>The fresh reference run of escalc covers 72 of 90 of the effect-size measures the Julia version accepts, with the option variants listed on the Verification page. The older record covered about 40 of 90 measures.</strong></p><p class="impact"><em>What this means for you:</em> The measures that were not run have no comparison with R yet.</p><details><summary>Details</summary><p class="small">Fresh run of 4 December 2026: 343 (fresh R 5.3-4 calls: 72 measures on 6 data sets with edge rows, vtype, add, to, drop00, correct, slab, subset, include, flip, var.names, add.measure, append, digits; 21 of them are R errors); rtol 1e-10 (plus atol 1e-14) for every numeric value. Older record: the project notes describes escalc coverage as 'about 40 of 90 measures'.</p></details></li>

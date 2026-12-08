@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-07 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-07, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Phylogenetic meta-analysis: a known correlation matrix among species</p><h1>Phylogenetic meta-analysis: a known correlation matrix among species</h1><p class="check-badge">Checked against R metafor 5.3-4: 69 values, largest difference 8.3e-8 (tolerance 1.0e-6). <a href="../r-check/analyses/phylogenetic-lim2014.html">Details</a></p><h2 id="description">Description</h2>
 <p>Meta-analyses in ecology and evolution combine studies of many species, and species are not independent: close relatives share ancestry, so they tend to be alike. A phylogenetic meta-analysis adds a random effect for species whose correlation matrix is known in advance from the evolutionary tree. Two species that split recently get a correlation near 1, two species on opposite sides of the root get a correlation near 0. In <code>rma.mv</code> such a known matrix is given through the argument <code>R</code>, and the model then estimates only the size of the variance that follows the tree.</p>
 <p>The example asks whether animals that produce more offspring produce smaller ones. Lim, Senior and Nakagawa &#40;2014&#41; collected correlations between offspring size and offspring number within species, for 120 species that include arthropods, fishes, amphibians and reptiles. This page is an independent worked example written for this project.</p>
