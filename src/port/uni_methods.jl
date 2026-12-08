@@ -1151,7 +1151,6 @@ end
 function _rdigits_arg(d, x)
     xd = try _fit_digits(x) catch; nothing end
     # _dig_nt: one number or an unnamed vector (its first value) sets all nine; names are matched as by R's pmatch()
-    d isa AbstractVector{<:Pair} && (d = NamedTuple(d))
     r = merge(_RDIGITS, something(_dig_nt(xd), (;)), something(_dig_nt(d), (;)))
     return r.pval <= 1 ? merge(r, (pval=2,)) : r
 end
@@ -1336,7 +1335,7 @@ function rstandard(x::Rma; type="marginal", digits=nothing, na_action="na.omit")
     end
     na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
     return RmaList((resid=_expand_na(ei, x, na), se=_expand_na(sei, x, na), z=_expand_na(ei ./ sei, x, na),
-                    slab=_slab_out(x, na), digits=_digits9(digits, x)), "list.rma")
+                    slab=_rslab(hasproperty(x, :slab_null) && x.slab_null === true, _slab_out(x, na)), digits=_digits9(digits, x)), "list.rma")
 end
 # rma.mh / rma.peto: Pearson-type residuals of the individual yi
 function _rstandard_mhp(x; digits=nothing, na_action="na.omit")
@@ -1346,7 +1345,7 @@ function _rstandard_mhp(x; digits=nothing, na_action="na.omit")
     se = sqrt.(x.vi_f); z = resid ./ se
     na == :fail && any(.!x.not_na_yivi) && throw(ErrorException("Missing values in results."))
     sel(v) = na == :omit ? v[x.not_na_yivi] : v
-    return RmaList((resid=sel(resid), se=sel(se), z=sel(z), slab=sel(x.slab), digits=_digits9(digits, x)), "list.rma")
+    return RmaList((resid=sel(resid), se=sel(se), z=sel(z), slab=_rslab(hasproperty(x, :slab_null) && x.slab_null === true, sel(x.slab)), digits=_digits9(digits, x)), "list.rma")
 end
 
 # ---------------------------------------------------------------- coef, vcov, fitted, residuals, nobs, df.residual, fit statistics
@@ -1954,7 +1953,7 @@ function rstudent(x::Rma; digits=nothing, na_action="na.omit")
         seresid = sqrt.(x.vi_f .+ vdelpred); stresid = resid ./ seresid
         na == :fail && any(.!x.not_na_yivi) && throw(ErrorException("Missing values in results."))
         sel(v) = na == :omit ? v[x.not_na_yivi] : v
-        return RmaList((resid=sel(resid), se=sel(seresid), z=sel(stresid), slab=sel(x.slab), digits=_digits9(digits, x)), "list.rma")
+        return RmaList((resid=sel(resid), se=sel(seresid), z=sel(stresid), slab=_rslab(hasproperty(x, :slab_null) && x.slab_null === true, sel(x.slab)), digits=_digits9(digits, x)), "list.rma")
     end
     return invoke(influence, Tuple{Rma}, x; digits=digits, na_action=na_action, measure="rstudent")
 end

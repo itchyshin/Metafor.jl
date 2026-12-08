@@ -147,6 +147,7 @@ _lbl(x) = x isa Real && isinteger(x) ? string(Int(x)) : string(x)
 
 # R's factor(): sorted levels (numeric order for numbers) -> (levels, integer codes)
 function _mv_factor(v, what)
+    decl = _f_levels(v)
     vals = collect(v)
     any(x -> ismissing(x) || (x isa Real && isnan(x)), vals) &&
         throw(ArgumentError("No NAs allowed in variables specified in the 'random' argument."))
@@ -155,7 +156,8 @@ function _mv_factor(v, what)
         return [_lbl(x) for x in u], [searchsortedfirst(u, Float64(x)) for x in vals]
     end
     s = string.(vals)
-    u = sort(unique(s); lt=_rcoll_lt)          # R's factor(): levels in the locale order
+    # a factor keeps its level order (unused levels dropped); else R's factor(): levels in the locale order
+    u = decl === nothing ? sort(unique(s); lt=_rcoll_lt) : filter(in(Set(s)), decl[1])
     pos = Dict(x => i for (i, x) in enumerate(u))
     return u, [pos[x] for x in s]
 end
@@ -165,7 +167,7 @@ function _mv_getvar(data, name)
     fm = match(_FACTORCALL, String(name))      # factor(v) and as.factor(v): the grouping is that of v
     fm === nothing || (name = fm.captures[1])
     try
-        return collect(data[Symbol(name)])
+        return _fcollect(data[Symbol(name)])
     catch
         throw(ArgumentError("Variable '$name' not found in 'data'."))
     end

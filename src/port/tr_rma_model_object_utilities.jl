@@ -685,7 +685,7 @@ function simulate_rma(x; nsim=1, seed=nothing, olim=nothing, na_action="na.omit"
     not_na = Vector{Bool}(x.not_na)
     res = fill(NaN, x.k_f, nsim)
     res[not_na, :] = val
-    rows = String.(x.slab)
+    rows = string.(x.slab)
     if na_action == "na.omit"
         res = res[not_na, :]
         rows = rows[not_na]

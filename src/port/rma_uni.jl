@@ -441,10 +441,56 @@ function _f_var(n, data, k; full=false)
     end
 end
 
+# a factor with declared levels and R's "ordered" class (used for the reference grid of emmprep())
+struct _LevelCol <: AbstractVector{Union{Missing,String}}
+    vals::Vector{Union{Missing,String}}
+    levels::Vector{String}
+    ordered::Bool
+end
+Base.size(c::_LevelCol) = size(c.vals)
+Base.getindex(c::_LevelCol, i::Int) = c.vals[i]
+Base.copy(c::_LevelCol) = _LevelCol(copy(c.vals), copy(c.levels), c.ordered)
+
+# (levels in their declared order, ordered) of a factor column, or nothing for any other column. CategoricalArrays is
+# not a dependency, so its values are recognised by the name of their type.
+function _f_levels(col)
+    col isa _LevelCol && return col.levels, col.ordered
+    col isa Union{EsFactor,EscalcMethods.EFactor} && return col.levels, col.ordered
+    i = findfirst(!ismissing, col)
+    i === nothing && return nothing
+    v = col[i]
+    nameof(typeof(v)) === :CategoricalValue || return nothing
+    return String[string(l) for l in v.pool.levels], v.pool.ordered
+end
+# collect() that keeps the levels of a factor
+_fcollect(v) = v isa Union{EsFactor,EscalcMethods.EFactor} ? v : collect(v)
+
+# R: contr.poly(n): orthogonal polynomials of 1:n, each with a positive leading coefficient
+function _contr_poly(n)
+    F = qr(Float64[(i - (n + 1) / 2)^j for i in 1:n, j in 0:n-1])
+    return (Matrix(F.Q) .* sign.(diag(F.R))')[:, 2:end]
+end
+
 function _f_factor(col, label, full; asnum=false)
     nonmiss = [x for x in col if !ismissing(x)]
-    lv = asnum && all(x -> x isa Real, nonmiss) ? [_rnum_lv(x) for x in sort(unique(Float64.(nonmiss)))] : sort(unique(string.(nonmiss)); lt=_rcoll_lt)
     keyf(x) = asnum && x isa Real ? _rnum_lv(Float64(x)) : string(x)
+    decl = _f_levels(col)
+    ordered = false
+    if decl !== nothing
+        lv, ordered = decl
+        if asnum                                    # R: factor() drops the unused levels
+            present = Set(string(x) for x in nonmiss)
+            lv = filter(in(present), lv)
+        end
+    else
+        lv = asnum && all(x -> x isa Real, nonmiss) ? [_rnum_lv(x) for x in sort(unique(Float64.(nonmiss)))] : sort(unique(string.(nonmiss)); lt=_rcoll_lt)
+    end
+    if ordered && !full && length(lv) > 1           # R: contr.poly for ordered factors
+        C = _contr_poly(length(lv))
+        idx = [ismissing(x) ? 0 : something(findfirst(==(keyf(x)), lv)) for x in col]
+        sfx = [j == 1 ? ".L" : j == 2 ? ".Q" : j == 3 ? ".C" : "^$j" for j in 1:length(lv)-1]
+        return [Float64[i == 0 ? NaN : C[i, j] for i in idx] for j in 1:length(lv)-1], [label * s for s in sfx], true
+    end
     use = full ? lv : lv[2:end]
     return [Float64[ismissing(x) ? NaN : (keyf(x) == l ? 1.0 : 0.0) for x in col] for l in use], [label * l for l in use], true
 end
@@ -454,8 +500,8 @@ _rnum_lv(x) = isinteger(x) ? string(Int(x)) : string(x)
     _formula_matrix(f, data) -> (M, names, has_intercept)
 
 model.matrix() of a one-sided formula: `+`, `-`, `*`, `:`, `(`, `0`/`1`/`-1` for the intercept, `I()`, `log()`, `exp()`,
-`sqrt()`, `abs()`, `poly(x, n[, raw = TRUE])`, `factor()`. Treatment-coded categoricals (levels sorted alphabetically,
-first = reference), `Bool` columns coded 0/1 (name `<var>TRUE`). `.` raises `NotImplementedInPort`.
+`sqrt()`, `abs()`, `poly(x, n[, raw = TRUE])`, `factor()`. Treatment-coded categoricals (declared factor levels, else
+sorted; first = reference; ordered factors get polynomial contrasts), `Bool` columns coded 0/1 (name `<var>TRUE`). `.` raises `NotImplementedInPort`.
 """
 function _formula_matrix(f::AbstractString, data)
     data === nothing && throw(ArgumentError("A formula was specified but no 'data' were supplied."))
@@ -723,6 +769,14 @@ function _fit_colattrs(data, name::AbstractString)
     return Dict{String,Any}(p.first => p.second for p in f.cols[i].attrs)
 end
 
+# attributes of the 'yi' column `name`; an escalc() column placed in a DataFrame keeps them
+function _fit_yattr(data, cols, name::AbstractString)
+    a = _fit_colattrs(data, name)
+    a === nothing && cols !== nothing && haskey(cols, Symbol(name)) || return a
+    c = cols[Symbol(name)]
+    return c isa EscalcMethods.ECol ? EscalcMethods.attributes(c) : nothing
+end
+
 # R .getx(): a column name (Symbol, or a String naming a column of `data`) -> that column; any other value unchanged
 function _fit_getx(x, cols, argname::AbstractString)
     isname = x isa Symbol || (x isa AbstractString && cols !== nothing && haskey(cols, Symbol(x)))
@@ -774,8 +828,10 @@ function _fit_resolve(yi, vi, data, kw; colargs=(:sei, :weights, :slab, :subset,
     end
     yattr = nothing
     if yi isa Symbol || (yi isa AbstractString && cols !== nothing)
-        yattr = _fit_colattrs(data, String(yi))
+        yattr = _fit_yattr(data, cols, String(yi))
         yi = _fit_getx(yi, cols, "yi")
+    elseif yi isa EscalcMethods.ECol            # rma(x.yi, x.vi): R reads attr(yi, "measure") and attr(yi, "slab")
+        yattr = EscalcMethods.attributes(yi)
     end
     vi = _fit_getx(vi, cols, "vi")
     haskey(kw, :subset) && (kw[:subset] = _fit_chk_subset(kw[:subset]))
@@ -978,11 +1034,11 @@ optimx), the same error is raised. The other optimizers ("uobyqa", "newuoa", "bo
 "optimParallel", "SANN", "Brent") are replaced by BFGS with a warning; "nloptr", "constrOptim.nl" and "auglag" with
 `link="identity"` raise [`NotImplementedInPort`](@ref).
 """
-function rma_uni(yi=nothing, vi=nothing; method="REML", data=nothing, kwargs...)
-    res = _rma_uni_entry(yi, vi; method=method, data=data, kwargs...)
+function rma_uni(yi=nothing, vi=nothing; data=nothing, kwargs...)
+    res = _rma_uni_entry(yi, vi; data=data, kwargs...)
     _set_fit_digits!(res, get(kwargs, :digits, nothing))     # R: x$digits
     # R: x$call, for update() and formula()
-    _record_fit_call!(res, rma_uni, (yi, vi), (; method=method, (data === nothing ? () : (:data => data,))..., kwargs...))
+    _record_fit_call!(res, rma_uni, (yi, vi), (; (data === nothing ? () : (:data => data,))..., kwargs...))
     return res
 end
 

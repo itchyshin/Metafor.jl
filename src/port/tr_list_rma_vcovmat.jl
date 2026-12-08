@@ -148,7 +148,7 @@ function as_data_frame_list_rma(x)
     if _is_transf(nt) && "se" in names
         j = findfirst(==("se"), names); deleteat!(names, j); deleteat!(cols, j)
     end
-    return RFrame(names, cols, String.(nt.slab))
+    return RFrame(names, cols, string.(nt.slab))
 end
 
 """
@@ -175,7 +175,7 @@ function as_matrix_list_rma(x)
         keep = findall(!=("se"), names); names = names[keep]; cols = cols[keep]
     end
     m = isempty(cols) ? zeros(0, 0) : reduce(hcat, cols)
-    return RArray(m; dimnames=(String.(nt.slab), names))
+    return RArray(m; dimnames=(string.(nt.slab), names))
 end
 
 # ------------------------------------------------------------------------------------------------------------ vcovmat
@@ -195,7 +195,7 @@ function vcov_mat(x; type="fixed", na_action="na.omit")
     out = vcov(x; type=type, na_action=na_action)
     t = _matcharg(type, ("fixed", "beta", "alpha", "delta", "obs", "marginal", "fitted", "resid"))
     t in ("obs", "marginal", "fitted", "resid") || return out
-    slab = String.(x.slab)
+    slab = string.(x.slab)
     size(out, 1) == length(slab) || (slab = slab[x.not_na])
     return as_vcovmat(out, slab)
 end

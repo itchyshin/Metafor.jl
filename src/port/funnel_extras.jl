@@ -258,8 +258,10 @@ function fit_ni(x)
         yattr = _fit_colattrs(yi, String(first(yn)))
         yi = _fit_getx(Symbol(first(yn)), _fit_data(yi), "yi")
     elseif yi isa Symbol || (yi isa AbstractString && cols !== nothing && haskey(cols, Symbol(yi)))
-        yattr = _fit_colattrs(data, String(yi))
+        yattr = _fit_yattr(data, cols, String(yi))
         yi = _fit_getx(yi, cols, "yi")
+    elseif yi isa EscalcMethods.ECol
+        yattr = EscalcMethods.attributes(yi)
     end
     if yi === nothing && c[:measure] !== nothing
         # R: rma.uni(measure=, ai=, bi=, ...) calls escalc() and keeps attr(yi, "ni") (the unadjusted total sample sizes);

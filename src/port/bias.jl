@@ -1871,7 +1871,7 @@ function _diag_vifsim!(res, x::Union{RmaUni,RmaMv,RmaLs}, bl, names, intercept, 
         Xperm = if use_data
             pd = Dict{Symbol,Any}()
             for v in vars
-                col = collect(cols[Symbol(v)])[rows]
+                col = _fcollect(cols[Symbol(v)])[rows]
                 pd[Symbol(v)] = col[RRngCore.sample_perm(length(col)) .+ 1]
             end
             _formula_matrix(fm, NamedTuple{Tuple(keys(pd))}(Tuple(values(pd))))[1]

@@ -118,7 +118,7 @@ function _emm_fit_data(x)
     d = c === nothing ? nothing : c[:data]
     d === nothing && throw(ErrorException("Cannot use function when the model object does not contain the original data."))
     cols = _fit_data(d)
-    out = Dict{Symbol,Any}(k => collect(v) for (k, v) in pairs(cols))
+    out = Dict{Symbol,Any}(k => _fcollect(v) for (k, v) in pairs(cols))
     kall = isempty(out) ? 0 : length(first(values(out)))
     sub = c[:subset]
     if sub !== nothing
@@ -140,7 +140,7 @@ function _emm_fit_data(x)
     return out
 end
 
-_emm_user_data(d) = Dict{Symbol,Any}(k => collect(v) for (k, v) in pairs(_fit_data(d)))
+_emm_user_data(d) = Dict{Symbol,Any}(k => _fcollect(v) for (k, v) in pairs(_fit_data(d)))
 
 _emm_at_get(at, nm) = at === nothing ? nothing :
     at isa NamedTuple ? (haskey(at, Symbol(nm)) ? at[Symbol(nm)] : nothing) :
@@ -169,6 +169,7 @@ function _emm_refgrid(formula::String, cols, coefnames; at=nothing, cov_reduce=t
         dat = Pair{String,Vector{Any}}[p.first => p.second[keep] for p in dat]
     end
     coerced = Set(String(m.captures[1]) for m in eachmatch(r"(?:as\.)?factor\(\s*([A-Za-z.][A-Za-z0-9._]*)\s*\)", formula))
+    decl = Dict(v => _f_levels(cols[Symbol(v)]) for v in vars)    # declared factor levels
     levels = Pair{String,Vector{Any}}[]
     for (nm, v) in dat
         a = _emm_at_get(at, nm)
@@ -187,6 +188,8 @@ function _emm_refgrid(formula::String, cols, coefnames; at=nothing, cov_reduce=t
             else
                 push!(levels, nm => _emm_reduce(cov_reduce, nm, Float64.(v)))
             end
+        elseif decl[nm] !== nothing
+            push!(levels, nm => Any[z for z in decl[nm][1] if z in v])
         else
             push!(levels, nm => Any[z for z in sort(unique(String.(v)); lt=_rcoll_lt)])
         end
@@ -208,7 +211,7 @@ function _emm_refgrid(formula::String, cols, coefnames; at=nothing, cov_reduce=t
         aug = Dict{Symbol,Any}()
         for (j, (nm, v)) in enumerate(dat)
             g = grid[j].second
-            aug[Symbol(nm)] = v[1] isa Bool ? Bool[vcat(g, v)...] : v[1] isa Float64 ? Float64[vcat(g, v)...] : String[vcat(g, v)...]
+            aug[Symbol(nm)] = decl[nm] !== nothing ? _LevelCol(vcat(g, v), decl[nm]...) : v[1] isa Bool ? Bool[vcat(g, v)...] : v[1] isa Float64 ? Float64[vcat(g, v)...] : String[vcat(g, v)...]
         end
         M, nms, _ = _formula_matrix(formula, aug)
         X = M[1:n, :]
@@ -356,8 +359,12 @@ R ignores (such as `at`: the grid is fixed by `emmprep(x; at=...)`) are ignored 
 port does not implement (such as `weights` other than `"equal"`, `adjust`, `df`) raise `NotImplementedInPort`.
 """
 function emmeans(g::EmmGrid, specs="~1"; by=nothing, type::AbstractString="link", level::Real=0.95, kwargs...)
-    for (k, v) in kwargs
+    for (i, (k, v)) in enumerate(kwargs)
         full = _emm_name(k)
+        nm = String(k)
+        # R: o= abbreviates both 'options' and 'offset'
+        full === nothing && count(startswith(nm), _EMM_FORMALS[3:end]) > 1 &&
+            throw(ErrorException("argument $(i + 2) matches multiple formal arguments"))
         if full in ("by", "type", "level")          # abbreviations (b=, typ=, lev=), as R accepts them
             v === nothing && continue
             full == "by" ? (by = v) : full == "type" ? (type = v) : (level = v)

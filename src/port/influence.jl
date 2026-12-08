@@ -66,7 +66,7 @@ function Base.show(io::IO, m::MIME"text/plain", p::PropDict)
         obj = Metafor.Leave1outRma(est, Float64.(p["se"]), Float64.(t ? p["tval"] : p["zval"]), Float64.(p["pval"]),
                                        Float64.(p["ci.lb"]), Float64.(p["ci.ub"]), Float64.(p["Q"]), Float64.(p["Qp"]),
                                        haskey(p, "tau2") ? Float64.(p["tau2"]) : nothing, Float64.(p["I2"]), Float64.(p["H2"]),
-                                       String.(p["slab"]), "", t ? "t" : "z")
+                                       string.(p["slab"]), "", t ? "t" : "z")
         Metafor._L1O_EXTRA[est] = (transf = get(p, "transf", false) === true, digits = get(p, "digits", nothing))
         return show(io, m, obj)
     end
@@ -81,7 +81,7 @@ function Base.show(io::IO, m::MIME"text/plain", p::PropDict)
         dg = get(p, "digits", nothing)
         dnt = dg isa AbstractVector && length(dg) == 9 ?
               NamedTuple{(:est, :se, :test, :pval, :ci, :var, :sevar, :fit, :het)}(Tuple(Int(round(z)) for z in dg)) : nothing
-        nt = (resid=Float64.(p["resid"]), se=Float64.(p["se"]), z=Float64.(p["z"]), slab=String.(p["slab"]), digits=dnt)
+        nt = (resid=Float64.(p["resid"]), se=Float64.(p["se"]), z=Float64.(p["z"]), slab=string.(p["slab"]), digits=dnt)
         return show(io, m, Metafor.RmaList(nt, "list.rma"))
     end
     if findfirst(==("slab"), getfield(p, :ord)) !== nothing && first(getfield(p, :ord)) != "slab"
@@ -97,6 +97,9 @@ function _na(a)
     s in ("na.omit", "na.exclude", "na.fail", "na.pass") || throw(ArgumentError("Unknown 'na.action' specified under options()."))
     return s
 end
+
+# named digits (R: c(est = 2)) are laid over the digits stored with the fit
+_named_digits(d, x) = d isa Union{NamedTuple,AbstractDict,AbstractVector{<:Pair}} ? Metafor._digits9(d, x) : d
 
 function _digits(d)      # R: .get.digits(): nine values (est, se, test, pval, ci, var, sevar, fit, het); pval at least 2
     v = d === nothing ? fill(4.0, 9) : (d isa Number ? fill(float(d), 9) : float.(collect(d)))
@@ -555,6 +558,7 @@ end
 rstandard(x::RmaUni; kw...) = _pd(_rstandard_uni(x; kw...))
 function _rstandard_uni(x::RmaUni; type="marginal", digits=nothing, na_action="na.omit")
     na = _na(na_action)
+    digits = _named_digits(digits, x)
     type = string(type)
     type in ("marginal", "conditional") || throw(ArgumentError("'arg' should be one of “marginal”, “conditional”"))
     (type == "conditional" && (x.weights !== nothing || !x.weighted)) &&
@@ -574,7 +578,7 @@ function _rstandard_uni(x::RmaUni; type="marginal", digits=nothing, na_action="n
     nn = x.not_na
     r = fill(NaN, x.k_f); s = fill(NaN, x.k_f); z = fill(NaN, x.k_f)
     r[nn] = ei; s[nn] = sei; z[nn] = ei ./ sei
-    return _out3(r, s, z, x.slab, nn, na, digits)
+    return _out3(r, s, z, Metafor._rslab(_cumul_slab_null(x), x.slab), nn, na, digits)
 end
 
 function rstandard(x::MhPetoRefit; digits=nothing, na_action="na.omit")
@@ -582,7 +586,7 @@ function rstandard(x::MhPetoRefit; digits=nothing, na_action="na.omit")
     resid = x.yi_f .- x.fit.beta
     resid = [abs(e) < 100 * EPS ? 0.0 : e for e in resid]
     se = sqrt.(x.vi_f)
-    return _pd(_out3(resid, se, resid ./ se, x.slab, x.not_na_yivi, na, digits))
+    return _pd(_out3(resid, se, resid ./ se, Metafor._rslab(_cumul_slab_null(x), x.slab), x.not_na_yivi, na, digits))
 end
 
 # ---------------------------------------------------------------- influence (rma.uni)
@@ -597,6 +601,7 @@ influence(x::RmaUni; kw...) = (r = _influence_uni(x; kw...); r isa Metafor.RResu
 function _influence_uni(x::RmaUni; btt=nothing, digits=nothing, measure="all", na_action="na.omit", progbar=false,
                         parallel=_NOARG, ncpus=_NOARG, cl=_NOARG)
     _chk_par_dots(parallel, ncpus, cl)
+    digits = _named_digits(digits, x)
     na = _na(na_action)
     x.k == 1 && throw(ArgumentError("Stopped because k = 1."))
     k, p = x.k, x.p
@@ -683,7 +688,7 @@ function _influence_uni(x::RmaUni; btt=nothing, digits=nothing, measure="all", n
     if measure == "rstudent"
         rf, sf, zf = (fill(NaN, kf) for _ in 1:3)
         rf[nn] = resid; sf[nn] = seresid; zf[nn] = stresid
-        return _pd(Dict{String,Any}("resid" => rf[sel], "se" => sf[sel], "z" => zf[sel], "slab" => x.slab[sel],
+        return _pd(Dict{String,Any}("resid" => rf[sel], "se" => sf[sel], "z" => zf[sel], "slab" => islab,
                                     "digits" => _digits(digits)), ["resid", "se", "z", "slab", "digits"])
     end
     return Metafor.InflRma(out)        # R class "infl.rma.uni": prints as R does (show_r.jl)
@@ -721,7 +726,7 @@ function rstudent(x::MhPetoRefit; digits=nothing, na_action="na.omit", progbar=f
     resid = x.yi_f .- delpred
     resid = [abs(e) < 100 * EPS ? 0.0 : e for e in resid]
     se = sqrt.(x.vi_f .+ vdelpred)
-    return _pd(_out3(resid, se, resid ./ se, x.slab, x.not_na_yivi, na, digits))
+    return _pd(_out3(resid, se, resid ./ se, Metafor._rslab(_cumul_slab_null(x), x.slab), x.not_na_yivi, na, digits))
 end
 
 # ---------------------------------------------------------------- rma.mv
@@ -770,7 +775,7 @@ function _mvfinish(f::RmaMv, ei, sei, miss, clf, ids, X2, kid, na, digits)
     sel = na == "na.omit" ? nn : trues(f.k_f)
     out = Dict{String,Any}("resid" => r[sel], "se" => s[sel], "z" => z[sel])
     miss || (out["cluster"] = _str.(clf[sel]))
-    out["slab"] = f.slab[sel]; out["digits"] = _digits(digits)
+    out["slab"] = Metafor._rslab(_cumul_slab_null(f), f.slab[sel]); out["digits"] = _digits(digits)
     out = _pd(out, ["resid", "se", "z", "cluster", "slab", "digits"])      # R's element order
     miss && return out
     if na == "na.omit"

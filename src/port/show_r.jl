@@ -18,6 +18,7 @@ const _DIG_NAMES = (:est, :se, :test, :pval, :ci, :var, :sevar, :fit, :het)
 # R's digits value (one number, nine numbers, or a named set) as a NamedTuple of the names that are given
 function _dig_nt(d)
     d === nothing && return nothing
+    d isa AbstractVector{<:Pair} && (d = Dict(string(p.first) => p.second for p in d))
     if d isa Real
         return NamedTuple{_DIG_NAMES}(ntuple(_ -> Int(round(d)), 9))
     elseif d isa AbstractVector

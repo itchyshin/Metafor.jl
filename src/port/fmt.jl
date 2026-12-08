@@ -564,7 +564,7 @@ end
 # functions that append columns return a HelperFrame
 function _to_frame(data)
     nt = _fit_data(data)
-    HelperFrame(String[String(k) for k in keys(nt)], Any[collect(v) for v in values(nt)])
+    HelperFrame(String[String(k) for k in keys(nt)], Any[v isa HFactor ? copy(v) : collect(v) for v in values(nt)])
 end
 
 """

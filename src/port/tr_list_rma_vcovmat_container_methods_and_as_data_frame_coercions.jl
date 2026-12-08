@@ -218,7 +218,7 @@ function vcov_mat(x; type="fixed", na_action="na.omit")
     t in ("obs", "marginal", "fitted", "resid") || return out
     # R: with one study, types other than "resid" give a number of class "vcovmat", without dimensions
     (t != "resid" && size(out) == (1, 1)) && return RArray(Float64[out[1, 1]]; vcovmat=true)
-    slab = String.(x.slab)
+    slab = string.(x.slab)
     size(out, 1) == length(slab) || (slab = slab[x.not_na])
     return as_vcovmat(out, slab)
 end

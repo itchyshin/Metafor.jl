@@ -355,7 +355,7 @@ function _reporter_rmd(x::RmaUni, objpath::String, format::String, digits, fores
     results *= "\n\n"
     wts = weights(x)
     largeweight = wts ./ 100 .>= 3 / x.k
-    slabs = String.(x.slab)
+    slabs = string.(x.slab)
     if any(largeweight)
         nl = sum(largeweight)
         nl == 1 && (results *= "One study ($(slabs[largeweight][1])) had a relatively large weight ")

@@ -49,6 +49,7 @@ struct MatrixColumn{T} <: AbstractVector{T}
 end
 Base.size(m::MatrixColumn) = size(m.v)
 Base.getindex(m::MatrixColumn, i::Int) = m.v[i]
+Base.copy(m::MatrixColumn) = MatrixColumn(copy(m.v))
 
 """
     RFrame(names, columns[, rownames])

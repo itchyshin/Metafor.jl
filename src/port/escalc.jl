@@ -21,7 +21,9 @@ An R factor: a vector of labels (`missing` = NA) together with its `levels`.
 struct EsFactor <: AbstractVector{Union{Missing,String}}
     levels::Vector{String}
     vals::Vector{Union{Missing,String}}
+    ordered::Bool
 end
+EsFactor(levels, vals) = EsFactor(levels, vals, false)
 # R's sort() of character values in a UTF-8 locale (Reshape._collate_cmp): the order of factor levels
 _rcoll_lt(a, b) = Reshape._collate_lt(a, b)
 EsFactor(x::AbstractVector) =
@@ -29,10 +31,10 @@ EsFactor(x::AbstractVector) =
             Union{Missing,String}[ismissing(v) ? missing : String(v) for v in x])
 Base.size(f::EsFactor) = size(f.vals)
 Base.getindex(f::EsFactor, i::Integer) = f.vals[i]
-Base.getindex(f::EsFactor, I::AbstractVector) = EsFactor(f.levels, f.vals[_factor_pos(I, length(f.vals))])
+Base.getindex(f::EsFactor, I::AbstractVector) = EsFactor(f.levels, f.vals[_factor_pos(I, length(f.vals))], f.ordered)
 Base.setindex!(f::EsFactor, v, i::Integer) = (f.vals[i] = v)
 # a copy keeps the levels (the default copy of an AbstractVector would give a plain vector of labels)
-Base.copy(f::EsFactor) = EsFactor(copy(f.levels), copy(f.vals))
+Base.copy(f::EsFactor) = EsFactor(copy(f.levels), copy(f.vals), f.ordered)
 
 """
     EsCol(name, v, attrs)
@@ -116,7 +118,11 @@ Escalc(measure, columns, yi, vi) = Escalc(measure, columns, yi, vi, nothing, not
 Escalc(measure, columns, yi, vi, data) = Escalc(measure, columns, yi, vi, data, nothing)
 
 Base.length(x::Escalc) = length(getfield(x, :yi))
-Base.getindex(x::Escalc, name::AbstractString) = x.frame === nothing ? throw(KeyError(name)) : x.frame[name]
+function Base.getindex(x::Escalc, name::AbstractString)
+    x.frame === nothing && throw(KeyError(name))
+    v = x.frame[name]
+    v isa Vector ? EscalcMethods.ECol(v, Dict{String,Any}()) : v     # a change of length does not reach `x`
+end
 Base.getindex(x::Escalc, name::Symbol) = x[String(name)]
 Base.names(x::Escalc) = x.frame === nothing ? String[] : names(x.frame)
 eattr(x::Escalc, name::AbstractString) = x.frame === nothing ? nothing : eattr(x.frame, name)
@@ -2161,14 +2167,23 @@ function escalc(measure=_NoMeasure(); yi=nothing, vi=nothing, sei=nothing, data=
         v === nothing || push!(fa, nm => v)
     end
     frame = EsFrame(dat.cols, dat.rownames, dat.rn_int, fa, dat.rn_explicit)
-    ycol = frame.cols[findfirst(c -> c.name == vn1, frame.cols)].v
-    vcol = frame.cols[findfirst(c -> c.name == vn2, frame.cols)].v
+    # the 'yi' / 'vi' fields and the columns of the frame are the same vectors, so that x.yi[i] = v changes both
+    function shared_col(nm)
+        j = findfirst(c -> c.name == nm, frame.cols)
+        c = frame.cols[j]
+        c.v isa Vector{Union{Missing,Float64}} && return c.v
+        v = Union{Missing,Float64}[z for z in c.v]
+        frame.cols[j] = EsCol(c.name, v, c.attrs)
+        v
+    end
+    ycol = shared_col(vn1)
+    vcol = shared_col(vn2)
     carried = nothing
     if has_data && append
         keep = [c for c in frame.cols if c.name != vn1 && c.name != vn2 && !(add_measure && c.name == vn[3])]
         carried = NamedTuple{Tuple(Symbol(c.name) for c in keep)}(Tuple(c.v for c in keep))
     end
-    return Escalc(measure, NamedTuple(), Union{Missing,Float64}[x for x in ycol], Union{Missing,Float64}[x for x in vcol], carried, frame)
+    return Escalc(measure, NamedTuple(), ycol, vcol, carried, frame)
 end
 
 function _es_gx_named(name, x, data)

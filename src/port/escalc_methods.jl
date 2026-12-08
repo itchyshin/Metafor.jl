@@ -22,6 +22,7 @@
 module EscalcMethods
 
 import .._rcoll_lt, .._factor_pos
+import ..DataFrames, .._f_levels
 import ..Escalc, ..eattr, ..EsFrame, ..EsCol, ..EsFactor, ..es_rownames_auto, ..head, .._RWIDTH, .._rfmtx, .._rfmtp, .._rformat_num, .._rline, .._RDIGITS, .._rnum, .._make_unique
 using Distributions: Normal, quantile, ccdf
 using LinearAlgebra: Symmetric, cholesky, issuccess, eigvals, inv
@@ -44,32 +45,81 @@ Default levels are the sorted unique values (plain code-unit order, not R's loca
 struct EFactor <: AbstractVector{Union{Missing,String}}
     codes::Vector{Union{Missing,Int}}
     levels::Vector{String}
+    ordered::Bool
 end
-function EFactor(x::AbstractVector; levels=nothing)
+EFactor(codes::Vector{Union{Missing,Int}}, levels::Vector{String}) = EFactor(codes, levels, false)
+function EFactor(x::AbstractVector; levels=nothing, ordered::Bool=false)
     vals = Union{Missing,String}[ismissing(v) ? missing : String(v) for v in x]
     lv = levels === nothing ? sort(unique(String[v for v in vals if !ismissing(v)]); lt=_rcoll_lt) : String.(levels)
     codes = Union{Missing,Int}[ismissing(v) ? missing : something(findfirst(==(v), lv), missing) for v in vals]
-    EFactor(codes, lv)
+    EFactor(codes, lv, ordered)
 end
 Base.size(f::EFactor) = size(f.codes)
 Base.getindex(f::EFactor, i::Int) = ismissing(f.codes[i]) ? missing : f.levels[f.codes[i]]
+# a copy keeps the levels, as in escalc.jl for EsFactor
+Base.copy(f::EFactor) = EFactor(copy(f.codes), copy(f.levels), f.ordered)
 # a vector subscript keeps the levels, as `[.factor` does
-Base.getindex(f::EFactor, I::AbstractVector) = EFactor(f.codes[_factor_pos(I, length(f.codes))], f.levels)
+Base.getindex(f::EFactor, I::AbstractVector) = EFactor(f.codes[_factor_pos(I, length(f.codes))], f.levels, f.ordered)
 
 """
     ECol(data, attrs)
 
 A column returned by `x.name` / `x[:, name]` with its R attributes (`ni`, `slab`, `measure` of a `yi`
-variable). Behaves as the plain vector `data`; `attributes(col)` gives the attribute dictionary.
+variable). Behaves as the plain vector `data`; `attributes(col)` gives the attribute dictionary. Assigning an
+element (`x.yi[1] = 5.0`) changes `x`. A change of length (`push!`, `deleteat!`, `filter!`, ..., also through a
+`DataFrame` that holds the column) first gives the column its own copy of the values, so `x` is not changed.
+Assigning the column to a `DataFrame` (`df.yi = x.yi`, `df[!, :yi] = x.yi`) stores a copy. `ni` and `slab` are
+reported only while the values are those the column was created with (they no longer line up after a reorder).
 """
-struct ECol{T,V<:AbstractVector{T}} <: AbstractVector{T}
+mutable struct ECol{T,V<:AbstractVector{T}} <: AbstractVector{T}
     data::V
     attrs::Dict{String,Any}
+    shared::Bool          # `data` is the escalc object's own vector
+    orig::Union{Nothing,AbstractVector}   # the values 'ni' and 'slab' belong to
 end
+ECol(data::AbstractVector, attrs::Dict{String,Any}, shared::Bool=true) =
+    ECol(data, attrs, shared, haskey(attrs, "ni") || haskey(attrs, "slab") ? copy(data) : nothing)
+
+# R copies on assignment: sort!(df) must not reorder the vector of the escalc object
+_detach(c::ECol) = ECol(copy(c.data), copy(c.attrs), false, c.orig)
+_detach(c::EsFactor) = copy(c)
+Base.setindex!(df::DataFrames.DataFrame, v::Union{ECol,EsFactor}, ::typeof(!), col::DataFrames.ColumnIndex) =
+    invoke(setindex!, Tuple{DataFrames.DataFrame,AbstractVector,typeof(!),DataFrames.ColumnIndex}, df, _detach(v), !, col)
+
+# before a change of length: take a copy; 'ni' and 'slab' no longer line up with the rows, so they are dropped
+function _own!(c::ECol)
+    if c.shared
+        c.data = copy(c.data); c.shared = false
+    end
+    delete!(c.attrs, "ni"); delete!(c.attrs, "slab")
+    c.data
+end
+Base.push!(c::ECol, x) = (push!(_own!(c), x); c)
+Base.pushfirst!(c::ECol, x) = (pushfirst!(_own!(c), x); c)
+Base.append!(c::ECol, x::AbstractVector) = (append!(_own!(c), x); c)
+Base.prepend!(c::ECol, x::AbstractVector) = (prepend!(_own!(c), x); c)
+Base.insert!(c::ECol, i::Integer, x) = (insert!(_own!(c), i, x); c)
+Base.deleteat!(c::ECol, i::Integer) = (deleteat!(_own!(c), i); c)
+Base.deleteat!(c::ECol, inds) = (deleteat!(_own!(c), inds); c)
+Base.keepat!(c::ECol, inds) = (keepat!(_own!(c), inds); c)
+Base.keepat!(c::ECol, m::AbstractVector{Bool}) = (keepat!(_own!(c), m); c)
+Base.resize!(c::ECol, n::Integer) = (resize!(_own!(c), n); c)
+Base.empty!(c::ECol) = (empty!(_own!(c)); c)
+Base.sizehint!(c::ECol, n::Integer) = (sizehint!(_own!(c), n); c)
+Base.pop!(c::ECol) = pop!(_own!(c))
+Base.popfirst!(c::ECol) = popfirst!(_own!(c))
+Base.popat!(c::ECol, i::Integer) = popat!(_own!(c), i)
+Base.splice!(c::ECol, i::Integer, args...) = splice!(_own!(c), i, args...)
+Base.splice!(c::ECol, i::AbstractUnitRange{<:Integer}, args...) = splice!(_own!(c), i, args...)
+# Base's methods move elements before they shorten the vector, so the copy has to come first
+Base.filter!(f, c::ECol) = (filter!(f, _own!(c)); c)
+Base.unique!(c::ECol) = (unique!(_own!(c)); c)
 Base.size(c::ECol) = size(c.data)
 Base.getindex(c::ECol, i::Int) = c.data[i]
 Base.setindex!(c::ECol, v, i::Int) = (c.data[i] = v)
-attributes(c::ECol) = c.attrs
+# R drops 'ni' and 'slab' when rows are reordered or subsetted
+attributes(c::ECol) = c.orig === nothing || isequal(c.data, c.orig) ? c.attrs :
+    filter(p -> p.first != "ni" && p.first != "slab", c.attrs)
 
 # ---- column normalisation: every column is Union{Missing,Int|Float64|Bool|String} or an EFactor
 
@@ -94,6 +144,9 @@ _norm(v::ECol) = _norm(v.data)
 # a single value is a length-one column (R recycles it to the number of rows when it is added to a data frame)
 _norm(v::Union{Real,AbstractString}) = _norm([v])
 function _norm(v::AbstractVector)
+    d = _f_levels(v)        # a CategoricalArray (or another factor) becomes a factor with the same levels
+    d === nothing || return EFactor(Union{Missing,String}[ismissing(a) ? missing : string(a) for a in v];
+                                    levels=d[1], ordered=d[2])
     T = _coltype(v)
     if T === Float64
         Union{Missing,Float64}[(ismissing(a) || (a isa AbstractFloat && isnan(a))) ? missing : Float64(a) for a in v]
@@ -108,7 +161,7 @@ function _rtype(v)
     T === Int ? "integer" : T === Float64 ? "double" : T === Bool ? "logical" : "character"
 end
 
-_take(v::EFactor, pos) = EFactor(Union{Missing,Int}[ismissing(p) ? missing : v.codes[p] for p in pos], v.levels)
+_take(v::EFactor, pos) = EFactor(Union{Missing,Int}[ismissing(p) ? missing : v.codes[p] for p in pos], v.levels, v.ordered)
 function _take(v::AbstractVector{T}, pos) where {T}
     out = Vector{Union{Missing,nonmissingtype(T)}}(undef, length(pos))
     for (k, p) in enumerate(pos)
@@ -334,7 +387,8 @@ end
 Base.propertynames(x::EscalcFrame, private::Bool=false) = Tuple(Symbol.(getfield(x, :_names)))
 function Base.getproperty(x::EscalcFrame, s::Symbol)
     s in _FIELDS && return getfield(x, s)
-    _getcol(x, String(s))
+    c = _getcol(x, String(s))
+    c isa Vector ? ECol(c, Dict{String,Any}()) : c
 end
 
 # ---- `$<-.escalc`
@@ -362,7 +416,7 @@ function Base.setproperty!(x::EscalcFrame, s::Symbol, value)
         end
     else
         n = nrow(x)
-        attrs = value isa ECol ? copy(value.attrs) : Dict{String,Any}()
+        attrs = value isa ECol ? copy(attributes(value)) : Dict{String,Any}()
         v = _norm(value)
         if n == 0 && isempty(nm)
             setfield!(x, :_rn, string.(1:_len(v)))
@@ -574,7 +628,7 @@ function rsubset(x0, i=:, j=:; drop=nothing)
     newattrs = [rowsel ? Dict{String,Any}() : copy(cattrs[c]) for c in jj]
     dodrop = drop === nothing ? length(jj) == 1 : drop
     if dodrop && length(jj) == 1
-        return _wrap(newcols[1], newattrs[1])
+        return _wrap(rowsel ? newcols[1] : copy(newcols[1]), newattrs[1])
     end
     if rowsel
         rn, kind = _newrn(x, pos)
@@ -677,7 +731,7 @@ function cbind(args...; deparse_level=1, kwargs...)   # R: deparse.level is not 
             (n != nr && (n == 0 || nr % n != 0)) && _fail("arguments imply differing number of rows")
             v = _norm(a)
             push!(names, nm); push!(cols, n == nr ? v : _take(v, [mod1(r, n) for r in 1:nr]))
-            push!(cattrs, a isa ECol ? copy(a.attrs) : Dict{String,Any}())
+            push!(cattrs, a isa ECol ? copy(attributes(a)) : Dict{String,Any}())
         end
     end
     first_is_escalc = frames[1][2] isa EscalcFrame && _iscls(frames[1][2])
@@ -1396,7 +1450,7 @@ function _ef(x::Escalc)
     f = x.frame
     f === nothing && return EscalcFrame(x)
     names = String[c.name for c in f.cols]
-    cols = Any[c.v isa EsFactor ? EFactor(c.v.vals; levels=c.v.levels) : c.v for c in f.cols]
+    cols = Any[c.v isa EsFactor ? EFactor(c.v.vals; levels=c.v.levels, ordered=c.v.ordered) : c.v for c in f.cols]
     cattrs = Dict{String,Any}[]
     for c in f.cols
         d = Dict{String,Any}()
@@ -1418,7 +1472,7 @@ function _esframe(x::EscalcFrame)
     nm = getfield(x, :_names); cs = getfield(x, :_cols); ca = getfield(x, :_colattrs)
     cols = EsCol[]
     for j in eachindex(nm)
-        v = cs[j] isa EFactor ? EsFactor(cs[j].levels, Union{Missing,String}[cs[j][i] for i in 1:length(cs[j])]) : cs[j]
+        v = cs[j] isa EFactor ? EsFactor(cs[j].levels, Union{Missing,String}[cs[j][i] for i in 1:length(cs[j])], cs[j].ordered) : cs[j]
         at = Pair{String,Any}[k => (k == "measure" && v isa AbstractVector && !(ca[j][k] isa AbstractVector) ? [ca[j][k]] : ca[j][k])
                               for k in keys(ca[j])]
         # keep R's attribute order for the ones escalc() creates
@@ -1449,12 +1503,16 @@ function _wrap(ef::EscalcFrame, measure="GEN")
     (jy === nothing || jv === nothing) && return ef
     cs = getfield(ef, :_cols)
     all(c -> !(c isa EFactor) && eltype(c) <: Union{Missing,Real}, (cs[jy], cs[jv])) || return ef
+    # the 'yi' / 'vi' fields and the columns of the frame are the same vectors, so that x.yi[i] = v changes both
+    for j in (jy, jv)
+        cs[j] isa Vector{Union{Missing,Float64}} || (cs[j] = _fvec(cs[j]))
+    end
     m = get(getfield(ef, :_colattrs)[jy], "measure", measure)
     m isa AbstractVector && (m = m[1])
     keep = [j for j in eachindex(nm) if j != jy && j != jv]
     data = isempty(keep) ? nothing :
         NamedTuple{Tuple(Symbol(nm[j]) for j in keep)}(Tuple(cs[j] isa EFactor ? cs[j] : cs[j] for j in keep))
-    Escalc(String(m), NamedTuple(), _fvec(cs[jy]), _fvec(cs[jv]), data, _esframe(ef))
+    Escalc(String(m), NamedTuple(), cs[jy], cs[jv], data, _esframe(ef))
 end
 
 function _resync!(x::Escalc, ef::EscalcFrame)
@@ -1466,7 +1524,8 @@ function _resync!(x::Escalc, ef::EscalcFrame)
             a = attr(ef, "$s.names")
             j = findfirst(==(a === nothing || isempty(a) ? String(s) : a[1]), nm)
             num = j !== nothing && !(cs[j] isa EFactor) && eltype(cs[j]) <: Union{Missing,Real}
-            setfield!(x, s, num ? _fvec(cs[j]) : Vector{Union{Missing,Float64}}(missing, nrow(ef)))
+            num && !(cs[j] isa Vector{Union{Missing,Float64}}) && (cs[j] = _fvec(cs[j]))
+            setfield!(x, s, num ? cs[j] : Vector{Union{Missing,Float64}}(missing, nrow(ef)))
         end
         setfield!(x, :data, nothing)
         setfield!(x, :frame, _esframe(ef))
@@ -1499,15 +1558,15 @@ function Base.getproperty(x::Escalc, s::Symbol)
     name = String(s)
     i = f === nothing ? nothing : findfirst(c -> c.name == name, f.cols)
     if s === :yi || s === :vi
-        f === nothing && return getfield(x, s)
-        i === nothing && return eattr(f, name * ".names") === nothing ? nothing : getfield(x, s)
+        f === nothing && return ECol(getfield(x, s), Dict{String,Any}())
+        i === nothing && return eattr(f, name * ".names") === nothing ? nothing : ECol(getfield(x, s), Dict{String,Any}())
     end
     i === nothing && return nothing                            # R: x$name of a column that is not there is NULL
     c = f.cols[i]
     # the 'yi'/'vi' field only when this column is listed in the 'yi.names'/'vi.names' attribute
     a = s === :yi || s === :vi ? eattr(f, name * ".names") : nothing
     v = a !== nothing && name in (a isa AbstractString ? [a] : a) ? getfield(x, s) : c.v
-    isempty(c.attrs) && return v
+    isempty(c.attrs) && !(v isa Vector) && return v
     ECol(v, Dict{String,Any}(k => (k == "measure" && a isa AbstractVector && length(a) == 1 ? a[1] : a) for (k, a) in c.attrs))
 end
 # `x.name = value` for an `Escalc` is R's `$<-.escalc` (`nothing` removes the column)
