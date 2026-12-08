@@ -106,5 +106,8 @@
   "file": "examples/rd/methods.escalc.jl",
   "note": "The examples of the R help page, translated line by line."
  },
- "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "julia_only": {
+  "deparse_level": "Accepted so that a call written as in R does not turn R's deparse.level into a column. It has no effect on the result."
+ }
 }
