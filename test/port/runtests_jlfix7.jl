@@ -349,7 +349,7 @@ end
                 @test same(Float64.(r[c]), fl(o[c]); rtol=1e-6)
             end
             haskey(r, "tau2") && @test isapprox(Float64.(r["tau2"]), fl(o["tau2"]); rtol=1e-5, atol=1e-8)
-            @test String.(r["slab"]) == String.(o["slab"])
+            @test r["slab"] == parse.(Int, String.(o["slab"]))     # R: default labels are integers
             @test sametext(r, o["text"])
         end
     end

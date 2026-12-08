@@ -27,7 +27,7 @@ sets the width and returns the previous one.
 """
 rwidth() = _RWIDTH[]
 function rwidth(w::Integer)
-    w >= 10 || throw(ArgumentError("invalid 'width' parameter, allowed 10...10000"))
+    10 <= w <= 10000 || throw(ArgumentError("invalid 'width' parameter, allowed 10...10000"))
     old = _RWIDTH[]; _RWIDTH[] = Int(w); old
 end
 
@@ -427,7 +427,7 @@ function Base.show(io::IO, ::MIME"text/plain", x::ListRma; digits=nothing)
     end
     nr = length(getproperty(nt, names[1]))
     slab = nt.slab
-    rn = isempty(slab) ? (nr == 1 ? [""] : string.(1:nr)) : String.(slab)
+    rn = isempty(slab) ? (nr == 1 ? [""] : string.(1:nr)) : string.(slab)
     cn = String[]; cols = Vector{String}[]
     for s in names
         v = getproperty(nt, s)

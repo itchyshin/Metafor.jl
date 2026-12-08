@@ -32,7 +32,7 @@ function head(x::NamedVec, n::Integer=6)
     m = n >= 0 ? min(n, k) : max(k + n, 0)
     NamedVec(x.names[1:m], x.values[1:m])
 end
-EscalcMethods.rownames(x::NamedVec) = copy(x.names)
+EscalcMethods.rownames(x::NamedVec) = nothing     # R: rownames() of a vector is NULL (its labels are names())
 # nrow/ncol/rownames of a data frame (Reshape keeps its own nrow/ncol for internal use; these are the package functions)
 EscalcMethods.nrow(x::Reshape.RFrame) = Reshape.nrow(x)
 EscalcMethods.ncol(x::Reshape.RFrame) = Reshape.ncol(x)

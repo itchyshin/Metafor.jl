@@ -309,7 +309,7 @@ function _list_columns(x, d)
             push!(names, k); push!(cols, nt[k])
         end
         slab = nt.slab; tf = get(nt, :transf, false) === true
-        return names, cols, String.(slab), tf, 0
+        return names, cols, string.(slab), tf, 0
     elseif x isa PredictRma
         ex = get(_PRED_EXTRA, getfield(x, :pred), (;))
         names = Symbol[:pred, :se, :ci_lb, :ci_ub]; cols = Any[x.pred, x.se, x.ci_lb, x.ci_ub]

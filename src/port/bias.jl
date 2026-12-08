@@ -473,9 +473,15 @@ end
 # .get.digits(digits, xdigits=x$digits) for a model (a named set is applied on top of the digits of the fit) and
 # .set.digits(digits) for vectors.
 function _diag_resdigits(x, digits)
-    isrma = _diag_isrma(x)
-    digits === nothing && return isrma ? _fit_digits(x) : nothing
-    return isrma ? _rdigits_arg(digits, x) : _rdigits(digits)
+    isobj = _diag_isrma(x) || x isa RmaGlmm || x isa RmaUniSelmodel
+    # R: .set.digits() for vector input does not look at setmfopt(digits = ...)
+    srcs = isobj ? (_dig_nt(_fit_digits(x)), _dig_nt(getmfopt("digits")), _dig_nt(digits)) : (_dig_nt(digits),)
+    d = _RDIGITS
+    for src in srcs     # later sources win, as in R
+        src === nothing || (d = merge(d, src))
+    end
+    d.pval <= 1 && (d = merge(d, (pval=2,)))
+    return Float64[v for v in values(d)]     # R: the named vector of nine values, in the order of _DIG_NAMES
 end
 
 function _diag_level(level)
@@ -571,7 +577,7 @@ res = ranktest(yi; vi = vi)
 """
 function ranktest(x; vi=nothing, sei=nothing, subset=nothing, data=nothing, exact=true, digits=nothing)
     x, vi, sei, subset = _diag_getx(data, (x, "x"), (vi, "vi"), (sei, "sei"), (subset, "subset"))
-    if _diag_isrma(x)
+    if _diag_isrma(x) || x isa RmaGlmm || x isa RmaUniSelmodel     # R: any "rma" object
         (vi !== nothing || sei !== nothing || subset !== nothing) && @warn "Arguments 'vi', 'sei', and 'subset' ignored when 'x' is a model object."
         x.int_only || error("Test only applicable to models without moderators.")
         yi = copy(x.yi); vi_ = copy(x.vi)

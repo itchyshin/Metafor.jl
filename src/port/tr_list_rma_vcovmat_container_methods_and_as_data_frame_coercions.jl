@@ -159,7 +159,7 @@ function as_data_frame_list_rma(x)
     if _is_transf(nt) && "se" in names
         j = findfirst(==("se"), names); deleteat!(names, j); deleteat!(cols, j)
     end
-    return RFrame(names, cols, String.(nt.slab))
+    return RFrame(names, cols, string.(nt.slab))
 end
 
 # R: head(x, 0) and x[0] of a list.rma object are NULL, and as.data.frame(NULL) is a data frame without rows and columns
@@ -194,9 +194,9 @@ function as_matrix_list_rma(x)
     if drop && size(m, 1) == 1
         return NamedVec(names, vec(m[1, :]))
     elseif drop && size(m, 2) == 1
-        return NamedVec(String.(nt.slab), m[:, 1])
+        return NamedVec(string.(nt.slab), m[:, 1])
     end
-    return RArray(m; dimnames=(String.(nt.slab), names))
+    return RArray(m; dimnames=(string.(nt.slab), names))
 end
 
 # ------------------------------------------------------------------------------------------------------------ vcovmat
@@ -216,6 +216,8 @@ function vcov_mat(x; type="fixed", na_action="na.omit")
     out = vcov(x; type=type, na_action=na_action)
     t = _matcharg(type, ("fixed", "beta", "alpha", "delta", "obs", "marginal", "fitted", "resid"))
     t in ("obs", "marginal", "fitted", "resid") || return out
+    # R: with one study, types other than "resid" give a number of class "vcovmat", without dimensions
+    (t != "resid" && size(out) == (1, 1)) && return RArray(Float64[out[1, 1]]; vcovmat=true)
     slab = String.(x.slab)
     size(out, 1) == length(slab) || (slab = slab[x.not_na])
     return as_vcovmat(out, slab)
@@ -247,6 +249,7 @@ end
 R: `[.vcovmat`: matrix subsetting that keeps the `vcovmat` class while the result is still a matrix. With
 `drop=true` a single row/column gives a `NamedVec` (a plain vector without names) and a single cell a number.
 """
+subset_vcovmat(x::AbstractVector, i=nothing, j=nothing; drop::Bool=true) = throw(ErrorException("incorrect number of dimensions"))
 function subset_vcovmat(x::AbstractMatrix, i=nothing, j=nothing; drop::Bool=true)
     m = x isa RArray ? parent(x) : x
     dn = x isa RArray ? x.dimnames : (nothing, nothing)

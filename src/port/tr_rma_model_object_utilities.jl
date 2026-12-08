@@ -134,8 +134,8 @@ function rcall(x)
     catch
         nothing
     end
-    key isa AbstractArray || return nothing
-    return get(_FIT_CALLS, key, nothing)
+    key isa AbstractArray && return get(_FIT_CALLS, key, nothing)
+    return x isa Union{RmaMh,RmaPeto} ? get(_MHPETO_CALLS, x.vb, nothing) : nothing
 end
 
 # ---------------------------------------------------------------- class vector and .chkclass()
@@ -177,7 +177,7 @@ function formula_rma(x; type="mods")
     length(m) == 1 || throw(ArgumentError("'arg' should be one of “mods”, “yi”, “scale”"))
     type = m[1]
     type == "scale" && !("rma.ls" in cls) && throw(ArgumentError("Can only use type='scale' for location-scale models."))
-    (("rma.mh" in cls) || ("rma.peto" in cls)) && return nothing          # R: always NULL
+    (("rma.mh" in cls) || ("rma.peto" in cls) || ("rma.uni.selmodel" in cls)) && return nothing          # R: always NULL
     if x isa RmaGlmm && type == "mods"
         return x.formula_mods
     end
@@ -552,7 +552,7 @@ end
 
 # ---------------------------------------------------------------- update.rma
 
-# calls of rma.mh / rma.peto fits (their beta is a number, so they are keyed by vb), read only by update() through _tr_getcall
+# calls of rma.mh / rma.peto fits (their beta is a number, so they are keyed by vb), read through rcall()
 const _MHPETO_CALLS = _IdWeakStore{RmaCall}()
 function _record_mhpeto_call!(res, fn, kw)
     _MHPETO_CALLS[res.vb] = _tr_order_args!(RmaCall(fn, 0, Pair{Symbol,Any}[k => v for (k, v) in pairs(kw) if v !== nothing]))
@@ -561,7 +561,6 @@ end
 
 function _tr_getcall(x)
     c = rcall(x)
-    c === nothing && x isa Union{RmaMh,RmaPeto} && (c = get(_MHPETO_CALLS, x.vb, nothing))
     c !== nothing && return _rcall_copy(c)
     return nothing
 end

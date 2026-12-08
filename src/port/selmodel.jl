@@ -823,7 +823,13 @@ refitted with ML (R refits from the studies used, as here) one value per study o
 error with R's message is thrown, as in R. `digits` (one number or a named set) sets the digits of the printed result;
 by default those of `x`. Returns an [`RmaUniSelmodel`](@ref) (with `ptable=true`, only the table of p-value counts).
 """
-function selmodel(x::RmaUni; type=nothing, alternative::AbstractString="greater", prec=nothing, subset=nothing,
+function selmodel(x::RmaUni; kwargs...)
+    res = _selmodel_fit(x; kwargs...)
+    _record_fit_call!(res, selmodel, (x,), (; (k => v for (k, v) in kwargs if v !== nothing)...))   # R: x$call
+    return res
+end
+
+function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="greater", prec=nothing, subset=nothing,
                   delta=nothing, steps=nothing, decreasing::Bool=false, control=nothing, tau2=nothing, beta=nothing,
                   skiphes::Bool=false, skiphet::Bool=false, skipintcheck::Bool=false, scaleprec=nothing,
                   defmap::Bool=false, ptable::Bool=false, retopt::Bool=false, pval=nothing, verbose::Bool=false,

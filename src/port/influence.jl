@@ -283,15 +283,15 @@ function _store!(cols, i, r, mhp)
 end
 _first_or_nan(v) = v === missing ? NaN : coalesce(first(v), NaN)     # a refit without I^2 / H^2 (a vi of 0) holds `missing`
 
-function _transf!(cols, transf, targs, n, mhp, measure)
+function _transf!(cols, transf, targs, n, mhp, measure, fit)
     tflag = false
     if mhp && transf === true && measure in ("OR", "RR", "IRR", "PETO")
         transf = exp
     end
     beta, se, lb, ub = cols["beta"], cols["se"], cols["ci.lb"], cols["ci.ub"]
     if transf isa Function
-        f = targs === nothing ? transf : (z -> transf(z, targs))
-        beta = f.(beta); lb = f.(lb); ub = f.(ub); se = fill(NaN, n); tflag = true
+        t(v) = targs === nothing && !Metafor._istargsfun(transf) ? transf.(v) : Metafor._applytransf(transf, v, targs, fit)
+        beta = t(beta); lb = t(lb); ub = t(ub); se = fill(NaN, n); tflag = true
     elseif transf === true
         tflag = true
     end
@@ -331,7 +331,7 @@ function _leave1out_u(x; cluster=nothing, digits=nothing, transf=nothing, targs=
         end
         _store!(cols, i, r, mhp)
     end
-    beta, se, lb, ub, tflag = _transf!(cols, transf, targs, n, mhp, mhp ? x.measure : "")
+    beta, se, lb, ub, tflag = _transf!(cols, transf, targs, n, mhp, mhp ? x.measure : "", x)
     out = Dict{String,Any}("estimate" => beta, "se" => se, "zval" => cols["zval"], "pval" => cols["pval"],
                            "ci.lb" => lb, "ci.ub" => ub, "Q" => cols["QE"], "Qp" => cols["QEp"], "I2" => cols["I2"],
                            "H2" => cols["H2"])
@@ -351,8 +351,7 @@ function _leave1out_u(x; cluster=nothing, digits=nothing, transf=nothing, targs=
     end
     (!mhp && _isFE(x.method)) && delete!(out, "tau2")
     # R: .get.digits(digits=digits, xdigits=x$digits): the digits of the fit unless 'digits' is given
-    fdig = digits === nothing ? Metafor._fit_digits(mhp ? x.fit : x) : nothing
-    out["digits"] = fdig === nothing ? _digits(digits) : fdig; out["transf"] = tflag
+    out["digits"] = Metafor._digits9(digits, mhp ? x.fit : x); out["transf"] = tflag
     return out
 end
 
@@ -442,7 +441,7 @@ function cumul(x::Union{RmaUni,MhPetoRefit}; order=nothing, digits=nothing, tran
         cols["k"][i] = r.k
         _store!(cols, i, r, mhp)
     end
-    beta, se, lb, ub, tflag = _transf!(cols, transf, targs, ko, mhp, mhp ? x.measure : "")
+    beta, se, lb, ub, tflag = _transf!(cols, transf, targs, ko, mhp, mhp ? x.measure : "", x)
     s = show
     out = Dict{String,Any}("k" => cols["k"][s], "estimate" => beta[s], "se" => se[s], "zval" => cols["zval"][s],
                            "pval" => cols["pval"][s], "ci.lb" => lb[s], "ci.ub" => ub[s], "Q" => cols["QE"][s],
@@ -451,7 +450,7 @@ function cumul(x::Union{RmaUni,MhPetoRefit}; order=nothing, digits=nothing, tran
     if collapse
         out["slab"] = _str.(uorvar[s]); out["slab.null"] = false
     else
-        out["slab"] = slab[s]; out["ids"] = ids[s]; out["slab.null"] = _cumul_slab_null(x)   # R: x$slab.null
+        out["slab"] = Metafor._rslab(_cumul_slab_null(x), slab[s]); out["ids"] = ids[s]; out["slab.null"] = _cumul_slab_null(x)   # R: x$slab.null
         # R: data <- x$data[order, , drop=FALSE]; out$data <- data[show, , drop=FALSE] (no element when the fit had
         # no 'data'). As in R, 'order' indexes the rows of the whole data set, also after 'subset'.
         d = _cumul_fit_data(mhp ? x.fit : x)
@@ -463,8 +462,7 @@ function cumul(x::Union{RmaUni,MhPetoRefit}; order=nothing, digits=nothing, tran
     end
     (!mhp && _isFE(x.method)) && delete!(out, "tau2")
     # R: .get.digits(digits=digits, xdigits=x$digits): the digits of the fit unless 'digits' is given
-    fdig = digits === nothing ? Metafor._fit_digits(mhp ? x.fit : x) : nothing
-    out["digits"] = fdig === nothing ? _digits(digits) : fdig; out["transf"] = tflag
+    out["digits"] = Metafor._digits9(digits, mhp ? x.fit : x); out["transf"] = tflag
     out["level"] = mhp ? x.fit.level : x.level
     out["test"] = mhp ? "z" : x.test
     tflag || (out["measure"] = mhp ? (x.peto ? "PETO" : x.measure) : x.measure)
@@ -672,9 +670,10 @@ function _influence_uni(x::RmaUni; btt=nothing, digits=nothing, measure="all", n
     sel = na == "na.omit" ? nn : trues(kf)
     infd = Dict{String,Any}(nm => inf[nm][sel] for nm in names)
     infd["inf"] = [z === true ? "*" : "" for z in isinfl[sel]]
-    infd["slab"] = x.slab[sel]; infd["digits"] = _digits(digits)
+    islab = Metafor._rslab(_cumul_slab_null(x), x.slab[sel])
+    infd["slab"] = islab; infd["digits"] = _digits(digits)
     dfbsd = Dict{String,Any}(n => dfbs_f[sel, j] for (j, n) in enumerate(x.coefnames))
-    dfbsd["slab"] = x.slab[sel]; dfbsd["digits"] = _digits(digits)
+    dfbsd["slab"] = islab; dfbsd["digits"] = _digits(digits)
     infd = _pd(infd, vcat(names, ["inf", "slab", "digits"])); dfbsd = _pd(dfbsd, vcat(string.(x.coefnames), ["slab", "digits"]))
     out = Dict{String,Any}("inf" => infd, "dfbs" => dfbsd, "ids" => x.ids[sel], "not.na" => nn[sel],
                            "is.infl" => (any(ismissing, isinfl[sel]) ? isinfl[sel] : Vector{Bool}(isinfl[sel])), "tau2" => x.tau2, "QE" => x.QE, "k" => k, "p" => p, "m" => m,

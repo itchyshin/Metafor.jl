@@ -118,8 +118,8 @@ function plot_infl(x; plotinf=true, plotdfbs=false, dfbsnew::Bool=false, logcov:
         plotdfbs = true
     end
     (!plotinf && !plotdfbs) && throw(ErrorException("At least one of the arguments 'plotinf' or 'plotdfbs' must be TRUE."))
-    ids = slab_style == 1 ? float.(x.ids) : slab_style == 2 ? collect(String, x.inf.slab) :
-          slab_style == 3 ? _plot_abbreviate(collect(String, x.inf.slab), minlength; strict=strict) : nothing   # R: switch(5, ...) is NULL; axis(labels = NULL)
+    ids = slab_style == 1 ? float.(x.ids) : slab_style == 2 ? string.(x.inf.slab) :
+          slab_style == 3 ? _plot_abbreviate(string.(x.inf.slab), minlength; strict=strict) : nothing   # R: switch(5, ...) is NULL; axis(labels = NULL)
     isinfl = Bool[ismissing(v) ? false : (v isa AbstractFloat && isnan(v)) ? false : Bool(v) for v in x.is_infl]   # R: NA index selects nothing
 
     function panel!(main, zi_all, ylimf, hlines!; logy=false, finite_ylim::Bool=false)

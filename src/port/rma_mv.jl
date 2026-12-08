@@ -921,8 +921,9 @@ variance components equal; `control` may set `nearpd` (Matrix::nearPD); `restart
 the previous fit. All as in R.
 Not implemented (an error is raised): phylogenetic structures, `interaction()` and other calls in a `random` formula.
 """
-function rma_mv(yi=nothing, V=nothing; data=nothing, W=nothing, test="z", tdist=nothing, digits=nothing, kwargs...)
-    yi0, V0, W0 = yi, V, W
+function rma_mv(yi=nothing, V=nothing; data=nothing, W=nothing, test=nothing, tdist=nothing, digits=nothing, kwargs...)
+    yi0, V0, W0, test0 = yi, V, W, test
+    test === nothing && (test = "z")
     yi, V, kw, cols = _fit_resolve(yi, V, data, kwargs; colargs=(:slab, :subset), modargs=(:mods,))
     W = _fit_getx(W, cols, "W")
     # R: tdist = TRUE / FALSE (older spelling of test = "t" / "z")
@@ -932,7 +933,7 @@ function rma_mv(yi=nothing, V=nothing; data=nothing, W=nothing, test="z", tdist=
     _set_fit_digits!(res, digits)                       # R: x$digits
     # R: x$call, for update() and formula()
     _record_fit_call!(res, rma_mv, (yi0, V0),
-                      (; (k => v for (k, v) in ((:data, data), (:W, W0), (:test, test),
+                      (; (k => v for (k, v) in ((:data, data), (:W, W0), (:test, test0),
                                                  (:tdist, tdist), (:digits, digits)) if v !== nothing)..., kwargs...))
     return res
 end

@@ -115,7 +115,7 @@ end
 Escalc(measure, columns, yi, vi) = Escalc(measure, columns, yi, vi, nothing, nothing)
 Escalc(measure, columns, yi, vi, data) = Escalc(measure, columns, yi, vi, data, nothing)
 
-Base.length(x::Escalc) = length(x.yi)
+Base.length(x::Escalc) = length(getfield(x, :yi))
 Base.getindex(x::Escalc, name::AbstractString) = x.frame === nothing ? throw(KeyError(name)) : x.frame[name]
 Base.getindex(x::Escalc, name::Symbol) = x[String(name)]
 Base.names(x::Escalc) = x.frame === nothing ? String[] : names(x.frame)

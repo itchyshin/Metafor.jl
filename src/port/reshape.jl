@@ -467,6 +467,8 @@ _normcol(c::Union{RFactor,MatrixColumn}) = c
 function _normcol(v::AbstractVector)
     if all(e -> ismissing(e) || e isa AbstractString, v) && any(e -> e isa AbstractString, v)
         return Union{Missing,String}[ismissing(e) ? missing : String(e) for e in v]
+    elseif all(e -> ismissing(e) || (e isa Integer && !(e isa Bool)), v) && any(e -> e isa Integer && !(e isa Bool), v)
+        return Union{Missing,Int}[ismissing(e) ? missing : Int(e) for e in v]     # R: an integer column stays integer
     elseif all(e -> ismissing(e) || (e isa Real && !(e isa Bool)), v) && any(e -> e isa Real && !(e isa Bool), v)
         return Union{Missing,Float64}[ismissing(e) ? missing : Float64(e) for e in v]
     elseif all(e -> ismissing(e) || e isa Bool, v) && any(e -> e isa Bool, v)
@@ -904,6 +906,15 @@ function to_long(measure=nothing; ai=nothing, bi=nothing, ci=nothing, di=nothing
         cols = Any[study(1), _tocol(V[:ai]), _tocol(V[:mi]), _tocol(V[:ni])]
         defaults = ["study", "alpha", "m", "n"]; each = 1; useDF = true
     end
+    # R: counts and sizes that were supplied as integers stay integer (unless something was added to them)
+    if to == "none"
+        for (j, nm) in enumerate(defaults)
+            cols[j] isa AbstractVector{Union{Missing,Float64}} || continue
+            given = [v for v in (a[s] isa Symbol ? df[a[s]] : a[s] for s in _tl_sources(nm) if a[s] !== nothing)]
+            (!isempty(given) && all(v -> eltype(v) <: Union{Missing,Integer} && !(eltype(v) <: Union{Missing,Bool}), given)) || continue
+            all(z -> ismissing(z) || isinteger(z), cols[j]) && (cols[j] = Union{Missing,Int}[ismissing(z) ? missing : Int(z) for z in cols[j]])
+        end
+    end
     dat = RFrame(_setnames(defaults, var_names), cols)
     if doappend
         idx = each == 1 ? collect(1:k) : _rep_each(1:k, each)
@@ -914,6 +925,13 @@ function to_long(measure=nothing; ai=nothing, bi=nothing, ci=nothing, di=nothing
     dat.rownames = string.(1:nrow(dat))
     dat
 end
+
+# the arguments that a column of to_long() is made from
+_tl_sources(nm) = startswith(nm, "out") || nm == "freq" ? (:ai, :bi, :ci, :di, :n1i, :n2i, :xi, :mi, :ni) :
+    nm == "events" ? (:x1i, :x2i, :xi) : nm == "ptime" ? (:t1i, :t2i, :ti) : nm == "mean" ? (:m1i, :m2i, :mi) :
+    nm == "mean1" ? (:m1i,) : nm == "mean2" ? (:m2i,) : nm == "sd" ? (:sd1i, :sd2i, :sdi) : nm == "sd1" ? (:sd1i,) :
+    nm == "sd2" ? (:sd2i,) : nm == "n" ? (:n1i, :n2i, :ni) : nm == "r" ? (:ri,) : nm == "alpha" ? (:ai,) :
+    nm == "m" ? (:mi,) : ()
 
 """
     to_table(measure; ai, bi, ci, di, ..., data=nothing, slab=nothing, subset=nothing, add=0.5, to="none",

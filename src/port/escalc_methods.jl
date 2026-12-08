@@ -22,7 +22,7 @@
 module EscalcMethods
 
 import .._rcoll_lt, .._factor_pos
-import ..Escalc, ..EsFrame, ..EsCol, ..EsFactor, ..es_rownames_auto, ..head, .._RWIDTH, .._rfmtx, .._rfmtp, .._rformat_num, .._rline, .._RDIGITS, .._rnum, .._make_unique
+import ..Escalc, ..eattr, ..EsFrame, ..EsCol, ..EsFactor, ..es_rownames_auto, ..head, .._RWIDTH, .._rfmtx, .._rfmtp, .._rformat_num, .._rline, .._RDIGITS, .._rnum, .._make_unique
 using Distributions: Normal, quantile, ccdf
 using LinearAlgebra: Symmetric, cholesky, issuccess, eigvals, inv
 
@@ -68,6 +68,7 @@ struct ECol{T,V<:AbstractVector{T}} <: AbstractVector{T}
 end
 Base.size(c::ECol) = size(c.data)
 Base.getindex(c::ECol, i::Int) = c.data[i]
+Base.setindex!(c::ECol, v, i::Int) = (c.data[i] = v)
 attributes(c::ECol) = c.attrs
 
 # ---- column normalisation: every column is Union{Missing,Int|Float64|Bool|String} or an EFactor
@@ -648,7 +649,7 @@ result is one: the `*.names` attributes of all arguments are collected (later ar
 and `digits` is taken from the last argument as R does (so it is dropped when that is a plain vector or
 data frame). With any other first argument the result is a plain data frame.
 """
-function cbind(args...; kwargs...)
+function cbind(args...; deparse_level=1, kwargs...)   # R: deparse.level is not a column
     items = Tuple{Union{Nothing,String},Any}[(nothing, a) for a in args]
     for (k, v) in kwargs
         push!(items, (String(k), v))
@@ -1408,7 +1409,7 @@ function _ef(x::Escalc)
     for (k, v) in f.attrs
         at[k] = k == "digits" ? _dig_to_nt(v) : v
     end
-    cls = haskey(at, "yi.names") ? ["escalc", "data.frame"] : ["data.frame"]
+    cls = ["escalc", "data.frame"]    # R: removing or re-adding 'yi' does not change the class
     EscalcFrame(names, cols; colattrs=cattrs, rn=f.rownames,
                 rnkind=es_rownames_auto(f) ? :auto : f.rn_int ? :int : :chr, attrs=at, class=cls)
 end
@@ -1458,7 +1459,19 @@ end
 
 function _resync!(x::Escalc, ef::EscalcFrame)
     y = _wrap(ef, x.measure)
-    y isa Escalc || _fail("the result of the modification is no longer an escalc object (it has no yi/vi columns)")
+    if !(y isa Escalc)
+        # R: x$yi <- NULL (or vi) removes the column; the removed values are not kept in the object
+        nm = getfield(ef, :_names); cs = getfield(ef, :_cols)
+        for s in (:yi, :vi)
+            a = attr(ef, "$s.names")
+            j = findfirst(==(a === nothing || isempty(a) ? String(s) : a[1]), nm)
+            num = j !== nothing && !(cs[j] isa EFactor) && eltype(cs[j]) <: Union{Missing,Real}
+            setfield!(x, s, num ? _fvec(cs[j]) : Vector{Union{Missing,Float64}}(missing, nrow(ef)))
+        end
+        setfield!(x, :data, nothing)
+        setfield!(x, :frame, _esframe(ef))
+        return x
+    end
     for f in _ESFIELDS
         setfield!(x, f, getfield(y, f))
     end
@@ -1466,7 +1479,7 @@ function _resync!(x::Escalc, ef::EscalcFrame)
 end
 
 # ---- the R-like data frame interface on `Escalc`
-nrow(x::Escalc) = length(x.yi)
+nrow(x::Escalc) = length(getfield(x, :yi))
 ncol(x::Escalc) = ncol(_ef(x))
 rownames(x::Escalc) = rownames(_ef(x))
 rclass(x::Escalc) = rclass(_ef(x))
@@ -1481,10 +1494,21 @@ end
 Base.propertynames(x::Escalc, private::Bool=false) =
     (_ESFIELDS..., Tuple(Symbol.(x.frame === nothing ? String[] : names(x.frame)))...)
 function Base.getproperty(x::Escalc, s::Symbol)
-    s in _ESFIELDS && return getfield(x, s)
     f = getfield(x, :frame)
-    f === nothing && throw(KeyError(s))
-    f[String(s)]
+    (s in _ESFIELDS && s !== :yi && s !== :vi) && return getfield(x, s)
+    name = String(s)
+    i = f === nothing ? nothing : findfirst(c -> c.name == name, f.cols)
+    if s === :yi || s === :vi
+        f === nothing && return getfield(x, s)
+        i === nothing && return eattr(f, name * ".names") === nothing ? nothing : getfield(x, s)
+    end
+    i === nothing && return nothing                            # R: x$name of a column that is not there is NULL
+    c = f.cols[i]
+    # the 'yi'/'vi' field only when this column is listed in the 'yi.names'/'vi.names' attribute
+    a = s === :yi || s === :vi ? eattr(f, name * ".names") : nothing
+    v = a !== nothing && name in (a isa AbstractString ? [a] : a) ? getfield(x, s) : c.v
+    isempty(c.attrs) && return v
+    ECol(v, Dict{String,Any}(k => (k == "measure" && a isa AbstractVector && length(a) == 1 ? a[1] : a) for (k, a) in c.attrs))
 end
 # `x.name = value` for an `Escalc` is R's `$<-.escalc` (`nothing` removes the column)
 function Base.setproperty!(x::Escalc, s::Symbol, value)

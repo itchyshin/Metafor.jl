@@ -1150,15 +1150,22 @@ end
 # default, and an explicit `digits` is applied on top of them
 function _rdigits_arg(d, x)
     xd = try _fit_digits(x) catch; nothing end
-    xd === nothing && return _rdigits(d)
-    d === nothing && return _rdigits(xd)
-    d isa Integer && return _rdigits(d)
-    return _rdigits(merge(_rdigits(xd), NamedTuple(d)))
+    # _dig_nt: one number or an unnamed vector (its first value) sets all nine; names are matched as by R's pmatch()
+    d isa AbstractVector{<:Pair} && (d = NamedTuple(d))
+    r = merge(_RDIGITS, something(_dig_nt(xd), (;)), something(_dig_nt(d), (;)))
+    return r.pval <= 1 ? merge(r, (pval=2,)) : r
 end
 
 # R: the 'digits' element of a list.rma result: the named vector of nine values that .get.digits() returns (est, se, test,
 # pval, ci, var, sevar, fit, het), held as nine numbers in that order
-_digits9(d, x) = Float64[v for v in values(_rdigits_arg(d isa AbstractVector && length(d) == 9 ? NamedTuple{keys(_RDIGITS)}(Tuple(Int.(d))) : d, x))]
+_digits9(d, x) = Float64[v for v in values(_rdigits_arg(d, x))]
+
+# R: the default study labels are the whole numbers 1..k, not text
+function _rslab(slab_null::Bool, slab)
+    slab_null || return slab
+    n = [s isa AbstractString ? tryparse(Int, s) : s for s in slab]
+    return any(isnothing, n) ? slab : Int[v for v in n]
+end
 
 # ---------------------------------------------------------------- common helpers
 
@@ -1678,8 +1685,15 @@ BIC(x::RmaAny, others::RmaAny...; names=nothing) = _ic(x, others, false, 4, "BIC
 # ---------------------------------------------------------------- blup / ranef
 
 _applytransf(f, v) = [isnan(z) ? NaN : f(z) for z in v]
+# R: sapply(v, transf, targs). A user function takes 'targs' as its second argument, the built-in transformations as a
+# keyword; R fills in list(tau2 = x$tau2) for the .int / .mode functions when 'targs' is not given.
+function _applytransf(f, v, targs, x)
+    targs === nothing && x isa RmaUni && _istargsfun(f) && (targs = (tau2=x.tau2,))
+    targs === nothing && return _applytransf(f, v)
+    return _apptransf(z -> applicable(f, z, targs) ? f(z, targs) : f(z; targs=targs), v, nothing)
+end
 
-function _blup_core(x, level, na_action, ranef_, transf, digits)
+function _blup_core(x, level, na_action, ranef_, transf, digits, targs=nothing)
     (x isa RmaMh || x isa RmaPeto || (x isa RmaMv && !ranef_)) && throw(ArgumentError(_r_nomethod_msg(x, ranef_ ? "ranef" : "blup")))
     na = _naact(na_action)
     digits === nothing && (digits = _fit_digits(x))          # R: digits default x$digits
@@ -1708,13 +1722,14 @@ function _blup_core(x, level, na_action, ranef_, transf, digits)
     pi_lb = pred .- crit .* se; pi_ub = pred .+ crit .* se
     tf_on = transf !== nothing && transf !== false
     if tf_on
-        pred = _applytransf(transf, pred); se = fill(NaN, x.k_f)
-        pi_lb = _applytransf(transf, pi_lb); pi_ub = _applytransf(transf, pi_ub)
+        # R: blup() does not fill in 'targs' (nothing in place of the fit), unlike cumul() and leave1out()
+        pred = _applytransf(transf, pred, targs, nothing); se = fill(NaN, x.k_f)
+        pi_lb = _applytransf(transf, pi_lb, targs, nothing); pi_ub = _applytransf(transf, pi_ub, targs, nothing)
     end
     pi_lb, pi_ub = _sortpairs(pi_lb, pi_ub)
     na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
     sel(v) = na == :omit ? v[x.not_na] : v
-    return RmaList((pred=sel(pred), se=sel(se), pi_lb=sel(pi_lb), pi_ub=sel(pi_ub), slab=sel(x.slab), digits=_digits9(digits, x), transf=tf_on), "list.rma")
+    return RmaList((pred=sel(pred), se=sel(se), pi_lb=sel(pi_lb), pi_ub=sel(pi_ub), slab=_rslab(hasproperty(x, :slab_null) && x.slab_null === true, sel(x.slab)), digits=_digits9(digits, x), transf=tf_on), "list.rma")
 end
 
 """
@@ -1722,14 +1737,14 @@ end
 
 Best linear unbiased predictions of the study-specific true outcomes (R: `blup.rma.uni`).
 """
-blup(x::Rma; level=nothing, transf=nothing, targs=nothing, digits=nothing, na_action="na.omit") = _blup_core(x, level, na_action, false, transf, digits)
+blup(x::Rma; level=nothing, transf=nothing, targs=nothing, digits=nothing, na_action="na.omit") = _blup_core(x, level, na_action, false, transf, digits, targs)
 
 """
     ranef(x::RmaUni; level=nothing, transf=nothing, digits, na_action="na.omit") -> RmaList (pred, se, pi_lb, pi_ub, slab)
 
 Predicted random effects (R: `ranef.rma.uni`).
 """
-ranef(x::Rma; level=nothing, transf=nothing, targs=nothing, digits=nothing, na_action="na.omit") = _blup_core(x, level, na_action, true, transf, digits)
+ranef(x::Rma; level=nothing, transf=nothing, targs=nothing, digits=nothing, na_action="na.omit") = _blup_core(x, level, na_action, true, transf, digits, targs)
 
 # ---------------------------------------------------------------- leave1out
 
@@ -1750,7 +1765,7 @@ Leave-one-out analysis for intercept-only models (R: `leave1out.rma.uni`, `.rma.
 function leave1out(x::Rma; transf=nothing, targs=nothing, digits=nothing, na_action="na.omit")
     x isa RmaMv && throw(ArgumentError(_r_nomethod_msg(x, "leave1out")))
     na = _naact(na_action)
-    digits === nothing && (digits = _fit_digits(x))          # R: digits default x$digits
+    digits = _digits9(digits, x)                             # R: digits default x$digits
     # R accepts any 'transf' here and then fails when the result is printed ("invalid 'y' type in 'x && y'")
     (transf === nothing || transf isa Bool || transf isa Function) || throw(ArgumentError("Argument 'transf' must be a function."))
     ismh = x isa RmaMh || x isa RmaPeto
@@ -1790,8 +1805,8 @@ function leave1out(x::Rma; transf=nothing, targs=nothing, digits=nothing, na_act
     end
     tf_on = transf !== nothing && transf !== false
     if tf_on
-        beta = _applytransf(transf, beta); se = fill(NaN, n)
-        ci_lb = _applytransf(transf, ci_lb); ci_ub = _applytransf(transf, ci_ub)
+        beta = _applytransf(transf, beta, targs, x); se = fill(NaN, n)
+        ci_lb = _applytransf(transf, ci_lb, targs, x); ci_ub = _applytransf(transf, ci_ub, targs, x)
     end
     ci_lb, ci_ub = _sortpairs(ci_lb, ci_ub)
     ex(v) = na == :omit ? v : (let o = fill(NaN, x.k_f); o[x.not_na] = v; o end)

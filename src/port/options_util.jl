@@ -51,9 +51,9 @@ function setmfopt(; kwargs...)
         _MFOPT[] = Pair{String,Any}["space" => true]
         opts = _MFOPT[]
     end
-    isempty(kwargs) && return nothing
-    # R: with a non-list option state `mfopts[[opt]] <- ...` fails (reproduced; the state is left as R leaves it)
+    # R: with a non-list option state setmfopt() fails, with or without arguments (the state is left as it is)
     opts isa AbstractVector || throw(ErrorException("subscript out of bounds"))
+    isempty(kwargs) && return nothing
     new = Pair{String,Any}[p.first => p.second for p in opts]
     _MFOPT[] === opts || nothing
     for (k, v) in kwargs
@@ -277,7 +277,7 @@ function _reporter_rmd(x::RmaUni, objpath::String, format::String, digits, fores
     level = 100 * (1 - x.level)
     crit = -quantile(Normal(), x.level / (2 * x.k))
     infres = influence(x)
-    rstud = Float64.(infres.inf.rstudent); cookd = Float64.(infres.inf.cook_d); islab = String.(infres.inf.slab)
+    rstud = Float64.(infres.inf.rstudent); cookd = Float64.(infres.inf.cook_d); islab = string.(infres.inf.slab)
     fpval(p, pd=digits.pval) = "\$p " * (p < 10.0^(-pd) ? "< " * fx(10.0^(-pd), pd) : "= " * fx(p, pd)) * "\$"
     lv = _rep_num(x.level)
 

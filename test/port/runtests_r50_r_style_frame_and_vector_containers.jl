@@ -142,7 +142,7 @@ end
     @test ev(() -> rownames(EscalcFrame(["a"], Any[[1.0, 2.0, 3.0]]))) == strs(r["default"])
     @test ev(() -> String.(ra.dimnames[1])) == strs(r["arr"])
     @test ev(() -> nv.names) == strs(r["vec"])
-    @test ev(() -> rownames(nv)) == strs(r["vec"])                        # rownames() of a named vector
+    @test ev(() -> rownames(nv)) === nothing                              # R: rownames() of a named vector is NULL
 end
 
 @testset "colattrs / attr / setattr!" begin

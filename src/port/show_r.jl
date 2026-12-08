@@ -260,6 +260,12 @@ function Base.getproperty(x::RResult{:profile}, f::Symbol)
 end
 _rtext_of(x::ProfileRma, d) = rtext_profile(x)
 
+# R: print(x, digits = x$digits): the digits stored with these results win over a later setmfopt(digits = ...)
+function Base.show(io::IO, ::MIME"text/plain", x::Union{RegtestResult,RanktestResult,FsnResult})
+    own = _dig_nt(get(x, "digits", nothing))
+    d = own === nothing ? _show_digits(io) : merge(own, something(_dig_nt(get(io, :digits, nothing)), (;)))
+    print(io, _rtext_of(x, d))
+end
 _rtext_of(x::RegtestResult, d) = rtext_regtest(x; digits=d)
 _rtext_of(x::RanktestResult, d) = rtext_ranktest(x; digits=d)
 _rtext_of(x::FsnResult, d) = rtext_fsn(x; digits=d)
@@ -453,7 +459,7 @@ end
 
 # R: print.data.frame(): columns formatted one by one, right-justified
 function Base.show(io::IO, ::MIME"text/plain", x::RFrame)
-    cols = Vector{String}[EscalcMethods._fmt_df_col(c) for c in x.columns]
+    cols = Vector{String}[EscalcMethods._fmt_df_col(c isa Reshape.RFactor ? Reshape.labels(c) : c) for c in x.columns]
     EscalcMethods._print_df(io, String.(x.rownames), String.(x.names), cols; table=false)
 end
 Base.show(io::IO, x::RFrame) = show(io, MIME"text/plain"(), x)
