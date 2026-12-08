@@ -1549,15 +1549,15 @@ _plot_dnorm_mean(x, mu, sd) = _plot_dnorm_r(x, mu, sd)
 """
     addpoly_rma(x; row=-2, level, annotate, addpred=false, predstyle, predtype, ..., rec) -> NamedTuple
 
-Translation of R's `addpoly.rma()`: adds a polygon for the estimate of an intercept-only `RmaUni`/`RmaMh`/`RmaPeto` fit
+Translation of R's `addpoly.rma()`: adds a polygon for the estimate of an intercept-only `RmaUni`/`RmaMh`/`RmaPeto`/`RmaMv`/`RmaGlmm` fit
 (from `predict`, so Knapp-Hartung CIs are respected) to the forest plot recorded in `rec`. `predtype` (or `pi_type`) is
 passed on to `predict` as in R, and the SE, distribution and degrees of freedom of the prediction interval come from it.
 """
-function addpoly_rma(x::Union{RmaUni,RmaMh,RmaPeto}; row=-2, level=nothing, annotate=nothing, addpred=false, predstyle=nothing,
+function addpoly_rma(x::Union{RmaUni,RmaMh,RmaPeto,RmaMv,RmaGlmm}; row=-2, level=nothing, annotate=nothing, addpred=false, predstyle=nothing,
                      predlim=nothing, digits=nothing, width=nothing, mlab=nothing, transf=nothing, atransf=nothing,
                      targs=nothing, efac=nothing, col=nothing, border=nothing, lty=nothing, cex=nothing, rec=nothing,
                      predtype=nothing, pi_type=nothing, kwargs...)
-    x isa RmaUni && !x.int_only && throw(ErrorException("Fitted model should not contain moderators."))
+    x isa Union{RmaUni,RmaMv,RmaGlmm} && !x.int_only && throw(ErrorException("Fitted model should not contain moderators."))
     if predstyle !== nothing
         addpred = true
     end
@@ -1565,8 +1565,10 @@ function addpoly_rma(x::Union{RmaUni,RmaMh,RmaPeto}; row=-2, level=nothing, anno
     ptype_kw = predtype !== nothing ? (; predtype=lowercase(String(predtype))) : pi_type !== nothing ? (; predtype=lowercase(String(pi_type))) : (;)
     local beta, cil, ciu, pil, piu
     pse = nothing; pdist = "norm"
-    if x isa RmaUni
+    if x isa Union{RmaUni,RmaMv,RmaGlmm}
         pr = predict(x; level=lvl, ptype_kw...)
+        # R: an rma.mv fit with several tau^2 levels gives one interval per level and addpoly.default() stops
+        length(pr.ci_lb) > 1 && throw(ErrorException("Length of ('ci.lb','ci.ub') does not match the length of 'x'."))
         beta = pr.pred[1]; cil = pr.ci_lb[1]; ciu = pr.ci_ub[1]
         if addpred
             pil = pr.pi_lb[1]; piu = pr.pi_ub[1]
@@ -1580,7 +1582,7 @@ function addpoly_rma(x::Union{RmaUni,RmaMh,RmaPeto}; row=-2, level=nothing, anno
     end
     fe = x.method in ("FE", "EE", "CE")
     mlab_ = mlab === nothing ? (fe ? (x.method == "FE" ? "Fixed-Effect Model" : x.method == "EE" ? "Equal-Effects Model" : "Common-Effect Model") : "Random-Effects Model") : mlab
-    pdf_ = (x isa RmaUni && addpred && pdist != "norm") ? float(pr.pi_ddf[1]) : Inf
+    pdf_ = (x isa Union{RmaUni,RmaMv,RmaGlmm} && addpred && pdist != "norm") ? float(pr.pi_ddf[1]) : Inf
     addpoly_default([beta]; ci_lb=[cil], ci_ub=[ciu], pi_lb=[pil], pi_ub=[piu], rows=row, level=lvl, annotate=annotate,
                     predstyle=predstyle, predlim=predlim, digits=digits, width=width, mlab=mlab_, transf=transf,
                     atransf=atransf, targs=targs, efac=efac, col=col, border=border, lty=lty, cex=cex, rec=rec,

@@ -72,8 +72,8 @@ function _uni_one(val, x::RmaUni)
     try
         r = rma_uni(x.yi, x.vi; weights=x.weights, mods=x.X, intercept=false, method=x.method, weighted=x.weighted,
                     test=x.test, level=x.level, tau2=val, skipr2=true)
-        return (ll=logLik(r), beta=copy(r.beta), ci_lb=copy(r.ci_lb), ci_ub=copy(r.ci_ub),
-                I2=float(first(r.I2)), H2=float(first(r.H2)))
+        na(v) = v === missing ? NaN : float(first(v))        # R: I^2 and H^2 are NA with a zero sampling variance
+        return (ll=logLik(r), beta=copy(r.beta), ci_lb=copy(r.ci_lb), ci_ub=copy(r.ci_ub), I2=na(r.I2), H2=na(r.H2))
     catch e
         e isa InterruptException && rethrow()
         return (ll=NaN, beta=fill(NaN, p), ci_lb=fill(NaN, p), ci_ub=fill(NaN, p), I2=NaN, H2=NaN)

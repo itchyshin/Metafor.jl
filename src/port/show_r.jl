@@ -245,7 +245,8 @@ Base.show(io::IO, ::MIME"text/plain", x::RResult) = print(io, _rtext_of(x, _show
 
 "Result of [`profile`](@ref) (R class `profile.rma`): the profiled values and `ll`, as keys (`p[\"ll\"]`)."
 const ProfileRma = RResult{:profile}
-_as_profile(p::AbstractDict) = ProfileRma(Dict{String,Any}(String(k) => v for (k, v) in p))
+# R's object has no "warnings" element: the public result keeps it only when there is a warning to keep
+_as_profile(p::AbstractDict) = ProfileRma(Dict{String,Any}(String(k) => v for (k, v) in p if !(String(k) == "warnings" && isempty(v))))
 _as_profile(p) = p
 # R: profile() of a model with several parameters (rma.ls, selection models, rma.mv) is a list of profiles; `x[i]`
 # (R's `x[[i]]`) is the i-th profile
@@ -257,6 +258,7 @@ end
 function Base.getproperty(x::RResult{:profile}, f::Symbol)
     s = String(f)
     (!isempty(s) && all(isdigit, s) && haskey(_rr_d(x), "parts")) && return x[parse(Int, s)]
+    f === :warnings && !haskey(_rr_d(x), s) && return String[]      # stored only when there are warnings
     return invoke(getproperty, Tuple{RResult,Symbol}, x, f)
 end
 _rtext_of(x::ProfileRma, d) = rtext_profile(x)

@@ -635,6 +635,9 @@ function rsubset(x0, i=:, j=:; drop=nothing)
     else
         rn, kind = copy(getfield(x, :_rn)), getfield(x, :_rnkind)
     end
+    # R: `drop = TRUE` on a single row gives a list of that row's values
+    drop === true && rowsel && length(pos) == 1 && length(jj) > 1 &&
+        return parentmodule(@__MODULE__).Reshape.RList(Any[c[1] for c in newcols], Union{Missing,String}[String(s) for s in nm[jj]])
     dat = EscalcFrame(nm[jj], newcols; colattrs=newattrs, rn=rn, rnkind=kind, class=getfield(x, :_class))
     _iscls(x) && _escalc_fix!(dat, x, rowsel, rowspec)
     dat
@@ -1581,7 +1584,7 @@ end
 Base.getindex(x::Escalc, i, j) = _wrap(rsubset(_ef(x), i, j), x.measure)
 Base.getindex(x::Escalc, j::AbstractVector) = (r = _rsub_list(_ef(x), j); r isa EscalcFrame ? _wrap(r, x.measure) : r)
 Base.getindex(x::Escalc, j::Integer) = x[[j]]
-rsubset(x::Escalc, i, j; kwargs...) = _wrap(rsubset(_ef(x), i, j; kwargs...), x.measure)
+rsubset(x::Escalc, i, j; kwargs...) = (r = rsubset(_ef(x), i, j; kwargs...); r isa parentmodule(@__MODULE__).Reshape.RList ? r : _wrap(r, x.measure))
 
 head(x::Escalc, n::Integer=6) = _wrap(head(_ef(x), n), x.measure)
 

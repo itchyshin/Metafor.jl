@@ -493,4 +493,5 @@ function Base.getproperty(x::Leave1outRma, s::Symbol)
     s === :tval && return getfield(x, :zval)
     throw(ErrorException("type Leave1outRma has no field $s"))
 end
-Base.propertynames(x::Leave1outRma, private::Bool=false) = (fieldnames(Leave1outRma)..., keys(get(_L1O_EXTRA, getfield(x, :estimate), (;)))...)
+# R's list has no `method` or `test` element: the two fields are readable but not listed
+Base.propertynames(x::Leave1outRma, private::Bool=false) = (filter(f -> private || !(f in (:method, :test)), fieldnames(Leave1outRma))..., keys(get(_L1O_EXTRA, getfield(x, :estimate), (;)))...)

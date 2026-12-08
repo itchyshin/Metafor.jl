@@ -72,7 +72,7 @@ function _trp_frame(io, rn::Vector{String}, cn::Vector{String}, cols::Vector{Vec
         wd = rlabw; jmax = jmin
         while true
             wd += w[jmax] + gap; jmax += 1
-            (jmax <= nc && wd + w[jmax] + gap < 80) || break
+            (jmax <= nc && wd + w[jmax] + gap < _RWIDTH[]) || break
         end
         js = jmin:jmax-1
         _trp_line(io, repeat(" ", rlabw) * join(repeat(" ", gap) * lpad(cn[j], w[j]) for j in js))

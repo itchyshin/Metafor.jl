@@ -736,11 +736,11 @@ end
     addpoly(x; kw...)
 
 R's `addpoly()` generic: dispatches to [`addpoly_default`](@ref) for a vector of estimates, [`addpoly_rma`](@ref) for
-`RmaUni` / `RmaMh` / `RmaPeto` fits and [`addpoly_predict`](@ref) for a `PredictRma`.
+`RmaUni` / `RmaMh` / `RmaPeto` / `RmaMv` / `RmaGlmm` fits and [`addpoly_predict`](@ref) for a `PredictRma`.
 """
 addpoly(x::AbstractVector; kw...) = addpoly_default(x; kw...)
 addpoly(x::Real; kw...) = addpoly_default([float(x)]; kw...)
-addpoly(x::Union{RmaUni,RmaMh,RmaPeto}; kw...) = addpoly_rma(x; kw...)
+addpoly(x::Union{RmaUni,RmaMh,RmaPeto,RmaMv,RmaGlmm}; kw...) = addpoly_rma(x; kw...)
 addpoly(x::PredictRma; kw...) = addpoly_predict(x; kw...)
 
 # ------------------------------------------------------------------------------------------------ drawing

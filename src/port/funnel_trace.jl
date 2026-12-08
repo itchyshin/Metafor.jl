@@ -42,7 +42,7 @@ the filled-in ones, `col` and `bg` hold one colour for each of the two groups, t
 """
 function funnel_trace(x; rec=nothing, yaxis::AbstractString="sei", xlim=nothing, ylim=nothing,
                       xlab=nothing, ylab=nothing, slab=nothing, steps::Int=5, at=nothing, atransf=nothing, targs=nothing,
-                      digits=nothing, level=nothing, addtau2::Bool=false, type::Symbol=:rstandard, back=nothing,
+                      digits=nothing, level=nothing, addtau2::Bool=false, type::Union{Symbol,AbstractString}=:rstandard, back=nothing,
                       shade=nothing, hlines=nothing, refline=nothing, lty=3.0, pch=19.0, col=nothing, bg=nothing,
                       label=false, offset=0.4, refline2=nothing, level2=nothing, lty2=3.0, ci_res::Int=1000,
                       colci=nothing, colref=nothing, colbox=nothing, at_lab=nothing, legend=false, ni=nothing, wts_in=nothing,
@@ -50,6 +50,7 @@ function funnel_trace(x; rec=nothing, yaxis::AbstractString="sei", xlim=nothing,
     r = rec === nothing ? Recorder() : rec
     yaxis in ("sei", "vi", "seinv", "vinv", "ni", "ninv", "sqrtni", "sqrtninv", "lni", "wi") ||
         throw(ArgumentError("'arg' should be one of “sei”, “vi”, “seinv”, “vinv”, “ni”, “ninv”, “sqrtni”, “sqrtninv”, “lni”, “wi”"))
+    type = Symbol(type)
     type in (:rstandard, :rstudent) || throw(ArgumentError("'arg' should be one of “rstandard”, “rstudent”"))   # R: match.arg()
     isuni = x isa RmaUni
     int_only = (isuni || x isa RmaMv || x isa RmaLs || x isa RmaGlmm) ? x.int_only : true

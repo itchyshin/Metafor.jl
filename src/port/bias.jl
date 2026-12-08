@@ -915,7 +915,7 @@ function fsn(x; vi=nothing, sei=nothing, subset=nothing, data=nothing, type=noth
         fsnum >= maxint && (ub_sign = ">")
     end
     out = Dict{String,Any}("type" => type, "fsnum" => fsnum, "est" => est, "tau2" => tau2_, "meanes" => est, "pval" => pval,
-                            "alpha" => alpha, "target" => target, "method" => type == "General" ? method : nothing,
+                            "alpha" => alpha, "target" => target, "method" => type == "General" ? method : missing,       # R: NA
                             "est.fsn" => est_fsn, "tau2.fsn" => tau2_fsn, "pval.fsn" => pval_fsn, "ub.sign" => ub_sign)
     xdig === nothing || (out["digits"] = xdig)
     return FsnResult(out)

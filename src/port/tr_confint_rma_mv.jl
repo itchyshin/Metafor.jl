@@ -375,6 +375,13 @@ function _predict_rma_mv_r(x::RmaMv; newmods=nothing, intercept=nothing, tau2_le
     (core.tau2_level === nothing || gen_) || (ex_[:tau2_level] = sel(core.tau2_level))
     (core.gamma2_level === nothing || gen_) || (ex_[:gamma2_level] = sel(core.gamma2_level))
     addx && (ex_[:X] = X_new[keep, :]; ex_[:Xnames] = x.coefnames)
+    # R: under na.exclude the fitted values of rows left out of the fit are NA
+    if na == :exclude && fromfit
+        for v in (pred, se, ci_lb, ci_ub, pi_lb, pi_ub)
+            v[.!x.not_na] .= NaN
+        end
+        haskey(ex_, :cr_lb) && (ex_[:cr_lb] = sel(pi_lb); ex_[:cr_ub] = sel(pi_ub))
+    end
     out = PredictRma(sel(pred), sel(se), sel(ci_lb), sel(ci_ub), sel(pi_lb), sel(pi_ub), sel(slab), x.method, x.test, tf_on)
     _PRED_EXTRA[getfield(out, :pred)] = NamedTuple(ex_)
     (vcov && !tf_on) && return RmaList((pred=out, vcov=vcovpred[keep, keep]), "list")

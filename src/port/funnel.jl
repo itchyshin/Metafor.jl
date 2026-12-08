@@ -31,7 +31,8 @@ limits and reference line used; R does not return these), `trace` (the recorded 
 figure, or `nothing`). With `draw=true` CairoMakie is loaded on demand (if unavailable a warning is issued and only the
 data are returned); `file` saves the figure (PNG).
 """
-function funnel(x::RmaUni; type::Symbol=:rstandard, lty=3.0, digits=nothing, draw::Bool=true, file=nothing, kwargs...)
+function funnel(x::RmaUni; type::Union{Symbol,AbstractString}=:rstandard, lty=3.0, digits=nothing, draw::Bool=true, file=nothing, kwargs...)
+    type = Symbol(type)
     type in (:rstandard, :rstudent) || throw(ArgumentError("'arg' should be one of “rstandard”, “rstudent”"))
     res = funnel_trace(x; type=type, lty=lty isa Tuple ? collect(lty) : lty, digits=digits isa Tuple ? collect(Any, digits) : digits,
                        draw=false, kwargs...)

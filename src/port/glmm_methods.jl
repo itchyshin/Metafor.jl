@@ -64,10 +64,8 @@ update(x::RmaGlmm, args...; kwargs...) = update_rma(x, args...; kwargs...)
 """
     vif(x::RmaGlmm; btt, table=false, fixed=false, intercept=false)
 
-Variance inflation factors of the moderator coefficients (R: `vif.rma`). By default, for coefficient j, the j-th
-diagonal element of the inverse of the correlation matrix of the (non-intercept) coefficient estimates; this returns
-a Dict with `"vifs"` and `"names"`. With `btt` (a set of coefficients, for a generalized VIF), `table=true` or
-`intercept=true` the result is the same printable object as for the other model classes. As in R, `sim` and
+Variance inflation factors of the moderator coefficients (R: `vif.rma`), as the same printable object as for the other
+model classes (`"vifs"`, `"names"`, `"vif"`). `btt` gives a generalized VIF for a set of coefficients. As in R, `sim` and
 `reestimate=true` stop with an error for this class. Intercept-only models raise R's error.
 """
 function vif(x::RmaGlmm; btt=nothing, table::Bool=false, reestimate::Bool=false, sim=false, fixed::Bool=false,
@@ -75,20 +73,15 @@ function vif(x::RmaGlmm; btt=nothing, table::Bool=false, reestimate::Bool=false,
     x.int_only && throw(ErrorException("VIFs not applicable to intercept-only models."))
     (sim === true || (!(sim isa Bool) && sim >= 2)) && throw(ErrorException("Cannot use 'sim' with models of class 'rma.glmm'."))
     reestimate && throw(ErrorException("Cannot use 'restimate=TRUE' with models of class 'rma.glmm'."))
-    if btt !== nothing || table || intercept
-        bttmiss = btt === nothing
-        items, _ = _diag_vifblock(x, btt, bttmiss, x.p, x.int_incl, x.coefnames, x.intercept, x.vb, "beta", fixed, intercept,
-                                  false, x.X, nothing)
-        res = Dict{String,Any}("class" => ["vif.rma"], "vif" => items, "vifs" => [i["vif"] for i in items],
-                               "names" => bttmiss ? [i["coefname"] for i in items] : [i["coefs"] for i in items], "bttspec" => !bttmiss)
-        table && bttmiss && (res["table"] = _diag_coeftable(x, "beta"); res["test"] = x.test)
-        return RResult{:vif}(res)
-    end
-    keep = x.int_incl ? collect(2:x.p) : collect(1:x.p)
-    V = x.vb[keep, keep]
-    d = sqrt.(diag(V)); R = V ./ (d * d')
-    v = length(keep) == 1 ? [1.0] : diag(inv(R))
-    return Dict{String,Any}("vifs" => v, "names" => x.coefnames[keep])
+    bttmiss = btt === nothing
+    items, _ = _diag_vifblock(x, btt, bttmiss, x.p, x.int_incl, x.coefnames, x.intercept, x.vb, "beta", fixed, intercept,
+                              false, x.X, nothing)
+    res = Dict{String,Any}("class" => ["vif.rma"], "vif" => items, "vifs" => [i["vif"] for i in items],
+                           "names" => bttmiss ? [i["coefname"] for i in items] : [i["coefs"] for i in items], "bttspec" => !bttmiss)
+    xdig = _diag_resdigits(x, nothing)
+    xdig === nothing || (res["digits"] = xdig)
+    table && bttmiss && (res["table"] = _diag_coeftable(x, "beta"); res["test"] = x.test)
+    return RResult{:vif}(res)
 end
 
 formula(x::RmaGlmm) = x.formula_mods
