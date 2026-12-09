@@ -460,6 +460,7 @@ end
 using JSON
 const SHARED = joinpath(ROOT, "shared")
 const PKG = JSON.parsefile(joinpath(SHARED, "pkgdown-0031b3e.json"))
+const NOISE_NOTES = JSON.parsefile(joinpath(ROOT, "noise_notes.json"))   # written reasons (R's own noise) shown on the page of a Partly name; no effect on any label or count
 const NAMEMAP = JSON.parsefile(joinpath(SHARED, "name-map.json"))["names"]
 # An entry may carry a "jl" block: fields that hold for the Julia name only when the same spelling maps differently in the two versions (the file stays identical in both worktrees).
 for (_, v) in NAMEMAP; haskey(v, "jl") && for (k, x) in v["jl"]; k == "why" || (v[k] = x); end; end
@@ -2248,6 +2249,10 @@ function function_page!(e::Export, refs, prim, status, ev, section)
         println(out, ev_block(ev, e.name))
         nn = length(ev.names) + length(ev.loose)
         println(out, "<p class=\"note\">", nn == 1 ? "These are the figures of the group above, and this is the only name in that group." : "These figures are for the whole group of $nn names tested together (the Group line above); they are not a count for this function alone.", " See <a href=\"../verification.html#$(ev.id)\">this group on the Verification page</a>.</p>")
+        if kind == :gaps && haskey(NOISE_NOTES, e.name)
+            nz = NOISE_NOTES[e.name]
+            println(out, "<div class=\"noise-note\" id=\"noise-note\"><p><strong>Differs from R only within R's own run-to-run noise.</strong> ", esc(nz["text"]), "</p><p class=\"small\">", esc(nz["record"]), " This note is evidence only: it does not change the label above, and the name is still counted as Partly matches R.</p></div>")
+        end
     elseif status == :loose
         println(out, statusbox(status, "<p><strong>Status: $(badge(:loose))</strong>.</p>"))
         println(out, ev_block(ev, e.name))
