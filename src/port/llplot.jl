@@ -232,19 +232,25 @@ function llplot(measure::AbstractString; yi=nothing, vi=nothing, sei=nothing, ai
     end
 
     zc = _qnorm_upper(lvl / 2)
-    ci_lb = yi .- zc .* sqrt.(vi); ci_ub = yi .+ zc .* sqrt.(vi)
-    xlim = xlim === nothing ? [minimum(ci_lb), maximum(ci_ub)] : sort(collect(Float64, xlim))
+    sdv = [v < 0 ? NaN : sqrt(v) for v in vi]      # R: sqrt() of a negative variance is NaN (with a warning)
+    ci_lb = yi .- zc .* sdv; ci_ub = yi .+ zc .* sdv
+    xlim = xlim === nothing ? [minimum(filter(!isnan, ci_lb); init=Inf), maximum(filter(!isnan, ci_ub); init=-Inf)] : sort(collect(Float64, xlim))     # R: min(, na.rm = TRUE)
+    all(isfinite, xlim) || throw(ErrorException("'from' must be a finite number"))      # R: seq(from, to, length.out)
     xs = _plot_seq(xlim[1], xlim[2], xvals)
 
     lls = fill(NaN, k, xvals)
     out = trues(k, xvals)
     for i in 1:k, j in 1:xvals
         if measure == "GEN"
-            lls[i, j] = pdf(Normal(xs[j], sqrt(vi[i])), yi[i])
+            lls[i, j] = isnan(sdv[i]) ? NaN : pdf(Normal(xs[j], sdv[i]), yi[i])
         else
             lls[i, j] = _plot_dnchgi(xs[j], ai[i], bi[i], ci[i], di[i])
         end
-        (xs[j] >= ci_lb[i] && xs[j] <= ci_ub[i]) && (out[i, j] = false)
+        # R: if (xs[j] >= ci.lb[i] & xs[j] <= ci.ub[i]) stops when the condition is NA (an undefined interval, e.g. Inf - Inf)
+        c1 = isnan(ci_lb[i]) ? missing : xs[j] >= ci_lb[i]; c2 = isnan(ci_ub[i]) ? missing : xs[j] <= ci_ub[i]
+        cond = c1 === false || c2 === false ? false : (c1 === missing || c2 === missing) ? missing : true
+        cond === missing && throw(ErrorException("missing value where TRUE/FALSE needed"))
+        cond && (out[i, j] = false)
     end
     if scale
         for i in 1:k

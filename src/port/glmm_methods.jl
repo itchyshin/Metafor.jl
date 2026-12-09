@@ -84,7 +84,7 @@ function vif(x::RmaGlmm; btt=nothing, table::Bool=false, reestimate::Bool=false,
     return RResult{:vif}(res)
 end
 
-formula(x::RmaGlmm) = x.formula_mods
+formula(x::RmaGlmm) = x.formula_mods === nothing ? nothing : deparse_formula(x.formula_mods)    # R: the deparsed formula, "~ablat"
 model_matrix(x::RmaGlmm) = x.X
 se(x::RmaGlmm; type=nothing) = NamedVec(copy(x.coefnames), copy(x.se))   # R: named by the coefficient names
 

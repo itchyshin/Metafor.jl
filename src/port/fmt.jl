@@ -384,7 +384,7 @@ function fmtx(x; digits=4, flag="", quote_=false, names=nothing, kwargs...)
         out = Matrix{String}(undef, size(x.data, 1), nc)
         for j in 1:nc
             j > length(dg) && _stopf("subscript out of bounds")
-            out[:, j] = fmtx(x.data[:, j]; digits=dg[j], flag=flag, kwargs...).values
+            out[:, j] = size(x.data, 1) == 0 ? String[] : fmtx(x.data[:, j]; digits=dg[j], flag=flag, kwargs...).values
         end
         return FmtChar(out, nothing, x.rownames, x.colnames, !quote_)
     end
@@ -402,6 +402,7 @@ function fmtx(x; digits=4, flag="", quote_=false, names=nothing, kwargs...)
         length(xv) != 1 && _fmt_stop("Can only use 'thresh' when 'x' is a scalar.")
         (!_hisna(xv[1]) && abs(xv[1]) <= kw[:thresh]) && (dg = 0)
     end
+    isempty(xv) && return RList(Any[], nothing)      # R: sapply() over a zero-length x returns list()
     out = String[]
     for v in xv
         if _hisna(v)

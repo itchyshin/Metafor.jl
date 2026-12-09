@@ -100,16 +100,22 @@ function _trscientific(x::Float64, digits::Int)
     parse(Int, ex), max(1, length(sig))
 end
 
+# the profile stores R's NA as NaN
+_na_of_nan(v) = [z isa Real && isnan(z) ? missing : z for z in (v isa AbstractArray ? vec(v) : [v])]
+
 """
     format_real(v; digits=7) -> Vector{String}
 
 R's `format()` of a numeric vector (formatReal with `digits` significant digits, scipen 0): fixed notation with a common
-number of decimals unless scientific notation is narrower; NA/NaN as "NA"; all strings padded to a common width.
+number of decimals unless scientific notation is narrower; `missing` (R: NA) as "NA", NaN as "NaN"; all strings padded to a
+common width.
 """
 function format_real(vals; digits::Int=7)
     v = _trvec(vals)
+    isna = Bool[z === missing || z === nothing for z in (vals isa AbstractArray ? vec(vals) : [vals])]
     fin = filter(isfinite, v)
     naflag = any(isnan, v)
+    nanw = any(i -> isnan(v[i]) && !isna[i], eachindex(v)) ? 3 : 2     # width of "NaN" or "NA"
     fixed, rgt, dsci = true, 0, 0
     if !isempty(fin)
         neg = any(<(0), fin)
@@ -127,9 +133,9 @@ function format_real(vals; digits::Int=7)
         wE = neg + (dsci > 0) + dsci + 4 + e
         fixed = wF <= wE
     end
-    out = [isnan(z) ? "NA" : isinf(z) ? (z > 0 ? "Inf" : "-Inf") : fixed ? _fixed(z, rgt) : @sprintf("%.*e", dsci, z)
-           for z in v]
-    w = maximum(length, out; init=naflag ? 2 : 0)
+    out = [isnan(z) ? (isna[i] ? "NA" : "NaN") : isinf(z) ? (z > 0 ? "Inf" : "-Inf") : fixed ? _fixed(z, rgt) : @sprintf("%.*e", dsci, z)
+           for (i, z) in enumerate(v)]
+    w = maximum(length, out; init=naflag ? nanw : 0)
     [lpad(s, w) for s in out]
 end
 
@@ -268,7 +274,7 @@ function _trframe2(io, p)
         _TR_PROFCOLS[i]
     end
     get_(k) = p isa AbstractDict ? p[k] : getproperty(p, Symbol(k))
-    c1, c2 = format_real(get_(k1)), format_real(get_("ll"))
+    c1, c2 = format_real(_na_of_nan(get_(k1))), format_real(_na_of_nan(get_("ll")))     # the profile stores R's NA as NaN
     rn = [string(i) for i in eachindex(c1)]
     w = maximum(length, rn; init=0)
     cols = [c1, c2]; cn = [k1, "ll"]

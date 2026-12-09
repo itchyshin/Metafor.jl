@@ -236,6 +236,8 @@ function permutest_ls(x::RmaLs; exact=false, iter=1000, btt=nothing, att=nothing
     out["ddf.alpha"] = x.ddf_alpha; out["int.only"] = x.int_only; out["int.incl"] = x.int_incl
     out["Z.int.only"] = Z_int_only; out["Z.int.incl"] = x.Z_int_incl; out["permci"] = false
     out["alternative"] = con["alternative"]; out["p2defn"] = con["p2defn"]; out["stat"] = con["stat"]
+    out["coefnames"] = x.coefnames; out["alpha.names"] = x.alphanames       # R: rownames of beta and alpha, used for the plot titles
+    out["class"] = ["permutest.rma.ls", "permutest.rma.uni"]      # R: class(x), so plot_permutest() accepts the result
     out
 end
 

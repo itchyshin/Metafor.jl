@@ -560,7 +560,7 @@ function compare(got, want)::Vector{String}
         haskey(want, "special") && (w2["special"] = want["special"])
         append!(errs, cmp_tagged(vec(gm.data), w2, "matrix"))
     elseif ty == "list"
-        glen = got isa MP.FmtChar ? length(got.values) : got isa AbstractArray ? length(got) : -1
+        glen = got isa MP.FmtChar ? length(got.values) : got isa MP.RList && isempty(got) ? 0 : got isa AbstractArray ? length(got) : -1   # j19: fmtx(numeric(0)) is an empty RList, as R's list()
         glen == want["length"] || return ["list length $glen != $(want["length"])"]
         if got isa AbstractArray
             for (i, e) in enumerate(want["elements"])
