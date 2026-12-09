@@ -1816,7 +1816,24 @@ end
 function es_frame(d)
     (!(d isa AbstractArray) && Tables.istable(d)) ||
         throw(ArgumentError("Unsupported 'data' argument (use a NamedTuple, a Dict, an escalc() result or a table of columns)."))
-    return es_frame(Tables.columntable(d))
+    return es_frame(_table_columns(d))
+end
+
+# Tables.columntable(), except that a DataFrame column with the column metadata "levels" (a factor in R, as stored by
+# load_dataset()) comes back as a factor with that level order. The metadata is disregarded when the column holds a
+# value that is not one of the levels.
+function _table_columns(d)
+    nt = Tables.columntable(d)
+    d isa DataFrames.AbstractDataFrame || return nt
+    cols = map(keys(nt)) do nm
+        col = nt[nm]
+        "levels" in DataFrames.colmetadatakeys(d, nm) || return col
+        lv = String[string(l) for l in DataFrames.colmetadata(d, nm, "levels")]
+        all(x -> ismissing(x) || (x isa AbstractString && x in lv), col) || return col
+        ordered = "ordered" in DataFrames.colmetadatakeys(d, nm) && DataFrames.colmetadata(d, nm, "ordered") === true
+        return EsFactor(lv, Union{Missing,String}[ismissing(x) ? missing : String(x) for x in col], ordered)
+    end
+    return NamedTuple{keys(nt)}(cols)
 end
 function es_frame(x::Escalc)
     x.frame !== nothing && return x.frame

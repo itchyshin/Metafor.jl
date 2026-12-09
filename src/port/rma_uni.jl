@@ -742,7 +742,7 @@ function _fit_data(data)
     end
     data isa AbstractDict && return NamedTuple{Tuple(Symbol.(collect(keys(data))))}(Tuple(collect(values(data))))
     # a DataFrame or any other Tables.jl table
-    (!(data isa AbstractArray) && Tables.istable(data)) && return Tables.columntable(data)
+    (!(data isa AbstractArray) && Tables.istable(data)) && return _table_columns(data)
     if applicable(names, data) && !(data isa AbstractArray)
         nms = String.(collect(names(data)))
         if !isempty(nms) && applicable(getindex, data, nms[1])

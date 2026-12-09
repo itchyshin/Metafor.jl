@@ -41,6 +41,8 @@ function _as_rmalist(x::CumulRma)
 end
 
 as_data_frame(x::Union{MatregPredict,Leave1outRma,CumulRma}) = as_data_frame_list_rma(x)
+# R: an influence() result (class "infl.rma.uni") has no as.data.frame() method; its parts 'inf' and 'dfbs' do
+as_data_frame(::InflRma) = throw(ArgumentError("cannot coerce class ‘\"infl.rma.uni\"’ to a data.frame"))
 as_matrix(x::Union{MatregPredict,Leave1outRma,CumulRma}) = as_matrix_list_rma(x)
 head(x::Union{MatregPredict,Leave1outRma,CumulRma}, n::Integer=6) = head_list_rma(x, n)
 tail(x::Union{MatregPredict,Leave1outRma,CumulRma}, n::Integer=6) = tail_list_rma(x, n)
