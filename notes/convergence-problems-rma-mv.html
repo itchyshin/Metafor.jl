@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Convergence problems with rma.mv()</p><h1>Convergence problems with rma.mv()</h1><p class="check-badge">Checked against R metafor 5.3-4: 43 values; 3 of them differ by more than the tolerance of 1.0e-6 (largest difference 4.9e-6), and the reason is recorded in the details. <a href="../r-check/notes/convergence-problems-rma-mv.html">Details</a></p><h2 id="description">Description</h2>
 <p><code>rma.mv</code> estimates variance components and correlations by maximising a &#40;restricted&#41; likelihood with a numerical optimiser. With many parameters and few data the likelihood surface can be flat or have ridges, and the optimiser may stop without having converged, stop at a worse point than another optimiser, or fail at the starting values. This page shows how such a problem looks and four things to try: another optimiser, more iterations, different starting values and a simpler covariance structure.</p>
 <p>The data are constructed here. No real data are used. Two models are fitted. The first has three nested random effects &#40;cluster, study within cluster, effect size within study&#41; and converges easily. The second is an unstructured covariance matrix &#40;<code>struct &#61; &quot;UN&quot;</code>&#41; for the 4 outcomes within studies, that is 4 variances and 6 correlations estimated from 12 studies; this is the kind of model that gives convergence trouble.</p>

@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Model selection with an all-subsets search (replaces the glmulti page)</p><h1>Model selection with an all-subsets search (replaces the glmulti page)</h1><p class="small see-also">See also the other page on this topic: <a href="model-selection-with-glmulti-and-mumin.html">Model selection and multimodel inference for a meta-regression</a>.</p><p class="check-badge">Checked against R metafor 5.3-4: 43 values, largest difference 5.0e-14 (tolerance 1.0e-6). <a href="../r-check/notes/model-selection-with-glmulti.html">Details</a></p><h2 id="description">Description</h2>
 <p>The example uses the BCG vaccine trials &#40;13 trials, log risk ratio; Julia <code>Metadat.dat_bcg&#40;&#41;</code>&#41; with three candidate moderators: absolute latitude &#40;<code>ablat</code>&#41;, publication year &#40;<code>year</code>&#41; and allocation method &#40;<code>alloc</code>, three levels&#41;. With three terms there are eight models, including the model with no moderator. Larger searches &#40;many terms, interactions&#41; need a smarter search than a full enumeration, which is where <code>glmulti</code> and similar tools help; they are not available here.</p>
 <h2 id="steps">Steps</h2>

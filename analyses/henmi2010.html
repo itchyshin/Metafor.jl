@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Henmi and Copas (2010): a confidence interval that allows for the estimated weights</p><h1>Henmi and Copas (2010): a confidence interval that allows for the estimated weights</h1><p class="check-badge">Checked against R metafor 5.3-4: 33 values, largest difference 3.6e-14 (tolerance 1.0e-6). <a href="../r-check/analyses/henmi2010.html">Details</a></p><h2 id="description">Description</h2>
 <p>The usual confidence interval of a random-effects meta-analysis treats the weights as known. They are not: each weight is <code>1 / &#40;vi &#43; tau^2&#41;</code>, and both the sampling variances <code>vi</code> and the heterogeneity variance <code>tau^2</code> are estimates. With few studies, or with a lot of heterogeneity, the usual interval is then too narrow and covers the true mean less often than the nominal 95 percent. Henmi and Copas &#40;2010, Statistics in Medicine&#41; proposed an interval that accounts for this. In metafor it is the function <code>hc</code>, which takes a fitted <code>rma</code> model. It centres the interval on the fixed-effect estimate and takes the DerSimonian-Laird estimate of <code>tau^2</code> for the width.</p>
 <p>This page uses 16 trials of stimulation of the P6 acupuncture point against postoperative nausea &#40;<code>dat.lee2004</code> from Metadat.jl; the effect size is the log odds ratio, and a negative value favours the treatment&#41;. It fits the usual model, applies <code>hc</code>, and compares the two intervals. A second comparison uses only the first 8 trials, where the difference matters more.</p>

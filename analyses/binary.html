@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a></p><h1>Binary data: Mantel-Haenszel and Peto against inverse variance</h1><p class="check-badge">Checked against R metafor 5.3-4: 44 values, largest difference 3.4e-13 (tolerance 1.0e-6). <a href="../r-check/analyses/binary.html">Details</a></p><h2 id="description">Description</h2>
 <p>Thirteen trials of the BCG vaccine against tuberculosis report, for each trial, how many vaccinated and unvaccinated people did and did not develop the disease. Such a 2 x 2 table per study can be pooled in several ways. The usual inverse-variance method first turns each table into a log odds ratio &#40;or log risk ratio&#41; and its sampling variance, then weights by the inverse of that variance. The Mantel-Haenszel method pools the tables directly with weights built from the cell counts, and Peto&#39;s method pools observed minus expected counts in the vaccinated arm. The last two work without a per-study variance estimate, which makes them behave well when counts are small.</p>
 <p>This page fits all three on the same data with a common-effect &#40;fixed-effect&#41; model, so that differences come only from the way the tables are combined. Data set: <code>dat.bcg</code>, shipped with every version of the package.</p>

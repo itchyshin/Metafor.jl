@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Network meta-analysis from contrasts: glucose-lowering drugs</p><h1>Network meta-analysis from contrasts: glucose-lowering drugs</h1><p class="check-badge">Checked against R metafor 5.3-4: 86 values, largest difference 4.7e-8 (tolerance 1.0e-6). <a href="../r-check/analyses/network-senn2013.html">Details</a></p><h2 id="description">Description</h2>
 <p>A network meta-analysis compares more than two treatments at once. Trials that compare A with B and trials that compare B with C together say something about A against C, even if no trial compared them directly. The contrast-based form of the model needs three things: one row per comparison within a trial, a sampling covariance matrix that knows which rows share a trial arm, and a design matrix with &#43;1 and -1 marking the two treatments of each row &#40;<code>contrmat</code>&#41;. The model is then an ordinary <code>rma.mv</code> meta-regression without an intercept, with one coefficient per treatment against a common reference.</p>
 <p>This page uses <code>dat.senn2013</code> from Metadat.jl: 26 trials of 10 treatments &#40;9 drugs and placebo&#41; in people with type 2 diabetes, with the change in HbA1c &#40;in percentage points; lower is better&#41; as the outcome. One trial has three arms, so there are 27 contrasts and 15 different designs &#40;sets of treatments compared within a trial&#41;. The page builds the contrasts from the arm-level means, fits the consistency model, derives all pairwise comparisons from it, and asks in two ways whether direct and indirect evidence agree.</p>

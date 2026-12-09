@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Computing adjusted effects from a meta-regression</p><h1>Computing adjusted effects from a meta-regression</h1><p class="check-badge">Checked against R metafor 5.3-4: 46 values, largest difference 2.4e-13 (tolerance 1.0e-6). <a href="../r-check/notes/computing-adjusted-effects.html">Details</a></p><h2 id="description">Description</h2>
 <p>A meta-regression gives coefficients, but what readers often want are effects: the expected effect for a type of study, with the other moderators held at a stated value. Such an adjusted effect is a linear combination of the coefficients, so it comes with a standard error and a confidence interval. This page computes adjusted effects in two ways. First, directly with <code>predict</code>, by building the rows of the design matrix for the cases of interest.</p>
 <p>The example uses the BCG vaccine trials &#40;<code>dat.bcg</code>, from Metadat.jl&#41;. The effect size is the log risk ratio, and the model has the allocation method &#40;alternate, random, systematic&#41; and the absolute latitude as moderators. The adjusted effect of each allocation method is the model prediction at the mean latitude of the 13 trials &#40;33.46 degrees&#41;.</p>

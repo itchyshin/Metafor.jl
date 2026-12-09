@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Curved relationships in meta-regression</p><h1>Curved relationships in meta-regression</h1><p class="check-badge">Checked against R metafor 5.3-4: 26 values, largest difference 1.2e-10 (tolerance 1.0e-6). <a href="../r-check/notes/non-linear-meta-regression.html">Details</a></p><h2 id="description">Description</h2>
 <p>A meta-regression with a single numeric moderator fits a straight line through the effect sizes. Many relationships are not straight: an effect may grow quickly at first and then level off, or rise and fall again. A straight line fitted to such data gives a slope that describes no part of the range well, and the lack of fit is counted as heterogeneity.</p>
 <p>A curve can be fitted with the ordinary model-fitting function, because the model only has to be linear in its coefficients, not in the moderator. The moderator is replaced by several columns computed from it &#40;a basis&#41;, and <code>rma</code> estimates one coefficient per column. This page uses two families of bases: polynomials &#40;the moderator, its square, its cube&#41; and a restricted cubic spline, a smooth curve made of cubic pieces joined at chosen points called knots and forced to be a straight line beyond the first and last knot.</p>

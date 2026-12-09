@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Repeated measurements over time: autoregressive structures</p><h1>Repeated measurements over time: autoregressive structures</h1><p class="check-badge">Checked against R metafor 5.3-4: 128 values; 17 of them differ by more than the tolerance of 1.0e-6 (largest difference 8.3e-5), and the reason is recorded in the details. <a href="../r-check/analyses/ishak2007.html">Details</a></p><h2 id="description">Description</h2>
 <p>Studies that follow the same patients often report the outcome at several occasions. The estimates of one study are then dependent in two ways. Their sampling errors are correlated, because the same patients are measured each time, and their true effects are correlated, because a study with a large effect at one occasion tends to have a large effect at the next. A natural model for both is autoregressive: the correlation is strongest between neighbouring occasions and fades as the occasions lie further apart.</p>
 <p>The example is deep-brain stimulation for Parkinson&#39;s disease. Ishak, Platt, Joseph, Hanley and Caro &#40;2007&#41; collected 46 studies that measured motor function with the UPDRS scale before implantation of the stimulator and at up to four occasions afterwards &#40;3 months, 6 months, 12 months and a long-term follow-up&#41;. The effect size is the mean difference from baseline, so negative values mean better motor function. This page is an independent worked example written for this project.</p>

@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
 <h1>Compared with R</h1>
 <p class="project">For each R function: what it is called here, which arguments were renamed, how the results differ, and what was actually compared with R.</p>
 <p>The <strong>status</strong> says what has been measured. Each entry shows one label, the same one its function has on every page; the recorded details below it are quoted without the record's own status words. The label is derived from the records by one rule that is also used on the <a href="reference/index.html">Reference</a> and <a href="verification.html">Verification</a> pages, so one function has one label everywhere. An entry that describes several Julia names shows the weakest of their labels. An entry with no Julia name of its own takes its label from its recorded wording, and is never shown stronger than Group result only. A group of functions gets the label of the first step that applies:</p>
@@ -375,7 +375,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns a named tuple with the likelihood matrix `lls` (studies by xvals, NaN outside each study's confidence interval) plus `trace` and `fig`.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Only measure &quot;GEN&quot; and &quot;OR&quot; are available, as in R; other measures give the same error.</li><li>There is no `data` argument; pass the vectors directly.</li><li>Julia adds `onlyo1`, `addyi`, `addvi`, `draw` and `file`.</li><li>The noncentral hypergeometric density for OR is re-implemented in Julia; the comparison record gives a relative difference of 1.3e-10 from R (R's BiasedUrn rounding).</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Llplot.OR: Julia 1.3e-10 relative; R's BiasedUrn dFNCHypergeo rounding (the Julia implementation agrees with 40-digit mpmath to 1e-15). (group &quot;llplot&quot;; R cases 7 (PETO, RR, RD are R errors); 6 matched (recorded report).; source the project notes section 4) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-plot-cumul-rma" data-native="plot_cumul">

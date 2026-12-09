@@ -76,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="../../r-check/index.html">R checks</a> / Forest plot that keeps missing data</p>
 <h1>Figures checked against R: Forest plot that keeps missing data</h1><p>This page is for readers who want to see the Julia figure beside R's. The lesson <a href="../../plots/missing.html">Forest plot that keeps missing data</a> shows the Julia figure, the Julia code and how to read the plot. Here both figures, both scripts and the known differences are shown.</p>
 <h2 id="what-it-shows">What it shows</h2><p>Risk ratios from the 13 BCG trials after the estimate and sampling variance of two trials were set to missing. With the R default (<code>na.omit</code>) a forest plot drops such trials; with <code>options(na.action=&quot;na.pass&quot;)</code> set before the model is fitted and before <code>forest()</code> is called, the two trials keep their rows, which are left empty (label only, no point or interval). The pooled estimate (diamond) uses the 11 trials with data.</p><p><strong>What to look for.</strong> That the empty rows are still listed, so that a reader sees which trials contributed nothing instead of finding them silently missing.</p><p>R function: <code>forest() with na.action = &quot;na.pass&quot;</code>.</p>
@@ -119,7 +119,7 @@ dev.off()
 </div>
 </div>
 <h2 id="parity-note">Parity note</h2><ul>
-<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-30, R 2026-11-30; this page was built on 2026-12-08.</li>
+<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-30, R 2026-11-30; this page was built on 2026-12-09.</li>
 <li>Julia: metafor for Julia (Metafor 0.1.0), Julia 1.13.4, CairoMakie 0.15.17.</li>
 <li>Julia redraws the list of drawing steps that R makes, so fonts and marker sizes differ a little even when the content agrees.</li>
 <li><strong>Known differences.</strong> This figure exists in R only. The Julia forest functions <code>forest_trace</code> and <code>forest_default_trace</code> always omit rows with missing estimates, whatever the model's <code>na_action</code> was, so the comparison is not possible with the current functions.</li>

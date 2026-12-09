@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</p><h1>Stratified 2 x 2 tables: Mantel-Haenszel and logistic models</h1><p class="check-badge">Checked against R metafor 5.3-4: 80 values, largest difference 3.0e-7 (tolerance 1.0e-6). <a href="../r-check/analyses/rothman2008.html">Details</a></p><h2 id="description">Description</h2>
 <p>A classic task in epidemiology is to pool the exposure-disease association across strata &#40;age bands, centres, studies&#41; without letting the strata confound the comparison. This page does it for a small, invented set of eight 2 x 2 tables &#40;exposed or unexposed against disease or no disease&#41;, using four tools of the metafor family: <code>escalc</code> for the per-stratum log odds ratios, <code>rma.mh</code> for Mantel-Haenszel pooling of odds ratios, risk ratios and risk differences, <code>to.table</code> to arrange the counts as a 2 x 2 x 8 array, and <code>rma.glmm</code> for logistic-model alternatives that work on the counts directly.</p>
 <p>The counts are made up for this page &#40;they are not from any book or study&#41; and include one stratum with an empty cell, to show that Mantel-Haenszel pooling copes with it. The page is an original write-up inspired by the stratified-table examples in an epidemiology textbook that the metafor project site works through &#40;see the credit line at the end&#41;.</p>

@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-08 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-08, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</p><h1>Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</h1><p class="check-badge">Checked against R metafor 5.3-4: 58 values, largest difference 3.9e-9 (tolerance 1.0e-6). <a href="../r-check/analyses/konstantopoulos2011.html">Details</a></p><h2 id="description">Description</h2>
 <p>Konstantopoulos &#40;2011, Research Synthesis Methods&#41; describes a multilevel model for meta-analyses in which several effect sizes come from the same higher-level unit, such as a paper, a lab or, here, a school district. True effects from the same district tend to be more alike than true effects from different districts, so the model has two random effects: one for districts &#40;variance between districts&#41; and one for effect sizes within a district &#40;variance within districts&#41;. In metafor this is <code>rma.mv</code> with <code>random &#61; ~ 1 | district/school</code>.</p>
 <p>This page uses <code>dat.konstantopoulos2011</code> from Metadat.jl: 56 standardised mean differences comparing student achievement under a modified school calendar with a conventional one, from 11 districts. It fits the usual two-level model for contrast, the three-level model, profile-likelihood confidence intervals and likelihood-ratio tests for the two variance components, and profile plots, and shows what goes wrong when the nesting is specified incorrectly.</p>
