@@ -45,27 +45,27 @@ const FRESH_SOURCES = [("jl-escalc/evidence-jl-escalc-fresh.jl", "jl-escalc"),
                        ("jl-matreg-methods-fix1/evidence-jl-matreg-methods-fresh-fix1.jl", "jl-matreg-methods-fix1"),     # 5 Dec 2026: coef, vcov, sigma, AIC, BIC of matreg fits
                        ("jl-model-utils-fix1/evidence-jl-model-utils-fresh-fix1.jl", "jl-model-utils-fix1"),             # 5 Dec 2026 (Day 4): formula, model.matrix, update, simulate, rnorm, set.seed, refused plot methods
                        ("jl-listrma-fix1/evidence-jl-listrma-fresh-fix1.jl", "jl-listrma-fix1"),                         # 5 Dec 2026 (Day 4): list.rma / vcovmat containers, as.data.frame coercions
-                       ("jl-bias-infl-prints-r2-fix1/evidence-jl-bias-infl-prints-fresh-fix1.jl", "jl-bias-infl-prints-r2-fix1"),   # round 13 (7 Dec 2026): post-fix rerun, not blind; replaces the 5 Dec record: rtext_* printing of bias / influence results, subset_list_rma
+                       ("jl-bias-infl-prints-r2-fix1-j19/evidence-jl-bias-infl-prints-fresh-fix1.jl", "jl-bias-infl-prints-r2-fix1-j19"),   # round 13 (7 Dec 2026): post-fix rerun, not blind; replaces the 5 Dec record: rtext_* printing of bias / influence results, subset_list_rma
                        ("jl-fit-prints-sel-r2-r3-fix1/evidence-jl-fit-prints-sel-fresh-r3-fix1.jl", "jl-fit-prints-sel-r2-r3-fix1"),   # round 11 (6 Dec 2026): third run on the current source, supersedes the -r2-r2 record (5 Dec 2026, round 6, clean redo; the first jl-fit-prints-sel folder is not used): rtext of fits, confint_rma_mv / selmodel, plot_selmodel, plot_permutest, points_regplot, addpoly
                        ("jl-matrix-helpers-r2-r3-fix1/evidence-jl-matrix-helpers-fresh-r3-fix1.jl", "jl-matrix-helpers-r2-r3-fix1"),   # round 11 (6 Dec 2026): third run on the current source, supersedes the -r2-r2 record (5 Dec 2026, round 6, clean redo; the first jl-matrix-helpers folder is not used): contrmat, pairmat, vec2mat, cmicalc, se, se_rma, getmfopt
-                       ("jl-fits/evidence-jl-fits-fresh.jl", "jl-fits"),
+                       ("jl-fits-j21/evidence-jl-fits-fresh.jl", "jl-fits-j21"),
                        ("jl-plots/evidence-jl-plots-fresh.jl", "jl-plots"),
                        ("jl-resid-influence-allclasses-r4/evidence-jl-resid-influence-allclasses-fresh-r4.jl", "jl-resid-influence-allclasses-r4"),   # round 12 (6 Dec 2026): fourth run, supersedes the third run (same counts); earlier: third run (round 11, one harness fix) and the -r2 record (5 Dec 2026, round 7): residuals ... ranef on all six model classes
-                       ("jl-predict-confint-allclasses-r2/evidence-jl-predict-confint-allclasses-fresh-r2.jl", "jl-predict-confint-allclasses-r2"),   # 5 Dec 2026 (round 7): predict, confint, anova, coef, vcov, fitstats, logLik, AIC, BIC, summary on all six classes
+                       ("jl-predict-confint-allclasses-r2-j21/evidence-jl-predict-confint-allclasses-fresh-r2.jl", "jl-predict-confint-allclasses-r2-j21"),   # 5 Dec 2026 (round 7): predict, confint, anova, coef, vcov, fitstats, logLik, AIC, BIC, summary on all six classes
                        ("jl-update-simulate-allclasses-r2/evidence-jl-update-simulate-allclasses-fresh-r2.jl", "jl-update-simulate-allclasses-r2"),
-                       ("jl-lastnames-r3-fix1/evidence-jl-lastnames-fresh-r3-fix1.jl", "jl-lastnames-r3-fix1"),   # round 11 (6 Dec 2026): third run on the current source, same counts as -r2, supersedes it (5 Dec 2026, round 7): 32 names that had no R evidence (deltamethod family, datasets, list/frame helpers, se_rma, rtext_*, format helpers)
+                       ("jl-lastnames-r3-fix1-j21/evidence-jl-lastnames-fresh-r3-fix1.jl", "jl-lastnames-r3-fix1-j21"),   # round 11 (6 Dec 2026): third run on the current source, same counts as -r2, supersedes it (5 Dec 2026, round 7): 32 names that had no R evidence (deltamethod family, datasets, list/frame helpers, se_rma, rtext_*, format helpers)
                        # round 10 (6 Dec 2026): six wide comparisons, appended after the round 9 ones, so a name that an earlier record covers stays with that record and the weakest label wins
                        ("jl-w2-result-classes-r4-j18/evidence-jl-w2-result-classes-r4-j18-fresh.jl", "jl-w2-result-classes-r4-j18"),   # round 13: post-fix rerun, not blind; 23 result types
-                       ("jl-w2-text-formula-utils-r4-j18/evidence-jl-w2-text-formula-utils-r4-j18-fresh.jl", "jl-w2-text-formula-utils-r4-j18"),   # round 13: post-fix rerun, not blind; text, formula and utility helpers
-                       ("jl-w2-listrma-coercion-thin-r3-j18/evidence-jl-w2-listrma-coercion-thin-r3-j18-fresh.jl", "jl-w2-listrma-coercion-thin-r3-j18"),   # round 13: post-fix rerun, not blind; coercions of list.rma-like results, vcov_mat, matreg predict and sigma
-                       ("jl-w2-plot-data-thin-r2-fix1-j18/evidence-jl-w2-plot-data-thin-fresh-r2-j18.jl", "jl-w2-plot-data-thin-r2-fix1-j18"),   # round 12: post-fix rerun, supersedes the first comparison;                           # plot data of 22 thinly covered plot names
-                       ("jl-w2-summary-sel-matreg-objects-r3/evidence-jl-w2-summary-sel-matreg-objects-fresh-r3.jl", "jl-w2-summary-sel-matreg-objects-r3"),   # round 13: post-fix rerun, not blind; summary, call, selmodel confint and matreg objects
-                       ("jl-w2-escalc-frame-containers-r3-fix1-j18/evidence-jl-w2-escalc-frame-containers-r3-fresh-j18.jl", "jl-w2-escalc-frame-containers-r3-fix1-j18"),   # round 13: post-fix rerun, not blind; escalc, frame, factor and container classes
+                       ("jl-w2-text-formula-utils-r4-j21/evidence-jl-w2-text-formula-utils-r4-j21-fresh.jl", "jl-w2-text-formula-utils-r4-j21"),   # round 13: post-fix rerun, not blind; text, formula and utility helpers
+                       ("jl-w2-listrma-coercion-thin-r3-j21/evidence-jl-w2-listrma-coercion-thin-r3-j21-fresh.jl", "jl-w2-listrma-coercion-thin-r3-j21"),   # round 13: post-fix rerun, not blind; coercions of list.rma-like results, vcov_mat, matreg predict and sigma
+                       ("jl-w2-plot-data-thin-r2-fix1-j21/evidence-jl-w2-plot-data-thin-fresh-r2-j21.jl", "jl-w2-plot-data-thin-r2-fix1-j21"),   # round 12: post-fix rerun, supersedes the first comparison;                           # plot data of 22 thinly covered plot names
+                       ("jl-w2-summary-sel-matreg-objects-r3-j21/evidence-jl-w2-summary-sel-matreg-objects-fresh-r3.jl", "jl-w2-summary-sel-matreg-objects-r3-j21"),   # round 13: post-fix rerun, not blind; summary, call, selmodel confint and matreg objects
+                       ("jl-w2-escalc-frame-containers-r3-fix1-j21/evidence-jl-w2-escalc-frame-containers-r3-fresh-j21.jl", "jl-w2-escalc-frame-containers-r3-fix1-j21"),   # round 13: post-fix rerun, not blind; escalc, frame, factor and container classes
                        # round 11 (6 Dec 2026): appended after round 10, so a name that an earlier record covers stays with that record and the weakest label wins
                        ("jl-mv-cholesky-r2/evidence-jl-mv-cholesky-fresh.jl", "jl-mv-cholesky-r2"),                                         # Cholesky residuals and NA rows of rma.mv fits (confirmation rerun; the first run's source changed during it)
                        ("jl-progbar/evidence-jl-progbar-fresh.jl", "jl-progbar"),                                                              # progbar / parallel / ncpus / cl arguments of the influence functions
                        ("jl-emmprep-r3-fix1/evidence-jl-emmprep-r3-fresh-fix1.jl", "jl-emmprep-r3-fix1"),                                                  # emmprep and emmeans: post-fix rerun of 7 Dec 2026, not blind (replaces jl-emmprep)
-                       ("jl-argsweep-r4-j18/evidence-jl-argsweep-fresh-r4-j18.jl", "jl-argsweep-r4-j18")]                                                  # argument sweep (round 13 rerun), rewritten to one record per Julia name (argsweep_records below)
+                       ("jl-argsweep-r4-j21/evidence-jl-argsweep-fresh-r4-j21.jl", "jl-argsweep-r4-j21")]                                                  # argument sweep (round 13 rerun), rewritten to one record per Julia name (argsweep_records below)
 # Round 9 (6 Dec 2026): the six lanes ending in -r2 above are post-fix reruns (the Julia code was changed after the first comparison, with the failing cases in view; R was not rerun).
 # Each SUPERSEDES the record of the same comparison from 5 Dec 2026 at the same place in this list; the first record is no longer read. _R9_BASE gives the 5 Dec lane
 # name that the round 6 and round 7 tables below (renames, wording rules, notes) are keyed by.
@@ -342,7 +342,7 @@ const ARGSWEEP_RECLASS = Dict{Tuple{String,String},String}()
 const ARGSWEEP_WEAK = Set([("permutest.rma.ls", "btt"), ("selmodel.rma.uni", "prec")])
 const ARGSWEEP_WEAK_FN = Set(["rma.glmm", "print.rma.glmm"])
 _tsv(path) = [split(l, '\t'; keepempty = true) for l in readlines(path)]
-function argsweep_records(recs::Vector{Ev}, rowsf::AbstractString, clsf::AbstractString)
+function argsweep_records(recs::Vector{Ev}, rowsf::AbstractString, clsf::AbstractString; nowlane::AbstractString = "jl-argsweep-r4-j18")
     rows = _tsv(rowsf); rh = rows[1]; ci(h, n) = findfirst(==(n), h)
     R = [Dict(rh[j] => r[j] for j in eachindex(rh)) for r in rows[2:end]]
     cls = _tsv(clsf); ch = cls[1]
@@ -361,7 +361,7 @@ function argsweep_records(recs::Vector{Ev}, rowsf::AbstractString, clsf::Abstrac
     end
     ne3 = count(isE3, R); ne3 == 7 || warn!("argument sweep: $ne3 rows of the open question on ignored arguments found, 7 expected")
     sanit(x) = replace(replace(replace(String(x), ';' => ','), r"\bthe port\b" => "Julia"), "gap to Julia" => "difference from Julia")
-    history = argsweep_history()
+    history = argsweep_history(nowlane)
     out = Ev[]
     for n in sort(collect(keys(nm2rows)))
         rs = nm2rows[n]
@@ -506,7 +506,7 @@ _r13_history(lane0) = get!(_R13_HISTORY, lane0) do
     up = count(k -> new[k] && !get(old, k, false), keys(new)); down = count(k -> !new[k] && get(old, k, false), keys(new))
     " Counts of the whole comparison, read from the stored results of each run: " * join(parts, "; ") * ". Against the run before it, cases that went from not matching to matching: $up; from matching to not matching: $down."
 end
-function argsweep_history()
+function argsweep_history(nowlane::AbstractString = "jl-argsweep-r4-j18")
     ok = ("match", "both_stop")
     function load(folder)
         f = _fresh_path("$folder/rows-jl-argsweep.tsv"); f === nothing && return nothing
@@ -517,13 +517,13 @@ function argsweep_history()
     any(isnothing, (second, third, fourth)) && return ""
     say(d) = (n(v) = count(==(v), values(d)); "match $(n("match")), differs $(n("differs")), rejected by Julia (R returns, Julia stops) $(n("rejected")), both stop $(n("both_stop")), not comparable $(n("not_comparable")), not swept $(n("not_swept"))")
     up = count(k -> fourth[k] in ok && !(get(third, k, "") in ok), keys(fourth)); down = count(k -> !(fourth[k] in ok) && get(third, k, "") in ok, keys(fourth))
-    "Post-fix rerun of 7 December 2026, not blind: the Julia code was changed with the failing rows in view and only the Julia side was run again, against the unchanged R results. An earlier first run showed faults of the comparison script; they were corrected with its results in view, it is superseded and not used. Counts over all $(length(fourth)) rows, read from the row tables of each run. Corrected run: $(say(second)). Rerun of 6 December: $(say(third)). This rerun: $(say(fourth)). Rows that went from not matching to matching since the rerun of 6 December: $up; the other way: $down. No independent check of this rerun is recorded. The source was an uncommitted working copy, so the result holds for that state only. Profile of rma.mv for gamma2 still counts as differing, in one printed line at a value near 4e-12 that R itself changes under the jitter." * _argsweep_j18_sentence(fourth, load("jl-argsweep-r4-j18"))
+    "Post-fix rerun of 7 December 2026, not blind: the Julia code was changed with the failing rows in view and only the Julia side was run again, against the unchanged R results. An earlier first run showed faults of the comparison script; they were corrected with its results in view, it is superseded and not used. Counts over all $(length(fourth)) rows, read from the row tables of each run. Corrected run: $(say(second)). Rerun of 6 December: $(say(third)). This rerun: $(say(fourth)). Rows that went from not matching to matching since the rerun of 6 December: $up; the other way: $down. No independent check of this rerun is recorded. The source was an uncommitted working copy, so the result holds for that state only. Profile of rma.mv for gamma2 still counts as differing, in one printed line at a value near 4e-12 that R itself changes under the jitter." * _argsweep_j18_sentence(fourth, load("jl-argsweep-r4-j18"), nowlane == "jl-argsweep-r4-j18") * (nowlane == "jl-argsweep-r4-j21" ? _argsweep_j21_sentence(load("jl-argsweep-r4-j18"), load("jl-argsweep-r4-j21")) : "")
 end
-function _argsweep_j18_sentence(before, now)
+function _argsweep_j18_sentence(before, now, own::Bool = true)
     now === nothing && return ""
     ok = ("match", "both_stop")
     up = count(k -> now[k] in ok && !(get(before, k, "") in ok), keys(now)); down = count(k -> !(now[k] in ok) && get(before, k, "") in ok, keys(now))
-    " Run once more on 8 December 2026 (not blind) after further changes of the Julia code, with the same calls, tolerances and stored R results; the rows of this record are those of that run. Rows that went from not matching to matching: $up; the other way: $down."
+    " Run once more on 8 December 2026 (not blind) after further changes of the Julia code, with the same calls, tolerances and stored R results; $(own ? "the rows of this record are those of that run" : "the rows of the later run described below replace them"). Rows that went from not matching to matching: $up; the other way: $down."
 end
 const _R13_NOTE = " Post-fix rerun of 7 December 2026, not blind: after the earlier run of this comparison the Julia code was changed by someone who could see which cases failed, and only the Julia side was run again against the stored R results (R 4.6.0 with metafor 5.3-4; R was not run again; the case list, tolerances and R results are unchanged copies). A match here shows that a known difference is gone, not that Julia agrees on unseen inputs. This record replaces the record of the earlier run. The Julia code was an uncommitted working copy, so the result holds for that state only, not for a commit. No independent check of this rerun is recorded, and the full Julia test suite was not run."
 const _R13_LANE_NOTE = Dict(
@@ -671,6 +671,52 @@ function _j18_note(lane)
     (lane == "jl-w2-result-classes-r4-j18" ? " One fault of the comparison script was repaired after the results had been seen: an element that is NULL in R and held as nothing in Julia is no longer counted as a missing name." : "")
 end
 
+# 9 December 2026: ten comparisons were copied to folders ending in -j21 (one in -j19; the argument sweep also in an intermediate -j20 that is not read) and run again on the Julia
+# code as changed since the -j18 runs. Every one is a post-fix rerun, not blind: the Julia side only, against the stored R results. A -j19 / -j21 folder is read through the
+# folder of the run it replaces (second field), so the tables of the earlier rounds apply unchanged. (read-through lane, folder compared with, results file)
+const _J21 = Dict(
+    "jl-lastnames-r3-fix1-j21" => ("jl-lastnames-r3-fix1", "jl-lastnames-r3-fix1", "results-jl-lastnames.json"),
+    "jl-w2-summary-sel-matreg-objects-r3-j21" => ("jl-w2-summary-sel-matreg-objects-r3", "jl-w2-summary-sel-matreg-objects-r3", "results-jl-w2-summary-sel-matreg-objects.json"),
+    "jl-predict-confint-allclasses-r2-j21" => ("jl-predict-confint-allclasses-r2", "jl-predict-confint-allclasses-r2", "results-jl-predict-confint-allclasses.json"),
+    "jl-fits-j21" => ("jl-fits", "jl-fits", "results-jl-fits.json"),
+    "jl-w2-text-formula-utils-r4-j21" => ("jl-w2-text-formula-utils-r4-j18", "jl-w2-text-formula-utils-r4-j18", "results-jl-w2-text-formula-utils-r2.json"),
+    "jl-w2-listrma-coercion-thin-r3-j21" => ("jl-w2-listrma-coercion-thin-r3-j18", "jl-w2-listrma-coercion-thin-r3-j18", "results-jl-w2-listrma-coercion-thin.json"),
+    "jl-w2-plot-data-thin-r2-fix1-j21" => ("jl-w2-plot-data-thin-r2-fix1-j18", "jl-w2-plot-data-thin-r2-fix1-j18", "results-jl-w2-plot-data-thin.json"),
+    "jl-w2-escalc-frame-containers-r3-fix1-j21" => ("jl-w2-escalc-frame-containers-r3-fix1-j18", "jl-w2-escalc-frame-containers-r3-fix1-j18", "results-jl-w2-escalc-frame-containers.json"),
+    "jl-bias-infl-prints-r2-fix1-j19" => ("jl-bias-infl-prints-r2-fix1", "jl-bias-infl-prints-r2-fix1", "results-jl-bias-infl-prints.json"),
+    "jl-argsweep-r4-j21" => ("jl-argsweep-r4-j18", "jl-argsweep-r4-j18", "results-jl-argsweep.json"))
+const _J21_EXTRA = Dict(
+    "jl-lastnames-r3-fix1-j21" => " Open, not hidden: two cases that matched before now differ. format_real now writes \"NaN\" where R's NA_real_ input prints \"NA\" (cases format_real/allna and format_real/na-mix). Julia cannot tell NA from NaN in a Float64, and the comparison hands R's NA to Julia as NaN, so the difference is one of the comparison and of the number type together; it is not repaired. The case format_real/nan (R's own NaN) now matches. In this folder's own copy of the script that writes the record, one stale cause pattern (for format_real/nan, which no longer fails) was commented out so that the script runs; nothing else in the script, the R results or the tolerances was changed.",
+    "jl-w2-summary-sel-matreg-objects-r3-j21" => " No verdict changed.",
+    "jl-predict-confint-allclasses-r2-j21" => " No verdict changed.",
+    "jl-fits-j21" => " No verdict changed. The run script was repaired to read the inputs from its own folder instead of the folder of the earlier run (a path, not a comparison rule).",
+    "jl-w2-text-formula-utils-r4-j21" => " One case now matches (formula/glmm_mods/default).",
+    "jl-w2-listrma-coercion-thin-r3-j21" => " No verdict changed. The script that writes the record now writes a file named for this run.",
+    "jl-w2-plot-data-thin-r2-fix1-j21" => " Three cases now match (llplot with a zero cell: OR-zero-addviF, OR-zero-addyiF, OR-zero-onlyo1). The script that writes the record now writes a file named for this run.",
+    "jl-w2-escalc-frame-containers-r3-fix1-j21" => " One case now matches (FmtChar/fmtx-empty/value). The script that writes the record now writes a file named for this run.",
+    "jl-bias-infl-prints-r2-fix1-j19" => " A fault of the comparison script was repaired after the results had been seen: R's hettest() forces a bootstrap for test = \"ksn\", \"ksx2\", \"adn\" and \"adx2\", and the four cases passed no seed, so R's own p-value was a Monte Carlo value and Julia could not match it. The four cases now pass seed = 11 on both sides, and R was run again for these four cases only (R 4.6.0, metafor 5.3.4); every other R result and the tolerances are unchanged. Two cases still differ: the sign of \"-0.0000\" in one regtest print, and an R error for a flag that Julia does not raise.")
+function _j21_note(lane)
+    orig, base, file = _J21[lane]
+    function verdicts(l)
+        d = JSON.parsefile(joinpath(W5, l, file)); c = d isa AbstractDict ? d["cases"] : d
+        ok(v) = haskey(v, "verdict") ? v["verdict"] == "match" : get(v, "pass", get(v, "passed", false)) === true
+        Dict{String,Bool}(c isa AbstractDict ? (String(k) => ok(v) for (k, v) in c) : (String(get(v, "id", get(v, "rcase", ""))) => ok(v) for v in c))
+    end
+    old = verdicts(base); new = verdicts(lane)
+    keys(old) == keys(new) || warn!("$lane: the case ids differ from those of the run before")
+    up = count(k -> new[k] && !get(old, k, false), keys(new)); down = count(k -> !new[k] && get(old, k, false), keys(new))
+    " Post-fix rerun, not blind (9 December 2026, folder $lane): the Julia side was run again on the Julia code as changed since the run before, with the same cases, tolerances and stored R results" *
+    (lane == "jl-bias-infl-prints-r2-fix1-j19" ? " apart from the four re-seeded cases named below" : "") * ". Cases of the whole comparison that matched: " *
+    "$(count(values(old))) of $(length(old)) before, $(count(values(new))) of $(length(new)) now; from not matching to matching: $up; from matching to not matching: $down. No independent check of this rerun is recorded." *
+    get(_J21_EXTRA, lane, "")
+end
+function _argsweep_j21_sentence(before, now)
+    now === nothing && return ""
+    ok = ("match", "both_stop")
+    up = count(k -> now[k] in ok && !(get(before, k, "") in ok), keys(now)); down = count(k -> !(now[k] in ok) && get(before, k, "") in ok, keys(now))
+    " Run once more on 9 December 2026 (post-fix rerun, not blind; folders jl-argsweep-r4-j20 and jl-argsweep-r4-j21, the rows of this record are those of the second) after further changes of the Julia code, with the same calls, tolerances and stored R results. One fault of the comparison script was repaired after the results had been seen: the text of a call such as fmtt(2.5, \"z\", pval = 0.012, call = TRUE) was compared in its deparse form on the Julia side and in its print form on the R side, which are the same call; the Julia side now uses the print form. That row (fmtt, call) still counts as not comparable, because the rule for using the text of a value case is unchanged and the base call of fmtt differs. Two rows moved from rejected by Julia to differs because the Julia code now accepts those arguments (plot of permutest: alpha and QS) and the result then differs from R. Rows that went from not matching to matching since the run of 8 December: $up; the other way: $down."
+end
+
 # the file of a record: its own folder first, the unchanged copy in evidence_fresh/ if that folder is missing (logged)
 function _fresh_path(rel)
     p = joinpath(W5, rel)
@@ -683,7 +729,8 @@ end
 function _load_fresh()
     out = Ev[]
     function add!(e::Ev, lanef, srcfile)
-        lanej = haskey(_J18, lanef) ? _J18[lanef][1] : lanef
+        lane21 = haskey(_J21, lanef) ? _J21[lanef][1] : lanef     # a -j19 / -j21 folder is read through the folder of the run it replaces
+        lanej = haskey(_J18, lane21) ? _J18[lane21][1] : lane21
         lanep = haskey(_J17, lanej) ? _J17[lanej][1] : lanej
         lane0 = haskey(_FIX1, lanep) ? _FIX1[lanep][1] : lanep
         lane1 = get(_R13_PREV, lane0, lane0)      # round 13 first, then round 12
@@ -723,21 +770,22 @@ function _load_fresh()
                                  " and cases where R's own to.wide stops with an internal error and Julia returns a table") * _fix1_note(lanep)
         end
         haskey(_J17, lanej) && (note *= _j17_note(lanej))
-        haskey(_J18, lanef) && !startswith(lanef, "jl-argsweep") && (note *= _j18_note(lanef))
+        haskey(_J18, lane21) && !startswith(lane21, "jl-argsweep") && (note *= _j18_note(lane21))
+        haskey(_J21, lanef) && !startswith(lanef, "jl-argsweep") && (note *= _j21_note(lanef))
         nm = vcat([get(FRESH_NAME_MAP, (l0, n), [n]) for n in e.names]...)
         nm == e.names || push!(FRESH_LOG, "record $(id) of lane $(lane): names $(e.names) listed as $(nm) (the first is not an export)")
         push!(out, Ev(id, w(e.title), nm, copy(e.loose), w(e.rcases * get(_R7_TOL_ADD, (l0, e.id), "")), w(e.julia), w(e.gaps), w(e.source), w(note)))
     end
     for (rel, lane) in FRESH_SOURCES
-        lane in FRESH_SKIP && (push!(FRESH_LOG, "lane $(lane) left out (METAFOR_FRESH_SKIP)"); continue)
+        (lane in FRESH_SKIP || haskey(_J21, lane) && _J21[lane][1] in FRESH_SKIP) && (push!(FRESH_LOG, "lane $(lane) left out (METAFOR_FRESH_SKIP)"); continue)
         p = _fresh_path(rel); p === nothing && continue
         m = Module(:FreshRecords)
         Base.include(m, p)
         evs = [Ev(e.id, e.title, e.names, e.loose, e.rcases, e.julia, e.gaps, e.source, e.note) for e in Base.invokelatest(getproperty, m, :EVIDENCE_FRESH)]
-        if lane in ("jl-argsweep-r4", "jl-argsweep-r4-j18")     # round 11 (r2), round 12 (r3), round 13 (r4): one record per Julia name, made from the comparison's own tables of rows and causes
+        if lane in ("jl-argsweep-r4", "jl-argsweep-r4-j18", "jl-argsweep-r4-j21")     # round 11 (r2), round 12 (r3), round 13 (r4): one record per Julia name, made from the comparison's own tables of rows and causes
             rf = _fresh_path("$lane/rows-jl-argsweep.tsv"); cf = _fresh_path("$lane/classification.tsv")
             (rf === nothing || cf === nothing) && continue
-            evs = argsweep_records(evs, rf, cf)
+            evs = argsweep_records(evs, rf, cf; nowlane = lane)
         end
         for e in evs; add!(e, lane, p); end
     end
