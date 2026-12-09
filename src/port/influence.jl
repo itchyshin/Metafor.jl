@@ -397,10 +397,16 @@ function cumul(x::Union{RmaUni,MhPetoRefit}; order=nothing, digits=nothing, tran
     mhp = x isa MhPetoRefit
     (na == "na.fail" && !all(x.not_na)) && throw(ArgumentError("Missing values in data."))
     mhp || x.int_only || throw(ArgumentError("Method only applicable to models without moderators."))
+    flev = nothing
     if order === nothing
         orvar = collect(1:x.k_all); collapse = false
     else
         orvar = collect(order)
+        # R: a factor is sorted by its integer codes (level order), not alphabetically; its labels come back at the end
+        if order isa Union{Metafor.EsFactor,Metafor.EscalcMethods.EFactor}
+            flev = String[string(l) for l in order.levels]
+            orvar = Union{Missing,Int}[ismissing(v) ? missing : findfirst(==(string(v)), flev) for v in orvar]
+        end
         # R warns when order() is used in 'order' (a permutation, not a variable to sort by); Julia cannot see the call,
         # so warn when the argument is a non-identity permutation of 1:k
         if eltype(orvar) <: Integer && length(orvar) > 1 && sort(orvar) == 1:length(orvar) && orvar != 1:length(orvar)
@@ -451,7 +457,7 @@ function cumul(x::Union{RmaUni,MhPetoRefit}; order=nothing, digits=nothing, tran
                            "Qp" => cols["QEp"][s], "I2" => cols["I2"][s], "H2" => cols["H2"][s])
     mhp || (out["tau2"] = cols["tau2"][s])
     if collapse
-        out["slab"] = _str.(uorvar[s]); out["slab.null"] = false
+        out["slab"] = flev === nothing ? _str.(uorvar[s]) : flev[uorvar[s]]; out["slab.null"] = false
     else
         out["slab"] = Metafor._rslab(_cumul_slab_null(x), slab[s]); out["ids"] = ids[s]; out["slab.null"] = _cumul_slab_null(x)   # R: x$slab.null
         # R: data <- x$data[order, , drop=FALSE]; out$data <- data[show, , drop=FALSE] (no element when the fit had
@@ -459,7 +465,7 @@ function cumul(x::Union{RmaUni,MhPetoRefit}; order=nothing, digits=nothing, tran
         d = _cumul_fit_data(mhp ? x.fit : x)
         d === nothing || (out["data"] = (; (k => v[o[s]] for (k, v) in pairs(d))...))
     end
-    out["order"] = uorvar[s]           # R: the (sorted) values of 'order' as they are, whole numbers 1..k by default
+    out["order"] = flev === nothing ? uorvar[s] : flev[uorvar[s]]           # R: the (sorted) values of 'order' as they are, whole numbers 1..k by default
     if !mhp && x.test in ("knha", "adhoc", "t")
         out["tval"] = pop!(out, "zval")
     end

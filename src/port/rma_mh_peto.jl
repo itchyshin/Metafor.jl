@@ -158,6 +158,16 @@ function _chksubset(x, k::Int)
     return Bool[i in ix for i in 1:k]
 end
 
+# R evaluates `slab` inside `data`: a Symbol (or a String naming a column) picks that column of `data`
+function _slab_from_data(slab, data)
+    data === nothing && return slab
+    (slab isa Symbol || slab isa AbstractString) || return slab
+    cols = data isa Union{AbstractDict,NamedTuple} ? data : _fit_data(data)
+    haskey(cols, Symbol(slab)) || return slab
+    v = cols[Symbol(slab)]
+    return v isa AbstractVector ? collect(v) : v
+end
+
 # R: slab handling shared by rma.mh / rma.peto (and rma.uni)
 function _slab_setup(slab, k)
     if slab === nothing
@@ -248,6 +258,7 @@ function _rma_mh_fit(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothi
                 x1i=nothing, x2i=nothing, t1i=nothing, t2i=nothing,
                 measure::AbstractString="OR", data=nothing, slab=nothing, subset=nothing,
                 add=1 / 2, to="only0", drop00=true, correct::Bool=true, level=95, verbose=false, digits=nothing, kwargs...)
+    slab = _slab_from_data(slab, data)
     measure = String(measure)
     measure in ("OR", "RR", "RD", "IRR", "IRD") ||
         throw(ArgumentError("Mantel-Haenszel method can only be used with measures OR, RR, RD, IRR, and IRD."))
@@ -458,6 +469,7 @@ rma_peto(; kwargs...) = _record_mhpeto_call!(_rma_peto_fit(; kwargs...), rma_pet
 function _rma_peto_fit(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing,
                   data=nothing, slab=nothing, subset=nothing,
                   add=1 / 2, to="only0", drop00=true, level=95, verbose=false, digits=nothing, kwargs...)
+    slab = _slab_from_data(slab, data)
     pr = _mh_prepare(add, to, drop00)
     addv = [pr.add1, pr.add2]; tov = [pr.to1, pr.to2]; dropv = [pr.d1, pr.d2]
     ai_ = _getx(ai, data); bi_ = _getx(bi, data); ci_ = _getx(ci, data); di_ = _getx(di, data)
