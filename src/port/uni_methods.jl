@@ -179,6 +179,7 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
         (hetvar isa Real || (hetvar isa AbstractArray && eltype(hetvar) <: Real)) ||
             throw(ArgumentError("Argument 'hetvar' must be a numeric vector."))
     else
+        ls && hetvar !== nothing && @warn "Extra argument ('hetvar') disregarded."
         hetvar = nothing
     end
     adjust isa Bool || throw(ArgumentError("Argument 'adjust' must be a logical."))
@@ -307,13 +308,17 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
         pi_lb = pred .- crit .* pi_se; pi_ub = pred .+ crit .* pi_se
         if prob !== nothing
             adjust && throw(ArgumentError("Cannot use 'prob' argument when adjust=TRUE."))
-            probs = prob isa AbstractString ? String(prob) : string(prob)      # R: grepl("<", prob) / gsub() coerce a number to text
-            lower = occursin("<", probs)
+            # R: grepl("<", prob) / gsub() coerce a number to text; with a vector the first element decides lower.tail (pnorm()
+            # and pt() use the first value) and parse(text = ) / eval() return the value of the last element
+            pvec = (prob isa AbstractVector || prob isa Tuple) ? collect(prob) : [prob]
+            probs = pvec[end] isa AbstractString ? String(pvec[end]) : string(pvec[end])
+            lower = occursin("<", pvec[1] isa AbstractString ? String(pvec[1]) : string(pvec[1]))
             pv = tryparse(Float64, replace(probs, r"[<=>]" => ""))
             if pv !== nothing
                 probval = [begin z = (pv - pred[i]) / pi_se[i]
+                    dfi = pi_ddf[length(pi_ddf) == 1 ? 1 : i]      # one value for a location-scale fit
                     pi_dist == "norm" ? (lower ? cdf(Normal(), z) : ccdf(Normal(), z)) :
-                                        (lower ? cdf(TDist(pi_ddf[i]), z) : ccdf(TDist(pi_ddf[i]), z)) end for i in 1:k_new]
+                                        (lower ? cdf(TDist(dfi), z) : ccdf(TDist(dfi), z)) end for i in 1:k_new]
             end
         end
     else
@@ -1108,6 +1113,8 @@ function anova(object::Rma, object2::Rma; refit::Bool=false, df=nothing, test=no
     if (mf.method == "ML" && mr.method == "REML") || (mr.method == "ML" && mf.method == "REML")
         throw(ArgumentError("Mismatch between the use of $(mf.method) and $(mr.method) estimation in the full versus reduced model."))
     end
+    (tst == "LRT" && (!(_isFE(mf.method) || mf.method in ("ML", "REML")) || !(_isFE(mr.method) || mr.method in ("ML", "REML")))) &&
+        @warn "LRTs should be based on ML/REML estimation."
     if tst == "LRT" && mf.method == "REML" && mf.X != mr.X
         if refit
             refitml(m) = with_logger(NullLogger()) do
@@ -1912,7 +1919,7 @@ function influence(x::Rma; btt=nothing, digits=nothing, na_action="na.omit", mea
     inf = RmaList((rstudent=sel(infm[:, 1]), dffits=sel(infm[:, 2]), cook_d=sel(infm[:, 3]), cov_r=sel(infm[:, 4]),
                    tau2_del=sel(infm[:, 5]), QE_del=sel(infm[:, 6]), hat=sel(infm[:, 7]), weight=sel(infm[:, 8]),
                    inf=sel(starv), slab=slab, digits=digits), "list.rma")
-    cn = [Symbol(_r_make_name(n)) for n in x.coefnames]
+    cn = Symbol.(_r_df_names(x.coefnames))
     dfbs_l = RmaList(merge(NamedTuple{Tuple(cn)}(Tuple(sel(dfbsf[:, j]) for j in 1:p)), (slab=slab, digits=digits)), "list.rma")
     out = RmaList((inf=inf, dfbs=dfbs_l, ids=sel(x.ids), not_na=sel(x.not_na), is_infl=sel(is_infl), tau2=x.tau2, QE=x.QE,
                    k=k, p=p, m=m, digits=digits), "infl.rma.uni")
@@ -1926,11 +1933,39 @@ function influence(x::Rma; btt=nothing, digits=nothing, na_action="na.omit", mea
 end
 
 # R make.names() for data frame column names (coefficient names)
+const _R_RESERVED_WORDS = ("if", "else", "repeat", "while", "function", "for", "next", "break", "TRUE", "FALSE", "NULL", "Inf", "NaN",
+                           "NA", "NA_integer_", "NA_real_", "NA_character_", "NA_complex_", "in")
 function _r_make_name(n::AbstractString)
-    s = replace(String(n), r"[^A-Za-z0-9._]" => ".")
-    (isempty(s) || !(isletter(s[1]) || s[1] == '.') || occursin(r"^\.[0-9]", s)) && (s = "X" * s)
+    s = String(n)
+    # R (make.names): "X" goes in front when the first character is not a letter or "." (or "." is followed by a digit);
+    # then every character that is not a letter, digit, "." or "_" becomes "."; a reserved word gets a trailing "."
+    (isempty(s) || !(isletter(s[1]) || s[1] == '.') || (s[1] == '.' && length(s) > 1 && isdigit(s[nextind(s, 1)]))) && (s = "X" * s)
+    s = map(c -> (isletter(c) || isdigit(c) || c == '.' || c == '_') ? c : '.', s)
+    s in _R_RESERVED_WORDS && (s = s * ".")
     return s
 end
+# R: make.unique(names, sep = ".")
+function _r_make_unique(v::AbstractVector{<:AbstractString})
+    out = String.(v); taken = Set(out); seen = Set{String}(); cnt = Dict{String,Int}()
+    for i in eachindex(out)
+        nm = out[i]
+        if nm in seen
+            c = get(cnt, nm, 1)
+            while (cand = nm * "." * string(c)) in taken
+                c += 1
+            end
+            out[i] = cand; push!(taken, cand); cnt[nm] = c + 1
+        else
+            push!(seen, nm)
+        end
+    end
+    return out
+end
+# R: make.names(names, unique = unique)
+_r_make_names(v::AbstractVector{<:AbstractString}; unique::Bool=false) = (r = [_r_make_name(n) for n in v]; unique ? _r_make_unique(r) : r)
+# R: the column names of a data frame built from a matrix with these column names (as.data.frame(): an empty name becomes
+# V<j>; data.frame(): make.names(unique = TRUE) on `prefix` + name)
+_r_df_names(cn, prefix::AbstractString="") = _r_make_names([prefix * (isempty(n) ? "V$j" : n) for (j, n) in enumerate(cn)]; unique=true)
 _pchisq_lower(q, df) = isnan(q) ? NaN : cdf(Chisq(df), q)
 
 """

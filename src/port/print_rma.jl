@@ -259,7 +259,7 @@ Base.summary(x::RmaPeto; digits=nothing) = SummaryRmaX(x, digits)
 Base.getproperty(s::SummaryRmaX, n::Symbol) = n === :x ? getfield(s, :x) : getproperty(getfield(s, :x), n)
 Base.propertynames(s::SummaryRmaX, private::Bool=false) = propertynames(getfield(s, :x), private)
 Base.show(io::IO, ::MIME"text/plain", s::SummaryRmaX) = _print_any(io, getfield(s, :x);
-    digits=(getfield(s, :digits) === nothing ? nothing : _summary_digits(io, getfield(s, :x), getfield(s, :digits))), showfit=true, signif_stars=true, signif_legend=true, num=false)
+    digits=_summary_digits(io, getfield(s, :x), getfield(s, :digits)), showfit=true, signif_stars=true, signif_legend=true, num=false)
 Base.show(io::IO, s::SummaryRmaX) = show(io, getfield(s, :x))
 
 """
@@ -319,15 +319,15 @@ function _list_columns(x, d)
         haskey(ex, :prob) && (push!(names, :prob); push!(cols, ex.prob))
         nx = 0
         if haskey(ex, :X)
-            xn = ex.Xnames
+            xn = _r_df_names(ex.Xnames, "X.")      # R: data.frame() makes the names syntactic (an empty name is V<j>)
             for j in axes(ex.X, 2)
-                push!(names, Symbol("X." * xn[j])); push!(cols, ex.X[:, j]); nx += 1
+                push!(names, Symbol(xn[j])); push!(cols, ex.X[:, j]); nx += 1
             end
         end
         if haskey(ex, :Z)
-            zn = ex.Znames
+            zn = _r_df_names(ex.Znames, "Z.")
             for j in axes(ex.Z, 2)
-                push!(names, Symbol("Z." * zn[j])); push!(cols, ex.Z[:, j]); nx += 1
+                push!(names, Symbol(zn[j])); push!(cols, ex.Z[:, j]); nx += 1
             end
         end
         return names, cols, string.(x.slab), x.transf, nx
@@ -372,7 +372,8 @@ function _print_listrma(io, x; digits=nothing)
     n = length(out[1])
     rn = isempty(slab) ? (n == 1 ? [""] : string.(1:n)) : slab
     println(io)
-    _print_frame(io, rn, [replace(String(s), "_" => ".") for s in names], out)
+    nn = length(names)
+    _print_frame(io, rn, [i > nn - nx ? String(s) : replace(String(s), "_" => ".") for (i, s) in enumerate(names)], out)   # the X./Z. names are already R's
     println(io)
 end
 

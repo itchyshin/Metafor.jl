@@ -602,6 +602,10 @@ function _design(spec, data, k)
         end
         return reduce(hcat, cols), nm, false, false
     end
+    # a row table (a vector of NamedTuples, R's data frame) is a table of moderators, not a numeric vector
+    if spec isa AbstractVector && !isempty(spec) && all(x -> x isa NamedTuple, spec) && Tables.istable(spec)
+        return _design(Tables.columntable(spec), data, k)
+    end
     if spec isa AbstractVector
         any(x -> x isa AbstractString || x isa Symbol, spec) && throw(ArgumentError("The model matrix contains character variables."))
         return reshape(_numcol(spec), :, 1), ["mods"], false, false

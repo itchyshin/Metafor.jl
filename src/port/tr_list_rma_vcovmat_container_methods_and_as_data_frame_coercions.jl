@@ -151,8 +151,10 @@ function as_data_frame_list_rma(x)
         v = nt[k]
         if v isa AbstractMatrix    # data.frame() splits a matrix into columns <name>.<colname> (<name>.<j> without)
             cn = something(_mat_colnames(v), string.(1:size(v, 2)))
+            cn = [isempty(n) ? "V$j" : n for (j, n) in enumerate(cn)]       # R: an empty column name becomes V<j>
+            mn = _r_make_names([_rcolname(k) * "." * c for c in cn]; unique=true)    # R: data.frame(check.names = TRUE)
             for j in axes(v, 2)
-                push!(names, _rcolname(k) * "." * cn[j]); push!(cols, collect(v[:, j]))
+                push!(names, mn[j]); push!(cols, collect(v[:, j]))
             end
         else
             push!(names, _rcolname(k)); push!(cols, collect(vec(v)))

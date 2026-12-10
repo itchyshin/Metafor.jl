@@ -116,6 +116,11 @@ struct SummaryRmaMv
 end
 SummaryRmaMv(x::RmaMv) = SummaryRmaMv(x, nothing)
 Base.summary(x::RmaMv; digits=nothing) = SummaryRmaMv(x, digits)
+"R: `coef(summary(x))` of an rma.mv fit (also after robust()): the coefficient table (tval and df instead of zval for t-tests)."
+function coef(s::SummaryRmaMv; kwargs...)
+    x = getfield(s, :x)
+    return _coef_table(x.coefnames, x.beta, x.se, x.zval, x.pval, x.ci_lb, x.ci_ub, x.test, x.ddf)
+end
 
 """
     SummarySelmodel

@@ -155,6 +155,7 @@ function _qnormw(v)   # R: qnorm() of a vector with values outside [0, 1] warns 
     return _qnorm.(v)
 end
 _sqrt(x) = isnan(x) ? x : x < 0 ? NaN : sqrt(x)
+_sqrt1w(x) = (!isnan(x) && x < 0 && @warn("NaNs produced"); _sqrt(x))   # scalar sqrt() inside an R element loop: one warning per negative call
 _asin(x) = isnan(x) ? x : (x < -1 || x > 1) ? NaN : asin(x)
 _qnorm(p) = isnan(p) ? p : (p < 0 || p > 1) ? NaN : quantile(Normal(), p)
 _dnorm(z) = pdf(Normal(), z)
@@ -492,6 +493,8 @@ function _es_addat!(x::Vector{Float64}, idx::AbstractVector{Bool}, add::Vector{F
     if max(m, la) % min(m, la) != 0
         @warn "longer object length is not a multiple of shorter object length"
     end
+    # R: `x[id] <- x[id] + add` with length(add) > sum(id) assigns a longer value to fewer positions
+    la > m && @warn "number of items to replace is not a multiple of replacement length"
     for (j, p) in enumerate(pos)
         x[p] += add[mod1(j, la)]
     end
@@ -619,6 +622,14 @@ function _es_addto!(c::_EsCtx, cells::Vector{Vector{Float64}}, zerocells::Vector
 end
 
 _es_rtoz(x) = 1/2 * _log((1 + x) / (1 - x))
+
+# R's `ti * sqrt(1/n1i + 1/n2i)` (and, with one group, `ti * sqrt(1/ni)`): sqrt() is evaluated on the whole vector
+# (warning "NaNs produced" if negative) even when `ti` is absent
+function _es_tisqrt(ti, n1i, n2i=nothing)
+    n1i === nothing && return nothing
+    s = n2i === nothing ? _sqrtw(1 ./ n1i) : _sqrtw(1 ./ n1i .+ 1 ./ n2i)
+    return ti === nothing ? nothing : ti .* s
+end
 
 # ============================================================== 2x2 table measures
 
@@ -761,12 +772,12 @@ function _es_binary(c::_EsCtx, measure)
     end
 
     if measure == "AS"
-        yi = _asin.(_sqrt.(p1i)) .- _asin.(_sqrt.(p2i))
+        yi = _asinw(_sqrtw(p1i)) .- _asinw(_sqrtw(p2i))
         vi = 1 ./ (4 .* n1i) .+ 1 ./ (4 .* n2i)
     end
 
     if measure in ("PHI", "ZPHI")
-        yi = (ai .* di .- bi .* ci) ./ _sqrt.((ai .+ bi) .* (ci .+ di) .* (ai .+ ci) .* (bi .+ di))
+        yi = (ai .* di .- bi .* ci) ./ _sqrtw((ai .+ bi) .* (ci .+ di) .* (ai .+ ci) .* (bi .+ di))
         q1i = 1 .- p1i
         q2i = 1 .- p2i
         pi1d = (ai .+ bi) ./ ni
@@ -784,7 +795,7 @@ function _es_binary(c::_EsCtx, measure)
                          (4*(ai[i]+ci[i])^3*(bi[i]+di[i])^3)
             end
             if v == "CS" || v == "LS"
-                vi[i] = 1/ni[i] * (1 - yi[i]^2 + yi[i]*(1+1/2*yi[i]^2) * (pi1d[i]-pi2d[i])*(pid1[i]-pid2[i]) / _sqrt(pi1d[i]*pi2d[i]*pid1[i]*pid2[i]) -
+                vi[i] = 1/ni[i] * (1 - yi[i]^2 + yi[i]*(1+1/2*yi[i]^2) * (pi1d[i]-pi2d[i])*(pid1[i]-pid2[i]) / _sqrt1w(pi1d[i]*pi2d[i]*pid1[i]*pid2[i]) -
                                    3/4 * yi[i]^2 * ((pi1d[i]-pi2d[i])^2/(pi1d[i]*pi2d[i]) + (pid1[i]-pid2[i])^2/(pid1[i]*pid2[i])))
             end
         end
@@ -798,7 +809,7 @@ function _es_binary(c::_EsCtx, measure)
 
     if measure == "YUY"
         yi = (ai ./ bi) ./ (ci ./ di)
-        yi = (_sqrt.(yi) .- 1) ./ (_sqrt.(yi) .+ 1)
+        yi = (_sqrtw(yi) .- 1) ./ (_sqrtw(yi) .+ 1)
         vi = 1/16 .* (1 .- yi.^2).^2 .* (1 ./ ai .+ 1 ./ bi .+ 1 ./ ci .+ 1 ./ di)
     end
 
@@ -819,8 +830,8 @@ function _es_binary(c::_EsCtx, measure)
     end
 
     if measure == "PBIT"
-        z1i = _qnorm.(p1i)
-        z2i = _qnorm.(p2i)
+        z1i = _qnormw(p1i)
+        z2i = _qnormw(p2i)
         yi = z1i .- z2i
         vi = 2*π .* p1i .* (1 .- p1i) .* exp.(z1i.^2) ./ n1i .+ 2*π .* p2i .* (1 .- p2i) .* exp.(z2i.^2) ./ n2i
     end
@@ -844,10 +855,10 @@ function _es_binary(c::_EsCtx, measure)
             yi = pi1d .- pid1
             vi = pi12 .* (1 .- pi12) ./ ni .+ 2 .* pi12 .* pi21 ./ ni .+ pi21 .* (1 .- pi21) ./ ni
         elseif measure == "MPRR"
-            yi = _log.(pi1d) .- _log.(pid1)
+            yi = _logw(pi1d) .- _logw(pid1)
             vi = (pi12 .+ pi21) ./ (ni .* pi1d .* pid1)
         else
-            yi = _log.(pi1d ./ (1 .- pi1d)) .- _log.(pid1 ./ (1 .- pid1))
+            yi = _logw(pi1d ./ (1 .- pi1d)) .- _logw(pid1 ./ (1 .- pid1))
             vi = (pi12 .* (1 .- pi12) .+ pi21 .* (1 .- pi21) .+ 2 .* pi12 .* pi21) ./ (ni .* pi1d .* (1 .- pi1d) .* pid1 .* (1 .- pid1))
         end
     end
@@ -858,18 +869,18 @@ function _es_binary(c::_EsCtx, measure)
             bi_p = ai_u .- ai_p
             ci_p = ci_u .- ai_p
             di_p = bi_u .- ci_u .+ ai_p
-            ri_p = (ai_p .* di_p .- bi_p .* ci_p) ./ _sqrt.((ai_p .+ bi_p) .* (ci_p .+ di_p) .* (ai_p .+ ci_p) .* (bi_p .+ di_p))
+            ri_p = (ai_p .* di_p .- bi_p .* ci_p) ./ _sqrtw((ai_p .+ bi_p) .* (ci_p .+ di_p) .* (ai_p .+ ci_p) .* (bi_p .+ di_p))
             ri_p[(ri_p .< -1) .| (ri_p .> 1)] .= _ES_NA
         else
             ri_p = nothing
         end
         ri = _es_repl(ri, ri_p)
         if addvi
-            si = (ri .* _sqrt.(ai .* bi .* ci .* di) .+ (ai .* bi)) ./ ni
+            si = (ri .* _sqrtw(ai .* bi .* ci .* di) .+ (ai .* bi)) ./ ni
             deltai = ni.^2 .* (ni .* si .- ai .* bi) ./ (ai .* bi .* ci .* di)
             vi = vi .- 2 .* deltai ./ ni
         else
-            si_u = (ri .* _sqrt.(ai_u .* bi_u .* ci_u .* di_u) .+ (ai_u .* bi_u)) ./ ni_u
+            si_u = (ri .* _sqrtw(ai_u .* bi_u .* ci_u .* di_u) .+ (ai_u .* bi_u)) ./ ni_u
             # R uses the adjusted `bi` (not `bi.u`) in `deltai.u`
             deltai_u = ni_u.^2 .* (ni_u .* si_u .- ai_u .* bi) ./ (ai_u .* bi_u .* ci_u .* di_u)
             vi = vi .- 2 .* deltai_u ./ ni_u
@@ -877,7 +888,7 @@ function _es_binary(c::_EsCtx, measure)
     end
 
     if measure == "MPORC"
-        yi = _log.(bi) .- _log.(ci)
+        yi = _logw(bi) .- _logw(ci)
         vi = 1 ./ bi .+ 1 ./ ci
     end
 
@@ -935,6 +946,15 @@ end
 
 # ============================================================== two-group mean/SD measures
 
+# R: ifelse(vtype == "HO", sqrt(<pooled>), sqrt(<average>)) evaluates each sqrt() on the whole vector, when any test is TRUE / FALSE
+function _es_sdp_ifelse(vt, sd1i, sd2i, n1i, n2i)
+    tst = [ismissing(vt[i]) ? missing : vt[i] == "HO" for i in eachindex(sd1i)]
+    ok = collect(skipmissing(tst))
+    sy = any(ok) ? _sqrtw(((n1i .- 1) .* sd1i.^2 .+ (n2i .- 1) .* sd2i.^2) ./ (n1i .+ n2i .- 2)) : nothing
+    sn = any(!, ok) ? _sqrtw((sd1i.^2 .+ sd2i.^2) ./ 2) : nothing
+    return [ismissing(tst[i]) ? NaN : tst[i] ? sy[i] : sn[i] for i in eachindex(sd1i)]
+end
+
 function _es_cont2(c::_EsCtx, measure)
     m1i, m2i, sd1i, sd2i, n1i, n2i = (_es_gx(c, s) for s in (:m1i, :m2i, :sd1i, :sd2i, :n1i, :n2i))
     di, ti, pi_, ri, mini, maxi = (_es_gx(c, s) for s in (:di, :ti, :pi, :ri, :mini, :maxi))
@@ -943,10 +963,13 @@ function _es_cont2(c::_EsCtx, measure)
         _es_equal_len(m1i, m2i, sd1i, sd2i, n1i, n2i, di, ti, pi_, ri) || _fail(_ES_LEN)
         nn = _es_lift((a, b) -> a + b - 2, n1i, n2i)
         ti = _es_repl(ti, _es_convp2t(pi_, nn))
-        di = _es_repl(di, _es_lift((t, a, b) -> t * sqrt(1/a + 1/b), ti, n1i, n2i))
+        di = _es_repl(di, n2i === nothing ? nothing : _es_tisqrt(ti, n1i, n2i))
         mi_ = nn
         hi_ = _es_lift((m, a, b) -> m / a + m / b, mi_, n1i, n2i)
-        di = _es_repl(di, _es_lift((h, r) -> sqrt(h) * r / sqrt(1 - r^2), hi_, ri))
+        # R: sqrt(hi) * ri / sqrt(1 - ri^2), both sqrt() evaluated even when `ri` is absent
+        sh_ = hi_ === nothing ? nothing : _sqrtw(hi_)
+        sr_ = ri === nothing ? nothing : _sqrtw(1 .- ri.^2)
+        di = _es_repl(di, _es_lift((h, r, q) -> h * r / q, sh_, ri, sr_))
         if di !== nothing
             mask = .!isnan.(di)
             m1i = _es_setmask(m1i, mask, di)
@@ -994,7 +1017,7 @@ function _es_cont2(c::_EsCtx, measure)
         npi = n2i
     else
         mi = ni .- 2
-        sdpi = _sqrt.(((n1i .- 1) .* sd1i.^2 .+ (n2i .- 1) .* sd2i.^2) ./ mi)
+        sdpi = _sqrtw(((n1i .- 1) .* sd1i.^2 .+ (n2i .- 1) .* sd2i.^2) ./ mi)
         npi = ni
     end
     di = (m1i === nothing || m2i === nothing) ? nothing : (m1i .- m2i) ./ sdpi
@@ -1028,7 +1051,7 @@ function _es_cont2(c::_EsCtx, measure)
 
     if measure == "SMDH"
         cmi = _cmicalc(mi, correct)
-        sdpi = _sqrt.((sd1i.^2 .+ sd2i.^2) ./ 2)
+        sdpi = _sqrtw((sd1i.^2 .+ sd2i.^2) ./ 2)
         di = (m1i .- m2i) ./ sdpi
         yi = cmi .* di
         _es_vtok(vt, ("LS", "LS2", "LS3"), "For this outcome measure, 'vtype' must be either 'LS' or 'LS2'.")
@@ -1069,7 +1092,7 @@ function _es_cont2(c::_EsCtx, measure)
 
     if measure in ("RPB", "ZPB")
         hi = mi ./ n1i .+ mi ./ n2i
-        yi = di ./ _sqrt.(di.^2 .+ hi)
+        yi = di ./ _sqrtw(di.^2 .+ hi)
         _es_vtok(vt, ("ST", "CS", "LS"), "For this outcome measure, 'vtype' must be either 'ST', 'CS', or 'LS'.")
         for i in 1:k
             v = _es_vtget(vt, i)
@@ -1080,10 +1103,10 @@ function _es_cont2(c::_EsCtx, measure)
 
     if measure in ("RBIS", "ZBIS")
         hi = mi ./ n1i .+ mi ./ n2i
-        yi = di ./ _sqrt.(di.^2 .+ hi)
+        yi = di ./ _sqrtw(di.^2 .+ hi)
         p1i = n1i ./ ni
         p2i = n2i ./ ni
-        zi = -_qnorm.(p1i)
+        zi = -_qnormw(p1i)
         zi = [_qnorm(1 - p) for p in p1i]
         fzi = _dnorm.(zi)
         yi = sqrt.(p1i .* p2i) ./ fzi .* yi
@@ -1107,7 +1130,7 @@ function _es_cont2(c::_EsCtx, measure)
     end
 
     if measure == "VR"
-        yi = correct ? _log.(sd1i ./ sd2i) .+ 1 ./ (2 .* (n1i .- 1)) .- 1 ./ (2 .* (n2i .- 1)) : _log.(sd1i ./ sd2i)
+        yi = correct ? _logw(sd1i ./ sd2i) .+ 1 ./ (2 .* (n1i .- 1)) .- 1 ./ (2 .* (n2i .- 1)) : _logw(sd1i ./ sd2i)
         _es_vtok(vt, ("LS", "LS2"), "For this outcome measure, 'vtype' must be either 'LS' or 'LS2'.")
         for i in 1:k
             v = _es_vtget(vt, i)
@@ -1181,7 +1204,7 @@ function _es_clesn(c::_EsCtx, measure)
         sd2i = fill(_ES_NA, k_all)
     end
     ti = _es_repl(ti, _es_convp2t(pi_, _es_lift((a, b) -> a + b - 2, n1i, n2i)))
-    di = _es_repl(di, _es_lift((t, a, b) -> t * sqrt(1/a + 1/b), ti, n1i, n2i))
+    di = _es_repl(di, n2i === nothing ? nothing : _es_tisqrt(ti, n1i, n2i))
     if di !== nothing
         # R: vtype[!is.na(di)] <- "HO" extends a shorter vtype with NA (a logical index longer than the vector)
         length(vt) < length(di) && append!(vt, fill(missing, length(di) - length(vt)))
@@ -1189,11 +1212,11 @@ function _es_clesn(c::_EsCtx, measure)
             isnan(di[i]) || (vt[i] = "HO")
         end
     end
-    sdpi = [isequal(vt[i], "HO") ? sqrt(((n1i[i]-1)*sd1i[i]^2 + (n2i[i]-1)*sd2i[i]^2)/(n1i[i]+n2i[i]-2)) : sqrt((sd1i[i]^2 + sd2i[i]^2)/2) for i in eachindex(sd1i)]
+    sdpi = _es_sdp_ifelse(vt, sd1i, sd2i, n1i, n2i)
     di = _es_repl(di, _es_lift((a, b, s) -> (a - b) / s, m1i, m2i, sdpi))
     ai = _es_repl(ai, _es_lift(d -> cdf(Normal(), d / sqrt(2)), di))
     ai === nothing && _fail("Cannot find the object/variable ('qnorm(ai) * sqrt(2)') specified for the 'y' argument.")
-    di = _es_repl(di, _es_lift(a -> _qnorm(a) * sqrt(2), ai))
+    di = _es_repl(di, _es_lift(a -> a * sqrt(2), _qnormw(ai)))
     k_all = length(ai)
     sdsmiss = isnan.(sd1i) .| isnan.(sd2i)
     sd1i = ifelse.(sdsmiss, 1.0, sd1i)
@@ -1231,7 +1254,7 @@ function _es_cor(c::_EsCtx, measure)
     ri, ni, ti, pi_ = (_es_gx(c, s) for s in (:ri, :ni, :ti, :pi))
     _es_equal_len(ri, ni, ti, pi_) || _fail(_ES_LEN)
     ti = _es_repl(ti, _es_convp2t(pi_, _es_lift(n -> n - 2, ni)))
-    ri = _es_repl(ri, _es_lift((t, n) -> t / sqrt(t^2 + n - 2), ti, ni))
+    ri = _es_repl(ri, (ti === nothing || ni === nothing) ? nothing : ti ./ _sqrtw(ti.^2 .+ ni .- 2))
     _es_all_spec(ri, ni) || _fail(_ES_NOINFO("ri, ni (and ti, pi)"))
     _es_setk!(c, length(ri))
     ri, ni = (_es_sub(c, x) for x in (ri, ni))
@@ -1581,15 +1604,15 @@ function _es_mean(c::_EsCtx, measure)
         vi = 1 ./ ni .+ yi.^2 ./ (2 .* ni)
     end
     if measure == "MNLN"
-        yi = _log.(mi)
+        yi = _logw(mi)
         vi = sdi.^2 ./ (ni .* mi.^2)
     end
     if measure == "SDLN"
-        yi = correct ? _log.(sdi) .+ 1 ./ (2 .* (ni .- 1)) : _log.(sdi)
+        yi = correct ? _logw(sdi) .+ 1 ./ (2 .* (ni .- 1)) : _logw(sdi)
         vi = 1 ./ (2 .* (ni .- 1))
     end
     if measure == "CVLN"
-        yi = correct ? _log.(sdi ./ mi) .+ 1 ./ (2 .* (ni .- 1)) : _log.(sdi ./ mi)
+        yi = correct ? _logw(sdi ./ mi) .+ 1 ./ (2 .* (ni .- 1)) : _logw(sdi ./ mi)
         vi = 1 ./ (2 .* (ni .- 1)) .+ sdi.^2 ./ (ni .* mi.^2)
     end
     return (yi=yi, vi=vi, ni=ni_u)
@@ -1620,7 +1643,7 @@ function _es_change(c::_EsCtx, measure)
     if measure == "SMCC"
         _es_equal_len(m1i, m2i, sd1i, sd2i, ri, ni, di, ti, pi_) || _fail(_ES_LEN)
         ti = _es_repl(ti, _es_convp2t(pi_, _es_lift(n -> n - 1, ni)))
-        di = _es_repl(di, _es_lift((t, n) -> t * sqrt(1/n), ti, ni))
+        di = _es_repl(di, ni === nothing ? nothing : _es_tisqrt(ti, ni))
         if di !== nothing
             mask = .!isnan.(di)
             m1i = _es_setmask(m1i, mask, di)
@@ -1653,8 +1676,8 @@ function _es_change(c::_EsCtx, measure)
     vt = _es_expvt(c, k)
     correct = c.correct
     mi = ni .- 1
-    sddiffi = sd2i === nothing ? nothing : _sqrt.(sd1i.^2 .+ sd2i.^2 .- 2 .* ri .* sd1i .* sd2i)
-    sdpi = sd2i === nothing ? nothing : _sqrt.((sd1i.^2 .+ sd2i.^2) ./ 2)
+    sddiffi = sd2i === nothing ? nothing : _sqrtw(sd1i.^2 .+ sd2i.^2 .- 2 .* ri .* sd1i .* sd2i)
+    sdpi = sd2i === nothing ? nothing : _sqrtw((sd1i.^2 .+ sd2i.^2) ./ 2)
     yi = fill(_ES_NA, k); vi = fill(_ES_NA, k)
 
     if measure in ("MC", "POMPMC")
@@ -1751,7 +1774,7 @@ function _es_change(c::_EsCtx, measure)
     end
 
     if measure == "VRC"
-        yi = _log.(sd1i ./ sd2i)
+        yi = _logw(sd1i ./ sd2i)
         _es_vtok(vt, ("LS", "LS2"), "For this outcome measure, 'vtype' must be either 'LS' or 'LS2'.")
         for i in 1:k
             v = _es_vtget(vt, i)
@@ -1797,7 +1820,7 @@ function _es_alpha(c::_EsCtx, measure)
         vi = 18 .* mi .* (ni .- 1) .* _es_rpow.(1 .- ai, 2/3) ./ ((mi .- 1) .* (9 .* ni .- 11).^2)
     end
     if measure == "ABT"
-        yi = -_log.(1 .- ai)
+        yi = -_logw(1 .- ai)
         vi = 2 .* mi ./ ((mi .- 1) .* (ni .- 2))
     end
     return (yi=yi, vi=vi, ni=ni_u)
@@ -1812,7 +1835,7 @@ function _es_reh(c::_EsCtx, measure)
     (any(<(0), ai) || any(<(0), bi) || any(<(0), ci)) && _fail("One or more group sizes are negative.")
     ni = ai .+ bi .+ ci
     p0i = ai ./ ni; p1i = bi ./ ni; p2i = ci ./ ni
-    yi = _log.(p1i) .- _log.(2 .* _sqrt.(p0i .* p2i))
+    yi = _logw(p1i) .- _logw(2 .* _sqrtw(p0i .* p2i))
     vi = ((1 .- p1i) ./ (4 .* p0i .* p2i) .+ 1 ./ p1i) ./ ni
     return (yi=yi, vi=vi, ni=copy(ni))
 end

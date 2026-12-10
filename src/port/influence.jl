@@ -37,7 +37,7 @@ struct PropDict <: AbstractDict{String,Any}
 end
 PropDict(d::Dict{String,Any}) = PropDict(d, String[])
 _ordkeys(p::PropDict) = (o = getfield(p, :ord); isempty(o) ? collect(keys(getfield(p, :d))) : [k for k in o if haskey(getfield(p, :d), k)])
-Base.length(p::PropDict) = length(getfield(p, :d))
+Base.length(p::PropDict) = length(_ordkeys(p))      # as many as iterate() gives (R: a list can repeat a name, e.g. a coefficient called "slab")
 Base.iterate(p::PropDict, st...) = iterate([k => getfield(p, :d)[k] for k in _ordkeys(p)], st...)
 Base.getindex(p::PropDict, k) = getfield(p, :d)[k]
 Base.setindex!(p::PropDict, v, k) = (getfield(p, :d)[k] = v)
@@ -99,7 +99,7 @@ function _na(a)
 end
 
 # named digits (R: c(est = 2)) are laid over the digits stored with the fit
-_named_digits(d, x) = d isa Union{NamedTuple,AbstractDict,AbstractVector{<:Pair}} ? Metafor._digits9(d, x) : d
+_named_digits(d, x) = (d === nothing || d isa Union{NamedTuple,AbstractDict,AbstractVector{<:Pair}}) ? Metafor._digits9(d, x) : d   # nothing: the digits of the fit
 
 function _digits(d)      # R: .get.digits(): nine values (est, se, test, pval, ci, var, sevar, fit, het); pval at least 2
     v = d === nothing ? fill(4.0, 9) : (d isa Number ? fill(float(d), 9) : float.(collect(d)))
@@ -118,7 +118,17 @@ function _psort(lb, ub)
     return lb, ub
 end
 
-_chol2inv(A) = (L = cholesky(Symmetric(Matrix(A))); inv(L))
+# R: chol2inv(chol(A)); a matrix that is not positive definite stops with chol()'s message (as R reports it, since chol() is
+# evaluated as the argument of the generic chol2inv)
+function _chol2inv(A)
+    L = try
+        cholesky(Symmetric(Matrix(A)))
+    catch e
+        e isa PosDefException || rethrow()
+        throw(ErrorException("error in evaluating the argument 'x' in selecting a method for function 'chol2inv': the leading minor of order $(e.info) is not positive"))
+    end
+    return inv(L)
+end
 _chkpd(A) = all(eigvals(Symmetric((A + A') / 2)) .>= EPS)
 
 _isna(z) = z === nothing || z === missing || (z isa AbstractFloat && isnan(z))
@@ -683,7 +693,7 @@ function _influence_uni(x::RmaUni; btt=nothing, digits=nothing, measure="all", n
     infd["inf"] = [z === true ? "*" : "" for z in isinfl[sel]]
     islab = Metafor._rslab(_cumul_slab_null(x), x.slab[sel])
     infd["slab"] = islab; infd["digits"] = _digits(digits)
-    dfbs_nm = [Metafor._r_make_name(String(n)) for n in x.coefnames]      # R: the dfbs data frame names go through make.names()
+    dfbs_nm = Metafor._r_df_names(x.coefnames)      # R: the dfbs data frame names go through make.names()
     dfbsd = Dict{String,Any}(n => dfbs_f[sel, j] for (j, n) in enumerate(dfbs_nm))
     dfbsd["slab"] = islab; dfbsd["digits"] = _digits(digits)
     infd = _pd(infd, vcat(names, ["inf", "slab", "digits"])); dfbsd = _pd(dfbsd, vcat(dfbs_nm, ["slab", "digits"]))
@@ -776,6 +786,7 @@ function _mvdel(x::MvRefit, incl, reestimate)
 end
 
 function _mvfinish(f::RmaMv, ei, sei, miss, clf, ids, X2, kid, na, digits)
+    digits = _named_digits(digits, f)      # R: .get.digits(): the digits of the fit are the default
     nn = f.not_na
     r = fill(NaN, f.k_f); s = fill(NaN, f.k_f); r[nn] = ei; s[nn] = sei; z = r ./ s
     (na == "na.fail" && !all(nn)) && throw(ArgumentError("Missing values in results."))

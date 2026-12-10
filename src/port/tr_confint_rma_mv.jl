@@ -120,7 +120,7 @@ function confint_rma_mv(x::RmaMv; refit, parm=nothing, level=nothing, fixed::Boo
             end
         end
         length(res) == 1 && return res[1]
-        return RmaList((; (Symbol(string(j)) => r for (j, r) in enumerate(res))..., digits=digits), "list.confint.rma")
+        return RmaList((; (Symbol(string(j)) => r for (j, r) in enumerate(res))..., digits=_digits9(digits, x)), "list.confint.rma")      # R: the digits of the fit are the default
     end
 
     res_random = nothing; rnames = String[]
