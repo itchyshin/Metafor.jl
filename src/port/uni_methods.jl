@@ -307,8 +307,9 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
         pi_lb = pred .- crit .* pi_se; pi_ub = pred .+ crit .* pi_se
         if prob !== nothing
             adjust && throw(ArgumentError("Cannot use 'prob' argument when adjust=TRUE."))
-            lower = occursin("<", prob)
-            pv = tryparse(Float64, replace(String(prob), r"[<=>]" => ""))
+            probs = prob isa AbstractString ? String(prob) : string(prob)      # R: grepl("<", prob) / gsub() coerce a number to text
+            lower = occursin("<", probs)
+            pv = tryparse(Float64, replace(probs, r"[<=>]" => ""))
             if pv !== nothing
                 probval = [begin z = (pv - pred[i]) / pi_se[i]
                     pi_dist == "norm" ? (lower ? cdf(Normal(), z) : ccdf(Normal(), z)) :
@@ -347,10 +348,11 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
     if na == :exclude && fromfit
         ex(v) = [x.not_na[i] ? v[i] : NaN for i in eachindex(v)]
         pred, se, ci_lb, ci_ub, pi_lb, pi_ub = ex(pred), ex(se), ex(ci_lb), ex(ci_ub), ex(pi_lb), ex(pi_ub)
-        if pi_se !== nothing; pi_se = ex(pi_se); end
+        # R: pi.se is not touched by na.exclude (a number also for the rows with a missing yi)
     end
     fe = _isFE(x.method)
-    dropPI = fe || !pred_mui || (tf_on && _istargsfun(transf))
+    # R: predict.rma drops the PI/CR when transf is a targs function; predict.rma.ls keeps them (it only drops them for FE/EE/CE and scale predictions)
+    dropPI = fe || !pred_mui || (tf_on && _istargsfun(transf) && !ls)
     ex_ = Dict{Symbol,Any}()
     if !dropPI
         ex_[:cr_lb] = sel(pi_lb); ex_[:cr_ub] = sel(pi_ub)
@@ -358,7 +360,7 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
     probval !== nothing && (ex_[:prob] = sel(probval))
     addx && (ex_[:X] = X_new[not_na, :]; ex_[:Xnames] = x.coefnames)
     (ls && addz && @isdefined(Z_new)) && (ex_[:Z] = Z_new[not_na, :]; ex_[:Znames] = x.alphanames)
-    ex_[:digits] = digits === nothing ? _fit_digits(x) : digits      # R: digits default x$digits
+    ex_[:digits] = _digits9(digits, x)      # R: .get.digits(): nine values, the default is x$digits
     ex_[:pred_type] = pred_mui ? "location" : "scale"
     x.test != "z" && (ex_[:ddf] = ddf)
     if pred_mui
@@ -445,11 +447,11 @@ function confint(x::Rma; level=nothing, fixed::Bool=false, random::Bool=true, co
             beta = _apptransf(transf, beta, targs); lb = _apptransf(transf, lb, targs); ub = _apptransf(transf, ub, targs)
         end
         lb, ub = _sortpairs(lb, ub)
-        return Confint(hcat(beta, lb, ub), nothing, false, "", "", NaN, [""], digits)
+        return Confint(hcat(beta, lb, ub), nothing, false, "", "", NaN, [""], _digits9(digits, x))
     end
     r = _confint_uni(x; level=level, fixed=fixed, random=random, control=control, type=type, transf=transf, targs=targs,
                      xlim=xlim, verbose=verbose)
-    return Confint(r.fixed, r.random, r.ci_null, r.lb_sign, r.ub_sign, r.tau2_min, r.fixed_names, digits, r.random_names)
+    return Confint(r.fixed, r.random, r.ci_null, r.lb_sign, r.ub_sign, r.tau2_min, r.fixed_names, _digits9(digits, x), r.random_names)
 end
 
 function _confint_uni(x::RmaUni; level=nothing, fixed::Bool=false, random::Bool=true, control=nothing, type=nothing,
@@ -622,7 +624,9 @@ function _confint_uni(x::RmaUni; level=nothing, fixed::Bool=false, random::Bool=
         H2_lb = tau2_lb / x.vt + 1; H2_ub = tau2_ub / x.vt + 1
         t2 = [x.tau2, tau2_lb, tau2_ub]
         tt = [t >= 0 ? sqrt(t) : NaN for t in t2]
-        res_random = permutedims(hcat(t2, tt, [x.I2, I2_lb, I2_ub], [x.H2, H2_lb, H2_ub]))   # 4 x 3
+        # R: I^2 and H^2 are NA when Q cannot be computed (non-positive sampling variances); the port holds NA as NaN here
+        nz(v) = ismissing(v) ? NaN : float(v)
+        res_random = permutedims(hcat(t2, tt, [nz(x.I2), nz(I2_lb), nz(I2_ub)], [nz(x.H2), nz(H2_lb), nz(H2_ub)]))   # 4 x 3
         con_tau2_min = con[:tau2_min]
     end
     if fixed
@@ -735,7 +739,7 @@ function _confint_ls(x::RmaLs; level=nothing, fixed::Bool=false, random::Bool=tr
         lb, ub = _sortpairs(lb, ub)
         res_fixed = hcat(beta, lb, ub)
     end
-    return Confint(res_fixed, res_random, false, lbs, ubs, NaN, x.coefnames, digits, rnames)
+    return Confint(res_fixed, res_random, false, lbs, ubs, NaN, x.coefnames, _digits9(digits, x), rnames)
 end
 
 # ---------------------------------------------------------------- anova
@@ -851,7 +855,9 @@ function _lm_sigma2(y, X, w)
     A = A[:, .!_redundant(A)]
     sw = sqrt.(w)
     coef = (sw .* A) \ (sw .* y)
-    sum(w .* (y .- A * coef) .^ 2) / (length(y) - size(A, 2))
+    dfr = length(y) - size(A, 2)
+    dfr <= 0 && return NaN          # R: summary(lm())$sigma is NaN without residual degrees of freedom
+    sum(w .* (y .- A * coef) .^ 2) / dfr
 end
 
 # R: p.adjust (NA values are dropped and n is the number of non-NA p-values)
@@ -1010,7 +1016,9 @@ function anova(x::Rma; btt=nothing, X=nothing, att=nothing, Z=nothing, rhs=nothi
         beta = copy(_betav(x)); beta[b] .-= rh
         QM = try _wald_form(beta[b], x.vb[b, b]) catch; NaN end
         if tt
-            QM /= m; QMdf = (m, x.QMdf[2]); QMp = _pf_upper(QM, m, QMdf[2])
+            QM /= m; QMdf = (m, x.QMdf[2])
+            # R: pf() with df2 = 0 returns NaN (warning "NaNs produced"; no warning for an NA statistic)
+            QMp = QMdf[2] > 0 ? _pf_upper(QM, m, QMdf[2]) : (isnan(QM) || @warn("NaNs produced"); NaN)
         else
             QMdf = (m, missing); QMp = _pchisq_upper(QM, m)
         end
@@ -1149,6 +1157,9 @@ end
 # R: .get.digits(digits = digits, xdigits = x$digits, dmiss = missing(digits)): the digits stored with the fit are the
 # default, and an explicit `digits` is applied on top of them
 function _rdigits_arg(d, x)
+    # R: an unnamed numeric vector acts through its first value only; NA gives R's error from .get.digits()
+    d isa AbstractVector && !(d isa AbstractVector{<:Pair}) && !isempty(d) && eltype(d) <: Union{Real,Missing} && (d = d[1])
+    (d === missing || (d isa AbstractFloat && isnan(d))) && throw(ErrorException("missing value where TRUE/FALSE needed"))
     xd = try _fit_digits(x) catch; nothing end
     # _dig_nt: one number or an unnamed vector (its first value) sets all nine; names are matched as by R's pmatch()
     r = merge(_RDIGITS, something(_dig_nt(xd), (;)), something(_dig_nt(d), (;)))
@@ -1717,7 +1728,9 @@ function _blup_core(x, level, na_action, ranef_, transf, digits, targs=nothing)
             vpred[i] = li[i] == 1 ? li[i] * x.vi_f[i] : li[i] * x.vi_f[i] + (1 - li[i])^2 * xvx
         end
     end
-    se = sqrt.(vpred)
+    # R: sqrt(vpred) returns NaN (warning "NaNs produced") for a negative variance, e.g. with a negative vi
+    any(v -> !isnan(v) && v < 0, vpred) && @warn "NaNs produced"
+    se = [v < 0 ? NaN : sqrt(v) for v in vpred]
     pi_lb = pred .- crit .* se; pi_ub = pred .+ crit .* se
     tf_on = transf !== nothing && transf !== false
     if tf_on

@@ -134,7 +134,8 @@ function radial(x::Union{RmaUni,RmaGlmm,RmaMh,RmaPeto}; center::Bool=false, xlim
     usr = r.usr
     asp_rat = (usr[4] - usr[3]) / (usr[2] - usr[1])
     arc = arc_res isa Number ? (float(arc_res), float(arc_res) / 4) : (float(arc_res[1]), float(arc_res[2]))
-    arc1 = Int(arc[1]); arc2 = Int(arc[2])
+    (isnan(arc[1]) || isnan(arc[2])) && throw(ArgumentError("'length.out' must be a non-negative number"))
+    arc1 = ceil(Int, arc[1]); arc2 = ceil(Int, arc[2])      # R: seq(length.out = ) rounds up
     arcxz(atv, len) = begin
         xs = [sqrt(len^2 / (1 + (a / asp_rat)^2)) for a in atv]
         xs, xs .* atv

@@ -53,8 +53,8 @@ end
 @testset "control names by partial matching (JL-control-no-pmatch)" begin
     @test errmsg(() -> MP.rma(:yi, :vi; data=DAT, method="PM", control=(tau2_ma=1e-6,))) == O["err_pmatch"]
     @test txt(MP.rma(:yi, :vi; data=DAT, method="PM", control=Dict("tau2.mi" => 0.01))) == rtxt("print_pmatch_init")
-    # R drops an unknown name silently; here it is reported (POSSIBLE-R-ISSUES.md)
-    @test_logs (:warn, "Unknown control argument ('tau2.xyz') disregarded.") MP.rma(:yi, :vi; data=DAT, control=(tau2_xyz=1,))
+    # R 5.3-4 drops an unknown name silently (J24: the port no longer reports it either)
+    @test_logs MP.rma(:yi, :vi; data=DAT, control=(tau2_xyz=1,))
 end
 
 @testset "rma.ls control set and alpha bounds (BOTH-rma.ls-alpha-bounds-ignored, JL-rma.ls-tau2max-wall)" begin

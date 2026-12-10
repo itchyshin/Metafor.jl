@@ -89,6 +89,7 @@ R's `profile.rma.uni(x, xlim, ylim, steps, lltol, plot=FALSE, sqrt=, exp=)`. Key
 """
 function profile_rma_uni(x::RmaUni; xlim=nothing, ylim=nothing, steps=20, lltol=1e-3, progbar=true, parallel="no",
                          ncpus=1, cl=nothing, plot=false, sqrt::Bool=false, exp::Bool=false)
+    parallel in ("no", "snow", "multicore") || throw(ArgumentError("'arg' should be one of “no”, “snow”, “multicore”"))
     wl = String[]
     x.method in ("FE", "EE", "CE") && throw(ProfileError("Cannot profile tau^2 parameter for equal/fixed-effects models."))
     st, stepseq = _steps(steps)
@@ -156,7 +157,7 @@ const SP = ("CAR", "SPEXP", "SPGAU", "SPLIN", "SPRAT", "SPSPH", "PHYPL", "PHYPD"
 const SP2 = ("SPEXP", "SPGAU", "SPLIN", "SPRAT", "SPSPH", "PHYBM", "PHYPL", "PHYPD")
 const COMPS = ("sigma2", "tau2", "rho", "gamma2", "phi")
 
-_fix(x, nm) = Bool.(collect(getfield(x.vc_fix, Symbol(nm))))
+_fix(x, nm) = Bool.(collect(getfield(Metafor._vcfix(x), Symbol(nm))))
 _cur(x, nm) = Float64.(collect(getfield(x, Symbol(nm))))
 
 """

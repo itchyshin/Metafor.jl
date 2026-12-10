@@ -132,7 +132,8 @@ prof["ll"]
 Adapted from the R help page for `profile.rma` (metafor 5.3-4, pinned commit 0031b3e).
 """
 function profile_rma_ls(x::RmaLs; alpha=nothing, xlim=nothing, ylim=nothing, steps=20, lltol=1e-3, exp::Bool=false,
-                        progbar::Bool=false, plot::Bool=false)
+                        progbar::Bool=false, plot::Bool=false, parallel="no", ncpus=1, cl=nothing)
+    parallel in ("no", "snow", "multicore") || throw(ArgumentError("'arg' should be one of “no”, “snow”, “multicore”"))
     x.optbeta && throw(ProfileError("Profiling not yet implemented for models fitted with 'optbeta=TRUE'."))
     st, stepseq = steps_arg(steps)
     (stepseq && xlim === nothing) && (xlim = [minimum(st), maximum(st)])

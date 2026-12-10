@@ -295,6 +295,7 @@ function trimfill(x; side=nothing, estimator="L0", maxiter=100, ilim=nothing, ve
     end
     k0i = Int(k0)
     out = Dict{String,Any}()
+    local ni_out, ni_f_out
     if k0i > 0
         side == "right" ? (yi_c = -1 .* (yi_c .- beta)) : (yi_c = yi_c .- beta)
         yi_fill = vcat(x.yi_f, -1 .* yi_c[(k - k0i + 1):k])
@@ -310,16 +311,51 @@ function trimfill(x; side=nothing, estimator="L0", maxiter=100, ilim=nothing, ve
         ni_f = fit_ni(x)
         ni_fill = ni_f === nothing ? nothing : vcat(ni_f, ni_f[x.not_na][ix][(k - k0i + 1):k])
         fit = _diag_fit(yi_fill, vi_fill; weights=wi_fill, ni=ni_fill, method=x.method, weighted=x.weighted, measure=x.measure, dots...)
+        _set_fit_digits!(fit, _fit_digits(x))      # R: the refit gets digits = x$digits
         out["fill"] = vcat(fill(false, x.k_f), fill(true, k0i))
         ids = x.ids
         out["ids"] = vcat(ids, (maximum(ids) + 1):(maximum(ids) + k0i))
         out["slab"] = vcat(x.slab_null ? ["Study $i" for i in ids] : string.(x.slab), ["Filled $j" for j in 1:k0i])
+        out["slab.null"] = false          # R: slab.null <- FALSE once the slab labels are built
+        ni_f_out = ni_fill
+        nnm = x.not_na isa AbstractVector{Bool} ? collect(x.not_na) : [i in x.not_na for i in 1:x.k_f]
+        ni_out = ni_fill === nothing ? nothing : ni_fill[vcat(nnm, fill(true, k0i))]
     else
         fit = x
         out["fill"] = fill(false, k)
         out["ids"] = x.ids
-        out["slab"] = string.(x.slab)
+        # R: with k0 = 0 the object keeps x$slab as it is (whole numbers 1:k when no labels were given) and x$slab.null
+        out["slab"] = x.slab_null ? collect(x.ids) : string.(x.slab)
+        out["slab.null"] = x.slab_null
+        nif0 = fit_ni(x)
+        ni_f_out = nif0
+        ni_out = nif0 === nothing ? nothing : nif0[x.not_na]
     end
+    # R: the elements the refit (or x itself when k0 = 0) carries beyond the ones above. R-internal ones are not added:
+    # chksumyi / chksumvi / chksumX (digests of R objects), call, time, version, data (an environment).
+    rc = rcall(x)
+    rcarg(k, dflt) = (rc === nothing || !_rcall_has(rc, k)) ? dflt : rc[k]
+    out["b"] = reshape(collect(Float64, fit.beta), :, 1)
+    out["ni"] = ni_out
+    out["ni.f"] = ni_f_out
+    # R: the refit (k0 > 0) gets no subset, add, to, drop00 or verbose (their defaults); with k0 = 0 the object is x itself, which
+    # holds the evaluated logical subset vector (length k.all of the fit)
+    subset_out = nothing
+    if k0i == 0 && rc !== nothing && rcarg(:subset, nothing) !== nothing
+        sub = rc[:subset]
+        cols = _fit_data(rc[:data])
+        ix = _subset_idx(_fit_getx(sub, cols, "subset"), x.k_all)
+        subset_out = [i in ix for i in 1:x.k_all]
+    end
+    out["subset"] = subset_out
+    out["digits"] = merge(NamedTuple{_DIG_NAMES}(ntuple(_ -> 4, 9)), something(_dig_nt(getmfopt("digits")), (;)),
+                          something(_dig_nt(_fit_digits(x)), (;)))
+    out["verbose"] = k0i == 0 ? rcarg(:verbose, false) : false
+    out["add"] = k0i == 0 ? rcarg(:add, 0.5) : 0.5
+    out["to"] = k0i == 0 ? rcarg(:to, "only0") : "only0"
+    out["drop00"] = k0i == 0 ? rcarg(:drop00, false) : false
+    out["formula.yi"] = nothing
+    out["formula.mods"] = nothing
     out["fit"] = fit
     out["k0"] = k0i; out["se.k0"] = se_k0; out["side"] = side; out["k0.est"] = estimator; out["k.all"] = x.k_all + k0i
     out["p.k0"] = estimator == "R0" ? 1 - sum(binomial(m + 1, m + 1) * 0.5^(m + 2) for m in -1:(k0i - 1)) : NaN
@@ -748,7 +784,7 @@ Adapted from the R help page for `fsn` (metafor 5.3-4, pinned commit 0031b3e).
 """
 function fsn(x; vi=nothing, sei=nothing, subset=nothing, data=nothing, type=nothing, alpha=0.05, target=nothing, method=nothing, exact=false,
              pool="stouffer", mumiss=0, maxint=10^7, tol=_DIAG_EPS^0.25, maxiter=1000, interval=nothing, tau2=nothing,
-             test=nothing, weighted=nothing, digits=nothing)
+             test=nothing, weighted=nothing, digits=nothing, verbose=false)
     x, vi, sei, subset = _diag_getx(data, (x, "x"), (vi, "vi"), (sei, "sei"), (subset, "subset"))
     xdig = _diag_resdigits(x, digits)    # R: .get.digits() / .set.digits(); the result carries the digits
     pool = _diag_match(lowercase(pool), ["stouffer", "fisher"])

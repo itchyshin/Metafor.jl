@@ -105,7 +105,7 @@ end
 # R: the refit of .compvif() for rma.mv (same model, new design matrix, all fixed components kept fixed)
 function _rd_mv_refit(x::RmaMv, Xm)
     wrap = _tr_as_refit(x)
-    vf = x.vc_fix
+    vf = _vcfix(x)
     fixv(fx, v) = (fx === nothing || isempty(fx)) ? nothing : [fx[j] ? v[min(j, length(v))] : NaN for j in eachindex(fx)]
     ex = _rd_fit_extras(x)
     return with_logger(NullLogger()) do

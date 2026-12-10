@@ -437,6 +437,15 @@ Same errors as R (`coef.na`). The emmeans reference grid itself (emmeans(), cont
 """
 function emmprep_args(x::Rma; df=nothing, sigma=nothing, tran=nothing)
     hasproperty(x, :coef_na) && any(x.coef_na) && throw(ErrorException("Cannot use function when some redundant predictors were dropped from the model."))
+    # R: emmprep() stops for a fit without a model formula (e.g. mods given as a matrix), unless the model is intercept-only
+    f = try
+        formula_rma(x)
+    catch e
+        e isa NotImplementedInPort || rethrow()
+        nothing
+    end
+    (f === nothing && x.int_only) && (f = "~1")
+    f === nothing && throw(ErrorException("Cannot use function when model was fitted without a formula specification."))
     nms = [replace(n, "intrcpt" => "(Intercept)") for n in x.coefnames]
     ddf = df !== nothing ? Float64(df) : _util_emm_ddf(x)
     # R: sigma = sqrt(tau2), except for rma.ls and rma.mv models (NA, then 0)

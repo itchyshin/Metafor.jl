@@ -1307,7 +1307,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
                    k1=count(subset_v), p, parms, method=x.method, model="rma.uni.selmodel", int_only, int_incl, btt, m=x.m,
                    level=x.level, yi=x.yi, vi=x.vi, X=x.X, fit_stats=fs, delta_lb, delta_ub, delta_min, delta_max, tau2_max,
                    pval_min, opt, coefnames=x.coefnames, uni=x, tau2_fix=tau2fix, betaspec, prec, scaleprec, control,
-                   defmap, ni)
+                   defmap=(defmap || decreasing), ni)      # R: decreasing=TRUE sets ddd$defmap <- TRUE, kept in x$defmap
     _set_fit_digits!(res, xdigits)                     # R: digits default x$digits
     return res
 end

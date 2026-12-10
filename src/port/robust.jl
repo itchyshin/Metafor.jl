@@ -140,9 +140,18 @@ function robust(x::RmaMv, cl=nothing; cluster=nothing, kw...)
     QMp = r["QMp"] === nothing ? missing : r["QMp"]
     tcl = Dict(n => c for (n, c) in zip(r["tcl"]["names"], r["tcl"]["counts"]))
     base = NamedTuple(f => getfield(x, f) for f in fieldnames(RmaMv))
-    new = (ddf=ddf, dfs=(dd isa Number ? float(dd) : Float64.(dd)), vb=r["vb"], se=r["se"], zval=r["zval"],
+    # R: robust() keeps the digits of the fit and 'digits' replaces them (.get.digits(digits, xdigits = x$digits, dmiss = FALSE)). The digits
+    # are registered under the identity of `beta`, so the robust fit gets its own copy of `beta` (and of the recorded call) to leave x alone.
+    dgiven = get(kw, :digits, nothing)
+    xdig = _fit_digits(x)
+    newdig = dgiven === nothing ? xdig : merge(something(_dig_nt(xdig), (;)), something(_dig_nt(dgiven), (;)))
+    new = (beta=copy(x.beta), ddf=ddf, dfs=(dd isa Number ? float(dd) : Float64.(dd)), vb=r["vb"], se=r["se"], zval=r["zval"],
            pval=r["pval"], ci_lb=r["ci.lb"], ci_ub=r["ci.ub"], QM=r["QM"], QMdf=QMdf, QMp=QMp, test="t", s2w=1.0,
            robust=(n=r["n"], tcl=tcl, vbest=r["vbest"], robumethod=r["robumethod"], cluster=r["cluster"],
                    meat=r["meat"], wrapfit=r))
-    return RmaMv(; merge(base, new)...)
+    res = RmaMv(; merge(base, new)...)
+    call0 = get(_FIT_CALLS, x.beta, nothing)
+    call0 === nothing || (_FIT_CALLS[res.beta] = call0)
+    _set_fit_digits!(res, newdig)
+    return res
 end

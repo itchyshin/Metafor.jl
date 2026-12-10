@@ -56,12 +56,14 @@ end
 # R elements that are aliases or constants of the fit: `ddf` (= dfs) and `skip.beta` (FALSE for rma.uni fits), and
 # `digits` (R: .get.digits(xdigits=x$digits, dmiss=TRUE), the digits of the fit; `beta` is the fit's own array, the
 # key of the digits store). The fields `exact` and `coefnames` are internal: R's result has no such elements.
+const _PERM_DIGITS = _IdWeakStore{Vector{Float64}}()
 function Base.getproperty(x::PermutestRmaUni, s::Symbol)
     s === :ddf && return getfield(x, :dfs)
     s === :skip_beta && return false
     if s === :digits
-        fd = _fit_digits(x)
-        return fd === nothing ? fill(4.0, 9) : fd
+        # R: digits = .get.digits(digits, xdigits = x$digits, dmiss = missing(digits)), held per result
+        return get(_PERM_DIGITS, getfield(x, :zval_perm), nothing) === nothing ?
+               (fd = _fit_digits(x); fd === nothing ? fill(4.0, 9) : fd) : get(_PERM_DIGITS, getfield(x, :zval_perm), nothing)
     end
     return getfield(x, s)
 end
@@ -335,9 +337,11 @@ function permutest(x::RmaUni; exact=false, iter=1000, btt=nothing, permci=false,
             end
         end
     end
-    PermutestRmaUni(pval, x.QMdf, QMp, x.beta, x.se, x.zval, ci_lb, ci_ub, x.QM, x.k, x.p, x.btt, x.m,
+    res_ = PermutestRmaUni(pval, x.QMdf, QMp, x.beta, x.se, x.zval, ci_lb, ci_ub, x.QM, x.k, x.p, x.btt, x.m,
                     x.test, x.dfs, x.int_only, x.int_incl, X_exact_iter, X_exact, permci_out,
                     con["alternative"], con["p2defn"], con["stat"], QMperm, zperm, bperm, coefnames)
+    _PERM_DIGITS[res_.zval_perm] = _digits9(digits, x)
+    return res_
 end
 
 _na2nan(v) = ismissing(v) ? NaN : float(v)

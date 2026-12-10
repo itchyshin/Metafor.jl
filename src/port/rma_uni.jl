@@ -609,7 +609,8 @@ function _design(spec, data, k)
     if spec isa AbstractMatrix
         any(x -> x isa AbstractString || x isa Symbol, spec) && throw(ArgumentError("The model matrix contains character variables."))
         M = Float64[ismissing(x) ? NaN : float(x) for x in spec]
-        return M, ["X$j" for j in 1:size(M, 2)], false, false
+        # R: a matrix without column names gets empty names, which .make.unique() turns into ".1", ".2", ... (a lone one stays "")
+        return M, size(M, 2) == 1 ? [""] : [".$j" for j in 1:size(M, 2)], false, false
     end
     # a DataFrame (or any other Tables.jl table) of moderators: the columns, named as in the table
     if !(spec isa AbstractArray) && Tables.istable(spec)
@@ -1357,7 +1358,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
                                      :hes_omega2_fix => false, :omega2tol => 1e-5, :scaleZ => true, :mfmaxit => 10^5))
     end
     # R: pmatch() of the control names; rma.uni() drops unknown names, rma.ls() hands them to the optimizer
-    ucon, optcontrol = _match_control(user_control, keys(con); warn=!isls)
+    ucon, optcontrol = _match_control(user_control, keys(con))      # R 5.3-4 drops an unknown name silently
     merge!(con, ucon)
     # R: if (verbose) con$verbose <- verbose; verbose <- con$verbose
     verbose in (false, 0) || (con[:verbose] = verbose)
@@ -1366,7 +1367,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
     if !isls
         if con[:tau2_min] < 0 && con[:tau2_min] < -minimum(vi)
             con[:tau2_min] = -minimum(vi)
-            @warn "Value of 'tau2.min' constrained to -min(vi) = $(-minimum(vi))."
+            @warn "Value of 'tau2.min' constrained to -min(vi) = $(_rfmtx(-minimum(vi), dvar))."
         end
     else
         haskey(ucon, :tau2_min) && con[:tau2_min] < 0 && (con[:tau2_min] = 0.0)

@@ -470,14 +470,16 @@ _asframe(x::Escalc) = _ef(x)
 # =============================================================================================
 
 # R: .get.digits(digits, xdigits, dmiss = FALSE) (digits = nothing means "missing")
+_digint(v) = (v isa AbstractFloat && isfinite(v) && isinteger(v)) ? Int(v) : v    # R's digits = 2 is a double
 function _get_digits(d, xd)
-    base = xd === nothing ? _RDIGITS : xd isa Integer ? map(_ -> Int(xd), _RDIGITS) : xd
+    d = _digint(d); xd = _digint(xd)
+    base = xd === nothing ? _RDIGITS : xd isa Integer ? map(_ -> Int(xd), _RDIGITS) : map(_digint, xd)
     r = if d === nothing
         base
     elseif d isa Integer
         map(_ -> Int(d), _RDIGITS)
     else
-        merge(base, NamedTuple(d))
+        merge(base, map(_digint, NamedTuple(d)))
     end
     r.pval <= 1 ? merge(r, (pval=2,)) : r
 end
@@ -1589,7 +1591,7 @@ rsubset(x::Escalc, i, j; kwargs...) = (r = rsubset(_ef(x), i, j; kwargs...); r i
 head(x::Escalc, n::Integer=6) = _wrap(head(_ef(x), n), x.measure)
 
 cbind(x::Escalc, args...; kwargs...) = _wrap(cbind(_ef(x), args...; kwargs...), x.measure)
-rbind(x::Escalc, args...) = _wrap(rbind(_ef(x), args...), x.measure)
+rbind(x::Escalc, args...; deparse_level=1) = _wrap(rbind(_ef(x), args...), x.measure)     # deparse.level only names matrix arguments in R
 Base.summary(x::Escalc; kwargs...) = _wrap(summary(_ef(x); kwargs...), x.measure)
 aggregate(x::Escalc; kwargs...) = _wrap(aggregate(_ef(x); kwargs...), x.measure)
 

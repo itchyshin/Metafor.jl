@@ -48,6 +48,8 @@ _isna(x::Real) = isnan(x)
 function _rfmtx(x, digits::Integer; postfix::AbstractString="", thresh=nothing)
     _isna(x) && return "NA" * postfix
     (thresh !== nothing && abs(x) <= thresh) && (digits = 0)
+    # R: formatC() pads Inf / -Inf to the width digits + 1 ("  Inf" at 4 digits)
+    isinf(x) && return _formatC_f(Float64(x), digits) * postfix
     s = _fixed(Float64(x), digits)
     s * postfix
 end
@@ -181,8 +183,13 @@ end
 function _print_named(io::IO, nm::Vector{String}, vals::Vector{String}; gap::Int=2)
     w = maximum(length, [nm; vals])
     g = repeat(" ", gap)
-    _rline(io, join((lpad(s, w) * g for s in nm)))
-    _rline(io, join((lpad(s, w) * g for s in vals)))
+    # R: a named vector wraps after floor(width / (w + gap)) cells
+    per = max(1, fld(_RWIDTH[], w + gap))
+    for st in 1:per:length(nm)
+        r = st:min(st + per - 1, length(nm))
+        _rline(io, join((lpad(nm[j], w) * g for j in r)))
+        _rline(io, join((lpad(vals[j], w) * g for j in r)))
+    end
 end
 
 # ---------------------------------------------------------------- rma.uni

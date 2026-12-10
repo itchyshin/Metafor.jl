@@ -127,7 +127,8 @@ prof["ll"]
 Adapted from the R help page for `profile.rma` (metafor 5.3-4, pinned commit 0031b3e).
 """
 function profile_selmodel(f::RmaUniSelmodel; tau2=nothing, delta=nothing, xlim=nothing, ylim=nothing, steps=20,
-                          lltol=1e-3, exp::Bool=false, progbar::Bool=false, plot::Bool=false)
+                          lltol=1e-3, exp::Bool=false, progbar::Bool=false, plot::Bool=false, parallel="no", ncpus=1, cl=nothing)
+    parallel in ("no", "snow", "multicore") || throw(ArgumentError("'arg' should be one of “no”, “snow”, “multicore”"))
     f.betaspec && throw(ProfileError("Cannot profile when one or more beta values were fixed."))
     (f.decreasing || f.type == "stepcon") && throw(ProfileError("Method not currently implemented for this type of model."))
     st, stepseq = steps_arg(steps)

@@ -683,9 +683,10 @@ function _influence_uni(x::RmaUni; btt=nothing, digits=nothing, measure="all", n
     infd["inf"] = [z === true ? "*" : "" for z in isinfl[sel]]
     islab = Metafor._rslab(_cumul_slab_null(x), x.slab[sel])
     infd["slab"] = islab; infd["digits"] = _digits(digits)
-    dfbsd = Dict{String,Any}(n => dfbs_f[sel, j] for (j, n) in enumerate(x.coefnames))
+    dfbs_nm = [Metafor._r_make_name(String(n)) for n in x.coefnames]      # R: the dfbs data frame names go through make.names()
+    dfbsd = Dict{String,Any}(n => dfbs_f[sel, j] for (j, n) in enumerate(dfbs_nm))
     dfbsd["slab"] = islab; dfbsd["digits"] = _digits(digits)
-    infd = _pd(infd, vcat(names, ["inf", "slab", "digits"])); dfbsd = _pd(dfbsd, vcat(string.(x.coefnames), ["slab", "digits"]))
+    infd = _pd(infd, vcat(names, ["inf", "slab", "digits"])); dfbsd = _pd(dfbsd, vcat(dfbs_nm, ["slab", "digits"]))
     out = Dict{String,Any}("inf" => infd, "dfbs" => dfbsd, "ids" => x.ids[sel], "not.na" => nn[sel],
                            "is.infl" => (any(ismissing, isinfl[sel]) ? isinfl[sel] : Vector{Bool}(isinfl[sel])), "tau2" => x.tau2, "QE" => x.QE, "k" => k, "p" => p, "m" => m,
                            "digits" => _digits(digits))
@@ -767,9 +768,9 @@ function _mvdel(x::MvRefit, incl, reestimate)
         if f.withH
             con[:gamma2_init] = f.gamma2; con[:phi_init] = f.phi
         end
-        return _mvrefit(x, keep, _vcnan(f.vc_fix.sigma2, f.sigma2), _vcnan(f.vc_fix.tau2, f.tau2),
-                        _vcnan(f.vc_fix.rho, f.rho), con;
-                        gamma2=_vcnan(f.vc_fix.gamma2, f.gamma2), phi=_vcnan(f.vc_fix.phi, f.phi))
+        return _mvrefit(x, keep, _vcnan(Metafor._vcfix(f).sigma2, f.sigma2), _vcnan(Metafor._vcfix(f).tau2, f.tau2),
+                        _vcnan(Metafor._vcfix(f).rho, f.rho), con;
+                        gamma2=_vcnan(Metafor._vcfix(f).gamma2, f.gamma2), phi=_vcnan(Metafor._vcfix(f).phi, f.phi))
     end
     return _mvrefit(x, keep, f.sigma2, f.tau2, f.rho, x.control; gamma2=f.gamma2, phi=f.phi)
 end

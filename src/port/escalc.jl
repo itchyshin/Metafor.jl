@@ -142,6 +142,18 @@ function _logw(v)
     any(x -> !isnan(x) && x < 0, v) && @warn "NaNs produced"
     return _log.(v)
 end
+function _sqrtw(v)    # R: sqrt() of a vector with negative values warns "NaNs produced" once per call
+    any(x -> !isnan(x) && x < 0, v) && @warn "NaNs produced"
+    return _sqrt.(v)
+end
+function _asinw(v)    # R: asin() of a vector with values outside [-1, 1] warns "NaNs produced" once per call
+    any(x -> !isnan(x) && (x < -1 || x > 1), v) && @warn "NaNs produced"
+    return _asin.(v)
+end
+function _qnormw(v)   # R: qnorm() of a vector with values outside [0, 1] warns "NaNs produced" once per call
+    any(x -> !isnan(x) && (x < 0 || x > 1), v) && @warn "NaNs produced"
+    return _qnorm.(v)
+end
 _sqrt(x) = isnan(x) ? x : x < 0 ? NaN : sqrt(x)
 _asin(x) = isnan(x) ? x : (x < -1 || x > 1) ? NaN : asin(x)
 _qnorm(p) = isnan(p) ? p : (p < 0 || p > 1) ? NaN : quantile(Normal(), p)
@@ -223,6 +235,10 @@ function _Fcalc(a, b, g, x, w=1 - x)
 end
 
 import Distributions.SpecialFunctions: gamma as _es_gamma
+
+# R hands gsl::hyperg_2F1() the argument x only, so a 1 - r^2 that rounds to exactly 1 is evaluated at x = 1 there (the
+# sqrt(w) term, about 1e-10 for r = 1e-10, is lost); _Fcalc() itself keeps w (runtests_jlfix6.jl), escalc() follows R
+_Fcalc_r(a, b, g, x, w) = _Fcalc(a, b, g, x, x == 1 ? 0.0 : w)
 
 # Gauss series of 2F1(a, b; g; x)
 function _Fcalc_series(a, b, g, x, nmax)
@@ -675,7 +691,7 @@ function _es_binary(c::_EsCtx, measure)
     vi = fill(_ES_NA, k)
 
     if measure == "RR"
-        yi = addyi ? _log.(p1i) .- _log.(p2i) : _log.(p1i_u) .- _log.(p2i_u)
+        yi = addyi ? _logw(p1i) .- _logw(p2i) : _logw(p1i_u) .- _logw(p2i_u)
         _es_vtok(vt, ("LS", "AV", "H0"), "For this outcome measure, 'vtype' must be either 'LS' or 'AV'.")
         for i in 1:k
             v = _es_vtget(vt, i)
@@ -693,8 +709,8 @@ function _es_binary(c::_EsCtx, measure)
     end
 
     if measure in ("OR", "OR2D", "OR2DN", "OR2DL", "MPORM")
-        yi = addyi ? _log.(p1i ./ (1 .- p1i)) .- _log.(p2i ./ (1 .- p2i)) :
-                     _log.(p1i_u ./ (1 .- p1i_u)) .- _log.(p2i_u ./ (1 .- p2i_u))
+        yi = addyi ? _logw(p1i ./ (1 .- p1i)) .- _logw(p2i ./ (1 .- p2i)) :
+                     _logw(p1i_u ./ (1 .- p1i_u)) .- _logw(p2i_u ./ (1 .- p2i_u))
         _es_vtok(vt, ("LS", "AV", "H0"), "For this outcome measure, 'vtype' must be either 'LS' or 'AV'.")
         for i in 1:k
             v = _es_vtget(vt, i)
@@ -902,7 +918,7 @@ function _es_irr(c::_EsCtx, measure)
     ir2i = x2i ./ t2i
     yi = fill(_ES_NA, k); vi = fill(_ES_NA, k)
     if measure == "IRR"
-        yi = c.addyi ? _log.(ir1i) .- _log.(ir2i) : _log.(ir1i_u) .- _log.(ir2i_u)
+        yi = c.addyi ? _logw(ir1i) .- _logw(ir2i) : _logw(ir1i_u) .- _logw(ir2i_u)
         vi = c.addvi ? 1 ./ x1i .+ 1 ./ x2i : 1 ./ x1i_u .+ 1 ./ x2i_u
     end
     if measure == "IRD"
@@ -910,7 +926,7 @@ function _es_irr(c::_EsCtx, measure)
         vi = c.addvi ? ir1i ./ t1i .+ ir2i ./ t2i : ir1i_u ./ t1i .+ ir2i_u ./ t2i
     end
     if measure == "IRSD"
-        yi = c.addyi ? _sqrt.(ir1i) .- _sqrt.(ir2i) : _sqrt.(ir1i_u) .- _sqrt.(ir2i_u)
+        yi = c.addyi ? _sqrtw(ir1i) .- _sqrtw(ir2i) : _sqrtw(ir1i_u) .- _sqrtw(ir2i_u)
         vi = 1 ./ (4 .* t1i) .+ 1 ./ (4 .* t2i)
     end
     return (yi=yi, vi=vi, ni=ni_u)
@@ -1101,9 +1117,9 @@ function _es_cont2(c::_EsCtx, measure)
     end
 
     if measure == "CVR"
-        yi = correct ? _log.(sd1i ./ m1i) .- _log.(sd2i ./ m2i) .+ 1 ./ (2 .* (n1i .- 1)) .- 1 ./ (2 .* (n2i .- 1)) .+
+        yi = correct ? _logw(sd1i ./ m1i) .- _logw(sd2i ./ m2i) .+ 1 ./ (2 .* (n1i .- 1)) .- 1 ./ (2 .* (n2i .- 1)) .+
                        1/2 .* (sd2i.^2 ./ (n2i .* m2i.^2) .- sd1i.^2 ./ (n1i .* m1i.^2)) :
-                       _log.(sd1i ./ m1i) .- _log.(sd2i ./ m2i)
+                       _logw(sd1i ./ m1i) .- _logw(sd2i ./ m2i)
         _es_vtok(vt, ("LS", "LS2"), "For this outcome measure, 'vtype' must be either 'LS' or 'LS2'.")
         for i in 1:k
             v = _es_vtget(vt, i)
@@ -1155,6 +1171,11 @@ function _es_clesn(c::_EsCtx, measure)
     _es_all_spec(n1i, n2i) || _fail("Cannot compute outcomes. Check that all of the required information is specified\n  via the appropriate arguments.")
     k_all = _es_maxlen(m1i, m2i, sd1i, sd2i, n1i, n2i, di, ti, pi_, ai)
     vt = Any[_es_expvt(c, k_all)...]
+    if length(vt) > 1 && length(vt) < k_all
+        # R: a vtype shorter than k is recycled by ifelse() / `[<-` and padded with NA, which ends in the vtype error below
+        k_all % length(vt) != 0 && @warn "longer object length is not a multiple of shorter object length"
+        append!(vt, fill(missing, k_all - length(vt)))
+    end
     if sd1i === nothing || sd2i === nothing
         sd1i = fill(_ES_NA, k_all)
         sd2i = fill(_ES_NA, k_all)
@@ -1162,11 +1183,13 @@ function _es_clesn(c::_EsCtx, measure)
     ti = _es_repl(ti, _es_convp2t(pi_, _es_lift((a, b) -> a + b - 2, n1i, n2i)))
     di = _es_repl(di, _es_lift((t, a, b) -> t * sqrt(1/a + 1/b), ti, n1i, n2i))
     if di !== nothing
+        # R: vtype[!is.na(di)] <- "HO" extends a shorter vtype with NA (a logical index longer than the vector)
+        length(vt) < length(di) && append!(vt, fill(missing, length(di) - length(vt)))
         for i in eachindex(di)
             isnan(di[i]) || (vt[i] = "HO")
         end
     end
-    sdpi = [vt[i] == "HO" ? sqrt(((n1i[i]-1)*sd1i[i]^2 + (n2i[i]-1)*sd2i[i]^2)/(n1i[i]+n2i[i]-2)) : sqrt((sd1i[i]^2 + sd2i[i]^2)/2) for i in eachindex(sd1i)]
+    sdpi = [isequal(vt[i], "HO") ? sqrt(((n1i[i]-1)*sd1i[i]^2 + (n2i[i]-1)*sd2i[i]^2)/(n1i[i]+n2i[i]-2)) : sqrt((sd1i[i]^2 + sd2i[i]^2)/2) for i in eachindex(sd1i)]
     di = _es_repl(di, _es_lift((a, b, s) -> (a - b) / s, m1i, m2i, sdpi))
     ai = _es_repl(ai, _es_lift(d -> cdf(Normal(), d / sqrt(2)), di))
     ai === nothing && _fail("Cannot find the object/variable ('qnorm(ai) * sqrt(2)') specified for the 'y' argument.")
@@ -1221,7 +1244,7 @@ function _es_cor(c::_EsCtx, measure)
     vt = _es_expvt(c, k)
     yi = fill(_ES_NA, k); vi = fill(_ES_NA, k)
     measure == "COR" && (yi = copy(ri))
-    measure == "UCOR" && (yi = ri .* _Fcalc.(1/2, 1/2, (ni .- 2) ./ 2, 1 .- ri.^2, ri.^2))
+    measure == "UCOR" && (yi = ri .* _Fcalc_r.(1/2, 1/2, (ni .- 2) ./ 2, 1 .- ri.^2, ri.^2))
     if measure in ("COR", "UCOR")
         mnwyi = _wmean(yi, ni)
         measure == "COR" && _es_vtok(vt, ("LS", "UB", "AV", "H0", "H0a", "H0b"), "For this outcome measure, 'vtype' must be either 'LS', 'UB', 'AV', or 'H0'.")
@@ -1229,7 +1252,7 @@ function _es_cor(c::_EsCtx, measure)
         for i in 1:k
             v = _es_vtget(vt, i)
             v == "LS" && (vi[i] = (1-yi[i]^2)^2 / (ni[i]-1))
-            v == "UB" && (vi[i] = yi[i]^2 - (1 - (ni[i]-3) / (ni[i]-2) * (1-ri[i]^2) * _Fcalc(1, 1, ni[i]/2, 1-ri[i]^2, ri[i]^2)))
+            v == "UB" && (vi[i] = yi[i]^2 - (1 - (ni[i]-3) / (ni[i]-2) * (1-ri[i]^2) * _Fcalc_r(1, 1, ni[i]/2, 1-ri[i]^2, ri[i]^2)))
             v == "AV" && (vi[i] = (1-mnwyi^2)^2 / (ni[i]-1))
             (v == "H0" || v == "H0a") && (vi[i] = (1-yi[i]^2) / (ni[i]-2))
             v == "H0b" && (vi[i] = 1 / ni[i])
@@ -1250,9 +1273,12 @@ function _es_pcor(c::_EsCtx, measure)
     _es_equal_len(ri, ti, mi, ni, pi_, r2i) || _fail(_ES_LEN)
     ti = _es_repl(ti, _es_convp2t(pi_, _es_lift((n, m) -> n - m - 1, ni, mi)))
     if measure in ("PCOR", "ZPCOR")
-        ri = _es_repl(ri, _es_lift((t, n, m) -> t / sqrt(t^2 + n - m - 1), ti, ni, mi))
+        ri = _es_repl(ri, (ti === nothing || ni === nothing || mi === nothing) ? nothing : ti ./ _sqrtw(ti.^2 .+ ni .- mi .- 1))
     else
-        ri = _es_repl(ri, _es_lift((t, r2, n, m) -> t * sqrt(1 - r2) / sqrt(n - m - 1), ti, r2i, ni, mi))
+        # R evaluates ti * sqrt(1 - r2i) / sqrt(ni - mi - 1) even when ti is absent (sqrt() warns "NaNs produced" per call)
+        a1 = r2i === nothing ? nothing : _sqrtw(1 .- r2i)
+        a2 = (ni === nothing || mi === nothing) ? nothing : _sqrtw(ni .- mi .- 1)
+        ri = _es_repl(ri, (ti === nothing || a1 === nothing || a2 === nothing) ? nothing : ti .* a1 ./ a2)
     end
     (measure in ("PCOR", "ZPCOR") && !_es_all_spec(ri, mi, ni)) && _fail(_ES_NOINFO("ri, ti, mi, ni (and pi)"))
     (measure in ("SPCOR", "ZSPCOR") && !_es_all_spec(ri, mi, ni, r2i)) && _fail(_ES_NOINFO("ri, ti, mi, ni, r2i (and pi)"))
@@ -1384,6 +1410,7 @@ function _es_r2(c::_EsCtx, measure)
         R2s = collect(range(0.0001, 0.9999, length=10^5))
         dR = R2s[2] - R2s[1]
         for i in 1:k
+            (isnan(ni[i]) || isnan(mi[i]) || isnan(r2i[i])) && continue      # R: vi stays NA for a row with a missing input
             Fval = (ni[i] - mi[i] - 1) / mi[i] * r2i[i] / (1 - r2i[i])
             den = Vector{Float64}(undef, length(R2s))
             for (j, R2) in enumerate(R2s)
@@ -1440,7 +1467,7 @@ function _es_prop(c::_EsCtx, measure)
         end
     end
     if measure == "PLN"
-        yi = addyi ? _log.(pri) : _log.(pri_u)
+        yi = addyi ? _logw(pri) : _logw(pri_u)
         _es_vtok(vt, ("LS", "AV"), "For this outcome measure, 'vtype' must be either 'LS' or 'AV'.")
         for i in 1:k
             v = _es_vtget(vt, i)
@@ -1449,7 +1476,7 @@ function _es_prop(c::_EsCtx, measure)
         end
     end
     if measure == "PLO"
-        yi = addyi ? _log.(pri ./ (1 .- pri)) : _log.(pri_u ./ (1 .- pri_u))
+        yi = addyi ? _logw(pri ./ (1 .- pri)) : _logw(pri_u ./ (1 .- pri_u))
         _es_vtok(vt, ("LS", "AV"), "For this outcome measure, 'vtype' must be either 'LS' or 'AV'.")
         for i in 1:k
             v = _es_vtget(vt, i)
@@ -1458,15 +1485,15 @@ function _es_prop(c::_EsCtx, measure)
         end
     end
     if measure == "PRZ"
-        yi = _qnorm.(pri)
+        yi = _qnormw(pri)
         vi = 2*π .* pri .* (1 .- pri) .* exp.(yi.^2) ./ ni
     end
     if measure == "PAS"
-        yi = _asin.(_sqrt.(pri))
+        yi = _asinw(_sqrtw(pri))
         vi = 1 ./ (4 .* ni)
     end
     if measure == "PFT"
-        yi = 1/2 .* (_asin.(_sqrt.(xi ./ (ni .+ 1))) .+ _asin.(_sqrt.((xi .+ 1) ./ (ni .+ 1))))
+        yi = 1/2 .* (_asinw(_sqrtw(xi ./ (ni .+ 1))) .+ _asinw(_sqrtw((xi .+ 1) ./ (ni .+ 1))))
         vi = 1 ./ (4 .* ni .+ 2)
     end
     return (yi=yi, vi=vi, ni=ni_u)
@@ -1496,15 +1523,15 @@ function _es_rate(c::_EsCtx, measure)
         vi = c.addvi ? iri ./ ti : iri_u ./ ti
     end
     if measure == "IRLN"
-        yi = c.addyi ? _log.(iri) : _log.(iri_u)
+        yi = c.addyi ? _logw(iri) : _logw(iri_u)
         vi = c.addvi ? 1 ./ xi : 1 ./ xi_u
     end
     if measure == "IRS"
-        yi = c.addyi ? _sqrt.(iri) : _sqrt.(iri_u)
+        yi = c.addyi ? _sqrtw(iri) : _sqrtw(iri_u)
         vi = 1 ./ (4 .* ti)
     end
     if measure == "IRFT"
-        yi = 1/2 .* (_sqrt.(iri) .+ _sqrt.(iri .+ 1 ./ ti))
+        yi = 1/2 .* (_sqrtw(iri) .+ _sqrtw(iri .+ 1 ./ ti))
         vi = 1 ./ (4 .* ti)
     end
     return (yi=yi, vi=vi, ni=ni_u)
@@ -1713,7 +1740,7 @@ function _es_change(c::_EsCtx, measure)
     end
 
     if measure == "ROMC"
-        yi = correct ? _log.(m1i ./ m2i) .+ 1/2 .* (sd1i.^2 ./ (ni .* m1i.^2) .- sd2i.^2 ./ (ni .* m2i.^2)) : _log.(m1i ./ m2i)
+        yi = correct ? _logw(m1i ./ m2i) .+ 1/2 .* (sd1i.^2 ./ (ni .* m1i.^2) .- sd2i.^2 ./ (ni .* m2i.^2)) : _logw(m1i ./ m2i)
         _es_vtok(vt, ("LS", "LS2"), "For this outcome measure, 'vtype' must be either 'LS' or 'LS2'.")
         for i in 1:k
             v = _es_vtget(vt, i)
@@ -1734,8 +1761,8 @@ function _es_change(c::_EsCtx, measure)
     end
 
     if measure == "CVRC"
-        yi = correct ? _log.(sd1i ./ m1i) .- _log.(sd2i ./ m2i) .+ 1/2 .* (sd2i.^2 ./ (ni .* m2i.^2) .- sd1i.^2 ./ (ni .* m1i.^2)) :
-                       _log.(sd1i ./ m1i) .- _log.(sd2i ./ m2i)
+        yi = correct ? _logw(sd1i ./ m1i) .- _logw(sd2i ./ m2i) .+ 1/2 .* (sd2i.^2 ./ (ni .* m2i.^2) .- sd1i.^2 ./ (ni .* m1i.^2)) :
+                       _logw(sd1i ./ m1i) .- _logw(sd2i ./ m2i)
         _es_vtok(vt, ("LS", "LS2"), "For this outcome measure, 'vtype' must be either 'LS' or 'LS2'.")
         for i in 1:k
             v = _es_vtget(vt, i)
@@ -1994,7 +2021,7 @@ function escalc(measure=_NoMeasure(); yi=nothing, vi=nothing, sei=nothing, data=
     end
     flip = _es_resolve("flip", flip, dframe)
 
-    addv = add === nothing ? (measure in _ES_DEFAULT_ADD0 ? [0.0] : [0.5]) : Float64[float(x) for x in (add isa Number ? [add] : add)]
+    addv = add === nothing ? (measure in _ES_DEFAULT_ADD0 ? [0.0] : [0.5]) : Float64[ismissing(x) ? _ES_NA : float(x) for x in (add isa Union{Number,Missing} ? [add] : add)]
     (measure in ("ROM", "VR", "CVR", "SDLN", "CVLN", "ROMC", "CVRC") && !(correct isa Bool)) &&
         _fail("Argument 'correct' must be a logical for this measure.")
 
@@ -2089,6 +2116,7 @@ function escalc(measure=_NoMeasure(); yi=nothing, vi=nothing, sei=nothing, data=
         slab = sl
     end
 
+    (include === nothing && k_all == 0) && _fail("Argument 'include' is of length 0.")     # R: rep(TRUE, 0) goes through .chksubset()
     incl = include === nothing ? trues(k_all) : _es_chksubset(include, k_all, "include"; stoponk0=false)
     ss === nothing && (ss = trues(k_all))
     incl = incl[ss]
@@ -2137,11 +2165,13 @@ function escalc(measure=_NoMeasure(); yi=nothing, vi=nothing, sei=nothing, data=
         if ni_u !== nothing
             col = dat.cols[findfirst(c -> c.name == vn1, dat.cols)]
             old = _es_eattr(col.attrs, "ni")
+          if old !== nothing || any(incl .& yi_rep)       # R: ni[<nothing replaced>] <- on a NULL attribute leaves no attribute
             nv = old === nothing ? Union{Missing,Float64}[missing for _ in 1:k] : Union{Missing,Float64}[ismissing(x) ? missing : float(x) for x in old]
             for i in 1:k
                 (incl[i] && yi_rep[i]) && (nv[i] = isnan(ni_u[i]) ? missing : ni_u[i])
             end
             _es_eattr!(col.attrs, "ni", nv)
+          end
         end
     else
         dat = EsFrame(EsCol[EsCol("yi", Union{Missing,Float64}[missing for _ in 1:k]), EsCol("vi", Union{Missing,Float64}[missing for _ in 1:k])];
@@ -2151,7 +2181,7 @@ function escalc(measure=_NoMeasure(); yi=nothing, vi=nothing, sei=nothing, data=
         if add_measure
             _es_assign_col!(dat, "measure", (.!isnan.(yi_v)) .& incl, measure)
         end
-        if ni_u !== nothing
+        if ni_u !== nothing && any(incl)                  # R: with include all FALSE, yi has no 'ni' attribute
             nv = Union{Missing,Float64}[missing for _ in 1:k]
             for i in 1:k
                 incl[i] && (nv[i] = isnan(ni_u[i]) ? missing : ni_u[i])

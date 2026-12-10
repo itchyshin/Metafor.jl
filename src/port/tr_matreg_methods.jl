@@ -110,12 +110,14 @@ Base.show(io::IO, ::MIME"text/plain", x::Union{Matreg,MatregSummary}) = matreg_p
 R's `confint()` for a `matreg` fit: Wald-type confidence intervals for the coefficients (t-based for models fitted
 with `n`, normal-based for models fitted with `V`). `level` defaults to the level used when fitting.
 """
-function matreg_confint(x::Matreg; level=nothing, digits=nothing)
+function matreg_confint(x::Matreg; level=nothing, digits=nothing, parm=nothing)
     lv = _mr_level(level === nothing ? x.level : level)
     d = _mr_digits(_mr_xdigits(x), digits)
     crit = x.test == "t" ? _MMD.quantile(_MMD.TDist(x.df_residual), 1 - lv / 2) : _MMD.quantile(_MMD.Normal(), 1 - lv / 2)
     beta = Float64.(x.tab.beta); se = Float64.(x.tab.se)
-    MatregConfint(hcat(beta, beta .- crit .* se, beta .+ crit .* se), String.(x.rownames), d)
+    tab = hcat(beta, beta .- crit .* se, beta .+ crit .* se); rn = String.(x.rownames)
+    # R: confint.matreg(object, parm, level, digits): `parm` is accepted and not used
+    MatregConfint(tab, rn, d)
 end
 
 function matreg_print(io::IO, x::MatregConfint; digits=nothing)

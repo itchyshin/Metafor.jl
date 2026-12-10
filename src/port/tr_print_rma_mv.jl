@@ -136,8 +136,8 @@ function _mv_term(io, x, g::Bool, d, formulas)
     combk = g ? x.g_levels_comb_k : x.h_levels_comb_k
     v2 = g ? x.tau2 : x.gamma2
     cr = g ? x.rho : x.phi
-    fixv = g ? x.vc_fix.tau2 : x.vc_fix.gamma2
-    fixc = g ? x.vc_fix.rho : x.vc_fix.phi
+    fixv = g ? _vcfix(x).tau2 : _vcfix(x).gamma2
+    fixc = g ? _vcfix(x).rho : _vcfix(x).phi
     est, sq, crs = _mv_fx(v2, d.var), _mv_fx(_mv_sqrt(v2), d.var), _mv_fx(cr, d.var)
     vnm, cnm = g ? ("tau^2", "rho") : ("gamma^2", "phi")
     sp = st in _MV_SP
@@ -245,7 +245,7 @@ function _print_mv(io::IO, x::RmaMv; digits=nothing, showfit::Bool=false, signif
         if x.withS
             s2 = x.sigma2
             cn = ["estim", "sqrt", "nlvls", "fixed", "factor", "R"]
-            cols = [_mv_fx(s2, d.var), _mv_fx(_mv_sqrt(s2), d.var), _mv_chr(x.s_nlevels), _mv_yn(x.vc_fix.sigma2), String.(x.s_names)]
+            cols = [_mv_fx(s2, d.var), _mv_fx(_mv_sqrt(s2), d.var), _mv_chr(x.s_nlevels), _mv_yn(_vcfix(x).sigma2), String.(x.s_names)]
             if x.withR
                 rf = _mv_field(x, :Rfix, Rfix)
                 # R's x$Rfix: which sigma2 terms have an R matrix, from the 'R' argument of the recorded call

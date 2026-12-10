@@ -104,8 +104,8 @@ end
         chk(rma(:yi, :vi; mods="~ ablat + year", data=d), "formula_two")
         chk(rma(d.yi, d.vi; mods=(ablat=d.ablat, year=d.year)), "cbind_two")
     end
-    @testset "plain matrix keeps X1, X2" begin
-        @test rma(d.yi, d.vi; mods=hcat(d.ablat, d.year)).coefnames == ["intrcpt", "X1", "X2"]
+    @testset "plain matrix is named .1, .2 (R 5.3-4 .make.unique(); J24)" begin
+        @test rma(d.yi, d.vi; mods=hcat(d.ablat, d.year)).coefnames == ["intrcpt", ".1", ".2"]
     end
 end
 

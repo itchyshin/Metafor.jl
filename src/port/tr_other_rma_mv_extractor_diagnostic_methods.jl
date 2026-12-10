@@ -377,7 +377,7 @@ _tr_is_nested(Xf, Xr) = size(Xf, 1) == size(Xr, 1) && max(rank(Xf), rank(Xr)) ==
 # R: update(model, method="ML") -- refit on the stored design (grouping variables rebuilt from their codes)
 function _tr_refit_ml(f::RmaMv)
     wrapfit = _tr_as_refit(f)
-    vf = f.vc_fix
+    vf = _vcfix(f)
     fixv(fx, v) = (fx === nothing || isempty(fx)) ? nothing : [fx[j] ? v[min(j, length(v))] : NaN for j in eachindex(fx)]
     return with_logger(NullLogger()) do
         rma_mv(f.yi, f.V; mods=f.X, intercept=false, random=wrapfit.random, struct_=f.struct_, data=wrapfit.data, W=f.W,

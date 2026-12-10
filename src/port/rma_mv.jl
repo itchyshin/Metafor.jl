@@ -126,7 +126,11 @@ Base.@kwdef struct RmaMv <: Rma
     s_levels_f::Vector{Vector{String}} = Vector{String}[]
 end
 
+# R: vc.fix holds NA (length one) for a component the model does not have; the field keeps an empty vector, which the
+# internal code reads through getfield (_vcfix)
+_vcfix(x) = x isa RmaMv ? getfield(x, :vc_fix) : x.vc_fix
 function Base.getproperty(x::RmaMv, s::Symbol)
+    s === :vc_fix && return map(v -> isempty(v) ? [NaN] : v, getfield(x, :vc_fix))
     s === :g_nlevels_k && return getfield(x, :g_levels_k)   # name used by the task description; R's field is g.levels.k
     s === :k_eff && return getfield(x, :k)   # rma.mv sets k.eff <- k and p.eff <- p
     s === :p_eff && return getfield(x, :p)
@@ -1052,6 +1056,7 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
     ids = collect(1:k_all)
 
     # ----- subset (R: after the model matrix is built from the full data, before the random-effects structures)
+    k_all_orig = k_all                         # R: x$k.all counts the rows before 'subset'
     if subset !== nothing
         ix = _subset_idx(_fit_chk_subset(subset), k_all)
         yi = yi[ix]; Vm = Vm[ix, ix]
@@ -1656,7 +1661,7 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
     return RmaMv(; beta=beta, se=se, zval=zval, pval=pval, ci_lb=ci_lb, ci_ub=ci_ub, vb=vb,
         sigma2=sigma2_hat, tau2=tau2_hat, rho=rho_hat, gamma2=gamma2_hat, phi=phi_hat,
         QE=QE, QEdf=QEdf, QEp=QEp, QM=QM, QMdf=QMdf, QMp=QMp,
-        k=k, k_f=k_f, k_all=k_all, p=p_est, parms=parms, int_only=int_only, int_incl=int_incl, intercept=intercept,
+        k=k, k_f=k_f, k_all=k_all_orig, p=p_est, parms=parms, int_only=int_only, int_incl=int_incl, intercept=intercept,
         allvipos=allvipos, coef_na=collect(coef_na), yi=yi, vi=vi, V=Vk, X=X, yi_f=yi_f, X_f=Xf, M=M,
         G=G, H=H, not_na=collect(not_na), ids=ids, slab=slabv, measure=String(measure), method=method,
         weighted=true, test=test, dfs=dfs_out, ddf=ddf, s2w=s2w, btt=btt, m=m, level=alpha, fit_stats=fit_stats,

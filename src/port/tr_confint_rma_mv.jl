@@ -23,7 +23,7 @@ const _CMV_COMPS = ("sigma2", "tau2", "rho", "gamma2", "phi")
 const _CMV_SPAT = ("SPEXP", "SPGAU", "SPLIN", "SPRAT", "SPSPH")
 const _CMV_SPAT_PHY = (_CMV_SPAT..., "PHYPL", "PHYPD")
 
-_cmv_fix(x::RmaMv, nm) = Bool.(collect(getfield(x.vc_fix, Symbol(nm))))
+_cmv_fix(x::RmaMv, nm) = Bool.(collect(getfield(_vcfix(x), Symbol(nm))))
 _cmv_cur(x::RmaMv, nm) = Float64.(collect(getfield(x, Symbol(nm))))
 
 # R: .profile.rma.mv(val, obj, comp, ..., confint=TRUE, objective): LRT - objective (refit errors propagate)
@@ -251,7 +251,7 @@ function confint_rma_mv(x::RmaMv; refit, parm=nothing, level=nothing, fixed::Boo
         lb, ub = _cmv_psort(lb, ub)
         res_fixed = hcat(beta, lb, ub)
     end
-    return Confint(res_fixed, res_random, ci_null, lb_sign, ub_sign, NaN, copy(x.coefnames), digits,
+    return Confint(res_fixed, res_random, ci_null, lb_sign, ub_sign, NaN, copy(x.coefnames), _digits9(digits, x),
                    israndom ? rnames : String[])
 end
 
@@ -362,7 +362,7 @@ function _predict_rma_mv_r(x::RmaMv; newmods=nothing, intercept=nothing, tau2_le
     keep = (fromfit && na == :omit) ? Vector{Bool}(x.not_na) : trues(k_new)
     (na == :fail && fromfit && any(.!x.not_na)) && throw(ErrorException("Missing values in results."))
     sel(v) = v[keep]
-    ex_ = Dict{Symbol,Any}(:digits => digits === nothing ? _fit_digits(x) : digits, :pred_type => "location", :pi_se => sel(pi_se))
+    ex_ = Dict{Symbol,Any}(:digits => _digits9(digits, x), :pred_type => "location", :pi_se => sel(pi_se))
     # R: for a GEN or GDIAG structure the prediction and credibility interval bounds, pi.se and the level elements are removed
     gen_ = any(s -> s in ("GEN", "GDIAG"), x.struct_)
     if gen_
