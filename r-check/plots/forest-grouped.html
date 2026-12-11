@@ -76,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-10 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-10, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="../../r-check/index.html">R checks</a> / Forest plot of many estimates per study</p>
 <h1>Figures checked against R: Forest plot of many estimates per study</h1><p>This page is for readers who want to see the Julia figure beside R's. The lesson <a href="../../plots/forest-grouped.html">Forest plot of many estimates per study</a> shows the Julia figure, the Julia code and how to read the plot. Here both figures, both scripts and the known differences are shown.</p>
 <h2 id="what-it-shows">What it shows</h2><p>Forest plot of 100 standardised mean differences from 17 studies (data set <code>dat.assink2016</code>), one row per estimate and one band of rows per study, with alternating grey and black to separate studies. The diamond at the bottom is the pooled estimate from a multilevel random-effects model (effect sizes nested in studies, sampling covariance built with a correlation of 0.6).</p><p><strong>What to look for.</strong> Look at how much the estimates vary within a study compared with the variation between studies.</p><p>R function: <code>forest() and rma.mv()</code>.</p>
@@ -196,7 +196,7 @@ dev.off()
 </div>
 </div>
 <h2 id="parity-note">Parity note</h2><ul>
-<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-30, R 2026-11-30; this page was built on 2026-12-09.</li>
+<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-30, R 2026-11-30; this page was built on 2026-12-10.</li>
 <li>Julia: metafor for Julia (Metafor 0.1.0), Julia 1.13.4, CairoMakie 0.15.17.</li>
 <li>Julia redraws the list of drawing steps that R makes, so fonts and marker sizes differ a little even when the content agrees.</li>
 <li><strong>Known differences.</strong> Both fits give the same pooled estimate (0.368, 95% interval 0.179 to 0.557) and the same variance components (0.0807 between studies, 0.1545 within studies), printed separately from each fit and checked against R; the figures themselves do not print these numbers (<code>annotate=FALSE</code>), so they show only the diamond near 0.37. In both the &quot;Study&quot; header sits directly on the header rule, as R places it. The Julia axis title is placed under the axis by a helper in the script (<code>xlab_under_axis.jl</code>, shown under the Julia tab), because the Julia renderer centres it on the whole panel; the same helper scales the Julia tick labels by <code>cex</code> as R does. Julia has no <code>addpoly</code> method for a multilevel fit, so the diamond is drawn with the default addpoly function from the estimate and interval taken from the fit (same result). The R figure keeps the interval lines to the axis limit of 4 and none runs off it.</li>

@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-10 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-10, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
 <h1>Datasets: the metadat data in Julia</h1><p class="check-badge">Checked against R metafor 5.3-4: 27 values, largest difference 2.9e-11 (tolerance 1.0e-6). <a href="r-check/datasets.html">Details</a></p><h2 id="description">Description</h2>
 <p>The examples on this site use published meta-analytic datasets from the metadat collection (version 1.6.0). The Julia package ships 110 of the 114 datasets of that collection and reads them with <code>load_dataset</code>, under the names the collection uses. The four that are not shipped are <code>dat.crede2010</code>, <code>dat.hannum2020</code>, <code>dat.landenberger2005</code> and <code>dat.lopez2019</code> (their source rights are doubtful). The counts, tables and figures further down describe all 114 datasets; they were made with Metadat.jl, a separate data package that is not part of metafor for Julia. This page shows how to list and load them in Julia, counts the contents of the collection, lists every dataset with its size, and draws one summary figure for each of three datasets with different layouts: counts in 2x2 tables &#40;<code>dat.bcg</code>&#41;, ready-made effect sizes &#40;<code>dat.konstantopoulos2011</code>&#41; and one row per treatment arm &#40;<code>dat.senn2013</code>&#41;.</p>
 <h2 id="loading-a-dataset">Loading a dataset</h2>

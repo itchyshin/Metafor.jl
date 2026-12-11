@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-10 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-10, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Two-stage analysis versus linear mixed-effects models</p><h1>Two-stage analysis versus linear mixed-effects models</h1><p class="check-badge">Checked against R metafor 5.3-4: 25 values; 5 of them differ by more than the tolerance of 1.0e-6 (largest difference 1.7e-5), and the reason is recorded in the details. <a href="../r-check/notes/two-stage-analysis.html">Details</a></p><h2 id="description">Description</h2>
 <p>Longitudinal &#40;growth curve&#41; data, in which each person is measured repeatedly over time, are usually analysed with a linear mixed-effects model with a random intercept and a random slope for every person. The same information can be summarised in two stages: first fit a straight line to each person&#39;s own data, then combine the intercepts and slopes of all persons in a second step that respects their sampling errors. That second step is a multivariate meta-analysis, which <code>rma.mv&#40;&#41;</code> fits with a block-diagonal sampling covariance matrix built by <code>bldiag&#40;&#41;</code>. This page runs both routes on the same data, and sets the results side by side.</p>
 <h2 id="steps">Steps</h2>

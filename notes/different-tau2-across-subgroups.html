@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-10 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-10, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Letting τ² differ across subgroups</p><h1>Letting τ² differ across subgroups</h1><p class="check-badge">Checked against R metafor 5.3-4: 70 values; 4 of them differ by more than the tolerance of 1.0e-6 (largest difference 1.3e-4), and the reason is recorded in the details. <a href="../r-check/notes/different-tau2-across-subgroups.html">Details</a></p><h2 id="description">Description</h2>
 <p>A random-effects meta-regression with a categorical moderator assumes that the between-study variance &#40;τ²&#41; is the same in every subgroup. When that is doubtful, the model can give each subgroup its own τ². This page does that for the grade level in the <code>dat.bangertdrowns2004</code> data &#40;48 studies of writing-to-learn interventions in four school levels&#41; in four equivalent ways: separate random-effects models per grade, one <code>rma.mv&#40;&#41;</code> model with a diagonal random-effects structure &#40;<code>struct &#61; &quot;DIAG&quot;</code>&#41;, a location-scale model that puts the grade on the log of τ², and its permutation test. It then tests whether the heterogeneity differs across grades with a likelihood ratio test and a permutation test, which are better behaved than a Wald test on variance estimates &#40;variance components have skewed sampling distributions&#41;. The same steps are run.</p>
 <h2 id="steps">Steps</h2>

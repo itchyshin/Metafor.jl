@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-10 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-10, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / A comparison of rma() with lm(), lme() and lmer()</p><h1>A comparison of rma() with lm(), lme() and lmer()</h1><p class="check-badge">This is an evidence-style page, not a lesson: it is about the differences between R and Julia, so it keeps the R code, the Julia code and the Julia minus R columns side by side. It is listed under &quot;Pages about the differences from R&quot; in the <a href="../r-check/index.html#aboutr">R checks</a>.</p><h2 id="description">Description</h2>
 <p>The studies in a meta-analysis differ in precision, and the precision of each estimate is known from the data before any model is fitted. Can a general mixed-model function use that knowledge and return what <code>rma&#40;&#41;</code> returns? This page fits one intercept-only model with <code>rma&#40;&#41;</code> and then with the tools that are sometimes proposed instead: <code>lm&#40;&#41;</code> with weights, <code>lme&#40;&#41;</code> from the nlme package and <code>lmer&#40;&#41;</code> from the lme4 package in R, and the closest equivalent in Julia. For each tool the question is how it treats the known sampling variances and whether the answer agrees with <code>rma&#40;&#41;</code>.</p>
 <p>The data are the 16 correlations between conscientiousness and medication adherence in the <code>dat.molloy2014</code> data set of Metadat.jl, transformed to Fisher z with <code>escalc&#40;measure &#61; &quot;ZCOR&quot;&#41;</code>. Everything is run in R metafor 5.3-4 and metafor for Julia. The regression part uses weighted least squares &#40;<code>lm&#40;&#41;</code> in R, a short function in Julia&#41;. For the mixed-model part R has <code>lme&#40;&#41;</code> and <code>lmer&#40;&#41;</code>, and Julia has MixedModels.jl &#40;see the notes at the end&#41;. Where a tool exists in only one language, its numbers are shown from that language only.</p>

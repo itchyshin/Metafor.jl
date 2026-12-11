@@ -75,18 +75,19 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-10 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-10, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / R help topic</p>
 <h1><code>coef.permutest.rma.uni</code></h1>
 <p class="lead">Extract the Model Coefficient Table from 'permutest.rma.uni' Objects</p>
 <p class="small r-link-line">R's own page for this topic: <a href="https://wviechtb.github.io/metafor/reference/coef.permutest.rma.uni.html">coef.permutest.rma.uni on the metafor reference site</a>.</p>
 <h2 id="description">Description</h2><p>Function that extracts the estimated model coefficients, the corresponding standard errors and test statistics, p-values (based on the permutation tests), plus confidence interval bounds, taken from the results of permutest() (R class &quot;permutest.rma.uni&quot;).</p>
 <h2 id="usage">Usage</h2><p class="small">In Julia (read from the source code of the package when this page was built):</p><pre class="sig" id="julia-methods">coef(s::SummaryGlmm)
+coef(s::SummaryRmaMv; kwargs...)
 coef(r::RobustRma; type=nothing, kw...)
 coef(x::TrimfillRma, args...; type=nothing, kw...)
 coef(x::DeltaMethod)
@@ -95,10 +96,15 @@ coef(x::PermutestRmaUni; kwargs...)
 coef(x::Matreg)
 coef(x::RmaAny; type=nothing)</pre>
 <p class="small">R's own usage is on <a id="r-usage" href="https://wviechtb.github.io/metafor/reference/coef.permutest.rma.uni.html#ref-usage">R's reference page</a>.</p>
-<h2 id="arguments">Arguments</h2><table class="ref args" id="arguments-table"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th><th>Description</th></tr></thead><tbody><tr><td class="argname"><code>x</code>, <code>s</code>, <code>r</code></td><td class="rname"><code>object</code></td><td class="default">(required)</td><td>the result of permutest() (R class &quot;permutest.rma.uni&quot;).<br><span class="small">In Julia: coef(sav) returns the coefficient table of a permutest() result; the fields can also be read directly.</span></td></tr><tr><td class="argname"><code>args</code>, <code>kw...</code>, <code>kwargs...</code></td><td class="rname"><code>...</code></td><td class="default">(any number)</td><td>other arguments.<br><span class="small">In Julia: Further positional values are collected by the positional splat. No extra keywords are used.</span></td></tr><tr><td class="argname"><code>type</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>nothing</code></td><td>For location-scale models: &quot;beta&quot; returns only the location coefficients and &quot;alpha&quot; only the scale coefficients. By default both are returned (as a NamedTuple (beta, alpha)). <span class="small">(From R's help topic <a href="coef.html"><code>coef.rma</code></a>.)</span> <span class="small">Only for <code>coef(r::RobustRma; ...)</code>, <code>coef(x::TrimfillRma, args...; ...)</code>, <code>coef(x::RmaAny; ...)</code>.</span></td></tr></tbody></table><h3 id="arguments-by-method">Arguments of each Julia method</h3><p class="small">The arguments and defaults each method has, as written in the source code of the package. What each argument means is in the table above.</p>
+<h2 id="arguments">Arguments</h2><table class="ref args" id="arguments-table"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th><th>Description</th></tr></thead><tbody><tr><td class="argname"><code>x</code>, <code>s</code>, <code>r</code></td><td class="rname"><code>object</code></td><td class="default">(required)</td><td>the result of permutest() (R class &quot;permutest.rma.uni&quot;).<br><span class="small">In Julia: coef(sav) returns the coefficient table of a permutest() result; the fields can also be read directly.</span></td></tr><tr><td class="argname"><code>args</code>, <code>kwargs...</code>, <code>kw...</code></td><td class="rname"><code>...</code></td><td class="default">(any number)</td><td>other arguments.<br><span class="small">In Julia: Further positional values are collected by the positional splat. No extra keywords are used.</span></td></tr><tr><td class="argname"><code>type</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>nothing</code></td><td>For location-scale models: &quot;beta&quot; returns only the location coefficients and &quot;alpha&quot; only the scale coefficients. By default both are returned (as a NamedTuple (beta, alpha)). <span class="small">(From R's help topic <a href="coef.html"><code>coef.rma</code></a>.)</span> <span class="small">Only for <code>coef(r::RobustRma; ...)</code>, <code>coef(x::TrimfillRma, args...; ...)</code>, <code>coef(x::RmaAny; ...)</code>.</span></td></tr></tbody></table><h3 id="arguments-by-method">Arguments of each Julia method</h3><p class="small">The arguments and defaults each method has, as written in the source code of the package. What each argument means is in the table above.</p>
 <h4>Arguments of <code>coef(s::SummaryGlmm)</code></h4>
 <table class="ref methods-args"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th></tr></thead><tbody>
 <tr><td class="argname"><code>s</code></td><td class="rname"><code>object</code></td><td class="default">(required)</td></tr>
+</tbody></table>
+<h4>Arguments of <code>coef(s::SummaryRmaMv; ...)</code></h4>
+<table class="ref methods-args"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th></tr></thead><tbody>
+<tr><td class="argname"><code>s</code></td><td class="rname"><code>object</code></td><td class="default">(required)</td></tr>
+<tr><td class="argname"><code>kwargs...</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><em>(not applicable)</em></td></tr>
 </tbody></table>
 <h4>Arguments of <code>coef(r::RobustRma; ...)</code></h4>
 <table class="ref methods-args"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th></tr></thead><tbody>

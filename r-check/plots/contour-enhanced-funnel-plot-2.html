@@ -76,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-10 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-10, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="../../r-check/index.html">R checks</a> / Contour-enhanced funnel plot with precision on the vertical axis</p><h1>Numbers checked against R: Contour-enhanced funnel plot with precision on the vertical axis</h1><p>This page is for readers who want to see how closely metafor for Julia matches R. The lesson <a href="../../plots/contour-enhanced-funnel-plot-2.html">Contour-enhanced funnel plot with precision on the vertical axis</a> shows how to run the analysis and how to read the Julia results; this page sets the Julia values beside R metafor 5.3-4 and gives the difference. The numbers are the ones the lesson was built from, written to <code>results_R.json</code> and <code>results_Julia.json</code> by the scripts of the page.</p><p class="check-badge">17 values compared; largest difference 4.3e-14; tolerance 1.0e-6; no value is above the tolerance.</p><h2 id="description">Description</h2>
 <p>A funnel plot shows each study&#39;s effect size against a measure of its size or precision. With no bias, small studies scatter widely at the bottom and large studies cluster tightly at the top, so the points form a funnel around the true effect. Publication bias, among other things, can make the funnel lopsided.</p>
 <p>A contour-enhanced funnel plot adds shaded regions that mark where an effect would be statistically significant at the 10, 5 and 1 percent level &#40;Peters et al., 2008&#41;. The shading helps with a question that a plain funnel cannot answer: where do the missing studies lie? If the empty part of the funnel falls in the white area, where results are not significant, selective reporting of significant findings is a plausible reason for the gap. If the empty part falls in a shaded area, other causes of asymmetry, such as differences in study quality or true heterogeneity, become more plausible.</p>

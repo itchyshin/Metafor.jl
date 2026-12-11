@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-10 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-10, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Linear regression and the mixed-effects meta-regression model</p><h1>Linear regression and the mixed-effects meta-regression model</h1><p class="check-badge">This is an evidence-style page, not a lesson: it is about the differences between R and Julia, so it keeps the R code, the Julia code and the Julia minus R columns side by side. It is listed under &quot;Pages about the differences from R&quot; in the <a href="../r-check/index.html#aboutr">R checks</a>.</p><h2 id="description">Description</h2>
 <p>A meta-regression looks like an ordinary regression of the effect sizes on a moderator, but the observations have known and unequal sampling variances, and the mixed-effects version adds a random effect for between-study heterogeneity. It is often asked whether <code>lm&#40;&#41;</code> can do the same job, and where exactly the two differ. The short answer: with the right weights <code>lm&#40;&#41;</code> gives the same coefficients as <code>rma&#40;&#41;</code>, and the difference sits in the standard errors. <code>lm&#40;&#41;</code> treats the weights as relative and estimates a residual variance from the data, while <code>rma&#40;&#41;</code> treats the sampling variances as known. Dividing the <code>lm&#40;&#41;</code> standard errors by the residual standard error removes the difference, and the Knapp-Hartung adjustment of <code>rma&#40;&#41;</code> is the version of the model that behaves like <code>lm&#40;&#41;</code> on purpose.</p>
 <p>This page works through that relation on 12 effect sizes with one moderator <code>x</code>. The numbers were invented for this page, and the same steps run in R metafor 5.3-4 and metafor for Julia &#40;where the weighted least squares step is written out in five lines, since no regression package is used on this page&#41;.</p>

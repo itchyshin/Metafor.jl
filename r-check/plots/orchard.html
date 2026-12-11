@@ -76,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-10 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-10, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="../../r-check/index.html">R checks</a> / Orchard-style forest plot</p>
 <h1>Figures checked against R: Orchard-style forest plot</h1><p>This page is for readers who want to see the Julia figure beside R's. The lesson <a href="../../plots/orchard.html">Orchard-style forest plot</a> shows the Julia figure, the Julia code and how to read the plot. Here both figures, both scripts and the known differences are shown.</p>
 <h2 id="what-it-shows">What it shows</h2><p>Risk ratios from 13 BCG vaccine trials, grouped by how participants were allocated (random, alternate, systematic). Each grey dot is one trial, placed at its risk ratio and spread up and down inside its group by a fixed offset so that dots do not overlap; the dots are all the same size and carry no interval. Under each group sits the random-effects pooled risk ratio (REML) as a diamond, with the 95% prediction interval drawn as a dotted line. The scale is logarithmic and the dotted vertical line marks a risk ratio of 1 (no effect).</p><p><strong>What to look for.</strong> How far the group diamonds sit from 1, how much the dots scatter around each diamond, and how much wider the prediction interval is than the diamond.</p><p>R function: <code>forest() and addpoly()</code>.</p>
@@ -202,7 +202,7 @@ dev.off()
 </div>
 </div>
 <h2 id="parity-note">Parity note</h2><ul>
-<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-30, R 2026-11-30; this page was built on 2026-12-09.</li>
+<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-30, R 2026-11-30; this page was built on 2026-12-10.</li>
 <li>Julia: metafor for Julia (Metafor 0.1.0), Julia 1.13.4, CairoMakie 0.15.17.</li>
 <li>Julia redraws the list of drawing steps that R makes, so fonts and marker sizes differ a little even when the content agrees.</li>
 <li><strong>Known differences.</strong> Both figures use the same fits (one REML fit per group), the same fixed offsets and the same axis limits, and the pooled values agree. Real differences: the shape of the arrow heads and cap ticks, line widths and the size of the margins: the Julia figure starts the band labels closer to the left edge than R. The band labels are bold in both. The Julia axis title is placed under the axis by a helper in the script (<code>xlab_under_axis.jl</code>, shown under the Julia tab), because the Julia renderer centres it on the whole panel; the same helper scales the Julia tick labels by <code>cex</code> as R does. The rule at the top is drawn one row higher than the default (<code>top=2</code>) so that it clears the first band label. Julia needs <code>slab=[NaN]</code> and <code>colci=fill(missing, k)</code> to mean R's <code>NA</code>, and its <code>forest_default_trace</code> returns a record whose <code>rec</code> field is passed to later <code>addpoly_rma</code> and <code>text!</code> calls. This recipe fits each group separately; a single multilevel model with group-specific variances, as used for large data sets, was not tried.</li>

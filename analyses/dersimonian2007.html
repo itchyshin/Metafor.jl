@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-10 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-10, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Comparing estimators of the between-study variance</p><h1>Comparing estimators of the between-study variance</h1><p class="check-badge">Checked against R metafor 5.3-4: 90 values, largest difference 5.0e-14 (tolerance 1.0e-6). <a href="../r-check/analyses/dersimonian2007.html">Details</a></p><h2 id="description">Description</h2>
 <p>In a random-effects meta-analysis the pooled effect depends on the weights, and the weights depend on an estimate of the between-study variance tau2. There are many estimators of tau2, and they can give noticeably different answers when the number of studies is small. DerSimonian and Kacker &#40;2007&#41; discussed the closed-form estimators &#40;moment estimators&#41; and what they imply for the pooled estimate. This page fits nine estimators to one small data set and shows how much tau2, the pooled estimate and its standard error move: the DerSimonian-Laird &#40;<code>DL</code>&#41;, Hedges &#40;<code>HE</code>&#41;, Hunter-Schmidt &#40;<code>HS</code>&#41;, Sidik-Jonkman &#40;<code>SJ</code>&#41;, maximum likelihood &#40;<code>ML</code>&#41;, restricted maximum likelihood &#40;<code>REML</code>&#41;, empirical Bayes &#40;<code>EB</code>&#41;, Paule-Mandel &#40;<code>PM</code>&#41; and generalised Q-statistic &#40;<code>GENQ</code>&#41; estimators.</p>
 <p>The data are ten invented trials typed into the scripts &#40;an effect estimate, its sampling variance and a sample size for each; they are not taken from any publication&#41;, so the numbers are for illustration. The generalised Q-statistic estimator needs weights; here the sample sizes are used.</p>

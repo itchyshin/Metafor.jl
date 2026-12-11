@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-09 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-10 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-09, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-10, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Study-level predictions from multilevel models: ranef(), blup() and predict()</p><h1>Study-level predictions from multilevel models: ranef(), blup() and predict()</h1><p class="check-badge">Checked against R metafor 5.3-4: 46 values, largest difference 2.3e-10 (tolerance 1.0e-6). <a href="../r-check/notes/blup-ranef-multilevel.html">Details</a></p><h2 id="description">Description</h2>
 <p>For a plain random-effects model, <code>blup&#40;&#41;</code> returns the best linear unbiased prediction &#40;BLUP&#41; of each study&#39;s true effect: the estimate for that study, pulled towards the pooled estimate by an amount that depends on how precise the study is. What exists is <code>ranef&#40;&#41;</code>, which returns the predicted random effects of each term, level by level, with their standard errors and prediction intervals. Adding the pieces up gives the study-level prediction.</p>
 <p>This page shows the idiom on <code>dat.konstantopoulos2011</code> &#40;56 standardised mean differences from schools nested in 11 districts, random effects <code>~ 1 | district/school</code>&#41; and a second model with a general covariance structure &#40;<code>dat.berkey1998</code>, two outcomes per trial&#41;. It runs.</p>
