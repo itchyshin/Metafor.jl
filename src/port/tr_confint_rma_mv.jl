@@ -305,7 +305,7 @@ profile(x::RmaMv; refit=nothing, kwargs...) =
 
 R: `rstudent.rma.mv`: externally standardised residuals (refits with each study or cluster left out).
 """
-rstudent(x::RmaMv; kwargs...) = InfluenceFamily.rstudent(_tr_as_refit(x); kwargs...)
+rstudent(x::RmaMv; kwargs...) = (_chk_notrobust_mv(x); InfluenceFamily.rstudent(_tr_as_refit(x); kwargs...))
 
 # ---- predict() for rma.mv fits with R's printable result ----------------------------------------------------------
 # `_rd_predict_core` (rma_mv_diagnostics.jl) has the numerical core (pred, se, CI, PI, tau2.levels / gamma2.levels,

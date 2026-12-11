@@ -1187,7 +1187,7 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
     end
     _chkpd(X' * X; tol=evtol) || throw(ErrorException("Model matrix not of full rank. Cannot fit model."))
     p = size(X, 2)
-    xn = _make_unique(String.(xn))
+    xn = String.(xn); all(isempty, xn) || (xn = _make_unique(xn))   # R: a model matrix without column names (no intercept) is left unnamed
     int_only = p == 1 && _is_intercept(X[:, 1])
     btt = _set_btt(btt, p, int_incl, xn)
     m = length(btt)

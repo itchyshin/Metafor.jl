@@ -542,10 +542,10 @@ function _coef_table(rn, beta, se, zval, pval, ci_lb, ci_ub, test, ddf)
     if test in ("knha", "adhoc", "t")
         df = ddf isa Missing ? fill(NaN, length(beta)) : ddf isa Integer ? fill(Int(ddf), length(beta)) : Float64.(ddf)
         return RFrame(["estimate", "se", "tval", "df", "pval", "ci.lb", "ci.ub"],
-                      Any[copy(beta), copy(se), copy(zval), df, copy(pval), copy(ci_lb), copy(ci_ub)], String.(rn))
+                      Any[copy(beta), copy(se), copy(zval), df, copy(pval), copy(ci_lb), copy(ci_ub)], String.(_rowdisp(rn)))
     end
     return RFrame(["estimate", "se", "zval", "pval", "ci.lb", "ci.ub"],
-                  Any[copy(beta), copy(se), copy(zval), copy(pval), copy(ci_lb), copy(ci_ub)], String.(rn))
+                  Any[copy(beta), copy(se), copy(zval), copy(pval), copy(ci_lb), copy(ci_ub)], String.(_rowdisp(rn)))
 end
 
 """
@@ -556,6 +556,23 @@ R: `coef(summary(x))`, the table of the model coefficients (estimate, se, zval o
 function coef(s::SummaryRma; kwargs...)
     x = getfield(s, :x)
     return _coef_table(x.coefnames, x.beta, x.se, x.zval, x.pval, x.ci_lb, x.ci_ub, x.test, x.dfs)
+end
+
+"""
+    coef(s::SummaryRmaX)
+
+R: `coef(summary(x))` of an rma.ls fit (a list with the data frames `beta` and `alpha`) or of an rma.mh / rma.peto fit (the
+one-row table `intrcpt`).
+"""
+function coef(s::SummaryRmaX; kwargs...)
+    x = getfield(s, :x)
+    if x isa RmaLs
+        u = x.uni
+        tb = _coef_table(u.coefnames, u.beta, u.se, u.zval, u.pval, u.ci_lb, u.ci_ub, u.test, u.dfs)
+        ta = _coef_table(x.alphanames, x.alpha, x.se_alpha, x.zval_alpha, x.pval_alpha, x.ci_lb_alpha, x.ci_ub_alpha, u.test, x.ddf_alpha)
+        return (beta=tb, alpha=ta)
+    end
+    return _coef_table(["intrcpt"], [x.beta], [x.se], [x.zval], [x.pval], [x.ci_lb], [x.ci_ub], "z", missing)
 end
 
 """

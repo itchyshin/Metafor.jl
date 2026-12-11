@@ -613,8 +613,9 @@ function _design(spec, data, k)
     if spec isa AbstractMatrix
         any(x -> x isa AbstractString || x isa Symbol, spec) && throw(ArgumentError("The model matrix contains character variables."))
         M = Float64[ismissing(x) ? NaN : float(x) for x in spec]
-        # R: a matrix without column names gets empty names, which .make.unique() turns into ".1", ".2", ... (a lone one stays "")
-        return M, size(M, 2) == 1 ? [""] : [".$j" for j in 1:size(M, 2)], false, false
+        # R: a matrix without column names has empty names; with an intercept .make.unique() turns them into ".1", ".2", ... (a lone
+        # one stays ""), without an intercept the model matrix stays unnamed (done by the callers, which make the names unique)
+        return M, fill("", size(M, 2)), false, false
     end
     # a DataFrame (or any other Tables.jl table) of moderators: the columns, named as in the table
     if !(spec isa AbstractArray) && Tables.istable(spec)
@@ -623,6 +624,7 @@ function _design(spec, data, k)
     throw(ArgumentError("Unsupported specification for 'mods'/'scale'."))
 end
 
+_dotnames(n) = length(n) > 1 && all(isempty, n) ? [".$j" for j in eachindex(n)] : n   # unnamed matrix columns as .make.unique() names them
 # R: the regular expression of grep(btt, Xnames). R stops with "invalid regular expression '<p>', reason '<why>'"; the PCRE messages
 # with a clear counterpart in R's engine (TRE) are given R's text, any other PCRE message is passed on unchanged
 const _RREGEX_REASONS = ("missing terminating ]" => "Missing ']'", "missing closing parenthesis" => "Missing ')'",
@@ -1243,6 +1245,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
     end
     mods_formula && (intercept = false)
     Zm, znames, _, _ = _design(scale, data, k_all)
+    znames = _dotnames(znames)
     if isls
         Zm === nothing && throw(ArgumentError("Empty scale model."))
         size(Zm, 1) == k_all || throw(ArgumentError("Number of rows in the model matrix specified via the 'scale' argument ($(size(Zm, 1))) does not match the length of the outcome vector ($k_all)."))
@@ -1331,7 +1334,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
         int_incl = false
     end
     p = size(X, 2)
-    xnames = _make_unique(xnames)
+    all(isempty, xnames) || (xnames = _make_unique(xnames))   # R: a model matrix without column names (no intercept) is left unnamed
     int_only = p == 1 && _is_intercept(X[:, 1])
     if !(int_only && k == 1)
         if _isFE(method)

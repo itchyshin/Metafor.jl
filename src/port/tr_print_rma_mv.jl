@@ -315,7 +315,7 @@ function _print_mv(io::IO, x::RmaMv; digits=nothing, showfit::Bool=false, signif
     if signif_stars
         push!(cn, ""); push!(cols, [_rsignif(v) for v in x.pval])
     end
-    rn = String.(copy(x.coefnames))
+    rn = String.(copy(_rowdisp(x.coefnames)))
     if num
         w = length(string(length(rn)))
         rn = [lpad(string(i), w) * ") " * rn[i] for i in eachindex(rn)]

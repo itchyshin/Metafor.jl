@@ -271,7 +271,7 @@ cooks_distance(x::RmaMv; kw...) = cooks_distance(_tr_as_refit(x); kw...)
 R: `dfbetas.rma.mv` for a plain `rma_mv` fit (delegates to the InfluenceFamily method); same model coverage as
 [`cooks_distance`](@ref).
 """
-dfbetas(x::RmaMv; kw...) = dfbetas(_tr_as_refit(x); kw...)
+dfbetas(x::RmaMv; kw...) = (_chk_notrobust_mv(x); dfbetas(_tr_as_refit(x); kw...))
 
 """
     residuals(x::RmaMv; type="response", na_action="na.omit")

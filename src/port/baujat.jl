@@ -132,4 +132,4 @@ end
 
 # R: baujat.rma() stops for objects of class "rma.mv" (and rma.glmm, which also has no method) with .chkclass()'s text
 baujat(x::Union{RmaMv,RmaGlmm}, args...; kwargs...) =
-    throw(ArgumentError("Method not available for objects of class \"$(x isa RmaMv ? "rma.mv" : "rma.glmm")\"."))
+    throw(ArgumentError("Method not available for objects of class \"$(_is_robust_mv(x) ? "robust.rma" : x isa RmaMv ? "rma.mv" : "rma.glmm")\"."))

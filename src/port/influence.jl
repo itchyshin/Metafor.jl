@@ -812,7 +812,7 @@ function _mvfinish(f::RmaMv, ei, sei, miss, clf, ids, X2, kid, na, digits)
     return _pd(Dict{String,Any}("obs" => out, "cluster" => _pd(cl2, ["X2", "k", "slab", "digits"])), ["obs", "cluster"])
 end
 
-rstandard(x::RmaMv; kw...) = _rstandard_u(x; kw...)
+rstandard(x::RmaMv; kw...) = (Metafor._chk_notrobust_mv(x); _rstandard_u(x; kw...))
 rstandard(x::MvRefit; kw...) = _rstandard_u(x; kw...)
 function _rstandard_u(x; cluster=nothing, digits=nothing, na_action="na.omit", _...)   # R: rstandard.rma.mv(model, digits, cluster, ...) ignores other arguments
     na = _na(na_action)

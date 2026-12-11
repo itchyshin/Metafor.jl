@@ -99,7 +99,7 @@ function _print_uni2(io::IO, x; digits=nothing, showfit::Bool=false, signif_star
         println(io)
     end
     # coefficient table
-    rn = copy(x.coefnames)
+    rn = copy(_rowdisp(x.coefnames))
     cn = ["estimate", "se", tt ? "tval" : "zval"]
     cols = [[_rfmtx(v, d.est) for v in _betav(x)], [_rfmtx(v, d.se) for v in x.se], [_rfmtx(v, d.test) for v in x.zval]]
     if tt

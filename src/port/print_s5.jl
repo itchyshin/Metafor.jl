@@ -275,7 +275,7 @@ function _print_rma(io::IO, x::RmaUni; digits=nothing, showfit::Bool=false)
     if x.int_only
         _print_vector(io, cn, [c[1] for c in cols])
     else
-        _print_matrix(io, x.coefnames, cn, cols; gap=2)
+        _print_matrix(io, _rowdisp(x.coefnames), cn, cols; gap=2)
     end
     println(io)
     println(io, "---")

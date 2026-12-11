@@ -1212,8 +1212,16 @@ const RmaAny = Rma
 _ismhp(x) = x isa RmaMh || x isa RmaPeto
 
 # R: UseMethod() found no method for the class of the model ("c('rma.mh', 'rma')"); rma.mv has no blup, leave1out, cumul or influence method
-_r_nomethod_msg(x, fn) = "no applicable method for '$fn' applied to an object of class \"c('" *
+# (robust() of an rma.mv fit has the classes c("robust.rma", "rma", "rma.mv"))
+_is_robust_mv(x) = x isa RmaMv && x.robust !== nothing
+# R: coefficients without any name (mods = a matrix without column names, intercept = FALSE) have names(coef(x)) NULL, but the
+# printed table and coef(summary(x)) are data frames whose row names default to "1", "2", ...
+_rowdisp(rn) = !isempty(rn) && all(isempty, rn) ? string.(1:length(rn)) : rn
+_r_nomethod_msg(x, fn) = _is_robust_mv(x) ? "no applicable method for '$fn' applied to an object of class \"c('robust.rma', 'rma', 'rma.mv')\"" :
+    "no applicable method for '$fn' applied to an object of class \"c('" *
     (x isa RmaMh ? "rma.mh" : x isa RmaPeto ? "rma.peto" : x isa RmaMv ? "rma.mv" : "rma.glmm") * "', 'rma')\""
+# R: rstandard(), rstudent() and dfbetas() of a robust.rma object stop in .chkclass(notav = "robust.rma")
+_chk_notrobust_mv(x) = _is_robust_mv(x) && throw(ArgumentError("Method not available for objects of class \"robust.rma\"."))
 
 # R: match.arg(type, choices) (exact or unique partial match)
 function _matcharg(a, choices)

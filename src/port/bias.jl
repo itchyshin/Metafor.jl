@@ -36,7 +36,7 @@ _diag_tau2(x) = (t = x.tau2; t isa Number ? Float64(t) : Float64(first(t)))
 function _diag_chkclass(x; must=nothing, notav=String[], notap=String[])
     cls = _diag_cls(x)
     cl = Dict("rma.ls" => ["rma.ls", "rma.uni", "rma"], "rma.mh" => ["rma.mh", "rma"], "rma.peto" => ["rma.peto", "rma"],
-              "rma.mv" => ["rma.mv", "rma"], "rma.uni" => ["rma.uni", "rma"])[cls]
+              "rma.mv" => (_is_robust_mv(x) ? ["robust.rma", "rma", "rma.mv"] : ["rma.mv", "rma"]), "rma.uni" => ["rma.uni", "rma"])[cls]
     must !== nothing && !(must in cl) && error("Argument 'x' must be an object of class \"$must\".")
     for b in notap
         b in cl && error("Method not applicable to objects of class \"$(cl[1])\".")
@@ -57,6 +57,7 @@ function _diag_nomethod(x, fn)
         rcls === nothing || error("no applicable method for '$fn' applied to an object of class \"$rcls\"")
         return
     end
+    _is_robust_mv(x) && error("no applicable method for '$fn' applied to an object of class \"c('robust.rma', 'rma', 'rma.mv')\"")
     cls in ("rma.mh", "rma.peto", "rma.mv") && error("no applicable method for '$fn' applied to an object of class \"c('$cls', 'rma')\"")
 end
 

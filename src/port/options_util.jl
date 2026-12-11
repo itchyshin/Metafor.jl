@@ -177,7 +177,7 @@ function reporter(x; dir=nothing, filename=nothing, format="html_document", open
     if x isa RmaGlmm
         _glmm_noapplicable("reporter")
     elseif !(x isa RmaUni)
-        cls = x isa Rma ? "c('$(x isa RmaLs ? "rma.ls" : "rma")', 'rma')" : (x isa AbstractVector{<:Integer} ? "c('integer', 'numeric')" : string(typeof(x)))
+        cls = _is_robust_mv(x) ? "c('robust.rma', 'rma', 'rma.mv')" : x isa RmaMv ? "c('rma.mv', 'rma')" : x isa Rma ? "c('$(x isa RmaLs ? "rma.ls" : "rma")', 'rma')" : (x isa AbstractVector{<:Integer} ? "c('integer', 'numeric')" : string(typeof(x)))
         throw(ArgumentError("no applicable method for 'reporter' applied to an object of class \"$cls\""))
     end
     x.test in ("z", "knha") || throw(ErrorException("Cannot only use reporter function when test='z' or test='knha'."))

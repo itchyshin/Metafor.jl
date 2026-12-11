@@ -443,7 +443,7 @@ function _print_robust_uni(io::IO, fit, r, digits; showfit::Bool=false)
     if fit.int_only
         _print_vector(io, cn, [c[1] for c in cols])
     else
-        _print_matrix(io, String.(fit.coefnames), cn, cols; gap=2)
+        _print_matrix(io, String.(_rowdisp(fit.coefnames)), cn, cols; gap=2)
     end
     println(io)
     println(io, "---")

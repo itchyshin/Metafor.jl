@@ -408,6 +408,7 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
 
     # ---- model matrix (formulas are evaluated on the full data and subsetted afterwards)
     modsM, xnames_m, mods_formula, _ = _design(mods, data, k_all)
+    xnames_m = _dotnames(xnames_m)
     formula_mods = (mods isa AbstractString) ? String(mods) : nothing
     if modsM !== nothing && size(modsM, 1) != k_all
         throw(ArgumentError("Number of rows in the model matrix ($(size(modsM, 1))) does not match the length of the the outcome vector ($(k_all))."))

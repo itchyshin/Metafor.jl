@@ -46,7 +46,7 @@ function _tr_rclass(x)
     end
     x isa PermutestRmaUni && return ["permutest.rma.uni"]
     x isa RmaLs && return ["rma.ls", "rma.uni", "rma"]
-    x isa RmaMv && return ["rma.mv", "rma"]
+    x isa RmaMv && return _is_robust_mv(x) ? ["robust.rma", "rma", "rma.mv"] : ["rma.mv", "rma"]
     x isa RmaGlmm && return ["rma.glmm", "rma"]
     x isa RmaPeto && return ["rma.peto", "rma"]
     x isa RmaMh && return ["rma.mh", "rma"]

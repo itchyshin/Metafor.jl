@@ -374,13 +374,12 @@ function emmeans(g::EmmGrid, specs="~1"; by=nothing, type::AbstractString="link"
     end
     facs, byv = _emm_specs(specs)
     by === nothing || append!(byv, by isa Union{AbstractVector,Tuple} ? String.(collect(by)) : [String(by)])
-    vars = vcat(facs, byv)
+    vars = unique(vcat(facs, byv))                  # R: a variable named twice (~ g:alloc + alloc) is used once, in order of first appearance
     vars == ["1"] && empty!(vars)                   # R: specs "1" is the overall mean
     gn = String[p.first for p in g.levels]
     for v in vars
         v in gn || throw(ArgumentError("No variable named $v in the reference grid"))
     end
-    unique(vars) == vars || throw(ArgumentError("Duplicated variable in 'specs'."))
     lv = [g.levels[findfirst(==(v), gn)].second for v in vars]
     gc = [g.grid[findfirst(==(v), gn)].second for v in vars]
     n = prod(Int[length(l) for l in lv]; init=1)
