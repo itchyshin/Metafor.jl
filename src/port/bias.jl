@@ -465,8 +465,11 @@ function regtest(x; vi=nothing, sei=nothing, ni=nothing, subset=nothing, data=no
         # R: mods = X keeps the column names of X (the unnamed intercept column becomes "intrcpt")
         xsym = [Symbol(isempty(nm) ? "intrcpt" : nm) for nm in xcn]
         Xnamed = allunique(xsym) ? NamedTuple{Tuple(xsym)}(Tuple(X[:, j] for j in 1:size(X, 2))) : X
+        # R: x$yi keeps its "slab" attribute (so fit$slab are the study labels, slab.null FALSE) unless studies were removed
+        # for NAs (then the attribute is lost and the labels are 1..k, slab.null TRUE)
+        fslab = (x isa RmaUni && length(x.slab) == length(x.yi)) ? copy(x.slab) : nothing
         fit = _diag_fit(yi, vi_; weights=weights, mods=Xnamed, intercept=false, method=meth, weighted=weighted, test=tst, level=lev,
-                      tau2=tau2fix, control=ctl)
+                      tau2=tau2fix, control=ctl, slab=fslab)
         zval = fit.zval[p + 1]; pval = fit.pval[p + 1]; ddf = fit.dfs
         fit_beta = fit.beta; fit_se = fit.se; fit_tau2 = _diag_tau2(fit)
         fitobj = fit

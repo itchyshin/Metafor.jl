@@ -386,6 +386,12 @@ function Base.show(io::IO, ::MIME"text/plain", s::SummaryRobust)
     _print_robust_uni(io, fit, r, _summary_digits(io, fit, getfield(s, :digits)); showfit=true)
 end
 Base.show(io::IO, s::SummaryRobust) = show(io, getfield(s, :r))
+# R: coef(summary(<robust.rma>)) is coef.summary.rma(): the coefficient table as a data frame (t-test columns, df per coefficient)
+function coef(s::SummaryRobust; kwargs...)
+    r = getfield(s, :r); x = getfield(r, :fit)
+    fl(v) = Float64[float(z) for z in (v isa AbstractArray ? vec(v) : [v])]
+    return _coef_table(x.coefnames, fl(x.beta), fl(r["se"]), fl(r["zval"]), fl(r["pval"]), fl(r["ci.lb"]), fl(r["ci.ub"]), "t", r["dfs"])
+end
 
 # trimfill(): R's rma.uni.trimfill object is the rma.uni fit of the data with the filled studies (class c("rma.uni.trimfill",
 # "rma.uni", "rma")), so the methods of rma.uni fits work on it. Here they go to that fit (element "fit"). funnel(),

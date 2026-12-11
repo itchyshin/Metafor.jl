@@ -177,17 +177,17 @@ R: as.matrix.list.rma(): cbind() of the elements before `slab` (rows named by th
 """
 function as_matrix_list_rma(x)
     nt = getfield(_as_rmalist(x), :nt)
-    names = String[]; cols = Vector{Float64}[]
+    names = String[]; cols = Vector[]
     for k in _cols_before_slab(nt)
         k in (:cr_lb, :cr_ub) && continue
         v = nt[k]
         if v isa AbstractMatrix    # cbind() keeps the colnames of a matrix argument
             cn = something(_mat_colnames(v), fill("", size(v, 2)))
             for j in axes(v, 2)
-                push!(names, cn[j]); push!(cols, Float64.(v[:, j]))
+                push!(names, cn[j]); push!(cols, _asm_col(v[:, j]))
             end
         else
-            push!(names, _rcolname(k)); push!(cols, Float64.(vec(v)))
+            push!(names, _rcolname(k)); push!(cols, _asm_col(vec(v)))
         end
     end
     drop = false
@@ -195,13 +195,49 @@ function as_matrix_list_rma(x)
         keep = findall(!=("se"), names); names = names[keep]; cols = cols[keep]
         drop = true                                    # R: out[, -j] drops a matrix with one row or one column
     end
-    m = isempty(cols) ? zeros(0, 0) : reduce(hcat, cols)
+    # R: cbind() of numeric and character columns (e.g. tau2.level of predict() of an rma.mv fit) is a character matrix;
+    # the numbers go through as.character() (15 significant digits)
+    if any(c -> nonmissingtype(eltype(c)) <: AbstractString, cols)
+        cols = [nonmissingtype(eltype(c)) <: AbstractString ? c : [ismissing(v) || (v isa AbstractFloat && isnan(v)) ? missing : _r_as_character(v) for v in c] for c in cols]
+        m = isempty(cols) ? Matrix{Union{Missing,String}}(undef, 0, 0) : reduce(hcat, [Vector{Union{Missing,String}}(c) for c in cols])
+    else
+        m = isempty(cols) ? zeros(0, 0) : reduce(hcat, [Float64[ismissing(v) ? NaN : v for v in c] for c in cols])
+    end
     if drop && size(m, 1) == 1
         return NamedVec(names, vec(m[1, :]))
     elseif drop && size(m, 2) == 1
         return NamedVec(string.(nt.slab), m[:, 1])
     end
     return RArray(m; dimnames=(string.(nt.slab), names))
+end
+
+# a column of a list.rma object for as.matrix(): strings (or missing) stay as they are, numbers become Float64; a column
+# of only NA (R: a logical NA vector) is numeric
+function _asm_col(v::AbstractVector)
+    any(e -> e isa AbstractString, v) && return Union{Missing,String}[ismissing(e) ? missing : String(e) for e in v]
+    return Union{Missing,Float64}[ismissing(e) ? missing : Float64(e) for e in v]
+end
+
+# R: as.character() of a double (15 significant digits, no trailing zeros; fixed notation unless the scientific one is shorter)
+function _r_as_character(v::Real)
+    f = Float64(v)
+    f == 0 && return "0"
+    sci = Printf.format(Printf.Format("%.14e"), f)
+    mant, ex = split(sci, 'e')
+    occursin('.', mant) && (mant = rstrip(rstrip(mant, '0'), '.'))
+    exn = parse(Int, ex)
+    scis = mant * "e" * (exn < 0 ? "-" : "+") * lpad(string(abs(exn)), 2, '0')
+    nd = count(isdigit, mant)                                  # significant digits
+    fixed = if exn >= 0
+        digs = replace(mant, "-" => "", "." => "")
+        ip = exn + 1
+        body = length(digs) <= ip ? digs * "0"^(ip - length(digs)) : digs[1:ip] * "." * digs[ip+1:end]
+        (f < 0 ? "-" : "") * body
+    else
+        digs = replace(mant, "-" => "", "." => "")
+        (f < 0 ? "-" : "") * "0." * "0"^(-exn - 1) * digs
+    end
+    return length(scis) < length(fixed) ? scis : fixed
 end
 
 # ------------------------------------------------------------------------------------------------------------ vcovmat
@@ -540,7 +576,8 @@ Base.show(io::IO, ::MIME"text/plain", x::ListAnovaRma) = print(io, format_list_a
 # 'zval' when the test is a t-test
 function _coef_table(rn, beta, se, zval, pval, ci_lb, ci_ub, test, ddf)
     if test in ("knha", "adhoc", "t")
-        df = ddf isa Missing ? fill(NaN, length(beta)) : ddf isa Integer ? fill(Int(ddf), length(beta)) : Float64.(ddf)
+        df = ddf isa Missing ? fill(NaN, length(beta)) : ddf isa Integer ? fill(Int(ddf), length(beta)) :
+             ddf isa Real ? fill(Float64(ddf), length(beta)) : length(ddf) == 1 ? fill(Float64(first(ddf)), length(beta)) : Float64.(ddf)   # R: one df per coefficient
         return RFrame(["estimate", "se", "tval", "df", "pval", "ci.lb", "ci.ub"],
                       Any[copy(beta), copy(se), copy(zval), df, copy(pval), copy(ci_lb), copy(ci_ub)], String.(_rowdisp(rn)))
     end
