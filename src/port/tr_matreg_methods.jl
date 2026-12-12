@@ -100,7 +100,9 @@ function matreg_print(io::IO, s::MatregSummary; digits=nothing, signif_stars::Bo
     nothing
 end
 
-Base.show(io::IO, ::MIME"text/plain", x::Union{Matreg,MatregSummary}) = matreg_print(io, x)
+# R: print(x, digits = ...): the port's form is show(IOContext(io, :digits => d), MIME"text/plain"(), x)
+_mr_iodigits(io::IO) = _dig_nt(get(io, :digits, nothing))
+Base.show(io::IO, ::MIME"text/plain", x::Union{Matreg,MatregSummary}) = matreg_print(io, x; digits=_mr_iodigits(io))
 
 # ---------------------------------------------------------------- confint
 
@@ -128,7 +130,7 @@ function matreg_print(io::IO, x::MatregConfint; digits=nothing)
     print(io, "\n")
     nothing
 end
-Base.show(io::IO, ::MIME"text/plain", x::MatregConfint) = matreg_print(io, x)
+Base.show(io::IO, ::MIME"text/plain", x::MatregConfint) = matreg_print(io, x; digits=_mr_iodigits(io))
 
 # ---------------------------------------------------------------- predict
 

@@ -187,3 +187,7 @@ function radial(x::Union{RmaUni,RmaGlmm,RmaMh,RmaPeto}; center::Bool=false, xlim
     fig = draw ? render_trace(r.calls; file=file) : nothing
     return (x=xi, y=zi, ids=ids, slab=slabv, trace=r.calls, fig=fig)
 end
+
+# R: radial() has no method for "rma.mv" (nor robust(rma.mv)): .chkclass()'s text
+radial(x::RmaMv; kwargs...) =
+    throw(ArgumentError("Method not available for objects of class \"$(_is_robust_mv(x) ? "robust.rma" : "rma.mv")\"."))

@@ -265,11 +265,11 @@ function regplot(x::Union{RmaUni,RmaLs,_PlotFitView}; mod=nothing, pred=true, ci
         at = at[at.>usr[3]]; at = at[at.<usr[4]]
     end
     # R's default is digits = 2L (an integer), for which fmtx(drop0ifint = TRUE) also drops trailing zeros;
-    # an explicit `digits` is treated as R's double (no dropping)
+    # an explicit `digits` is treated as R's double (no dropping): drop0ifint=false
     dg = digits === nothing ? 2 : digits isa Number ? Int(digits) : Int(digits[1])
     if at_lab === nothing
         atv = atransf isa Function ? _plot_nap(at, atransf, targs) : at
-        at_lab = digits === nothing ? _plot_fmtx_drop0(atv, dg) : _fmtx(atv, dg; drop0ifint=true)
+        at_lab = digits === nothing ? _plot_fmtx_drop0(atv, dg) : _fmtx(atv, dg; drop0ifint=false)
     end
     axis!(r; side=2.0, at=at, labels=at_lab)
 

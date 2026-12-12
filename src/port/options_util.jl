@@ -237,6 +237,29 @@ function _rep_quantile7(v::Vector{Float64}, p::Float64)
     s[lo] + (h - lo) * (s[hi] - s[lo])
 end
 
+# R's .setlab() label (gentype 1, untransformed) for measures that the shared _setlab() does not name (it returns the
+# generic 'observed outcome'); lowercase, as used by reporter().
+const _REPORTER_MEASURE_LABELS = Dict{String,String}(
+    "PHI" => "phi coefficient", "YUQ" => "yule's q", "YUY" => "yule's y", "RTET" => "correlation coefficient",
+    "PBIT" => "standardized mean difference", "OR2D" => "standardized mean difference",
+    "OR2DN" => "standardized mean difference", "OR2DL" => "standardized mean difference", "MPOR" => "log odds ratio",
+    "MPRD" => "risk difference", "MPORC" => "log odds ratio", "MPPETO" => "log odds ratio",
+    "IRSD" => "square root transformed incidence rate difference", "SMD1" => "standardized mean difference",
+    "SMD1H" => "standardized mean difference", "RPB" => "point-biserial correlation coefficient",
+    "RBIS" => "correlation coefficient", "D2OR" => "log odds ratio", "D2ORN" => "log odds ratio",
+    "D2ORL" => "log odds ratio", "UCOR" => "correlation coefficient", "PCOR" => "partial correlation coefficient",
+    "ZPCOR" => "fisher's z transformed partial correlation coefficient",
+    "SPCOR" => "semi-partial correlation coefficient",
+    "ZSPCOR" => "fisher's z transformed semi-partial correlation coefficient", "R2" => "coefficient of determination",
+    "ZR2" => "z transformed coefficient of determination", "CVR" => "log coefficient of variation ratio",
+    "VR" => "log variability ratio", "CVRC" => "log coefficient of variation ratio", "VRC" => "log variability ratio",
+    "PR" => "proportion", "PLN" => "log proportion", "PLO" => "log odds", "PAS" => "arcsine transformed proportion",
+    "PFT" => "double arcsine transformed proportion", "IR" => "incidence rate", "IRLN" => "log incidence rate",
+    "IRS" => "square root transformed incidence rate", "IRFT" => "freeman-tukey transformed incidence rate",
+    "MN" => "mean", "MNLN" => "log mean", "CVLN" => "log coefficient of variation", "SDLN" => "log standard deviation",
+    "SMN" => "standardized mean", "ARAW" => "cronbach's alpha", "AHW" => "transformed cronbach's alpha",
+    "ABT" => "transformed cronbach's alpha", "REH" => "log relative excess heterozygosity", "HR" => "log hazard ratio")
+
 # The text of the R Markdown file written by R's reporter.rma.uni() for an intercept-only model (reporter.rma.uni.r,
 # metafor 5.3-4). Differences from R: the sentence on the software used names this port, and the call is the string
 # `call` (R's x$call is not recorded).
@@ -254,6 +277,7 @@ function _reporter_rmd(x::RmaUni, objpath::String, format::String, digits, fores
     num_forest = plot_forest ? 1 : nothing
     num_funnel = plot_forest ? 2 : 1
     measure = lowercase(_setlab(x.measure, nothing, nothing, 1))
+    measure == "observed outcome" && haskey(_REPORTER_MEASURE_LABELS, x.measure) && (measure = _REPORTER_MEASURE_LABELS[x.measure])
     for (a, b) in ("observed outcome" => "outcome", "fisher's z" => "Fisher r-to-z", "yule" => "Yule",
                    "freeman" => "Freeman", "tukey" => "Tukey", "log ratio of means" => "response ratio")
         measure = replace(measure, a => b; count=1)       # R: sub()
@@ -313,7 +337,7 @@ function _reporter_rmd(x::RmaUni, objpath::String, format::String, digits, fores
     results = "\n## Results\n\n"
     results *= "A total of \$k=$(x.k)\$ studies were included in the analysis. "
     yi = x.yi
-    results *= "The observed $(measure)s ranged from \$$(fx(minimum(yi), digits.est))\$ to \$$(fx(maximum(yi), digits.est))\$, "
+    results *= "The observed $(measure)$(endswith(measure, "s") ? "" : "s") ranged from \$$(fx(minimum(yi), digits.est))\$ to \$$(fx(maximum(yi), digits.est))\$, "
     pospart = sum(yi .> 0) / length(yi)
     results *= "with the majority of estimates being " * (pospart > 0.50 ? "positive" : "negative") * " (" *
                string(Int(round(100 * (pospart > 0.50 ? pospart : sum(yi .< 0) / length(yi))))) * "%). "

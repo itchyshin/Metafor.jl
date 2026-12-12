@@ -1615,6 +1615,7 @@ Polygons cannot be added for predicted scale values (`predict()` of a location-s
 function addpoly_predict(p; rows=-2, annotate=nothing, addpred=false, predstyle=nothing, predlim=nothing, digits=nothing,
                          width=nothing, mlab=nothing, transf=nothing, atransf=nothing, targs=nothing, efac=nothing,
                          col=nothing, border=nothing, lty=nothing, cex=nothing, constarea::Bool=false, rec=nothing, kwargs...)
+    p isa PredictRma || throw(ErrorException("Argument 'x' must be an object of class \"predict.rma\"."))
     ex = get(_PRED_EXTRA, getfield(p, :pred), (;))
     get(ex, :pred_type, "location") == "scale" && throw(ErrorException("Cannot add polygons based on predicted scale values."))
     if predstyle !== nothing

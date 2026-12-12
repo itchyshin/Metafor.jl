@@ -125,7 +125,7 @@ function labbe(x::Union{RmaUni,RmaMh,RmaPeto}; tables=nothing, xlim=nothing, yli
     end
     add === nothing && (add = 1 / 2)
     to === nothing && (to = "only0")
-    tables === nothing && throw(ArgumentError("Information needed to construct the plot is not available in the model object (pass the tables via 'tables')."))
+    tables === nothing && throw(ArgumentError("No information in object to compute the arm-level outcomes."))   # R's text
     length(add) == 2 && (add = add[1])
     length(to) == 2 && (to = to[1])
     (to isa AbstractString && to in ("all", "only0", "if0all", "none")) || throw(ArgumentError("Unknown 'to' argument specified."))
@@ -299,3 +299,6 @@ function labbe(x::Union{RmaUni,RmaMh,RmaPeto}; tables=nothing, xlim=nothing, yli
     fig = draw ? render_trace(r.calls; file=file) : nothing
     return (x=xyi, y=yyi, cex=psize, pch=pch, col=col, bg=bg, ids=ids, slab=slabv, trace=r.calls, fig=fig)
 end
+
+# R: labbe.rma() stops for objects of class "rma.mv" with .chkclass()'s text
+labbe(x::RmaMv, args...; kwargs...) = throw(ArgumentError("Method not available for objects of class \"rma.mv\"."))

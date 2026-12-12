@@ -34,7 +34,7 @@ ABS_CASE["reg.mod2"] = 1e-9; ABS_CASE["reg.mod2.num"] = 1e-9
 SL = ["S $i" for i in 1:13]
 # Differences from R found by this oracle (reported, not fixed: src is not touched here); @test_broken, so a fix turns the test red.
 # (fun.err.type and fun.err.legend were fixed under PARITY-PLAN.md WP4, 4 December 2026: see runtests_w5_wp4_plots.jl)
-KNOWN_BROKEN = Set(["reg.at"])           # regplot(at=, digits=1): R labels the axis "-1.0", "0.0"; the port prints "-1", "0"
+KNOWN_BROKEN = Set{String}()           # reg.at (regplot at=, digits=1) was fixed 12 Dec 2026 (runtests_j28_regplot_digits.jl)
 CASES = Pair{String,Tuple{Function,Float64}}[
     "reg.xlim" => (() -> R(resMD; mod="ablat", xlim=[0, 70], ylim=[-2, 1], xlab="Latitude", ylab="Log RR"), R10),
     "reg.predlim" => (() -> R(resMD; mod="ablat", predlim=[15, 45], olim=[-1.5, 0.5]), R10),

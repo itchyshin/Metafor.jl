@@ -97,6 +97,9 @@ and `strict` are passed on to it, as R does with these extra arguments.
 function plot_infl(x; plotinf=true, plotdfbs=false, dfbsnew::Bool=false, logcov::Bool=true, slab_style::Integer=1, las=0,
                    pch=21, bg=nothing, bg_infl="red", col_na=nothing, minlength::Integer=4, strict::Bool=false, rec=nothing,
                    draw::Bool=false, file=nothing)
+    # R: if (!inherits(x, "infl.rma.uni")) stop(mstyle$stop("Argument 'x' must be an object of class \"infl.rma.uni\"."))
+    (x isa Metafor.InflRma || (x isa RmaList && getfield(x, :cls) == "infl.rma.uni")) ||
+        throw(ErrorException("Argument 'x' must be an object of class \"infl.rma.uni\"."))
     r = rec === nothing ? Recorder() : rec
     bgv = bg === nothing ? _grey(-0.35) : bg
     p = x.p; k = x.k
@@ -803,6 +806,10 @@ rank of the component among the profiled components of its kind.
 """
 function plot_profile(p; xlim=nothing, ylim=nothing, pch=19.0, xlab=nothing, ylab=nothing, main=nothing, refline::Bool=true,
                       cline=false, fit=nothing, rec=nothing, draw::Bool=false, file=nothing)
+    # R: .chkclass(class(x), must = "profile.rma"); a profile object (Dict / NamedTuple / struct of profile()) carries a profiled component
+    (p isa Union{AbstractDict,NamedTuple} || isstructtype(typeof(p))) && !(p isa Union{Number,AbstractString,Symbol}) &&
+        (_plot_pf_has(p, "comps") || any(k -> _plot_pf_has(p, k), ("tau2", "tau", "sigma2", "sigma", "rho", "gamma2", "gamma", "phi", "delta", "alpha"))) ||
+        throw(ArgumentError("Argument 'x' must be an object of class \"profile.rma\"."))
     r = rec === nothing ? Recorder() : rec
     comps = Int(_plot_pf_get(p, "comps", 1))
     isexp = _plot_pf_get(p, "exp", false) === true

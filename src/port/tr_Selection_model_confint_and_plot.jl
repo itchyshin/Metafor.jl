@@ -123,7 +123,10 @@ function confint_selmodel(f::RmaUniSelmodel; parm=nothing, level=nothing, fixed:
     # R's order: the 'parm' warning, the two stops below, then .chkdots() on the arguments in '...' (`_dots`, the names
     # that confint() of a selection model does not have, in the order of the call; set by `confint`)
     parm === nothing || @warn "Argument 'parm' (currently) ignored."
-    digits === nothing && (digits = _fit_digits(f))          # R: digits default x$digits
+    # R: digits <- .get.digits(digits = digits, xdigits = x$digits, dmiss = missing(digits)): the named vector of nine values
+    # (est, se, test, pval, ci, var, sevar, fit, het); the components below get the argument as given and do the same
+    digits_in = digits
+    digits = _digits9(digits_in, f)
     f.betaspec && throw(SelmodelCIError("Cannot obtain confidence intervals when one or more beta values were fixed."))
     (f.decreasing || f.type == "stepcon") && throw(SelmodelCIError("Method not currently implemented for this type of model."))
     isempty(_dots) || @warn "Extra argument" * (length(_dots) > 1 ? "s " : " ") * "(" * join(["'$e'" for e in _dots], ", ") * ") disregarded."
@@ -145,7 +148,7 @@ function confint_selmodel(f::RmaUniSelmodel; parm=nothing, level=nothing, fixed:
         comps == 0 && throw(SelmodelCIError("No components for which a CI can be obtained."))
         parts = SelmodelConfint[]
         # R evaluates its own call again for each component, so the 'parm' and extra-argument warnings come again
-        kw = (parm=parm, level=level_in, digits=digits, transf=transf, targs=targs, verbose=verbose, control=con_in,
+        kw = (parm=parm, level=level_in, digits=digits_in, transf=transf, targs=targs, verbose=verbose, control=con_in,
               extint=extint, _dots=_dots)
         (fe || f.tau2_fix) || push!(parts, confint_selmodel(f; tau2=1, kw...))
         for j in 1:f.deltas

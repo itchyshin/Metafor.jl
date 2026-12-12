@@ -317,9 +317,14 @@ function _list_columns(x, d)
             push!(names, :pi_lb, :pi_ub); push!(cols, x.pi_lb, x.pi_ub)
         end
         haskey(ex, :prob) && (push!(names, :prob); push!(cols, ex.prob))
+        # R: rma.mv predict(tau2.levels / gamma2.levels) adds these columns ahead of X (they are formatted as text, not numbers)
+        for k in (:tau2_level, :gamma2_level)
+            haskey(ex, k) && (push!(names, k); push!(cols, string.(ex[k])))
+        end
         nx = 0
         if haskey(ex, :X)
-            xn = _r_df_names(ex.Xnames, "X.")      # R: data.frame() makes the names syntactic (an empty name is V<j>)
+            # R: data.frame() names a one-column matrix by its column name ("intrcpt"); two or more columns get the "X." prefix
+            xn = size(ex.X, 2) == 1 ? _r_df_names(ex.Xnames, "") : _r_df_names(ex.Xnames, "X.")      # R: data.frame() makes the names syntactic (an empty name is V<j>)
             for j in axes(ex.X, 2)
                 push!(names, Symbol(xn[j])); push!(cols, ex.X[:, j]); nx += 1
             end

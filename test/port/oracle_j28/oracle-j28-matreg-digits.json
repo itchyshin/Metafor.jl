@@ -1,0 +1,32 @@
+{
+  "n_2": {
+    "print": "\n    estimate    se  tval  df  pval  ci.lb  ci.ub     \nx2      0.35  0.13  2.71  48  <.01   0.09   0.62  ** \nx3      0.23  0.13  1.75  48  0.09  -0.03   0.49   . \n\n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n",
+    "summary": "\n    estimate    se  tval  df  pval  ci.lb  ci.ub     \nx2      0.35  0.13  2.71  48  <.01   0.09   0.62  ** \nx3      0.23  0.13  1.75  48  0.09  -0.03   0.49   . \n\n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n\nResidual standard error: 0.90 on 48 degrees of freedom\nMultiple R-squared: 0.21,  Adjusted R-squared: 0.18\nF-statistic: 6.40 on 2 and 48 DF,  p-value: <.01\n",
+    "confint": "\n   estimate ci.lb ci.ub \nx2     0.35  0.09  0.62 \nx3     0.23 -0.03  0.49 \n"
+  },
+  "n_3": {
+    "print": "\n    estimate     se   tval  df   pval   ci.lb  ci.ub     \nx2     0.354  0.131  2.706  48  0.009   0.091  0.617  ** \nx3     0.229  0.131  1.751  48  0.086  -0.034  0.492   . \n\n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n",
+    "summary": "\n    estimate     se   tval  df   pval   ci.lb  ci.ub     \nx2     0.354  0.131  2.706  48  0.009   0.091  0.617  ** \nx3     0.229  0.131  1.751  48  0.086  -0.034  0.492   . \n\n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n\nResidual standard error: 0.898 on 48 degrees of freedom\nMultiple R-squared: 0.210,  Adjusted R-squared: 0.178\nF-statistic: 6.396 on 2 and 48 DF,  p-value: 0.003\n",
+    "confint": "\n   estimate  ci.lb ci.ub \nx2    0.354  0.091 0.617 \nx3    0.229 -0.034 0.492 \n"
+  },
+  "n_default": {
+    "print": "\n    estimate      se    tval  df    pval    ci.lb   ci.ub     \nx2    0.3542  0.1309  2.7056  48  0.0094   0.0910  0.6174  ** \nx3    0.2292  0.1309  1.7507  48  0.0864  -0.0340  0.4924   . \n\n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n",
+    "summary": "\n    estimate      se    tval  df    pval    ci.lb   ci.ub     \nx2    0.3542  0.1309  2.7056  48  0.0094   0.0910  0.6174  ** \nx3    0.2292  0.1309  1.7507  48  0.0864  -0.0340  0.4924   . \n\n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n\nResidual standard error: 0.8978 on 48 degrees of freedom\nMultiple R-squared: 0.2104,  Adjusted R-squared: 0.1775\nF-statistic: 6.3958 on 2 and 48 DF,  p-value: 0.0034\n",
+    "confint": "\n   estimate   ci.lb  ci.ub \nx2   0.3542  0.0910 0.6174 \nx3   0.2292 -0.0340 0.4924 \n"
+  },
+  "V_2": {
+    "print": "\n    estimate    se  zval  pval  ci.lb  ci.ub    \nx2      0.35  0.15  2.30  0.02   0.05   0.66  * \nx3      0.23  0.19  1.21  0.23  -0.14   0.60    \n\n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n",
+    "summary": "\n    estimate    se  zval  pval  ci.lb  ci.ub    \nx2      0.35  0.15  2.30  0.02   0.05   0.66  * \nx3      0.23  0.19  1.21  0.23  -0.14   0.60    \n\n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n\nR^2: 0.21, QM(df = 2) = 9.59, p-val < .01\n",
+    "confint": "\n   estimate ci.lb ci.ub \nx2     0.35  0.05  0.66 \nx3     0.23 -0.14  0.60 \n"
+  },
+  "V_3": {
+    "print": "\n    estimate     se   zval   pval   ci.lb  ci.ub    \nx2     0.354  0.154  2.301  0.021   0.053  0.656  * \nx3     0.229  0.190  1.208  0.227  -0.143  0.601    \n\n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n",
+    "summary": "\n    estimate     se   zval   pval   ci.lb  ci.ub    \nx2     0.354  0.154  2.301  0.021   0.053  0.656  * \nx3     0.229  0.190  1.208  0.227  -0.143  0.601    \n\n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n\nR^2: 0.210, QM(df = 2) = 9.590, p-val = 0.008\n",
+    "confint": "\n   estimate  ci.lb ci.ub \nx2    0.354  0.053 0.656 \nx3    0.229 -0.143 0.601 \n"
+  },
+  "V_default": {
+    "print": "\n    estimate      se    zval    pval    ci.lb   ci.ub    \nx2    0.3542  0.1539  2.3014  0.0214   0.0525  0.6558  * \nx3    0.2292  0.1897  1.2078  0.2271  -0.1427  0.6010    \n\n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n",
+    "summary": "\n    estimate      se    zval    pval    ci.lb   ci.ub    \nx2    0.3542  0.1539  2.3014  0.0214   0.0525  0.6558  * \nx3    0.2292  0.1897  1.2078  0.2271  -0.1427  0.6010    \n\n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n\nR^2: 0.2104, QM(df = 2) = 9.5896, p-val = 0.0083\n",
+    "confint": "\n   estimate   ci.lb  ci.ub \nx2   0.3542  0.0525 0.6558 \nx3   0.2292 -0.1427 0.6010 \n"
+  }
+}
