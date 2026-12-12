@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-11 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-12 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-11, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-12, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Multiple imputation for missing moderators</p><h1>Multiple imputation for missing moderators</h1><p class="check-badge">Checked against R metafor 5.3-4: 41 values, largest difference 4.4e-15 (tolerance 1.0e-6). <a href="../r-check/notes/multiple-imputation-with-mice-and-metafor.html">Details</a></p><h2 id="description">Description</h2>
 <p>Meta-regression needs a value of every moderator for every study. Primary studies often leave some study characteristics unreported, and the default response of the model-fitting functions is to drop every study with a missing moderator &#40;a complete-case analysis&#41;. That throws away the effect sizes of those studies, which were observed, and it can bias the results when the studies with missing values differ from the rest.</p>
 <p>Multiple imputation keeps all studies. The missing moderator values are filled in several times, each time with plausible values drawn from a model for the incomplete moderator given the other variables. The meta-regression is fitted to each completed data set, and the sets of results are combined with Rubin&#39;s rules: the pooled coefficient is the average of the coefficients, and its variance adds the average sampling variance to the variance between imputations, so that the uncertainty about the missing values is carried into the standard errors.</p>

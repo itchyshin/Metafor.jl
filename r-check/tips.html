@@ -76,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-11 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-12 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-11, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-12, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">R checks</a> / Tips</p><h1>Numbers checked against R: Tips</h1><p>This page is for readers who want to see how closely metafor for Julia matches R metafor 5.3-4 on the 15 tips. The lesson <a href="../tips.html">Tips</a> shows each snippet in Julia and how to read it; here each tip also shows the R code and the table of Julia and R values.</p><p class="check-badge">44 values compared; largest difference 6.0e-6; tolerance 1.0e-6; 2 value(s) above the tolerance (the BFGS rows of Tip 11, where the optimiser stops at a slightly different point).</p><p>15 short tips for people who know R metafor or are meeting meta-analysis for the first time. Each snippet was run in R and Julia &#40;R metafor 5.3-4, Julia Metafor&#41; and the numbers under it are the real results. Each snippet runs as it stands, in a fresh session, and prints the values listed in its table.</p>
 <h3>Tip 1. Name columns with symbols</h3>
 <p>In R you write bare column names, because the data argument is searched for them. Julia has no such lookup, so you pass the name as a value: a symbol &#40;a colon in front of the name&#41;. You can also pass the vectors themselves, which is handy for results computed on the fly. The same rule holds for every argument that points at a column, such as <code>ai</code>, <code>slab</code>, <code>mods</code> terms in a formula string or <code>cluster</code>. The values below are the effect size and variance of the first BCG study, and they agree with R.</p>

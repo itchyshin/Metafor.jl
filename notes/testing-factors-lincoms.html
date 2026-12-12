@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-11 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-12 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-11, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-12, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Testing factors and linear combinations of coefficients</p><h1>Testing factors and linear combinations of coefficients</h1><p class="check-badge">Checked against R metafor 5.3-4: 70 values, largest difference 3.7e-13 (tolerance 1.0e-6). <a href="../r-check/notes/testing-factors-lincoms.html">Details</a></p><h2 id="description">Description</h2>
 <p>When a meta-regression contains a categorical moderator, the individual coefficient tests answer narrow questions &#40;each level against the reference level&#41;. Most analyses need broader ones: does the factor as a whole matter, what is the mean of one level, how do two non-reference levels differ, and which pairs of levels differ at all? In metafor all of these are linear hypotheses about the coefficient vector, and <code>anova&#40;&#41;</code> tests any of them through its <code>btt</code> &#40;a set of coefficients tested jointly&#41; and <code>X</code> &#40;a matrix of linear combinations&#41; arguments. This page shows the pattern on the BCG vaccine trials with allocation method &#40;alternate, random, systematic&#41; as the factor, and also shows how to predict the mean of each level, how to build all pairwise comparisons with <code>pairmat&#40;&#41;</code>, how the Knapp and Hartung adjustment changes the tests, and how a permutation test of the omnibus hypothesis compares.</p>
 <p>The data come from <code>dat.bcg</code> &#40;Julia: <code>Metadat.dat_bcg&#40;&#41;</code>&#41;; 13 trials, with the counts used by <code>escalc</code> to form log risk ratios and the allocation method as a three-level factor. The rows are not shown here.</p>

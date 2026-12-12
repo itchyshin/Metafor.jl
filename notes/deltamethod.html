@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-11 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-12 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-11, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-12, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Standard errors of transformed estimates: the delta method</p><h1>Standard errors of transformed estimates: the delta method</h1><p class="check-badge">Checked against R metafor 5.3-4: 59 values; 4 of them differ by more than the tolerance of 1.0e-6 (largest difference 5.2e-5), and the reason is recorded in the details. <a href="../r-check/notes/deltamethod.html">Details</a></p><h2 id="description">Description</h2>
 <p>A model gives its estimates on a scale that is convenient for estimation: log risk ratios, Fisher z values, logits. Readers want them on the scale they understand. For a pooled estimate alone, the easy way is to transform the estimate and the two ends of its confidence interval; <code>predict&#40;transf &#61; exp&#41;</code> does exactly this. That route gives no standard error on the new scale, and it cannot handle a quantity that mixes several coefficients, such as the predicted effect at a given latitude or the point at which a regression line crosses zero.</p>
 <p>The delta method fills the gap. It approximates the variance of a smooth function of the coefficients from the gradient of that function and the covariance matrix of the coefficients. In metafor it is <code>deltamethod&#40;&#41;</code>: give it a fitted model &#40;or a coefficient vector and its covariance matrix&#41; and a function, and it returns the transformed values with standard errors, z values, p values, confidence intervals and the full covariance matrix of the transformed values. This page uses the 13 BCG vaccine trials &#40;<code>dat.bcg</code>, log risk ratios, random effects, with and without absolute latitude as a moderator&#41; and runs the same steps.</p>

@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-11 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-12 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-11, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-12, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Several treatments against one control: correlated effects and a block-diagonal covariance matrix</p><h1>Several treatments against one control: correlated effects and a block-diagonal covariance matrix</h1><p class="check-badge">Checked against R metafor 5.3-4: 76 values, largest difference 3.7e-14 (tolerance 1.0e-6). <a href="../r-check/analyses/gleser2009.html">Details</a></p><h2 id="description">Description</h2>
 <p>Some trials compare more than one treatment with the same control group. The two treatment-versus-control effects from such a trial are not independent, because they share the control arm and its sampling error. Treating them as independent double-counts the control group and understates the standard error of the pooled effect. Gleser and Olkin &#40;2009&#41; describe the remedy: write down the covariance between the shared-control effects, assemble a full sampling variance-covariance matrix that is block-diagonal across trials, and fit a model that uses the whole matrix. This page does that with <code>escalc</code>, <code>bldiag</code> and <code>rma.mv</code> for four effect measures: the risk difference &#40;<code>RD</code>&#41;, the log risk ratio &#40;<code>RR</code>&#41;, the log odds ratio &#40;<code>OR</code>&#41; and the arcsine difference &#40;<code>AS</code>&#41;.</p>
 <p>The data are eight treatment-versus-control contrasts from six invented trials &#40;events and group sizes; typed into the scripts, not taken from any publication&#41;. Trials 1 to 4 each compare one treatment &#40;A or B&#41; with a control. In trials 5 and 6 both treatments are compared with the same control arm, so each contributes two correlated rows.</p>

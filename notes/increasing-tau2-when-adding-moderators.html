@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-11 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-12 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-11, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-12, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / When τ² goes up after adding a moderator</p><h1>When τ² goes up after adding a moderator</h1><p class="check-badge">Checked against R metafor 5.3-4: 29 values, largest difference 1.8e-13 (tolerance 1.0e-6). <a href="../r-check/notes/increasing-tau2-when-adding-moderators.html">Details</a></p><h2 id="description">Description</h2>
 <p>In a meta-regression the estimate of τ² is the leftover, residual heterogeneity after the moderators have been accounted for. People often expect that adding a moderator can only lower it, and are surprised, sometimes alarmed, when it goes up. This page shows that this can happen with perfectly ordinary data, explains why it is not a bug, and gives the numbers that tell you what the moderator did. We use two examples: 48 trials of writing-to-learn interventions with school grade level as the moderator &#40;data set <code>dat.bangertdrowns2004</code> from Metadat.jl; rows not shown&#41; and a table of eight invented studies written out in the scripts, where the effect is easy to see.</p>
 <p>We run everything and check that the two agree.</p>
