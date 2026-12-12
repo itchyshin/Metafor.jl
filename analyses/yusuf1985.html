@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-10 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-11 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-10, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-11, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Peto's method for sparse trials: beta blockers after a heart attack</p><h1>Peto's method for sparse trials: beta blockers after a heart attack</h1><p class="check-badge">Checked against R metafor 5.3-4: 48 values, largest difference 9.0e-13 (tolerance 1.0e-6). <a href="../r-check/analyses/yusuf1985.html">Details</a></p><h2 id="description">Description</h2>
 <p>Randomised trials of a treatment for a rare outcome often report small counts, and some arms have no events at all. Pooling such trials with an ordinary inverse-variance model on the log odds ratio is awkward, because a table with a zero cell has no finite odds ratio. Peto&#39;s one-step method sidesteps this: for each trial it uses the difference between the observed and the expected number of events in the treated arm, and it works when events are rare and the two arms are of similar size. In metafor it is <code>rma.peto</code>, and the same estimate can be reached with <code>escalc&#40;measure &#61; &quot;PETO&quot;&#41;</code> followed by an equal-effects <code>rma</code>.</p>
 <p>The data are the short-term oral beta blocker trials of Yusuf and colleagues &#40;1985&#41;, a meta-analysis of treatments after a myocardial infarction, available as <code>dat.yusuf1985</code> in Metadat.jl. The outcome is death. The data set holds several tables of the article; this page uses the first table of oral trials &#40;table &quot;6&quot;&#41;, which has 22 trials. One of them has no counts at all, so 21 trials are analysed, and three of those have no events in either arm and therefore contribute nothing to the pooled estimate. Rows of the data are not printed on this page.</p>

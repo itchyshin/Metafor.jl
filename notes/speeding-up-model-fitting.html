@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-10 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-11 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-10, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-11, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Speeding up model fitting</p><h1>Speeding up model fitting</h1><p class="check-badge">Checked against R metafor 5.3-4: 25 values, largest difference 2.1e-7 (tolerance 1.0e-6). <a href="../r-check/notes/speeding-up-model-fitting.html">Details</a></p><h2 id="description">Description</h2>
 <p>Multilevel and multivariate meta-analytic models fitted with <code>rma.mv&#40;&#41;</code> become slow as the number of effect sizes grows, because every likelihood evaluation works with matrices whose size is the number of effect sizes &#40;the sampling covariance matrix V, and the matrices that link effect sizes to the levels of each random effect&#41;. When the random effects have many levels, most entries of those matrices are zero. This page measures that on a simulated data set of 800 effect sizes from 100 studies, and checks what the Julia copy does with the same argument.</p>
 <p>The data are simulated for this page &#40;no real data&#41;: 100 studies with 8 effect sizes each, a moderator <code>x</code>, known sampling variances, and sampling errors correlated at 0.5 within studies. The model has a mean, a slope for <code>x</code>, a random effect for studies and one for each effect size within a study &#40;<code>random &#61; ~ 1 | study / esid</code>&#41;, with V built by <code>vcalc&#40;&#41;</code>.</p>
