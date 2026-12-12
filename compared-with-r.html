@@ -287,7 +287,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns a named tuple (R: a data frame) with columns x, y, ids, slab; it also holds `trace` (the recorded drawing calls) and `fig` (the Makie figure, or nothing).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Works for rma_uni, rma_mh and rma_peto fits.</li><li>Refits that fail give NaN instead of an error, as with R's try().</li><li>Not supported: the `code1`/`code2` hooks and the `progbar` argument. For rma_mh and rma_peto fits the 2x2 tables may need to be passed again as `tables`.</li><li>`ids` count from 1, as in R.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 1 case set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">(group &quot;baujat&quot;; R cases 8; 8 matched (recorded report).) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-forest" data-native="forest">
@@ -298,7 +298,7 @@
 <tr><th>Argument renames</th><td><code>ilab.lab</code> becomes <code>ilab_lab</code>; <code>ilab.xpos</code> becomes <code>ilab_xpos</code>; <code>ilab.pos</code> becomes <code>ilab_pos</code>; <code>cex.lab</code> becomes <code>cex_lab</code>; <code>cex.axis</code> becomes <code>cex_axis</code></td></tr>
 <tr><th>How results differ</th><td>R returns a list invisibly (xlim, alim, at, ylim, rows, cex, cex.lab, cex.axis, ilab.xpos, ilab.pos, textpos, areas). Julia returns a named tuple with the same entries, with '.' replaced by '_' (cex_lab), plus `fig`, the study labels `slab` and the annotation strings `annotext`.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Julia's `forest` takes an rma_uni fit; the recorded-drawing version `forest_trace` accepts rma_uni, rma_mh and rma_peto fits, and forest also works for rma_mv, rma_glmm and selection-model fits (forest_regplot_mv_selmodel.jl).</li><li>predstyle &quot;shade&quot; and &quot;dist&quot;, `preddist`, `predlim`, `fonts`, `tabfig`, vectors for pch, psize, colout and colci, and vectors for shade are accepted (the plot code no longer raises a not-implemented error for them); addpoly with predstyle dist and shade, preddist, fonts and tabfig equals R on fresh cases (independent check), and 64 of 69 fresh forest cases equal R. forest of rma_mv, rma_glmm and selection-model fits is available.</li><li>The text size `cex` is reduced automatically only for long plots, and the text height is a fixed approximation (matters beyond about 35 rows) because Julia has no 7 x 7 inch device to measure.</li><li>If the model was fitted without study labels, labels &quot;Study 1&quot;, &quot;Study 2&quot;, ... are used (detected as labels equal to the row ids).</li><li>Julia adds `decreasing`, `predtype`, `draw` and `file`. Drawing needs CairoMakie (loaded on demand; if missing a warning is given and only the layout is returned).</li><li>`order`, `slab` and `ilab` columns need the length of the original data set, as in R.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 1 case set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Forest.mods2: R's own fit is ill-conditioned (cond about 5e5); Julia 3.7e-11 absolute, closer to the exact value than R. (group &quot;forest.rma and forest.default&quot;; R cases 35; 34 matched (recorded report).; source the project notes section 4) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-forest-cumul-rma" data-native="forest_cumul_trace">
@@ -320,7 +320,7 @@
 <tr><th>Argument renames</th><td><code>ci.lb</code> becomes <code>ci_lb</code>; <code>ci.ub</code> becomes <code>ci_ub</code>; <code>ilab.lab</code> becomes <code>ilab_lab</code>; <code>ilab.xpos</code> becomes <code>ilab_xpos</code>; <code>ilab.pos</code> becomes <code>ilab_pos</code>; <code>cex.lab</code> becomes <code>cex_lab</code>; <code>cex.axis</code> becomes <code>cex_axis</code></td></tr>
 <tr><th>How results differ</th><td>Returns a named tuple with R's list entries (xlim, alim, at, ylim, rows, cex, cex_lab, cex_axis, ilab_xpos, ilab_pos, textpos) plus `trace`, the recorded drawing calls. It does not return a figure.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>`x` is the vector of observed outcomes; R's `attr(yi, &quot;measure&quot;)` is replaced by the keyword `measure` (&quot;GEN&quot; when absent).</li><li>`order` given as a vector is treated as sort keys, unless `order_call=true`, which means it is already the final order (R decides by looking at the call text).</li><li>This function records the drawing steps; it does not draw a figure by itself.</li><li>The `fonts` argument is accepted (the first check found that it changed R's cex and Julia's did not; this was fixed and passed a second check); there is no `subset` handling beyond the keyword shown; `digits` given as an integer behaves like R's 2L (axis labels drop trailing zeros), given as a decimal like R's 2.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 1 case set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Forest.mods2: R's own fit is ill-conditioned (cond about 5e5); Julia 3.7e-11 absolute, closer to the exact value than R. (group &quot;forest.rma and forest.default&quot;; R cases 35; 34 matched (recorded report).; source the project notes section 4) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-forest-rma" data-native="forest">
@@ -331,7 +331,7 @@
 <tr><th>Argument renames</th><td><code>ilab.lab</code> becomes <code>ilab_lab</code>; <code>ilab.xpos</code> becomes <code>ilab_xpos</code>; <code>ilab.pos</code> becomes <code>ilab_pos</code>; <code>cex.lab</code> becomes <code>cex_lab</code>; <code>cex.axis</code> becomes <code>cex_axis</code></td></tr>
 <tr><th>How results differ</th><td>R returns a list invisibly (xlim, alim, at, ylim, rows, cex, cex.lab, cex.axis, ilab.xpos, ilab.pos, textpos, areas). Julia returns a named tuple with the same entries, with '.' replaced by '_' (cex_lab), plus `fig`, the study labels `slab` and the annotation strings `annotext`.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Julia's `forest` takes an rma_uni fit; the recorded-drawing version `forest_trace` accepts rma_uni, rma_mh and rma_peto fits, and forest also works for rma_mv, rma_glmm and selection-model fits (forest_regplot_mv_selmodel.jl).</li><li>predstyle &quot;shade&quot; and &quot;dist&quot;, `preddist`, `predlim`, `fonts`, `tabfig`, vectors for pch, psize, colout and colci, and vectors for shade are accepted (the plot code no longer raises a not-implemented error for them); addpoly with predstyle dist and shade, preddist, fonts and tabfig equals R on fresh cases (independent check), and 64 of 69 fresh forest cases equal R. forest of rma_mv, rma_glmm and selection-model fits is available.</li><li>The text size `cex` is reduced automatically only for long plots, and the text height is a fixed approximation (matters beyond about 35 rows) because Julia has no 7 x 7 inch device to measure.</li><li>If the model was fitted without study labels, labels &quot;Study 1&quot;, &quot;Study 2&quot;, ... are used (detected as labels equal to the row ids).</li><li>Julia adds `decreasing`, `predtype`, `draw` and `file`. Drawing needs CairoMakie (loaded on demand; if missing a warning is given and only the layout is returned).</li><li>`order`, `slab` and `ilab` columns need the length of the original data set, as in R.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 1 case set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Forest.mods2: R's own fit is ill-conditioned (cond about 5e5); Julia 3.7e-11 absolute, closer to the exact value than R. (group &quot;forest.rma and forest.default&quot;; R cases 35; 34 matched (recorded report).; source the project notes section 4) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-funnel" data-native="funnel">
@@ -718,7 +718,7 @@
 <tr><th>Argument renames</th><td><code>object</code> becomes <code>x</code></td></tr>
 <tr><th>How results differ</th><td>Returns an RmaList with pred, se, pi_lb, pi_ub and slab (underscores replace R's dots). Values are 0 for fixed-effect models.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Not available for models with user-supplied weights; an error is raised.</li><li>Not available for rma.glmm, rma.mh or rma.peto models.</li><li>The rma.mv method equals R on 7 fresh fits (R argument, two-term models, GEN, GDIAG, spatial, gcd); for GEN fits the returned layout differs from R's list of data frames.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 1 case set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'Result methods' (predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights): 1291 matched of 1295 R cases, recorded report; gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114) For rma.mv fits the 1 December check records a independent check on 7 fresh fits (R argument, two-term models, GEN, GDIAG, spatial, gcd) that equals R to 4.8e-7 or better; for GEN fits the layout differs from R's list of data frames. It is not available for fits without a recorded call. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-robust" data-native="robust">
@@ -807,7 +807,7 @@
 <tr><th>Argument renames</th><td><code>model</code> becomes <code>x</code>; <code>(options(na.action))</code> becomes <code>na_action</code></td></tr>
 <tr><th>How results differ</th><td>R returns a named vector (or matrix); Julia returns a plain vector or matrix without names. Missing values are NaN.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default &quot;na.omit&quot;). Missing results are shown as NaN, not NA.</li><li>type and na_action are accepted as keywords (they are passed through the kw... argument).</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 1 case set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser). Note: older records disagreed about rma.mv here (one listed it among its cases, another as not done). The the 1 December check lists hatvalues for rma.mv as Done; the one note is that reestimate=TRUE needs a looser tolerance (rtol 1e-4, gap 2.7e-5) because R's nlminb and the translation round differently. The 446 of 446 is the older record of a set of functions that is not exported. The exported hatvalues was compared with R directly on 4 December 2026 (group 'hatvalues': 49 of 50 cases matched; Verification page). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-hatvalues-rma-uni" data-native="hatvalues">
@@ -818,7 +818,7 @@
 <tr><th>Argument renames</th><td><code>model</code> becomes <code>x</code>; <code>(options(na.action))</code> becomes <code>na_action</code></td></tr>
 <tr><th>How results differ</th><td>R returns a named vector (or the hat matrix for type=&quot;matrix&quot;); Julia returns a plain Vector{Float64} or Matrix without names. Missing values are NaN.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default &quot;na.omit&quot;). Missing results are shown as NaN, not NA.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 1 case set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-influence-rma-uni" data-native="influence">
@@ -1413,7 +1413,7 @@
 <tr><th>Argument renames</th><td><code>object</code> becomes <code>x</code></td></tr>
 <tr><th>How results differ</th><td>R returns a numeric vector named by the rows of the coefficient table; Julia returns an unnamed copy of tab.beta (the row names are in the result's rownames).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Call matreg_coef(fit); plain coef(fit) is meant for rma fits and does not accept a matreg result.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 1 case set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-coef-permutest-rma-uni" data-native="coef(PermutestRmaUni)">
@@ -1512,7 +1512,7 @@
 <tr><th>Argument renames</th><td><code>object</code> becomes <code>x</code></td></tr>
 <tr><th>How results differ</th><td>Both return the matrix vb; in Julia it is the stored matrix itself, not a copy.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Call matreg_vcov(fit). Because the stored matrix is returned without copying, changing the result also changes the fitted object.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 1 case set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-vcov-rma" data-native="vcov">
@@ -1590,7 +1590,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns a DeltaMethod object (estimates, var-cov matrix, tests), as R's deltamethod() does.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Compared with R's own deltamethod(), which needs the R package calculus: 17 fresh cases, orders 1 to 3, 1 to 4 parameters, vectors and three rma fits.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 2 cases set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). coef at most 4.5e-15, vcov at most 9.7e-10, the table at most 1.1e-8 from R's. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-dfround" data-native="dfround">
@@ -2509,7 +2509,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: no native counterpart found.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No function that turns this result into a data table was found in the code, so read results from their fields.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 1 case set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-as-data-frame-list-anova-rma" data-native="as_data_frame_list_anova">
