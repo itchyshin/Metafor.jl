@@ -437,7 +437,7 @@ window.MF_PAGES = [
 ["reference/Escalc-class.html","Escalc","Reference",""],
 ["reference/EscalcFrame-class.html","EscalcFrame","Reference","R-style data frame for an earlier Escalc: the data columns of x if any , then yi and vi. ni and slab become attributes of the yi column as escalc does , measure is taken from x."],
 ["reference/FitStats-class.html","FitStats","Reference","Matrix returned by fitstats x, others... : a 5 x n matrix with rows logLik, deviance, AIC, BIC, AICc and one column per model."],
-["reference/FmtChar-class.html","FmtChar","Reference","Result of the fmt* functions R: a noquote character vector, or matrix when values is a matrix ."],
+["reference/FmtChar-class.html","FmtChar","Reference","Result of the fmt* functions R: a noquote character vector, or matrix when values is a matrix . right is R s noquote x, right TRUE of fmtx : the printed cells are right-aligned."],
 ["reference/FsnResult-class.html","FsnResult","Reference","Result of fsn R class fsn ."],
 ["reference/HFactor-class.html","HFactor","Reference","A categorical column, the counterpart of an R factor."],
 ["reference/HMatrix-class.html","HMatrix","Reference","An R matrix: data plus optional dimnames."],

@@ -84,7 +84,7 @@
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>fmtt</code></h1>
 <p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/formatters.html">formatters on the metafor reference site</a>.</p>
-<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.fmtt" href="#Metafor.fmtt"><code>Metafor.fmtt</code></a><span class="docstring-category">Function</span><a class="docstring-source" href="https://github.com/itchyshin/Metafor.jl/blob/main/src/port/fmt.jl#L428-L516" title="The definition in the package source on GitHub">source</a></header><div class="docstring-body"><pre class="sig" id="julia-methods">fmtt(val, tname=nothing; df=nothing, df1=nothing, df2=nothing,
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.fmtt" href="#Metafor.fmtt"><code>Metafor.fmtt</code></a><span class="docstring-category">Function</span><a class="docstring-source" href="https://github.com/itchyshin/Metafor.jl/blob/main/src/port/fmt.jl#L489-L577" title="The definition in the package source on GitHub">source</a></header><div class="docstring-body"><pre class="sig" id="julia-methods">fmtt(val, tname=nothing; df=nothing, df1=nothing, df2=nothing,
     pval=nothing, digits=4, pname=&quot;p-val&quot;, format=1, sep=true,
     quote_=false, call=false, flag=&quot;&quot;)</pre><p class="lead docstring-summary">Formatter Functions</p></div></article>
 <h2 id="description">Description</h2><p>Functions that format different kinds of output.</p>
@@ -127,58 +127,59 @@ fmtt(8.75, &quot;F&quot;; df1=2, df2=35, pval=0.00083, digits=[2, 3], format=2, 
 # examples for fmtx()
 # examples for fmtt()</pre>
 <h3 id="example-output">Output</h3><p class="small">What Julia prints when the script above is run: the first line of each statement, then what it prints. Nothing is edited.</p><pre class="code output" id="julia-example-output"># fmtp([0.0002, 0.00008]; quote_=true, digits=4)
-[&quot;0.0002&quot;, &quot;&lt;.0001&quot;]
+[1] &quot;0.0002&quot; &quot;&lt;.0001&quot;
 
 # fmtp([0.0002, 0.00008]; quote_=true, digits=4, equal=true)
-[&quot;=0.0002&quot;, &quot;&lt;.0001&quot;]
+[1] &quot;=0.0002&quot; &quot;&lt;.0001&quot;
 
 # fmtp([0.0002, 0.00008]; quote_=true, digits=4, equal=true, sep=true)
-[&quot;= 0.0002&quot;, &quot;&lt; .0001&quot;]
+[1] &quot;= 0.0002&quot; &quot;&lt; .0001&quot;
 
 # fmtp([0.0002, 0.00008]; quote_=true, digits=4, equal=true, sep=true, add0=true)
-[&quot;= 0.0002&quot;, &quot;&lt; 0.0001&quot;]
+[1] &quot;= 0.0002&quot; &quot;&lt; 0.0001&quot;
 
 # fmtp2([0.0005, 0.001, 0.002, 0.0423, 0.0543, 0.0578, 0.0623, 0.5329]; quote_=true)
-[&quot;p &lt; .001&quot;, &quot;p = .001&quot;, &quot;p = .002&quot;, &quot;p = .042&quot;, &quot;p = .054&quot;, &quot;p = .058&quot;, &quot;p = .06&quot;, &quot;p = .53&quot;]
+[1] &quot;p &lt; .001&quot; &quot;p = .001&quot; &quot;p = .002&quot; &quot;p = .042&quot; &quot;p = .054&quot; &quot;p = .058&quot; &quot;p = .06&quot; 
+[8] &quot;p = .53&quot;
 
 # fmtx([1.0002, 2.00008, 3.00004]; digits=4)
-noquote [&quot;1.0002&quot;, &quot;2.0001&quot;, &quot;3.0000&quot;]
+[1] 1.0002 2.0001 3.0000
 
 # fmtx([-1, 1]; digits=4)
-noquote [&quot;-1.0000&quot;, &quot;1.0000&quot;]
+[1] -1.0000  1.0000
 
 # fmtx([-1, 1]; digits=4, flag=&quot; &quot;)
-noquote [&quot;-1.0000&quot;, &quot; 1.0000&quot;]
+[1] -1.0000  1.0000
 
 # fmtt(2.45, &quot;z&quot;; pval=0.01429, digits=2)
-noquote [&quot;z = 2.45, p-val = 0.01&quot;]
+[1] z = 2.45, p-val = 0.01
 
 # fmtt(3.45, &quot;z&quot;; pval=0.00056, digits=2)
-noquote [&quot;z = 3.45, p-val &lt; .01&quot;]
+[1] z = 3.45, p-val &lt; .01
 
 # fmtt(2.45, &quot;t&quot;; df=23, pval=0.02232, digits=2)
-noquote [&quot;t(df = 23) = 2.45, p-val = 0.02&quot;]
+[1] t(df = 23) = 2.45, p-val = 0.02
 
 # fmtt(3.45, &quot;t&quot;; df=23, pval=0.00218, digits=2)
-noquote [&quot;t(df = 23) = 3.45, p-val &lt; .01&quot;]
+[1] t(df = 23) = 3.45, p-val &lt; .01
 
 # fmtt(3.45, &quot;t&quot;; df=23, pval=0.00218, digits=2, format=2)
-noquote [&quot;t = 3.45, df = 23, p-val &lt; .01&quot;]
+[1] t = 3.45, df = 23, p-val &lt; .01
 
 # fmtt(46.23, &quot;Q&quot;; df=29, pval=0.0226, digits=2)
-noquote [&quot;Q(df = 29) = 46.23, p-val = 0.02&quot;]
+[1] Q(df = 29) = 46.23, p-val = 0.02
 
 # fmtt(46.23, &quot;Q&quot;; df=29, pval=0.0226, digits=2, format=2)
-noquote [&quot;Q = 46.23, df = 29, p-val = 0.02&quot;]
+[1] Q = 46.23, df = 29, p-val = 0.02
 
 # fmtt(8.75, &quot;F&quot;; df1=2, df2=35, pval=0.00083, digits=[2, 3])
-noquote [&quot;F(df1 = 2, df2 = 35) = 8.75, p-val &lt; .001&quot;]
+[1] F(df1 = 2, df2 = 35) = 8.75, p-val &lt; .001
 
 # fmtt(8.75, &quot;F&quot;; df1=2, df2=35, pval=0.00083, digits=[2, 3], format=2, pname=&quot;p&quot;)
-noquote [&quot;F = 8.75, df1 = 2, df2 = 35, p &lt; .001&quot;]
+[1] F = 8.75, df1 = 2, df2 = 35, p &lt; .001
 
 # fmtt(8.75, &quot;F&quot;; df1=2, df2=35, pval=0.00083, digits=[2, 3], format=2, pname=&quot;p&quot;, sep=false)
-noquote [&quot;F=8.75, df1=2, df2=35, p&lt;.001&quot;]</pre>
+[1] F=8.75, df1=2, df2=35, p&lt;.001</pre>
 <p class="small">Translation of the examples section of the R help page.</p>
 <p class="small r-example-link">Wolfgang Viechtbauer's version of this example, in R: <a href="https://wviechtb.github.io/metafor/reference/formatters.html#ref-examples">formatters in the metafor reference</a>. <a href="../r-check/reference/fmtt.html">R code of the example and the calls it makes</a>.</p>
 

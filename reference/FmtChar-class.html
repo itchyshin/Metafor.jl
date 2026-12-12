@@ -83,16 +83,17 @@
 <p class="notice">Preview built 2026-12-12, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Type</p>
 <h1><code>FmtChar</code></h1>
-<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.FmtChar" href="#Metafor.FmtChar"><code>Metafor.FmtChar</code></a><span class="docstring-category">Type</span><a class="docstring-source" href="https://github.com/itchyshin/Metafor.jl/blob/main/src/port/fmt.jl#L129-L140" title="The definition in the package source on GitHub">source</a></header><div class="docstring-body"><pre class="sig" id="julia-methods">struct FmtChar
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.FmtChar" href="#Metafor.FmtChar"><code>Metafor.FmtChar</code></a><span class="docstring-category">Type</span><a class="docstring-source" href="https://github.com/itchyshin/Metafor.jl/blob/main/src/port/fmt.jl#L129-L142" title="The definition in the package source on GitHub">source</a></header><div class="docstring-body"><pre class="sig" id="julia-methods">struct FmtChar
     values::Array{String}
     names::Union{Nothing, Vector{String}}
     rownames::Union{Nothing, Vector{String}}
     colnames::Union{Nothing, Vector{String}}
     noquote::Bool
-end</pre><p class="lead docstring-summary">Result of the <code>fmt*</code> functions &#40;R: a <code>noquote</code> character vector, or matrix when <code>values</code> is a matrix&#41;.</p></div></article>
+    right::Bool
+end</pre><p class="lead docstring-summary">Result of the <code>fmt*</code> functions &#40;R: a <code>noquote</code> character vector, or matrix when <code>values</code> is a matrix&#41;. <code>right</code> is R&#39;s <code>noquote&#40;x, right &#61; TRUE&#41;</code> of <code>fmtx&#40;&#41;</code>: the printed cells are right-aligned.</p></div></article>
 <h2 id="documentation">Documentation</h2>
-<article class="docstring"><header class="docstring-header"><a class="docstring-binding" href="#Metafor.FmtChar"><code>Metafor.FmtChar</code></a><span class="docstring-category">Type</span></header><div class="docstring-body"><pre><code>FmtChar&#40;values, names, rownames, colnames, noquote&#41;</code></pre>
-<p>Result of the <code>fmt*</code> functions &#40;R: a <code>noquote</code> character vector, or matrix when <code>values</code> is a matrix&#41;.</p>
+<article class="docstring"><header class="docstring-header"><a class="docstring-binding" href="#Metafor.FmtChar"><code>Metafor.FmtChar</code></a><span class="docstring-category">Type</span></header><div class="docstring-body"><pre><code>FmtChar&#40;values, names, rownames, colnames, noquote, right&#61;false&#41;</code></pre>
+<p>Result of the <code>fmt*</code> functions &#40;R: a <code>noquote</code> character vector, or matrix when <code>values</code> is a matrix&#41;. <code>right</code> is R&#39;s <code>noquote&#40;x, right &#61; TRUE&#41;</code> of <code>fmtx&#40;&#41;</code>: the printed cells are right-aligned. Printing &#40;<code>show</code> with <code>text/plain</code>&#41; follows R&#39;s <code>print&#40;&#41;</code>.</p>
 </div></article>
 <h2 id="r-metafor">R metafor</h2>
 <p>No R function of this name. This is a name that exists only on the Julia side (a result container or a helper). You rarely use it directly.</p>
