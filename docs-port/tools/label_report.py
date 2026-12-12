@@ -2,10 +2,11 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Label counts before and after the Phase 2 fresh records, from two labels-summary.json files written by gen.jl.
 
-Usage: label_report.py BEFORE/labels-summary.json AFTER/labels-summary.json [report.md]
+Usage: label_report.py BEFORE/labels-summary.json AFTER/labels-summary.json [report.md [noise_wire.json]]
 Prints (and writes, if a third argument is given) a Markdown report: label counts, the names whose label or record changed, every record
 with its counts, and the audit list: every record whose counts do not add up, that has no matched-of-cases count, or that has no tolerance
-token. Exit 1 if any record on the audit list reads Measured (it must not), or if a name's label is stronger than a record that covers it.
+token. Exit 1 if any record on the audit list reads Measured (it must not), or if a name's label is stronger than a record that covers it,
+unless that record is wired as R noise for that name (the fourth argument, noise_wire.json, lists exactly its unmatched cases).
 Nothing here decides a label: all figures are read from the generator's own output.
 """
 import json
@@ -103,12 +104,25 @@ def main():
         for g in odd:
             w(f"- `{g['id']}`: {g['passes']} of {g['cases']}, {g['tolerance']}, label {g['label']}")
         w("")
-    # weakest member wins: no name may be stronger than any record that covers it
+    # weakest member wins: no name may be stronger than any record that covers it.
+    # Exempt (12 Dec 2026, Shinichi: "yes, exempt them"): a Measured name over a Partly record that the generator wired as R noise for that
+    # name ("noise_wired"), where noise_wire.json lists exactly as many cases for that record as the record has unmatched cases. Each
+    # exemption is listed in the report; any other stronger-than-record name still fails the audit.
+    wire = {}
+    if len(sys.argv) > 4:
+        wire = json.load(open(sys.argv[4]))
+    exempt = []
     for n, y in after["names"].items():
         for i in [y["group_id"]] + list(y.get("also_in", [])):
             g = groups.get(i)
             if g and not g["id"].startswith("tr-") and RANK[y["kind"]] > RANK[g["kind"]]:
-                bad.append(f"name {n} reads {y['label']}, stronger than its record {i} ({g['label']})")
+                ids = wire.get(n, {}).get("cases", {}).get(i)
+                if (y["kind"] == "measured" and g["kind"] == "gaps" and i in y.get("noise_wired", []) and ids is not None
+                        and g["cases"] is not None and g["passes"] is not None and len(ids) == g["cases"] - g["passes"]):
+                    exempt.append(f"name {n} reads {y['label']} over record {i} ({g['label']}, {g['passes']} of {g['cases']}): "
+                                  f"{len(ids)} failing case(s) set aside as R noise: {', '.join(ids)}")
+                else:
+                    bad.append(f"name {n} reads {y['label']}, stronger than its record {i} ({g['label']})")
     w("## Checks")
     w("")
     w(f"- names add up: before {sum(before['counts'].values())} = {before['total_names']}, after {sum(after['counts'].values())} = {after['total_names']}")
@@ -116,6 +130,9 @@ def main():
     w(f"- records that read Measured against the audit, or names stronger than a record that covers them: {len(bad)}")
     for b in bad:
         w(f"  - {b}")
+    w(f"- names stronger than a record, exempt because every failing case of that record is wired as R noise (noise_wire.json): {len(exempt)}")
+    for e in exempt:
+        w(f"  - {e}")
     w("")
     w("## How the records were wired (generator log)")
     w("")

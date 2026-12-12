@@ -1849,22 +1849,60 @@ function rule_attrs(ev::Ev)
     "data-conflict=\"$(isempty(count_conflict(ev)) ? 0 : 1)\" data-gaps=\"$(has_gaps(ev) ? 1 : 0)\" data-failed=\"$(has_failures(ev) ? 1 : 0)\" data-limit=\"$(is_limited(ev) ? 1 : 0)\" data-cases=\"$(something(cases, ""))\" data-matched=\"$(something(passes, ""))\" data-tol=\"$(esc(join(tol_tokens(ev), "|")))\" data-casetol=\"$(esc(join(case_tol_tokens(ev), "|")))\" data-tr=\"$(istr(ev) ? join(get(TRCOUNT, ev.id, (0, 0)), "|") : "")\" data-setaside=\"$(let sa = noise_set_aside(ev); sa === nothing ? 0 : sa[1] end)\""
 end
 const SCOPE_NAMES = Set(["vif", "cumul"])   # the group record is not shown to be this function's own code, or its own cases are NOT VERIFIED
+# Step 4, wired noise names (12 Dec 2026, Shinichi: "Yes, count R-noise names"). A record whose gap text is NOT in the set-aside format above can still read
+# Measured FOR A NAME when every one of its unmatched cases is shown to be R noise by the jitter test (a random relative 1e-12 on every non-integer input of
+# the R call, 10 to 20 seeds, live R 5.3-4; the case is noise only if R's own value moves by at least the recorded port-R gap). The cases and the evidence
+# tables are in noise_wire.json (written by planning/w5/julia-noise-wire-12dec/build_noise_wire.py from the evidence tables). The record is not edited and
+# no tolerance is changed. A record counts only if: its only reason for Partly is its unmatched cases (no failed test, no carried limit, a tolerance
+# recorded, counts that do not conflict), and the wire lists exactly as many cases for it as it has unmatched cases. One more unmatched case, or a record
+# that is weaker for another reason, keeps the name Partly. The label is then "Measured, K cases set aside" (K = the cases of every record, added).
+const NOISE_WIRE = let f = joinpath(ROOT, "noise_wire.json"); isfile(f) ? JSON.parsefile(f) : Dict{String,Any}() end
+const NOISE_WIRE_APPLIED = Dict{String,Tuple{Int,Vector{String}}}()
+function wire_record_ids(name::AbstractString, r::Ev)
+    w = get(NOISE_WIRE, name, nothing); w === nothing && return nothing
+    istr(r) && return nothing
+    c, p = ev_counts(r)
+    (c === nothing || p === nothing || p >= c) && return nothing
+    (has_gaps(r) && !has_failures(r) && !is_limited(r) && has_tolerance(r) && isempty(count_conflict(r))) || return nothing
+    ids = get(w["cases"], r.id, nothing); ids === nothing && return nothing
+    length(ids) == c - p || return nothing
+    String[string(x) for x in ids]
+end
+# the kind of a record for one name: Partly becomes Measured where the wire covers every unmatched case of the record
+function ekind(name::AbstractString, r::Ev)
+    k = group_kind(r)
+    (k == :gaps && noise_set_aside(r) === nothing && wire_record_ids(name, r) !== nothing) ? :measured : k
+end
 function ev_kind(name::AbstractString, ev::Ev)
-    k = group_kind(ev)
+    k = ekind(name, ev)
     name in SCOPE_NAMES && !is_fresh(ev) && (k = weaker(k, :scope))   # not for a fresh record: it measures this function itself
-    for s in get(SECOND_OF, name, Ev[]); k = weaker(k, group_kind(s)); end   # a second fresh record of the same function: the weakest label wins
+    for s in get(SECOND_OF, name, Ev[]); k = weaker(k, ekind(name, s)); end   # a second fresh record of the same function: the weakest label wins
     haskey(TEXTKIND, name) && (k = weaker(k, TEXTKIND[name] == :none ? :scope : TEXTKIND[name]))
     if k == :measured      # cases set aside as R numerical noise: those of every record that covers the name, added
-        sas = [noise_set_aside(r) for r in vcat(ev, get(SECOND_OF, name, Ev[]))]
+        sas = [(sa = noise_set_aside(r); sa !== nothing ? sa : (wi = wire_record_ids(name, r); wi === nothing || group_kind(r) != :gaps ? nothing : (length(wi), String[r.id * ": " * x for x in wi]))) for r in vcat(ev, get(SECOND_OF, name, Ev[]))]
         tot = sum((sa === nothing ? 0 : sa[1]) for sa in sas)
         tot > 0 ? (NAME_SETASIDE[name] = (tot, vcat([sa[2] for sa in sas if sa !== nothing]...))) : delete!(NAME_SETASIDE, name)
+        wired = [r.id for r in vcat(ev, get(SECOND_OF, name, Ev[])) if noise_set_aside(r) === nothing && group_kind(r) == :gaps && wire_record_ids(name, r) !== nothing]
+        isempty(wired) ? delete!(NOISE_WIRE_APPLIED, name) : (NOISE_WIRE_APPLIED[name] = (sum(length(wire_record_ids(name, r)) for r in vcat(ev, get(SECOND_OF, name, Ev[])) if r.id in wired), wired))
+    else
+        delete!(NOISE_WIRE_APPLIED, name)
     end
     k
+end
+# the visible note on the page of a wired noise name: one sentence for every name, then the figures of the evidence tables
+function noise_wire_note(name::AbstractString)
+    w = NOISE_WIRE[name]; K, recs = NOISE_WIRE_APPLIED[name]
+    cases = join(["<code>$(esc(r))</code>: " * join(["<code>$(esc(String(x)))</code>" for x in w["cases"][r]], ", ") for r in recs], "; ")
+    ev = join(["<code>$(esc(String(x)))</code>" for x in w["evidence"]], ", ")
+    "<div class=\"noise-note\" id=\"noise-note\"><p><strong>Measured; $K failing case$(K == 1 ? "" : "s") set aside as R noise</strong> (jitter test, evidence: $ev).</p>" *
+    "<p>Test: every non-integer input of the R call was changed by a random relative 1e-12, with 10 to 20 seeds, in live R 5.3-4; a case is set aside only if R's own value moved by at least the recorded gap between Julia and R. Cases set aside: $cases. $(esc(String(w["summary"])))$(haskey(w, "supersedes") ? " " * esc(String(w["supersedes"])) : "")</p>" *
+    "<p class=\"small\">The failing cases are listed in the group record above and are not removed from it; the group's own label is unchanged. Printed text, discrete outputs, errors and optimiser-boundary failures that R's own jitter does not reproduce are not set aside by this rule. Rule: Shinichi, 12 December 2026 (\"count R-noise names\"); a name is Measured only if every failing case in every record that covers it is shown to be R noise.</p></div>"
 end
 # why a function's label differs from its group's label (shown on the function page)
 function label_reason(name::AbstractString, ev::Ev)
     gk = group_kind(ev); k = KIND[name]
     k == gk && return ""
+    haskey(NOISE_WIRE_APPLIED, name) && k == :measured && return "This function's label is higher than its group's because every failing case of every record that covers it is set aside as R noise (see the note below); the group's own label above is unchanged."
     tk = haskey(TEXTKIND, name) ? (TEXTKIND[name] == :none ? :scope : TEXTKIND[name]) : gk
     if name in SCOPE_NAMES && !is_fresh(ev) && KIND_RANK[:scope] <= KIND_RANK[tk]
         return "This function's label is lower than its group's because " * rule_text(:scope)
@@ -2249,6 +2287,9 @@ function function_page!(e::Export, refs, prim, status, ev, section)
         println(out, ev_block(ev, e.name))
         nn = length(ev.names) + length(ev.loose)
         println(out, "<p class=\"note\">", nn == 1 ? "These are the figures of the group above, and this is the only name in that group." : "These figures are for the whole group of $nn names tested together (the Group line above); they are not a count for this function alone.", " See <a href=\"../verification.html#$(ev.id)\">this group on the Verification page</a>.</p>")
+        if kind == :measured && haskey(NOISE_WIRE_APPLIED, e.name)
+            println(out, noise_wire_note(e.name))
+        end
         if kind == :gaps && haskey(NOISE_NOTES, e.name)
             nz = NOISE_NOTES[e.name]
             println(out, "<div class=\"noise-note\" id=\"noise-note\"><p><strong>Differs from R only within R's own run-to-run noise.</strong> ", esc(nz["text"]), "</p><p class=\"small\">", esc(nz["record"]), " This note is evidence only: it does not change the label above, and the name is still counted as Partly matches R.</p></div>")
@@ -2588,7 +2629,8 @@ function write_label_summary(exports, measured, loose)
         haskey(KIND, e.name) || continue
         ev = haskey(measured, e.name) ? measured[e.name] : get(loose, e.name, nothing)
         names[e.name] = Dict("kind" => string(KIND[e.name]), "label" => glabel(e.name), "group_id" => ev === nothing ? "" : ev.id,
-                             "also_in" => [s.id for s in get(SECOND_OF, e.name, Ev[])], "set_aside" => KIND[e.name] == :measured && haskey(NAME_SETASIDE, e.name) ? NAME_SETASIDE[e.name][1] : 0)
+                             "also_in" => [s.id for s in get(SECOND_OF, e.name, Ev[])], "set_aside" => KIND[e.name] == :measured && haskey(NAME_SETASIDE, e.name) ? NAME_SETASIDE[e.name][1] : 0,
+                             "noise_wired" => KIND[e.name] == :measured && haskey(NOISE_WIRE_APPLIED, e.name) ? NOISE_WIRE_APPLIED[e.name][2] : String[])
     end
     counts = Dict(string(k) => count(v -> v["kind"] == string(k), values(names)) for k in keys(KIND_RANK))
     function grow(ev::Ev, shown::Bool)
@@ -2772,6 +2814,8 @@ function main()
         weakernames = sort([n for n in allnames if haskey(KIND, n) && ((KIND[n] != gk && KIND_RANK[KIND[n]] < KIND_RANK[gk]) ||
                                                                     (gk == :measured && KIND[n] == :measured && glabel(n) != klabel(gk, ev.id)))])   # also a Measured name whose label counts cases set aside in a second record that this row does not show
         wn = isempty(weakernames) ? "" : "<br><span class=\"small\">Weaker label of their own ($(length(weakernames))): " * join(["<a href=\"reference/$(fname(n, any(e -> e.name == n && e.istype, exports)))\"><code>$(esc(n))</code></a> ($(esc(glabel(n))))" for n in weakernames], ", ") * ".</span>"
+        noisenames = sort([n for n in allnames if haskey(NOISE_WIRE_APPLIED, n) && haskey(KIND, n) && KIND[n] == :measured && gk != :measured])   # 12 Dec 2026: a name whose failing cases are all set aside as R noise reads Measured while the group row stays as recorded
+        isempty(noisenames) || (wn *= "<br><span class=\"small\">Measured with the failing cases set aside as R noise, a label of their own ($(length(noisenames))): " * join(["<a href=\"reference/$(fname(n, any(e -> e.name == n && e.istype, exports)))\"><code>$(esc(n))</code></a> ($(esc(glabel(n))))" for n in noisenames], ", ") * ".</span>")
         cc = count_conflict(ev)
         println(io, "<tr id=\"$(esc(ev.id))\" $(rule_attrs(ev))><td><strong>$(esc(ev.title))</strong><br><span class=\"small\">$(esc(names * more))</span></td><td>$(badge(gk, ev.id))$(gk == :gaps ? " <span class=\"small matched-note\">($(esc(matched_note(ev))))</span>" : "")$(let sa = noise_set_aside(ev); sa === nothing ? "" : "<br><span class=\"small setaside-note\">Set aside as R numerical noise ($(sa[1])): " * join(["<code>$(esc(i))</code>" for i in sa[2]], ", ") * ".</span>" end)$(wn)</td><td class=\"rcases\">$(esc(ev.rcases))</td><td class=\"result\">$(esc(ev.julia))$(isempty(cc) ? "" : "<br><strong>" * esc(NOT_RECONCILED) * "</strong> " * esc(cc))$(isempty(group_caution(ev)) ? "" : "<br><span class=\"small\">" * esc(group_caution(ev)) * "</span>")$(isempty(ambig_note(ev)) ? "" : "<br><span class=\"small\">" * esc(ambig_note(ev)) * "</span>")</td><td class=\"gapcell\">$(isempty(ev.gaps) ? "none recorded" : esc(rw(ev.gaps)))$(unbacked(ev) ? "<br><span class=\"small\">" * esc(UNBACKED_NOTE) * "</span>" : "")</td><td class=\"tolcell\">$(esc(tol_cell(ev)))</td><td class=\"srccell\">$(esc(ev.source))</td></tr>")
     end

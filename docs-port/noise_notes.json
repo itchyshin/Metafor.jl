@@ -100,5 +100,37 @@
    "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, SummaryRma row; R script and output no. fit-prints record in the project's evidence folder for that day."
   ],
   "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, SummaryRma row; R script and output no. fit-prints record in the project's evidence folder for that day."
+ },
+ "forest": {
+  "text": "forest, case forest_trace: R's own value moves by 6.17e-11 under the jitter, against a recorded gap of 5.90e-11 (marginal). The forest polygons move by the same 6e-11 at relative 1e-14 and at 1e-12, so this is a conditioning floor and not a response to the size of the jitter.",
+  "record": "Record: the written R-noise evidence note of 10 December 2026, section \"The nine unknowns\". Protocol: a random relative 1e-12 jitter on every non-integer input of the R call, 10 to 20 seeds; R's value counts as moved when it moves by at least the recorded gap. The owner has not yet accepted this all-input protocol."
+ },
+ "regplot": {
+  "text": "regplot, case mvM point ties: R's own value moves by 1.22 under the jitter, against a recorded gap of 0.05. The case regplot.mod.ablat2 was not met at 1e-12 (R moved 6.26e-11 against a gap of 6.27e-11; met at 1e-14 and at 1e-10), and the digits-label case cannot be tested because it is a printing difference; no note is made for those two. The regplot polygons move by the same 6e-11 at 1e-14 and 1e-12, a conditioning floor.",
+  "record": "Record: the written R-noise evidence note of 10 December 2026, section \"The nine unknowns\". Protocol: a random relative 1e-12 jitter on every non-integer input of the R call, 10 to 20 seeds; R's value counts as moved when it moves by at least the recorded gap. The owner has not yet accepted this all-input protocol."
+ },
+ "rtext_regtest": {
+  "text": "rtext_regtest, case consty-vec: the sign of R's z statistic (about 2e-15) flips in 24 of 60 jittered variants, so the printed sign is not stable in R. This is printed text, so the case is still set aside. The case k2-vec-lm was not met: R gives the same error in 30 of 30 runs.",
+  "record": "Record: the written R-noise evidence note of 10 December 2026, section \"The nine unknowns\". Protocol: a random relative 1e-12 jitter on every non-integer input of the R call, 10 to 20 seeds; R's value counts as moved when it moves by at least the recorded gap. The owner has not yet accepted this all-input protocol."
+ },
+ "rtext_profile": {
+  "text": "rtext_profile, case MV-cs-tau2: R's own printed text changes: it prints 0.26894593 in 35 of 60 jittered runs, while the profile grid moves by 4.7e-9 against a recorded gap of 1e-8. This is a cause found in printed text, not a numeric match.",
+  "record": "Record: the written R-noise evidence note of 10 December 2026, section \"The nine unknowns\". Protocol: a random relative 1e-12 jitter on every non-integer input of the R call, 10 to 20 seeds; R's value counts as moved when it moves by at least the recorded gap. The owner has not yet accepted this all-input protocol."
+ },
+ "as_data_frame_anova": {
+  "text": "as_data_frame of anova, case AN_Ls2_a23: R's own value moves by 4.15e-4 under the jitter, against a recorded gap of 6.49e-5.",
+  "record": "Record: the written R-noise evidence note of 10 December 2026, section \"The nine unknowns\". Protocol: a random relative 1e-12 jitter on every non-integer input of the R call, 10 to 20 seeds; R's value counts as moved when it moves by at least the recorded gap. The owner has not yet accepted this all-input protocol."
+ },
+ "update": {
+  "text": "update, case Fls-add-year (a location-scale fit): R's own value moves by 0.049 to 0.058 under the jitter, against a recorded gap of 2.29e-4.",
+  "record": "Record: the written R-noise evidence note of 10 December 2026, section \"J5, Julia\". Protocol: a random relative 1e-12 jitter on every non-integer input of the R call, 10 to 20 seeds; R's value counts as moved when it moves by at least the recorded gap. The owner has not yet accepted this all-input protocol."
+ },
+ "vcov_mat": {
+  "text": "vcov_mat, case V_Ls_fixed: R's own value moves by 3.4e-3 under the jitter, against a recorded gap of 5.83e-4.",
+  "record": "Record: the written R-noise evidence note of 10 December 2026, section \"J5, Julia\". Protocol: a random relative 1e-12 jitter on every non-integer input of the R call, 10 to 20 seeds; R's value counts as moved when it moves by at least the recorded gap. The owner has not yet accepted this all-input protocol."
+ },
+ "as_data_frame_list_confint": {
+  "text": "as_data_frame of a list of confint results: case CI_Ls2, R moves by 1.4e-3 against a gap of 2.3e-7; case CI_Mv, R moves by 1.43e-7 against a gap of 3.54e-8; case CI_Sbeta, R's own value turns NaN in 8 of 10 jittered runs.",
+  "record": "Record: the written R-noise evidence note of 10 December 2026, section \"J5, Julia\". Protocol: a random relative 1e-12 jitter on every non-integer input of the R call, 10 to 20 seeds; R's value counts as moved when it moves by at least the recorded gap. The owner has not yet accepted this all-input protocol."
  }
 }
