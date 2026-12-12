@@ -150,6 +150,18 @@
   "summary": "Evidence rows: 1 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 2.65e-12; R's own largest movement under the jitter 4.17e-12, that is 1.57 times the gap.",
   "supersedes": "The group record's own sentence says R's jitter moved R by less than the gap; that check changed one input (the first yi). The jitter of 12 December changed every non-integer input."
  },
+ "regplot": {
+  "cases": {
+   "regplot_fresh": [
+    "regplot.mod.ablat2"
+   ]
+  },
+  "evidence": [
+   "ju-noise-names-13dec-c5/evidence-regplot.tsv"
+  ],
+  "summary": "Evidence rows: 262 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 4.74e-11 to 5.87e-11; R's own largest movement under the jitter 5.94e-11 to 9.88e-11, that is 1.24 to 1.70 times the gap.",
+  "supersedes": "ju-noise-names-13dec-c4/evidence-regplot.tsv covered only the 2 failing quantities that the truncated j24 log printed; the full record lists 4 messages, and the failing y vectors fail at 262 elements in all."
+ },
  "simulate": {
   "cases": {
    "simulate_allclasses_fresh": [
