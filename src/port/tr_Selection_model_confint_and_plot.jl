@@ -314,11 +314,12 @@ function _selci_precis(f)
     Dict("min" => minimum(pr), "max" => maximum(pr), "mean" => sum(pr) / n, "median" => med)
 end
 
-# metafor:::.mvrnorm(n, mu, Sigma) with Julia's normal draws (byrow fill as in R)
-function _selci_mvrnorm(reps, mu, S, rng)
+# metafor:::.mvrnorm(n, mu, Sigma) with R's own normal draws (RRngCore, the stream set_seed() seeds): the p*n normals fill the n x p
+# matrix by row, matrix(rnorm(p*n), nrow = n, byrow = TRUE)
+function _selci_mvrnorm(reps, mu, S)
     p = size(S, 1)
     E = LinearAlgebra.eigen(LinearAlgebra.Symmetric(S)); ev = reverse(E.values); evec = E.vectors[:, end:-1:1]    # R: decreasing order
-    Z = permutedims(reshape(Random.randn(rng, p * reps), p, reps))
+    Z = permutedims(reshape(RRngCore.rnorm(p * reps), p, reps))
     Z * permutedims(evec * (permutedims(evec) .* sqrt.(max.(ev, 0)))) .+ permutedims(mu)
 end
 
@@ -418,9 +419,9 @@ function plot_selmodel(f::RmaUniSelmodel; xlim=nothing, ylim=nothing, n::Integer
     if ci == true
         if citype == "boot"
             if dsim === nothing
-                rng = seed === nothing ? Random.MersenneTwister() : Random.MersenneTwister(seed)
+                seed === nothing || RRngCore.set_seed(seed)        # R: if (!is.null(ddd$seed)) set.seed(ddd$seed)
                 vd = copy(f.vd); na = isnan.(LinearAlgebra.diag(vd)); vd[na, :] .= 0; vd[:, na] .= 0
-                dsim = _selci_mvrnorm(reps, delta, vd, rng)
+                dsim = _selci_mvrnorm(reps, delta, vd)
                 for j in 1:size(dsim, 2)
                     dsim[:, j] = [v < f.delta_min[j] ? f.delta_min[j] : v > f.delta_max[j] ? f.delta_max[j] : v for v in dsim[:, j]]
                 end

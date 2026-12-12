@@ -127,9 +127,10 @@ end
 HMatrix(data::Matrix; rownames=nothing, colnames=nothing) = HMatrix(data, rownames, colnames)
 
 """
-    FmtChar(values, names, rownames, colnames, noquote)
+    FmtChar(values, names, rownames, colnames, noquote, right=false)
 
-Result of the `fmt*` functions (R: a `noquote` character vector, or matrix when `values` is a matrix).
+Result of the `fmt*` functions (R: a `noquote` character vector, or matrix when `values` is a matrix). `right` is R's
+`noquote(x, right = TRUE)` of `fmtx()`: the printed cells are right-aligned. Printing (`show` with `text/plain`) follows R's `print()`.
 """
 struct FmtChar
     values::Array{String}
@@ -137,14 +138,74 @@ struct FmtChar
     rownames::Union{Nothing,Vector{String}}
     colnames::Union{Nothing,Vector{String}}
     noquote::Bool
+    right::Bool
 end
-FmtChar(v::Vector{String}, names=nothing; noquote=true) = FmtChar(v, names, nothing, nothing, noquote)
+FmtChar(values, names, rownames, colnames, noquote::Bool) = FmtChar(values, names, rownames, colnames, noquote, false)
+FmtChar(v::Vector{String}, names=nothing; noquote=true, right=false) = FmtChar(v, names, nothing, nothing, noquote, right)
 Base.length(x::FmtChar) = length(x.values)
 Base.getindex(x::FmtChar, i...) = x.values[i...]
 Base.iterate(x::FmtChar, s...) = iterate(x.values, s...)
 Base.size(x::FmtChar) = size(x.values)
 Base.eltype(::Type{FmtChar}) = String
 Base.show(io::IO, x::FmtChar) = print(io, x.noquote ? "noquote " : "", x.values)
+
+# R's print() of a character vector or matrix (print.default / print.noquote, options(width = 80)): `[1] a b`, quotes unless noquote,
+# cells padded to a common width (left-aligned, right-aligned for `right`), index labels, line wrapping; a named vector is printed
+# as name / value rows with right-aligned cells; a matrix as columns with `[i,]` / `[,j]` labels when there are no dimnames.
+const _FMT_PRINT_WIDTH = 80
+_fmt_quote(s::AbstractString) = "\"" * replace(s, "\\" => "\\\\", "\"" => "\\\"", "\n" => "\\n", "\t" => "\\t", "\r" => "\\r") * "\""
+_fmt_pad(s::AbstractString, w::Integer, right::Bool) = (k = max(0, w - textwidth(s)); right ? " "^k * s : s * " "^k)
+
+function _fmt_print_lines(x::FmtChar; width::Integer=_FMT_PRINT_WIDTH)
+    cell(s) = x.noquote ? String(s) : _fmt_quote(s)
+    vals = String[cell(v) for v in x.values]
+    if ndims(x.values) == 2
+        nr, nc = size(x.values)
+        rl = x.rownames === nothing ? ["[$i,]" for i in 1:nr] : x.rownames
+        cl = x.colnames === nothing ? ["[,$j]" for j in 1:nc] : x.colnames
+        M = reshape(vals, nr, nc)
+        # R: without row names the `[i,]` labels are right-aligned to width IndexWidth(nr + 1) + 3 (a 9-row matrix gets a leading space)
+        rw = x.rownames === nothing ? ndigits(nr + 1) + 3 : maximum(textwidth, rl; init=0)
+        w = [max(textwidth(cl[j]), maximum(textwidth, view(M, :, j); init=0)) for j in 1:nc]
+        lines = String[]
+        j0 = 1
+        while j0 <= nc
+            j1 = j0; tot = rw + w[j0] + 1; j1 += 1                       # R (printMatrix): at least one column, then while width + w + gap < width
+            while j1 <= nc && tot + w[j1] + 1 < width
+                tot += w[j1] + 1; j1 += 1
+            end
+            cols = j0:j1-1
+            push!(lines, " "^rw * join((" " * _fmt_pad(cl[j], w[j], x.right) for j in cols)))
+            for i in 1:nr
+                push!(lines, _fmt_pad(rl[i], rw, x.rownames === nothing) * join((" " * _fmt_pad(M[i, j], w[j], x.right) for j in cols)))
+            end
+            j0 = j1
+        end
+        nr == 0 && nc == 0 && return ["<0 x 0 matrix>"]
+        return lines
+    end
+    n = length(vals)
+    if n == 0
+        return [x.names === nothing ? "character(0)" : "named character(0)"]
+    end
+    if x.names !== nothing
+        nm = String[string(s) for s in x.names]
+        w = max(maximum(textwidth, vals), maximum(textwidth, nm))
+        per = max(1, width ÷ (w + 1))
+        lines = String[]
+        for i in 1:per:n
+            r = i:min(n, i + per - 1)
+            push!(lines, join((_fmt_pad(nm[k], w, true) * " " for k in r)))
+            push!(lines, join((_fmt_pad(vals[k], w, true) * " " for k in r)))
+        end
+        return lines
+    end
+    w = maximum(textwidth, vals)
+    lab = textwidth("[$n]")
+    per = max(1, (width - lab) ÷ (w + 1))
+    return String[_fmt_pad("[$i]", lab, true) * join((" " * _fmt_pad(vals[k], w, x.right) for k in i:min(n, i + per - 1))) for i in 1:per:n]
+end
+Base.show(io::IO, ::MIME"text/plain", x::FmtChar) = print(io, join(_fmt_print_lines(x), "\n"))
 
 "A language object (R: the call returned by `fmtt(call=TRUE)`), kept as its deparsed text."
 struct RCall
@@ -386,11 +447,11 @@ function fmtx(x; digits=4, flag="", quote_=false, names=nothing, kwargs...)
             j > length(dg) && _stopf("subscript out of bounds")
             out[:, j] = size(x.data, 1) == 0 ? String[] : fmtx(x.data[:, j]; digits=dg[j], flag=flag, kwargs...).values
         end
-        return FmtChar(out, nothing, x.rownames, x.colnames, !quote_)
+        return FmtChar(out, nothing, x.rownames, x.colnames, !quote_, !quote_)
     end
     # R: formatC() of character values returns them as they are
     (x isa AbstractString || (x isa AbstractVector && !isempty(x) && all(v -> v isa AbstractString, x))) &&
-        (vals = String[String(v) for v in (x isa AbstractString ? [x] : x)]; return FmtChar(vals, names === nothing ? copy(vals) : names; noquote=!quote_))   # (R names the result by the values)
+        (vals = String[String(v) for v in (x isa AbstractString ? [x] : x)]; return FmtChar(vals, names === nothing ? copy(vals) : names; noquote=!quote_, right=!quote_))   # (R names the result by the values)
     kw = Dict{Symbol,Any}(kwargs)
     width = haskey(kw, :addwidth) ? digits .+ kw[:addwidth] : nothing
     drop0ifint = get(kw, :drop0ifint, false)
@@ -417,7 +478,7 @@ function fmtx(x; digits=4, flag="", quote_=false, names=nothing, kwargs...)
         add0 || (s = replace(s, "0." => "."))
         push!(out, s * postfix)
     end
-    return FmtChar(out, names; noquote=!quote_)
+    return FmtChar(out, names; noquote=!quote_, right=!quote_)
 end
 
 # ------------------------------------------------------------------------------------------------
