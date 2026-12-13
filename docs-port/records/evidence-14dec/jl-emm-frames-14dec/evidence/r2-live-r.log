@@ -1,0 +1,37 @@
+R R version 4.6.0 (2026-04-24)  metafor 5.3.4  emmeans 2.0.3 
+
+== R2-a: rma.mh / rma.peto with an NA in ai: x$X is not a field; `$` partially matches X.f (k.f rows)
+rma.mh : k = 12  k.f = 13  'X' in names(x): FALSE  'X.f' in names(x): TRUE  nrow(x$X) = 13  nrow(x$X.f) = 13  nrow(x[['X']]) = 0 
+   nrow(model.matrix(x)) under na.omit = 13 (the fit used 12 studies)
+   update(x, level = 90): nrow(u$X) = 13  u$k = 12 
+   update(x, subset = 1:4): nrow(u$X) = 4  u$k = 3  (compare record case subset_num: port 3 rows, R 4)
+rma.peto : k = 12  k.f = 13  'X' in names(x): FALSE  'X.f' in names(x): TRUE  nrow(x$X) = 13  nrow(x$X.f) = 13  nrow(x[['X']]) = 0 
+   nrow(model.matrix(x)) under na.omit = 13 (the fit used 12 studies)
+   update(x, level = 90): nrow(u$X) = 13  u$k = 12 
+   update(x, subset = 1:4): nrow(u$X) = 4  u$k = 3  (compare record case subset_num: port 3 rows, R 4)
+
+== R2-b: formula(<rma.mh>, type = 'scale') stops with an internal error (x$model is NULL)
+missing value where TRUE/FALSE needed 
+
+== R2-c: update(<rma.glmm without mods>, ~ ablat) stops inside stats::update.formula
+formula(g) is NULL: TRUE 
+formula expected 
+
+== R2-d: emmprep() of a PAS fit: the verbose text says asin.sqrt, out@misc$tran is NULL (update(out, <list>) has no named argument to apply)
+
+Extracted formula:  ~ 1 
+Value of tau^2:     0.0426 
+Transformation:     asin.sqrt
+
+is.null(gp@misc$tran): TRUE 
+update(out, <make.tran list>) leaves tran NULL: TRUE 
+update(out, tran = <make.tran list>) sets tran: TRUE 
+emmeans(gp, ~1, type='response') equals the link-scale result (no back-transformation): TRUE 
+
+== R2-e: emmprep() of rma.mh / rma.peto: R names the coefficient NA and builds a grid (OPEN OWNER DECISION, not set aside by this lane)
+names(gm@bhat): (Intercept)  bhat: NA 
+ 1       response SE  df asymp.LCL asymp.UCL
+ overall        1  0 Inf         1         1
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the log scale 

@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Live-R reproductions for the R2 ("R fault, not copied") entries of lane jl-emm-frames-14dec (13 Dec 2026).  R 4.6.0, metafor 5.3-4, emmeans 2.0.3.
+# Run: R_LIBS_SITE= R_LIBS=/Users/z3437171/metafor-work/Rlib-5.3-4 Rscript r2-live-r.R > r2-live-r.log 2>&1
+suppressMessages({library(metafor); library(emmeans)})
+cat("R", R.version.string, " metafor", as.character(packageVersion("metafor")), " emmeans", as.character(packageVersion("emmeans")), "\n")
+cat("\n== R2-a: rma.mh / rma.peto with an NA in ai: x$X is not a field; `$` partially matches X.f (k.f rows)\n")
+b <- dat.bcg; b$tpos[3] <- NA
+for (f in c("rma.mh", "rma.peto")) {
+  x <- suppressWarnings(do.call(f, list(ai = quote(tpos), bi = quote(tneg), ci = quote(cpos), di = quote(cneg), data = b)))
+  cat(f, ": k =", x$k, " k.f =", x$k.f, " 'X' in names(x):", "X" %in% names(x), " 'X.f' in names(x):", "X.f" %in% names(x), " nrow(x$X) =", nrow(x$X), " nrow(x$X.f) =", nrow(x$X.f), " nrow(x[['X']]) =", NROW(x[["X"]]), "\n")
+  op <- options(na.action = "na.omit"); mm <- model.matrix(x); options(op)
+  cat("   nrow(model.matrix(x)) under na.omit =", nrow(mm), "(the fit used", x$k, "studies)\n")
+  u <- suppressWarnings(update(x, level = 90)); cat("   update(x, level = 90): nrow(u$X) =", nrow(u$X), " u$k =", u$k, "\n")
+  us <- suppressWarnings(update(x, subset = 1:4)); cat("   update(x, subset = 1:4): nrow(u$X) =", nrow(us$X), " u$k =", us$k, " (compare record case subset_num: port 3 rows, R 4)\n")
+}
+cat("\n== R2-b: formula(<rma.mh>, type = 'scale') stops with an internal error (x$model is NULL)\n")
+x <- rma.mh(ai = tpos, bi = tneg, ci = cpos, di = cneg, data = dat.bcg)
+cat(tryCatch({ formula(x, type = "scale"); "no error" }, error = function(e) conditionMessage(e)), "\n")
+cat("\n== R2-c: update(<rma.glmm without mods>, ~ ablat) stops inside stats::update.formula\n")
+g <- suppressWarnings(rma.glmm(measure = "OR", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = dat.bcg, model = "UM.FS"))
+cat("formula(g) is NULL:", is.null(formula(g)), "\n")
+cat(tryCatch({ update(g, ~ ablat); "no error" }, error = function(e) conditionMessage(e)), "\n")
+cat("\n== R2-d: emmprep() of a PAS fit: the verbose text says asin.sqrt, out@misc$tran is NULL (update(out, <list>) has no named argument to apply)\n")
+dp <- escalc(measure = "PAS", xi = xi, ni = ni, data = dat.pritz1997)
+xp <- rma(yi, vi, data = dp)
+gp <- emmprep(xp, verbose = TRUE)
+cat("is.null(gp@misc$tran):", is.null(gp@misc$tran), "\n")
+mt <- emmeans::make.tran("asin.sqrt", 1)
+gq <- update(emmprep(xp), mt); cat("update(out, <make.tran list>) leaves tran NULL:", is.null(gq@misc$tran), "\n")
+gr <- update(emmprep(xp), tran = mt); cat("update(out, tran = <make.tran list>) sets tran:", !is.null(gr@misc$tran), "\n")
+s_def <- as.data.frame(summary(emmeans(gp, ~1), type = "response")); s_link <- as.data.frame(summary(emmeans(gp, ~1)))
+cat("emmeans(gp, ~1, type='response') equals the link-scale result (no back-transformation):", isTRUE(all.equal(s_def$emmean, s_link$emmean)), "\n")
+cat("\n== R2-e: emmprep() of rma.mh / rma.peto: R names the coefficient NA and builds a grid (OPEN OWNER DECISION, not set aside by this lane)\n")
+xm <- rma.mh(ai = tpos, bi = tneg, ci = cpos, di = cneg, data = dat.bcg)
+gm <- emmprep(xm); cat("names(gm@bhat):", paste(names(gm@bhat), collapse = ","), " bhat:", gm@bhat, "\n")
+print(summary(emmeans(gm, ~1), type = "response"))

@@ -443,6 +443,22 @@
       "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/rmals/runs-LS_bcg_m2.json"
      ],
      "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. R's four failing elements (two alpha, two beta) move 2.4 to 4.8 times the gap between Julia and R under the agreed jitter. The older 'R stable' text came from a one-element jitter."
+    },
+    {
+     "case": "coef/LS_k3",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/evidence-pc-ls-mv.tsv"
+     ],
+     "note": "Both failing elements (the scale coefficients, gaps 0.374 and 3.37) were re-measured in R under the agreed jitter (relative 1e-12 times U(-1,1) on every non-integer input, seeds 1 to 20; seed 0 reproduces the oracle). R never returns NA here; it stops (nlminb did not converge) in seeds 11 and 19, and errors do not count. On the 18 finite seeds R moves by at least the gap in 17, with largest movements 4.04 and 36.4, about 10.8 times the gaps (R1)."
+    },
+    {
+     "case": "coef/LS_ties",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/evidence-pc-ls-mv.tsv"
+     ],
+     "note": "Every failing element (2 of them, gaps 0.083 to 0.0922) was re-measured in R under the agreed jitter (relative 1e-12 times U(-1,1) on every non-integer input, seeds 1 to 20; seed 0 reproduces the oracle). R's own movement is at least the gap for every element (smallest movement-to-gap ratio 1; the best element moves by at least the gap in 11 of 20 seeds). Tied data: in 11 of 20 seeds R moves exactly to the port's value."
     }
    ],
    "j25_coef_summary_x": [
@@ -1136,6 +1152,1873 @@
       "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/vcov_hor_resid/02-source.out"
      ],
      "note": "Live R 5.3-4 gives an internal 'no applicable method for hatvalues' error for rma.mh, because the classes guarded in vcov.rma do not include it. Julia stops with the author's intended message and produces no wrong number."
+    }
+   ]
+  }
+ },
+ "RmaGlmm": {
+  "cases": {
+   "glmm_fits_fresh": [
+    {
+     "case": "G_FS_lvl90/coef",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_lvl90/deviance",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_lvl90/fit",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "9 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_lvl90/fitstats",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_lvl90/fitted",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_lvl90/predict",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "6 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_lvl90/residuals",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_lvl90/vcov",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_t/coef",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_t/deviance",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_t/fitstats",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_t/fitted",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_t/residuals",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_t/vcov",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/coef",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/deviance",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/fitstats",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/fitted",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/residuals",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/vcov",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.RS/fit",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.RS/print",
+     "rule": "R3",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/R3-UMRS-wld.txt"
+     ],
+     "note": "One printed line differs: 'Wld(df = 12) = 161.1955' against R's '161.1954'. The numbers behind it match: QE.Wld is 161.19548629 in the port and 161.19544141 in R (relative gap 2.8e-7, inside the record's 1e-6), and the value sits at the rounding boundary x.xxxx5. R's own other settings print 161.1953 and 161.1893, so R's last digit is not stable either."
+    },
+    {
+     "case": "G_UM.RS/summary",
+     "rule": "R3",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/R3-UMRS-wld.txt"
+     ],
+     "note": "One printed line differs: 'Wld(df = 12) = 161.1955' against R's '161.1954'. The numbers behind it match: QE.Wld is 161.19548629 in the port and 161.19544141 in R (relative gap 2.8e-7, inside the record's 1e-6), and the value sits at the rounding boundary x.xxxx5. R's own other settings print 161.1953 and 161.1893, so R's last digit is not stable either."
+    },
+    {
+     "case": "G_CM.EL/predict",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "8 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_CM.EL/print",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel2/log-cmel-wld.txt",
+      "records/evidence-14dec/jl-glmm-14dec/cmel2/cmel-wld.R",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/cmel-elements.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/port-elements-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/analyse-cmel-elements.py"
+     ],
+     "note": "The Wald statistic line (163.0895 against R's 268.4537) is an artefact of R's default numDeriv Hessian (r = 16): the same R call with r = 4, 6, 8, 10, 12 gives 163.09, 163.10, 163.27, 164.65, 184.03, and the exact information (Fisher's noncentral hypergeometric law, summed exactly) gives 163.08944; the port gives 163.08948. The z-value line (-4.1862 against -4.1863) is r = 16 noise as well: R's own value with r = 4..12 is -4.186158 to -4.186159, the port's -4.186156 (inside kind B)."
+    },
+    {
+     "case": "G_CM.EL/summary",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel2/log-cmel-wld.txt",
+      "records/evidence-14dec/jl-glmm-14dec/cmel2/cmel-wld.R",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/cmel-elements.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/port-elements-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/analyse-cmel-elements.py"
+     ],
+     "note": "The Wald statistic line (163.0895 against R's 268.4537) is an artefact of R's default numDeriv Hessian (r = 16): the same R call with r = 4, 6, 8, 10, 12 gives 163.09, 163.10, 163.27, 164.65, 184.03, and the exact information (Fisher's noncentral hypergeometric law, summed exactly) gives 163.08944; the port gives 163.08948. The z-value line (-4.1862 against -4.1863) is r = 16 noise as well: R's own value with r = 4..12 is -4.186158 to -4.186159, the port's -4.186156 (inside kind B)."
+    },
+    {
+     "case": "G_CM.EL/vcov",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    }
+   ],
+   "glmm_fresh": [
+    {
+     "case": "G_UM.RS/fit",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    }
+   ]
+  }
+ },
+ "rma_glmm": {
+  "cases": {
+   "glmm_fits_fresh": [
+    {
+     "case": "G_FS_lvl90/coef",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_lvl90/deviance",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_lvl90/fit",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "9 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_lvl90/fitstats",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_lvl90/fitted",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_lvl90/predict",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "6 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_lvl90/residuals",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_lvl90/vcov",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_t/coef",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_t/deviance",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_t/fitstats",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_t/fitted",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_t/residuals",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_FS_t/vcov",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/coef",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/deviance",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/fitstats",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/fitted",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/residuals",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/vcov",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.RS/fit",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.RS/print",
+     "rule": "R3",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/R3-UMRS-wld.txt"
+     ],
+     "note": "One printed line differs: 'Wld(df = 12) = 161.1955' against R's '161.1954'. The numbers behind it match: QE.Wld is 161.19548629 in the port and 161.19544141 in R (relative gap 2.8e-7, inside the record's 1e-6), and the value sits at the rounding boundary x.xxxx5. R's own other settings print 161.1953 and 161.1893, so R's last digit is not stable either."
+    },
+    {
+     "case": "G_UM.RS/summary",
+     "rule": "R3",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/R3-UMRS-wld.txt"
+     ],
+     "note": "One printed line differs: 'Wld(df = 12) = 161.1955' against R's '161.1954'. The numbers behind it match: QE.Wld is 161.19548629 in the port and 161.19544141 in R (relative gap 2.8e-7, inside the record's 1e-6), and the value sits at the rounding boundary x.xxxx5. R's own other settings print 161.1953 and 161.1893, so R's last digit is not stable either."
+    },
+    {
+     "case": "G_CM.EL/predict",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "8 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_CM.EL/print",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel2/log-cmel-wld.txt",
+      "records/evidence-14dec/jl-glmm-14dec/cmel2/cmel-wld.R",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/cmel-elements.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/port-elements-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/analyse-cmel-elements.py"
+     ],
+     "note": "The Wald statistic line (163.0895 against R's 268.4537) is an artefact of R's default numDeriv Hessian (r = 16): the same R call with r = 4, 6, 8, 10, 12 gives 163.09, 163.10, 163.27, 164.65, 184.03, and the exact information (Fisher's noncentral hypergeometric law, summed exactly) gives 163.08944; the port gives 163.08948. The z-value line (-4.1862 against -4.1863) is r = 16 noise as well: R's own value with r = 4..12 is -4.186158 to -4.186159, the port's -4.186156 (inside kind B)."
+    },
+    {
+     "case": "G_CM.EL/summary",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel2/log-cmel-wld.txt",
+      "records/evidence-14dec/jl-glmm-14dec/cmel2/cmel-wld.R",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/cmel-elements.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/port-elements-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/analyse-cmel-elements.py"
+     ],
+     "note": "The Wald statistic line (163.0895 against R's 268.4537) is an artefact of R's default numDeriv Hessian (r = 16): the same R call with r = 4, 6, 8, 10, 12 gives 163.09, 163.10, 163.27, 164.65, 184.03, and the exact information (Fisher's noncentral hypergeometric law, summed exactly) gives 163.08944; the port gives 163.08948. The z-value line (-4.1862 against -4.1863) is r = 16 noise as well: R's own value with r = 4..12 is -4.186158 to -4.186159, the port's -4.186156 (inside kind B)."
+    },
+    {
+     "case": "G_CM.EL/vcov",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-fits-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-fits-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    }
+   ],
+   "glmm_fresh": [
+    {
+     "case": "G_UM.RS/fit",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    }
+   ]
+  }
+ },
+ "print_rma_glmm": {
+  "cases": {
+   "glmm_methods_fresh": [
+    {
+     "case": "G_UM.FS/coef",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/deviance",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/fitstats",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/fitted",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json"
+     ],
+     "note": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/predict-lvl90",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json"
+     ],
+     "note": "6 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/residuals",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json"
+     ],
+     "note": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.FS/vcov",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_UM.RS/print",
+     "rule": "R3",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/R3-UMRS-wld.txt"
+     ],
+     "note": "One printed line differs: 'Wld(df = 12) = 161.1955' against R's '161.1954'. The numbers behind it match: QE.Wld is 161.19548629 in the port and 161.19544141 in R (relative gap 2.8e-7, inside the record's 1e-6), and the value sits at the rounding boundary x.xxxx5. R's own other settings print 161.1953 and 161.1893, so R's last digit is not stable either."
+    },
+    {
+     "case": "G_UM.RS/print-showfit",
+     "rule": "R3",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/R3-UMRS-wld.txt"
+     ],
+     "note": "One printed line differs: 'Wld(df = 12) = 161.1955' against R's '161.1954'. The numbers behind it match: QE.Wld is 161.19548629 in the port and 161.19544141 in R (relative gap 2.8e-7, inside the record's 1e-6), and the value sits at the rounding boundary x.xxxx5. R's own other settings print 161.1953 and 161.1893, so R's last digit is not stable either."
+    },
+    {
+     "case": "G_UM.RS/summary",
+     "rule": "R3",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/R3-UMRS-wld.txt"
+     ],
+     "note": "One printed line differs: 'Wld(df = 12) = 161.1955' against R's '161.1954'. The numbers behind it match: QE.Wld is 161.19548629 in the port and 161.19544141 in R (relative gap 2.8e-7, inside the record's 1e-6), and the value sits at the rounding boundary x.xxxx5. R's own other settings print 161.1953 and 161.1893, so R's last digit is not stable either."
+    },
+    {
+     "case": "G_CM.EL/predict",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json"
+     ],
+     "note": "8 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    },
+    {
+     "case": "G_CM.EL/print",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel2/log-cmel-wld.txt",
+      "records/evidence-14dec/jl-glmm-14dec/cmel2/cmel-wld.R",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/cmel-elements.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/port-elements-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/analyse-cmel-elements.py"
+     ],
+     "note": "The Wald statistic line (163.0895 against R's 268.4537) is an artefact of R's default numDeriv Hessian (r = 16): the same R call with r = 4, 6, 8, 10, 12 gives 163.09, 163.10, 163.27, 164.65, 184.03, and the exact information (Fisher's noncentral hypergeometric law, summed exactly) gives 163.08944; the port gives 163.08948. The z-value line (-4.1862 against -4.1863) is r = 16 noise as well: R's own value with r = 4..12 is -4.186158 to -4.186159, the port's -4.186156 (inside kind B)."
+    },
+    {
+     "case": "G_CM.EL/summary",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel2/log-cmel-wld.txt",
+      "records/evidence-14dec/jl-glmm-14dec/cmel2/cmel-wld.R",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/cmel-elements.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/port-elements-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/cmel3/analyse-cmel-elements.py"
+     ],
+     "note": "The Wald statistic line (163.0895 against R's 268.4537) is an artefact of R's default numDeriv Hessian (r = 16): the same R call with r = 4, 6, 8, 10, 12 gives 163.09, 163.10, 163.27, 164.65, 184.03, and the exact information (Fisher's noncentral hypergeometric law, summed exactly) gives 163.08944; the port gives 163.08948. The z-value line (-4.1862 against -4.1863) is r = 16 noise as well: R's own value with r = 4..12 is -4.186158 to -4.186159, the port's -4.186156 (inside kind B)."
+    },
+    {
+     "case": "G_CM.EL/vcov",
+     "rule": "R4",
+     "evidence": [
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+      "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json"
+     ],
+     "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch."
+    }
+   ]
+  }
+ },
+ "SummaryRma": {
+  "cases": {
+   "print_fresh": [
+    {
+     "case": "V_kon/print-ranef",
+     "rule": "R3",
+     "evidence": [
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/evidence-print_ranef.tsv",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/token-check.json",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/jit-kon.json",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/jit-kon.R",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/port-kon.json",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/port-kon.jl"
+     ],
+     "note": "Printed ranef() of rma.mv (random = ~ 1 | district/school, konstantopoulos2011). Two table cells differ in the last printed digit (line 11: 0.274760309 against R 0.274760308; line 31: 0.143874276 against R 0.143874277); every other printed line is equal (the trailing empty line is ignored by the harness). Under the agreed jitter (relative 1e-12, seeds 1..20, seed 0 reproduces the oracle text) R's own printed text changes in 8 of 20 seeds for line 11 and 13 of 20 seeds for line 31, and in both cases R's movement is at least the printed gap (2 of 2 numbers)."
+    },
+    {
+     "case": "V_kon_mods/print-ranef",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/evidence-print_ranef.tsv",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/token-check.json",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/jit-kon.json",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/jit-kon.R",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/port-kon.json",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/port-kon.jl"
+     ],
+     "note": "Printed ranef() of rma.mv with moderators (konstantopoulos2011). 202 printed numbers on 70 lines differ from R: 66 by 1 printed unit, 43 by 2 to 9, 48 by 10 to 99, 44 by 100 to 999 and 1 by 4082 (line 32: R -6.587841e-06 against the port's -6.583759e-06), so this is not a last-digit flip (R3). The numeric ranef of the same object is within rtol 1e-6 (largest 9.9e-7). Under the agreed jitter (relative 1e-12, seeds 1..20, seed 0 reproduces the oracle text) R's own printed text changes on every one of these lines in 20 of 20 seeds, and for each of the 202 numbers R's largest movement is at least 2.0 times the printed gap (R1)."
+    }
+   ]
+  }
+ },
+ "SummaryRmaX": {
+  "cases": {
+   "print_fresh": [
+    {
+     "case": "V_kon/print-ranef",
+     "rule": "R3",
+     "evidence": [
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/evidence-print_ranef.tsv",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/token-check.json",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/jit-kon.json",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/jit-kon.R",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/port-kon.json",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/port-kon.jl"
+     ],
+     "note": "Printed ranef() of rma.mv (random = ~ 1 | district/school, konstantopoulos2011). Two table cells differ in the last printed digit (line 11: 0.274760309 against R 0.274760308; line 31: 0.143874276 against R 0.143874277); every other printed line is equal (the trailing empty line is ignored by the harness). Under the agreed jitter (relative 1e-12, seeds 1..20, seed 0 reproduces the oracle text) R's own printed text changes in 8 of 20 seeds for line 11 and 13 of 20 seeds for line 31, and in both cases R's movement is at least the printed gap (2 of 2 numbers)."
+    },
+    {
+     "case": "V_kon_mods/print-ranef",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/evidence-print_ranef.tsv",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/token-check.json",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/jit-kon.json",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/jit-kon.R",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/port-kon.json",
+      "records/evidence-14dec/jl-rmauni-14dec/print-ranef/port-kon.jl"
+     ],
+     "note": "Printed ranef() of rma.mv with moderators (konstantopoulos2011). 202 printed numbers on 70 lines differ from R: 66 by 1 printed unit, 43 by 2 to 9, 48 by 10 to 99, 44 by 100 to 999 and 1 by 4082 (line 32: R -6.587841e-06 against the port's -6.583759e-06), so this is not a last-digit flip (R3). The numeric ranef of the same object is within rtol 1e-6 (largest 9.9e-7). Under the agreed jitter (relative 1e-12, seeds 1..20, seed 0 reproduces the oracle text) R's own printed text changes on every one of these lines in 20 of 20 seeds, and for each of the 202 numbers R's largest movement is at least 2.0 times the printed gap (R1)."
+    }
+   ]
+  }
+ },
+ "update": {
+  "cases": {
+   "update_allclasses_fresh": [
+    {
+     "case": "update/MH_bcgna-measure_RR",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/MH_bcgna-correct_FALSE",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/MH_bcgna-formula_ignored",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/MH_bcgna-level90",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/MH_bcgna-subset_num",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/PE_bcgna-level90",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/PE_bcgna-formula_ignored",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/PE_bcgna-to_all",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/PE_bcgna-subset_num",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/G_bcg_UMFS-formula_ablat",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "R stops with 'formula expected' from inside stats::update.formula, because an rma.glmm fit without moderators has formula(x) NULL (live R, section R2-c). The port also stops, with \"'old' must be a formula\"; only the message text differs."
+    }
+   ]
+  }
+ },
+ "update_rma": {
+  "cases": {
+   "update_allclasses_fresh": [
+    {
+     "case": "update/MH_bcgna-measure_RR",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/MH_bcgna-correct_FALSE",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/MH_bcgna-formula_ignored",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/MH_bcgna-level90",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/MH_bcgna-subset_num",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/PE_bcgna-level90",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/PE_bcgna-formula_ignored",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/PE_bcgna-to_all",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/PE_bcgna-subset_num",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+    },
+    {
+     "case": "update/G_bcg_UMFS-formula_ablat",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "R stops with 'formula expected' from inside stats::update.formula, because an rma.glmm fit without moderators has formula(x) NULL (live R, section R2-c). The port also stops, with \"'old' must be a formula\"; only the message text differs."
+    }
+   ]
+  }
+ },
+ "emmprep": {
+  "cases": {
+   "emmprep_fresh": [
+    {
+     "case": "emmprep/u_pas/args",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "For measure PAS R's emmprep() prints 'Transformation: asin.sqrt' but calls update(out, make.tran('asin.sqrt', 1)) with an unnamed argument, which update.emmGrid ignores, so misc$tran stays NULL and summary(type = 'response') equals the link scale (live R, section R2-d). The port reproduces R's results and keeps the transformation name on the grid; the stored name is the only difference. Owner decision of 13 Dec: R faults are not copied."
+    }
+   ]
+  }
+ },
+ "emmprep_args": {
+  "cases": {
+   "emmprep_args_fresh": [
+    {
+     "case": "emmprep_args/u_pas",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.R",
+      "records/evidence-14dec/jl-emm-frames-14dec/evidence/r2-live-r.log"
+     ],
+     "note": "For measure PAS R's emmprep() prints 'Transformation: asin.sqrt' but calls update(out, make.tran('asin.sqrt', 1)) with an unnamed argument, which update.emmGrid ignores, so misc$tran stays NULL and summary(type = 'response') equals the link scale (live R, section R2-d). The port reproduces R's results and keeps the transformation name on the grid; the stored name is the only difference. Owner decision of 13 Dec: R faults are not copied."
+    }
+   ]
+  }
+ },
+ "as_data_frame_list_confint": {
+  "cases": {
+   "as_data_frame_list_confint_coercion_fresh": [
+    {
+     "case": "adf/CI_Mv",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-list-coercions-13dec/evidence-list-coercions.tsv"
+     ],
+     "note": "R's variance-component estimate sits at its lower bound (sigma^2.1 = 1.06e-10 in R, bound 0) and moves 4.3 times the port-R gap (3.5e-8) under the agreed jitter, R finite in 20 of 20 seeds. Uses the boundary reading of R1; the 13 Dec lane's own protocol would not call a parameter at a bound noise."
+    },
+    {
+     "case": "adf/CI_Sbeta",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-list-coercions-13dec/evidence-list-coercions.tsv"
+     ],
+     "note": "R's upper bound of delta.2 is NA at seed 0 (the oracle) and NA in 5 of 20 jittered seeds; where finite it runs from 3.71378 to 3.7755, and the port gives 3.718245 (inside). R turns NA under the agreed jitter."
+    }
+   ]
+  }
+ },
+ "anova": {
+  "cases": {
+   "anova_fresh": [
+    {
+     "case": "anova/LS_bcg_m2-btt",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/evidence-pc-ls-mv.tsv"
+     ],
+     "note": "Every failing element (2 of them, gaps 2.58e-07 to 1.14e-06) was re-measured in R under the agreed jitter (relative 1e-12 times U(-1,1) on every non-integer input, seeds 1 to 20; seed 0 reproduces the oracle). R's own movement is at least the gap for every element (smallest movement-to-gap ratio 2.16; the best element moves by at least the gap in 1 of 20 seeds). "
+    }
+   ]
+  }
+ },
+ "predict": {
+  "cases": {
+   "predict_fresh": [
+    {
+     "case": "predict/MV_kon_nest_m1",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/evidence-pc-ls-mv.tsv"
+     ],
+     "note": "Every failing element (15 of them, gaps 1.61e-08 to 2.08e-08) was re-measured in R under the agreed jitter (relative 1e-12 times U(-1,1) on every non-integer input, seeds 1 to 20; seed 0 reproduces the oracle). R's own movement is at least the gap for every element (smallest movement-to-gap ratio 9.38; the best element moves by at least the gap in 17 of 20 seeds). The failing elements are the lower limits of rows 5 to 8 and 42 to 52; they move by about 10 times the gap."
+    }
+   ],
+   "methods_predict_fresh": [
+    {
+     "case": "V_kon_mods/predict",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/jit-se/evidence-konmods.tsv"
+     ],
+     "note": "Same rma.mv fit and the same predict() leaves as predict/MV_kon_nest_m1 (the port and R values agree to 16 digits with that case). The runner of this record lists the first six differences (ci.lb[5] to [8], [42], [43]); the same fit fails ci.lb[5] to [8] and [42] to [52] in the other comparison. R was re-measured for this case under the agreed jitter (seeds 1 to 20; seed 0 reproduces the oracle): for each of the 15 elements R moves by at least the gap (gaps 1.6e-8 and 2.1e-8, largest movement 1.3e-7 and 1.6e-7; 14 of 20 seeds move by at least the gap)."
+    }
+   ]
+  }
+ },
+ "vcov": {
+  "cases": {
+   "vcov_fresh": [
+    {
+     "case": "vcov/LS_bcg",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/evidence-pc-ls-mv.tsv"
+     ],
+     "note": "Every failing element (4 of them, gaps 3.46e-07 to 0.000583) was re-measured in R under the agreed jitter (relative 1e-12 times U(-1,1) on every non-integer input, seeds 1 to 20; seed 0 reproduces the oracle). R's own movement is at least the gap for every element (smallest movement-to-gap ratio 3.75; the best element moves by at least the gap in 10 of 20 seeds). "
+    },
+    {
+     "case": "vcov/LS_bcg_knha",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/evidence-pc-ls-mv.tsv"
+     ],
+     "note": "Every failing element (4 of them, gaps 3.46e-07 to 0.000583) was re-measured in R under the agreed jitter (relative 1e-12 times U(-1,1) on every non-integer input, seeds 1 to 20; seed 0 reproduces the oracle). R's own movement is at least the gap for every element (smallest movement-to-gap ratio 3.75; the best element moves by at least the gap in 10 of 20 seeds). "
+    },
+    {
+     "case": "vcov/LS_bcg_s",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/evidence-pc-ls-mv.tsv"
+     ],
+     "note": "Every failing element (4 of them, gaps 6.09e-06 to 0.00659) was re-measured in R under the agreed jitter (relative 1e-12 times U(-1,1) on every non-integer input, seeds 1 to 20; seed 0 reproduces the oracle). R's own movement is at least the gap for every element (smallest movement-to-gap ratio 1.38; the best element moves by at least the gap in 7 of 20 seeds). "
+    },
+    {
+     "case": "vcov/LS_na",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/evidence-pc-ls-mv.tsv"
+     ],
+     "note": "Every failing element (4 of them, gaps 1.26e-07 to 0.000208) was re-measured in R under the agreed jitter (relative 1e-12 times U(-1,1) on every non-integer input, seeds 1 to 20; seed 0 reproduces the oracle). R's own movement is at least the gap for every element (smallest movement-to-gap ratio 1.31; the best element moves by at least the gap in 3 of 20 seeds). "
+    },
+    {
+     "case": "vcov/LS_ties",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/evidence-pc-ls-mv.tsv"
+     ],
+     "note": "Every failing element (4 of them, gaps 2.88e+08 to 3.55e+08) was re-measured in R under the agreed jitter (relative 1e-12 times U(-1,1) on every non-integer input, seeds 1 to 20; seed 0 reproduces the oracle). R's own movement is at least the gap for every element (smallest movement-to-gap ratio 7.63; the best element moves by at least the gap in 16 of 20 seeds). "
+    }
+   ]
+  }
+ },
+ "se": {
+  "cases": {
+   "se_fresh": [
+    {
+     "case": "se/Sls",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/jit-se/jit-se.json",
+      "records/evidence-14dec/jl-misc-14dec/jit-se/make-jit-se.R"
+     ],
+     "note": "Only the scale-coefficient (alpha) standard errors of the location-scale fit (scale ~ alloc) differ: three elements, gaps 8.5e-5, 3.1e-4 and 8.5e-5. Re-measured in R under the agreed jitter (seeds 1 to 20; seed 0 reproduces the oracle): the largest movements are 1.7e-4, 6.3e-4 and 1.7e-4, each above its gap."
+    },
+    {
+     "case": "se/Sls-alpha",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/jit-se/jit-se.json",
+      "records/evidence-14dec/jl-misc-14dec/jit-se/make-jit-se.R"
+     ],
+     "note": "Only the scale-coefficient (alpha) standard errors of the location-scale fit (scale ~ alloc) differ: three elements, gaps 8.5e-5, 3.1e-4 and 8.5e-5. Re-measured in R under the agreed jitter (seeds 1 to 20; seed 0 reproduces the oracle): the largest movements are 1.7e-4, 6.3e-4 and 1.7e-4, each above its gap."
+    },
+    {
+     "case": "se/Sls-delta",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/jit-se/jit-se.json",
+      "records/evidence-14dec/jl-misc-14dec/jit-se/make-jit-se.R"
+     ],
+     "note": "Only the scale-coefficient (alpha) standard errors of the location-scale fit (scale ~ alloc) differ: three elements, gaps 8.5e-5, 3.1e-4 and 8.5e-5. Re-measured in R under the agreed jitter (seeds 1 to 20; seed 0 reproduces the oracle): the largest movements are 1.7e-4, 6.3e-4 and 1.7e-4, each above its gap."
+    }
+   ]
+  }
+ },
+ "se_rma": {
+  "cases": {
+   "se_rma_fresh": [
+    {
+     "case": "se.rma/Sls",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/jit-se/jit-se.json",
+      "records/evidence-14dec/jl-misc-14dec/jit-se/make-jit-se.R"
+     ],
+     "note": "Only the scale-coefficient (alpha) standard errors of the location-scale fit (scale ~ alloc) differ: three elements, gaps 8.5e-5, 3.1e-4 and 8.5e-5. Re-measured in R under the agreed jitter (seeds 1 to 20; seed 0 reproduces the oracle): the largest movements are 1.7e-4, 6.3e-4 and 1.7e-4, each above its gap."
+    },
+    {
+     "case": "se.rma/Sls-alpha",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/jit-se/jit-se.json",
+      "records/evidence-14dec/jl-misc-14dec/jit-se/make-jit-se.R"
+     ],
+     "note": "Only the scale-coefficient (alpha) standard errors of the location-scale fit (scale ~ alloc) differ: three elements, gaps 8.5e-5, 3.1e-4 and 8.5e-5. Re-measured in R under the agreed jitter (seeds 1 to 20; seed 0 reproduces the oracle): the largest movements are 1.7e-4, 6.3e-4 and 1.7e-4, each above its gap."
+    },
+    {
+     "case": "se.rma/Sls-delta",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/jit-se/jit-se.json",
+      "records/evidence-14dec/jl-misc-14dec/jit-se/make-jit-se.R"
+     ],
+     "note": "Only the scale-coefficient (alpha) standard errors of the location-scale fit (scale ~ alloc) differ: three elements, gaps 8.5e-5, 3.1e-4 and 8.5e-5. Re-measured in R under the agreed jitter (seeds 1 to 20; seed 0 reproduces the oracle): the largest movements are 1.7e-4, 6.3e-4 and 1.7e-4, each above its gap."
+    }
+   ],
+   "se_rma_lastnames_fresh": [
+    {
+     "case": "se_rma/LS_1",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/jit-se/jit-se.json",
+      "records/evidence-14dec/jl-misc-14dec/jit-se/make-jit-se.R"
+     ],
+     "note": "Both failing elements are standard errors of the scale coefficients of the location-scale fit (mods ~ ablat, scale ~ ablat): gaps 8.5e-5 and 2.2e-6. Re-measured in R under the agreed jitter (seeds 1 to 20; seed 0 reproduces the oracle): the largest movements are 3.2e-4 and 8.2e-6, each above its gap."
+    },
+    {
+     "case": "se_rma/LS_1-type-alpha",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/jit-se/jit-se.json",
+      "records/evidence-14dec/jl-misc-14dec/jit-se/make-jit-se.R"
+     ],
+     "note": "Both failing elements are standard errors of the scale coefficients of the location-scale fit (mods ~ ablat, scale ~ ablat): gaps 8.5e-5 and 2.2e-6. Re-measured in R under the agreed jitter (seeds 1 to 20; seed 0 reproduces the oracle): the largest movements are 3.2e-4 and 8.2e-6, each above its gap."
+    }
+   ]
+  }
+ },
+ "DeltaMethod": {
+  "cases": {
+   "DeltaMethod_fresh": [
+    {
+     "case": "DeltaMethod/vec-zerovar-second",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/jit-se/jit-dm.json",
+      "records/evidence-14dec/jl-misc-14dec/jit-se/make-jit-dm.R"
+     ],
+     "note": "R's z for a zero variance (deltamethod of x = (0.42, -0.17) with variance diag(0.031, 0)) is the rounding residue of a finite-difference computation; the true standard error is 0. R's value is -2.5958e11 (seed 0, reproduces the oracle), the port's is -3.5389e11, gap 9.43e10. Under the agreed jitter (seeds 1 to 20) R's z moves by up to 1.54e12 and by at least the gap in 13 of 20 seeds."
+    },
+    {
+     "case": "DeltaMethod/vec-zerovar-ident",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-misc-14dec/jit-se/jit-dm.json",
+      "records/evidence-14dec/jl-misc-14dec/jit-se/make-jit-dm.R"
+     ],
+     "note": "R's z for a zero variance (deltamethod of x = (0.42, -0.17) with variance diag(0.031, 0)) is the rounding residue of a finite-difference computation; the true standard error is 0. R's value is -2.5958e11 (seed 0, reproduces the oracle), the port's is -3.5389e11, gap 9.43e10. Under the agreed jitter (seeds 1 to 20) R's z moves by up to 1.54e12 and by at least the gap in 13 of 20 seeds. Only the second row (the zero variance) differs; the first row matches."
+    }
+   ]
+  }
+ },
+ "rstandard": {
+  "cases": {
+   "infl_rstandard_fresh": [
+    {
+     "case": "influence-rstandard-u_bcg_reml-207",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence/r2-nafail.R",
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence/r2-nafail.out"
+     ],
+     "note": "Under options(na.action = \"na.fail\") R stops with \"object 'out' not found\" from its own code even though the data have no missing value (no branch of the method assigns `out`; live R 4.6.0 / metafor 5.3-4 reproduction in the evidence file). Julia returns the result that R returns under na.omit."
+    }
+   ],
+   "rstandard_fresh": [
+    {
+     "case": "rstandard/V_fix",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence-infl-cases.tsv",
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence-infl-elements.tsv"
+     ],
+     "note": "The one failing element (obs$z[26], gap 1.75e-11, ill-conditioned fit with fixed variance components, uncentred year) is reached by R's own movement under the agreed jitter: R moves 2.56e-11 = 1.46 times the gap (seeds 1..20; seed 0 reproduces the stored R value to 4.7e-15 relative)."
+    }
+   ]
+  }
+ },
+ "rstudent": {
+  "cases": {
+   "infl_rstudent_fresh": [
+    {
+     "case": "influence-rstudent-u_bcgna-192",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence/r2-nafail.R",
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence/r2-nafail.out"
+     ],
+     "note": "Under options(na.action = \"na.fail\") on data with missing values R stops with \"object 'out' not found\" from its own code (no branch of the method assigns `out`; live R 4.6.0 / metafor 5.3-4 reproduction in the evidence file, which also prints the lines of the R method that assign `out`). Julia stops with R's own intended message 'Missing values in results.'. The same call under the default na.omit returns a result in R."
+    },
+    {
+     "case": "influence-rstudent-u_bcg_reml-208",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence/r2-nafail.R",
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence/r2-nafail.out"
+     ],
+     "note": "Under options(na.action = \"na.fail\") R stops with \"object 'out' not found\" from its own code even though the data have no missing value (no branch of the method assigns `out`; live R 4.6.0 / metafor 5.3-4 reproduction in the evidence file). Julia returns the result that R returns under na.omit."
+    }
+   ],
+   "rstudent_fresh": [
+    {
+     "case": "rstudent/V_fix",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence-infl-cases.tsv",
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence-infl-elements.tsv"
+     ],
+     "note": "The one failing element (obs$z[7], gap 2.98e-12, ill-conditioned fit with fixed variance components, uncentred year) is reached by R's own movement under the agreed jitter: R moves 9.9e-12 = 3.32 times the gap (seeds 1..20; seed 0 reproduces the stored R value to 4.7e-15 relative)."
+    }
+   ]
+  }
+ },
+ "plot_rma": {
+  "cases": {
+   "plot_rma_data_fresh": [
+    {
+     "case": "plot_rma/mods2",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-infl-plots-14dec/noiseR/pd/noise-pd-mods2-evidence.tsv",
+      "records/evidence-14dec/jl-infl-plots-14dec/noiseR/pd/noise-pd-mods2-elements.tsv.gz",
+      "jl-plotdata-13dec/noise/runs (R runs seeds 0..20, 13 Dec 2026)"
+     ],
+     "note": "All 115,226 failing elements (polygon, points, plot limits of the four panels; ill-conditioned fit with uncentred year, gaps 3.3e-11 to 2.7e-10) are reached by R's own movement under the agreed jitter: the weakest element has R moving 1.676 times the gap (seeds 1..20; seed 0 reproduces the oracle)."
+    },
+    {
+     "case": "plot_rma/na-mods",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence/r2-plotrma-namods.R",
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence/r2-plotrma-namods.out"
+     ],
+     "note": "R stops with \"need finite 'xlim' values\" in plot.rma.uni when the model has moderators and rows with missing values: the method fits under na.pass, so fitted() holds NA and range() of it is NA..NA. The same model on the complete rows only plots in R. Live R 4.6.0 / metafor 5.3-4 reproduction with the call stack. Julia draws the plot of the fitted rows."
+    }
+   ]
+  }
+ },
+ "plot_infl": {
+  "cases": {
+   "plot_infl_data_fresh": [
+    {
+     "case": "plot_infl/mods2-dfbs-which",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-infl-plots-14dec/noiseR/pd/noise-pd-plot_infl-evidence.tsv",
+      "records/evidence-14dec/jl-infl-plots-14dec/noiseR/pd/noise-pd-plot_infl-elements.tsv.gz"
+     ],
+     "note": "All 24 failing elements (the dfbetas panels of a DL fit with uncentred year, gaps 4.3e-12 to 1.6e-10) are reached by R's own movement under the agreed jitter on every non-integer input: weakest 1.638 times the gap (seeds 1..20; seed 0 reproduces the oracle)."
+    }
+   ]
+  }
+ },
+ "dfbetas": {
+  "cases": {
+   "infl_dfbetas_fresh": [
+    {
+     "case": "influence-dfbetas-u_bcgna-194",
+     "rule": "R2",
+     "evidence": [
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence/r2-nafail.R",
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence/r2-nafail.out"
+     ],
+     "note": "Under options(na.action = \"na.fail\") on data with missing values R stops with \"object 'out' not found\" from its own code (no branch of the method assigns `out`; live R 4.6.0 / metafor 5.3-4 reproduction in the evidence file, which also prints the lines of the R method that assign `out`). Julia stops with R's own intended message 'Missing values in results.'. The same call under the default na.omit returns a result in R."
+    },
+    {
+     "case": "influence-dfbetas-mv_fix-333",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence-infl-cases.tsv",
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence-infl-elements.tsv"
+     ],
+     "note": "All 4 failing elements (ill-conditioned fit with fixed variance components, gaps 3.6e-11 to 4.2e-11) are reached by R's own movement under the agreed jitter: weakest 1.62 times the gap (seeds 1..20; seed 0 reproduces the oracle)."
+    }
+   ],
+   "dfbetas_fresh": [
+    {
+     "case": "dfbetas/V_fix",
+     "rule": "R1",
+     "evidence": [
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence-infl-cases.tsv",
+      "records/evidence-14dec/jl-infl-plots-14dec/evidence-infl-elements.tsv"
+     ],
+     "note": "All 14 failing elements (ill-conditioned fit with fixed variance components, gaps 5.2e-12 to 4.6e-11) are reached by R's own movement under the agreed jitter: weakest 1.48 times the gap (seeds 1..20; seed 0 reproduces the oracle)."
+    }
+   ]
+  }
+ },
+ "list_datasets": {
+  "cases": {
+   "list_datasets_fresh": [
+    {
+     "case": "list_datasets/all-names",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/list_datasets-rights.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): R lists 114 datasets of metadat and the port 110. The 4 missing ones (dat.crede2010, dat.hannum2020, dat.landenberger2005, dat.lopez2019) are not bundled for rights reasons; every name in the port list is in R's list."
+    },
+    {
+     "case": "list_datasets/count",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/list_datasets-rights.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): R lists 114 datasets of metadat and the port 110. The 4 missing ones (dat.crede2010, dat.hannum2020, dat.landenberger2005, dat.lopez2019) are not bundled for rights reasons; every name in the port list is in R's list."
+    }
+   ]
+  }
+ },
+ "reporter": {
+  "cases": {
+   "reporter_fresh": [
+    {
+     "case": "reporter/re/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/fe/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/ee/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/dl/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/ml/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/knha/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/rr/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/zcor/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/smd/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/plo/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/plo/results",
+     "rule": "R2",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-plo-results-oddss.tsv"
+     ],
+     "note": "R's own source (reporter.rma.uni) appends an s to the label 'log odds' for measure PLO, so R prints 'log oddss'; the port prints 'log odds'. With that one word changed in R's text the fragment equals the port's, line by line (0 of 24 lines differ)."
+    },
+    {
+     "case": "reporter/l90/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/slab/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/long/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/utf/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/na/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/tie/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/k3/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/k2fe/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/dig2/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/dig6/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/foot/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/pdf/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/word/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/noforest/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/nofunnel/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/forestargs/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/fname/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
+    },
+    {
+     "case": "reporter/noname/software",
+     "rule": "R5",
+     "evidence": [
+      "records/deliberate-difference-14dec/reporter-software-sentence.tsv"
+     ],
+     "note": "Deliberate, documented difference (owner decision 6, 14 December 2026): the sentence on the software names Julia and the Julia port where R names R and the metafor package (the comparison plan fixed these cases as expected failures)."
     }
    ]
   }

@@ -1,0 +1,7 @@
+item	value
+case	reporter/plo/results (fragment results, 24 lines after trimming)
+R text	'The observed log oddss ranged from ...' (R's own reporter.rma.uni appends s to the label 'log odds' for measure PLO)
+port text	'The observed log odds ranged from ...'
+check	R fragment with 'log oddss' replaced by 'log odds' equals the port fragment line by line after trailing blanks and surrounding empty lines are removed: 0 differing lines of 24
+other occurrence	the label 'log odds' in the next sentence is equal on both sides
+source run	lane jl-w2-text-formula-utils rerun on commit c37b705 (docs-wire-jl-14dec/reporter/results-jl-w2-text-formula-utils-r2.json, port_value of the case)

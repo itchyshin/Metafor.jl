@@ -8,7 +8,7 @@ with its counts, and the audit list: every record whose counts do not add up, th
 token. Exit 1 if any record on the audit list reads Measured (it must not), or if a name's label is stronger than a record that covers it,
 unless that record is wired for that name: the noise cases (fourth argument, noise_wire.json) and the cases set aside under the owner's
 four rules of 12 Dec 2026 (fifth argument, setaside_wire.json), taken together as distinct case ids, list exactly its unmatched cases,
-every set-aside entry is complete (case, rule R1..R4, evidence, note), and the generator's own list of set-aside cases for that record
+every set-aside entry is complete (case, rule R1..R5, evidence, note), and the generator's own list of set-aside cases for that record
 ("setaside_wired" in labels-summary.json) is the same as the file's. Every exemption is listed with each case and its rule.
 Nothing here decides a label: all figures are read from the generator's own output.
 """
@@ -20,7 +20,7 @@ RANK = {"norc": -1, "none": 0, "loose": 1, "scope": 2, "trtest": 3, "unrec": 4, 
 TITLE = {"measured": "Measured", "recorded": "Matches R, tolerance not recorded", "gaps": "Partly matches R",
          "unrec": "Recorded comparison, counts not reconciled", "trtest": "Translation test against R",
          "scope": "Group result only; this function itself not verified", "loose": "Group member, not itemised", "none": "Not verified", "norc": "No R counterpart"}
-RULE_WORDS = {"R1": "R unstable", "R2": "R fault, not copied", "R3": "printed digit flip", "R4": "glmm optimiser end point"}   # the owner's set-aside rules (gen.jl SETASIDE_RULES)
+RULE_WORDS = {"R1": "R unstable", "R2": "R fault, not copied", "R3": "printed digit flip", "R4": "glmm optimiser end point", "R5": "deliberate difference"}   # the owner's set-aside rules (gen.jl SETASIDE_RULES)
 
 
 def main():

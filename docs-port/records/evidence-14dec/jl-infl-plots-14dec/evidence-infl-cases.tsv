@@ -1,0 +1,18 @@
+name	record	case id	failing elements	elements FOUND	gap min	gap max	weakest move/gap	case verdict
+cooks_distance	cooks_distance_fresh	cooks_distance/V_fix	7	7	1.95e-12	1.47e-10	1.07	FOUND
+cooks_distance	infl_cooks_distance_fresh	influence-cooks.distance-mv_fix-330	2	1	3.03e-12	4.06e-12	0.593	NOT FOUND
+cooks_distance	infl_cooks_distance_fresh	influence-cooks.distance-mv_fix-331	1	1	2.78e-12	2.78e-12	1.46	FOUND
+cooks_distance	infl_cooks_distance_fresh	influence-cooks.distance-mv_fix-344	3	3	1.64e-12	3.34e-12	1.01	FOUND
+cooks_distance	infl_cooks_distance_fresh	influence-cooks.distance-u_bcg_mod2-058	1	1	3.06e-11	3.06e-11	2.71	FOUND
+cooks_distance	j25_robust_mv_cooks	F1/robust-B/cooks.distance	14	12	1.1e-08	1.47e-07	0.934	NOT FOUND
+dfbetas	dfbetas_fresh	dfbetas/V_fix	14	14	5.22e-12	4.59e-11	1.48	FOUND
+dfbetas	dfbetas_fresh	dfbetas/V_kon_m	10	8	2.2e-08	7.12e-07	0.71	NOT FOUND
+dfbetas	infl_dfbetas_fresh	influence-dfbetas-mv_fix-332	48	44	1.09e-11	4.12e-11	0.789	NOT FOUND
+dfbetas	infl_dfbetas_fresh	influence-dfbetas-mv_fix-333	4	4	3.58e-11	4.16e-11	1.62	FOUND
+hatvalues	infl_hatvalues_fresh	influence-hatvalues-u_bcg_mod2-052	1	1	1.14e-12	1.14e-12	2.78	FOUND
+influence	infl_influence_fresh	influence-influence-u_bcg_mod2-060	3	3	3.06e-11	1.4e-10	2.17	FOUND
+influence	infl_influence_fresh	influence-influence-u_bcg_mod2-132	2	2	4.6e-11	1.4e-10	2.17	FOUND
+qqnorm	qqnorm_fresh	qqnorm.k3.mods	2	2	0.869	0.869	1	FOUND
+qqnorm	qqnorm_fresh	qqnorm.ties	2	1	0.625	0.625	1	NOT FOUND
+rstandard	rstandard_fresh	rstandard/V_fix	1	1	1.75e-11	1.75e-11	1.46	FOUND
+rstudent	rstudent_fresh	rstudent/V_fix	1	1	2.98e-12	2.98e-12	3.32	FOUND

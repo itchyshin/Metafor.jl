@@ -1870,8 +1870,9 @@ const SETASIDE_RULES = Dict(   # rule => (plain words, shown in the label and th
     "R1" => ("R unstable", "R's own result turns NA, jumps to another optimum, or moves by at least the gap between Julia and R when every non-integer input of the R call is changed by a random relative 1e-12 (seeds 1 to 20; seed 0 reproduces the stored R result), including at a parameter boundary. The evidence file gives R's value for each seed."),
     "R2" => ("R fault, not copied", "R itself stops with an error or misbehaves on this case, and Julia keeps the working behaviour instead of copying the fault. The evidence file gives R's output and why it is a fault of R."),
     "R3" => ("printed digit flip", "printed text that differs from R only by flips in the last printed digit, where every number behind the flipped text matches R within the record's tolerance or is shown to be R noise. The evidence file gives R's text and Julia's text side by side, and the numbers behind them."),
-    "R4" => ("glmm optimiser end point", "an rma.glmm case where Julia's fit lies inside the spread of R's own lme4 end points across R's own optimiser settings (at least the default, bobyqa with a tight rhoend, Nelder_Mead with a tight tolerance, and nloptwrap), and that spread is larger than the gap between Julia and R. The evidence file gives R's value under each setting, Julia's value and the gap."))
-const SETASIDE_ORDER = ["R1", "R2", "R3", "R4"]
+    "R4" => ("glmm optimiser end point", "an rma.glmm case where Julia's fit lies inside the spread of R's own lme4 end points across R's own optimiser settings (at least the default, bobyqa with a tight rhoend, Nelder_Mead with a tight tolerance, and nloptwrap), and that spread is larger than the gap between Julia and R. The evidence file gives R's value under each setting, Julia's value and the gap."),
+    "R5" => ("deliberate difference", "the port differs from R on purpose and the difference is documented: a closed list of named cases only (Julia does not bundle four datasets that R lists, for source rights; the port names Julia and the Julia port in the text of the reporter where R names R and metafor). The evidence file shows both outputs and the reason."))
+const SETASIDE_ORDER = ["R1", "R2", "R3", "R4", "R5"]
 const SETASIDE_WIRE_APPLIED = Dict{String,Vector{Tuple{String,Dict{String,Any}}}}()   # name => (record id, entry) for every set-aside case of its wired records
 const SETASIDE_WARNED = Set{String}()
 setaside_files(x) = (e = get(x, "evidence", nothing); String[string(f) for f in (e isa AbstractVector ? e : e === nothing ? [] : [e]) if !isempty(strip(string(f)))])
@@ -1889,7 +1890,7 @@ function setaside_entries(name::AbstractString, rid::AbstractString)
             push!(out, Dict{String,Any}(x))
         else
             key = "$name|$rid|$x"
-            key in SETASIDE_WARNED || (push!(SETASIDE_WARNED, key); warn!("setaside_wire.json: an entry for '$name', record '$rid', has no case, evidence or note, or a rule outside R1..R4, and does not count: $x"))
+            key in SETASIDE_WARNED || (push!(SETASIDE_WARNED, key); warn!("setaside_wire.json: an entry for '$name', record '$rid', has no case, evidence or note, or a rule outside R1..R5, and does not count: $x"))
         end
     end
     out

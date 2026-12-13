@@ -1,0 +1,35 @@
+fit: k = 11  k.f = 13  not.na = 11  NA rows removed from the fit: 3 7 
+(a) plot(fit) -> need finite 'xlim' values 
+(b) call stack at the error:
+   tryCatch(withCallingHandlers({     plot(fit)     "RETURNED" }, error = function(e) calls <<- vapply(sys.calls(
+   tryCatchList(expr, classes, parentenv, handlers)
+   tryCatchOne(expr, names, parentenv, handlers[[1L]])
+   doTryCatch(return(expr), name, parentenv, handler)
+   withCallingHandlers({     plot(fit)     "RETURNED" }, error = function(e) calls <<- vapply(sys.calls(), functi
+   plot(fit)
+   plot.rma.uni(fit)
+   plot(NA, NA, xlim = range(pred), ylim = c(min(z, -2, na.rm = TRUE),      max(z, 2, na.rm = TRUE)), bty = "l", 
+   plot.default(NA, NA, xlim = range(pred), ylim = c(min(z, -2,      na.rm = TRUE), max(z, 2, na.rm = TRUE)), bty
+   localWindow(xlim, ylim, log, asp, ...)
+   plot.window(...)
+   .handleSimpleError(function (e)  calls <<- vapply(sys.calls(), function(z) substr(paste(deparse(z),      colla
+   h(simpleError(msg, call))
+(c) lines of plot.rma.uni that build xlim / pred:
+   6: na.act <- getOption("na.action")
+   7: on.exit(options(na.action = na.act), add = TRUE)
+   9: "na.pass")))
+   10: stop(mstyle$stop("Unknown 'na.action' specified under options()."))
+   32: options(na.action = "na.pass")
+   34: options(na.action = na.act)
+   41: if (na.act == "na.exclude" || na.act == "na.pass")
+   44: plot(NA, NA, xlim = c(1, k), ylim = c(min(z, -2,
+   64: options(na.action = "na.pass")
+   66: pred <- fitted(x)
+   67: options(na.action = na.act)
+   68: plot(NA, NA, xlim = range(pred), ylim = c(min(z, -2,
+   81: options(na.action = "na.pass")
+   83: options(na.action = na.act)
+   90: if (na.act == "na.exclude" || na.act == "na.pass")
+   93: plot(NA, NA, xlim = c(1, k), ylim = c(min(z, -2,
+   fitted(fit), under options(na.action = na.pass), which plot.rma.uni sets at line 64 before line 66: length 13 , 1 NA; range() of it -> NA .. NA 
+(d) same model on the 11 complete rows only: plot(fit2) -> RETURNED 
