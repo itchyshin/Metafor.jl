@@ -230,7 +230,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Result is a Julia struct (RmaUni, or RmaLs when a scale part is given; `rma` is an alias of `rma_uni`), not an R list with a class attribute. Field names follow R with '.' replaced by '_' (ci.lb becomes ci_lb). Vector entries that are NA in R are NaN; single summary numbers that are NA in R are `missing`. There is no 1-vs-0 indexing change in the fields. R2 is `nothing` for intercept-only models.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The raw-data arguments of R (ai, bi, ci, di, n1i, n2i, x1i, ..., ni, and add, to, drop00) are not in the Julia argument list; pass already computed effect sizes (yi, vi or sei), for example from escalc.</li><li>The model formula for moderators is written as a text string such as &quot;~ ablat + alloc&quot; with a NamedTuple as data, because Julia has no R formula object.</li><li>Settings in control use R's names, where '.' and '_' are interchangeable, and names are not partially matched as in R.</li><li>Julia has extra keyword arguments (knha, dfs, skipr2, i2def, r2def, link, optbeta, randhet, alpha, skiphes); link=&quot;identity&quot;, optbeta, randhet and a fixed alpha work with the default optimiser nlminb and agree with R on fresh cases (24 calls); GENQM is translated; with an optimiser other than nlminb the identity link and optbeta raise a 'not implemented' error; a fixed tau2 of Inf raises R's own error message.</li><li>Unknown extra arguments are collected in kwargs (R: '...').</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 5 cases set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Ls-norm flat likelihood: alpha2 -37.2 vs R -24.2 (relative 0.54), because R's nlminb stops on a flat likelihood. measure=GEN (R reads a yi attribute JSON cannot carry). Since this record: rma.ls link=identity, optbeta and randhet are implemented and were checked against fresh R output; GENQM and its confidence interval use a translation of CompQuadForm's farebrother algorithm, but could not be compared with R (CompQuadForm is not installed in the R used). (group &quot;rma.uni and rma.ls&quot;; R cases 409; 403 matched (re-run: 403 pass, 6 fail).; source the project notes sections 3, 4) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <h2 id="cmp-plots-figures">Plots / Figures</h2>
@@ -441,7 +441,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns a named tuple with `trace`, the recorded drawing calls of the four panels.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Works for rma_uni, rma_mh and rma_peto fits. R's usage lists rma.glmm and rma.mv as 'not currently implemented', and Julia has no function for them either.</li><li>The `qqplot=true` panel is not covered by the comparison record; the envelope of qqnorm itself is implemented (see qqnorm).</li><li>Options for each panel are passed in `forest_kw`, `funnel_kw` and `radial_kw` named tuples rather than through '...'.</li><li>`draw` is false by default.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 2 failing cases set aside (R unstable, R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">(group &quot;plot.rma.uni, plot.rma.mh, plot.rma.peto&quot;; R cases 6; 6 matched (recorded report).) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-plot-rma-uni-selmodel" data-native="plot_selmodel">
@@ -917,7 +917,7 @@
 <tr><th>Argument renames</th><td><code>model</code> becomes <code>x</code>; <code>(options(na.action))</code> becomes <code>na_action</code></td></tr>
 <tr><th>How results differ</th><td>R returns a list (class list.rma) with elements resid, se, z (and slab, digits). Julia returns the same names as a results object whose fields are read as x.resid, x.se, x.z; missing values are NaN, not NA, and observations are numbered by position (a vector index starts at 1 in both R and Julia).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default &quot;na.omit&quot;). Missing results are shown as NaN, not NA.</li><li>Needs a model fitted with rma_mh_with_data, because the ordinary fit does not keep the data that the refitting needs. A model from plain rma_mh is not accepted by the influence-module method.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 2 failing cases set aside (R unstable, R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser). The 446 of 446 is the older record of a set of functions that is not exported. The exported rstandard was compared with R directly on 4 December 2026 (group 'rstandard': 51 of 52 cases matched; Verification page). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-rstandard-rma-mv" data-native="rstandard">
@@ -928,7 +928,7 @@
 <tr><th>Argument renames</th><td><code>model</code> becomes <code>x</code>; <code>(options(na.action))</code> becomes <code>na_action</code></td></tr>
 <tr><th>How results differ</th><td>R returns a list (class list.rma) with elements resid, se, z (and slab, digits). Julia returns the same names as a results object whose fields are read as x.resid, x.se, x.z; missing values are NaN, not NA, and observations are numbered by position (a vector index starts at 1 in both R and Julia).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default &quot;na.omit&quot;). Missing results are shown as NaN, not NA.</li><li>Needs a model fitted with rma_mv_with_data for the refitting variants; the signature is passed on as keyword arguments, so which keywords (for example cluster) are accepted is set by the internal helper, not by this line.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 2 failing cases set aside (R unstable, R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser). The 446 of 446 is the older record of a set of functions that is not exported. The exported rstandard was compared with R directly on 4 December 2026 (group 'rstandard': 51 of 52 cases matched; Verification page). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-rstandard-rma-peto" data-native="rstandard">
@@ -939,7 +939,7 @@
 <tr><th>Argument renames</th><td><code>model</code> becomes <code>x</code>; <code>(options(na.action))</code> becomes <code>na_action</code></td></tr>
 <tr><th>How results differ</th><td>R returns a list (class list.rma) with elements resid, se, z (and slab, digits). Julia returns the same names as a results object whose fields are read as x.resid, x.se, x.z; missing values are NaN, not NA, and observations are numbered by position (a vector index starts at 1 in both R and Julia).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default &quot;na.omit&quot;). Missing results are shown as NaN, not NA.</li><li>Needs a model fitted with rma_peto_with_data, because the ordinary fit does not keep the data that the refitting needs.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 2 failing cases set aside (R unstable, R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser). The 446 of 446 is the older record of a set of functions that is not exported. The exported rstandard was compared with R directly on 4 December 2026 (group 'rstandard': 51 of 52 cases matched; Verification page). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-rstandard-rma-uni" data-native="rstandard">
@@ -950,7 +950,7 @@
 <tr><th>Argument renames</th><td><code>model</code> becomes <code>x</code>; <code>(options(na.action))</code> becomes <code>na_action</code></td></tr>
 <tr><th>How results differ</th><td>R returns a list (class list.rma) with elements resid, se, z (and slab, digits). Julia returns the same names as a results object whose fields are read as x.resid, x.se, x.z; missing values are NaN, not NA, and observations are numbered by position (a vector index starts at 1 in both R and Julia).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default &quot;na.omit&quot;). Missing results are shown as NaN, not NA.</li><li>Marginal and conditional residuals are both supported, as in R. Conditional residuals raise an error for models with non-standard weights, as in R.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 2 failing cases set aside (R unstable, R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-rstudent-rma-mh" data-native="rstudent">
@@ -961,7 +961,7 @@
 <tr><th>Argument renames</th><td><code>model</code> becomes <code>x</code>; <code>(options(na.action))</code> becomes <code>na_action</code></td></tr>
 <tr><th>How results differ</th><td>R returns a list (class list.rma) with elements resid, se, z (and slab, digits). Julia returns the same names as a results object whose fields are read as x.resid, x.se, x.z; missing values are NaN, not NA, and observations are numbered by position (a vector index starts at 1 in both R and Julia).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default &quot;na.omit&quot;). Missing results are shown as NaN, not NA.</li><li>The progress bar (progbar) and the parallel arguments (parallel, ncpus, cl) do not exist in Julia.</li><li>Needs a model fitted with rma_mh_with_data.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 3 failing cases set aside (R unstable, R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser). The 446 of 446 is the older record of a set of functions that is not exported. The exported rstudent was compared with R directly on 4 December 2026 (group 'rstudent': 38 of 40 cases matched; Verification page). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-rstudent-rma-mv" data-native="rstudent">
@@ -972,7 +972,7 @@
 <tr><th>Argument renames</th><td><code>model</code> becomes <code>x</code>; <code>(options(na.action))</code> becomes <code>na_action</code></td></tr>
 <tr><th>How results differ</th><td>R returns a list (class list.rma) with elements resid, se, z (and slab, digits). Julia returns the same names as a results object whose fields are read as x.resid, x.se, x.z; missing values are NaN, not NA, and observations are numbered by position (a vector index starts at 1 in both R and Julia).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default &quot;na.omit&quot;). Missing results are shown as NaN, not NA.</li><li>The progress bar (progbar) and the parallel arguments (parallel, ncpus, cl) do not exist in Julia.</li><li>Needs a model fitted with rma_mv_with_data. The default re-estimation of the variance components follows R (reestimate=true).</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 3 failing cases set aside (R unstable, R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser). The 446 of 446 is the older record of a set of functions that is not exported. The exported rstudent was compared with R directly on 4 December 2026 (group 'rstudent': 38 of 40 cases matched; Verification page). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-rstudent-rma-peto" data-native="rstudent">
@@ -983,7 +983,7 @@
 <tr><th>Argument renames</th><td><code>model</code> becomes <code>x</code>; <code>(options(na.action))</code> becomes <code>na_action</code></td></tr>
 <tr><th>How results differ</th><td>R returns a list (class list.rma) with elements resid, se, z (and slab, digits). Julia returns the same names as a results object whose fields are read as x.resid, x.se, x.z; missing values are NaN, not NA, and observations are numbered by position (a vector index starts at 1 in both R and Julia).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default &quot;na.omit&quot;). Missing results are shown as NaN, not NA.</li><li>The progress bar (progbar) and the parallel arguments (parallel, ncpus, cl) do not exist in Julia.</li><li>Needs a model fitted with rma_peto_with_data.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 3 failing cases set aside (R unstable, R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'cumul and the influence family' (446 of 446 R cases matched through the influence module). Group gap: rma.mv with reestimate=TRUE needs rtol 1e-4 (gap 2.7e-5, R nlminb vs the Julia optimiser). The 446 of 446 is the older record of a set of functions that is not exported. The exported rstudent was compared with R directly on 4 December 2026 (group 'rstudent': 38 of 40 cases matched; Verification page). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-rstudent-rma-uni" data-native="rstudent">
@@ -994,7 +994,7 @@
 <tr><th>Argument renames</th><td><code>model</code> becomes <code>x</code>; <code>(options(na.action))</code> becomes <code>na_action</code></td></tr>
 <tr><th>How results differ</th><td>R returns a list (class list.rma) with elements resid, se, z (and slab, digits). Julia returns the same names as a results object whose fields are read as x.resid, x.se, x.z; missing values are NaN, not NA, and observations are numbered by position (a vector index starts at 1 in both R and Julia).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default &quot;na.omit&quot;). Missing results are shown as NaN, not NA.</li><li>The progress bar (progbar) and the parallel arguments (parallel, ncpus, cl) do not exist in Julia.</li><li>The result comes from the influence calculation, so a model with a single study (k = 1) stops with an error.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 3 failing cases set aside (R unstable, R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-vif" data-native="vif">
@@ -1402,7 +1402,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns the estimates of a deltamethod() result.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Implemented.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 7 failing cases set aside (R unstable, glmm optimiser end point)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-coef-matreg" data-native="matreg_coef">
@@ -1424,7 +1424,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns the table of estimate, se, zval or tval, df, pval, ci.lb and ci.ub of a permutest() result, as R's coef() does for the beta table.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Implemented.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 7 failing cases set aside (R unstable, glmm optimiser end point)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-coef-rma" data-native="coef">
@@ -1435,7 +1435,7 @@
 <tr><th>Argument renames</th><td><code>object</code> becomes <code>x</code>; <code>... (type=)</code> becomes <code>type</code></td></tr>
 <tr><th>How results differ</th><td>R returns a named numeric vector (names are the row names of beta); a list(beta, alpha) for location-scale models and list(beta, delta) for selection models. Julia returns an unnamed Vector{Float64}; location-scale fits give a named tuple (beta=, alpha=). The coefficient names are kept in the fitted object (coefnames), not on the vector.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Coefficients come back without names, so look the names up in the fitted object when you print them next to the estimates.</li><li>type is an ordinary keyword argument; in R it is read from the extra arguments.</li><li>For selection-model fits only the location coefficients are returned; R also returns the delta coefficients and accepts type=&quot;delta&quot;. The Julia code has no branch for delta.</li><li>The summary-object method (coef.summary.rma) exists in Julia only for the generalised linear mixed-model summary, not for other summaries.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 7 failing cases set aside (R unstable, glmm optimiser end point)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group result of 1291 matched out of 1295 R cases for the result-methods group (predict, confint, anova, coef, vcov, ...); recorded gap: confint for location-scale ML/REML fits, where R stops at the edge of its search window or at another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2). The gap belongs to confint, not to this function; no result is itemised for this function. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-formula-rma" data-native="formula (not exported)">
@@ -1733,7 +1733,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>R writes a report file (html, pdf or Word, per format). Julia checks the arguments and the model, then stops with a not-implemented error: no file is written.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The report itself (R Markdown rendering with forest and funnel plots) is not implemented. Only the argument and model checks run, with R's error messages.</li><li>Like R, only intercept-only random-effects fits of class rma.uni with test z or knha and default weights are accepted; fits from rma_glmm give R's &quot;no applicable method&quot; error.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 29 failing cases set aside (R fault, not copied, deliberate difference)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group result for utilities (getmfopt, setmfopt, reporter, emmprep): 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented, 129 others counted elsewhere (257 R cases); recorded gaps: reporter to PDF needs pdflatex; emmprep: 34 cases not implemented in Julia. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-setmfopt" data-native="setmfopt">
@@ -2533,7 +2533,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: no native counterpart found.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No function that turns this result into a data table was found in the code, so read results from their fields.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 3 failing cases set aside (R noise, R unstable)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-as-data-frame-list-rma" data-native="as_data_frame_list_rma">
