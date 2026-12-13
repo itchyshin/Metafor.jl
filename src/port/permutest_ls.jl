@@ -27,7 +27,7 @@ _qm(v) = ismissing(v) ? NaN : float(v)
 function _refit(x, yi, X, Z, intercept; btt=nothing, att=nothing, skiphes=false)
     kw = Dict{Symbol,Any}(:weights => x.weights, :intercept => intercept, :scale => Z, :link => x.link,
                           :method => x.method, :weighted => x.weighted, :test => x.test, :level => x.level,
-                          :control => x.control, :skiphes => skiphes)
+                          :control => Metafor._fullcontrol(x), :skiphes => skiphes)
     X === nothing || (kw[:mods] = X)
     btt === nothing || (kw[:btt] = btt)
     att === nothing || (kw[:att] = att)

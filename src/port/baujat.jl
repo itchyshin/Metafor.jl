@@ -109,10 +109,10 @@ function baujat(x::Union{RmaUni,RmaMh,RmaPeto}; xlim=nothing, ylim=nothing, xlab
         box!(r)
     end
     if isuni
-        ids_all, slab_all = x.ids, x.slab
+        ids_all, slab_all = x.ids, _slabs(x)
     else        # R: x$ids and x$slab (all k.f studies, whatever their yi/vi), or the `slab` argument
         ids_all = collect(Int, x.ids)
-        slab_all = slab === nothing ? string.(x.slab) : string.(slab)
+        slab_all = slab === nothing ? string.(_slabs(x)) : string.(slab)
         length(ids_all) == kf && length(slab_all) == kf ||
             throw(ArgumentError("Length of the 'slab' argument ($(length(slab_all))) does not correspond to the size of the original dataset ($kf)."))
     end

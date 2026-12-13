@@ -301,7 +301,7 @@ function _reporter_rmd(x::RmaUni, objpath::String, format::String, digits, fores
     level = 100 * (1 - x.level)
     crit = -quantile(Normal(), x.level / (2 * x.k))
     infres = influence(x)
-    rstud = Float64.(infres.inf.rstudent); cookd = Float64.(infres.inf.cook_d); islab = string.(infres.inf.slab)
+    rstud = Float64.(infres.inf.rstudent); cookd = Float64.(infres.inf.cook_d); islab = string.(_slabs(infres.inf))
     fpval(p, pd=digits.pval) = "\$p " * (p < 10.0^(-pd) ? "< " * fx(10.0^(-pd), pd) : "= " * fx(p, pd)) * "\$"
     lv = _rep_num(x.level)
 
@@ -379,7 +379,7 @@ function _reporter_rmd(x::RmaUni, objpath::String, format::String, digits, fores
     results *= "\n\n"
     wts = weights(x)
     largeweight = wts ./ 100 .>= 3 / x.k
-    slabs = string.(x.slab)
+    slabs = string.(_slabs(x))
     if any(largeweight)
         nl = sum(largeweight)
         nl == 1 && (results *= "One study ($(slabs[largeweight][1])) had a relatively large weight ")

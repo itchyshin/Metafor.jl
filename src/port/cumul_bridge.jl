@@ -26,7 +26,7 @@ forest_cumul_trace(x::CumulRma; kwargs...) = forest_cumul_trace(_cumul_fields(x)
 function _as_rmalist(x::MatregPredict)
     nt = Pair{Symbol,Any}[:pred => x.pred, :se => x.se, :ci_lb => x.ci_lb, :ci_ub => x.ci_ub]
     x.X === nothing || push!(nt, :X => RArray(Matrix{Float64}(x.X); dimnames=(nothing, x.X_colnames)))
-    push!(nt, :slab => x.slab, :digits => x.digits, :transf => x.transf, :ddf => x.ddf)
+    push!(nt, :slab => _slabs(x), :digits => x.digits, :transf => x.transf, :ddf => x.ddf)
     return RmaList(NamedTuple(nt), "list.rma")
 end
 

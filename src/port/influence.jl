@@ -350,11 +350,11 @@ function _leave1out_u(x; cluster=nothing, digits=nothing, transf=nothing, targs=
                            "H2" => cols["H2"])
     mhp || (out["tau2"] = cols["tau2"])
     if na == "na.omit"
-        out["slab"] = miss ? ["-" * s for s in x.slab[x.not_na]] : ["-" * _str(s) for s in ids]
+        out["slab"] = miss ? ["-" * s for s in Metafor._slabs(x)[x.not_na]] : ["-" * _str(s) for s in ids]
     elseif na != "na.fail"     # na.fail: R sets no slab and does not expand (quirk reproduced)
         if miss
             _expandna!(out, x.not_na, [k for k in keys(out)])
-            out["slab"] = ["-" * s for s in x.slab]
+            out["slab"] = ["-" * s for s in Metafor._slabs(x)]
         else
             out["slab"] = ["-" * _str(s) for s in ids]
         end
@@ -374,7 +374,7 @@ end
 function _mhpeto_refit_from(x::Union{RmaMh,RmaPeto})
     cells(nt) = Dict{String,Vector{Float64}}(String(k) => Float64.(collect(v)) for (k, v) in pairs(nt))
     return MhPetoRefit(x, x isa RmaPeto, x.measure, x.add, x.to, x.drop00, x isa RmaPeto ? false : x.correct, float(x.level), cells(x.outdat_f),
-                cells(x.outdat), x.yi_f, x.vi_f, x.not_na, x.not_na_yivi, x.k, x.k_f, x.k_all, x.slab, x.ids)
+                cells(x.outdat), x.yi_f, x.vi_f, x.not_na, x.not_na_yivi, x.k, x.k_f, x.k_all, Metafor._slabs(x), x.ids)
 end
 
 cumul(x::Union{RmaMh,RmaPeto}; kw...) = cumul(_mhpeto_refit_from(x); kw...)
@@ -428,7 +428,7 @@ function cumul(x::Union{RmaUni,MhPetoRefit}; order=nothing, digits=nothing, tran
     # kept by 'subset' (their positions are x.ids)
     length(x.ids) == length(orvar) || (orvar = orvar[x.ids])
     o = _r_order(orvar; decreasing=decreasing)
-    not_na = x.not_na[o]; slab = x.slab[o]; ids = x.ids[o]; orvar = orvar[o]
+    not_na = x.not_na[o]; slab = Metafor._slabs(x)[o]; ids = x.ids[o]; orvar = orvar[o]
     if mhp
         cells = Dict(k => v[o] for (k, v) in x.outdat_f)
     else
@@ -594,7 +594,7 @@ function _rstandard_uni(x::RmaUni; type="marginal", digits=nothing, na_action="n
     nn = x.not_na
     r = fill(NaN, x.k_f); s = fill(NaN, x.k_f); z = fill(NaN, x.k_f)
     r[nn] = ei; s[nn] = sei; z[nn] = ei ./ sei
-    return _out3(r, s, z, Metafor._rslab(_cumul_slab_null(x), x.slab), nn, na, digits)
+    return _out3(r, s, z, Metafor._rslab(_cumul_slab_null(x), Metafor._slabs(x)), nn, na, digits)
 end
 
 function rstandard(x::MhPetoRefit; digits=nothing, na_action="na.omit")
@@ -602,7 +602,7 @@ function rstandard(x::MhPetoRefit; digits=nothing, na_action="na.omit")
     resid = x.yi_f .- x.fit.beta
     resid = [abs(e) < 100 * EPS ? 0.0 : e for e in resid]
     se = sqrt.(x.vi_f)
-    return _pd(_out3(resid, se, resid ./ se, Metafor._rslab(_cumul_slab_null(x), x.slab), x.not_na_yivi, na, digits))
+    return _pd(_out3(resid, se, resid ./ se, Metafor._rslab(_cumul_slab_null(x), Metafor._slabs(x)), x.not_na_yivi, na, digits))
 end
 
 # ---------------------------------------------------------------- influence (rma.uni)
@@ -691,7 +691,7 @@ function _influence_uni(x::RmaUni; btt=nothing, digits=nothing, measure="all", n
     sel = na == "na.omit" ? nn : trues(kf)
     infd = Dict{String,Any}(nm => inf[nm][sel] for nm in names)
     infd["inf"] = [z === true ? "*" : "" for z in isinfl[sel]]
-    islab = Metafor._rslab(_cumul_slab_null(x), x.slab[sel])
+    islab = Metafor._rslab(_cumul_slab_null(x), Metafor._slabs(x)[sel])
     infd["slab"] = islab; infd["digits"] = _digits(digits)
     dfbs_nm = Metafor._r_df_names(x.coefnames)      # R: the dfbs data frame names go through make.names()
     dfbsd = Dict{String,Any}(n => dfbs_f[sel, j] for (j, n) in enumerate(dfbs_nm))
@@ -743,7 +743,7 @@ function rstudent(x::MhPetoRefit; digits=nothing, na_action="na.omit", progbar=f
     resid = x.yi_f .- delpred
     resid = [abs(e) < 100 * EPS ? 0.0 : e for e in resid]
     se = sqrt.(x.vi_f .+ vdelpred)
-    return _pd(_out3(resid, se, resid ./ se, Metafor._rslab(_cumul_slab_null(x), x.slab), x.not_na_yivi, na, digits))
+    return _pd(_out3(resid, se, resid ./ se, Metafor._rslab(_cumul_slab_null(x), Metafor._slabs(x)), x.not_na_yivi, na, digits))
 end
 
 # ---------------------------------------------------------------- rma.mv
@@ -793,7 +793,7 @@ function _mvfinish(f::RmaMv, ei, sei, miss, clf, ids, X2, kid, na, digits)
     sel = na == "na.omit" ? nn : trues(f.k_f)
     out = Dict{String,Any}("resid" => r[sel], "se" => s[sel], "z" => z[sel])
     miss || (out["cluster"] = _str.(clf[sel]))
-    out["slab"] = Metafor._rslab(_cumul_slab_null(f), f.slab[sel]); out["digits"] = _digits(digits)
+    out["slab"] = Metafor._rslab(_cumul_slab_null(f), Metafor._slabs(f)[sel]); out["digits"] = _digits(digits)
     out = _pd(out, ["resid", "se", "z", "cluster", "slab", "digits"])      # R's element order
     miss && return out
     if na == "na.omit"
@@ -882,7 +882,7 @@ function _mvnamed(f, vals, miss, clf, ids, na)
     nn = f.not_na
     (na == "na.fail" && !all(nn)) && throw(ArgumentError("Missing values in results."))
     if na == "na.omit"
-        miss && return vals, f.slab[nn]
+        miss && return vals, Metafor._slabs(f)[nn]
         o = _r_order(ids)
         return vals[o, :], _str.(ids[o])
     end
@@ -891,7 +891,7 @@ function _mvnamed(f, vals, miss, clf, ids, na)
     for (j, idv) in enumerate(ids)
         full[findfirst(==(idv), idsf), :] = vals[j, :]
     end
-    miss && return full, f.slab
+    miss && return full, Metafor._slabs(f)
     o = _r_order(idsf)
     return full[o, :], _str.(idsf[o])
 end

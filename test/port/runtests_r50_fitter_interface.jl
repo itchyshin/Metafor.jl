@@ -77,7 +77,8 @@ end
     w = O["ls_default"]
     r = quiet(() -> MP.rma(:yi, :vi; mods="~ x", scale="~ x", data=DAT))
     @test near(MP.coef(r).alpha, w["alpha"], 1e-5) && MP.logLik(r) >= w["ll"] - 1e-9
-    @test r.control[:tau2_max] == Inf                    # R: rma.ls uses tau2.max = Inf, not the rma.uni wall
+    @test MP._fullcontrol(r)[:tau2_max] == Inf           # R: rma.ls uses tau2.max = Inf, not the rma.uni wall (internal control; r.control is the user's list, as in R)
+    @test isempty(r.control)                             # R: res$control is the list the user supplied (list() here)
     @test errmsg(() -> MP.rma(:yi, :vi; mods="~ x", scale="~ x", data=DAT, control=(alpha_min=[-5, -0.02],))) == O["err_ls_onebound"]
 end
 

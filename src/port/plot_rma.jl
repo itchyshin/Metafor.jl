@@ -121,8 +121,8 @@ function plot_infl(x; plotinf=true, plotdfbs=false, dfbsnew::Bool=false, logcov:
         plotdfbs = true
     end
     (!plotinf && !plotdfbs) && throw(ErrorException("At least one of the arguments 'plotinf' or 'plotdfbs' must be TRUE."))
-    ids = slab_style == 1 ? float.(x.ids) : slab_style == 2 ? string.(x.inf.slab) :
-          slab_style == 3 ? _plot_abbreviate(string.(x.inf.slab), minlength; strict=strict) : nothing   # R: switch(5, ...) is NULL; axis(labels = NULL)
+    ids = slab_style == 1 ? float.(x.ids) : slab_style == 2 ? string.(_slabs(x.inf)) :
+          slab_style == 3 ? _plot_abbreviate(string.(_slabs(x.inf)), minlength; strict=strict) : nothing   # R: switch(5, ...) is NULL; axis(labels = NULL)
     isinfl = Bool[ismissing(v) ? false : (v isa AbstractFloat && isnan(v)) ? false : Bool(v) for v in x.is_infl]   # R: NA index selects nothing
 
     function panel!(main, zi_all, ylimf, hlines!; logy=false, finite_ylim::Bool=false)
@@ -544,7 +544,7 @@ function cumul_plot_data(x::Union{RmaUni,RmaMh,RmaPeto}; order=nothing, transf=n
     ord = [i for i in ord if keep[i]]
     yi = x.yi_f[ord]; vi = x.vi_f[ord]
     not_na = x.not_na[ord]
-    slab = x.slab[ord]; ids = x.ids[ord]
+    slab = _slabs(x)[ord]; ids = x.ids[ord]
     orv = orvar[ord]
     uorvar = collapse ? unique(orv) : orv
     ko = length(uorvar)

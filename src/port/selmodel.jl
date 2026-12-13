@@ -868,7 +868,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
                 rma_uni(x.yi, x.vi; weights=x.weights,
                         mods=NamedTuple{Tuple(Symbol.(x.coefnames))}(Tuple(collect(c) for c in eachcol(x.X))),
                         intercept=false, method="ML", weighted=x.weighted,
-                        test=x.test, level=x.level, tau2=(x.tau2_fix ? x.tau2 : nothing), control=x.control, skipr2=true)
+                        test=x.test, level=x.level, tau2=(x.tau2_fix ? x.tau2 : nothing), control=_fullcontrol(x), skipr2=true)
             end
         catch
             error("Could not refit input model using method='ML'.")

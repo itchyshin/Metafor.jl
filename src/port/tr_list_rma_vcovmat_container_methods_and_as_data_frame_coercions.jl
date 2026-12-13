@@ -26,7 +26,7 @@ function _as_rmalist(x::PredictRma)
     for k in (:tau2_level, :gamma2_level)         # R: columns of the table, before 'slab'
         haskey(ex, k) && push!(nt, k => ex[k])
     end
-    push!(nt, :slab => x.slab, :digits => get(ex, :digits, nothing), :method => x.method, :transf => x.transf)
+    push!(nt, :slab => _slabs(x), :digits => get(ex, :digits, nothing), :method => x.method, :transf => x.transf)
     for k in (:pred_type, :ddf, :pi_dist, :pi_ddf, :pi_se)
         haskey(ex, k) && push!(nt, k => ex[k])
     end
@@ -88,7 +88,7 @@ function subset_list_rma(x, i=nothing)
         for k in cols
             out[k] = _rows_el(nt[k], idx)
         end
-        out[:slab] = nt.slab[idx]
+        out[:slab] = _slabs(nt)[idx]
     end
     (!isempty(cols) && _nrow_el(out[cols[1]]) == 0) && return nothing
     return RmaList(NamedTuple{Tuple(keys(nt))}(Tuple(out[k] for k in keys(nt))), "list.rma")
@@ -164,7 +164,7 @@ function as_data_frame_list_rma(x)
     if _is_transf(nt) && "se" in names
         j = findfirst(==("se"), names); deleteat!(names, j); deleteat!(cols, j)
     end
-    return RFrame(names, cols, string.(nt.slab))
+    return RFrame(names, cols, string.(_slabs(nt)))
 end
 
 # R: head(x, 0) and x[0] of a list.rma object are NULL, and as.data.frame(NULL) is a data frame without rows and columns
@@ -206,9 +206,9 @@ function as_matrix_list_rma(x)
     if drop && size(m, 1) == 1
         return NamedVec(names, vec(m[1, :]))
     elseif drop && size(m, 2) == 1
-        return NamedVec(string.(nt.slab), m[:, 1])
+        return NamedVec(string.(_slabs(nt)), m[:, 1])
     end
-    return RArray(m; dimnames=(string.(nt.slab), names))
+    return RArray(m; dimnames=(string.(_slabs(nt)), names))
 end
 
 # a column of a list.rma object for as.matrix(): strings (or missing) stay as they are, numbers become Float64; a column
@@ -259,7 +259,7 @@ function vcov_mat(x; type="fixed", na_action="na.omit")
     t in ("obs", "marginal", "fitted", "resid") || return out
     # R: with one study, types other than "resid" give a number of class "vcovmat", without dimensions
     (t != "resid" && size(out) == (1, 1)) && return RArray(Float64[out[1, 1]]; vcovmat=true)
-    slab = string.(x.slab)
+    slab = string.(_slabs(x))
     size(out, 1) == length(slab) || (slab = slab[x.not_na])
     return as_vcovmat(out, slab)
 end

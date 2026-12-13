@@ -308,7 +308,7 @@ function _list_columns(x, d)
             k === :slab && break
             push!(names, k); push!(cols, nt[k])
         end
-        slab = nt.slab; tf = get(nt, :transf, false) === true
+        slab = _slabs(nt); tf = get(nt, :transf, false) === true
         return names, cols, string.(slab), tf, 0
     elseif x isa PredictRma
         ex = get(_PRED_EXTRA, getfield(x, :pred), (;))
@@ -335,7 +335,7 @@ function _list_columns(x, d)
                 push!(names, Symbol(zn[j])); push!(cols, ex.Z[:, j]); nx += 1
             end
         end
-        return names, cols, string.(x.slab), x.transf, nx
+        return names, cols, string.(_slabs(x)), x.transf, nx
     else  # Leave1outRma
         names = Symbol[:estimate, :se, x.test in ("knha", "adhoc", "t") ? :tval : :zval, :pval, :ci_lb, :ci_ub, :Q, :Qp]
         cols = Any[x.estimate, x.se, x.zval, x.pval, x.ci_lb, x.ci_ub, x.Q, x.Qp]
@@ -344,7 +344,7 @@ function _list_columns(x, d)
         end
         push!(names, :I2, :H2); push!(cols, x.I2, x.H2)
         ex = get(_L1O_EXTRA, getfield(x, :estimate), (;))
-        return names, cols, string.(x.slab), get(ex, :transf, false) === true, 0
+        return names, cols, string.(_slabs(x)), get(ex, :transf, false) === true, 0
     end
 end
 

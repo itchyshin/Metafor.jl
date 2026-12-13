@@ -79,7 +79,7 @@ function _one(val, x, pos)
     try
         r = with_logger(NullLogger()) do
             rma_uni(x.yi, x.vi; weights=x.weights, mods=x.X, intercept=false, scale=Matrix{Float64}(x.Z), link=x.link,
-                    method=x.method, weighted=x.weighted, test=x.test, level=x.level, control=x.control, skiphes=true,
+                    method=x.method, weighted=x.weighted, test=x.test, level=x.level, control=Metafor._fullcontrol(x), skiphes=true,
                     alpha=aarg)
         end
         (ll=logLik(r), beta=copy(r.beta), ci_lb=copy(r.ci_lb), ci_ub=copy(r.ci_ub))

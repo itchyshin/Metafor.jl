@@ -357,7 +357,7 @@ function _predict_rma_mv_r(x::RmaMv; newmods=nothing, intercept=nothing, tau2_le
         ci_lb, ci_ub = _sortpairs(ci_lb, ci_ub); pi_lb, pi_ub = _sortpairs(pi_lb, pi_ub)
     end
     fromfit = newmods === nothing && !x.int_only
-    slab = fromfit ? String.(x.slab) : (k_new == 1 ? [""] : string.(1:k_new))
+    slab = fromfit ? String.(_slabs(x)) : (k_new == 1 ? [""] : string.(1:k_new))
     # R: x$slab (whole numbers 1..k when no labels were given: slab.null) or seq_len(k.new); "" is text (read by getproperty(::PredictRma, :slab))
     slab_int = fromfit ? x.slab_null : k_new != 1
     na = _naact(na_action)

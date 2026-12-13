@@ -78,7 +78,7 @@ struct RmaUni <: Rma
     M::Matrix{Float64}
     not_na::Vector{Bool}
     ids::Vector{Int}
-    slab::Vector{String}
+    slab::Union{Vector{String},Vector{Int}}   # R: the integer ids when no slab was given (or an integer slab), else the labels
     measure::String
     method::String
     model::String
@@ -101,8 +101,21 @@ function Base.getproperty(x::RmaUni, s::Symbol)
     s === :k_eff && return getfield(x, :k)
     s === :p_eff && return getfield(x, :p)
     s === :ddf && return getfield(x, :dfs)
+    # R: x$control is the list the user passed (list() when there was none); the full control list the fit used stays in
+    # the field, and `_fullcontrol(x)` reads it
+    s === :control && return getfield(x, :user_control)
     return getfield(x, s)
 end
+# the study labels as text (the port's own use); `x.slab` is R's value
+_slabs(x::RmaUni) = (v = getfield(x, :slab); v isa Vector{String} ? v : String[string(i) for i in v])
+_slabs(x::NamedTuple) = x.slab
+function _slabs(x)
+    v = x.slab
+    return (v isa AbstractVector{<:Integer} && hasproperty(x, :slab_null)) ? String[string(i) for i in v] : v
+end
+# the control list a fit used (user entries over the defaults), for refits
+_fullcontrol(x::RmaUni) = getfield(x, :control)
+_fullcontrol(x) = x.control
 Base.propertynames(x::RmaUni, private::Bool=false) = (fieldnames(RmaUni)..., :k_eff, :p_eff, :ddf)
 
 """
@@ -150,6 +163,7 @@ function Base.getproperty(x::RmaLs, s::Symbol)
     s in fieldnames(RmaLs) ? getfield(x, s) : getproperty(getfield(x, :uni), s)
 end
 Base.propertynames(x::RmaLs, private::Bool=false) = (fieldnames(RmaLs)..., propertynames(getfield(x, :uni), private)...)
+_fullcontrol(x::RmaLs) = _fullcontrol(getfield(x, :uni))
 
 function Base.show(io::IO, x::RmaUni)
     print(io, "RmaUni(method=", x.method, ", k=", x.k, ", p=", x.p, ", tau2=", x.tau2 isa Number ? round(x.tau2; digits=4) : "vector",
@@ -1254,7 +1268,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
         any(ismissing, slab) && throw(ArgumentError("NAs in study labels."))
         length(slab) == k_all || throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not correspond to the size of the dataset ($k_all)."))
     end
-    slabv = slab === nothing ? string.(1:k_all) : string.(slab)
+    slabv = slab === nothing ? collect(1:k_all) : slab isa AbstractVector{<:Integer} ? Int[Int(z) for z in slab] : string.(slab)
 
     # ----- subset
     ids = collect(1:k_all)
@@ -1266,7 +1280,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
         modsM === nothing || (modsM = modsM[ix, :])
         Zm === nothing || (Zm = Zm[ix, :])
     end
-    allunique(slabv) || (slabv = _make_unique(slabv))
+    allunique(slabv) || (slabv = _make_unique(string.(slabv)))   # R: make.unique(as.character(slab))
     k = length(yi)
 
     # ----- NAs

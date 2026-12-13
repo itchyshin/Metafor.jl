@@ -6,14 +6,14 @@
 
 # slab / ids of the studies used by a fit (rma.mh and rma.peto objects do not keep them: `slab` is an argument)
 function _plot_ids_slab(x::RmaUni, slab)
-    slab === nothing && return x.ids[x.not_na], x.slab[x.not_na]
+    slab === nothing && return x.ids[x.not_na], _slabs(x)[x.not_na]
     length(slab) == x.k_all || throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not correspond to the size of the original dataset ($(x.k_all))."))
     s = string.(slab)[x.ids]
     x.ids[x.not_na], s[x.not_na]
 end
 # rma.glmm: R uses x$not.na.yivi
 function _plot_ids_slab(x::RmaGlmm, slab)
-    slab === nothing && return x.ids[x.not_na_yivi], x.slab[x.not_na_yivi]
+    slab === nothing && return x.ids[x.not_na_yivi], _slabs(x)[x.not_na_yivi]
     length(slab) == x.k_all || throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not correspond to the size of the original dataset ($(x.k_all))."))
     s = string.(slab)[x.ids]
     x.ids[x.not_na_yivi], s[x.not_na_yivi]
@@ -21,8 +21,8 @@ end
 function _plot_ids_slab(x::Union{RmaMh,RmaPeto}, slab)
     ids = collect(1:x.k_yi)
     # R: x$ids[x$not.na.yivi], x$slab[x$not.na.yivi] (the study labels the fit was given, or its study numbers)
-    (slab === nothing && length(x.not_na_yivi) == length(x.slab) && count(x.not_na_yivi) == x.k_yi) &&
-        return collect(x.ids[x.not_na_yivi]), string.(x.slab[x.not_na_yivi])
+    (slab === nothing && length(x.not_na_yivi) == length(_slabs(x)) && count(x.not_na_yivi) == x.k_yi) &&
+        return collect(x.ids[x.not_na_yivi]), string.(_slabs(x)[x.not_na_yivi])
     slab === nothing && return ids, string.(ids)
     length(slab) == x.k_yi || throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not match the number of studies ($(x.k_yi))."))
     ids, string.(slab)

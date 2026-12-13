@@ -340,7 +340,7 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
         pred = max.(pred, 0.0); ci_lb = [v < 0 ? 0.0 : v for v in ci_lb]; ci_ub = [v < 0 ? 0.0 : v for v in ci_ub]
     end
     fromfit = pred_mui ? (newmods === nothing && !x.int_only) : (newscale === nothing)
-    slab = fromfit ? x.slab : string.(1:k_new)
+    slab = fromfit ? _slabs(x) : string.(1:k_new)
     # R: x$slab (whole numbers 1..k when no labels were given) or seq_len(k.new); rnames and "" are text
     slab_int = fromfit ? (hasproperty(x, :slab_null) && x.slab_null === true) : true
     (!fromfit && pred_mui && rnames !== nothing) && (slab = rnames; slab_int = false)
@@ -1296,7 +1296,7 @@ function _expand_na(v, x, na_action)
     na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
     out = fill(NaN, x.k_f); out[x.not_na] = v; out
 end
-_slab_out(x, na_action) = _naact(na_action) == :omit ? x.slab[x.not_na] : x.slab
+_slab_out(x, na_action) = _naact(na_action) == :omit ? _slabs(x)[x.not_na] : _slabs(x)
 # a k.f-length vector (already containing NAs) -> according to na.action
 function _select_f(v, x, na_action)
     na = _naact(na_action)
@@ -1419,7 +1419,7 @@ function _rstandard_mhp(x; digits=nothing, na_action="na.omit")
     se = sqrt.(x.vi_f); z = resid ./ se
     na == :fail && any(.!x.not_na_yivi) && throw(ErrorException("Missing values in results."))
     sel(v) = na == :omit ? v[x.not_na_yivi] : v
-    return RmaList((resid=sel(resid), se=sel(se), z=sel(z), slab=_rslab(hasproperty(x, :slab_null) && x.slab_null === true, sel(x.slab)), digits=_digits9(digits, x)), "list.rma")
+    return RmaList((resid=sel(resid), se=sel(se), z=sel(z), slab=_rslab(hasproperty(x, :slab_null) && x.slab_null === true, sel(_slabs(x))), digits=_digits9(digits, x)), "list.rma")
 end
 
 # ---------------------------------------------------------------- coef, vcov, fitted, residuals, nobs, df.residual, fit statistics
@@ -1804,7 +1804,7 @@ function _blup_core(x, level, na_action, ranef_, transf, digits, targs=nothing)
     pi_lb, pi_ub = _sortpairs(pi_lb, pi_ub)
     na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
     sel(v) = na == :omit ? v[x.not_na] : v
-    return RmaList((pred=sel(pred), se=sel(se), pi_lb=sel(pi_lb), pi_ub=sel(pi_ub), slab=_rslab(hasproperty(x, :slab_null) && x.slab_null === true, sel(x.slab)), digits=_digits9(digits, x), transf=tf_on), "list.rma")
+    return RmaList((pred=sel(pred), se=sel(se), pi_lb=sel(pi_lb), pi_ub=sel(pi_ub), slab=_rslab(hasproperty(x, :slab_null) && x.slab_null === true, sel(_slabs(x))), digits=_digits9(digits, x), transf=tf_on), "list.rma")
 end
 
 """
@@ -1886,7 +1886,7 @@ function leave1out(x::Rma; transf=nothing, targs=nothing, digits=nothing, na_act
     ci_lb, ci_ub = _sortpairs(ci_lb, ci_ub)
     ex(v) = na == :omit ? v : (let o = fill(NaN, x.k_f); o[x.not_na] = v; o end)
     na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
-    slab = ["-" * s for s in (na == :omit ? x.slab[x.not_na] : x.slab)]
+    slab = ["-" * s for s in (na == :omit ? _slabs(x)[x.not_na] : _slabs(x))]
     nanv(v) = v
     tau2v = (!ismh && !_isFE(x.method)) ? ex(out[:tau2]) : nothing
     out_ = Leave1outRma(ex(beta), ex(se), ex(out[:zval]), ex(out[:pval]), ex(ci_lb), ex(ci_ub), ex(out[:QE]), ex(out[:QEp]),
@@ -1971,7 +1971,7 @@ function influence(x::Rma; btt=nothing, digits=nothing, na_action="na.omit", mea
     na == :fail && any(.!x.not_na) && throw(ErrorException("Missing values in results."))
     sel(v) = na == :omit ? v[x.not_na] : v
     starv = [is_infl[i] ? "*" : "" for i in 1:x.k_f]
-    slab = sel(x.slab)
+    slab = sel(_slabs(x))
     inf = RmaList((rstudent=sel(infm[:, 1]), dffits=sel(infm[:, 2]), cook_d=sel(infm[:, 3]), cov_r=sel(infm[:, 4]),
                    tau2_del=sel(infm[:, 5]), QE_del=sel(infm[:, 6]), hat=sel(infm[:, 7]), weight=sel(infm[:, 8]),
                    inf=sel(starv), slab=slab, digits=digits), "list.rma")
@@ -2057,7 +2057,7 @@ function rstudent(x::Rma; digits=nothing, na_action="na.omit")
         seresid = sqrt.(x.vi_f .+ vdelpred); stresid = resid ./ seresid
         na == :fail && any(.!x.not_na_yivi) && throw(ErrorException("Missing values in results."))
         sel(v) = na == :omit ? v[x.not_na_yivi] : v
-        return RmaList((resid=sel(resid), se=sel(seresid), z=sel(stresid), slab=_rslab(hasproperty(x, :slab_null) && x.slab_null === true, sel(x.slab)), digits=_digits9(digits, x)), "list.rma")
+        return RmaList((resid=sel(resid), se=sel(seresid), z=sel(stresid), slab=_rslab(hasproperty(x, :slab_null) && x.slab_null === true, sel(_slabs(x))), digits=_digits9(digits, x)), "list.rma")
     end
     return invoke(influence, Tuple{Rma}, x; digits=digits, na_action=na_action, measure="rstudent")
 end

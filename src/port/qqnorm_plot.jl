@@ -42,7 +42,7 @@ function _plot_resid_mhpeto(x::Union{RmaMh,RmaPeto}, type::Symbol, slab)
         res = invoke(rstudent, Tuple{Rma}, x)
         z = collect(Float64, res.z)
         return (resid=collect(Float64, res.resid), se=collect(Float64, res.se), z=z,
-                slab=length(slabv) == length(z) ? slabv : collect(String, res.slab))
+                slab=length(slabv) == length(z) ? slabv : collect(String, _slabs(res)))
     end
     resid = x.yi .- x.beta
     resid = [abs(e) < 100 * eps(Float64) ? 0.0 : e for e in resid]
@@ -133,7 +133,7 @@ function qqnorm(y::RmaUni; type::Union{Symbol,AbstractString}=:rstandard, pch=21
     lty === nothing ? (lty = ["solid", "dotted"]) : (lty isa AbstractVector ? (length(lty) == 1 && (lty = [lty[1], lty[1]])) : (lty = [lty, lty]))
     res = type == :rstandard ? invoke(rstandard, Tuple{Rma}, y) : invoke(rstudent, Tuple{Rma}, y)
     keep = .!isnan.(res.z)
-    zi = res.z[keep]; slabs = res.slab[keep]
+    zi = res.z[keep]; slabs = _slabs(res)[keep]
     draw_env = envelope === true || envelope isa AbstractString
     env = draw_env ? _plot_envelope(y, y.k, level === nothing ? y.level : level, bonferroni, reps, seed, smooth, bass) : nothing
     sav = _plot_qqnorm_body(r, zi, slabs, y.k, pch, col, bg, grid, gridcol, lty, label, offset, pos;
@@ -165,7 +165,7 @@ function qqnorm(y::Union{RmaMh,RmaPeto}; slab=nothing, type::Union{Symbol,Abstra
     grid isa AbstractString && (gridcol = grid; grid = true)
     res = _plot_resid_mhpeto(y, type, slab)
     keep = .!isnan.(res.z)
-    sav = _plot_qqnorm_body(r, res.z[keep], res.slab[keep], y.k, pch, col, bg, grid, gridcol, ["solid", "solid"], label, offset, pos)
+    sav = _plot_qqnorm_body(r, res.z[keep], _slabs(res)[keep], y.k, pch, col, bg, grid, gridcol, ["solid", "solid"], label, offset, pos)
     fig = draw ? render_trace(r.calls; file=file) : nothing
     (x=sav.x, y=sav.y, trace=r.calls, fig=fig)
 end

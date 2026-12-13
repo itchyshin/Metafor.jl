@@ -14,7 +14,7 @@ O = JSON.parsefile(joinpath(@__DIR__, "oracle_j26", "oracle-j26a.json"))
 yi = Float64.(O["yi"]); vi = Float64.(O["vi"]); slab = String.(O["slab"]); ablat = Float64.(O["ablat"])
 yiNA = copy(yi); yiNA[[2, 5]] .= NaN
 fitof(r) = r["fit"]
-chk(r, o) = (@test String.(fitof(r).slab) == String.(o["slab"]); @test fitof(r).slab_null === o["slab_null"];
+chk(r, o) = (@test string.(fitof(r).slab) == string.(o["slab"]); @test fitof(r).slab_null === o["slab_null"];
              @test r["zval"] ≈ o["zval"] rtol = 1e-6 atol = 1e-8; @test r["pval"] ≈ o["pval"] rtol = 1e-6 atol = 1e-8)
 @testset "regtest auxiliary fit slab" begin
     xn = quiet(() -> MP.rma_uni(yi, vi; slab=slab)); x0 = quiet(() -> MP.rma_uni(yi, vi))

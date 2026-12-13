@@ -23,7 +23,7 @@ function _as_rmalist(x::PredictRma)
     haskey(ex, :prob) && push!(nt, :prob => ex.prob)
     haskey(ex, :X) && push!(nt, :X => RArray(Matrix{Float64}(ex.X); dimnames=(nothing, ex.Xnames)))
     haskey(ex, :Z) && push!(nt, :Z => RArray(Matrix{Float64}(ex.Z); dimnames=(nothing, ex.Znames)))
-    push!(nt, :slab => x.slab, :digits => get(ex, :digits, nothing), :method => x.method, :transf => x.transf)
+    push!(nt, :slab => _slabs(x), :digits => get(ex, :digits, nothing), :method => x.method, :transf => x.transf)
     for k in (:pred_type, :ddf, :pi_dist, :pi_ddf, :pi_se)
         haskey(ex, k) && push!(nt, k => ex[k])
     end
@@ -74,7 +74,7 @@ function subset_list_rma(x, i=nothing)
         for k in cols
             out[k] = _rows_el(nt[k], idx)
         end
-        out[:slab] = nt.slab[idx]
+        out[:slab] = _slabs(nt)[idx]
     end
     (!isempty(cols) && _nrow_el(out[cols[1]]) == 0) && return nothing
     return RmaList(NamedTuple{Tuple(keys(nt))}(Tuple(out[k] for k in keys(nt))), "list.rma")
@@ -148,7 +148,7 @@ function as_data_frame_list_rma(x)
     if _is_transf(nt) && "se" in names
         j = findfirst(==("se"), names); deleteat!(names, j); deleteat!(cols, j)
     end
-    return RFrame(names, cols, string.(nt.slab))
+    return RFrame(names, cols, string.(_slabs(nt)))
 end
 
 """
@@ -175,7 +175,7 @@ function as_matrix_list_rma(x)
         keep = findall(!=("se"), names); names = names[keep]; cols = cols[keep]
     end
     m = isempty(cols) ? zeros(0, 0) : reduce(hcat, cols)
-    return RArray(m; dimnames=(string.(nt.slab), names))
+    return RArray(m; dimnames=(string.(_slabs(nt)), names))
 end
 
 # ------------------------------------------------------------------------------------------------------------ vcovmat
@@ -195,7 +195,7 @@ function vcov_mat(x; type="fixed", na_action="na.omit")
     out = vcov(x; type=type, na_action=na_action)
     t = _matcharg(type, ("fixed", "beta", "alpha", "delta", "obs", "marginal", "fitted", "resid"))
     t in ("obs", "marginal", "fitted", "resid") || return out
-    slab = string.(x.slab)
+    slab = string.(_slabs(x))
     size(out, 1) == length(slab) || (slab = slab[x.not_na])
     return as_vcovmat(out, slab)
 end

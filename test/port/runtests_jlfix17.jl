@@ -172,10 +172,10 @@ end
     df = DataFrame(k=[3, 1, 2]); df.yi = d.yi; df.vi = d.vi
     @test rma(:yi, :vi; data=df).slab == ["c", "a", "b"]
     sort!(df, :k)
-    @test rma(:yi, :vi; data=df).slab == ["1", "2", "3"]
-    @test rma(df.yi, df.vi).slab == ["1", "2", "3"]
+    @test rma(:yi, :vi; data=df).slab == [1, 2, 3]
+    @test rma(df.yi, df.vi).slab == [1, 2, 3]
     df2 = DataFrame(k=1:3); df2.yi = df.yi; df2.vi = df.vi   # copying a reordered column does not revive them
-    @test rma(:yi, :vi; data=df2).slab == ["1", "2", "3"]
+    @test rma(:yi, :vi; data=df2).slab == [1, 2, 3]
     d.yi[1] = 5.0                                            # R: d$yi[1] <- 5 keeps the attributes
     @test rma(d.yi, d.vi).slab == ["c", "a", "b"]
 end

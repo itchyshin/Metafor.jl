@@ -82,7 +82,7 @@ function _perm_refit(x::RmaUni, yi, mods, intercept::Bool, btt; level=x.level)
     with_logger(NullLogger()) do
         rma_uni(yi, x.vi; weights=x.weights, mods=mods, intercept=intercept, method=x.method,
                 weighted=x.weighted, test=x.test, level=level, btt=btt,
-                tau2=(x.tau2_fix ? x.tau2 : nothing), control=x.control, skipr2=true)
+                tau2=(x.tau2_fix ? x.tau2 : nothing), control=_fullcontrol(x), skipr2=true)
     end
 end
 

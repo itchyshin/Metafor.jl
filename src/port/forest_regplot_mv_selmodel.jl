@@ -33,7 +33,7 @@ end
 function _plot_fit_view(x::RmaMv; tau2_levels=nothing, slab_null=nothing)
     vif = fill(NaN, x.k_f)
     vif[x.not_na] = x.vi
-    sn = slab_null === nothing ? x.slab == string.(x.ids) : Bool(slab_null)
+    sn = slab_null === nothing ? _slabs(x) == string.(x.ids) : Bool(slab_null)
     _PlotFitView(x, vif, sn, tau2_levels)
 end
 _plot_fit_view(x::RmaUniSelmodel; kw...) = _PlotFitView(x, collect(Float64, x.vi_f), Bool(x.slab_null), nothing)

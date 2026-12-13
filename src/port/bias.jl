@@ -316,7 +316,7 @@ function trimfill(x; side=nothing, estimator="L0", maxiter=100, ilim=nothing, ve
         out["fill"] = vcat(fill(false, x.k_f), fill(true, k0i))
         ids = x.ids
         out["ids"] = vcat(ids, (maximum(ids) + 1):(maximum(ids) + k0i))
-        out["slab"] = vcat(x.slab_null ? ["Study $i" for i in ids] : string.(x.slab), ["Filled $j" for j in 1:k0i])
+        out["slab"] = vcat(x.slab_null ? ["Study $i" for i in ids] : string.(_slabs(x)), ["Filled $j" for j in 1:k0i])
         out["slab.null"] = false          # R: slab.null <- FALSE once the slab labels are built
         ni_f_out = ni_fill
         nnm = x.not_na isa AbstractVector{Bool} ? collect(x.not_na) : [i in x.not_na for i in 1:x.k_f]
@@ -326,7 +326,7 @@ function trimfill(x; side=nothing, estimator="L0", maxiter=100, ilim=nothing, ve
         out["fill"] = fill(false, k)
         out["ids"] = x.ids
         # R: with k0 = 0 the object keeps x$slab as it is (whole numbers 1:k when no labels were given) and x$slab.null
-        out["slab"] = x.slab_null ? collect(x.ids) : string.(x.slab)
+        out["slab"] = x.slab_null ? collect(x.ids) : string.(_slabs(x))
         out["slab.null"] = x.slab_null
         nif0 = fit_ni(x)
         ni_f_out = nif0
@@ -470,7 +470,7 @@ function regtest(x; vi=nothing, sei=nothing, ni=nothing, subset=nothing, data=no
         Xnamed = allunique(xsym) ? NamedTuple{Tuple(xsym)}(Tuple(X[:, j] for j in 1:size(X, 2))) : X
         # R: x$yi keeps its "slab" attribute (so fit$slab are the study labels, slab.null FALSE) unless studies were removed
         # for NAs (then the attribute is lost and the labels are 1..k, slab.null TRUE)
-        fslab = (x isa RmaUni && length(x.slab) == length(x.yi)) ? copy(x.slab) : nothing
+        fslab = (x isa RmaUni && length(_slabs(x)) == length(x.yi)) ? copy(getfield(x, :slab)) : nothing   # R: the slab attribute of x$yi, integer ids included
         fit = _diag_fit(yi, vi_; weights=weights, mods=Xnamed, intercept=false, method=meth, weighted=weighted, test=tst, level=lev,
                       tau2=tau2fix, control=ctl, slab=fslab)
         zval = fit.zval[p + 1]; pval = fit.pval[p + 1]; ddf = fit.dfs

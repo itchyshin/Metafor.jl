@@ -446,7 +446,7 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
             slabv = ["Study " * string(i) for i in x.ids]
             slab_null = true
         else
-            slabv = copy(x.slab)
+            slabv = copy(_slabs(x))
         end
     else
         if length(slab) == 1 && (slab[1] === missing || (slab[1] isa Number && isnan(slab[1])))
@@ -1704,8 +1704,8 @@ function forest_cumul_trace(x; rec=nothing, par_cex::Real=1.0, mfrow=(1, 1), ann
         slabv = ["+ Study " * string(i) for i in x.ids]
         slabv[1] = "Study " * string(x.ids[1])
     else
-        slabv = ["+ " * string(s) for s in x.slab]
-        slabv[1] = string(x.slab[1])
+        slabv = ["+ " * string(s) for s in _slabs(x)]
+        slabv[1] = string(_slabs(x)[1])
     end
     ilabm = nothing
     if ilab !== nothing

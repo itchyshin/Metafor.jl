@@ -231,7 +231,7 @@ function labbe(x::RmaGlmm; xlim=nothing, ylim=nothing, lim=nothing, xlab=nothing
         end
     end
 
-    ids = x.ids[not_na]; slabv = x.slab[not_na]
+    ids = x.ids[not_na]; slabv = _slabs(x)[not_na]
     fig = draw ? render_trace(r.calls; file=file) : nothing
     return (x=xyi, y=yyi, cex=psize, pch=pch, col=col, bg=bg, ids=ids, slab=slabv, trace=r.calls, fig=fig)
 end

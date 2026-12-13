@@ -183,8 +183,8 @@ function labbe(x::Union{RmaUni,RmaMh,RmaPeto}; tables=nothing, xlim=nothing, yli
     has_na = isnan.(xyi) .| isnan.(xvi) .| isnan.(yyi) .| isnan.(yvi)
     not_na = .!has_na
     # R: x$ids[not.na] and x$slab[not.na], with ids and slab over the rows of the fit (a study dropped by drop00 included)
-    ids_all, slab_all = (x isa RmaUni || (slab === nothing && length(x.ids) == length(yi_f) == length(x.slab))) ?
-                        (x.ids, x.slab) : _plot_ids_slab(x, slab)
+    ids_all, slab_all = (x isa RmaUni || (slab === nothing && length(x.ids) == length(yi_f) == length(_slabs(x)))) ?
+                        (x.ids, _slabs(x)) : _plot_ids_slab(x, slab)
     if any(has_na)
         xyi = xyi[not_na]; xvi = xvi[not_na]; yyi = yyi[not_na]; yvi = yvi[not_na]
         pch = pch[not_na]; col = col[not_na]; bg = bg[not_na]

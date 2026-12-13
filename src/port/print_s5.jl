@@ -433,7 +433,7 @@ function Base.show(io::IO, ::MIME"text/plain", x::ListRma; digits=nothing)
         x.transf && (names = [s for s in names if s != :se])
     end
     nr = length(getproperty(nt, names[1]))
-    slab = nt.slab
+    slab = _slabs(nt)
     rn = isempty(slab) ? (nr == 1 ? [""] : string.(1:nr)) : string.(slab)
     cn = String[]; cols = Vector{String}[]
     for s in names

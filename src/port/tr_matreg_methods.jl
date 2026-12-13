@@ -263,7 +263,7 @@ function matreg_print(io::IO, x::MatregPredict; digits=nothing)
         append!(cols, [x.X[:, j] for j in 1:size(x.X, 2)])
         nbefore = 5
     end
-    isempty(x.slab) && throw(ArgumentError("All values are NA."))
+    isempty(_slabs(x)) && throw(ArgumentError("All values are NA."))
     if x.transf
         deleteat!(cn, 2); deleteat!(cols, 2)
     end
@@ -271,7 +271,7 @@ function matreg_print(io::IO, x::MatregPredict; digits=nothing)
     key = Dict("pred" => :est, "se" => :se, "ci.lb" => :ci, "ci.ub" => :ci)
     strs = [j <= nfmt ? _rfmtx.(cols[j], getproperty(d, get(key, cn[j], :est))) : _rformat_num(cols[j]) for j in eachindex(cn)]
     print(io, "\n")
-    _print_matrix(io, x.slab, cn, [String.(s) for s in strs]; gap=1)
+    _print_matrix(io, _slabs(x), cn, [String.(s) for s in strs]; gap=1)
     print(io, "\n")
     nothing
 end
