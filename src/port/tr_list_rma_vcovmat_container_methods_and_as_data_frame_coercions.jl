@@ -568,7 +568,10 @@ tail(x::_ListRmaLike, n::Integer=6) = tail_list_rma(x, n)
 # R: x[i, ] on a list.rma result keeps the rows i of every element before 'slab'
 Base.getindex(x::_ListRmaLike, i, ::Colon) = subset_list_rma(x, i)
 
-Base.show(io::IO, ::MIME"text/plain", x::ListAnovaRma) = print(io, format_list_anova(x))
+# R: print(x, digits = x[[1]]$digits): the port's form is show(IOContext(io, :digits => d), MIME"text/plain"(), x); the digits
+# of the first test, setmfopt() and the IOContext combine as in R's .get.digits() (show_r.jl)
+Base.show(io::IO, ::MIME"text/plain", x::ListAnovaRma) =
+    print(io, format_list_anova(x; digits=_show_digits(io, get(getfield(x.tests[1], :extra), :digits, nothing))))
 
 # ------------------------------------------------------------------------------------------------------------ coef
 
