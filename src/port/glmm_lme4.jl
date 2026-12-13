@@ -14,7 +14,8 @@
 # Bolker. PIRLS, the deviance, the family functions and the surrounding logic follow lme4's src/external.cpp,
 # src/predModule.cpp, src/respModule.cpp, src/glmFamily.cpp, R/modular.R, R/utilities.R, R/deriv.R, R/lmer.R
 # (Copyright (C) Douglas Bates, Martin Maechler, Ben Bolker, Steve Walker; GPL >= 2).
-# Stage 1 of glmer() uses minqa::bobyqa; here a derivative-free search with the same start and bounds finds the
+# Stage 1 of glmer() uses minqa::bobyqa. For UM.FS and UM.RS it is the translation in src/port/bobyqa.jl
+# (`_l4_stage1_bobyqa`, lanes jl-bobyqa-r2-13dec and jl-glmm-14dec); for the other routes a derivative-free search with the same start and bounds finds the
 # same minimum of the same objective (see `_l4_stage1`).
 
 using LinearAlgebra
@@ -409,6 +410,33 @@ function _l4_stage1(m::_L4Model, start::Vector{Float64})
     return x, fx
 end
 
+# Test hook (lane jl-bobyqa-r2-13dec): when set to a vector, `_l4_stage1_bobyqa` pushes [theta..., deviance] of every
+# evaluation into it.
+const _L4_STAGE1_LOG = Ref{Any}(nothing)
+
+# R: optimizeGlmer(devfun, "bobyqa", start = theta0, nAGQ = 0) with glmer()'s stage-1 settings (boundary.tol = 0,
+# calc.derivs = FALSE), i.e. lme4:::optwrap("bobyqa", devfun, start, lower, upper = Inf, adj = FALSE) and so
+# minqa::bobyqa with its defaults (src/port/bobyqa.jl). The evaluation sequence is R's: minqa's checkObj, Powell's
+# CALFUN calls, minqa's final fval, then optwrap's fn(opt$par) (done by the caller). Returns (theta, warnings).
+# If BOBYQB would call Powell's RESCUE (not ported), the stage falls back to `_l4_stage1` and says so in a warning
+# of the port.
+function _l4_stage1_bobyqa(m::_L4Model, start::Vector{Float64})
+    par = copy(start)
+    all(==(0.0), par) && (par .= 0.001)                # optwrap(): if (all(par == 0)) par[] <- 0.001
+    log = _L4_STAGE1_LOG[]
+    f(th) = (v = _l4_dev0(m, th); log === nothing || push!(log, vcat(th, v)); v)
+    r = try
+        _bq_bobyqa(f, par; lower=m.lower, upper=fill(Inf, m.nth))
+    catch e
+        e isa BobyqaRescueNotPorted || rethrow()
+        th, _ = _l4_stage1(m, start)
+        return th, ["stage 1: bobyqa needed subroutine RESCUE, which is not ported; a one-dimensional search was used instead (port)"]
+    end
+    warns = String[]
+    r.ierr != 0 && push!(warns, "convergence code $(r.ierr) from bobyqa: $(r.msg)")   # optwrap()
+    return r.par, warns
+end
+
 # ---------------------------------------------------------------- stage 2: Nelder-Mead (lme4 src/optimizer.cpp)
 
 _l4_close(a, b) = abs(a - b) <= 1e-13 * (abs(a) + abs(b))
@@ -662,7 +690,7 @@ end
 Errors of lme4 (PIRLS failures) are raised as `ErrorException`.
 """
 function _l4_glmer(m::_L4Model; nAGQ::Int=1, start=nothing, calc_derivs::Bool=true, maxfun::Int=10000,
-                   boundary_tol::Float64=1e-5, opt1::String="bobyqa", opt2::String="Nelder_Mead")
+                   boundary_tol::Float64=1e-5, opt1::String="bobyqa", opt2::String="Nelder_Mead", stage1::Symbol=:search)
     warns = String[]
     p = size(m.X, 2)
     _l4_init!(m)
@@ -671,6 +699,9 @@ function _l4_glmer(m::_L4Model; nAGQ::Int=1, start=nothing, calc_derivs::Bool=tr
         xs1 = fill(0.02, m.nth)
         th1, f1, _, c1 = _l4_nelder_mead(th -> _l4_dev0(m, th), th0, m.lower, fill(Inf, m.nth), xs1, xs1 .* 5e-4; maxfun)
         c1 == 4 && push!(warns, "failure to converge in $maxfun evaluations", "convergence code 4 from Nelder_Mead: failure to converge in $maxfun evaluations")
+    elseif stage1 === :bobyqa                          # minqa::bobyqa, as R (used for UM.FS; see _l4_um_fs)
+        th1, w1 = _l4_stage1_bobyqa(m, th0)
+        append!(warns, w1)
     else
         th1, f1 = _l4_stage1(m, th0)
     end
@@ -828,10 +859,11 @@ end
 
 One `glmer()` fit as rma_glmm() requests it (see `_l4_glmer`); `ctrl` is a `_L4Ctrl`.
 """
-function _l4_fit(fam, link, x, n, X, Z, lamfn, theta0, lower, grp, off; nAGQ::Int=1, ctrl::_L4Ctrl=_L4Ctrl(), start=nothing)
+function _l4_fit(fam, link, x, n, X, Z, lamfn, theta0, lower, grp, off; nAGQ::Int=1, ctrl::_L4Ctrl=_L4Ctrl(), start=nothing,
+                 stage1::Symbol=:search)
     m = _L4Model(fam, link, x, n, X, Z, lamfn, theta0, lower, grp, off; tol=ctrl.tol)
     return _l4_glmer(m; nAGQ, start, calc_derivs=ctrl.calc_derivs, maxfun=ctrl.maxfun, boundary_tol=ctrl.boundary_tol,
-                     opt1=ctrl.opt1, opt2=ctrl.opt2)
+                     opt1=ctrl.opt1, opt2=ctrl.opt2, stage1)
 end
 
 # ---------------------------------------------------------------- the glmer() calls of rma.glmm()
@@ -842,21 +874,21 @@ _l4_out(r) = (converged=r.nm_code != 4, warnings=r.warnings)
 function _l4_um_fs(fam, link, Xfit, study_d, Zg, x_flat, n_flat, off_flat, k, p, nagq, ctrl)
     Z = study_d .* repeat(Float64.(Zg), k)
     r = _l4_fit(fam, link, x_flat, n_flat, hcat(Xfit, study_d), Z, _l4_lam_scalar(k), [1.0], [0.0], repeat(1:k; inner=2),
-                off_flat; nAGQ=nagq, ctrl)
+                off_flat; nAGQ=nagq, ctrl, stage1=:bobyqa)
     return (; beta=r.beta[1:p], vb=r.vcov[1:p, 1:p], tau2=r.theta[1]^2, dev_cond=r.dev_cond, ll=-r.fval / 2, _l4_out(r)...)
 end
 
 # UM.RS, fixed effects: glmer(dat.grp ~ 0 + X.fit + const + (1 | study), nAGQ = nAGQ)
 function _l4_um_rs_fe(fam, link, Xfit, const_, study_d, x_flat, n_flat, off_flat, k, p, nagq, ctrl)
     r = _l4_fit(fam, link, x_flat, n_flat, hcat(Xfit, const_), study_d, _l4_lam_scalar(k), [1.0], [0.0],
-                repeat(1:k; inner=2), off_flat; nAGQ=nagq, ctrl)
+                repeat(1:k; inner=2), off_flat; nAGQ=nagq, ctrl, stage1=:bobyqa)
     return (; beta=r.beta[1:p], vb=r.vcov[1:p, 1:p], sigma2=r.theta[1]^2, theta=r.theta[1], ll=-r.fval / 2, _l4_out(r)...)
 end
 
 # UM.RS, saturated model: glmer(dat.grp ~ 0 + X.QE + (1 | study), start = theta of the fixed-effects fit)
 function _l4_um_rs_sat(fam, link, XQEk, study_d, x_flat, n_flat, off_flat, k, p, nagq, theta_fe, ctrl)
     r = _l4_fit(fam, link, x_flat, n_flat, XQEk, study_d, _l4_lam_scalar(k), [1.0], [0.0], repeat(1:k; inner=2), off_flat;
-                nAGQ=nagq, ctrl, start=[theta_fe])
+                nAGQ=nagq, ctrl, start=[theta_fe], stage1=:bobyqa)
     return (; ll=-r.fval / 2, b2=r.beta[(p + 2):end], vb2=r.vcov[(p + 2):end, (p + 2):end], _l4_out(r)...)
 end
 
@@ -869,13 +901,13 @@ function _l4_um_rs_ml(fam, link, Xfit, const_, study_d, Zg, x_flat, n_flat, off_
             Z[2(i - 1) + j, 2i] = Zg[j]
         end
         r = _l4_fit(fam, link, x_flat, n_flat, hcat(Xfit, const_), Z, _l4_lam_us2(k), [1.0, 0.0, 1.0], [0.0, -Inf, 0.0],
-                    repeat(1:k; inner=2), off_flat; nAGQ=1, ctrl)
+                    repeat(1:k; inner=2), off_flat; nAGQ=1, ctrl, stage1=:bobyqa)
         sigma2 = r.theta[1]^2; tau2 = r.theta[2]^2 + r.theta[3]^2
         rho = r.theta[1] * r.theta[2] / sqrt(tau2 * sigma2)
     else
         Z = hcat(study_d, study_d .* repeat(Float64.(Zg), k))
         r = _l4_fit(fam, link, x_flat, n_flat, hcat(Xfit, const_), Z, _l4_lam_diag2(k), [1.0, 1.0], [0.0, 0.0],
-                    repeat(1:k; inner=2), off_flat; nAGQ=1, ctrl)
+                    repeat(1:k; inner=2), off_flat; nAGQ=1, ctrl, stage1=:bobyqa)
         sigma2 = r.theta[1]^2; tau2 = r.theta[2]^2; rho = missing
     end
     return (; beta=r.beta[1:p], vb=r.vcov[1:p, 1:p], tau2, sigma2, rho, ll=-r.fval / 2, _l4_out(r)...)

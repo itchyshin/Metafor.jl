@@ -1094,9 +1094,10 @@ function _glmm_fit_cmel(tab, X, fe, qe, QEconv, ml_res, ml_exact, k, p, method, 
                 optimizer == "optim" ? _glmm_getpm(optCtrl, "maxit", nothing) : nothing
     maxfun_lim = optimizer in ("uobyqa", "newuoa", "bobyqa") ? _glmm_getpm(optCtrl, "maxfun", nothing) : nothing
     conv_err(what, extra) = throw(ErrorException("Cannot fit $what model. Optimizer ($(_glmm_optimizer_label(optimizer))) did not achieve convergence ($extra)."))
+    # R: numDeriv::hessian(.dnchg, x, method.args = hessianCtrl) (numderiv.jl): the whole list is numDeriv's method.args,
+    # names matched exactly (eps, d, zero.tol, r, v; others kept and ignored), r = 16 unless given
     hess(fun, x) = hesspack == "pracma" ? _glmm_pracma_hessian(fun, x; h=Float64(_glmm_getpm(hessianCtrl, "h", eps(Float64)^(1 / 4)))) :
-        _glmm_numderiv_hessian(fun, x; d=Float64(_glmm_getpm(hessianCtrl, "d", 0.1)), eps_=Float64(_glmm_getpm(hessianCtrl, "eps", 1e-4)),
-                             r=Int(_glmm_getpm(hessianCtrl, "r", 16)), v=Float64(_glmm_getpm(hessianCtrl, "v", 2.0)))
+        numderiv_hessian(fun, x; method_args=numderiv_ctrl(hessianCtrl, 16))
     # FE model
     start = fe.coef[1:p]
     local bfe, nllfe, its, evals, ok
@@ -1175,14 +1176,20 @@ function _glmm_fit_cmel(tab, X, fe, qe, QEconv, ml_res, ml_exact, k, p, method, 
     # maximum of the CM.AL likelihood (`ml_exact`), then evaluates the log likelihood and the Hessian with R's tolerance.
     fobj = rpath ? rnll_re : par -> _glmm_nll_re(st, X, par; rel_tol=int_rel, subdivisions=int_sub)
     ftight = par -> _glmm_nll_re(st, X, par; rel_tol=min(int_rel, 1e-9), subdivisions=max(int_sub, 200))
-    local parm, evalsm, okm
+    local parm, parm_h, evalsm, okm
     if rpath
         # R: nlminb(start = c(beta, log(tau2 + 0.01)), .dnchg, random = TRUE, control = optCtrl) from the glmer estimates
         rml = rnlminb(vcat(ml_res.beta, log(ml_res.tau2 + 0.01)), fobj)
         rml.convergence == 0 || conv_err("ML", "convergence = $(rml.convergence)")
-        parm = rml.par; evalsm = 0; okm = true
+        parm = rml.par; parm_h = parm; evalsm = 0; okm = true
     else
-        parm, _, evalsm, okm = _glmm_minimize(ftight, vcat(ml_exact.beta, log(ml_exact.tau2 + 0.01)))
+        # R's end point with R's default density routine (BiasedUrn) is that of nlminb() on R's noisy objective (integrate() tolerance 1.2e-4) from the glmer
+        # estimates. beta, tau2 and the log likelihood are taken from R's own call with `rnll_re` (`parm`). The covariance matrix is not: R's r = 16 numDeriv
+        # Hessian of that noisy objective is rounding noise, and the exact-density Hessian is not positive definite at every noisy end point, so the port keeps
+        # evaluating it at the maximum of its own (tight) objective (`parm_h`, the stand-in minimiser started at the CM.AL estimates, as before).
+        parm_h, _, evalsm, okm = _glmm_minimize(ftight, vcat(ml_exact.beta, log(ml_exact.tau2 + 0.01)))
+        rml = optimizer == "nlminb" ? rnlminb(vcat(ml_res.beta, log(ml_res.tau2 + 0.01)), rnll_re) : nothing
+        parm = (rml !== nothing && rml.convergence == 0) ? rml.par : parm_h
     end
     maxfun_lim !== nothing && evalsm > maxfun_lim && conv_err("ML", "ierr = 1")
     (maxit_lim !== nothing && optimizer == "nlminb" && evalsm / (2 * length(parm) + 1) > maxit_lim) && conv_err("ML", "convergence = 1")
@@ -1195,7 +1202,7 @@ function _glmm_fit_cmel(tab, X, fe, qe, QEconv, ml_res, ml_exact, k, p, method, 
             NlminbDrmnf.nlminb(vcat(ml_res.beta, log(ml_res.tau2 + 0.01)), fobj; control=nctrl, trace_io=devnull)
         end
         res.convergence == 0 || conv_err("ML", "convergence = $(res.convergence)")
-        parm = res.par
+        parm = res.par; parm_h = parm
     elseif !okm
         conv_err("ML", "convergence = 1")
     end
@@ -1208,7 +1215,7 @@ function _glmm_fit_cmel(tab, X, fe, qe, QEconv, ml_res, ml_exact, k, p, method, 
         parm = vcat(bfe, parm[p + 1])
         hML = inv(vb_fe)
     else
-        hML = hess(fobj, parm)
+        hML = hess(fobj, parm_h)
     end
     chml = try cholesky(Symmetric(hML)) catch; nothing end
     vbf = chml === nothing ? _gl_qr_inv(hML, "ML") : inv(chml)
@@ -1253,6 +1260,9 @@ function _glmm_fit_cmel(tab, X, fe, qe, QEconv, ml_res, ml_exact, k, p, method, 
             ci_lb_tau2=ci_lb_tau2, ci_ub_tau2=ci_ub_tau2, se_warn=se_warn, method="ML", QEconv=QEconv_out, ll_ML=ll_ML,
             converged=true)
 end
+
+# marker for test/port/runtests_j30_numderiv.jl: CM.EL passes control$hessianCtrl to numDeriv as method.args
+const _GLMM_HESS_METHOD_ARGS = true
 
 _glmm_optimizer_label(o) = o in ("uobyqa", "newuoa", "bobyqa") ? "minqa::" * o : o == "nloptr" ? "nloptr::nloptr" :
                          o in ("ucminf", "subplex") ? o * "::" * o : o

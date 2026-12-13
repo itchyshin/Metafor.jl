@@ -207,7 +207,8 @@ function print_rma_glmm(io::IO, x::RmaGlmm; digits=nothing, showfit::Bool=false,
 end
 
 print_rma_glmm(io::IO, x; kw...) = throw(ArgumentError("Argument 'x' must be an object of class \"rma.glmm\"."))
-Base.show(io::IO, ::MIME"text/plain", x::RmaGlmm) = print_rma_glmm(io, x)
+# R: print(x, digits = ...) is show() with IOContext(:digits) (as for the other fit classes); without it, digits is missing
+Base.show(io::IO, ::MIME"text/plain", x::RmaGlmm) = print_rma_glmm(io, x; digits=get(io, :digits, nothing))
 
 """
     SummaryGlmm
@@ -227,7 +228,13 @@ function Base.summary(x::RmaGlmm; digits=nothing)
 end
 Base.getproperty(s::SummaryGlmm, n::Symbol) = getproperty(getfield(s, :x), n)
 Base.propertynames(s::SummaryGlmm, private::Bool=false) = propertynames(getfield(s, :x), private)
-Base.show(io::IO, ::MIME"text/plain", s::SummaryGlmm) = print_rma_glmm(io, getfield(s, :x); showfit=true)
+# R: print.summary.rma(x, digits = x$digits): .get.digits(digits, xdigits = x$digits, dmiss = FALSE), so the digits stored
+# by summary() win over a later setmfopt(digits = ), and print(s, digits = ...) (IOContext(:digits)) wins over both
+function Base.show(io::IO, ::MIME"text/plain", s::SummaryGlmm)
+    x = getfield(s, :x)
+    d = _util_getdigits(x.digits, something(get(io, :digits, nothing), x.digits))
+    print_rma_glmm(io, x; showfit=true, digits=d)
+end
 Base.show(io::IO, s::SummaryGlmm) = show(io, getfield(s, :x))
 
 """

@@ -1,0 +1,41 @@
+{
+  "tzero": {
+    "beta": [-0.679943293341811],
+    "se": [0.374505140651484],
+    "zval": [-1.81557799756498],
+    "ci.lb": [-1.41395988104383],
+    "ci.ub": [0.0540732943602036],
+    "vb": [0.140254100374388],
+    "tau2": [0],
+    "sigma2": {},
+    "rho": {},
+    "print": ["", "Random-Effects Model (k = 5; tau^2 estimator: ML)", "Model Type: Unconditional Model with Fixed Study Effects", "", "tau^2 (estimated amount of total heterogeneity): 0", "tau (square root of estimated tau^2 value):      0", "I^2 (total heterogeneity / total variability):   0.00%", "H^2 (total variability / sampling variability):  1.00", "", "Tests for Heterogeneity:", "Wld(df = 4) = 0.1216, p-val = 0.9982", "LRT(df = 4) = 6.3530, p-val = 0.1743", "", "Model Results:", "", "estimate      se     zval    pval    ci.lb   ci.ub    ", " -0.6799  0.3745  -1.8156  0.0694  -1.4140  0.0541  . ", "", "---", "Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1", ""],
+    "summary": ["", "Random-Effects Model (k = 5; tau^2 estimator: ML)", "Model Type: Unconditional Model with Fixed Study Effects", "", "  logLik  deviance       AIC       BIC      AICc   ", "-15.5410    6.3530   45.0820   47.2001  101.0820   ", "", "tau^2 (estimated amount of total heterogeneity): 0", "tau (square root of estimated tau^2 value):      0", "I^2 (total heterogeneity / total variability):   0.00%", "H^2 (total variability / sampling variability):  1.00", "", "Tests for Heterogeneity:", "Wld(df = 4) = 0.1216, p-val = 0.9982", "LRT(df = 4) = 6.3530, p-val = 0.1743", "", "Model Results:", "", "estimate      se     zval    pval    ci.lb   ci.ub    ", " -0.6799  0.3745  -1.8156  0.0694  -1.4140  0.0541  . ", "", "---", "Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1", ""]
+  },
+  "umrs": {
+    "beta": [-0.761584035470135],
+    "se": [0.181464511173171],
+    "zval": [-4.19687591004147],
+    "ci.lb": [-1.11724794184172],
+    "ci.ub": [-0.405920129098553],
+    "vb": [0.0329293688153181],
+    "tau2": [0.31983548575989],
+    "sigma2": [1.86161840846883],
+    "rho": {}
+  },
+  "umrs_cor": {
+    "beta": [-0.741673393521882],
+    "se": [0.182986922474516],
+    "zval": [-4.05314971962092],
+    "ci.lb": [-1.10032117121376],
+    "ci.ub": [-0.383025615830007],
+    "vb": [0.0334842137966947],
+    "tau2": [0.336090558264545],
+    "sigma2": [1.85269525757491],
+    "rho": [-0.63493840389005]
+  },
+  "meta": {
+    "metafor": ["5.3.4"],
+    "R": ["R version 4.6.0 (2026-04-24)"]
+  }
+}

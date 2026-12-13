@@ -113,7 +113,12 @@ installed in Rlib-5.3-4; the licence is then the one our own file header states.
     deriv12, vcov). Its Nelder-Mead is a translation of lme4's optimizer.cpp, which is based on nldrmd.c and stop.c of NLopt
     2.2.4 (Steven G. Johnson; Copyright (C) 2007-2011 Massachusetts Institute of Technology; MIT licence per our header, not
     read). The MIT notice (permission notice and warranty disclaimer) is NOT reproduced here or in the file: UNRESOLVED.
-    The installed nloptr (LGPL >= 3) is not translated. minqa (bobyqa) is not translated: stage 1 uses a different search.
+    The installed nloptr (LGPL >= 3) is not translated.
+  * minqa 1.2.8 (Douglas Bates, Katharine M. Mullen, John C. Nash, Ravi Varadhan; GPL-2) and M. J. D. Powell's BOBYQA
+    Fortran (January 2009; placed in the public domain by Powell, as stated in the file header): src/port/bobyqa.jl
+    translates minqa::bobyqa (BOBYQA, BOBYQB, PRELIM, TRSBOX, ALTMOV, UPDATE, and minqa's R wrapper and C++ glue).
+    Subroutine RESCUE is not translated. Stage 1 of glmer() for the UM.FS and UM.RS fits of rma_glmm uses it; the
+    other routes (CM.AL, the CM.EL start) keep the derivative-free search of glmm_lme4.jl.
   * QUADPACK (dqagie, dqk15i, dqelg, dqpsrt) as in R's src/appl/integrate.c (R Core Team; GPL-2+ per our header, not read):
     src/port/quadpack_qagi.jl. The licence of the original QUADPACK Fortran is UNRESOLVED (not read).
   * Matrix::nearPD (Jens Oehlschlaegel, Martin Maechler and the Matrix authors; "GPL-2 or later" per our header; Matrix not

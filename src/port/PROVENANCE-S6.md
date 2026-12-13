@@ -66,6 +66,10 @@ stacked test environment of `test/port` (LOAD_PATH push) fails at precompilation
 
 * No quasi-Newton optimiser of R's stack is ported: a projected BFGS with central-difference gradients (envelope
   theorem for the profiled study intercepts) replaces bobyqa. Convergence is reported in the `converged` field.
+* Update, 14 Dec 2026 (lane jl-glmm-14dec, patch v6): items 4 above and this bullet describe the original engine.
+  The current code (glmm_lme4.jl) runs stage 1 of glmer() with a translation of minqa::bobyqa (src/port/bobyqa.jl;
+  RESCUE not translated, see its header) for the UM.FS and UM.RS fits; CM.AL and the CM.EL start keep the old
+  derivative-free stage-1 search. Tests: runtests_j29_glmm_bobyqa.jl, runtests_j32_glmm_stage1.jl.
 * The glm() IRLS iterates to a deviance tolerance of 1e-12 instead of R's 1e-8 (se differences 1.3e-6).
 * NA is `missing` for scalar statistics, `NaN` in vectors (as in S2).
 * Package-level `Rma` generics `fitstats` / `logLik` work on `RmaGlmm` (fields `method`, `fit_stats`); `predict`,

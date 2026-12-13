@@ -98,6 +98,7 @@ include("port/robust.jl")
 
 # slice S6
 include("port/glmm_engine.jl")
+include("port/bobyqa.jl")         # minqa::bobyqa (Powell's BOBYQA), stage 1 of glmer(); lane jl-bobyqa-r2-13dec
 include("port/glmm_lme4.jl")      # lme4::glmer() emulation used by rma_glmm
 include("port/rma_glmm.jl")
 
