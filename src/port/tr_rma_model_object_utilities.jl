@@ -49,8 +49,17 @@ end
 (c::RmaCall)() = c.fn([p.second for p in c.args[1:c.npos]]...; (p.first => p.second for p in c.args[c.npos+1:end])...)
 Base.show(io::IO, c::RmaCall) = print(io, nameof(c.fn), "(", join(["$(p.first) = $(repr(p.second))" for p in c.args], ", "), ")")
 
+"""
+    selmodel_rma_uni(x::RmaUni; kwargs...)
+
+R's S3 method `selmodel.rma.uni()`, which [`selmodel`](@ref) dispatches to. R's `match.call()` inside it records
+`selmodel.rma.uni(x = ..., type = ...)` as `x\$call` of the fit, so the port records this function (dots to underscores)
+and `update()` refits through it.
+"""
+selmodel_rma_uni(x::RmaUni; kwargs...) = selmodel(x; kwargs...)
+
 # names of the positional arguments of the model functions (R: match.call() names them)
-_tr_posnames(fn) = fn === rma_uni ? (:yi, :vi) : fn === rma_mv ? (:yi, :V) : fn === selmodel ? (:x,) : ()
+_tr_posnames(fn) = fn === rma_uni ? (:yi, :vi) : fn === rma_mv ? (:yi, :V) : (fn === selmodel || fn === selmodel_rma_uni) ? (:x,) : ()
 
 # order of the formal arguments of R's functions: match.call() stores the call's arguments in this order
 const _TR_FORMALS = Dict{Any,Vector{Symbol}}()
@@ -61,7 +70,8 @@ function _tr_formals(fn)
         rma_mh => Symbol.(split("ai bi ci di n1i n2i x1i x2i t1i t2i measure data slab subset add to drop00 correct level verbose digits")),
         rma_peto => Symbol.(split("ai bi ci di n1i n2i data slab subset add to drop00 level verbose digits")),
         rma_glmm => Symbol.(split("ai bi ci di n1i n2i x1i x2i t1i t2i xi mi ti ni mods measure data slab subset add to drop00 intercept model method coding cor test level btt nAGQ verbose digits control")),
-        selmodel => Symbol.(split("x type alternative prec subset delta steps decreasing verbose digits control"))))
+        selmodel => Symbol.(split("x type alternative prec subset delta steps decreasing verbose digits control")),
+        selmodel_rma_uni => Symbol.(split("x type alternative prec subset delta steps decreasing verbose digits control"))))
     return get(_TR_FORMALS, fn, Symbol[])
 end
 
@@ -83,6 +93,7 @@ const _TR_CALLS = IdDict{Any,RmaCall}()
 Fit `fn(args...; kwargs...)` and register the call for [`update_rma`](@ref) / [`formula_rma`](@ref).
 """
 function fit_call(fn, args...; kwargs...)
+    fn === selmodel && (fn = selmodel_rma_uni)       # R: the call records the S3 method selmodel.rma.uni (match.call() inside it)
     names = _tr_posnames(fn)
     length(args) <= length(names) || throw(ArgumentError("fit_call(): too many positional arguments for $(nameof(fn))."))
     c = RmaCall(fn, length(args), Pair{Symbol,Any}[names[i] => args[i] for i in eachindex(args)])
@@ -106,6 +117,7 @@ Record the call `fn(pos...; kw...)` that produced `res` (R: `res\$call`), so tha
 any fit. Trailing positional arguments that are `nothing` are dropped.
 """
 function _record_fit_call!(res, fn, pos::Tuple, kw)
+    fn === selmodel && (fn = selmodel_rma_uni)       # R: x$call of a selection model names the S3 method selmodel.rma.uni
     key = try
         getproperty(res, :beta)
     catch
@@ -177,7 +189,12 @@ function formula_rma(x; type="mods")
     length(m) == 1 || throw(ArgumentError("'arg' should be one of “mods”, “yi”, “scale”"))
     type = m[1]
     type == "scale" && !("rma.ls" in cls) && throw(ArgumentError("Can only use type='scale' for location-scale models."))
-    (("rma.mh" in cls) || ("rma.peto" in cls) || ("rma.uni.selmodel" in cls)) && return nothing          # R: always NULL
+    (("rma.mh" in cls) || ("rma.peto" in cls)) && return nothing          # R: always NULL
+    # R: a selection model is built as `res <- x`, so x$formula.mods / x$formula.yi are those of the input model
+    if "rma.uni.selmodel" in cls
+        uni = getfield(x, :uni)
+        return uni === nothing ? nothing : formula_rma(uni; type=type)
+    end
     if x isa RmaGlmm && type == "mods"
         return x.formula_mods
     end
