@@ -1,0 +1,4 @@
+Platform caveat for the matreg noise class (13 Dec 2026), repeated here because jl-matreg-deep-13dec/PLATFORM-NOTE.md (written by the batcher) is the home of the full note.
+- The post-fix rerun of this folder ran on the Mac (arm64, Julia 1.13.4), the platform on which the R oracle was generated: matreg/cor-nearpd gap 6.56e-10 relative (vb 1.31e-9), identical to the lane's worktree run.
+- On Linux x86_64 (Totoro, Julia 1.12.6) the gap is 1.04e-8, and R's own jitter movement (11.2 times the Mac gap, about 7.3e-9) is about 0.7 times that gap: the noise test "R moves at least the gap" is NOT met there.
+- Therefore the noise-wire proposal (noise-wire-entries.proposal.json) is stated for the Mac-generated records only; it says so in every entry.

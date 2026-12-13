@@ -1,4 +1,16 @@
 {
+ "Matreg": {
+  "cases": {
+   "matreg_fresh": [
+    "matreg/cor-nearpd"
+   ]
+  },
+  "evidence": [
+   "records/noise-evidence-12dec/jl-matreg-deep-13dec/jitter/evidence-matreg-cor-nearpd.tsv"
+  ],
+  "summary": "Evidence rows: 37 failing element(s) of case matreg/cor-nearpd of the post-fix record matreg_fresh (file id matreg_fresh_13dec; commit b0a18f4, clean export), over 20 seeds plus seed 0 (reproduces the oracle exactly): 27 numeric values with Julia-vs-R gap 6.4e-3 to 3.25e4 (relative 6.6e-10, 1.3e-9 for vb); R's own largest movement under the jitter is 11.2 times the gap at every one. 10 printed lines (print, summary, confint print: the three coefficient lines and the R-squared line) differ only in numbers; R's own text changes at each of these lines in 20 of 20 runs, and every differing printed number is within R's own movement (11 times). No discrete output, error, NA position or bound differs; the summary() crash of the earlier run is fixed, so every compare step ran. Re-measured on 13 Dec 2026 against the values of the post-fix record (results-jl-matreg.json in the evidence folder): the same 37 elements at the same values give an identical evidence table (its record column names the earlier id matreg_fresh). PLATFORM CAVEAT: this measurement holds on the Mac (arm64) build used for the records (Julia 1.13.4) and not on Linux x86_64, where the gap is larger: 1.04e-8 relative (Julia 1.12.6), and R's own movement (about 7.3e-9) is only about 0.7 times that gap (platform note in records/noise-evidence-12dec/jl-matreg-deep-13dec).",
+  "supersedes": "The earlier jitter lane (ju-noise-names-12dec-c1) read this case as not noise: the comparison of summary() had failed with an error in the port (sqrt of the negative error variance), and printed text was classed as not noise although R's own text moved there. Both points are resolved here."
+ },
  "RmaUni": {
   "cases": {
    "rma_uni_fits_fresh": [
@@ -93,6 +105,18 @@
   ],
   "summary": "Evidence rows: 1 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 1.14e-12; R's own largest movement under the jitter 3.11e-12, that is 2.72 times the gap."
  },
+ "matreg": {
+  "cases": {
+   "matreg_fresh": [
+    "matreg/cor-nearpd"
+   ]
+  },
+  "evidence": [
+   "records/noise-evidence-12dec/jl-matreg-deep-13dec/jitter/evidence-matreg-cor-nearpd.tsv"
+  ],
+  "summary": "Evidence rows: 37 failing element(s) of case matreg/cor-nearpd of the post-fix record matreg_fresh (file id matreg_fresh_13dec; commit b0a18f4, clean export), over 20 seeds plus seed 0 (reproduces the oracle exactly): 27 numeric values with Julia-vs-R gap 6.4e-3 to 3.25e4 (relative 6.6e-10, 1.3e-9 for vb); R's own largest movement under the jitter is 11.2 times the gap at every one. 10 printed lines (print, summary, confint print: the three coefficient lines and the R-squared line) differ only in numbers; R's own text changes at each of these lines in 20 of 20 runs, and every differing printed number is within R's own movement (11 times). No discrete output, error, NA position or bound differs; the summary() crash of the earlier run is fixed, so every compare step ran. Re-measured on 13 Dec 2026 against the values of the post-fix record (results-jl-matreg.json in the evidence folder): the same 37 elements at the same values give an identical evidence table (its record column names the earlier id matreg_fresh). PLATFORM CAVEAT: this measurement holds on the Mac (arm64) build used for the records (Julia 1.13.4) and not on Linux x86_64, where the gap is larger: 1.04e-8 relative (Julia 1.12.6), and R's own movement (about 7.3e-9) is only about 0.7 times that gap (platform note in records/noise-evidence-12dec/jl-matreg-deep-13dec).",
+  "supersedes": "The earlier jitter lane (ju-noise-names-12dec-c1) read this case as not noise: the comparison of summary() had failed with an error in the port (sqrt of the negative error variance), and printed text was classed as not noise although R's own text moved there. Both points are resolved here."
+ },
  "matreg_coef": {
   "cases": {
    "matreg_coef_fresh": [
@@ -103,6 +127,42 @@
    "ju-noise-names-12dec-c2/evidence-by-name.tsv"
   ],
   "summary": "Evidence rows: 1 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 0.0438; R's own largest movement under the jitter 0.122, that is 2.78 times the gap."
+ },
+ "matreg_confint": {
+  "cases": {
+   "matreg_fresh": [
+    "matreg/cor-nearpd"
+   ]
+  },
+  "evidence": [
+   "records/noise-evidence-12dec/jl-matreg-deep-13dec/jitter/evidence-matreg-cor-nearpd.tsv"
+  ],
+  "summary": "Evidence rows: 37 failing element(s) of case matreg/cor-nearpd of the post-fix record matreg_fresh (file id matreg_fresh_13dec; commit b0a18f4, clean export), over 20 seeds plus seed 0 (reproduces the oracle exactly): 27 numeric values with Julia-vs-R gap 6.4e-3 to 3.25e4 (relative 6.6e-10, 1.3e-9 for vb); R's own largest movement under the jitter is 11.2 times the gap at every one. 10 printed lines (print, summary, confint print: the three coefficient lines and the R-squared line) differ only in numbers; R's own text changes at each of these lines in 20 of 20 runs, and every differing printed number is within R's own movement (11 times). No discrete output, error, NA position or bound differs; the summary() crash of the earlier run is fixed, so every compare step ran. Re-measured on 13 Dec 2026 against the values of the post-fix record (results-jl-matreg.json in the evidence folder): the same 37 elements at the same values give an identical evidence table (its record column names the earlier id matreg_fresh). PLATFORM CAVEAT: this measurement holds on the Mac (arm64) build used for the records (Julia 1.13.4) and not on Linux x86_64, where the gap is larger: 1.04e-8 relative (Julia 1.12.6), and R's own movement (about 7.3e-9) is only about 0.7 times that gap (platform note in records/noise-evidence-12dec/jl-matreg-deep-13dec).",
+  "supersedes": "The earlier jitter lane (ju-noise-names-12dec-c1) read this case as not noise: the comparison of summary() had failed with an error in the port (sqrt of the negative error variance), and printed text was classed as not noise although R's own text moved there. Both points are resolved here."
+ },
+ "matreg_print": {
+  "cases": {
+   "matreg_fresh": [
+    "matreg/cor-nearpd"
+   ]
+  },
+  "evidence": [
+   "records/noise-evidence-12dec/jl-matreg-deep-13dec/jitter/evidence-matreg-cor-nearpd.tsv"
+  ],
+  "summary": "Evidence rows: 37 failing element(s) of case matreg/cor-nearpd of the post-fix record matreg_fresh (file id matreg_fresh_13dec; commit b0a18f4, clean export), over 20 seeds plus seed 0 (reproduces the oracle exactly): 27 numeric values with Julia-vs-R gap 6.4e-3 to 3.25e4 (relative 6.6e-10, 1.3e-9 for vb); R's own largest movement under the jitter is 11.2 times the gap at every one. 10 printed lines (print, summary, confint print: the three coefficient lines and the R-squared line) differ only in numbers; R's own text changes at each of these lines in 20 of 20 runs, and every differing printed number is within R's own movement (11 times). No discrete output, error, NA position or bound differs; the summary() crash of the earlier run is fixed, so every compare step ran. Re-measured on 13 Dec 2026 against the values of the post-fix record (results-jl-matreg.json in the evidence folder): the same 37 elements at the same values give an identical evidence table (its record column names the earlier id matreg_fresh). PLATFORM CAVEAT: this measurement holds on the Mac (arm64) build used for the records (Julia 1.13.4) and not on Linux x86_64, where the gap is larger: 1.04e-8 relative (Julia 1.12.6), and R's own movement (about 7.3e-9) is only about 0.7 times that gap (platform note in records/noise-evidence-12dec/jl-matreg-deep-13dec).",
+  "supersedes": "The earlier jitter lane (ju-noise-names-12dec-c1) read this case as not noise: the comparison of summary() had failed with an error in the port (sqrt of the negative error variance), and printed text was classed as not noise although R's own text moved there. Both points are resolved here."
+ },
+ "matreg_summary": {
+  "cases": {
+   "matreg_fresh": [
+    "matreg/cor-nearpd"
+   ]
+  },
+  "evidence": [
+   "records/noise-evidence-12dec/jl-matreg-deep-13dec/jitter/evidence-matreg-cor-nearpd.tsv"
+  ],
+  "summary": "Evidence rows: 37 failing element(s) of case matreg/cor-nearpd of the post-fix record matreg_fresh (file id matreg_fresh_13dec; commit b0a18f4, clean export), over 20 seeds plus seed 0 (reproduces the oracle exactly): 27 numeric values with Julia-vs-R gap 6.4e-3 to 3.25e4 (relative 6.6e-10, 1.3e-9 for vb); R's own largest movement under the jitter is 11.2 times the gap at every one. 10 printed lines (print, summary, confint print: the three coefficient lines and the R-squared line) differ only in numbers; R's own text changes at each of these lines in 20 of 20 runs, and every differing printed number is within R's own movement (11 times). No discrete output, error, NA position or bound differs; the summary() crash of the earlier run is fixed, so every compare step ran. Re-measured on 13 Dec 2026 against the values of the post-fix record (results-jl-matreg.json in the evidence folder): the same 37 elements at the same values give an identical evidence table (its record column names the earlier id matreg_fresh). PLATFORM CAVEAT: this measurement holds on the Mac (arm64) build used for the records (Julia 1.13.4) and not on Linux x86_64, where the gap is larger: 1.04e-8 relative (Julia 1.12.6), and R's own movement (about 7.3e-9) is only about 0.7 times that gap (platform note in records/noise-evidence-12dec/jl-matreg-deep-13dec).",
+  "supersedes": "The earlier jitter lane (ju-noise-names-12dec-c1) read this case as not noise: the comparison of summary() had failed with an error in the port (sqrt of the negative error variance), and printed text was classed as not noise although R's own text moved there. Both points are resolved here."
  },
  "matreg_vcov": {
   "cases": {

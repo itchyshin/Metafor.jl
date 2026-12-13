@@ -41,6 +41,7 @@ const FRESH_SOURCES = [("jl-escalc-j24/evidence-jl-escalc-fresh.jl", "jl-escalc-
                        ("jl-mh-methods-j24/evidence-jl-mh-methods-fresh.jl", "jl-mh-methods-j24"),
                        ("jl-influence-bias-j24/evidence-jl-influence-bias-fresh.jl", "jl-influence-bias-j24"),
                        ("jl-robust-profile-j24/evidence-jl-robust-profile-fresh.jl", "jl-robust-profile-j24"),
+                       ("jl-matreg-deep-postfix-13dec/run/matreg/evidence-jl-matreg-postfix-13dec-fresh.jl", "jl-matreg-postfix-13dec"),   # 13 Dec 2026: post-fix rerun, not blind, of the Julia side only on commit b0a18f4 (clean export); matreg, matreg_predict, bldiag, blsplit; replaces those four records of the lane above (robust and profile stay)
                        ("jl-conv-fivenum-j24/evidence-jl-conv-fivenum-fresh.jl", "jl-conv-fivenum-j24"),
                        ("jl-matreg-methods-fix1-j24/evidence-jl-matreg-methods-fresh-fix1.jl", "jl-matreg-methods-fix1-j24"),     # 5 Dec 2026: coef, vcov, sigma, AIC, BIC of matreg fits
                        ("jl-model-utils-fix1-j24/evidence-jl-model-utils-fresh-fix1.jl", "jl-model-utils-fix1-j24"),             # 5 Dec 2026 (Day 4): formula, model.matrix, update, simulate, rnorm, set.seed, refused plot methods
@@ -50,6 +51,7 @@ const FRESH_SOURCES = [("jl-escalc-j24/evidence-jl-escalc-fresh.jl", "jl-escalc-
                        ("jl-fit-prints-sel-r2-r3-fix1-j24/evidence-jl-fit-prints-sel-fresh-r3-fix1.jl", "jl-fit-prints-sel-r2-r3-fix1-j24"),   # round 11 (6 Dec 2026): third run on the current source, supersedes the -r2-r2 record (5 Dec 2026, round 6, clean redo; the first jl-fit-prints-sel folder is not used): rtext of fits, confint_rma_mv / selmodel, plot_selmodel, plot_permutest, points_regplot, addpoly
                        ("jl-matrix-helpers-r2-r3-fix1-j24/evidence-jl-matrix-helpers-fresh-r3-fix1.jl", "jl-matrix-helpers-r2-r3-fix1-j24"),   # round 11 (6 Dec 2026): third run on the current source, supersedes the -r2-r2 record (5 Dec 2026, round 6, clean redo; the first jl-matrix-helpers folder is not used): contrmat, pairmat, vec2mat, cmicalc, se, se_rma, getmfopt
                        ("jl-fits-j24/evidence-jl-fits-fresh.jl", "jl-fits-j24"),
+                       ("jl-numderiv-postfix-13dec/run/fits/evidence-jl-fits-postfix-13dec-fresh.jl", "jl-fits-postfix-13dec"),   # 13 Dec 2026: post-fix rerun, not blind, of the Julia side only on commit b0a18f4 (clean export); permutest and rma.mv records of the fits comparison; replaces those two records of the lane above (the others stay)
                        ("jl-plots-j24/evidence-jl-plots-fresh.jl", "jl-plots-j24"),
                        ("jl-resid-influence-allclasses-r4-j24/evidence-jl-resid-influence-allclasses-fresh-r4.jl", "jl-resid-influence-allclasses-r4-j24"),   # round 12 (6 Dec 2026): fourth run, supersedes the third run (same counts); earlier: third run (round 11, one harness fix) and the -r2 record (5 Dec 2026, round 7): residuals ... ranef on all six model classes
                        ("jl-predict-confint-allclasses-r2-j24/evidence-jl-predict-confint-allclasses-fresh-r2.jl", "jl-predict-confint-allclasses-r2-j24"),   # 5 Dec 2026 (round 7): predict, confint, anova, coef, vcov, fitstats, logLik, AIC, BIC, summary on all six classes
@@ -59,6 +61,8 @@ const FRESH_SOURCES = [("jl-escalc-j24/evidence-jl-escalc-fresh.jl", "jl-escalc-
                        ("jl-tolerance-records-r2-13dec/evidence-jl-format-real-fresh-r2-13dec.jl", "jl-format-real-13dec"),   # 12 Dec 2026: format_real post-fix rerun on commit c728c1d (clean export) with the tolerance written as tokens; replaces the format_real record of the lane above (the other names of that lane stay)
                        # round 10 (6 Dec 2026): six wide comparisons, appended after the round 9 ones, so a name that an earlier record covers stays with that record and the weakest label wins
                        ("jl-w2-result-classes-r4-j24/evidence-jl-w2-result-classes-r4-j18-fresh.jl", "jl-w2-result-classes-r4-j24"),   # round 13: post-fix rerun, not blind; 23 result types
+                       ("jl-trimfill-deep-postfix-13dec/run/evidence-jl-trimfill-postfix-13dec-fresh.jl", "jl-trimfill-postfix-13dec"),   # 13 Dec 2026: post-fix rerun, not blind, of the Julia side only on commit b0a18f4 (clean export); TrimfillRma only (same counts, corrected cause text); optional lane, integrated 13 Dec 2026 after the independent review
+                       ("jl-regtestresult-deep-postfix-13dec/run/result-classes/evidence-jl-regtestresult-postfix-13dec-fresh.jl", "jl-regtestresult-postfix-13dec"),   # 13 Dec 2026: post-fix rerun, not blind, of the Julia side only on commit b0a18f4 (clean export); RegtestResult only; replaces that record of the lane above (the other 22 result types stay)
                        ("jl-matreg-selconfint-r2-12dec/reporter/evidence-jl-w2-text-formula-utils-r4-12dec-fresh.jl", "jl-text-formula-utils-r4-12dec"),   # 12 Dec 2026 post-fix rerun (folder jl-matreg-selconfint-r2-12dec/reporter), replaces the j24 run of the same comparison;   # round 13: post-fix rerun, not blind; text, formula and utility helpers
                        ("jl-w2-listrma-coercion-thin-r3-j24/evidence-jl-w2-listrma-coercion-thin-r3-j21-fresh.jl", "jl-w2-listrma-coercion-thin-r3-j24"),   # round 13: post-fix rerun, not blind; coercions of list.rma-like results, vcov_mat, matreg predict and sigma
                        ("jl-plot-class-errors-r2-12dec/evidence-jl-plot-class-errors-r2-12dec.jl", "jl-plot-class-errors-r2-12dec"),   # 12 Dec 2026 post-fix rerun (folder jl-plot-class-errors-r2-12dec), replaces the j24 run of the same comparison;   # round 12: post-fix rerun, supersedes the first comparison;                           # plot data of 22 thinly covered plot names
@@ -69,6 +73,7 @@ const FRESH_SOURCES = [("jl-escalc-j24/evidence-jl-escalc-fresh.jl", "jl-escalc-
                        ("jl-mv-cholesky-r2-j24/evidence-jl-mv-cholesky-fresh.jl", "jl-mv-cholesky-r2-j24"),                                         # Cholesky residuals and NA rows of rma.mv fits (confirmation rerun; the first run's source changed during it)
                        ("jl-progbar-j24/evidence-jl-progbar-fresh.jl", "jl-progbar-j24"),                                                              # progbar / parallel / ncpus / cl arguments of the influence functions
                        ("jl-emmprep-r3-fix1-j24/evidence-jl-emmprep-r3-fresh-fix1.jl", "jl-emmprep-r3-fix1-j24"),                                                  # emmprep and emmeans: post-fix rerun of 7 Dec 2026, not blind (replaces jl-emmprep)
+                       ("jl-emm-deep-postfix-13dec/run/core/evidence-jl-emm-postfix-13dec-core-fresh.jl", "jl-emm-core-postfix-13dec"),   # 13 Dec 2026: post-fix rerun, not blind, of the Julia side only on commit b0a18f4 (clean export); emmprep and emmeans core and extra cases; replaces every record of the lane above
                        ("jl-predict-print-r2-12dec/evidence-jl-argsweep-fresh-r4-12dec.jl", "jl-predict-print-r2-12dec"),   # 12 Dec 2026 post-fix rerun of the whole sweep (folder jl-predict-print-r2-12dec; the folders jl-regplot-digits-r2-12dec and jl-matreg-selconfint-r2-12dec/argsweep hold two more runs of the same sweep on the same source, with the same verdicts, and are not read twice) replaces the j26 run;   # 11 Dec 2026 post-fix rerun of the whole sweep (folder jl-argsweep-regtest-r2-j26) replaces the j23 run; the j23 file only lists the functions and the number of R calls per function
                        ("jl-selmodel-fmtt-r3-13dec/evidence-jl-argsweep-fresh-r4-13dec.jl", "jl-selmodel-fmtt-r3-13dec"),   # 12 Dec 2026 post-fix rerun (not blind) of the two argument sweeps fmtt and plot.rma.uni.selmodel after commit c728c1d (folder jl-selmodel-fmtt-r3-13dec); its two records replace argsweep_fmtt_fresh and argsweep_plot_selmodel_fresh of the 12 Dec run (_ARGSWEEP_13DEC_IDS), every other record of the sweep stays with the 12 Dec run
                        ("jl-docs-wire-j26-11dec/evidence-jl-j25fixes-fresh-r4-j26.jl", "jl-j25fixes-r4-j26"),
@@ -140,7 +145,8 @@ const _FRESH_FILE = r"\b(?:FIXES|REPORT)-[A-Za-z0-9-]+\.md(?: item \d+)?"
 const _FRESH_FILES = Regex("$(_FRESH_FILE.pattern)(?: and $(_FRESH_FILE.pattern))*")
 _fw(x::AbstractString) = replace(replace(replace(replace(x, _FRESH_WORDS => "Julia"), r"planning/w5/[A-Za-z0-9_-]+/" => ""),   # and no project folder paths on a public page
     _FRESH_FILES => "the project's fix notes of December 2026"), r"\btest runtests_\w+\.jl" => "checked by a test in the package",
-    r"\bTOLERANCE\.md\b" => "the comparison plan", r"\bSPEC\.md\b" => "the case list", r"\bthe earlier lanes\b" => "the earlier records", r" \(strict\.py\)" => " (recounted at the stricter tolerance)")   # 5 Dec 2026 (rounds 5, 6): plan and case-list file names and the word lane in a record
+    r"\bTOLERANCE\.md\b" => "the comparison plan", r"\bSPEC\.md\b" => "the case list", r"\bthe earlier lanes\b" => "the earlier records", r" \(strict\.py\)" => " (recounted at the stricter tolerance)",   # 5 Dec 2026 (rounds 5, 6): plan and case-list file names and the word lane in a record
+    r"(?:[A-Za-z0-9_-]+/)?PLATFORM-NOTE\.md" => "the platform note in records/noise-evidence-12dec/jl-matreg-deep-13dec")   # 13 Dec 2026: the matreg post-fix records name their platform note file; the page names the copy in the repository (wording only)
 
 # Round 6 wording pass (5 Dec 2026, from the independent checks of the two redone records jl-fit-prints-sel-r2 and jl-matrix-helpers-r2):
 # wording only, applied to those two lanes before _fw. No figure, case id, tolerance or count is changed; the record files stay as written.
@@ -837,6 +843,21 @@ _J26["jl-format-real-13dec"] = ("jl-lastnames-r3-fix1-j24", "jl-lastnames-r3-fix
     " Run again as a new record of the format_real comparison so that the tolerance is written as a token in the record text (before, no tolerance was stated for this name); the tolerance applied is the one the comparison script always applied (run-jl-lastnames.jl: the formatted strings are compared with ==, exact, rtol 0 and atol 0). The earlier record described the rule of the printed-text comparator for this name, which the script never applied to it. Source of this run: port commit c728c1d, run from a clean export (git archive of src and data of that commit).")
 _J26["jl-rtext-hettest-13dec"] = ("jl-bias-infl-prints-r2-fix1-j23", "jl-bias-infl-prints-r2-fix1-j23/results-jl-bias-infl-prints.json", "jl-tolerance-records-r2-13dec/run/results-jl-bias-infl-prints.json", "jl-tolerance-records-r2-13dec", "_13dec",
     " Run again as a new record of the rtext_hettest comparison so that the tolerance is written as a token in the record text (before, no tolerance was stated for this name); the tolerance applied is the one the comparison script always applied (run-jl-bias-infl-prints.jl: printed text equal after removing trailing blanks and surrounding empty lines, exact, rtol 0 and atol 0). Source of this run: port commit c728c1d, run from a clean export (git archive of src and data of that commit).")
+# 13 December 2026: Julia post-fix reruns on commit b0a18f4 (clean export of src; the Julia side only, against the stored R results; not blind). Each lane is read through the lane of the same comparison it replaces,
+# the ids of its records end in _13dec (stripped by _J26_SUFFIX), the record of the replaced lane with the same id is dropped in _load_fresh (below), and the source text of the record is kept.
+const _POSTFIX13_LANES = Set(["jl-matreg-postfix-13dec", "jl-emm-core-postfix-13dec", "jl-regtestresult-postfix-13dec", "jl-fits-postfix-13dec", "jl-trimfill-postfix-13dec"])
+_J26["jl-matreg-postfix-13dec"] = ("jl-robust-profile-j24", "jl-robust-profile-j24/results-jl-matreg.json", "jl-matreg-deep-postfix-13dec/run/matreg/results-jl-matreg.json", "jl-matreg-deep-postfix-13dec/run/matreg", "_13dec",
+    " Run for the matreg functions on the Julia code of commit b0a18f4, run from a clean export of src, after nearPD and the matreg code were changed. The pass flag of every case is the same as in the run before (the one failing case, matreg/cor-nearpd, still fails); its relative gap fell from 4.5e-9 to 6.6e-10. That gap depends on the platform: on Linux x86_64 (Julia 1.12.6) the same case gives 1.0e-8, and R's own movement under the jitter test (about 7.3e-9) is then smaller than the gap, so a statement that the gap is within R's numerical noise holds for the Mac (arm64) on which these records were made, not for other platforms (planning/w5/jl-matreg-deep-13dec/PLATFORM-NOTE.md).")
+_J26["jl-emm-core-postfix-13dec"] = ("jl-emmprep-r3-fix1-j24", "jl-emmprep-r3-fix1-j24/results.json", "jl-emm-deep-postfix-13dec/run/core/results.json", "jl-emm-deep-postfix-13dec/run/core", "_13dec",
+    " Run for the core and extra emmprep and emmeans cases on the Julia code of commit b0a18f4, run from a clean export of src. The pass flag of every case is the same as in the run before; the one failing case (grid-glmm) comes from the rma.glmm UM.FS fit itself.")
+_J26["jl-regtestresult-postfix-13dec"] = ("jl-w2-result-classes-r4-j24", "jl-w2-result-classes-r4-j24/results-jl-w2-result-classes.json", "jl-regtestresult-deep-postfix-13dec/run/result-classes/results-jl-w2-result-classes.json", "jl-regtestresult-deep-postfix-13dec/run/result-classes", "_13dec",
+    " Run for the result types on the Julia code of commit b0a18f4, run from a clean export of src; only the RegtestResult record is replaced (the other 22 result types keep their record of the j24 run, and no case of any type went from matching to not matching). The regtest result now holds R's 13 elements.")
+_J26["jl-fits-postfix-13dec"] = ("jl-fits-j24", "jl-fits-j24/results-jl-fits.json", "jl-numderiv-postfix-13dec/run/fits/results-jl-fits.json", "jl-numderiv-postfix-13dec/run/fits", "_13dec",
+    " Run for the fits comparison on the Julia code of commit b0a18f4, run from a clean export of src; only the two records whose text changes (permutest and rma.mv) are replaced. One case went from not matching to matching (V_na/predict of the rma.mv fits) and none the other way; the numDeriv change moved no gap of any case.")
+_J26["jl-trimfill-postfix-13dec"] = ("jl-w2-result-classes-r4-j24", "jl-w2-result-classes-r4-j24/results-jl-w2-result-classes.json", "jl-regtestresult-deep-postfix-13dec/run/result-classes/results-jl-w2-result-classes.json", "jl-trimfill-deep-postfix-13dec", "_13dec",
+    " Run for the result types on the Julia code of commit b0a18f4 (the run of the RegtestResult record); only the TrimfillRma record is replaced, with the same count (13 of 50) and a cause text that names the 8 R-internal elements that the port does not carry (the earlier text named 19 missing and 3 extra names).")
+# lane notes that replace the round 13 lane note of the comparison (the old one is out of date for the rerun)
+const _POSTFIX13_LANE_NOTE = Dict{String,String}()
 _J26_SUFFIX(lane) = haskey(_J26, lane) ? _J26[lane][5] : ""
 function _j26_note(lane)
     lane == "jl-simulate-allclasses-r2-12dec" && return _J26[lane][6]
@@ -849,7 +870,7 @@ function _j26_note(lane)
     old = verdicts(oldf); new = verdicts(newf)
     keys(old) == keys(new) || warn!("$lane: the case ids differ from those of the run before")
     up = count(k -> new[k] && !get(old, k, false), keys(new)); down = count(k -> !new[k] && get(old, k, false), keys(new))
-    " Post-fix rerun, not blind (12 December 2026, folder $folder): the Julia side was run again on the Julia code as changed since the run before (folder $(first(split(oldf, '/')))), with the same cases, tolerances and stored R results. " *
+    " Post-fix rerun, not blind ($(lane in _POSTFIX13_LANES ? "13" : "12") December 2026, folder $folder): the Julia side was run again on the Julia code as changed since the run before (folder $(first(split(oldf, '/')))), with the same cases, tolerances and stored R results. " *
     "Cases of the whole comparison that matched: $(count(values(old))) of $(length(old)) before, $(count(values(new))) of $(length(new)) now; from not matching to matching: $up; from matching to not matching: $down. No independent check of this rerun is recorded." * extra
 end
 
@@ -929,7 +950,7 @@ function _load_fresh()
         lane = get(_R12_PREV, lane1, lane1)       # round 12: a rerun is read through the lane it supersedes (tables of the earlier rounds are keyed by that lane)
         e = Ev(_r12id(lane0, e.id), e.title, e.names, e.loose, e.rcases, e.julia, e.gaps, e.source, e.note)
         lane0 in keys(_R13_PREV) && !startswith(lane0, "jl-argsweep") &&
-            (e = Ev(e.id, e.title, e.names, e.loose, _r13w(lane0, e.rcases), _r13w(lane0, e.julia), _r13w(lane0, e.gaps), lanef in ("jl-format-real-13dec", "jl-rtext-hettest-13dec") ? e.source : _R13_SOURCE, _r13w(lane0, e.note)))
+            (e = Ev(e.id, e.title, e.names, e.loose, _r13w(lane0, e.rcases), _r13w(lane0, e.julia), _r13w(lane0, e.gaps), lanef in ("jl-format-real-13dec", "jl-rtext-hettest-13dec") || lanef in _POSTFIX13_LANES ? e.source : _R13_SOURCE, _r13w(lane0, e.note)))
         id = _r10id(lane, e.id)
         if any(o -> o.id == id, out)
             id = get(FRESH_RENAME, (_L0(lane), e.id), "")
@@ -941,7 +962,7 @@ function _load_fresh()
         w(x) = _fw(_r12w(lane1, _r10w(lane, _r9w(lane, _r2w(l0, _r7w(l0, x))))))
         note = l0 == "jl-matrix-helpers-r2" && !(lane in keys(_R9_BASE)) ? e.note * _R2_MH_NOTE : e.note
         if lane0 in keys(_R13_PREV)    # round 13: post-fix rerun (the argument sweep writes its own note)
-            startswith(lane0, "jl-argsweep") || (note = note * _R13_NOTE * _r13_history(lane0) * _R13_LANE_NOTE[lane0] *
+            startswith(lane0, "jl-argsweep") || (note = note * (lanef in _POSTFIX13_LANES ? "" : _R13_NOTE) * _r13_history(lane0) * get(_POSTFIX13_LANE_NOTE, lanef, _R13_LANE_NOTE[lane0]) *
                 (e.id == "RmaCall_fresh" ? " Only the stored content of the call is compared." : get(_R10_REC_NOTE, (lane, e.id), "")))
         elseif lane0 in keys(_R12_PREV)    # round 12: post-fix rerun that replaces the record of an earlier run
             note = note * _R12_NOTE * get(_R12_LANE_NOTE, lane0, "") * get(_R12_REC_NOTE, (lane0, e.id),
@@ -987,6 +1008,11 @@ function _load_fresh()
         lane == "jl-update-simulate-allclasses-r2-j24" && (evs = [e for e in evs if e.id != "simulate_fresh"])     # 12 Dec 2026: the simulate record of this lane is replaced by jl-simulate-allclasses-r2-12dec
         lane == "jl-lastnames-r3-fix1-j24" && (evs = [e for e in evs if e.id != "format_real_fresh"])     # 12 Dec 2026: replaced by jl-format-real-13dec
         lane == "jl-bias-infl-prints-r2-fix1-j23" && (evs = [e for e in evs if e.id != "rtext_hettest_fresh_r2"])     # 12 Dec 2026: replaced by jl-rtext-hettest-13dec
+        lane == "jl-robust-profile-j24" && (evs = [e for e in evs if !(e.id in ("matreg_fresh", "matreg_predict_fresh", "bldiag_fresh", "blsplit_fresh"))])     # 13 Dec 2026: replaced by jl-matreg-postfix-13dec
+        lane == "jl-emmprep-r3-fix1-j24" && (evs = Ev[])     # 13 Dec 2026: every record of this lane is replaced by jl-emm-core-postfix-13dec
+        lane == "jl-w2-result-classes-r4-j24" && (evs = [e for e in evs if !(e.id in ("RegtestResult_fresh_r4",))])     # 13 Dec 2026: replaced by jl-regtestresult-postfix-13dec
+        lane == "jl-fits-j24" && (evs = [e for e in evs if !(e.id in ("permutest_fresh", "rma_mv_fits_fresh"))])     # 13 Dec 2026: replaced by jl-fits-postfix-13dec
+        lane == "jl-w2-result-classes-r4-j24" && (evs = [e for e in evs if !(e.id in ("TrimfillRma_fresh_r4",))])     # 13 Dec 2026: replaced by jl-trimfill-postfix-13dec
         for e in evs; add!(e, lane, p); end
     end
     c = "jl-fits-club" in FRESH_SKIP ? nothing : club_record("jl-fits-club-j24")
