@@ -186,7 +186,8 @@ function _tr_ranef(f::RmaMv, wrapfit; level=nothing, digits=nothing, transf=noth
                      (intrcpt=tf(fr.intrcpt), pi_lb=tf(fr.pi_lb), pi_ub=tf(fr.pi_ub), rownames=fr.rownames)
                      for fr in frames]
     end
-    isempty(frames) && return nothing
+    # R: `out <- NULL` is filled only inside the loop over the random-effects terms (none in an FE fit); `lapply(out, transf)` turns that NULL into list()
+    isempty(frames) && return (transf isa Function && !vcov ? RmaList((;), "list") : nothing)
     pred = RmaList(NamedTuple{Tuple(Symbol.(names))}(Tuple(frames)), "list")
     vcov || return pred
     return RmaList((pred=pred, vcov=RmaList(NamedTuple{Tuple(Symbol.(names))}(Tuple(vcs)), "list")), "list")
