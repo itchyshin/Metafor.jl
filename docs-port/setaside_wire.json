@@ -1,4 +1,70 @@
 {
+ "MatrixColumn": {
+  "cases": {
+   "MatrixColumn_fresh": [
+    {
+     "case": "MatrixColumn/long3/stop",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/r-towide-repaired-cells.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/jl-towide-cells.tsv"
+     ],
+     "note": "R's to.wide stops on balanced multi-arm data through the sapply-to-matrix fault, an R error and not a designed stop. Julia returns the table, and all cells equal repaired R."
+    },
+    {
+     "case": "MatrixColumn/long3-ref/stop",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/r-towide-repaired-cells.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/jl-towide-cells.tsv"
+     ],
+     "note": "R's to.wide stops on balanced multi-arm data through the sapply-to-matrix fault. Julia returns the table, and all cells equal repaired R."
+    },
+    {
+     "case": "MatrixColumn/long3-noid/stop",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/r-towide-repaired-cells.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/jl-towide-cells.tsv"
+     ],
+     "note": "R's to.wide stops on balanced multi-arm data through the sapply-to-matrix fault. Julia returns the table, and all cells equal repaired R."
+    },
+    {
+     "case": "MatrixColumn/long3-varnames/stop",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/r-towide-repaired-cells.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/jl-towide-cells.tsv"
+     ],
+     "note": "R's to.wide stops on balanced multi-arm data through the sapply-to-matrix fault. Julia returns the table, and all cells equal repaired R."
+    },
+    {
+     "case": "MatrixColumn/long4/stop",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/r-towide-repaired-cells.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/jl-towide-cells.tsv"
+     ],
+     "note": "R's to.wide stops on balanced four-arm data through the sapply-to-matrix fault. Julia returns the table, and all cells equal repaired R."
+    },
+    {
+     "case": "MatrixColumn/long4-minlen/stop",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/r-towide-repaired-cells.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/jl-towide-cells.tsv"
+     ],
+     "note": "R's to.wide stops on balanced four-arm data through the sapply-to-matrix fault. Julia returns the table, and all cells equal repaired R."
+    }
+   ]
+  }
+ },
  "PermutestRmaUni": {
   "cases": {
    "permutest_fresh": [
@@ -13,6 +79,211 @@
      "rule": "R2",
      "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/permutest.md",
      "note": "R's permutest.rma.uni stops with 'incorrect number of dimensions' for a one-column model without intercept (missing drop=FALSE). Julia prints the result, equal to repaired R (rtol 1e-9)."
+    }
+   ]
+  }
+ },
+ "RmaLs": {
+  "cases": {
+   "rma_ls_fresh": [
+    {
+     "case": "L_m2/blup",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6; its rows are copied unchanged into the evidence file."
+    },
+    {
+     "case": "L_m2/coef",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6; its rows are copied unchanged into the evidence file."
+    },
+    {
+     "case": "L_m2/confint",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6; its rows are copied unchanged into the evidence file."
+    },
+    {
+     "case": "L_m2/fit",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6; its rows are copied unchanged into the evidence file."
+    },
+    {
+     "case": "L_m2/fitted",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6; its rows are copied unchanged into the evidence file."
+    },
+    {
+     "case": "L_m2/predict",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6; its rows are copied unchanged into the evidence file."
+    },
+    {
+     "case": "L_m2/print",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6 (printed lines pass the exact-line or joint token test); rows copied unchanged."
+    },
+    {
+     "case": "L_m2/ranef",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6; its rows are copied unchanged into the evidence file."
+    },
+    {
+     "case": "L_m2/residuals",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6; its rows are copied unchanged into the evidence file."
+    },
+    {
+     "case": "L_m2/summary",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6 (printed lines pass the exact-line or joint token test); rows copied unchanged."
+    },
+    {
+     "case": "L_m2/vcov",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6; its rows are copied unchanged into the evidence file."
+    },
+    {
+     "case": "L_m2/weights",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6; its rows are copied unchanged into the evidence file."
+    },
+    {
+     "case": "L_m_ml/fit",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6; its rows are copied unchanged into the evidence file."
+    },
+    {
+     "case": "L_m_ml/vcov",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6; its rows are copied unchanged into the evidence file."
+    },
+    {
+     "case": "L_m_ml/print",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6 (printed lines pass the exact-line or joint token test); rows copied unchanged."
+    },
+    {
+     "case": "L_m_ml/summary",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6 (printed lines pass the exact-line or joint token test); rows copied unchanged."
+    },
+    {
+     "case": "L_ml/predict-newscale",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6; its rows are copied unchanged into the evidence file."
+    },
+    {
+     "case": "L_re/predict-newscale",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6; its rows are copied unchanged into the evidence file."
+    },
+    {
+     "case": "L_re/vcov",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/ju-noise-names-13dec-c6/runs/"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Shown noise in ju-noise-names-13dec-c6; its rows are copied unchanged into the evidence file."
+    },
+    {
+     "case": "L_zcor/confint",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaLs.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R1-13dec/F-RmaLs/bound-diagnostics-c6.txt"
+     ],
+     "note": "Lower profile limit of alpha[1] at the zero bound of tau2 (Julia -19.4598, R -19.5154, gap 0.056): R's 20 seeds run -19.41 to -20.51 on both sides of Julia's value (largest move 17.9 times the gap) and R is NA in seed 19; diagnostics in F-RmaLs/bound-diagnostics-c6.txt."
     }
    ]
   }

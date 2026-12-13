@@ -648,11 +648,16 @@ for f in files
     txt = replace(read(f, String), r"<[^>]+>" => " ")
     occursin(r"\bport(?:s|ed|ing)?\b"i, txt) && (global nport += 1; push!(bad, "$(relpath(f, HTML)): contains the word port"))
 end
+# a worktree path (Metafor.jl-m2/, metafor-py-m2/, m2/...) is internal; a case id whose fit is named with an underscore (L_m2/blup: fit L_m2) is not a path
+const INTERNAL_M2 = r"(?<!_)m2/"
+for (s, want) in (("Metafor.jl-m2/docs-port", true), ("metafor-py-m2/planning", true), ("m2/api-contract.csv", true), ("see m2/", true), ("L_m2/blup", false), ("L_m2/vcov", false))
+    occursin(INTERNAL_M2, s) == want || push!(bad, "check.jl self-test: the internal-path test for m2/ reads '$s' wrongly")
+end
 for f in files
     txt = replace(replace(read(f, String), r"<pre\b.*?</pre>"s => (startswith(relpath(f, HTML), "plots") ? "" : s"\0")), r"<[^>]+>" => " ")
     f == joinpath(HTML, "news", "r-news.html") && continue
     startswith(relpath(f, HTML), "examples") && continue
-    for pat in ("Counts are copied", "lane report", "MORNING", "planning/overnight", "-REPORT.md", "MetaforPort", "oracle", "(me)", "the lead", "planning/", "PROVENANCE-", "COVERAGE.md", "development stream", "summary report", "project report", "m2/")
+    for pat in ("Counts are copied", "lane report", "MORNING", "planning/overnight", "-REPORT.md", "MetaforPort", "oracle", "(me)", "the lead", "planning/", "PROVENANCE-", "COVERAGE.md", "development stream", "summary report", "project report", INTERNAL_M2)
         (pat == "the lead" ? occursin(r"\bthe lead\b", txt) : occursin(pat, txt)) && push!(bad, "$(relpath(f, HTML)): internal text: $pat")
     end
     occursin(r"\bW[1-6]\b|\bS[1-25-6]\b", txt) && push!(bad, "$(relpath(f, HTML)): internal stream name (W1..W6 or S1..S6)")
