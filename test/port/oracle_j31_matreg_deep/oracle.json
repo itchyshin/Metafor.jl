@@ -1,0 +1,38 @@
+{
+  "R": "R version 4.6.0 (2026-04-24)",
+  "metafor": "5.3.4",
+  "Matrix": "1.7.5",
+  "nearpd": {
+    "rxx_cor_nearpd": {
+      "x": ["0x1p+0", "0x1.fae147ae147aep-1", "0x1.5fadafd113837p-4", "0x1.fae147ae147aep-1", "0x1p+0", "0x1.2482385404641p-2", "0x1.5fadafd113837p-4", "0x1.2482385404641p-2", "0x1p+0"],
+      "n": 3,
+      "mat": ["0x1p+0", "0x1.f5d5037c0a061p-1", "0x1.67b7b1c85d9f9p-4", "0x1.f5d5037c0a061p-1", "0x1p+0", "0x1.226bc152ebbe6p-2", "0x1.67b7b1c85d9f9p-4", "0x1.226bc152ebbe6p-2", "0x1p+0"],
+      "iterations": 15
+    },
+    "m2": {
+      "x": ["0x1p+0", "0x1.ccccccccccccdp-1", "-0x1.ccccccccccccdp-1", "0x1.ccccccccccccdp-1", "0x1p+0", "0x1.ccccccccccccdp-1", "-0x1.ccccccccccccdp-1", "0x1.ccccccccccccdp-1", "0x1p+0"],
+      "n": 3,
+      "mat": ["0x1p+0", "0x1.ffffff7f26a6dp-2", "-0x1.ffffff7f26a7p-2", "0x1.ffffff7f26a6dp-2", "0x1p+0", "0x1.ffffff7f26a66p-2", "-0x1.ffffff7f26a7p-2", "0x1.ffffff7f26a66p-2", "0x1p+0"],
+      "iterations": 15
+    },
+    "m3": {
+      "x": ["0x1p+0", "0x1.e666666666666p-1", "0x1.999999999999ap-4", "-0x1.999999999999ap-1", "0x1.e666666666666p-1", "0x1p+0", "0x1.ccccccccccccdp-1", "0x1.999999999999ap-3", "0x1.999999999999ap-4", "0x1.ccccccccccccdp-1", "0x1p+0", "0x1.6666666666666p-1", "-0x1.999999999999ap-1", "0x1.999999999999ap-3", "0x1.6666666666666p-1", "0x1p+0"],
+      "n": 4,
+      "mat": ["0x1p+0", "0x1.6b98863683ae6p-1", "0x1.23a395e62c5cbp-3", "-0x1.45706f1ccafaap-1", "0x1.6b98863683ae6p-1", "0x1p+0", "0x1.9893f1107ce31p-1", "0x1.7968fdad329dap-4", "0x1.23a395e62c5cbp-3", "0x1.9893f1107ce31p-1", "0x1p+0", "0x1.58e46dafc013ap-1", "-0x1.45706f1ccafaap-1", "0x1.7968fdad329dap-4", "0x1.58e46dafc013ap-1", "0x1p+0"],
+      "iterations": 21
+    }
+  },
+  "rbad": ["0x1p+0", "0x1.fae147ae147aep-1", "-0x1.fae147ae147aep-1", "0x1.3913e81450efep-3", "0x1.fae147ae147aep-1", "0x1p+0", "0x1.fae147ae147aep-1", "0x1.5fadafd113837p-4", "-0x1.fae147ae147aep-1", "0x1.fae147ae147aep-1", "0x1p+0", "0x1.2482385404641p-2", "0x1.3913e81450efep-3", "0x1.5fadafd113837p-4", "0x1.2482385404641p-2", "0x1p+0"],
+  "fit": {
+    "beta": ["0x1.68279b9643691p+25", "-0x1.76201484cc49fp+25", "0x1.29e95315589ffp+23"],
+    "sigma2_reml": "-0x1.78c5dcc8c10b7p+26",
+    "warnings": ["NaNs produced", "NaNs produced", "NaNs produced"],
+    "summary_print": ["", "          estimate  se  tval  df  pval  ci.lb  ci.ub   ", "x1   47206199.1739  NA    NA  97    NA     NA     NA   ", "x2  -49037353.0375  NA    NA  97    NA     NA     NA   ", "x3    9761961.5417  NA    NA  97    NA     NA     NA   ", "", "---", "Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1", "", "Residual standard error: NA on 97 degrees of freedom", "Multiple R-squared: 96773427.7502,  Adjusted R-squared: 99766420.3301", "F-statistic: -32.3333 on 3 and 97 DF,  p-value: 1.0000", ""],
+    "print": ["", "          estimate  se  tval  df  pval  ci.lb  ci.ub   ", "x1   47206199.1739  NA    NA  97    NA     NA     NA   ", "x2  -49037353.0375  NA    NA  97    NA     NA     NA   ", "x3    9761961.5417  NA    NA  97    NA     NA     NA   ", "", "---", "Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1", ""]
+  },
+  "vcalc": {
+    "vi": [0.1, 0.2, 0.3],
+    "rho": -0.6,
+    "V": ["0x1.999999999999ap-4", "-0x1.21a184d712dbcp-4", "-0x1.62b958118bb6bp-4", "-0x1.21a184d712dbcp-4", "0x1.9999999999999p-3", "-0x1.f5a7ce4f779bdp-4", "-0x1.62b958118bb6bp-4", "-0x1.f5a7ce4f779bdp-4", "0x1.3333333333332p-2"]
+  }
+}

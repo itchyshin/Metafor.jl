@@ -391,7 +391,10 @@ estimate" of the pooled effect under infinite precision. Counterpart of R's `reg
 - `ret_fit`: if `true`, printing the result (`rtext_regtest`) also shows the fitted model, as R's `ret.fit = TRUE`.
   The fit is always kept in the result (`"fit"`).
 
-Returns a `Dict{String,Any}` keyed by R's element names (test statistic, p-value, fitted coefficients, ...).
+Returns a `RegtestResult` keyed by R's element names (`model`, `predictor`, `zval`, `pval`, `dfs`, `ddf`, `method`, `digits`,
+`ret.fit`, `fit`, `est`, `ci.lb`, `ci.ub`). `fit` is the auxiliary model: an `RmaUni` fit for `model = "rma"`, and for
+`model = "lm"` the parts of R's `lm` object (`coefficients`, `residuals`, `fitted_values`, `effects`, `weights`, `rank`,
+`assign`, `qr`, `df_residual`, `model`).
 
 # Example
 ```julia
@@ -476,19 +479,15 @@ function regtest(x; vi=nothing, sei=nothing, ni=nothing, subset=nothing, data=no
     else
         w = 1 ./ vi_
         (all(isfinite, w) && all(isfinite, X) && all(isfinite, yi)) || error("NA/NaN/Inf in 'x'")   # R: lm(yi ~ 0 + X, weights = 1/vi)
-        XtWX = X' * (w .* X)
-        inv = Symmetric(XtWX) \ Matrix(1.0*LinearAlgebra.I, size(X, 2), size(X, 2))
-        b = inv * (X' * (w .* yi))
-        r = yi .- X * b
-        df = length(yi) - size(X, 2)
-        # R: summary.lm() gives NaN standard errors, t and p values when there are no residual degrees of freedom
-        s2 = df > 0 ? sum(w .* r .^ 2) / df : NaN
-        se = sqrt.(s2 .* diag(inv))
+        # R: fit <- lm(yi ~ 0 + X, weights = 1/vi); tmp <- summary(fit): the "lm" object of lm.wfit() (_diag_lm_wfit)
+        fitobj = _diag_lm_wfit(X, yi, w, xcn)
+        b, se = _diag_summary_lm_coef(fitobj)            # coef(tmp)[, 1:2], in the order of qr$pivot
+        df = fitobj.df_residual
         t = b ./ se
+        # R: summary.lm() gives NaN standard errors, t and p values when there are no residual degrees of freedom
         pv = df > 0 ? 2 .* ccdf.(TDist(df), abs.(t)) : fill(NaN, length(t))
         zval = t[p + 1]; pval = pv[p + 1]; ddf = df
         fit_beta = b; fit_se = se; fit_tau2 = nothing
-        fitobj = (lm=true, X=copy(X), yi=copy(yi), vi=copy(vi_), names=copy(xcn))   # what print.regtest() needs of summary(lm())
     end
     est = ci_lb = ci_ub = nothing
     if predictor in ("sei", "vi", "ninv", "sqrtninv") && p == 1 && all(abs.(X[:, 1] .- 1) .< 1e-08)
@@ -503,10 +502,131 @@ function regtest(x; vi=nothing, sei=nothing, ni=nothing, subset=nothing, data=no
     end
     out = Dict{String,Any}("model" => model, "predictor" => predictor, "zval" => zval, "pval" => pval, "dfs" => ddf, "ddf" => ddf,
                             "method" => model == "rma" ? fit.method : nothing, "est" => est, "ci.lb" => ci_lb, "ci.ub" => ci_ub,
-                            "fit.beta" => fit_beta, "fit.se" => fit_se, "fit.tau2" => fit_tau2, "ret.fit" => ret_fit, "fit" => fitobj)
+                            "ret.fit" => ret_fit, "fit" => fitobj)
     xdig = _diag_resdigits(x, digits)
     xdig === nothing || (out["digits"] = xdig)
-    return RegtestResult(out)
+    # R: class(res) <- "regtest". The class does not inherit from the model (unlike rma.uni.trimfill or robust.rma), so the
+    # fields of the auxiliary model are not elements of the result: they are reached through res.fit only. The empty second
+    # argument is the "model the result extends" of RResult: none, so RResult does not forward properties to out["fit"].
+    return RegtestResult(out, (;))
+end
+
+# R: lm.wfit(x, y, w) as called by lm(yi ~ 0 + X, weights = 1/vi): z <- .Call(C_Cdqrls, x * wts, y * wts, tol = 1e-7, FALSE)
+# with wts <- sqrt(w) (LINPACK dqrdc2, then dqrsl with job 1110: Q'y, b and the residuals), then
+#   coef[r2] <- NA (columns pivoted out); coef[pivot] <- coef; residuals <- z$residuals / wts; fitted.values <- y - residuals;
+# and lm() adds assign (one term X: 1 for every column), df.residual = n - rank and the model frame (yi, X, (weights)).
+# The elements keep R's names with '.' written as '_'; `names` holds the column names of X (R's names of the coefficients are
+# "X" followed by these). The arithmetic of dqrdc2 / dqrsl and of the reference BLAS (dnrm2, ddot, daxpy with fused
+# multiply-add) is that of _gl_dqrls (glmm_engine.jl).
+function _diag_lm_wfit(X::AbstractMatrix, y::AbstractVector, w::AbstractVector, xcn; tol::Float64=1e-7)
+    n, p = size(X)
+    wts = sqrt.(w)
+    x = Matrix{Float64}(X .* wts); yw = Vector{Float64}(y .* wts)
+    # dqrdc2: Householder QR with R's limited column pivoting
+    qraux = zeros(p); work1 = zeros(p); work2 = zeros(p); jpvt = collect(1:p)
+    for j in 1:p
+        qraux[j] = _ref_dnrm2(view(x, :, j)); work1[j] = qraux[j]; work2[j] = qraux[j] == 0 ? 1.0 : qraux[j]
+    end
+    k = p + 1
+    for l in 1:min(n, p)
+        while !(l >= k || qraux[l] >= work2[l] * tol)
+            for i in 1:n
+                t = x[i, l]
+                for j in (l + 1):p
+                    x[i, j - 1] = x[i, j]
+                end
+                x[i, p] = t
+            end
+            i = jpvt[l]; t = qraux[l]; tt = work1[l]; ttt = work2[l]
+            for j in (l + 1):p
+                jpvt[j - 1] = jpvt[j]; qraux[j - 1] = qraux[j]; work1[j - 1] = work1[j]; work2[j - 1] = work2[j]
+            end
+            jpvt[p] = i; qraux[p] = t; work1[p] = tt; work2[p] = ttt
+            k -= 1
+        end
+        l == n && break
+        nrmxl = _ref_dnrm2(view(x, l:n, l))
+        nrmxl == 0 && continue
+        x[l, l] != 0 && (nrmxl = copysign(nrmxl, x[l, l]))
+        sc = 1.0 / nrmxl
+        for i in l:n
+            x[i, l] *= sc
+        end
+        x[l, l] = 1.0 + x[l, l]
+        for j in (l + 1):p
+            t = -_ref_ddot(view(x, l:n, l), view(x, l:n, j)) / x[l, l]
+            for i in l:n
+                x[i, j] = fma(t, x[i, l], x[i, j])
+            end
+            if qraux[j] != 0
+                tt = max(1.0 - (abs(x[l, j]) / qraux[j])^2, 0.0)
+                if abs(tt) < 1e-6
+                    qraux[j] = _ref_dnrm2(view(x, (l + 1):n, j)); work1[j] = qraux[j]
+                else
+                    qraux[j] *= sqrt(tt)
+                end
+            end
+        end
+        qraux[l] = x[l, l]; x[l, l] = -nrmxl
+    end
+    k = min(k - 1, n)
+    # dqrls: dqrsl(job = 1110) for the one response: qty (R's effects), b, rsd; b of the columns pivoted out is 0
+    qty = copy(yw); rsd = copy(yw); b = zeros(p)
+    if k > 0
+        ju = min(k, n - 1)
+        if ju == 0                                          # dqrsl: n = 1
+            b[1] = x[1, 1] != 0 ? yw[1] / x[1, 1] : b[1]
+            rsd[1] = 0.0
+        else
+            for j in 1:ju
+                qraux[j] == 0 && continue
+                temp = x[j, j]; x[j, j] = qraux[j]
+                t = -_ref_ddot(view(x, j:n, j), view(qty, j:n)) / x[j, j]
+                for i in j:n
+                    qty[i] = fma(t, x[i, j], qty[i])
+                end
+                x[j, j] = temp
+            end
+            b[1:k] = qty[1:k]
+            rsd[(k + 1):n] = qty[(k + 1):n]; rsd[1:k] .= 0.0
+            for j in k:-1:1
+                x[j, j] == 0 && break
+                b[j] /= x[j, j]
+                t = -b[j]
+                for i in 1:(j - 1)
+                    b[i] = fma(t, x[i, j], b[i])
+                end
+            end
+            for j in ju:-1:1
+                qraux[j] == 0 && continue
+                temp = x[j, j]; x[j, j] = qraux[j]
+                t = -_ref_ddot(view(x, j:n, j), view(rsd, j:n)) / x[j, j]
+                for i in j:n
+                    rsd[i] = fma(t, x[i, j], rsd[i])
+                end
+                x[j, j] = temp
+            end
+        end
+    end
+    coef = copy(b); coef[(k + 1):p] .= NaN                  # R: coef[r2] <- NA
+    jpvt != 1:p && (coef[jpvt] = copy(coef))                # R: if (z$pivoted) coef[pivot] <- coef
+    res = rsd ./ wts
+    return (coefficients=coef, residuals=res, fitted_values=y .- res, effects=qty, weights=collect(Float64, w), rank=k,
+            assign=fill(1, p), qr=(qr=x, qraux=qraux, pivot=jpvt, tol=tol, rank=k), df_residual=n - k,
+            model=Dict{String,Any}("yi" => collect(Float64, y), "X" => Matrix{Float64}(X), "(weights)" => collect(Float64, w)),
+            names=String.(xcn))
+end
+
+# R: summary.lm(fit)$coefficients[, 1:2]: est <- coefficients[pivot[1:rank]], se <- sqrt(diag(chol2inv(qr[1:rank, 1:rank])) * resvar)
+# with resvar <- sum(weights * residuals^2) / df.residual (NaN when df.residual is 0)
+function _diag_summary_lm_coef(f)
+    k = f.rank; p1 = 1:k
+    rdf = f.df_residual
+    resvar = rdf > 0 ? sum(f.weights .* f.residuals .^ 2) / rdf : NaN
+    Rinv = inv(UpperTriangular(f.qr.qr[p1, p1]))
+    est = f.coefficients[f.qr.pivot[p1]]
+    se = sqrt.(vec(sum(abs2, Rinv; dims=2)) .* resvar)     # diag(R^-1 R^-T)
+    return est, se
 end
 
 # R: digits of the result. Not given: .get.digits(xdigits=x$digits) for a model, .set.digits() (4) for vectors. Given:

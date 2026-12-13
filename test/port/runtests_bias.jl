@@ -153,6 +153,18 @@ function extract(fn, r)
     end
     fn == "hettest" && return Dict(k => (k == "df" ? [t === nothing ? nothing : t for t in v] : v) for (k, v) in r if k != "statistic.boot") |>
                               d -> merge(d, haskey(r, "statistic.boot") ? Dict("statistic.boot" => r["statistic.boot"]) : Dict())
+    fn == "regtest" && begin
+        # R's regtest element is `fit` (the auxiliary rma.uni or lm fit); the oracle's fit.beta / fit.se / fit.tau2 are read from it
+        # (make-w4-bias.R: r$fit$beta, r$fit$se, r$fit$tau2 for "rma"; coef(r$fit), summary(r$fit)$coefficients[, 2] for "lm").
+        f = r["fit"]
+        d = Dict{String,Any}(string(k) => v for (k, v) in r)
+        if r["model"] == "rma"
+            d["fit.beta"] = f.beta; d["fit.se"] = f.se; d["fit.tau2"] = MP._diag_tau2(f)
+        else
+            d["fit.beta"], d["fit.se"] = MP._diag_summary_lm_coef(f); d["fit.tau2"] = nothing
+        end
+        return d
+    end
     return r
 end
 

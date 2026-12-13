@@ -364,17 +364,12 @@ function _rma_ls_fit_general(yi, vi, X, Zm_, Zopt, mZ, afix, amin, amax, unbound
         String(con[:hesspack]) == "numDeriv" ||
             throw(NotImplementedInPort("hesspack='$(con[:hesspack])' is not available with link='identity' or optbeta=TRUE."))
         hc = con[:hessianCtrl]
-        r = 8
-        if hc !== nothing
-            for (kk, v) in pairs(hc)
-                String(kk) == "r" && (r = Int(v))
-            end
-        end
         hfun(par) = _ll_rma_ls_r(par, yi, vi, X, Zopt, reml, alpha_hes, beta_hes, randhet ? omega2_hes : NaN,
                                  con[:REMLf], link, amin, amax, false, htransf, con[:tau2_min], con[:tau2_max], optbeta, randhet)
         idx = findall(hest)
         expand(u) = (x = copy(hesspars); x[idx] = u; x)
-        Hs = _numderiv_hessian(u -> hfun(expand(u)), hesspars[idx]; r=r)
+        # R: method.args = con$hessianCtrl (r = 8 unless given), numderiv.jl
+        Hs = numderiv_hessian(u -> hfun(expand(u)), hesspars[idx]; method_args=numderiv_ctrl(hc, 8))
         Hfull = fill(NaN, npar, npar)
         Hfull[idx, idx] = Hs
         H = Hfull[pos_alpha, pos_alpha]

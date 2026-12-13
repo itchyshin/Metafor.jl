@@ -32,7 +32,7 @@ function _vc_nearpd_corr(x::AbstractMatrix; eig_tol=1e-6, conv_tol=1e-7, posd_to
     while iter < maxit && !converged
         Y = X
         R = Y - D_S
-        e = eigen(Symmetric(R))
+        e = eigen(Symmetric(R, :L))      # R: eigen(symmetric = TRUE) reads the lower triangle (LAPACK dsyevr, uplo = "L")
         ord = sortperm(e.values, rev=true)
         d = e.values[ord]; Q = e.vectors[:, ord]
         p = d .> eig_tol * d[1]
@@ -47,7 +47,7 @@ function _vc_nearpd_corr(x::AbstractMatrix; eig_tol=1e-6, conv_tol=1e-7, posd_to
         iter += 1
         converged = conv <= conv_tol
     end
-    e = eigen(Symmetric(X))
+    e = eigen(Symmetric(X, :L))
     ord = sortperm(e.values, rev=true)
     d = e.values[ord]; Q = e.vectors[:, ord]
     Eps = posd_tol * abs(d[1])
@@ -58,7 +58,10 @@ function _vc_nearpd_corr(x::AbstractMatrix; eig_tol=1e-6, conv_tol=1e-7, posd_to
         D = sqrt.(max.(Eps, o_diag) ./ diag(X))
         X = D .* X .* D'
     end
-    return Matrix(X)
+    for i in 1:n                         # R: if (corr) diag(X) <- 1 (also after the eigenvalue floor)
+        X[i, i] = 1.0
+    end
+    return Matrix(Symmetric(X, :U))      # R: the result is a dpoMatrix (x = as.vector(X)); as.matrix() mirrors the upper triangle
 end
 
 """

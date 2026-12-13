@@ -263,7 +263,7 @@ end
 
 # R: print(summary(lm(yi ~ 0 + X, weights = 1/vi))) with digits = max(3, getOption("digits") - 3) = 4
 function _trp_print_summary_lm(io, fit; digits::Integer=4)
-    X = fit.X; yi = fit.yi; w = 1 ./ fit.vi
+    X = fit.model["X"]; yi = fit.model["yi"]; w = fit.weights          # regtest()'s lm object (_diag_lm_wfit in bias.jl)
     n, p = size(X)
     rdf = n - p
     rdf < 1 && throw(ArgumentError("print of a weighted lm with no residual degrees of freedom is not supported."))

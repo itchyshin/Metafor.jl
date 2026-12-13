@@ -25,7 +25,11 @@ Reference grid returned by [`emmprep`](@ref) (R: an `emmGrid` of the emmeans pac
 `bhat` and `V` (coefficients and their var-cov matrix, `intrcpt` renamed `(Intercept)`), `names` (coefficient
 names), `df`, `sigma`, `tran` (name of the transformation or `nothing`), `levels` (ordered `name => values` pairs: the
 levels of each predictor in the grid), `grid` (ordered `name => column` pairs, one row per grid point) and `linfct`
-(the model matrix of the grid). Estimated marginal means: [`emmeans`](@ref).
+(the model matrix of the grid), and `call`: the arguments that R's `emmprep()` hands to `emmeans::qdrg()`, which R
+keeps in the grid as `g@model.info\$call` (a NamedTuple `formula` (as extracted from the fit, not expanded), `data` (the
+data of the fit after `subset` and the removal of missing values, or the `data` argument), `coef`, `vcov`, `df`,
+`sigma`, then `tran`, `at`, `cov_reduce`, `cov_keep` when given; R's `contrasts`, which qdrg adds itself, is not
+kept). Estimated marginal means: [`emmeans`](@ref).
 """
 struct EmmGrid
     formula::String
@@ -39,6 +43,7 @@ struct EmmGrid
     levels::Vector{Pair{String,Vector{Any}}}
     grid::Vector{Pair{String,Vector{Any}}}
     linfct::Matrix{Float64}
+    call::NamedTuple                                # R: g@model.info$call (the arguments handed to qdrg)
 end
 
 function Base.show(io::IO, g::EmmGrid)
@@ -114,6 +119,8 @@ end
 
 # R (emmprep): dat <- x$data; dat[x$subset, ]; dat[x$not.na, ]
 function _emm_fit_data(x)
+    # R: a selection model is built as `res <- x` from the input model, so data, subset and not.na are the input model's
+    (x isa RmaUniSelmodel && getfield(x, :uni) !== nothing) && (x = getfield(x, :uni))
     c = rcall(x)
     d = c === nothing ? nothing : c[:data]
     d === nothing && throw(ErrorException("Cannot use function when the model object does not contain the original data."))
@@ -230,7 +237,7 @@ end
 """
     emmprep(x; verbose=false, data, df, sigma, tran, at, cov_reduce=true, cov_keep=2) -> EmmGrid
 
-R's `emmprep()` for `rma.uni`, `rma.ls`, `rma.mv` and `rma.glmm` fits: the reference grid that R builds with
+R's `emmprep()` for `rma.uni`, `rma.ls`, `rma.mv`, `rma.glmm` and `selmodel` fits: the reference grid that R builds with
 `emmeans::qdrg()` from the model formula, the data of the fit (rows of `subset` and without missing values; `data`
 replaces them), the coefficients and their var-cov matrix, the degrees of freedom (`Inf` for `test = "z"`, else the
 smallest `ddf`), `sigma = sqrt(tau2)` and the transformation implied by the measure. `at` (a NamedTuple, Dict or
@@ -243,7 +250,7 @@ res = rma(dat.yi, dat.vi; mods="~ alloc", data=dat, measure="RR")
 emmeans(emmprep(res), "~ alloc"; type="response")
 ```
 """
-function emmprep(x::Union{RmaUni,RmaLs,RmaMv,RmaGlmm}; verbose::Bool=false, data=nothing, df=nothing, sigma=nothing, tran=nothing, at=nothing,
+function emmprep(x::Union{RmaUni,RmaLs,RmaMv,RmaGlmm,RmaUniSelmodel}; verbose::Bool=false, data=nothing, df=nothing, sigma=nothing, tran=nothing, at=nothing,
                  cov_reduce=true, cov_keep::Integer=2)
     hasproperty(x, :coef_na) && any(x.coef_na) &&
         throw(ErrorException("Cannot use function when some redundant predictors were dropped from the model."))
@@ -280,8 +287,15 @@ function emmprep(x::Union{RmaUni,RmaLs,RmaMv,RmaGlmm}; verbose::Bool=false, data
         sp && println()
     end
     r2 = tran === nothing && x.measure in ("ZR2", "ZR2F")
+    # R: do.call(emmeans::qdrg, c(list(formula = formula, data = dat, coef = b, vcov = vb, df = ddf, sigma = sigma), ddd))
+    extra = Pair{Symbol,Any}[]
+    tran === nothing || push!(extra, :tran => tran)
+    at === nothing || push!(extra, :at => at)
+    cov_reduce === true || push!(extra, :cov_reduce => cov_reduce)
+    cov_keep == 2 || push!(extra, :cov_keep => cov_keep)
+    call = (; formula=f, data=cols, coef=a.bhat, vcov=a.V, df=a.df, sigma=a.sigma, extra...)
     # R (qdrg): update.formula(formula, response ~ .) stores the expanded form, e.g. "~a * b" -> "~a + b + a:b"
-    return EmmGrid(update_formula(f, "~ ."), a.bhat, a.V, a.names, a.df, a.sigma, tr, r2, levels, grid, X)
+    return EmmGrid(update_formula(f, "~ ."), a.bhat, a.V, a.names, a.df, a.sigma, tr, r2, levels, grid, X, call)
 end
 
 # R: .chkclass(class(x), must = "rma")

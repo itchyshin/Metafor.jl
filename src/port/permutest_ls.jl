@@ -118,6 +118,7 @@ function permutest_ls(x::RmaLs; exact=false, iter=1000, btt=nothing, att=nothing
     tol === nothing || (con["comptol"] = tol)
     comptol = con["comptol"]
     exact == "i" && (skip_beta = true; skip_alpha = true)
+    coefnames0 = x.coefnames; alphanames0 = x.alphanames    # R: the refit below gets mods = x$X and scale = x$Z, whose column names are kept
     if btt !== nothing || att !== nothing
         bt = _set_btt(btt === nothing ? x.btt : btt, x.p, x.int_incl, x.coefnames)
         at = _set_btt(att === nothing ? x.att : att, x.q, x.Z_int_incl, x.alphanames)
@@ -236,7 +237,7 @@ function permutest_ls(x::RmaLs; exact=false, iter=1000, btt=nothing, att=nothing
     out["ddf.alpha"] = x.ddf_alpha; out["int.only"] = x.int_only; out["int.incl"] = x.int_incl
     out["Z.int.only"] = Z_int_only; out["Z.int.incl"] = x.Z_int_incl; out["permci"] = false
     out["alternative"] = con["alternative"]; out["p2defn"] = con["p2defn"]; out["stat"] = con["stat"]
-    out["coefnames"] = x.coefnames; out["alpha.names"] = x.alphanames       # R: rownames of beta and alpha, used for the plot titles
+    out["coefnames"] = coefnames0; out["alpha.names"] = alphanames0       # R: rownames of beta and alpha, used for the plot titles
     out["class"] = ["permutest.rma.ls", "permutest.rma.uni"]      # R: class(x), so plot_permutest() accepts the result
     out
 end

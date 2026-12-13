@@ -1041,7 +1041,8 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     # the Hessian of the log-likelihood `fh` at `xh` with the package chosen by control hesspack (R: hescall)
     function sel_hessian(fh, xh)
         if con["hesspack"] == "numDeriv"
-            return _numderiv_hessian(fh, xh; r=hessctrl[:r], d=hessctrl[:d], eps_=hessctrl[:eps], v=hessctrl[:v])
+            # R: numDeriv::hessian(.selmodel.ll, x, method.args = con$hessianCtrl), r = 6 unless given (numderiv.jl)
+            return numderiv_hessian(fh, xh; method_args=numderiv_ctrl(con["hessianCtrl"], 6))
         elseif con["hesspack"] == "pracma"
             return _sel_pracma_hessian(fh, xh, Float64(hessctrl[:h]))
         else

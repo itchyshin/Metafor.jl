@@ -372,3 +372,6 @@ function _minimize_bfgs(f, g, x0::Vector{Float64}; gtol=1e-11, maxiter=5000)
     end
     return x
 end
+
+# numDeriv::genD / numDeriv::hessian, line for line (method.args as R passes them)
+include("numderiv.jl")

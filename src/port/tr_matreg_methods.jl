@@ -89,7 +89,7 @@ function matreg_print(io::IO, s::MatregSummary; digits=nothing, signif_stars::Bo
     x = s.fit
     matreg_print(io, x; digits=d, signif_stars=signif_stars, signif_legend=signif_legend)
     if x.test == "t"
-        print(io, "Residual standard error: ", _rfmtx(sqrt(x.sigma2_reml), d.se), " on ", _rnum(x.Fdf[2]), " degrees of freedom\n")
+        print(io, "Residual standard error: ", _rfmtx(_mr_sqrt(x.sigma2_reml), d.se), " on ", _rnum(x.Fdf[2]), " degrees of freedom\n")
         print(io, "Multiple R-squared: ", _rfmtx(x.R2, d.het), ",  Adjusted R-squared: ", _rfmtx(x.R2adj, d.het), "\n")
         print(io, "F-statistic: ", _rfmtx(x.F, d.test), " on ", _rnum(x.Fdf[1]), " and ", _rnum(x.Fdf[2]), " DF,  p-value: ",
               _rfmtp(x.Fp, d.pval))

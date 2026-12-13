@@ -285,6 +285,17 @@ _rtext_of(x::InflRma, d) = rtext_infl(x; digits=d)
 const VifRma = RResult{:vif}
 _rtext_of(x::VifRma, d) = rtext_vif(x; digits=d)
 
+# trimfill: R's rma.uni.trimfill object is the rma.uni refit plus fill, k0, se.k0, side, k0.est and p.k0. It has no element
+# "fit", and the RmaUni fields user_control and coefnames are not elements of R's rma.uni object: the port keeps them for its
+# own use (x["fit"], x.coefnames, x.user_control) but does not list them; propertynames(x, true) does. Names listed by both
+# the result and the refit (ids, slab, slab.null, k.all) are listed once, as R's names are unique.
+const _TF_HIDDEN = (:fit, :user_control, :coefnames)
+function Base.propertynames(x::TrimfillRma, private::Bool=false)
+    pn = unique(invoke(propertynames, Tuple{RResult,Bool}, x, private))
+    return Tuple(private ? pn : filter(s -> !(s in _TF_HIDDEN), pn))
+end
+Base.hasproperty(x::TrimfillRma, s::Symbol) = s in propertynames(x, true)
+
 # trimfill: R's print.rma.uni() of an rma.uni.trimfill object
 function Base.show(io::IO, ::MIME"text/plain", x::TrimfillRma)
     fit = x["fit"]

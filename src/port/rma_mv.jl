@@ -1447,15 +1447,10 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
         # columns that are (essentially) all zero (fixed elements) are dropped first
         vb = fill(NaN, p, p)
         hfb(x) = (r = _mv_ll(x, ctx); r === nothing ? Inf : (v = reml ? -r.llREML : -r.llML; isnan(v) ? Inf : v))
-        hcr = 8
         hc = get(uc, :hessianCtrl, nothing)
-        if hc !== nothing
-            for (kk, vv) in pairs(hc)
-                String(kk) == "r" && (hcr = Int(vv))
-            end
-        end
         hb = try
-            _numderiv_hessian(hfb, par; r=hcr)
+            # R: method.args = con$hessianCtrl (r = 8 unless given), numderiv.jl
+            numderiv_hessian(hfb, par; method_args=numderiv_ctrl(hc, 8))
         catch
             nothing
         end
@@ -1564,11 +1559,12 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
         hess = try
             if cv == "varcov"
                 x0 = vcat(sigma2_hat, tau2_hat, cov1, gamma2_hat, cov2)
-                _numderiv_hessian(x -> hfun(x, false, true, (false, false)), x0; r=8)
+                numderiv_hessian(x -> hfun(x, false, true, (false, false)), x0; method_args=numderiv_ctrl(get(uc, :hessianCtrl, nothing), 8))
             else
                 x0 = cv == "transf" ? par : vcat(sigma2_hat, tau2_hat, rho_hat, gamma2_hat, phi_hat)
                 ch = cv == "transf" ? (chol_ctl[1], chol_ctl[2]) : (false, false)
-                _numderiv_hessian(x -> hfun(x, cv == "transf", false, ch), x0; r=8)
+                # R: numDeriv::hessian(..., method.args = con$hessianCtrl), r = 8 unless given (numderiv.jl)
+                numderiv_hessian(x -> hfun(x, cv == "transf", false, ch), x0; method_args=numderiv_ctrl(get(uc, :hessianCtrl, nothing), 8))
             end
         catch
             @warn "Error when trying to compute the Hessian."

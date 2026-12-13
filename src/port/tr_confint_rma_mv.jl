@@ -359,19 +359,20 @@ function _predict_rma_mv_r(x::RmaMv; newmods=nothing, intercept=nothing, tau2_le
     fromfit = newmods === nothing && !x.int_only
     slab = fromfit ? String.(x.slab) : (k_new == 1 ? [""] : string.(1:k_new))
     na = _naact(na_action)
-    keep = (fromfit && na == :omit) ? Vector{Bool}(x.not_na) : trues(k_new)
+    # R: na.omit keeps the fitted rows when predicting from the fit, and otherwise (newmods) the rows whose predicted value is not NA
+    keep = na != :omit ? trues(k_new) : fromfit ? Vector{Bool}(x.not_na) : Vector{Bool}(.!isnan.(pred))
     (na == :fail && fromfit && any(.!x.not_na)) && throw(ErrorException("Missing values in results."))
     sel(v) = v[keep]
-    ex_ = Dict{Symbol,Any}(:digits => _digits9(digits, x), :pred_type => "location", :pi_se => sel(pi_se))
+    ex_ = Dict{Symbol,Any}(:digits => _digits9(digits, x), :pred_type => "location", :pi_se => pi_se)   # R: `out$pi.se <- pi.se` is not subset to the fitted rows (length k.new, NA for rows with a missing moderator)
     # R: for a GEN or GDIAG structure the prediction and credibility interval bounds, pi.se and the level elements are removed
     gen_ = any(s -> s in ("GEN", "GDIAG"), x.struct_)
     if gen_
         delete!(ex_, :pi_se); ex_[:nopi] = true
     end
     (_isFE(x.method) || any(s -> s in ("GEN", "GDIAG"), x.struct_)) || (ex_[:cr_lb] = sel(pi_lb); ex_[:cr_ub] = sel(pi_ub))
-    x.test != "z" && (ex_[:ddf] = sel(collect(core.ddf)))
+    x.test != "z" && (ex_[:ddf] = collect(core.ddf))      # R: `out$ddf <- ddf`, not subset
     ex_[:pi_dist] = core.pi_dist
-    core.pi_dist == "t" && (ex_[:pi_ddf] = sel(collect(core.pi_ddf)))
+    core.pi_dist == "t" && (ex_[:pi_ddf] = collect(core.pi_ddf))   # R: `out$pi.ddf <- pi.ddf`, not subset
     (core.tau2_level === nothing || gen_) || (ex_[:tau2_level] = sel(core.tau2_level))
     (core.gamma2_level === nothing || gen_) || (ex_[:gamma2_level] = sel(core.gamma2_level))
     addx && (ex_[:X] = X_new[keep, :]; ex_[:Xnames] = x.coefnames)

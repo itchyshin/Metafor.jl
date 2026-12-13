@@ -1823,7 +1823,8 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
         vcov_a = fill(NaN, q, q)
         H = fill(NaN, q, q)
         if !skiphes && !isempty(free)
-            Hf = _numderiv_hessian(af -> negll(expand(af)), a_hat[free]; r=8)
+            # R: method.args = con$hessianCtrl (r = 8 unless given), numderiv.jl
+            Hf = numderiv_hessian(af -> negll(expand(af)), a_hat[free]; method_args=numderiv_ctrl(con[:hessianCtrl], 8))
             H[free, free] = Hf
             iH = _chol2inv(Hf)
             if iH === nothing || any(!isfinite, iH)
