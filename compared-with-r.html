@@ -1107,7 +1107,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Showing a MatregConfint object prints R's formatted table of the intervals.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Implemented.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 1 case set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output).</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-confint-rma" data-native="rtext">
@@ -1221,7 +1221,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Showing a Matreg object prints R's text for print.matreg.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Print, summary, confint and predict for matreg objects are implemented (matreg_print, matreg_summary, matreg_confint, matreg_predict).</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 1 case set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output).</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-permutest-rma-uni" data-native="rtext_permutest">
@@ -1323,7 +1323,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Showing a MatregSummary object prints R's text.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Implemented.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 1 case set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output).</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-summary-rma" data-native="rtext">
@@ -1357,7 +1357,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns a MatregSummary object that prints as R's summary.matreg does.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Implemented (matreg_summary).</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 1 case set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-summary-rma" data-native="summary">
@@ -1678,7 +1678,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>R returns an object of class matreg with the elements tab, vb, R2, F, QM and others. Julia returns a Matreg struct with the same fields (dots become underscores, for example df_residual, sigma2_ml).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>R, n and V are keywords in Julia.</li><li>R can be a plain matrix or a named tuple (mat=..., names=[...]); y is a 1-based index, a name (R's partial matching) or a formula string.</li><li>Printing, summary, confint and predict for the result are implemented (matreg_print, matreg_summary, matreg_confint, matreg_predict).</li><li>The digits argument and the extra ... arguments of R are not accepted.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 1 case set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">(23 of 23 R cases at 1e-10); print, summary, confint and predict for matreg objects are implemented and counted Done in the 1 December check This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-metafor-news" data-native="none">
