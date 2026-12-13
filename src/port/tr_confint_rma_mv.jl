@@ -358,12 +358,15 @@ function _predict_rma_mv_r(x::RmaMv; newmods=nothing, intercept=nothing, tau2_le
     end
     fromfit = newmods === nothing && !x.int_only
     slab = fromfit ? String.(x.slab) : (k_new == 1 ? [""] : string.(1:k_new))
+    # R: x$slab (whole numbers 1..k when no labels were given: slab.null) or seq_len(k.new); "" is text (read by getproperty(::PredictRma, :slab))
+    slab_int = fromfit ? x.slab_null : k_new != 1
     na = _naact(na_action)
     # R: na.omit keeps the fitted rows when predicting from the fit, and otherwise (newmods) the rows whose predicted value is not NA
     keep = na != :omit ? trues(k_new) : fromfit ? Vector{Bool}(x.not_na) : Vector{Bool}(.!isnan.(pred))
     (na == :fail && fromfit && any(.!x.not_na)) && throw(ErrorException("Missing values in results."))
     sel(v) = v[keep]
     ex_ = Dict{Symbol,Any}(:digits => _digits9(digits, x), :pred_type => "location", :pi_se => pi_se)   # R: `out$pi.se <- pi.se` is not subset to the fitted rows (length k.new, NA for rows with a missing moderator)
+    slab_int && (ex_[:slab_int] = true)
     # R: for a GEN or GDIAG structure the prediction and credibility interval bounds, pi.se and the level elements are removed
     gen_ = any(s -> s in ("GEN", "GDIAG"), x.struct_)
     if gen_

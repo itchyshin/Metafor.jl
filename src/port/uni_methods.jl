@@ -341,9 +341,11 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
     end
     fromfit = pred_mui ? (newmods === nothing && !x.int_only) : (newscale === nothing)
     slab = fromfit ? x.slab : string.(1:k_new)
-    (!fromfit && pred_mui && rnames !== nothing) && (slab = rnames)
-    k_new == 1 && !fromfit && (rnames === nothing || !pred_mui) && (slab = [""])
-    k_new == 1 && x.int_only && newmods === nothing && (slab = [""])
+    # R: x$slab (whole numbers 1..k when no labels were given) or seq_len(k.new); rnames and "" are text
+    slab_int = fromfit ? (hasproperty(x, :slab_null) && x.slab_null === true) : true
+    (!fromfit && pred_mui && rnames !== nothing) && (slab = rnames; slab_int = false)
+    k_new == 1 && !fromfit && (rnames === nothing || !pred_mui) && (slab = [""]; slab_int = false)
+    k_new == 1 && x.int_only && newmods === nothing && (slab = [""]; slab_int = false)
     not_na = trues(k_new)
     if na == :omit
         not_na = fromfit ? x.not_na : .!isnan.(pred)
@@ -365,6 +367,7 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
     probval !== nothing && (ex_[:prob] = sel(probval))
     addx && (ex_[:X] = X_new[not_na, :]; ex_[:Xnames] = x.coefnames)
     (ls && addz && @isdefined(Z_new)) && (ex_[:Z] = Z_new[not_na, :]; ex_[:Znames] = x.alphanames)
+    slab_int && (ex_[:slab_int] = true)     # read by getproperty(::PredictRma, :slab) (print_s5.jl); not an R element
     ex_[:digits] = _digits9(digits, x)      # R: .get.digits(): nine values, the default is x$digits
     ex_[:pred_type] = pred_mui ? "location" : "scale"
     x.test != "z" && (ex_[:ddf] = ddf)
@@ -424,6 +427,20 @@ end
 const _RANDOM_NAMES = ["tau^2", "tau", "I^2(%)", "H^2"]
 Confint(a, b, c, d, e, f, g) = Confint(a, b, c, d, e, f, g, nothing, _RANDOM_NAMES)
 Confint(a, b, c, d, e, f, g, h) = Confint(a, b, c, d, e, f, g, h, _RANDOM_NAMES)
+# R (confint.rma.uni / .rma.mh / .rma.peto / .rma.ls / .rma.mv): the list holds fixed (if requested), random (if requested), digits and,
+# with random, ci.null, lb.sign, ub.sign; only confint.rma.uni adds tau2.min (the port holds NaN there for the other fits).
+# fixed_names and random_names are the row names of the matrices (R's dimnames), listed with private = true.
+function Base.propertynames(x::Confint, private::Bool=false)
+    private && return fieldnames(Confint)
+    rd = getfield(x, :random) !== nothing
+    out = Symbol[]
+    getfield(x, :fixed) !== nothing && push!(out, :fixed)
+    rd && push!(out, :random)
+    push!(out, :digits)
+    rd && push!(out, :ci_null, :lb_sign, :ub_sign)
+    (rd && !isnan(getfield(x, :tau2_min))) && push!(out, :tau2_min)
+    return Tuple(out)
+end
 
 """
     confint(x::Rma; level, fixed=false, random=true, type, transf, targs, control, xlim, parm, digits) -> Confint
@@ -661,7 +678,8 @@ function _confint_ls(x::RmaLs; level=nothing, fixed::Bool=false, random::Bool=tr
         isempty(free) && throw(ErrorException("No components for which a CI can be obtained."))
         res = [_confint_ls(x; level=level, fixed=false, control=control, digits=digits, alpha=pos, xlim=xlim) for pos in free]
         length(res) == 1 && return res[1]
-        return RmaList((; (Symbol(string(j)) => r for (j, r) in enumerate(res))..., digits=digits), "list.confint.rma")
+        # R: res.all$digits <- digits (the nine-value .get.digits() vector)
+        return RmaList((; (Symbol(string(j)) => r for (j, r) in enumerate(res))..., digits=_digits9(digits, x)), "list.confint.rma")
     end
     res_random = nothing; lbs = ""; ubs = ""; rnames = _RANDOM_NAMES
     if isrand
@@ -796,9 +814,39 @@ function Base.getproperty(x::AnovaWald, s::Symbol)
     hasfield(AnovaWald, s) && return getfield(x, s)
     ex = getfield(x, :extra)
     haskey(ex, s) && return ex[s]
+    s === :class && haskey(ex, :class_f) && return ex[:class_f]     # R: the element 'class' of a Wald.btt test
     throw(ErrorException("type AnovaWald has no field $s"))
 end
-Base.propertynames(x::AnovaWald, private::Bool=false) = (fieldnames(AnovaWald)[1:end-1]..., keys(getfield(x, :extra))...)
+# R (anova.rma): the elements of the returned list, by type of test
+const _ANOVA_WALD_RNAMES = Dict(
+    "Wald.btt" => (:QM, :QMdf, :QMp, :btt, :k, :p, :m, :test, :digits, :type, :class),
+    "Wald.Xb" => (:QM, :QMdf, :QMp, :hyp, :Xb, :se, :zval, :pval, :k, :p, :m, :test, :ddf, :digits, :type),
+    "Wald.att" => (:QS, :QSdf, :QSp, :att, :k, :q, :m, :test, :digits, :type),
+    "Wald.Za" => (:QS, :QSdf, :QSp, :hyp, :Za, :se, :zval, :pval, :k, :q, :m, :test, :ddf, :digits, :type))
+# R's names() of the anova.rma list; private = true also lists the port's own fields (Xb, se, ... of a btt test, class_f, QMdf_na)
+function Base.propertynames(x::AnovaWald, private::Bool=false)
+    own = (fieldnames(AnovaWald)[1:end-1]..., keys(getfield(x, :extra))...)
+    rn = get(_ANOVA_WALD_RNAMES, getfield(x, :type), nothing)
+    (private || rn === nothing) && return own
+    return Tuple(s for s in rn if s in own || (s === :class && :class_f in own))
+end
+# R: class(x) of the fitted model, stored as the element 'class' of a Wald.btt test (14 Dec 2026: robust.rma and rma.uni.trimfill
+# objects have their own class vectors, see anova(::RobustRma) in show_r.jl and anova(::TrimfillRma) there)
+function _anova_rclass(x)
+    x isa RmaUniSelmodel && return ["rma.uni.selmodel", "rma.uni", "rma"]
+    x isa RmaLs && return ["rma.ls", "rma.uni", "rma"]
+    x isa RmaUni && return ["rma.uni", "rma"]
+    x isa RmaMv && return (_is_robust_mv(x) ? ["robust.rma", "rma", "rma.mv"] : ["rma.mv", "rma"])
+    x isa RmaGlmm && return ["rma.glmm", "rma"]
+    return ["rma.uni", "rma"]
+end
+# the same test with another class vector (a robust.rma or rma.uni.trimfill object is analysed through the plain rma.uni fit it holds)
+function _anova_setclass(a, cls)
+    a isa AnovaWald || return a
+    ex = getfield(a, :extra)
+    haskey(ex, :class_f) || return a
+    AnovaWald((getfield(a, f) for f in fieldnames(AnovaWald)[1:end-1])..., merge(ex, (class_f=cls,)))
+end
 
 """
     AnovaLRT
@@ -1029,7 +1077,7 @@ function anova(x::Rma; btt=nothing, X=nothing, att=nothing, Z=nothing, rhs=nothi
         end
         adj === nothing || (QMp = _padjust([QMp], adj)[1])
         return AnovaWald(_na(QM), QMdf, _na(QMp), Float64[], Float64[], Float64[], Float64[], b, m, "Wald.btt",
-                         ex(:k => x.k, :p => x.p, :test => x.test, :class_f => (ls ? ["rma.ls", "rma.uni", "rma"] : ["rma.uni", "rma"])))
+                         ex(:k => x.k, :p => x.p, :test => x.test, :class_f => _anova_rclass(x)))
     end
     if ls && Z !== nothing
         X !== nothing && throw(ArgumentError("Can only specify either 'X' or 'Z', but not both."))

@@ -214,7 +214,7 @@ end
     end
     # the same values without names; a model with more moderators keeps "" for one row
     @test quiet(() -> predict(r1; newmods=(a=1985, b=1990))).pred == quiet(() -> predict(r1; newmods=[1985, 1990])).pred
-    @test quiet(() -> predict(r1; newmods=[1985, 1990])).slab == ["1", "2"]
+    @test quiet(() -> predict(r1; newmods=[1985, 1990])).slab == [1, 2]   # R: seq_len(k.new), whole numbers (jl-type-records-13dec)
     @test quiet(() -> predict(r4; newmods=["grade" => 2, "" => 10, "minutes" => 30, "meta" => 1])).pred ==
           quiet(() -> predict(r4; newmods=[2, 10, 30, 1])).pred
 end

@@ -379,7 +379,7 @@ confint(r::RobustRma; kw...) = confint(_robust_as_fit(r); kw...)
 coef(r::RobustRma; kw...) = coef(_robust_as_fit(r); kw...)
 vcov(r::RobustRma; kw...) = vcov(_robust_as_fit(r); kw...)
 predict(r::RobustRma; kw...) = predict(_robust_as_fit(r); kw...)
-anova(r::RobustRma; kw...) = anova(_robust_as_fit(r); kw...)
+anova(r::RobustRma; kw...) = _anova_setclass(anova(_robust_as_fit(r); kw...), ["robust.rma", "rma", "rma.uni"])   # R: class(x) is c("robust.rma", "rma", "rma.uni")
 
 # R: summary(<robust.rma>) is summary.rma(), whose print adds the fit statistics to print.rma.uni()
 """
@@ -407,7 +407,7 @@ end
 # trimfill(): R's rma.uni.trimfill object is the rma.uni fit of the data with the filled studies (class c("rma.uni.trimfill",
 # "rma.uni", "rma")), so the methods of rma.uni fits work on it. Here they go to that fit (element "fit"). funnel(),
 # forest() and print() have their own methods for the result.
-for f in (:coef, :vcov, :predict, :anova, :confint, :fitted, :residuals, :rstandard, :rstudent, :hatvalues, :weights,
+for f in (:coef, :vcov, :predict, :confint, :fitted, :residuals, :rstandard, :rstudent, :hatvalues, :weights,
           :influence, :cooks_distance, :dfbetas, :leave1out, :cumul, :blup, :ranef, :fitstats, :logLik, :deviance, :AIC,
           :BIC, :nobs, :ranktest, :regtest, :baujat, :radial, :qqnorm, :model_matrix)
     isdefined(@__MODULE__, f) || continue
@@ -415,6 +415,9 @@ for f in (:coef, :vcov, :predict, :anova, :confint, :fitted, :residuals, :rstand
     fn isa Function || continue
     @eval (::$(typeof(fn)))(x::TrimfillRma, args...; kw...) = $fn(x["fit"], args...; kw...)
 end
+
+# R: class(x) of a trimfill object is c("rma.uni.trimfill", "rma.uni", "rma"); the btt test stores it as the element 'class'
+anova(x::TrimfillRma, args...; kw...) = _anova_setclass(anova(x["fit"], args...; kw...), ["rma.uni.trimfill", "rma.uni", "rma"])
 
 # leave1out(): R's print.list.rma(), with the digits of the result and without the 'se' column after a transformation
 Base.show(io::IO, ::MIME"text/plain", x::Leave1outRma) =

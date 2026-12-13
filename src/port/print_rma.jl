@@ -566,7 +566,7 @@ function _print_result(io, x; digits=nothing)
             println(io, "\$", k)
             v = nt[k]
             if v isa AbstractMatrix
-                rn = isempty(nt.pred.slab) ? string.(1:size(v, 1)) : [s == "" ? "1" : s for s in nt.pred.slab]
+                rn = isempty(nt.pred.slab) ? string.(1:size(v, 1)) : [s == "" ? "1" : string(s) for s in nt.pred.slab]   # slab may hold R's whole-number labels
                 _print_vcovmat(io, v, rn, rn)
             else
                 _print_result(io, v; digits=digits)

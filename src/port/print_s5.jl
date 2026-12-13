@@ -486,13 +486,23 @@ end
 # (defined in uni_methods.jl), so the structs above stay unchanged.  `x.pi_se`, `x.cr_lb`, `x.tval`, ... read them.
 function Base.getproperty(x::PredictRma, s::Symbol)
     s in (:pi_lb, :pi_ub) && _pred_nopi(x) && return nothing   # R: NULL
-    hasfield(PredictRma, s) && return getfield(x, s)
     ex = get(_PRED_EXTRA, getfield(x, :pred), (;))
+    # R: the default labels are whole numbers (x$slab of a fit without labels, or seq_len(k.new)); the struct holds them as text
+    s === :slab && get(ex, :slab_int, false) === true && return _rslab(true, getfield(x, :slab))
+    hasfield(PredictRma, s) && return getfield(x, s)
     haskey(ex, s) && return ex[s]
     throw(ErrorException("type PredictRma has no field $s"))
 end
-Base.propertynames(x::PredictRma, private::Bool=false) =
-    (filter(f -> !(_pred_nopi(x) && f in (:pi_lb, :pi_ub)), collect(fieldnames(PredictRma)))..., filter(!=(:nopi), collect(keys(get(_PRED_EXTRA, getfield(x, :pred), (;)))))...)
+# R's names() of the predict.rma list: no 'test' (a field of the struct), pi.lb / pi.ub only where R keeps cr.lb / cr.ub (R removes
+# the four together: FE/EE/CE fits, scale predictions, GEN/GDIAG structures, the *.int / *.mode transformations).
+# private = true lists every field and side-table entry (except the internal flags).
+function Base.propertynames(x::PredictRma, private::Bool=false)
+    ex = get(_PRED_EXTRA, getfield(x, :pred), (;))
+    exk = filter(k -> !(k in (:nopi, :slab_int)), collect(keys(ex)))
+    private && return (filter(f -> !(_pred_nopi(x) && f in (:pi_lb, :pi_ub)), collect(fieldnames(PredictRma)))..., exk...)
+    flds = filter(f -> f !== :test && !(f in (:pi_lb, :pi_ub) && (_pred_nopi(x) || !haskey(ex, :cr_lb))), collect(fieldnames(PredictRma)))
+    return (flds..., filter(k -> !(k in (:Xnames, :Znames)), exk)...)
+end
 function Base.getproperty(x::Leave1outRma, s::Symbol)
     hasfield(Leave1outRma, s) && return getfield(x, s)
     ex = get(_L1O_EXTRA, getfield(x, :estimate), (;))

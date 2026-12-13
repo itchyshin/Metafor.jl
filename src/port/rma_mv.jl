@@ -69,6 +69,7 @@ Base.@kwdef struct RmaMv <: Rma
     not_na::Vector{Bool}
     ids::Vector{Int}
     slab::Vector{String}
+    slab_null::Bool = true       # R: slab.null (no study labels were given; predict() then returns whole numbers as labels)
     measure::String
     method::String
     weighted::Bool
@@ -1052,6 +1053,7 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
         any(ismissing, slab) && throw(ArgumentError("NAs in study labels."))
         length(slab) == k_all || throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not correspond to the size of the dataset ($k_all)."))
     end
+    slab_was_null = slab === nothing
     slabv = slab === nothing ? string.(1:k_all) : string.(slab)
     ids = collect(1:k_all)
 
@@ -1659,7 +1661,7 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
         QE=QE, QEdf=QEdf, QEp=QEp, QM=QM, QMdf=QMdf, QMp=QMp,
         k=k, k_f=k_f, k_all=k_all_orig, p=p_est, parms=parms, int_only=int_only, int_incl=int_incl, intercept=intercept,
         allvipos=allvipos, coef_na=collect(coef_na), yi=yi, vi=vi, V=Vk, X=X, yi_f=yi_f, X_f=Xf, M=M,
-        G=G, H=H, not_na=collect(not_na), ids=ids, slab=slabv, measure=String(measure), method=method,
+        G=G, H=H, not_na=collect(not_na), ids=ids, slab=slabv, slab_null=slab_was_null, measure=String(measure), method=method,
         weighted=true, test=test, dfs=dfs_out, ddf=ddf, s2w=s2w, btt=btt, m=m, level=alpha, fit_stats=fit_stats,
         vc_fix=vc_fix, withS=withS, withG=withG, withH=withH, sigma2s=sigma2s, tau2s=tau2s,
         rhos=rhos, gamma2s=gamma2s, phis=phis, s_names=s_names, g_names=g_names, h_names=h_names,

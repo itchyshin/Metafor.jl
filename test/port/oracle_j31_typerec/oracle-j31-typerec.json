@@ -1,0 +1,88 @@
+{
+  "data": {
+    "yi": [-0.88931133392020545, -1.5853886572014306, -1.3480731482996933, -1.4415511900213054, -0.21754732221129558, -0.78611558581886398, -1.6208982235983918, 0.011952333523840508, -0.4694176487381494, -1.3713448034727844, -0.33935882833839059, 0.44591340057137874, -0.017313948216879815],
+    "vi": [0.32558476500396133, 0.19458112139814385, 0.41536796536796539, 0.020010031902247573, 0.051210172169630863, 0.0069056184559087574, 0.22301724757231517, 0.0039615792978177295, 0.056434210463248966, 0.07302479361302891, 0.01241221397155972, 0.53250584520015276, 0.071404659683986293],
+    "ablat": [44, 55, 42, 52, 13, 44, 19, 13, 27, 42, 18, 33, 33],
+    "trial": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+    "ai": [4, 6, 3, 62, 33, 180, 8, 505, 29, 17, 186, 5, 27],
+    "bi": [119, 300, 228, 13536, 5036, 1361, 2537, 87886, 7470, 1699, 50448, 2493, 16886],
+    "ci": [11, 29, 11, 248, 47, 372, 10, 499, 45, 65, 141, 3, 29],
+    "di": [128, 274, 209, 12619, 5761, 1079, 619, 87892, 7232, 1600, 27197, 2338, 17825],
+    "author": ["Aronson", "Ferguson & Simes", "Rosenthal et al", "Hart & Sutherland", "Frimodt-Moller et al", "Stein & Aronson", "Vandiviere et al", "TPT Madras", "Coetzee & Berjak", "Rosenthal et al", "Comstock et al", "Comstock & Webster", "Comstock et al"]
+  },
+  "anova": {
+    "U_m1_btt": ["QM", "QMdf", "QMp", "btt", "k", "p", "m", "test", "digits", "type", "class"],
+    "U_kn_btt": ["QM", "QMdf", "QMp", "btt", "k", "p", "m", "test", "digits", "type", "class"],
+    "MVm_btt": ["QM", "QMdf", "QMp", "btt", "k", "p", "m", "test", "digits", "type", "class"],
+    "LS1_btt": ["QM", "QMdf", "QMp", "btt", "k", "p", "m", "test", "digits", "type", "class"],
+    "U_m1_X": ["QM", "QMdf", "QMp", "hyp", "Xb", "se", "zval", "pval", "k", "p", "m", "test", "ddf", "digits", "type"],
+    "MVm_X": ["QM", "QMdf", "QMp", "hyp", "Xb", "se", "zval", "pval", "k", "p", "m", "test", "ddf", "digits", "type"],
+    "LS1_att": ["QS", "QSdf", "QSp", "att", "k", "q", "m", "test", "digits", "type"],
+    "LS1_Z": ["QS", "QSdf", "QSp", "hyp", "Za", "se", "zval", "pval", "k", "q", "m", "test", "ddf", "digits", "type"]
+  },
+  "anova_class": {
+    "U_m1": ["rma.uni", "rma"],
+    "MVm": ["rma.mv", "rma"],
+    "LS1": ["rma.ls", "rma.uni", "rma"],
+    "U_rb": ["robust.rma", "rma", "rma.uni"],
+    "MVm_rb": ["robust.rma", "rma", "rma.mv"],
+    "U_tf": ["rma.uni.trimfill", "rma.uni", "rma"],
+    "U_sel": ["rma.uni.selmodel", "rma.uni", "rma"],
+    "U_rb_names": ["QM", "QMdf", "QMp", "btt", "k", "p", "m", "test", "digits", "type", "class"],
+    "U_tf_names": ["QM", "QMdf", "QMp", "btt", "k", "p", "m", "test", "digits", "type", "class"]
+  },
+  "confint": {
+    "U_dl": ["random", "digits", "ci.null", "lb.sign", "ub.sign", "tau2.min"],
+    "U_dl_fixed": ["fixed", "random", "digits", "ci.null", "lb.sign", "ub.sign", "tau2.min"],
+    "U_dl_fixedonly": ["fixed", "digits"],
+    "MH": ["fixed", "digits"],
+    "PT": ["fixed", "digits"],
+    "LS1_alpha2": ["random", "digits", "ci.null", "lb.sign", "ub.sign"],
+    "LS1_all": ["", "", "digits"],
+    "MV": ["random", "digits", "ci.null", "lb.sign", "ub.sign"]
+  },
+  "confint_list_digits": [4, 4, 4, 4, 4, 4, 4, 4, 4],
+  "predict": {
+    "U_fe": ["pred", "se", "ci.lb", "ci.ub", "slab", "digits", "method", "transf", "pred.type", "pi.dist", "pi.se"],
+    "U_dl": ["pred", "se", "ci.lb", "ci.ub", "pi.lb", "pi.ub", "cr.lb", "cr.ub", "slab", "digits", "method", "transf", "pred.type", "pi.dist", "pi.se"],
+    "U_m1": ["pred", "se", "ci.lb", "ci.ub", "pi.lb", "pi.ub", "cr.lb", "cr.ub", "slab", "digits", "method", "transf", "pred.type", "pi.dist", "pi.se"],
+    "U_kn": ["pred", "se", "ci.lb", "ci.ub", "pi.lb", "pi.ub", "cr.lb", "cr.ub", "slab", "digits", "method", "transf", "pred.type", "ddf", "pi.dist", "pi.ddf", "pi.se"],
+    "U_m1_new": ["pred", "se", "ci.lb", "ci.ub", "pi.lb", "pi.ub", "cr.lb", "cr.ub", "slab", "digits", "method", "transf", "pred.type", "pi.dist", "pi.se"],
+    "LS1": ["pred", "se", "ci.lb", "ci.ub", "pi.lb", "pi.ub", "cr.lb", "cr.ub", "slab", "digits", "method", "transf", "pred.type", "pi.dist", "pi.se"],
+    "MVm": ["pred", "se", "ci.lb", "ci.ub", "pi.lb", "pi.ub", "cr.lb", "cr.ub", "slab", "digits", "method", "transf", "pred.type", "pi.dist", "pi.se"]
+  },
+  "predict_slab": {
+    "U_m1": {
+      "num": [true],
+      "val": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]
+    },
+    "U_m1_new": {
+      "num": [true],
+      "val": ["1", "2", "3"]
+    },
+    "U_m1_new1": {
+      "num": [false],
+      "val": [""]
+    },
+    "U_dl": {
+      "num": [false],
+      "val": [""]
+    },
+    "LS1": {
+      "num": [true],
+      "val": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]
+    },
+    "GL": {
+      "num": [true],
+      "val": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]
+    },
+    "MVm": {
+      "num": [true],
+      "val": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]
+    },
+    "U_m1_author": {
+      "num": [false],
+      "val": ["Aronson", "Ferguson & Simes", "Rosenthal et al.1", "Hart & Sutherland", "Frimodt-Moller et al", "Stein & Aronson", "Vandiviere et al", "TPT Madras", "Coetzee & Berjak", "Rosenthal et al.2", "Comstock et al.1", "Comstock & Webster", "Comstock et al.2"]
+    }
+  }
+}
