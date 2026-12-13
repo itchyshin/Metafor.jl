@@ -77,16 +77,16 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-12 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-13 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-12, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-13, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>regtest</code></h1>
 <p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/regtest.html">regtest on the metafor reference site</a>.</p>
-<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.regtest" href="#Metafor.regtest"><code>Metafor.regtest</code></a><span class="docstring-category">Function</span><a class="docstring-source" href="https://github.com/itchyshin/Metafor.jl/blob/main/src/port/bias.jl#L367-L510" title="The definition in the package source on GitHub">source</a></header><div class="docstring-body"><pre class="sig" id="julia-methods">regtest(x; vi=nothing, sei=nothing, ni=nothing, subset=nothing,
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.regtest" href="#Metafor.regtest"><code>Metafor.regtest</code></a><span class="docstring-category">Function</span><a class="docstring-source" href="https://github.com/itchyshin/Metafor.jl/blob/main/src/port/bias.jl#L367-L512" title="The definition in the package source on GitHub">source</a></header><div class="docstring-body"><pre class="sig" id="julia-methods">regtest(x; vi=nothing, sei=nothing, ni=nothing, subset=nothing,
     data=nothing, model=&quot;rma&quot;, predictor=&quot;sei&quot;, level=nothing,
     method=nothing, test=nothing, digits=nothing, ret_fit=false)
 regtest(x::AbstractVector{&lt;:Real}, vi::AbstractVector{&lt;:Real}; sei=nothing,
@@ -417,7 +417,7 @@ Test for Funnel Plot Asymmetry: z = -2.3198, p = 0.0204</pre></details>
 <li><p><code>ret_fit</code>: if <code>true</code>, printing the result &#40;<code>rtext_regtest</code>&#41; also shows the fitted model, as R&#39;s <code>ret.fit &#61; TRUE</code>. The fit is always kept in the result &#40;<code>&quot;fit&quot;</code>&#41;.</p>
 </li>
 </ul>
-<p>Returns a <code>Dict&#123;String,Any&#125;</code> keyed by R&#39;s element names &#40;test statistic, p-value, fitted coefficients, ...&#41;.</p>
+<p>Returns a <code>RegtestResult</code> keyed by R&#39;s element names &#40;<code>model</code>, <code>predictor</code>, <code>zval</code>, <code>pval</code>, <code>dfs</code>, <code>ddf</code>, <code>method</code>, <code>digits</code>, <code>ret.fit</code>, <code>fit</code>, <code>est</code>, <code>ci.lb</code>, <code>ci.ub</code>&#41;. <code>fit</code> is the auxiliary model: an <code>RmaUni</code> fit for <code>model &#61; &quot;rma&quot;</code>, and for <code>model &#61; &quot;lm&quot;</code> the parts of R&#39;s <code>lm</code> object &#40;<code>coefficients</code>, <code>residuals</code>, <code>fitted_values</code>, <code>effects</code>, <code>weights</code>, <code>rank</code>, <code>assign</code>, <code>qr</code>, <code>df_residual</code>, <code>model</code>&#41;.</p>
 <h1>Example</h1>
 <pre><code class="language-julia">yi &#61; &#91;0.10, 0.35, -0.20, 0.50, 0.28, 0.05, 0.40, 0.15&#93;   # made-up effect sizes
 vi &#61; &#91;0.04, 0.06, 0.03, 0.09, 0.05, 0.02, 0.08, 0.07&#93;    # made-up sampling variances

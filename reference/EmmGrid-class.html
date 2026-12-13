@@ -75,15 +75,15 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-12 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-13 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-12, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-13, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Type</p>
 <h1><code>EmmGrid</code></h1>
-<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.EmmGrid" href="#Metafor.EmmGrid"><code>Metafor.EmmGrid</code></a><span class="docstring-category">Type</span><a class="docstring-source" href="https://github.com/itchyshin/Metafor.jl/blob/main/src/port/emmprep.jl#L21-L42" title="The definition in the package source on GitHub">source</a></header><div class="docstring-body"><pre class="sig" id="julia-methods">struct EmmGrid
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.EmmGrid" href="#Metafor.EmmGrid"><code>Metafor.EmmGrid</code></a><span class="docstring-category">Type</span><a class="docstring-source" href="https://github.com/itchyshin/Metafor.jl/blob/main/src/port/emmprep.jl#L21-L47" title="The definition in the package source on GitHub">source</a></header><div class="docstring-body"><pre class="sig" id="julia-methods">struct EmmGrid
     formula::String
     bhat::Vector{Float64}
     V::Matrix{Float64}
@@ -95,10 +95,11 @@
     levels::Vector{Pair{String, Vector{Any}}}
     grid::Vector{Pair{String, Vector{Any}}}
     linfct::Matrix{Float64}
+    call::NamedTuple
 end</pre></div></article>
 <h2 id="documentation">Documentation</h2>
 <article class="docstring"><header class="docstring-header"><a class="docstring-binding" href="#Metafor.EmmGrid"><code>Metafor.EmmGrid</code></a><span class="docstring-category">Type</span></header><div class="docstring-body"><pre><code>EmmGrid</code></pre>
-<p>Reference grid returned by <a href="emmprep.html"><code>emmprep</code></a> &#40;R: an <code>emmGrid</code> of the emmeans package&#41;. Fields: <code>formula</code> &#40;text&#41;, <code>bhat</code> and <code>V</code> &#40;coefficients and their var-cov matrix, <code>intrcpt</code> renamed <code>&#40;Intercept&#41;</code>&#41;, <code>names</code> &#40;coefficient names&#41;, <code>df</code>, <code>sigma</code>, <code>tran</code> &#40;name of the transformation or <code>nothing</code>&#41;, <code>levels</code> &#40;ordered <code>name &#61;&gt; values</code> pairs: the levels of each predictor in the grid&#41;, <code>grid</code> &#40;ordered <code>name &#61;&gt; column</code> pairs, one row per grid point&#41; and <code>linfct</code> &#40;the model matrix of the grid&#41;. Estimated marginal means: <a href="emmeans.html"><code>emmeans</code></a>.</p>
+<p>Reference grid returned by <a href="emmprep.html"><code>emmprep</code></a> &#40;R: an <code>emmGrid</code> of the emmeans package&#41;. Fields: <code>formula</code> &#40;text&#41;, <code>bhat</code> and <code>V</code> &#40;coefficients and their var-cov matrix, <code>intrcpt</code> renamed <code>&#40;Intercept&#41;</code>&#41;, <code>names</code> &#40;coefficient names&#41;, <code>df</code>, <code>sigma</code>, <code>tran</code> &#40;name of the transformation or <code>nothing</code>&#41;, <code>levels</code> &#40;ordered <code>name &#61;&gt; values</code> pairs: the levels of each predictor in the grid&#41;, <code>grid</code> &#40;ordered <code>name &#61;&gt; column</code> pairs, one row per grid point&#41; and <code>linfct</code> &#40;the model matrix of the grid&#41;, and <code>call</code>: the arguments that R&#39;s <code>emmprep&#40;&#41;</code> hands to <code>emmeans::qdrg&#40;&#41;</code>, which R keeps in the grid as <code>g@model.info&#36;call</code> &#40;a NamedTuple <code>formula</code> &#40;as extracted from the fit, not expanded&#41;, <code>data</code> &#40;the data of the fit after <code>subset</code> and the removal of missing values, or the <code>data</code> argument&#41;, <code>coef</code>, <code>vcov</code>, <code>df</code>, <code>sigma</code>, then <code>tran</code>, <code>at</code>, <code>cov_reduce</code>, <code>cov_keep</code> when given; R&#39;s <code>contrasts</code>, which qdrg adds itself, is not kept&#41;. Estimated marginal means: <a href="emmeans.html"><code>emmeans</code></a>.</p>
 </div></article>
 <h2 id="r-metafor">R metafor</h2>
 <p>No R function of this name. This is a name that exists only on the Julia side (a result container or a helper). You rarely use it directly.</p>

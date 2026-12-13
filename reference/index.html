@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-12 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-13 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-12, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-13, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <h1>Reference</h1>
 <p class="small r-link-line">R's own documentation: <a href="https://wviechtb.github.io/metafor/reference/index.html">every R function, one page each</a> (Wolfgang Viechtbauer's site).</p>
 <p>Every function and result type in the package (330 in all: 261 functions and 69 types, of which 17 are data types listed last), grouped as in R's metafor documentation. Click a name to see how to call it. Each name is listed once, in the section of its main R topic; a section near the end holds names that have no R counterpart, and the last section, Data types, holds the building blocks that hold your data.</p>
@@ -182,7 +182,7 @@
 <tr><td><a href="deviance.html"><code>deviance</code></a></td><td>deviance.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="df_residual.html"><code>df_residual</code></a></td><td>df.residual.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="fitstats.html"><code>fitstats</code></a></td><td>fitstats, fitstats.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="fitted.html"><code>fitted</code></a></td><td>fitted.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="fitted.html"><code>fitted</code></a></td><td>fitted.rma</td><td><span class="badge ok">Measured; 1 failing case set aside (glmm optimiser end point)</span></td></tr>
 <tr><td><a href="hettest.html"><code>hettest</code></a></td><td>hettest</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="nobs.html"><code>nobs</code></a></td><td>nobs.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="permutest.html"><code>permutest</code></a></td><td>permutest, permutest.rma.ls, permutest.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
@@ -201,9 +201,9 @@
 <tr><td><a href="cooks_distance.html"><code>cooks_distance</code></a></td><td>cooks.distance.rma.mv, cooks.distance.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="dfbetas.html"><code>dfbetas</code></a></td><td>dfbetas.rma.mv, dfbetas.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="hatvalues.html"><code>hatvalues</code></a></td><td>hatvalues.rma.mv, hatvalues.rma.uni</td><td><span class="badge ok">Measured, 1 case set aside</span></td></tr>
-<tr><td><a href="influence.html"><code>influence</code></a></td><td>influence.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="influence.html"><code>influence</code></a></td><td>influence.rma.uni</td><td><span class="badge ok">Measured; 4 failing cases set aside (R unstable, R fault, not copied)</span></td></tr>
 <tr><td><a href="leave1out.html"><code>leave1out</code></a></td><td>leave1out, leave1out.rma.mh, leave1out.rma.peto, ...</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="residuals.html"><code>residuals</code></a></td><td>residuals.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="residuals.html"><code>residuals</code></a></td><td>residuals.rma</td><td><span class="badge ok">Measured; 1 failing case set aside (glmm optimiser end point)</span></td></tr>
 <tr><td><a href="rstandard.html"><code>rstandard</code></a></td><td>rstandard.rma.mh, rstandard.rma.mv, rstandard.rma.peto, ...</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="rstudent.html"><code>rstudent</code></a></td><td>rstudent.rma.mh, rstudent.rma.mv, rstudent.rma.peto, ...</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="rtext_infl.html"><code>rtext_infl</code></a></td><td>print.infl.rma.uni</td><td><span class="badge ok">Measured</span></td></tr>
@@ -277,7 +277,7 @@
 <tr><td><a href="setmfopt.html"><code>setmfopt</code></a></td><td>setmfopt</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="to_long.html"><code>to_long</code></a></td><td>to.long</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="to_table.html"><code>to_table</code></a></td><td>to.table</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="to_wide.html"><code>to_wide</code></a></td><td>to.wide</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="to_wide.html"><code>to_wide</code></a></td><td>to.wide</td><td><span class="badge ok">Measured; 10 failing cases set aside (R fault, not copied)</span></td></tr>
 <tr><td><a href="transf_abt.html"><code>transf_abt</code></a></td><td>transf.abt</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_ahw.html"><code>transf_ahw</code></a></td><td>transf.ahw</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="transf_arcsin.html"><code>transf_arcsin</code></a></td><td>transf.arcsin</td><td><span class="badge ok">Measured</span></td></tr>
@@ -435,13 +435,13 @@
 <tr><td><a href="setattr_bang.html"><code>setattr!</code></a></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="SummaryGlmm-class.html"><code>SummaryGlmm</code></a> <span class="tag">type</span></td><td>class summary.rma (glmm)</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
 <tr><td><a href="SummaryRma-class.html"><code>SummaryRma</code></a> <span class="tag">type</span></td><td>class summary.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="SummaryRmaMv-class.html"><code>SummaryRmaMv</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="SummaryRmaMv-class.html"><code>SummaryRmaMv</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge ok">Measured; 1 failing case set aside (R unstable)</span></td></tr>
 <tr><td><a href="SummaryRmaX-class.html"><code>SummaryRmaX</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="SummarySelmodel-class.html"><code>SummarySelmodel</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="TesResult-class.html"><code>TesResult</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="TrimfillRma-class.html"><code>TrimfillRma</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="update_formula.html"><code>update_formula</code></a></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="vcov_mat.html"><code>vcov_mat</code></a></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="vcov_mat.html"><code>vcov_mat</code></a></td><td>no R equivalent</td><td><span class="badge ok">Measured; 3 failing cases set aside (R unstable, R fault, not copied, glmm optimiser end point)</span></td></tr>
 <tr><td><a href="vcv_phylo.html"><code>vcv_phylo</code></a></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
 </tbody></table>
 </details>

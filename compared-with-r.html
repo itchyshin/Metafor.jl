@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-12 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-13 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-12, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-13, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
 <h1>Compared with R</h1>
 <p class="project">For each R function: what it is called here, which arguments were renamed, how the results differ, and what was actually compared with R.</p>
 <p>The <strong>status</strong> says what has been measured. Each entry shows one label, the same one its function has on every page; the recorded details below it are quoted without the record's own status words. The label is derived from the records by one rule that is also used on the <a href="reference/index.html">Reference</a> and <a href="verification.html">Verification</a> pages, so one function has one label everywhere. An entry that describes several Julia names shows the weakest of their labels. An entry with no Julia name of its own takes its label from its recorded wording, and is never shown stronger than Group result only. A group of functions gets the label of the first step that applies:</p>
@@ -652,7 +652,7 @@
 <tr><th>Argument renames</th><td><code>object</code> becomes <code>x</code></td></tr>
 <tr><th>How results differ</th><td>Returns a plain vector of fitted values; entries for studies with missing data are NaN, not NA, when na_action keeps them.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Missing-value handling is chosen with na_action (&quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.fail&quot;); &quot;na.fail&quot; raises an error when any value is missing.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 1 failing case set aside (glmm optimiser end point)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">(group member, not itemised): group 'Result methods' (predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights): 1291 matched of 1295 R cases, recorded report; gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-hettest" data-native="hettest">
@@ -829,7 +829,7 @@
 <tr><th>Argument renames</th><td><code>model</code> becomes <code>x</code>; <code>(options(na.action))</code> becomes <code>na_action</code>; <code>(none)</code> becomes <code>btt</code>; <code>(none)</code> becomes <code>measure</code></td></tr>
 <tr><th>How results differ</th><td>R returns a list of class infl.rma.uni with elements inf (a table), dfbs, ids, not.na, is.infl, tau2, QE, k, p, m. Julia returns a dictionary-like object with the same element names, readable as x.inf and so on; missing values are NaN. In the Julia docstring the table is keyed by rstudent, dffits, cook.d, cov.r, tau2.del, QE.del, hat, weight, inf and slab, and dotted names are reached with an underscore (x.cook_d).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default &quot;na.omit&quot;). Missing results are shown as NaN, not NA.</li><li>Julia adds two keywords that R's signature does not show: btt (which coefficients to test) and measure (compute only one measure, for example &quot;cooks.distance&quot; or &quot;dfbetas&quot;).</li><li>The progress bar argument does not exist. A model with a single study (k = 1) stops with an error.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 4 failing cases set aside (R unstable, R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-leave1out" data-native="leave1out">
@@ -906,7 +906,7 @@
 <tr><th>Argument renames</th><td><code>object</code> becomes <code>x</code>; <code>(options(na.action))</code> becomes <code>na_action</code></td></tr>
 <tr><th>How results differ</th><td>R returns a named numeric vector; Julia returns a plain Vector{Float64} with no names (labels are not attached). Missing values are NaN.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The na.action setting that R reads from options() is a keyword argument named na_action in Julia (default &quot;na.omit&quot;). Missing results are shown as NaN, not NA.</li><li>Type may be spelled in full or abbreviated as in R (response, rstandard, rstudent, pearson, cholesky).</li><li>Residuals for rma.glmm models are handled by a separate method that accepts only type=&quot;response&quot; and gives R's errors for the other types.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 1 failing case set aside (glmm optimiser end point)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-rstandard-rma-mh" data-native="rstandard">
@@ -1777,7 +1777,7 @@
 <tr><th>Argument renames</th><td><code>to.wide</code> becomes <code>to_wide</code>; <code>var.names</code> becomes <code>var_names</code></td></tr>
 <tr><th>How results differ</th><td>R returns a data frame; Julia returns an RFrame.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>study, grp, ref and grpvars are keywords in Julia.</li><li>When every study has only one arm, R returns a list-matrix with an odd names vector; Julia reproduces this as an RList.</li><li>When grpvars is missing R stops with its own message; Julia stops with an error but the text is only checked as &quot;an error&quot;.</li><li>Julia stores all columns as Float64, so integer and double columns are not told apart.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 10 failing cases set aside (R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">(group result: 978 of 978 R cases; no gaps recorded) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-transf-abt" data-native="transf_abt">
