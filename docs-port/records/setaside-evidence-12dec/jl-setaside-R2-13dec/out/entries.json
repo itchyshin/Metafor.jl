@@ -1,0 +1,402 @@
+[
+{
+"name": "formula",
+"record": "formula_allclasses_fresh",
+"case_id": "formula/MH_bcg_OR-scale-error",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/formula.md",
+"note": "R stops with 'missing value where TRUE/FALSE needed' because rma.mh objects have no model field; the port gives the designed 'Can only use type=scale for location-scale models' message."
+},
+{
+"name": "formula_rma",
+"record": "formula_allclasses_fresh",
+"case_id": "formula/MH_bcg_OR-scale-error",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/formula.md",
+"note": "R stops with 'missing value where TRUE/FALSE needed' because rma.mh objects have no model field; the port gives the designed 'Can only use type=scale for location-scale models' message."
+},
+{
+"name": "to_wide",
+"record": "reshape_to_wide",
+"case_id": "tw-875",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/to_wide.md",
+"note": "R's to.wide fails with 'replacement has N rows, data has 6' when every study has the same number of three or more arms (sapply returns a matrix). The port returns the wide table, and every cell equals R's own to.wide with sapply replaced by lapply."
+},
+{
+"name": "to_wide",
+"record": "reshape_to_wide",
+"case_id": "tw-876",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/to_wide.md",
+"note": "R's to.wide fails with 'replacement has N rows, data has 6' when every study has the same number of three or more arms (sapply returns a matrix). The port returns the wide table, and every cell equals R's own to.wide with sapply replaced by lapply."
+},
+{
+"name": "to_wide",
+"record": "reshape_to_wide",
+"case_id": "tw-878",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/to_wide.md",
+"note": "R's to.wide fails with 'replacement has N rows, data has 6' when every study has the same number of three or more arms (sapply returns a matrix). The port returns the wide table, and every cell equals R's own to.wide with sapply replaced by lapply."
+},
+{
+"name": "to_wide",
+"record": "reshape_to_wide",
+"case_id": "tw-879",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/to_wide.md",
+"note": "R's to.wide fails with 'replacement has N rows, data has 6' when every study has the same number of three or more arms (sapply returns a matrix). The port returns the wide table, and every cell equals R's own to.wide with sapply replaced by lapply."
+},
+{
+"name": "to_wide",
+"record": "reshape_to_wide",
+"case_id": "tw-895",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/to_wide.md",
+"note": "R's to.wide fails with 'replacement has N rows, data has 6' when every study has the same number of three or more arms (sapply returns a matrix). The port returns the wide table, and every cell equals R's own to.wide with sapply replaced by lapply."
+},
+{
+"name": "to_wide",
+"record": "reshape_to_wide",
+"case_id": "tw-896",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/to_wide.md",
+"note": "R's to.wide fails with 'replacement has N rows, data has 6' when every study has the same number of three or more arms (sapply returns a matrix). The port returns the wide table, and every cell equals R's own to.wide with sapply replaced by lapply."
+},
+{
+"name": "to_wide",
+"record": "reshape_to_wide",
+"case_id": "tw-898",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/to_wide.md",
+"note": "R's to.wide fails with 'replacement has N rows, data has 6' when every study has the same number of three or more arms (sapply returns a matrix). The port returns the wide table, and every cell equals R's own to.wide with sapply replaced by lapply."
+},
+{
+"name": "to_wide",
+"record": "reshape_to_wide",
+"case_id": "tw-899",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/to_wide.md",
+"note": "R's to.wide fails with 'replacement has N rows, data has 6' when every study has the same number of three or more arms (sapply returns a matrix). The port returns the wide table, and every cell equals R's own to.wide with sapply replaced by lapply."
+},
+{
+"name": "to_wide",
+"record": "reshape_to_wide",
+"case_id": "tw-903",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/to_wide.md",
+"note": "R's to.wide fails with 'replacement has N rows, data has 6' when every study has the same number of three or more arms (sapply returns a matrix). The port returns the wide table, and every cell equals R's own to.wide with sapply replaced by lapply."
+},
+{
+"name": "to_wide",
+"record": "reshape_to_wide",
+"case_id": "tw-904",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/to_wide.md",
+"note": "R's to.wide fails with 'replacement has N rows, data has 6' when every study has the same number of three or more arms (sapply returns a matrix). The port returns the wide table, and every cell equals R's own to.wide with sapply replaced by lapply."
+},
+{
+"name": "MatrixColumn",
+"record": "MatrixColumn_fresh",
+"case_id": "MatrixColumn/long3/stop",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/to_wide.md",
+"note": "R's to.wide stops on balanced multi-arm data through the sapply-to-matrix fault, an R error rather than a designed stop. The port returns the table and all cells equal repaired R."
+},
+{
+"name": "MatrixColumn",
+"record": "MatrixColumn_fresh",
+"case_id": "MatrixColumn/long3-ref/stop",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/to_wide.md",
+"note": "R's to.wide stops on balanced multi-arm data through the sapply-to-matrix fault, an R error rather than a designed stop. The port returns the table and all cells equal repaired R."
+},
+{
+"name": "MatrixColumn",
+"record": "MatrixColumn_fresh",
+"case_id": "MatrixColumn/long3-noid/stop",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/to_wide.md",
+"note": "R's to.wide stops on balanced multi-arm data through the sapply-to-matrix fault, an R error rather than a designed stop. The port returns the table and all cells equal repaired R."
+},
+{
+"name": "MatrixColumn",
+"record": "MatrixColumn_fresh",
+"case_id": "MatrixColumn/long3-varnames/stop",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/to_wide.md",
+"note": "R's to.wide stops on balanced multi-arm data through the sapply-to-matrix fault, an R error rather than a designed stop. The port returns the table and all cells equal repaired R."
+},
+{
+"name": "MatrixColumn",
+"record": "MatrixColumn_fresh",
+"case_id": "MatrixColumn/long4/stop",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/to_wide.md",
+"note": "R's to.wide stops on balanced multi-arm data through the sapply-to-matrix fault, an R error rather than a designed stop. The port returns the table and all cells equal repaired R."
+},
+{
+"name": "MatrixColumn",
+"record": "MatrixColumn_fresh",
+"case_id": "MatrixColumn/long4-minlen/stop",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/to_wide.md",
+"note": "R's to.wide stops on balanced multi-arm data through the sapply-to-matrix fault, an R error rather than a designed stop. The port returns the table and all cells equal repaired R."
+},
+{
+"name": "model_matrix",
+"record": "model_matrix_fresh",
+"case_id": "model_matrix/MH_bcgna-default",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/model_matrix.md",
+"note": "R returns 13 rows for a fit on 12 studies because model.matrix.rma's x$X partial-matches X.f on rma.mh and rma.peto objects. The port returns the 12 fitted rows, equal to R's X.f restricted to the fitted studies."
+},
+{
+"name": "model_matrix_rma",
+"record": "model_matrix_fresh",
+"case_id": "model_matrix/MH_bcgna-default",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/model_matrix.md",
+"note": "R returns 13 rows for a fit on 12 studies because model.matrix.rma's x$X partial-matches X.f on rma.mh and rma.peto objects. The port returns the 12 fitted rows, equal to R's X.f restricted to the fitted studies."
+},
+{
+"name": "model_matrix",
+"record": "model_matrix_fresh",
+"case_id": "model_matrix/PE_bcgna-default",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/model_matrix.md",
+"note": "R returns 13 rows for a fit on 12 studies because model.matrix.rma's x$X partial-matches X.f on rma.mh and rma.peto objects. The port returns the 12 fitted rows, equal to R's X.f restricted to the fitted studies."
+},
+{
+"name": "model_matrix_rma",
+"record": "model_matrix_fresh",
+"case_id": "model_matrix/PE_bcgna-default",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/model_matrix.md",
+"note": "R returns 13 rows for a fit on 12 studies because model.matrix.rma's x$X partial-matches X.f on rma.mh and rma.peto objects. The port returns the 12 fitted rows, equal to R's X.f restricted to the fitted studies."
+},
+{
+"name": "model_matrix",
+"record": "model_matrix_fresh",
+"case_id": "model_matrix/MH_bcgna-na.omit",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/model_matrix.md",
+"note": "R returns 13 rows for a fit on 12 studies because model.matrix.rma's x$X partial-matches X.f on rma.mh and rma.peto objects. The port returns the 12 fitted rows, equal to R's X.f restricted to the fitted studies."
+},
+{
+"name": "model_matrix_rma",
+"record": "model_matrix_fresh",
+"case_id": "model_matrix/MH_bcgna-na.omit",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/model_matrix.md",
+"note": "R returns 13 rows for a fit on 12 studies because model.matrix.rma's x$X partial-matches X.f on rma.mh and rma.peto objects. The port returns the 12 fitted rows, equal to R's X.f restricted to the fitted studies."
+},
+{
+"name": "model_matrix",
+"record": "model_matrix_fresh",
+"case_id": "model_matrix/PE_bcgna-na.omit",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/model_matrix.md",
+"note": "R returns 13 rows for a fit on 12 studies because model.matrix.rma's x$X partial-matches X.f on rma.mh and rma.peto objects. The port returns the 12 fitted rows, equal to R's X.f restricted to the fitted studies."
+},
+{
+"name": "model_matrix_rma",
+"record": "model_matrix_fresh",
+"case_id": "model_matrix/PE_bcgna-na.omit",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/model_matrix.md",
+"note": "R returns 13 rows for a fit on 12 studies because model.matrix.rma's x$X partial-matches X.f on rma.mh and rma.peto objects. The port returns the 12 fitted rows, equal to R's X.f restricted to the fitted studies."
+},
+{
+"name": "cooks_distance",
+"record": "infl_cooks_distance_fresh",
+"case_id": "influence-cooks.distance-u_bcgna-193",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/cooks_distance_influence.md",
+"note": "Under na.fail R fails with \"object 'out' not found\" because no branch assigns it. The port gives R's own message 'Missing values in results.' for data with missing values."
+},
+{
+"name": "influence",
+"record": "infl_influence_fresh",
+"case_id": "influence-influence-u_bcgna-195",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/cooks_distance_influence.md",
+"note": "Under na.fail R fails with \"object 'out' not found\" because no branch assigns it. The port gives R's own message 'Missing values in results.' for data with missing values."
+},
+{
+"name": "influence",
+"record": "infl_influence_fresh",
+"case_id": "influence-influence-u_bcg_reml-209",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/cooks_distance_influence.md",
+"note": "R fails with \"object 'out' not found\" even for complete data under na.fail. The port returns the result, which equals R's na.omit result to 1e-13 relative."
+},
+{
+"name": "cooks_distance",
+"record": "infl_cooks_distance_fresh",
+"case_id": "influence-cooks.distance-u_bcg_mod2-058",
+"rule": "R1",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/cooks_distance_influence.md",
+"note": "R moves at least as much as the gap to the port under the agreed jitter (seeds 1..20) for every failing element; seed 0 reproduces the oracle to 4e-15. 2 of 2 elements."
+},
+{
+"name": "cooks_distance",
+"record": "infl_cooks_distance_fresh",
+"case_id": "influence-cooks.distance-mv_fix-331",
+"rule": "R1",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/cooks_distance_influence.md",
+"note": "R moves at least as much as the gap to the port under the agreed jitter (seeds 1..20) for every failing element; seed 0 reproduces the oracle to 4e-15. 1 of 1 element."
+},
+{
+"name": "cooks_distance",
+"record": "infl_cooks_distance_fresh",
+"case_id": "influence-cooks.distance-mv_fix-344",
+"rule": "R1",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/cooks_distance_influence.md",
+"note": "R moves at least as much as the gap to the port under the agreed jitter (seeds 1..20) for every failing element; seed 0 reproduces the oracle to 4e-15. 3 of 3 elements."
+},
+{
+"name": "cooks_distance",
+"record": "cooks_distance_fresh",
+"case_id": "cooks_distance/V_fix",
+"rule": "R1",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/cooks_distance_influence.md",
+"note": "R moves at least as much as the gap to the port under the agreed jitter (seeds 1..20) for every failing element; seed 0 reproduces the oracle to 4e-15. 7 of 7 elements (ill-conditioned fit with fixed variance components)."
+},
+{
+"name": "influence",
+"record": "infl_influence_fresh",
+"case_id": "influence-influence-u_bcg_mod2-060",
+"rule": "R1",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/cooks_distance_influence.md",
+"note": "R moves at least as much as the gap to the port under the agreed jitter (seeds 1..20) for every failing element; seed 0 reproduces the oracle to 4e-15. 5 of 5 elements."
+},
+{
+"name": "influence",
+"record": "infl_influence_fresh",
+"case_id": "influence-influence-u_bcg_mod2-132",
+"rule": "R1",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/cooks_distance_influence.md",
+"note": "R moves at least as much as the gap to the port under the agreed jitter (seeds 1..20) for every failing element; seed 0 reproduces the oracle to 4e-15. 3 of 3 elements."
+},
+{
+"name": "print_deltamethod",
+"record": "print_deltamethod_fresh",
+"case_id": "print_deltamethod/print/zerovar/d2/stars-TRUE",
+"rule": "R1",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/print_deltamethod.md",
+"note": "R's printed z for a zero variance is a rounding residue; under the agreed jitter it ranges from -2e11 to -1.8e12 and 13 of 20 seeds move it by at least the gap to the port (-3.5e11). All other columns are equal."
+},
+{
+"name": "print_deltamethod",
+"record": "print_deltamethod_fresh",
+"case_id": "print_deltamethod/print/zerovar/d2/stars-FALSE",
+"rule": "R1",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/print_deltamethod.md",
+"note": "R's printed z for a zero variance is a rounding residue; under the agreed jitter it ranges from -2e11 to -1.8e12 and 13 of 20 seeds move it by at least the gap to the port (-3.5e11). All other columns are equal."
+},
+{
+"name": "print_deltamethod",
+"record": "print_deltamethod_fresh",
+"case_id": "print_deltamethod/print/zerovar/d3/stars-TRUE",
+"rule": "R1",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/print_deltamethod.md",
+"note": "R's printed z for a zero variance is a rounding residue; under the agreed jitter it ranges from -2e11 to -1.8e12 and 13 of 20 seeds move it by at least the gap to the port (-3.5e11). All other columns are equal."
+},
+{
+"name": "print_deltamethod",
+"record": "print_deltamethod_fresh",
+"case_id": "print_deltamethod/print/zerovar/d3/stars-FALSE",
+"rule": "R1",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/print_deltamethod.md",
+"note": "R's printed z for a zero variance is a rounding residue; under the agreed jitter it ranges from -2e11 to -1.8e12 and 13 of 20 seeds move it by at least the gap to the port (-3.5e11). All other columns are equal."
+},
+{
+"name": "print_deltamethod",
+"record": "print_deltamethod_fresh",
+"case_id": "print_deltamethod/print/zerovar/d4/stars-TRUE",
+"rule": "R1",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/print_deltamethod.md",
+"note": "R's printed z for a zero variance is a rounding residue; under the agreed jitter it ranges from -2e11 to -1.8e12 and 13 of 20 seeds move it by at least the gap to the port (-3.5e11). All other columns are equal."
+},
+{
+"name": "print_deltamethod",
+"record": "print_deltamethod_fresh",
+"case_id": "print_deltamethod/print/zerovar/d4/stars-FALSE",
+"rule": "R1",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/print_deltamethod.md",
+"note": "R's printed z for a zero variance is a rounding residue; under the agreed jitter it ranges from -2e11 to -1.8e12 and 13 of 20 seeds move it by at least the gap to the port (-3.5e11). All other columns are equal."
+},
+{
+"name": "print_deltamethod",
+"record": "print_deltamethod_fresh",
+"case_id": "print_deltamethod/print/zerovar/default",
+"rule": "R1",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/print_deltamethod.md",
+"note": "R's printed z for a zero variance is a rounding residue; under the agreed jitter it ranges from -2e11 to -1.8e12 and 13 of 20 seeds move it by at least the gap to the port (-3.5e11). All other columns are equal."
+},
+{
+"name": "permutest",
+"record": "permutest_fresh",
+"case_id": "U_noint/permutest-it",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/permutest.md",
+"note": "R's permutest stops with 'incorrect number of dimensions' for a model with one column and no intercept (missing drop=FALSE). The port returns the result, equal to R's function with drop=FALSE added (rtol 1e-9)."
+},
+{
+"name": "permutest",
+"record": "permutest_fresh",
+"case_id": "U_noint/permutest-print",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/permutest.md",
+"note": "R's permutest stops with 'incorrect number of dimensions' for a model with one column and no intercept (missing drop=FALSE). The port returns the result, equal to R's function with drop=FALSE added (rtol 1e-9)."
+},
+{
+"name": "PermutestRmaUni",
+"record": "permutest_fresh",
+"case_id": "U_noint/permutest-it",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/permutest.md",
+"note": "R's permutest stops with 'incorrect number of dimensions' for a model with one column and no intercept (missing drop=FALSE). The port returns the result, equal to R's function with drop=FALSE added (rtol 1e-9)."
+},
+{
+"name": "PermutestRmaUni",
+"record": "permutest_fresh",
+"case_id": "U_noint/permutest-print",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/permutest.md",
+"note": "R's permutest stops with 'incorrect number of dimensions' for a model with one column and no intercept (missing drop=FALSE). The port returns the result, equal to R's function with drop=FALSE added (rtol 1e-9)."
+},
+{
+"name": "permutest",
+"record": "argsweep_permutest_fresh",
+"case_id": "permutest.rma.ls::btt",
+"rule": "R1",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/permutest.md",
+"note": "All failing elements are within R's own spread under the agreed jitter (R moves up to 1.5 to 2 times the gap, 3 to 11 of 20 seeds reach it). In btt the 10-draw p-value pval_alpha[1] is 0.6 at seed 0 and 0.7 in 11 of 20 seeds, the port's value."
+},
+{
+"name": "permutest",
+"record": "argsweep_permutest_fresh",
+"case_id": "permutest.rma.ls::att",
+"rule": "R1",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/permutest.md",
+"note": "All failing elements are within R's own spread under the agreed jitter (R moves up to 1.5 to 2 times the gap, 3 to 11 of 20 seeds reach it). In btt the 10-draw p-value pval_alpha[1] is 0.6 at seed 0 and 0.7 in 11 of 20 seeds, the port's value."
+},
+{
+"name": "rtext_regtest",
+"record": "rtext_regtest_fresh",
+"case_id": "rtext_regtest/k2-vec-lm",
+"rule": "R2",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/rtext_regtest.md",
+"note": "R's print.regtest stops with \"'flag' should contain only characters\" when k = 2 gives a NaN z. The port prints the full block, identical to R's own print with the NA flag repaired."
+},
+{
+"name": "rtext_regtest",
+"record": "rtext_regtest_fresh",
+"case_id": "rtext_regtest/consty-vec",
+"rule": "R3",
+"evidence_file": "planning/w5/jl-setaside-R2-13dec/evidence/rtext_regtest.md",
+"note": "R prints 'z = 0.0000' where the port prints 'z = -0.0000' (and one extra space); the z is zero to 1e-15 in both and the other numbers agree to 7e-15. In 10 of 20 jittered seeds R's own text equals the port's text exactly."
+}
+]

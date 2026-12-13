@@ -1610,6 +1610,8 @@ end
 #   Not verified                      no R comparison on record (a one-example check or the R 5.3-4 cross-check is reported in text only)
 #   No R counterpart                  no R function or R behaviour of this name to compare (types, constants, loaders, Julia-only helpers) and no record compares it
 #   Measured, K cases set aside       step 4 where every unmatched case is classified in the record as R numerical noise (see noise_set_aside); K = their number
+#   Measured; N failing cases set aside (reasons)   a name whose failing cases include cases set aside under the owner's four rules of 12 Dec 2026
+#                                     (setaside_wire.json, see SETASIDE_WIRE); reasons = R noise / R unstable / R fault, not copied / printed digit flip / glmm optimiser end point
 const STATUS_LABEL = Dict(:measured => "Measured", :gaps => "Partly matches R", :recorded => "Matches R, tolerance not recorded",
     :unrec => "Recorded comparison, counts not reconciled", :scope => "Group result only; this function itself not verified",
     :loose => "Group member, not itemised", :none => "Not verified", :trtest => "Translation test against R", :norc => "No R counterpart")
@@ -1624,7 +1626,7 @@ klabel(k::Symbol, gid = nothing) = k == :trtest && gid !== nothing && haskey(TRC
     k == :measured && gid !== nothing && (sa = setaside_of_id(gid)) !== nothing ? setaside_label(sa[1]) : STATUS_LABEL[k]
 # the Measured label of a name that has cases set aside: the cases of every record that covers it, added (NAME_SETASIDE is filled where the kind of the name is decided)
 const NAME_SETASIDE = Dict{String,Tuple{Int,Vector{String}}}()
-glabel(name) = KIND[name] == :measured && haskey(NAME_SETASIDE, name) ? setaside_label(NAME_SETASIDE[name][1]) : klabel(KIND[name], get(NAME_GROUP, name, nothing))
+glabel(name) = KIND[name] == :measured && haskey(NAME_SETASIDE, name) ? (haskey(SETASIDE_WIRE_APPLIED, name) ? setaside_wire_label(name) : setaside_label(NAME_SETASIDE[name][1])) : klabel(KIND[name], get(NAME_GROUP, name, nothing))
 # The one rule, as shown on the Verification, Reference and Compared with R pages (group_kind and ev_kind below implement it;
 # check.jl recomputes the group steps from the data attributes of each Verification row). Steps 1 to 4 are tried in order.
 const RULE_STEPS = [
@@ -1857,16 +1859,63 @@ const SCOPE_NAMES = Set(["vif", "cumul"])   # the group record is not shown to b
 # recorded, counts that do not conflict), and the wire lists exactly as many cases for it as it has unmatched cases. One more unmatched case, or a record
 # that is weaker for another reason, keeps the name Partly. The label is then "Measured, K cases set aside" (K = the cases of every record, added).
 const NOISE_WIRE = let f = joinpath(ROOT, "noise_wire.json"); isfile(f) ? JSON.parsefile(f) : Dict{String,Any}() end
-const NOISE_WIRE_APPLIED = Dict{String,Tuple{Int,Vector{String}}}()
+const NOISE_WIRE_APPLIED = Dict{String,Tuple{Int,Vector{String}}}()   # name => (cases set aside in wired records, noise and set-aside together; the wired record ids)
+# Step 4, the owner's four set-aside rules (12 Dec 2026, Shinichi: "yes, set aside" to each; planning/w5/EVENING-DAY5.md). setaside_wire.json lists, per
+# name and record, failing cases set aside under one rule each: {name: {"cases": {record_id: [{"case", "rule" (R1..R4), "evidence", "note"}]}}}. They count
+# exactly like the noise cases above: a record flips to Measured for a name only when the noise cases and the set-aside cases together (distinct case ids)
+# number exactly its unmatched cases and the record has no other reason for Partly (the same conditions as above). Records are not edited. An entry with a
+# rule outside R1..R4, or with no case, evidence or note, is a warning (warnings are errors) and does not count, so its record stays Partly.
+const SETASIDE_WIRE = let f = joinpath(ROOT, "setaside_wire.json"); isfile(f) ? JSON.parsefile(f) : Dict{String,Any}() end
+const SETASIDE_RULES = Dict(   # rule => (plain words, shown in the label and the note; what the evidence file shows)
+    "R1" => ("R unstable", "R's own result turns NA, jumps to another optimum, or moves by at least the gap between Julia and R when every non-integer input of the R call is changed by a random relative 1e-12 (seeds 1 to 20; seed 0 reproduces the stored R result), including at a parameter boundary. The evidence file gives R's value for each seed."),
+    "R2" => ("R fault, not copied", "R itself stops with an error or misbehaves on this case, and Julia keeps the working behaviour instead of copying the fault. The evidence file gives R's output and why it is a fault of R."),
+    "R3" => ("printed digit flip", "printed text that differs from R only by flips in the last printed digit, where every number behind the flipped text matches R within the record's tolerance or is shown to be R noise. The evidence file gives R's text and Julia's text side by side, and the numbers behind them."),
+    "R4" => ("glmm optimiser end point", "an rma.glmm case where Julia's fit lies inside the spread of R's own lme4 end points across R's own optimiser settings (at least the default, bobyqa with a tight rhoend, Nelder_Mead with a tight tolerance, and nloptwrap), and that spread is larger than the gap between Julia and R. The evidence file gives R's value under each setting, Julia's value and the gap."))
+const SETASIDE_ORDER = ["R1", "R2", "R3", "R4"]
+const SETASIDE_WIRE_APPLIED = Dict{String,Vector{Tuple{String,Dict{String,Any}}}}()   # name => (record id, entry) for every set-aside case of its wired records
+const SETASIDE_WARNED = Set{String}()
+setaside_files(x) = (e = get(x, "evidence", nothing); String[string(f) for f in (e isa AbstractVector ? e : e === nothing ? [] : [e]) if !isempty(strip(string(f)))])
+# an evidence path as shown on a page: relative to planning/w5, as the noise evidence is (the site's wording check rejects the text "planning/")
+setaside_shown(f) = replace(string(f), r"^.*?planning/(?:w5/)?" => "")
+# the valid set-aside entries of a name for one record (an invalid entry is a warning and is left out, so the record can not flip)
+function setaside_entries(name::AbstractString, rid::AbstractString)
+    w = get(SETASIDE_WIRE, name, nothing); w === nothing && return Dict{String,Any}[]
+    xs = w isa AbstractDict ? get(get(w, "cases", Dict{String,Any}()), rid, nothing) : nothing
+    xs === nothing && return Dict{String,Any}[]
+    out = Dict{String,Any}[]
+    for x in (xs isa AbstractVector ? xs : [xs])
+        if x isa AbstractDict && !isempty(strip(string(get(x, "case", "")))) && haskey(SETASIDE_RULES, string(get(x, "rule", ""))) &&
+           !isempty(setaside_files(x)) && !isempty(strip(string(get(x, "note", ""))))
+            push!(out, Dict{String,Any}(x))
+        else
+            key = "$name|$rid|$x"
+            key in SETASIDE_WARNED || (push!(SETASIDE_WARNED, key); warn!("setaside_wire.json: an entry for '$name', record '$rid', has no case, evidence or note, or a rule outside R1..R4, and does not count: $x"))
+        end
+    end
+    out
+end
+# the failing cases of record r that are set aside for this name (R noise from noise_wire.json and the four rules from setaside_wire.json, distinct ids),
+# or nothing when they are not exactly the record's unmatched cases or the record is weaker for another reason
 function wire_record_ids(name::AbstractString, r::Ev)
-    w = get(NOISE_WIRE, name, nothing); w === nothing && return nothing
+    w = get(NOISE_WIRE, name, nothing); sa = setaside_entries(name, r.id)
+    w === nothing && isempty(sa) && return nothing
     istr(r) && return nothing
     c, p = ev_counts(r)
     (c === nothing || p === nothing || p >= c) && return nothing
     (has_gaps(r) && !has_failures(r) && !is_limited(r) && has_tolerance(r) && isempty(count_conflict(r))) || return nothing
-    ids = get(w["cases"], r.id, nothing); ids === nothing && return nothing
+    nz = w === nothing ? nothing : get(w["cases"], r.id, nothing)
+    nz === nothing && isempty(sa) && return nothing
+    ids = unique(vcat(String[string(x) for x in something(nz, [])], String[strip(string(x["case"])) for x in sa]))
     length(ids) == c - p || return nothing
-    String[string(x) for x in ids]
+    ids
+end
+# "Measured; N failing cases set aside (reasons)": the label of a name with set-aside cases (N = all its set-aside cases, as in NAME_SETASIDE)
+function setaside_wire_label(name::AbstractString)
+    N = NAME_SETASIDE[name][1]; sw = SETASIDE_WIRE_APPLIED[name]
+    nzof(rid) = (w = get(NOISE_WIRE, name, nothing); w === nothing ? String[] : String[string(x) for x in get(w["cases"], rid, [])])
+    only = unique([(rid, strip(string(x["case"]))) for (rid, x) in sw if !(strip(string(x["case"])) in nzof(rid))])
+    reasons = vcat(N > length(only) ? ["R noise"] : String[], [SETASIDE_RULES[r][1] for r in SETASIDE_ORDER if any(t -> string(t[2]["rule"]) == r, sw)])
+    "Measured; $N failing case$(N == 1 ? "" : "s") set aside ($(join(reasons, ", ")))"
 end
 # the kind of a record for one name: Partly becomes Measured where the wire covers every unmatched case of the record
 function ekind(name::AbstractString, r::Ev)
@@ -1884,13 +1933,16 @@ function ev_kind(name::AbstractString, ev::Ev)
         tot > 0 ? (NAME_SETASIDE[name] = (tot, vcat([sa[2] for sa in sas if sa !== nothing]...))) : delete!(NAME_SETASIDE, name)
         wired = [r.id for r in vcat(ev, get(SECOND_OF, name, Ev[])) if noise_set_aside(r) === nothing && group_kind(r) == :gaps && wire_record_ids(name, r) !== nothing]
         isempty(wired) ? delete!(NOISE_WIRE_APPLIED, name) : (NOISE_WIRE_APPLIED[name] = (sum(length(wire_record_ids(name, r)) for r in vcat(ev, get(SECOND_OF, name, Ev[])) if r.id in wired), wired))
+        sw = Tuple{String,Dict{String,Any}}[(rid, x) for rid in wired for x in setaside_entries(name, rid)]   # the set-aside cases of the wired records (owner's rules R1..R4)
+        isempty(sw) ? delete!(SETASIDE_WIRE_APPLIED, name) : (SETASIDE_WIRE_APPLIED[name] = sw)
     else
-        delete!(NOISE_WIRE_APPLIED, name)
+        delete!(NOISE_WIRE_APPLIED, name); delete!(SETASIDE_WIRE_APPLIED, name)
     end
     k
 end
 # the visible note on the page of a wired noise name: one sentence for every name, then the figures of the evidence tables
 function noise_wire_note(name::AbstractString)
+    haskey(SETASIDE_WIRE_APPLIED, name) && return setaside_wire_note(name)
     w = NOISE_WIRE[name]; K, recs = NOISE_WIRE_APPLIED[name]
     cases = join(["<code>$(esc(r))</code>: " * join(["<code>$(esc(String(x)))</code>" for x in w["cases"][r]], ", ") for r in recs], "; ")
     ev = join(["<code>$(esc(String(x)))</code>" for x in w["evidence"]], ", ")
@@ -1898,10 +1950,35 @@ function noise_wire_note(name::AbstractString)
     "<p>Test: every non-integer input of the R call was changed by a random relative 1e-12, with 10 to 20 seeds, in live R 5.3-4; a case is set aside only if R's own value moved by at least the recorded gap between Julia and R. Cases set aside: $cases. $(esc(String(w["summary"])))$(haskey(w, "supersedes") ? " " * esc(String(w["supersedes"])) : "")</p>" *
     "<p class=\"small\">The failing cases are listed in the group record above and are not removed from it; the group's own label is unchanged. Printed text, discrete outputs, errors and optimiser-boundary failures that R's own jitter does not reproduce are not set aside by this rule. Rule: Shinichi, 12 December 2026 (\"count R-noise names\"); a name is Measured only if every failing case in every record that covers it is shown to be R noise.</p></div>"
 end
+# the visible note of a name with cases set aside under the owner's four rules (and possibly R noise as well): every case, its rule in plain words,
+# the note text and the evidence file; then each rule used, in plain words. The record is not edited and the group's own label is unchanged.
+function setaside_wire_note(name::AbstractString)
+    K, recs = NOISE_WIRE_APPLIED[name]; sw = SETASIDE_WIRE_APPLIED[name]
+    w = get(NOISE_WIRE, name, nothing)
+    nzrecs = w === nothing ? String[] : [r for r in recs if haskey(w["cases"], r)]
+    io = IOBuffer()
+    print(io, "<div class=\"noise-note setaside-note\" id=\"noise-note\"><p><strong>$(esc(setaside_wire_label(name)))</strong>. Of the failing cases of the record$(length(recs) == 1 ? "" : "s") ",
+        join(["<code>$(esc(r))</code>" for r in recs], ", "), ", $K $(K == 1 ? "is" : "are") set aside here, each for the reason given below.</p>")
+    if !isempty(nzrecs)
+        cases = join(["<code>$(esc(r))</code>: " * join(["<code>$(esc(String(x)))</code>" for x in w["cases"][r]], ", ") for r in nzrecs], "; ")
+        ev = join(["<code>$(esc(String(x)))</code>" for x in w["evidence"]], ", ")
+        print(io, "<p><strong>R noise</strong> (jitter test, evidence: $ev). Every non-integer input of the R call was changed by a random relative 1e-12, with 10 to 20 seeds, in live R 5.3-4; a case is set aside only if R's own value moved by at least the recorded gap between Julia and R. Cases: $cases. $(esc(String(w["summary"])))$(haskey(w, "supersedes") ? " " * esc(String(w["supersedes"])) : "")</p>")
+    end
+    print(io, "<p>Set aside under the owner's rules of 12 December 2026:</p><ul class=\"setaside-cases\">")
+    for (rid, x) in sw
+        r = string(x["rule"])
+        print(io, "<li><code>$(esc(rid))</code>: <code>$(esc(strip(string(x["case"]))))</code>: <strong>$(esc(SETASIDE_RULES[r][1]))</strong> (rule $r). $(esc(strip(string(x["note"])))) Evidence: ",
+            join(["<code>$(esc(setaside_shown(f)))</code>" for f in setaside_files(x)], ", "), ".</li>")
+    end
+    print(io, "</ul><p class=\"small\">What each rule means: ", join(["<strong>$(esc(SETASIDE_RULES[r][1]))</strong> (rule $r): $(esc(SETASIDE_RULES[r][2]))" for r in SETASIDE_ORDER if any(t -> string(t[2]["rule"]) == r, sw)], " "), "</p>")
+    print(io, "<p class=\"small\">The failing cases are listed in the group record above and are not removed from it; the group's own label is unchanged. A name is Measured only if every failing case in every record that covers it is set aside, as R noise or under one of these rules; any failing case that fits no rule keeps the name at Partly matches R. Rules: Shinichi, 12 December 2026 (\"count R-noise names\", and the four set-aside rules).</p></div>")
+    String(take!(io))
+end
 # why a function's label differs from its group's label (shown on the function page)
 function label_reason(name::AbstractString, ev::Ev)
     gk = group_kind(ev); k = KIND[name]
     k == gk && return ""
+    haskey(SETASIDE_WIRE_APPLIED, name) && k == :measured && return "This function's label is higher than its group's because every failing case of every record that covers it is set aside, as R noise or under one of the owner's set-aside rules (see the note below); the group's own label above is unchanged."
     haskey(NOISE_WIRE_APPLIED, name) && k == :measured && return "This function's label is higher than its group's because every failing case of every record that covers it is set aside as R noise (see the note below); the group's own label above is unchanged."
     tk = haskey(TEXTKIND, name) ? (TEXTKIND[name] == :none ? :scope : TEXTKIND[name]) : gk
     if name in SCOPE_NAMES && !is_fresh(ev) && KIND_RANK[:scope] <= KIND_RANK[tk]
@@ -2631,6 +2708,10 @@ function write_label_summary(exports, measured, loose)
         names[e.name] = Dict("kind" => string(KIND[e.name]), "label" => glabel(e.name), "group_id" => ev === nothing ? "" : ev.id,
                              "also_in" => [s.id for s in get(SECOND_OF, e.name, Ev[])], "set_aside" => KIND[e.name] == :measured && haskey(NAME_SETASIDE, e.name) ? NAME_SETASIDE[e.name][1] : 0,
                              "noise_wired" => KIND[e.name] == :measured && haskey(NOISE_WIRE_APPLIED, e.name) ? NOISE_WIRE_APPLIED[e.name][2] : String[])
+        # the records in noise_wired are those flipped by noise and set-aside cases together; the set-aside cases themselves (owner's rules R1..R4), only when there are any
+        KIND[e.name] == :measured && haskey(SETASIDE_WIRE_APPLIED, e.name) &&
+            (names[e.name]["setaside_wired"] = [Dict("record" => rid, "case" => strip(string(x["case"])), "rule" => string(x["rule"]), "rule_words" => SETASIDE_RULES[string(x["rule"])][1],
+                                                     "evidence" => setaside_files(x), "note" => strip(string(x["note"]))) for (rid, x) in SETASIDE_WIRE_APPLIED[e.name]])
     end
     counts = Dict(string(k) => count(v -> v["kind"] == string(k), values(names)) for k in keys(KIND_RANK))
     function grow(ev::Ev, shown::Bool)
@@ -2815,7 +2896,7 @@ function main()
                                                                     (gk == :measured && KIND[n] == :measured && glabel(n) != klabel(gk, ev.id)))])   # also a Measured name whose label counts cases set aside in a second record that this row does not show
         wn = isempty(weakernames) ? "" : "<br><span class=\"small\">Weaker label of their own ($(length(weakernames))): " * join(["<a href=\"reference/$(fname(n, any(e -> e.name == n && e.istype, exports)))\"><code>$(esc(n))</code></a> ($(esc(glabel(n))))" for n in weakernames], ", ") * ".</span>"
         noisenames = sort([n for n in allnames if haskey(NOISE_WIRE_APPLIED, n) && haskey(KIND, n) && KIND[n] == :measured && gk != :measured])   # 12 Dec 2026: a name whose failing cases are all set aside as R noise reads Measured while the group row stays as recorded
-        isempty(noisenames) || (wn *= "<br><span class=\"small\">Measured with the failing cases set aside as R noise, a label of their own ($(length(noisenames))): " * join(["<a href=\"reference/$(fname(n, any(e -> e.name == n && e.istype, exports)))\"><code>$(esc(n))</code></a> ($(esc(glabel(n))))" for n in noisenames], ", ") * ".</span>")
+        isempty(noisenames) || (wn *= "<br><span class=\"small\">Measured with the failing cases set aside $(any(n -> haskey(SETASIDE_WIRE_APPLIED, n), noisenames) ? "(as R noise, or under the owner's set-aside rules of 12 December 2026: R unstable, R fault not copied, printed digit flip, glmm optimiser end point; each case and its rule are on the function's page)" : "as R noise"), a label of their own ($(length(noisenames))): " * join(["<a href=\"reference/$(fname(n, any(e -> e.name == n && e.istype, exports)))\"><code>$(esc(n))</code></a> ($(esc(glabel(n))))" for n in noisenames], ", ") * ".</span>")
         cc = count_conflict(ev)
         println(io, "<tr id=\"$(esc(ev.id))\" $(rule_attrs(ev))><td><strong>$(esc(ev.title))</strong><br><span class=\"small\">$(esc(names * more))</span></td><td>$(badge(gk, ev.id))$(gk == :gaps ? " <span class=\"small matched-note\">($(esc(matched_note(ev))))</span>" : "")$(let sa = noise_set_aside(ev); sa === nothing ? "" : "<br><span class=\"small setaside-note\">Set aside as R numerical noise ($(sa[1])): " * join(["<code>$(esc(i))</code>" for i in sa[2]], ", ") * ".</span>" end)$(wn)</td><td class=\"rcases\">$(esc(ev.rcases))</td><td class=\"result\">$(esc(ev.julia))$(isempty(cc) ? "" : "<br><strong>" * esc(NOT_RECONCILED) * "</strong> " * esc(cc))$(isempty(group_caution(ev)) ? "" : "<br><span class=\"small\">" * esc(group_caution(ev)) * "</span>")$(isempty(ambig_note(ev)) ? "" : "<br><span class=\"small\">" * esc(ambig_note(ev)) * "</span>")</td><td class=\"gapcell\">$(isempty(ev.gaps) ? "none recorded" : esc(rw(ev.gaps)))$(unbacked(ev) ? "<br><span class=\"small\">" * esc(UNBACKED_NOTE) * "</span>" : "")</td><td class=\"tolcell\">$(esc(tol_cell(ev)))</td><td class=\"srccell\">$(esc(ev.source))</td></tr>")
     end

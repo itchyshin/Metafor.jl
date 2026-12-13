@@ -1,0 +1,872 @@
+{
+ "PermutestRmaUni": {
+  "cases": {
+   "permutest_fresh": [
+    {
+     "case": "U_noint/permutest-it",
+     "rule": "R2",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/permutest.md",
+     "note": "R's permutest.rma.uni stops with 'incorrect number of dimensions' for a one-column model without intercept (missing drop=FALSE). Julia returns the result, equal to repaired R (rtol 1e-9)."
+    },
+    {
+     "case": "U_noint/permutest-print",
+     "rule": "R2",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/permutest.md",
+     "note": "R's permutest.rma.uni stops with 'incorrect number of dimensions' for a one-column model without intercept (missing drop=FALSE). Julia prints the result, equal to repaired R (rtol 1e-9)."
+    }
+   ]
+  }
+ },
+ "RmaMv": {
+  "cases": {
+   "rma_mv_fits_fresh": [
+    {
+     "case": "V_slope/AIC",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; the failing element moves in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/BIC",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; the failing element moves in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/anova",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; both failing elements move in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/coef",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; the failing element moves in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/confint",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope at the rho = -1 bound: 8 failing elements all FOUND; two upper limits are NA at seed 0 and numbers in 13 of 20 seeds, the ub sign text changes in the same 13 seeds. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/deviance",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; the failing element moves in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/fit",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; all 12 failing elements move in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/fitstats",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; all 5 failing elements move in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/fitted",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; all 56 failing elements move in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/logLik",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; the failing element moves in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/predict",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; all 4 failing elements move in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/ranef",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; all 22 failing elements move in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/residuals",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; all 56 failing elements move in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/vcov",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; the failing element moves in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/weights",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; all 56 failing elements move in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_bk_un_int/confint",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "One element (gap 2.5e-5): R toggles between its seed 0 value and Julia's value and equals Julia in 9 of 20 seeds, so its largest move equals the gap."
+    },
+    {
+     "case": "V_nest_mods/predict",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. 15 failing predict elements, gaps about 1e-8: R moves at least 4.29 times the gap under the 1e-12 jitter, with no NA and no jump."
+    },
+    {
+     "case": "V_nest_t/predict",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. 19 failing predict elements, gaps about 1e-8: R moves at least 4.30 times the gap under the 1e-12 jitter, with no NA and no jump."
+    }
+   ]
+  }
+ },
+ "SummaryRmaMv": {
+  "cases": {
+   "SummaryRmaMv_fresh": [
+    {
+     "case": "summary/MV_long_two",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-SummaryRmaMv.tsv",
+     "note": "The two failing elements, tau2 and sigma2 (gap 1.4e-6), move in R by 18.1 and 17.9 times the gap; no NA, no jump. Filed under R1, not as noise: the AR correlation of this fit is rho = 0.9999998, at its upper bound, so the noise rule (never at a bound) does not apply; R1 does, since R moves about 18 times the gap. The record's own text says R moves less than the gap; that statement came from an earlier test that changed a single input by +1e-12, not from the agreed jitter used here (every non-integer input, seeds 1 to 20)."
+    }
+   ]
+  }
+ },
+ "coef": {
+  "cases": {
+   "coef_fresh": [
+    {
+     "case": "coef/GL_umfs",
+     "rule": "R4",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/glmm/evidence-glmm-spread.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/glmm/r-spread.json"
+     ],
+     "note": "Only beta fails. The record has Julia -0.7450010268 against R's default -0.7450233255, a gap of 2.23e-5. Checked against R's three converged optimiser settings alone (the default, bobyqa with a tight rhoend and Nelder_Mead with a tight tolerance; nloptwrap is left out because lme4 flags it as not converged): beta runs from -0.7450233 to -0.7449526, a spread of 7.08e-5, larger than the gap, and Julia's -0.7450010 lies inside that range, between R's bobyqa (-0.7450046) and Nelder_Mead (-0.7449526) end points. With nloptwrap included the spread is 7.2e-4 and Julia is still inside. The Julia column of the evidence table comes from a later Julia build than the record; this check uses the record's value."
+    },
+    {
+     "case": "coef/GL_umfs_t",
+     "rule": "R4",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/glmm/evidence-glmm-spread.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/glmm/r-spread.json"
+     ],
+     "note": "Same fit with the t test; the failing quantity is the same beta, with the same record gap of 2.23e-5 (Julia -0.7450010268, R's default -0.7450233255). Checked against R's three converged optimiser settings alone (the default, bobyqa with a tight rhoend and Nelder_Mead with a tight tolerance; nloptwrap is left out because lme4 flags it as not converged): they span 7.08e-5 and Julia lies inside. The Julia column of the evidence table comes from a later Julia build than the record; this check uses the record's value."
+    },
+    {
+     "case": "coef/LS_bcg_m2",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/rmals/evidence-rmals-jitter.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/rmals/runs-LS_bcg_m2.json"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. R's four failing elements (two alpha, two beta) move 2.4 to 4.8 times the gap between Julia and R under the agreed jitter. The older 'R stable' text came from a one-element jitter."
+    }
+   ],
+   "j25_coef_summary_x": [
+    {
+     "case": "F4/ls/REML/z/nomods/scale-ablat",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/rmals/evidence-rmals-jitter.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/rmals/runs-F4_a.json"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. All 10 failing alpha table elements are R noise, but only just: R moves 1.38 times the gap, uniformly. Thin margin, every element is at or above 1."
+    },
+    {
+     "case": "F4/ls/REML/z/nomods/scale-ablat+year",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/rmals/evidence-rmals-jitter.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/rmals/runs-F4_b.json"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. All 14 failing alpha table elements are R noise: R moves 1.23 to 1.28 times the gap. Thin margin, every element is at or above 1."
+    }
+   ]
+  }
+ },
+ "confint": {
+  "cases": {
+   "confint_fresh": [
+    {
+     "case": "confint/LS_bcg_m2",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-confint.tsv",
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. Three numbers (gaps 1e-7 to 2e-4) move in R by 4.8 times the gap; the one differing printed line passes the joint token test in seeds 6, 7, 10, 11."
+    },
+    {
+     "case": "confint/LS_k3",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-confint.tsv",
+     "note": "Five limits move 10 to 12.7 times the gap and the upper limit of alpha.1 turns NA in 6 of 20 seeds; both differing printed lines pass the joint token test."
+    },
+    {
+     "case": "confint/LS_na",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-confint.tsv",
+     "note": "R's lower limit of alpha.1 is NA at seed 0 but equals Julia's -16.681 in 16 of 20 seeds; both differing printed lines are R's own lines in those 16 seeds."
+    }
+   ],
+   "argsweep_confint_fresh": [
+    {
+     "case": "confint.rma.uni.selmodel::(base)",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-confint.tsv",
+     "note": "Upper limit of the delta interval: R 3.7182 in 17 seeds, 3.7757 and 3.7755 in seeds 4 and 9 (moves 0.057, above the 0.052 gap to the current Julia code 3.7704), NA in seed 5 where the recorded Julia NaN matches. Covers the object and delta argument rows."
+    },
+    {
+     "case": "confint.rma.uni.selmodel::digits",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-confint.tsv",
+     "note": "Same upper-limit evidence as (base). This record's own results list only the upper limit for ::digits; the 'digits: length 1 vs R 9' difference named in the record text comes from earlier comparisons and is out of date here. R was rerun under the jitter only for the base and control calls; this row uses the base-call seeds, which is valid because R's stored value for this call equals the base call's to 15 digits (3.71823273173212)."
+    },
+    {
+     "case": "confint.rma.uni.selmodel::transf",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-confint.tsv",
+     "note": "Same upper-limit evidence as (base): R bimodal (3.718 / 3.776) and NA in seed 5. R was rerun under the jitter only for the base and control calls; this row uses the base-call seeds, which is valid because R's stored value for this call equals the base call's to 15 digits (3.71823273173212)."
+    },
+    {
+     "case": "confint.rma.uni.selmodel::targs",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-confint.tsv",
+     "note": "Same upper-limit evidence as (base): R bimodal (3.718 / 3.776) and NA in seed 5. R was rerun under the jitter only for the base and control calls; this row uses the base-call seeds, which is valid because R's stored value for this call equals the base call's to 15 digits (3.71823273173212)."
+    },
+    {
+     "case": "confint.rma.uni.selmodel::verbose",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-confint.tsv",
+     "note": "Same upper-limit evidence as (base): R bimodal (3.718 / 3.776) and NA in seed 5. R was rerun under the jitter only for the base and control calls; this row uses the base-call seeds, which is valid because R's stored value for this call equals the base call's to 15 digits (3.71823273173212)."
+    },
+    {
+     "case": "confint.rma.uni.selmodel::control",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-confint.tsv",
+     "note": "With control tol 1e-8, R's upper limit is 3.71821 in 17 seeds and NA in seeds 4, 5 and 9 (profile convergence warning); the recorded Julia NaN equals R's NA there, and the current Julia code 3.7704 was re-measured."
+    }
+   ]
+  }
+ },
+ "confint_rma_mv": {
+  "cases": {
+   "confint_rma_mv_objects_fresh": [
+    {
+     "case": "cmv/MV_ber_un-all",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-confint_rma_mv.tsv",
+     "note": "rho profile limit at the -1 bound: R is -1 with no sign text at seed 0 and equals Julia (-0.963, sign '<') in 19 of 20 seeds."
+    },
+    {
+     "case": "cmv/MV_ber_un-r1",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-confint_rma_mv.tsv",
+     "note": "Same element and evidence as cmv/MV_ber_un-all (random[2] and lb_sign): R equals Julia in 19 of 20 seeds."
+    },
+    {
+     "case": "cmv/MV_ber_un_ml-r1",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-confint_rma_mv.tsv",
+     "note": "R moves by 0.036 (the gap) and equals Julia (-1, no sign) in 7 of 20 seeds, with the bound sign text changing in the same seeds. In the evidence file the part1.lb_sign row shows the two sign texts swapped (Julia '<', R blank); the record has Julia blank and R '<'. The per-seed columns and the verdict are correct."
+    },
+    {
+     "case": "cmv/MV_long_two-t1",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-confint_rma_mv.tsv",
+     "note": "Two tau2 limits (gaps 1.4e-6 and 4.5e-5): R moves 18.1 and 18.6 times the gap; no NA, no jump. Filed under R1, not as noise: the AR correlation of this fit is rho = 0.9999998, at its upper bound, so the noise rule (never at a bound) does not apply; R1 does, since R moves about 18 times the gap."
+    }
+   ]
+  }
+ },
+ "cooks_distance": {
+  "cases": {
+   "infl_cooks_distance_fresh": [
+    {
+     "case": "influence-cooks.distance-u_bcgna-193",
+     "rule": "R2",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/cooks_distance_influence.md",
+     "note": "Under na.fail R fails with \"object 'out' not found\" because no branch assigns it. Julia gives R's own message 'Missing values in results.' for data with missing values."
+    },
+    {
+     "case": "influence-cooks.distance-u_bcg_mod2-058",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/cooks_distance_influence.md",
+     "note": "For the record's failing element ([9]) R moves 2.6 times the gap to Julia under the agreed jitter (seeds 1..20); seed 0 reproduces the stored R result to 4e-15."
+    },
+    {
+     "case": "influence-cooks.distance-mv_fix-331",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/cooks_distance_influence.md",
+     "note": "The one failing element is reached by R's own movement under the agreed jitter (seeds 1..20); seed 0 reproduces the stored R result to 4e-15."
+    },
+    {
+     "case": "influence-cooks.distance-mv_fix-344",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/cooks_distance_influence.md",
+     "note": "All 3 failing elements are reached by R's own movement under the agreed jitter (seeds 1..20); seed 0 reproduces the stored R result to 4e-15."
+    }
+   ],
+   "cooks_distance_fresh": [
+    {
+     "case": "cooks_distance/V_fix",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/cooks_distance_influence.md",
+     "note": "All 7 failing elements (ill-conditioned fit with fixed variance components) are reached by R's own movement under the agreed jitter (seeds 1..20)."
+    }
+   ]
+  }
+ },
+ "fitted": {
+  "cases": {
+   "fitted_fresh": [
+    {
+     "case": "fitted/G_FS",
+     "rule": "R4",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/glmm/evidence-glmm-spread.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/glmm/r-spread.json"
+     ],
+     "note": "The 13 identical fitted values equal beta. The record has Julia -0.7450010268 against R's default -0.7450233255, a gap of 2.23e-5. Checked against R's three converged optimiser settings alone (the default, bobyqa with a tight rhoend and Nelder_Mead with a tight tolerance; nloptwrap is left out because lme4 flags it as not converged): beta runs from -0.7450233 to -0.7449526, a spread of 7.08e-5, larger than the gap, and Julia's -0.7450010 lies inside that range. With nloptwrap included the spread is 7.2e-4 and Julia is still inside. The Julia column of the evidence table comes from a later Julia build than the record; this check uses the record's value."
+    }
+   ]
+  }
+ },
+ "formula": {
+  "cases": {
+   "formula_allclasses_fresh": [
+    {
+     "case": "formula/MH_bcg_OR-scale-error",
+     "rule": "R2",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/formula.md",
+     "note": "R stops with 'missing value where TRUE/FALSE needed' because rma.mh objects have no model field. Julia gives the designed message 'Can only use type=scale for location-scale models'."
+    }
+   ]
+  }
+ },
+ "formula_rma": {
+  "cases": {
+   "formula_allclasses_fresh": [
+    {
+     "case": "formula/MH_bcg_OR-scale-error",
+     "rule": "R2",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/formula.md",
+     "note": "R stops with 'missing value where TRUE/FALSE needed' because rma.mh objects have no model field. Julia gives the designed message 'Can only use type=scale for location-scale models'."
+    }
+   ]
+  }
+ },
+ "influence": {
+  "cases": {
+   "infl_influence_fresh": [
+    {
+     "case": "influence-influence-u_bcgna-195",
+     "rule": "R2",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+     "note": "Under na.fail R fails with \"object 'out' not found\" because no branch assigns it. Julia gives R's own message 'Missing values in results.' for data with missing values."
+    },
+    {
+     "case": "influence-influence-u_bcg_reml-209",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/r-cooks-naomit.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/jl-cooks-nafail.tsv"
+     ],
+     "note": "R fails with \"object 'out' not found\" even for complete data under na.fail. Julia returns the result, which equals R's na.omit result to 1e-13 relative."
+    },
+    {
+     "case": "influence-influence-u_bcg_mod2-060",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/jitter-infl-elements.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/"
+     ],
+     "note": "All 3 of the record's failing elements (dffits 5 and 11, cook.d 9) are reached by R's own movement under the agreed jitter (seeds 1..20; R moves 2.4 to 2.6 times the gap); seed 0 reproduces the stored R result to 4e-15."
+    },
+    {
+     "case": "influence-influence-u_bcg_mod2-132",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/jitter-infl-elements.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/"
+     ],
+     "note": "Both of the record's failing elements (dffits 5 and 11) are reached by R's own movement under the agreed jitter (seeds 1..20; R moves 2.4 to 2.5 times the gap); seed 0 reproduces the stored R result to 4e-15."
+    }
+   ]
+  }
+ },
+ "model_matrix": {
+  "cases": {
+   "model_matrix_fresh": [
+    {
+     "case": "model_matrix/MH_bcgna-default",
+     "rule": "R2",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/model_matrix.md",
+     "note": "R returns 13 rows for a fit on 12 studies because x$X partial-matches X.f on rma.mh and rma.peto objects. Julia returns the 12 fitted rows, equal to R's X.f restricted to the fitted studies."
+    },
+    {
+     "case": "model_matrix/PE_bcgna-default",
+     "rule": "R2",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/model_matrix.md",
+     "note": "R returns 13 rows for a fit on 12 studies because x$X partial-matches X.f on rma.mh and rma.peto objects. Julia returns the 12 fitted rows, equal to R's X.f restricted to the fitted studies."
+    },
+    {
+     "case": "model_matrix/MH_bcgna-na.omit",
+     "rule": "R2",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/model_matrix.md",
+     "note": "R returns 13 rows under na.omit for a fit on 12 studies because x$X partial-matches X.f. Julia returns the 12 fitted rows, equal to R's X.f restricted to the fitted studies."
+    },
+    {
+     "case": "model_matrix/PE_bcgna-na.omit",
+     "rule": "R2",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/model_matrix.md",
+     "note": "R returns 13 rows under na.omit for a fit on 12 studies because x$X partial-matches X.f. Julia returns the 12 fitted rows, equal to R's X.f restricted to the fitted studies."
+    }
+   ]
+  }
+ },
+ "model_matrix_rma": {
+  "cases": {
+   "model_matrix_fresh": [
+    {
+     "case": "model_matrix/MH_bcgna-default",
+     "rule": "R2",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/model_matrix.md",
+     "note": "R returns 13 rows for a fit on 12 studies because x$X partial-matches X.f on rma.mh and rma.peto objects. Julia returns the 12 fitted rows, equal to R's X.f restricted to the fitted studies."
+    },
+    {
+     "case": "model_matrix/PE_bcgna-default",
+     "rule": "R2",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/model_matrix.md",
+     "note": "R returns 13 rows for a fit on 12 studies because x$X partial-matches X.f on rma.mh and rma.peto objects. Julia returns the 12 fitted rows, equal to R's X.f restricted to the fitted studies."
+    },
+    {
+     "case": "model_matrix/MH_bcgna-na.omit",
+     "rule": "R2",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/model_matrix.md",
+     "note": "R returns 13 rows under na.omit for a fit on 12 studies because x$X partial-matches X.f. Julia returns the 12 fitted rows, equal to R's X.f restricted to the fitted studies."
+    },
+    {
+     "case": "model_matrix/PE_bcgna-na.omit",
+     "rule": "R2",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/model_matrix.md",
+     "note": "R returns 13 rows under na.omit for a fit on 12 studies because x$X partial-matches X.f. Julia returns the 12 fitted rows, equal to R's X.f restricted to the fitted studies."
+    }
+   ]
+  }
+ },
+ "permutest": {
+  "cases": {
+   "permutest_fresh": [
+    {
+     "case": "U_noint/permutest-it",
+     "rule": "R2",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/permutest.md",
+     "note": "R's permutest stops with 'incorrect number of dimensions' for a model with one column and no intercept (missing drop=FALSE). Julia returns the result, equal to R's function with drop=FALSE added (rtol 1e-9)."
+    },
+    {
+     "case": "U_noint/permutest-print",
+     "rule": "R2",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/permutest.md",
+     "note": "R's permutest stops with 'incorrect number of dimensions' for a model with one column and no intercept (missing drop=FALSE). Julia prints the result, equal to R's function with drop=FALSE added (rtol 1e-9)."
+    }
+   ],
+   "argsweep_permutest_fresh": [
+    {
+     "case": "permutest.rma.ls::btt",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/permutest.md",
+     "note": "Every failing element is reached by R's own movement under the agreed jitter. The 10-draw p-value pval_alpha[1] is 0.6 at seed 0 and 0.7 in 11 of 20 seeds, which is Julia's value; this one discrete element is flagged for the owner."
+    },
+    {
+     "case": "permutest.rma.ls::att",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/permutest.md",
+     "note": "All 6 failing elements are reached by R's own movement under the agreed jitter (R moves about twice the gap, 11 of 20 seeds reach it); seed 0 reproduces the stored R result to 4e-15."
+    }
+   ]
+  }
+ },
+ "print_deltamethod": {
+  "cases": {
+   "print_deltamethod_fresh": [
+    {
+     "case": "print_deltamethod/print/zerovar/d2/stars-TRUE",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/print_deltamethod.md",
+     "note": "R's printed z for a zero variance is a rounding residue. Under the agreed jitter it ranges from -2e11 to -1.8e12, and 13 of 20 seeds move it by at least the gap to Julia (-3.5e11). All other columns are equal."
+    },
+    {
+     "case": "print_deltamethod/print/zerovar/d2/stars-FALSE",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/print_deltamethod.md",
+     "note": "Same zero-variance z residue as the other zerovar print cases: 13 of 20 jitter seeds move R's z by at least the gap to Julia. All other columns are equal."
+    },
+    {
+     "case": "print_deltamethod/print/zerovar/d3/stars-TRUE",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/print_deltamethod.md",
+     "note": "Same zero-variance z residue as the other zerovar print cases: 13 of 20 jitter seeds move R's z by at least the gap to Julia. All other columns are equal."
+    },
+    {
+     "case": "print_deltamethod/print/zerovar/d3/stars-FALSE",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/print_deltamethod.md",
+     "note": "Same zero-variance z residue as the other zerovar print cases: 13 of 20 jitter seeds move R's z by at least the gap to Julia. All other columns are equal."
+    },
+    {
+     "case": "print_deltamethod/print/zerovar/d4/stars-TRUE",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/print_deltamethod.md",
+     "note": "Same zero-variance z residue as the other zerovar print cases: 13 of 20 jitter seeds move R's z by at least the gap to Julia. All other columns are equal."
+    },
+    {
+     "case": "print_deltamethod/print/zerovar/d4/stars-FALSE",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/print_deltamethod.md",
+     "note": "Same zero-variance z residue as the other zerovar print cases: 13 of 20 jitter seeds move R's z by at least the gap to Julia. All other columns are equal."
+    },
+    {
+     "case": "print_deltamethod/print/zerovar/default",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/print_deltamethod.md",
+     "note": "Same zero-variance z residue as the other zerovar print cases: 13 of 20 jitter seeds move R's z by at least the gap to Julia. All other columns are equal."
+    }
+   ]
+  }
+ },
+ "qqnorm": {
+  "cases": {
+   "qqnorm_fresh": [
+    {
+     "case": "qqnorm.ties",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-qqnorm.tsv",
+     "note": "Four x elements (positions of tied residuals, gap 0.625): R takes only two tie orders over the seeds and equals Julia's in 8 to 9 of 20, so its largest move equals the gap."
+    },
+    {
+     "case": "qqnorm.k3.mods",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-qqnorm.tsv",
+     "note": "Four x elements (gap 0.869): R swaps the order of tied residuals and equals Julia in 12 of 20 seeds, so its largest move equals the gap."
+    }
+   ]
+  }
+ },
+ "residuals": {
+  "cases": {
+   "residuals_fresh": [
+    {
+     "case": "residuals/G_FS",
+     "rule": "R4",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/glmm/evidence-glmm-spread.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/glmm/r-spread.json"
+     ],
+     "note": "Residuals are yi minus beta, so all 13 differ from R by the beta gap: the record has Julia beta -0.7450010268 against R's default -0.7450233255, a gap of 2.23e-5 (the first residual is -0.1936931 in Julia and -0.1936708 in R). Checked against R's three converged optimiser settings alone (the default, bobyqa with a tight rhoend and Nelder_Mead with a tight tolerance; nloptwrap is left out because lme4 flags it as not converged): beta runs from -0.7450233 to -0.7449526, a spread of 7.08e-5, larger than the gap, and Julia's beta lies inside that range. With nloptwrap included the spread is 7.2e-4 and Julia is still inside. The Julia column of the evidence table comes from a later Julia build than the record; this check uses the record's value."
+    }
+   ]
+  }
+ },
+ "rma_mv": {
+  "cases": {
+   "rma_mv_fits_fresh": [
+    {
+     "case": "V_slope/AIC",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; the failing element moves in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/BIC",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; the failing element moves in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/anova",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; both failing elements move in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/coef",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; the failing element moves in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/confint",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope at the rho = -1 bound: 8 failing elements all FOUND; two upper limits are NA at seed 0 and numbers in 13 of 20 seeds, the ub sign text changes in the same 13 seeds. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/deviance",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; the failing element moves in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/fit",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; all 12 failing elements move in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/fitstats",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; all 5 failing elements move in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/fitted",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; all 56 failing elements move in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/logLik",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; the failing element moves in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/predict",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; all 4 failing elements move in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/ranef",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; all 22 failing elements move in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/residuals",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; all 56 failing elements move in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/vcov",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; the failing element moves in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_slope/weights",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "V_slope sits at the rho = -1 bound: R's sigma2 is 3131.88 at seed 0 and 3.4 to 4.4 (Julia basin, Julia 3.57) in 13 of 20 seeds; all 56 failing elements move in R by at least the gap. R's seed-0 fit has the higher log-likelihood (-31.8685); Julia's answer is the lower-likelihood fit near the bound (-32.2046), which R also reaches in 13 of 20 seeds, so this does not say Julia's optimum is the better one."
+    },
+    {
+     "case": "V_bk_un_int/confint",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "One element (gap 2.5e-5): R toggles between its seed 0 value and Julia's value and equals Julia in 9 of 20 seeds, so its largest move equals the gap."
+    },
+    {
+     "case": "V_nest_mods/predict",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. 15 failing predict elements, gaps about 1e-8: R moves at least 4.29 times the gap under the 1e-12 jitter, with no NA and no jump."
+    },
+    {
+     "case": "V_nest_t/predict",
+     "rule": "R1",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-RmaMv-and-rma_mv.tsv",
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. 19 failing predict elements, gaps about 1e-8: R moves at least 4.30 times the gap under the 1e-12 jitter, with no NA and no jump."
+    }
+   ]
+  }
+ },
+ "rtext_profile": {
+  "cases": {
+   "rtext_profile_fresh": [
+    {
+     "case": "rtext_profile/M-cs-tau2",
+     "rule": "R3",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/evidence/E2-rtext_profile-cs-tau2.md",
+     "note": "One token differs: 0.26894592 in R, 0.26894593 in Julia. The numbers behind it agree to 4.7e-9 relative, inside kind-B tolerance, and R's own text shows Julia's token in 11 of 20 jitter seeds."
+    }
+   ],
+   "rtext_profile_lastnames_fresh": [
+    {
+     "case": "rtext_profile/MV-cs-tau2",
+     "rule": "R3",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/evidence/E2-rtext_profile-cs-tau2.md",
+     "note": "Same call, same R text, same single token flip as the other record. Both records also carry a record-text reason (no tolerance token) that this evidence does not address."
+    }
+   ]
+  }
+ },
+ "rtext_regtest": {
+  "cases": {
+   "rtext_regtest_fresh": [
+    {
+     "case": "rtext_regtest/k2-vec-lm",
+     "rule": "R2",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/rtext_regtest.md",
+     "note": "R's print.regtest stops with \"'flag' should contain only characters\" when k = 2 gives a NaN z. Julia prints the full block, identical to R's own print with the NA flag repaired."
+    },
+    {
+     "case": "rtext_regtest/consty-vec",
+     "rule": "R3",
+     "evidence": "records/setaside-evidence-12dec/jl-setaside-R2-13dec/evidence/rtext_regtest.md",
+     "note": "R prints 'z = 0.0000' where Julia prints 'z = -0.0000' (plus one extra space). The z is zero to 1e-15 in both and the other numbers agree to 7e-15; in 10 of 20 jittered seeds R's own text equals Julia's text exactly."
+    }
+   ]
+  }
+ },
+ "to_wide": {
+  "cases": {
+   "reshape_to_wide": [
+    {
+     "case": "tw-875",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/r-towide-repaired-cells.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/jl-towide-cells.tsv"
+     ],
+     "note": "R's to.wide fails with 'replacement has N rows, data has 6' when every study has the same number of three or more arms (sapply returns a matrix). Julia returns the wide table, and every cell equals R's own to.wide with sapply replaced by lapply."
+    },
+    {
+     "case": "tw-876",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/r-towide-repaired-cells.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/jl-towide-cells.tsv"
+     ],
+     "note": "Same call as tw-875. R's to.wide fails on balanced multi-arm data because sapply returns a matrix; Julia returns the table, equal cell by cell to repaired R."
+    },
+    {
+     "case": "tw-878",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/r-towide-repaired-cells.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/jl-towide-cells.tsv"
+     ],
+     "note": "R's to.wide fails on balanced three-arm data because sapply returns a matrix. Julia returns the table, equal cell by cell to R's function with lapply."
+    },
+    {
+     "case": "tw-879",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/r-towide-repaired-cells.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/jl-towide-cells.tsv"
+     ],
+     "note": "R's to.wide fails on balanced three-arm data because sapply returns a matrix. Julia returns the table, equal cell by cell to R's function with lapply."
+    },
+    {
+     "case": "tw-895",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/r-towide-repaired-cells.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/jl-towide-cells.tsv"
+     ],
+     "note": "R's to.wide fails on balanced four-arm data because sapply returns a matrix. Julia returns the table, equal cell by cell to R's function with lapply."
+    },
+    {
+     "case": "tw-896",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/r-towide-repaired-cells.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/jl-towide-cells.tsv"
+     ],
+     "note": "Same call as tw-895. R's to.wide fails on balanced multi-arm data; Julia returns the table, equal cell by cell to repaired R."
+    },
+    {
+     "case": "tw-898",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/r-towide-repaired-cells.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/jl-towide-cells.tsv"
+     ],
+     "note": "R's to.wide fails on balanced four-arm data because sapply returns a matrix. Julia returns the table, equal cell by cell to R's function with lapply."
+    },
+    {
+     "case": "tw-899",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/r-towide-repaired-cells.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/jl-towide-cells.tsv"
+     ],
+     "note": "R's to.wide fails on balanced four-arm data because sapply returns a matrix. Julia returns the table, equal cell by cell to R's function with lapply."
+    },
+    {
+     "case": "tw-903",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/r-towide-repaired-cells.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/jl-towide-cells.tsv"
+     ],
+     "note": "R's to.wide fails on balanced three-arm data because sapply returns a matrix. Julia returns the table, equal cell by cell to R's function with lapply."
+    },
+    {
+     "case": "tw-904",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/logs/01-r2-faults.log",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/r-towide-repaired-cells.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R2-13dec/out/jl-towide-cells.tsv"
+     ],
+     "note": "R's to.wide fails on balanced four-arm data because sapply returns a matrix. Julia returns the table, equal cell by cell to R's function with lapply."
+    }
+   ]
+  }
+ },
+ "vcov_mat": {
+  "cases": {
+   "vcov_mat_coercion_fresh": [
+    {
+     "case": "vcov/V_G0_fitted",
+     "rule": "R4",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/glmm/evidence-glmm-spread.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/glmm/r-spread.json"
+     ],
+     "note": "All 169 matrix elements equal vb. The record has Julia 0.0308221817 against R's default 0.0308231026, a gap of 9.2e-7. Checked against R's three converged optimiser settings alone (the default, bobyqa with a tight rhoend and Nelder_Mead with a tight tolerance; nloptwrap is left out because lme4 flags it as not converged): vb runs from 0.0308187 to 0.0308265, a spread of 7.77e-6, larger than the gap, and Julia's 0.0308222 lies inside that range. With nloptwrap included the spread is 7.7e-5 and Julia is still inside. The Julia column of the evidence table comes from a later Julia build than the record; this check uses the record's value."
+    },
+    {
+     "case": "vcov/V_Ls_fixed",
+     "rule": "R1",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/rmals/evidence-rmals-jitter.tsv",
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/rmals/runs-LS_bcg.json"
+     ],
+     "note": "R noise under the agreed jitter (every non-integer input changed by a random relative 1e-12, seeds 1 to 20), filed under R1, whose third clause is this test. The four va elements: R moves 3.75 times the gap between Julia and R under the agreed jitter; seed 0 reproduces the stored R result."
+    },
+    {
+     "case": "vcov/V_Hor_resid",
+     "rule": "R2",
+     "evidence": [
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/vcov_hor_resid/01-r-fault.out",
+      "records/setaside-evidence-12dec/jl-setaside-R3R4-13dec/vcov_hor_resid/02-source.out"
+     ],
+     "note": "Live R 5.3-4 gives an internal 'no applicable method for hatvalues' error for rma.mh, because the classes guarded in vcov.rma do not include it. Julia stops with the author's intended message and produces no wrong number."
+    }
+   ]
+  }
+ }
+}

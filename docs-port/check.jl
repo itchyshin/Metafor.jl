@@ -40,7 +40,7 @@ nexp = 0
 # the one status policy: these labels, weakest first (No R counterpart last: it is not a degree of agreement) (must equal STATUS_LABEL and KIND_RANK in gen.jl)
 const LABELS = ["Not verified", "Group member, not itemised", "Group result only; this function itself not verified", "Translation test against R", "Recorded comparison, counts not reconciled", "Partly matches R", "Matches R, tolerance not recorded", "Measured", "No R counterpart"]
 # a translation-test label carries its counts: "Translation test against R: N of M assertions passed"
-normlab(l) = replace(replace(string(l), r"^Translation test against R: \d+ of \d+ assertions passed$" => "Translation test against R"), r"^Measured, \d+ cases? set aside$" => "Measured")
+normlab(l) = replace(replace(replace(string(l), r"^Translation test against R: \d+ of \d+ assertions passed$" => "Translation test against R"), r"^Measured, \d+ cases? set aside$" => "Measured"), r"^Measured; \d+ failing cases? set aside \(.*\)$" => "Measured")
 rank(l) = findfirst(==(normlab(l)), LABELS)
 unesc(x) = replace(string(x), "&amp;" => "&", "&lt;" => "<", "&gt;" => ">", "&quot;" => "\"")
 pagelabel = Dict{String,String}()

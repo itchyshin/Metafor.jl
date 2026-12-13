@@ -2,11 +2,14 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Label counts before and after the Phase 2 fresh records, from two labels-summary.json files written by gen.jl.
 
-Usage: label_report.py BEFORE/labels-summary.json AFTER/labels-summary.json [report.md [noise_wire.json]]
+Usage: label_report.py BEFORE/labels-summary.json AFTER/labels-summary.json [report.md [noise_wire.json [setaside_wire.json]]]
 Prints (and writes, if a third argument is given) a Markdown report: label counts, the names whose label or record changed, every record
 with its counts, and the audit list: every record whose counts do not add up, that has no matched-of-cases count, or that has no tolerance
 token. Exit 1 if any record on the audit list reads Measured (it must not), or if a name's label is stronger than a record that covers it,
-unless that record is wired as R noise for that name (the fourth argument, noise_wire.json, lists exactly its unmatched cases).
+unless that record is wired for that name: the noise cases (fourth argument, noise_wire.json) and the cases set aside under the owner's
+four rules of 12 Dec 2026 (fifth argument, setaside_wire.json), taken together as distinct case ids, list exactly its unmatched cases,
+every set-aside entry is complete (case, rule R1..R4, evidence, note), and the generator's own list of set-aside cases for that record
+("setaside_wired" in labels-summary.json) is the same as the file's. Every exemption is listed with each case and its rule.
 Nothing here decides a label: all figures are read from the generator's own output.
 """
 import json
@@ -17,6 +20,7 @@ RANK = {"norc": -1, "none": 0, "loose": 1, "scope": 2, "trtest": 3, "unrec": 4, 
 TITLE = {"measured": "Measured", "recorded": "Matches R, tolerance not recorded", "gaps": "Partly matches R",
          "unrec": "Recorded comparison, counts not reconciled", "trtest": "Translation test against R",
          "scope": "Group result only; this function itself not verified", "loose": "Group member, not itemised", "none": "Not verified", "norc": "No R counterpart"}
+RULE_WORDS = {"R1": "R unstable", "R2": "R fault, not copied", "R3": "printed digit flip", "R4": "glmm optimiser end point"}   # the owner's set-aside rules (gen.jl SETASIDE_RULES)
 
 
 def main():
@@ -105,24 +109,67 @@ def main():
             w(f"- `{g['id']}`: {g['passes']} of {g['cases']}, {g['tolerance']}, label {g['label']}")
         w("")
     # weakest member wins: no name may be stronger than any record that covers it.
-    # Exempt (12 Dec 2026, Shinichi: "yes, exempt them"): a Measured name over a Partly record that the generator wired as R noise for that
-    # name ("noise_wired"), where noise_wire.json lists exactly as many cases for that record as the record has unmatched cases. Each
-    # exemption is listed in the report; any other stronger-than-record name still fails the audit.
+    # Exempt (12 Dec 2026, Shinichi: "yes, exempt them"; the same day, the four set-aside rules): a Measured name over a Partly record that the
+    # generator wired for that name ("noise_wired"), where noise_wire.json and setaside_wire.json together list exactly as many distinct cases for
+    # that record as the record has unmatched cases, every set-aside entry is complete, and the generator's own set-aside list for the record
+    # ("setaside_wired") is the same as the file's. Each exemption is listed in the report; any other stronger-than-record name still fails the audit.
     wire = {}
     if len(sys.argv) > 4:
         wire = json.load(open(sys.argv[4]))
+    sawire = {}
+    if len(sys.argv) > 5:
+        sawire = json.load(open(sys.argv[5]))
+
+    def sa_ok(x):
+        ev = x.get("evidence") if isinstance(x, dict) else None
+        evs = [str(f) for f in (ev if isinstance(ev, list) else [] if ev is None else [ev]) if str(f).strip()]
+        return (isinstance(x, dict) and str(x.get("case", "")).strip() != "" and str(x.get("rule", "")) in RULE_WORDS
+                and evs != [] and str(x.get("note", "")).strip() != "")
+
+    def sa_key(x):
+        return (str(x.get("case", "")).strip(), str(x.get("rule", "")))
+
     exempt = []
     for n, y in after["names"].items():
         for i in [y["group_id"]] + list(y.get("also_in", [])):
             g = groups.get(i)
             if g and not g["id"].startswith("tr-") and RANK[y["kind"]] > RANK[g["kind"]]:
-                ids = wire.get(n, {}).get("cases", {}).get(i)
-                if (y["kind"] == "measured" and g["kind"] == "gaps" and i in y.get("noise_wired", []) and ids is not None
+                nz = wire.get(n, {}).get("cases", {}).get(i)
+                sa = sawire.get(n, {}).get("cases", {}).get(i) if isinstance(sawire.get(n), dict) else None
+                sa = sa if isinstance(sa, list) else ([] if sa is None else [sa])
+                sa_gen = [x for x in y.get("setaside_wired", []) if x.get("record") == i]
+                ids = list(dict.fromkeys([str(c) for c in (nz or [])] + [str(x.get("case", "")).strip() for x in sa if isinstance(x, dict)]))
+                if (y["kind"] == "measured" and g["kind"] == "gaps" and i in y.get("noise_wired", []) and (nz is not None or sa)
+                        and all(sa_ok(x) for x in sa) and sorted(map(sa_key, sa)) == sorted(map(sa_key, sa_gen))
                         and g["cases"] is not None and g["passes"] is not None and len(ids) == g["cases"] - g["passes"]):
+                    parts = []
+                    if nz:
+                        parts.append(f"{len(nz)} as R noise: {', '.join(map(str, nz))}")
+                    for x in sa:
+                        parts.append(f"{str(x['case']).strip()} as {RULE_WORDS[str(x['rule'])]} ({x['rule']}; evidence: "
+                                     f"{', '.join(map(str, x['evidence'] if isinstance(x['evidence'], list) else [x['evidence']]))})")
                     exempt.append(f"name {n} reads {y['label']} over record {i} ({g['label']}, {g['passes']} of {g['cases']}): "
-                                  f"{len(ids)} failing case(s) set aside as R noise: {', '.join(ids)}")
+                                  f"{len(ids)} failing case(s) set aside: {'; '.join(parts)}")
                 else:
                     bad.append(f"name {n} reads {y['label']}, stronger than its record {i} ({g['label']})")
+    # set-aside entries in the file that did not lift a label (the record has other failing cases that fit no rule, or is weaker for another
+    # reason, or an entry is incomplete): listed so that the failing cases that remain are visible; not an audit failure by themselves
+    unapplied = []
+    for n, v in sorted(sawire.items()):
+        cs = v.get("cases", {}) if isinstance(v, dict) else {}
+        y = after["names"].get(n)
+        for i, xs in sorted(cs.items()):
+            xs = xs if isinstance(xs, list) else [xs]
+            g = groups.get(i)
+            applied = y is not None and y["kind"] == "measured" and i in y.get("noise_wired", [])
+            if not applied:
+                nz = wire.get(n, {}).get("cases", {}).get(i) or []
+                listed = len(set(map(str, nz)) | {str(x.get("case", "")).strip() for x in xs if isinstance(x, dict)})
+                unm = (g["cases"] - g["passes"]) if g and g["cases"] is not None and g["passes"] is not None else "?"
+                bad_e = [x for x in xs if not sa_ok(x)]
+                unapplied.append(f"name {n}, record {i}: {listed} case(s) listed (noise and set aside) of {unm} unmatched; name reads "
+                                 f"{y['label'] if y else '(not an export)'}; record {g['label'] if g else '(not found)'}"
+                                 + (f"; {len(bad_e)} incomplete entr{'y' if len(bad_e) == 1 else 'ies'}" if bad_e else ""))
     w("## Checks")
     w("")
     w(f"- names add up: before {sum(before['counts'].values())} = {before['total_names']}, after {sum(after['counts'].values())} = {after['total_names']}")
@@ -130,8 +177,12 @@ def main():
     w(f"- records that read Measured against the audit, or names stronger than a record that covers them: {len(bad)}")
     for b in bad:
         w(f"  - {b}")
-    w(f"- names stronger than a record, exempt because every failing case of that record is wired as R noise (noise_wire.json): {len(exempt)}")
+    w(f"- names stronger than a record, exempt because every failing case of that record is set aside as R noise (noise_wire.json) "
+      f"or under the owner's four rules (setaside_wire.json): {len(exempt)}")
     for e in exempt:
+        w(f"  - {e}")
+    w(f"- set-aside entries (setaside_wire.json) that did not lift a label; their records keep failing cases that fit no rule: {len(unapplied)}")
+    for e in unapplied:
         w(f"  - {e}")
     w("")
     w("## How the records were wired (generator log)")

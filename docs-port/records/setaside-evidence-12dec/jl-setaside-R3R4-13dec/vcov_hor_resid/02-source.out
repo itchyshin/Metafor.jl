@@ -1,0 +1,41 @@
+40             rownames(out) <- colnames(out) <- object$slab
+41             if (na.act == "na.omit") 
+42                 out <- out[object$not.na, object$not.na]
+43             if (na.act == "na.fail" && any(!object$not.na)) 
+44                 stop(mstyle$stop("Missing values in data."))
+45             if (!inherits(out, "sparseMatrix")) 
+46                 class(out) <- c("vcovmat", class(out))
+47             return(out)
+48         }
+49         else {
+50             stop(mstyle$stop("Extraction of marginal var-cov matrix not available for objects of this class."))
+51         }
+52     }
+53     if (type == "fitted") {
+54         out <- object$X.f %*% object$vb %*% t(object$X.f)
+55         rownames(out) <- colnames(out) <- object$slab
+56         if (na.act == "na.omit") 
+57             out <- out[object$not.na, object$not.na]
+58         if (na.act == "na.exclude" || na.act == "na.pass") {
+59             out[!object$not.na, ] <- NA_real_
+60             out[, !object$not.na] <- NA_real_
+61         }
+62         if (!inherits(out, "sparseMatrix")) 
+63             class(out) <- c("vcovmat", class(out))
+64         return(out)
+65     }
+66     if (type == "resid") {
+67         if (inherits(object, c("robust.rma", "rma.gen"))) 
+68             stop(mstyle$stop("Extraction of var-cov matrix of the residuals not available for objects of this type."))
+69         options(na.action = "na.omit")
+70         H <- hatvalues(object, type = "matrix")
+71         options(na.action = na.act)
+72         ImH <- diag(object$k) - H
+73         if (inherits(object, "robust.rma")) {
+74             ve <- ImH %*% tcrossprod(object$meat, ImH)
+75         }
+76         else {
+77             ve <- ImH %*% tcrossprod(as.matrix(object$M), ImH)
+78         }
+79         if (na.act == "na.omit") {
+80             out <- ve
