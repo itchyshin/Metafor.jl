@@ -833,6 +833,10 @@ function Base.propertynames(x::AnovaWald, private::Bool=false)
     (private || rn === nothing) && return own
     return Tuple(s for s in rn if s in own || (s === :class && :class_f in own))
 end
+# hasproperty(x, s) is `s in propertynames(x)`, R's names only; Xb / se / zval / pval of a btt test, btt / QMdf_na of an Xb test and class_f are
+# readable fields, so hasproperty must see them as it did before the public list was cut to R's names().
+# (the public list also holds :class, which reads through :class_f and is not a field)
+Base.hasproperty(x::AnovaWald, s::Symbol) = s in propertynames(x, true) || s in propertynames(x)
 # R: class(x) of the fitted model, stored as the element 'class' of a Wald.btt test (14 Dec 2026: robust.rma and rma.uni.trimfill
 # objects have their own class vectors, see anova(::RobustRma) in show_r.jl and anova(::TrimfillRma) there)
 function _anova_rclass(x)

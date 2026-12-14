@@ -503,6 +503,9 @@ function Base.propertynames(x::PredictRma, private::Bool=false)
     flds = filter(f -> f !== :test && !(f in (:pi_lb, :pi_ub) && (_pred_nopi(x) || !haskey(ex, :cr_lb))), collect(fieldnames(PredictRma)))
     return (flds..., filter(k -> !(k in (:Xnames, :Znames)), exk)...)
 end
+# hasproperty(x, s) is `s in propertynames(x)`, the public list above; :test, :Xnames, :Znames (and :pi_lb / :pi_ub where R has no cr.lb) are
+# readable (x.test), so hasproperty must see them as it did before the public list was cut to R's names().
+Base.hasproperty(x::PredictRma, s::Symbol) = s in propertynames(x, true)
 function Base.getproperty(x::Leave1outRma, s::Symbol)
     hasfield(Leave1outRma, s) && return getfield(x, s)
     ex = get(_L1O_EXTRA, getfield(x, :estimate), (;))
