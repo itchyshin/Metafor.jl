@@ -441,6 +441,9 @@ function Base.propertynames(x::Confint, private::Bool=false)
     (rd && !isnan(getfield(x, :tau2_min))) && push!(out, :tau2_min)
     return Tuple(out)
 end
+# Base.hasproperty(x, s) is `s in propertynames(x)`, i.e. the public list above; fixed_names / random_names are readable fields
+# (x.fixed_names), so hasproperty must see them as it did before the public list was cut to R's names().
+Base.hasproperty(x::Confint, s::Symbol) = s in propertynames(x, true)
 
 """
     confint(x::Rma; level, fixed=false, random=true, type, transf, targs, control, xlim, parm, digits) -> Confint
