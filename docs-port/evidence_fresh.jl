@@ -19,7 +19,7 @@
 using JSON
 
 const EVIDENCE_OLD = copy(EVIDENCE)
-const W5 = get(ENV, "METAFOR_W5", joinpath(PLAN, "w5", "docs-wire-jl-14dec-b", "w5view"))   # 14 Dec 2026: the lane folders rerun on commit c37b705 (planning/w5/docs-wire-jl-14dec, scripts/build_view.py), with the objects lane replaced by its rerun with one name-map entry added (planning/w5/docs-wire-jl-14dec-b); every other folder of planning/w5 is linked in unchanged
+const W5 = get(ENV, "METAFOR_W5", joinpath(PLAN, "w5", "docs-wire-jl-14dec-d", "w5view"))   # 14 Dec 2026: the lane folders rerun on commit c37b705 (planning/w5/docs-wire-jl-14dec, scripts/build_view.py), with the objects lane replaced by its rerun with one name-map entry added (planning/w5/docs-wire-jl-14dec-b) and the fit-printing lane replaced by its rerun on commit 785d036 (planning/w5/jl-fitprints-rerun-14dec, copied to docs-wire-jl-14dec-d/fitprints with the wording of its "Matched by Julia" and Source lines corrected); every other folder of planning/w5 is linked in unchanged
 # (path under W5, lane); the order is the order of the keeper rule above
 # post-fix rerun lane => the lane of the first comparison it replaces (the tables below are keyed by the first lane)
 const _R9_BASE = Dict("jl-lastnames-r2" => "jl-lastnames", "jl-resid-influence-allclasses-r2" => "jl-resid-influence-allclasses",
@@ -793,7 +793,8 @@ const _J24 = Dict(
 const _J24_CARRY = Dict("jl-lastnames-r3-fix1-j24" => "jl-lastnames-r3-fix1-j22", "jl-bias-infl-prints-r2-fix1-j23" => "jl-bias-infl-prints-r2-fix1-j19")
 const _J24_EXTRA = Dict(
     "jl-bias-infl-prints-r2-fix1-j23" => " The record of the run before (folder jl-bias-infl-prints-r2-fix1-j19) was written before the four re-seeded rtext_hettest cases were compared and still read 24 of 28 for rtext_hettest; the comparison of that run itself already had them matching (237 of 239 cases), and this record is written from the later results (rtext_hettest 28 of 28).",
-    "jl-w2-glmm-permls-gosh-r2-j24" => " This comparison was not on the site before; it replaces the 22-case record of permutest.rma.ls from the lane report.")
+    "jl-w2-glmm-permls-gosh-r2-j24" => " This comparison was not on the site before; it replaces the 22-case record of permutest.rma.ls from the lane report.",
+    "jl-fit-prints-sel-r2-r3-fix1-j24" => " This record is the rerun of 14 December 2026 at Julia commit 785d036 (folder jl-fitprints-rerun-14dec; stored R results, cases, tolerances and script as before, the script differing only in one line that loads the port from a scratch copy of it). An earlier rerun of 13 December 2026 at commit c37b705 matched 156 of 169: the 10 cases of the confidence intervals of rma.mv fits failed because the comparison read the row names of the interval through hasproperty, and an earlier change had made that call answer false for the interval's row-name fields, so the comparison saw empty row names; the intervals themselves were not what differed. Commit 785d036 restores the answer, and the same 10 cases match again (16 of 16). Against that 13 December run 10 cases went from not matching to matching and none the other way; the 3 cases that still fail are the same 3 as in the 13 December run (same difference text) and as in the earlier runs of December (for one rma.glmm case, rtext/G0-summary, the first differing word of the printed text moved from word 23 in the run of 6 December 2026 to word 22 in the runs of 13 and 14 December 2026; the cause is not established).")
 function _j24_note(lane)
     prev, base, file = _J24[lane]
     function verdicts(l)
@@ -1008,8 +1009,8 @@ function _load_fresh()
         if lanef in _C37_LANES
             src = _c37(src); note = _c37(note)
         end
-        (occursin("rerun of 8 December 2026", src) || occursin("another team was changing that tree", note)) && occursin("docs-wire-jl-14dec", realpath(srcfile)) &&
-            (src *= ". The figures of this record come from a rerun of the Julia side at Julia commit c37b705 on 14 December 2026")
+        (occursin("rerun of 8 December 2026", src) || occursin("another team was changing that tree", note)) && (occursin("docs-wire-jl-14dec", realpath(srcfile)) || occursin("jl-fitprints-rerun-14dec", realpath(srcfile))) &&
+            (src *= ". The figures of this record come from a rerun of the Julia side at Julia commit " * (occursin("jl-fitprints-rerun-14dec", realpath(srcfile)) ? "785d036" : "c37b705") * " on " * (occursin("jl-fitprints-rerun-14dec", realpath(srcfile)) || occursin("docs-wire-jl-14dec-b", realpath(srcfile)) ? "14" : "13") * " December 2026")   # the fit-printing lane was rerun once more at 785d036 (folder jl-fitprints-rerun-14dec)
         push!(out, Ev(id, w(e.title), nm, copy(e.loose), w(e.rcases * get(_R7_TOL_ADD, (l0, e.id), "")), lanef in _C37_LANES ? _c37(w(e.julia)) : w(e.julia), w(e.gaps), src, lanef in _C37_LANES ? w(note) : w(note)))
     end
     for (rel, lane) in FRESH_SOURCES
