@@ -211,12 +211,29 @@ function def_of(m::Method, depth = 0, seen = Set{Tuple{String,Int}}())
                 f = try Core.eval(m.module, c) catch; nothing end
                 f isa Function || continue
                 fn = fname_of(c); push!(fwd, fn); open = false
+                # The first target that names a keyword fixes its position and default in the list. `methods(f)` comes in the order of
+                # the method table, which is not the same in every Julia process (rstudent of an rma_mv fit listed `parallel=(internal
+                # default)` in one build and `parallel="no"` in the next). So where the targets disagree about a keyword (one gives only
+                # the placeholder "(internal default)", a private constant such as `_NOARG`, and another a real default) or each has
+                # keywords the other lacks (rstandard: `type` against `cluster`), they are merged in the order of their definition in
+                # the source, the one defined last first (the rma_mv refit methods come after the rma_uni ones in influence.jl).
+                # Other groups of targets keep the table order.
+                found = Tuple{Method,LiveDef}[]
                 for m2 in methods(f)
                     k2 = (String(m2.file) * "\0" * String(m2.name), Int(m2.line)); k2 in seen && continue
                     d2 = def_of(m2, depth + 1, seen)
                     d2.stub && continue
                     d2.opensplat && (open = true)
                     append!(kwkeys, d2.kwkeys); push!(targets, d2.unknown)
+                    push!(found, (m2, d2))
+                end
+                kwset(d) = Set(a.name for a in d.args if a.kind === :kw)
+                ph = Set(a.name for (_, d) in found for a in d.args if a.kind === :kw && a.default == "(internal default)")
+                disagree = any(((_, d),) -> any(a -> a.kind === :kw && a.name in ph && a.default != "(internal default)", d.args), found)
+                incomparable = any(i -> any(j -> !issubset(kwset(found[i][2]), kwset(found[j][2])) && !issubset(kwset(found[j][2]), kwset(found[i][2])), i+1:length(found)), 1:length(found))
+                refits = any(((m, _),) -> (ps = Base.unwrap_unionall(m.sig).parameters; length(ps) >= 2 && occursin("Refit", string(nameof(Base.unwrap_unionall(ps[2]) isa DataType ? Base.unwrap_unionall(ps[2]) : Any)))), found)
+                ordered = (disagree || (refits && incomparable)) ? [d for (_, d) in sort(found; by = x -> Int(x[1].primary_world), rev = true, alg = MergeSort)] : [d for (_, d) in found]
+                for d2 in ordered
                     for a in d2.args
                         (a.kind === :kw && !(a.name in have)) || continue
                         push!(have, a.name); push!(args, LiveArg(a.name, a.default, :kw, isempty(a.via) ? fn : a.via))
