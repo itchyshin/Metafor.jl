@@ -1867,6 +1867,32 @@ const NOISE_WIRE_APPLIED = Dict{String,Tuple{Int,Vector{String}}}()   # name => 
 # number exactly its unmatched cases and the record has no other reason for Partly (the same conditions as above). Records are not edited. An entry with a
 # rule outside R1..R4, or with no case, evidence or note, is a warning (warnings are errors) and does not count, so its record stays Partly.
 const SETASIDE_WIRE = let f = joinpath(ROOT, "setaside_wire.json"); isfile(f) ? JSON.parsefile(f) : Dict{String,Any}() end
+# 16 Dec 2026 (L1c): setaside_note_overrides.json replaces the printed note of single cases whose pinned note went stale or was worded wrongly. Keyed by record id + case id;
+# the build STOPS if the wire's note is not exactly the recorded old text, or if an override matches no entry.
+let f = joinpath(ROOT, "setaside_note_overrides.json")
+    if isfile(f)
+        for o in JSON.parsefile(f)["overrides"]
+            hit = 0
+            for (_, w) in SETASIDE_WIRE, x in get(get(w, "cases", Dict()), o["record"], [])
+                x isa AbstractDict && strip(string(get(x, "case", ""))) == o["case"] || continue
+                string(x["note"]) == o["old"] || error("setaside_note_overrides.json: the note of $(o["case"]) in $(o["record"]) is no longer the recorded old text; refusing to override")
+                x["note"] = o["new"]; hit += 1
+            end
+            hit > 0 || error("setaside_note_overrides.json: no wire entry for $(o["case"]) in $(o["record"])")
+        end
+    end
+end
+# 16 Dec 2026 (L1b): setaside_wire.json itself is never edited (pinned). setaside_evidence_paths.json maps an old evidence path to a byte-identical copy under another name; only the path that is printed changes.
+let f = joinpath(ROOT, "setaside_evidence_paths.json")
+    if isfile(f)
+        pm = JSON.parsefile(f)["paths"]
+        for (_, w) in SETASIDE_WIRE, (_, xs) in get(w, "cases", Dict()), x in (xs isa AbstractVector ? xs : [xs])
+            x isa AbstractDict && haskey(x, "evidence") || continue
+            e = x["evidence"]
+            x["evidence"] = e isa AbstractVector ? Any[get(pm, string(p), p) for p in e] : get(pm, string(e), e)
+        end
+    end
+end
 const SETASIDE_RULES = Dict(   # rule => (plain words, shown in the label and the note; what the evidence file shows)
     "R1" => ("R unstable", "R's own result turns NA, jumps to another optimum, or moves by at least the gap between Julia and R when every non-integer input of the R call is changed by a random relative 1e-12 (seeds 1 to 20; seed 0 reproduces the stored R result), including at a parameter boundary. The evidence file gives R's value for each seed."),
     "R2" => ("R fault, not copied", "R itself stops with an error or misbehaves on this case, and Julia keeps the working behaviour instead of copying the fault. The evidence file gives R's output and why it is a fault of R."),

@@ -1,0 +1,17 @@
+{
+ "_note": "16 Dec 2026 (lane L1c): setaside_wire.json stays unchanged and SHA-pinned. Each entry replaces the PRINTED note of one set-aside case, found by record id + case id. gen.jl refuses to build if the wire's note is not exactly 'old'.",
+ "overrides": [
+  {
+   "record": "rtext_profile_lastnames_fresh",
+   "case": "rtext_profile/MV-cs-tau2",
+   "old": "Same call, same R text, same single token flip as the other record. Both records also carry a record-text reason (no tolerance token) that this evidence does not address.",
+   "new": "Same call, same R text, same single token flip as the other record. The earlier record-text reason (no tolerance token) no longer applies: the record of 16 December 2026 states the tolerance as the comparison script applies it. The flip itself stays set aside under rule R3."
+  },
+  {
+   "record": "print_deltamethod_fresh",
+   "case": "print_deltamethod/print/zerovar/d2/stars-TRUE",
+   "old": "R's printed z for a zero variance is a rounding residue. Under the agreed jitter it ranges from -2e11 to -1.8e12, and 13 of 20 seeds move it by at least the gap to Julia (-3.5e11). All other columns are equal.",
+   "new": "R's printed z for a zero variance is a rounding residue. Under the agreed jitter it ranges from -2e11 to -1.8e12, and 13 of 20 seeds move it by at least the gap to Julia, which is 9.4e10 (Julia prints z = -3.5e11, R without jitter -2.6e11). All other columns are equal."
+  }
+ ]
+}

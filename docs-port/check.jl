@@ -1090,6 +1090,36 @@ println("examples checked: ", nex, "; pages containing the word port: ", nport, 
 println("html files: ", length(files), "; internal links checked: ", nlinks, " (with fragment: ", nfrag, "); external links not checked: ", nexternal)
 println("plot pages checked: ", nplotpages, " of ", length(PLOT_IDS), "; pages with lane-prefixed names (code blocks included): ", nlane)
 println("exports with a page and a status: ", nexp, "; pages with a wrong navbar: ", nbadnav)
+# 16 Dec 2026 (L1c): the pinned wire files must be the files of commit 83303c0; evidence copies must be byte-identical to their originals; note overrides must match the wire's old text.
+# METAFOR_PIN_ROOT (default: this folder) lets a negative control point the check at a tampered copy. A later overlay that edits a wire file on purpose has to update these pins.
+import SHA, JSON
+const PIN_ROOT = get(ENV, "METAFOR_PIN_ROOT", ROOT)
+const WIRE_PINS = Dict("setaside_wire.json" => "f7cfc3e4a5b19c190f230b417bcea1aeff985a02616fa521c3ece1867117ba54",
+                       "noise_wire.json" => "9aae469b6ccc04e98d901abee555fd3dcfbd54d83876fa1ae00afc84dfd1ef3a")
+for (f, h) in WIRE_PINS
+    got = bytes2hex(SHA.sha256(read(joinpath(PIN_ROOT, f))))
+    got == h || push!(bad, "pinned file $f changed: sha256 $got, pinned $h")
+end
+let pf = joinpath(PIN_ROOT, "setaside_evidence_paths.json")
+    if isfile(pf)
+        for (o, n) in JSON.parsefile(pf)["paths"]
+            fo, fn = joinpath(PIN_ROOT, o), joinpath(PIN_ROOT, n)
+            (isfile(fo) && isfile(fn)) || (push!(bad, "evidence path map: $o or $n is missing"); continue)
+            read(fo) == read(fn) || push!(bad, "evidence path map: $n is not byte-identical to $o")
+        end
+    end
+    of = joinpath(PIN_ROOT, "setaside_note_overrides.json")
+    if isfile(of)
+        wire = JSON.parsefile(joinpath(PIN_ROOT, "setaside_wire.json"))
+        for o in JSON.parsefile(of)["overrides"]
+            hit = [x for (_, w) in wire for x in get(get(w, "cases", Dict()), o["record"], []) if strip(string(get(x, "case", ""))) == o["case"]]
+            isempty(hit) && push!(bad, "note override for $(o["case"]): no wire entry")
+            all(x -> string(x["note"]) == o["old"], hit) || push!(bad, "note override for $(o["case"]): the wire's note is not the recorded old text")
+            # the old text must not be printed on any page any more
+            any(f -> occursin(replace(o["old"], "&" => "&amp;"), read(f, String)), files) && push!(bad, "note override for $(o["case"]): the old note is still on a page")
+        end
+    end
+end
 if isempty(bad)
     println("LINK CHECK PASSED")
 else
