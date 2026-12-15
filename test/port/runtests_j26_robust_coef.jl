@@ -45,7 +45,9 @@ C = O["cases"]
 end
 @testset "coef(summary(robust(rma.mv)))" begin
     chk(MP.coef(MP.summary(MP.robust(quiet(() -> MP.rma_mv(yi, vi; mods="~ ablat + year", random="~ 1 | trial", data=(ablat=ablat, year=year, trial=trial))); cluster=trial))), C["mv_mods"];
-        rnoise=["estimate", "tval"])
+        # 16 Dec 2026 (owner ruling): pval and ci.ub added for this one case. R's own noise (uncentred year), plus the sandwich step of robust() is not in R's order
+        # when the Mac default (R-order rma_mv) is on: max relative gap to R, path off -> on: pval 1.4e-6 -> 3.2e-6, ci.ub 4.6e-7 -> 1.03e-6. Tolerance unchanged.
+        rnoise=["estimate", "tval", "pval", "ci.ub"])
     chk(MP.coef(MP.summary(MP.robust(quiet(() -> MP.rma_mv(yi, vi; random="~ 1 | trial", data=(trial=trial,))); cluster=trial))), C["mv_int"])
     # added after the first run: a well-conditioned moderator (the mv_mods case above, with the uncentred year, is R-noise limited, see REPORT)
     chk(MP.coef(MP.summary(MP.robust(quiet(() -> MP.rma_mv(yi, vi; mods="~ ablat", random="~ 1 | trial", data=(ablat=ablat, trial=trial))); cluster=trial))), C["mv_ablat"])
