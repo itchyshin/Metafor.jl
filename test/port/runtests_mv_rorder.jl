@@ -105,6 +105,22 @@ const ISMAC = Sys.isapple() && Sys.ARCH === :aarch64
             push!(tab, "sim_S2_$nm\ton\t$u\t")
             @test u == 0
         end
+        # the nlminb hook is scoped to rma_mv: rma.glmm CM.EL on the two-study table (R stops with a convergence error here) is the same ON and OFF
+        glmm_try() = try
+            r = MPR.rma_glmm(; ai=[5.0, 12.0], bi=[45.0, 38.0], ci=[10.0, 20.0], di=[40.0, 30.0], measure="OR", model="CM.EL")
+            ("ok", r.beta, r.tau2)
+        catch e
+            ("error", sprint(showerror, e))
+        end
+        g_off = redirect_stderr(devnull) do; glmm_try(); end
+        MPR.MvROrder.set!(true)
+        g_on = redirect_stderr(devnull) do; glmm_try(); end
+        flag_after = MPR.MvROrder.NL_ON[]
+        MPR.MvROrder.set!(false)
+        @test g_on == g_off
+        @test flag_after == false                       # the hook is closed outside rma_mv fits
+        @test MPR.MvROrder.with_nlminb_hook(() -> MPR.MvROrder.NL_ON[]) == false   # OFF: the hook stays closed
+        push!(tab, "glmm_CMEL_t2\ton_equals_off\t$(g_on == g_off ? 0 : 1)\t")
         out = get(ENV, "METAFOR_MVR_TABLE", "")
         isempty(out) || write(out, join(tab, "\n") * "\n")
         foreach(println, tab)

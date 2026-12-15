@@ -458,7 +458,9 @@ function _mv_optimize(optimizer, optmethod, negll_full, negll, par0, fidx, optco
     if optimizer == "nlminb"
         # R: nlminb(start = par, .ll.rma.mv, control = optcontrol) over the full parameter vector (a fixed component
         # stays in it and is overwritten inside the objective), then .chkconv(): the PORT routine DRMNF
-        r = _nlminb_fit(negll_full, par0, optcontrol; verbose=verbose, check=false, help="rma.mv")
+        r = MvROrder.with_nlminb_hook() do
+            _nlminb_fit(negll_full, par0, optcontrol; verbose=verbose, check=false, help="rma.mv")
+        end
         r.convergence == 0 &&
             return (par=r.par, converged=true, value=r.objective, optimizer=optimizer, optmethod=optmethod, mapped=false,
                     algorithm="nlminb (PORT DRMNF)", gradnorm=NaN)

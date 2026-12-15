@@ -103,7 +103,17 @@ const NL_DNRM2 = Ref{Any}(nothing)
 function _setnl(on::Bool)
     NL_DDOT[] = on ? ddot : nothing
     NL_DNRM2[] = on ? dnrm2 : nothing
-    NL_ON[] = on
+    NL_ON[] = false          # the kernels are used only inside `with_nlminb_hook` (rma_mv fits); rma.glmm, rma.ls, selmodel keep the default
+end
+# runs f with nlminb's ddot/dnrm2 routed to vecLib when the switch is on; restored afterwards
+function with_nlminb_hook(f)
+    old = NL_ON[]
+    NL_ON[] = ON[]
+    try
+        return f()
+    finally
+        NL_ON[] = old
+    end
 end
 
 function __init__()
