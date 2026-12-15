@@ -448,7 +448,8 @@
      "case": "coef/LS_k3",
      "rule": "R1",
      "evidence": [
-      "records/evidence-14dec/jl-misc-14dec/evidence-pc-ls-mv.tsv"
+      "records/evidence-14dec/jl-misc-14dec/evidence-pc-ls-mv.tsv",
+      "records/evidence-14dec/jl-misc-14dec/evidence-coef-LS_k3-seeds.tsv"
      ],
      "note": "Both failing elements (the scale coefficients, gaps 0.374 and 3.37) were re-measured in R under the agreed jitter (relative 1e-12 times U(-1,1) on every non-integer input, seeds 1 to 20; seed 0 reproduces the oracle). R never returns NA here; it stops (nlminb did not converge) in seeds 11 and 19, and errors do not count. On the 18 finite seeds R moves by at least the gap in 17, with largest movements 4.04 and 36.4, about 10.8 times the gaps (R1)."
     },

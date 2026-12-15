@@ -199,6 +199,16 @@ let v = replace(read(joinpath(HTML, "verification.html"), String) * read(joinpat
         (m.captures[1] in nums && m.captures[2] in nums) || push!(bad, "limitations: '$(m.match)' uses numbers not on the Verification page")
     end
 end
+# the BLAS statement on the Verification page (14 Dec 2026): present, names both libraries, and does not claim a measured effect
+let v = replace(read(joinpath(HTML, "verification.html"), String), r"<[^>]+>" => " ")
+    for need in ("Reference values and the linear-algebra library (BLAS)", "vecLib", "libblastrampoline", "has not been measured", "not a confirmed cause", "R compared with itself on a different BLAS", "made for the other version of metafor, not for Julia", "78 of 86", "LAPACK build (the eigen routine)", "assumes R linked to its reference BLAS", "ground truth throughout")
+        occursin(need, v) || push!(bad, "verification: the BLAS statement lacks: $need")
+    end
+    occursin(r"Julia \d+\.\d+\.\d+, \w+", v) || push!(bad, "verification: the BLAS statement does not name the Julia version and architecture")
+    for pat in ("BLAS was not the cause", "BLAS has no effect", "the BLAS is verified", "verified with another BLAS", "the record calls this an inference", "reproduced in Julia from R", "BLAS and LAPACK build of each platform", "match-r.html#")
+        occursin(pat, v) && push!(bad, "verification: unsupported BLAS wording: $pat")
+    end
+end
 # blanket claims that the site's own records do not support
 for f in files
     txt = replace(read(f, String), r"<[^>]+>" => " ")
