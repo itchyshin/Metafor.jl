@@ -1,4 +1,4 @@
-# rma_mv in R's arithmetic (opt-in METAFOR_MV_VECLIB / Metafor.MvROrder.set!(true)), bit for bit against R 4.6.0 + metafor 5.3-4 on
+# rma_mv in R's arithmetic (default on macOS arm64 when the libraries are found; METAFOR_MV_VECLIB=0/1, Metafor.MvROrder.set!), bit for bit against R 4.6.0 + metafor 5.3-4 on
 # macOS arm64 (vecLib BLAS, R's libRlapack). Skipped everywhere else. Tolerances are never loosened: the comparison is bitwise.
 # Oracle: oracle_mv_rorder/mv_rorder_oracle.tsv, made by oracle_mv_rorder/make_mv_rorder.R.
 using Test, DelimitedFiles, Printf
@@ -59,9 +59,25 @@ ulpd(a, b) = a == b || (isnan(a) && isnan(b)) ? 0 : (isfinite(a) && isfinite(b) 
 # the cases that are bit-identical to R with the switch on (checked 16 Dec 2026); the other cases are reported, not asserted
 const EXACT = String[]   # filled below from MVR_EXACT.txt
 const ISMAC = Sys.isapple() && Sys.ARCH === :aarch64
-@testset "rma_mv R-order arithmetic (opt-in)" begin
-    @testset "default is OFF" begin
-        @test !MPR.MvROrder.ON[] || get(ENV, "METAFOR_MV_VECLIB", "") == "1"
+const DEFAULT_ON = MPR.MvROrder.ON[]      # the state the package resolved at load; restored after the tests that switch it
+@testset "rma_mv R-order arithmetic" begin
+    @testset "default resolution" begin
+        R = MPR.MvROrder.resolve_default
+        yes() = true; no() = false
+        @test R("", false, yes) == (false, "")                       # not macOS arm64: off, silently, the loader is not even asked
+        @test R("", false, () -> error("must not be called")) == (false, "")
+        @test R("", true, yes) == (true, "")                         # macOS arm64 with the libraries: on
+        @test R("", true, no) == (false, "")                         # macOS arm64 without the libraries: off, no message
+        @test R("0", true, yes) == (false, "")                       # opt out
+        @test R("1", true, yes) == (true, "")                        # forced on
+        @test R("1", false, yes) == (true, "")                       # forced on where the loader works
+        on, msg = R("1", false, no); @test !on && occursin("cannot be honored", msg)      # explicit =1, cannot be honored: off, one message
+        @test R("true", true, yes) == (true, "") && R("true", false, no) == (false, "")   # other values mean the default
+        # what this session resolved from the environment
+        ev = get(ENV, "METAFOR_MV_VECLIB", "")
+        ev == "0" && @test !DEFAULT_ON
+        ISMAC && MPR.MvROrder.available() && ev != "0" && @test DEFAULT_ON
+        ISMAC || (ev == "1" ? nothing : @test !DEFAULT_ON)
     end
     if !(ISMAC && MPR.MvROrder.available())
         @info "skipping the bitwise R-order tests: macOS arm64 with R's libRlapack and vecLib needed" why = MPR.MvROrder.WHY[]
@@ -75,7 +91,7 @@ const ISMAC = Sys.isapple() && Sys.ARCH === :aarch64
             for on in (false, true)
                 MPR.MvROrder.set!(on)
                 fit = try; redirect_stderr(devnull) do; f(); end; catch e; e; end
-                MPR.MvROrder.set!(false)
+                MPR.MvROrder.set!(DEFAULT_ON)
                 if fit isa Exception
                     push!(tab, "$id\t$(on ? "on" : "off")\tERROR\t$(first(split(sprint(showerror, fit), '\n')))"); continue
                 end
@@ -98,7 +114,7 @@ const ISMAC = Sys.isapple() && Sys.ARCH === :aarch64
         end
         db = redirect_stderr(devnull) do; MPR.dfbetas(res); end
         cd = redirect_stderr(devnull) do; MPR.cooks_distance(res); end
-        MPR.MvROrder.set!(false)
+        MPR.MvROrder.set!(DEFAULT_ON)
         for (nm, J) in (("dfbetas", Float64[Float64.(db["intrcpt"]); Float64.(db["x1"])]), ("cooks", Float64.(vec(cd))))
             r = orc[("sim_S2", nm)]
             u = length(r) == length(J) ? maximum(ulpd.(J, r)) : typemax(Int64)
@@ -112,14 +128,16 @@ const ISMAC = Sys.isapple() && Sys.ARCH === :aarch64
         catch e
             ("error", sprint(showerror, e))
         end
+        MPR.MvROrder.set!(false)
         g_off = redirect_stderr(devnull) do; glmm_try(); end
+        flag_off_hook = MPR.MvROrder.with_nlminb_hook(() -> MPR.MvROrder.NL_ON[])
         MPR.MvROrder.set!(true)
         g_on = redirect_stderr(devnull) do; glmm_try(); end
         flag_after = MPR.MvROrder.NL_ON[]
-        MPR.MvROrder.set!(false)
+        MPR.MvROrder.set!(DEFAULT_ON)
         @test g_on == g_off
         @test flag_after == false                       # the hook is closed outside rma_mv fits
-        @test MPR.MvROrder.with_nlminb_hook(() -> MPR.MvROrder.NL_ON[]) == false   # OFF: the hook stays closed
+        @test flag_off_hook == false                    # OFF: the hook stays closed
         push!(tab, "glmm_CMEL_t2\ton_equals_off\t$(g_on == g_off ? 0 : 1)\t")
         out = get(ENV, "METAFOR_MVR_TABLE", "")
         isempty(out) || write(out, join(tab, "\n") * "\n")

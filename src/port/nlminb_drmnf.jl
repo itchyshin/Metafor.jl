@@ -109,7 +109,7 @@ const TUNER5 = 30; const XCTOL = 33; const XFTOL = 34
 # ---------------------------------------------------------------------------------------------
 const _MVR = isdefined(parentmodule(@__MODULE__), :MvROrder) ? parentmodule(@__MODULE__).MvROrder : nothing   # absent when this file is included on its own (the unit tests do)
 function dd7tpr(p::Int, x::VecF, y::VecF)
-    # opt-in prototype (METAFOR_MV_VECLIB=1): vecLib's ddot_, the BLAS the oracle's R loaded
+    # R-order path (METAFOR_MV_VECLIB): vecLib's ddot_, the BLAS the oracle's R loaded
     _MVR !== nothing && _MVR.NL_ON[] && return _MVR.NL_DDOT[](p, x, y)::Float64
     t = 0.0
     for i in 1:p

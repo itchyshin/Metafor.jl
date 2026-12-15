@@ -64,7 +64,7 @@ include("port/fmt.jl")
 include("port/conv.jl")
 include("port/reshape.jl")       # submodule Reshape (self-contained); names re-exported below
 include("port/escalc.jl")
-include("port/mv_rorder.jl")      # opt-in prototype: rma_mv in R's arithmetic (METAFOR_MV_VECLIB=1), default OFF
+include("port/mv_rorder.jl")      # rma_mv in R's arithmetic: default on for macOS arm64 when vecLib and R's libRlapack are found, off elsewhere (METAFOR_MV_VECLIB=0 opts out, =1 forces)
 include("port/nlminb_drmnf.jl")   # R's nlminb(): PORT routine DRMNF (submodule NlminbDrmnf)
 include("port/optim_s2.jl")
 include("port/rma_uni.jl")

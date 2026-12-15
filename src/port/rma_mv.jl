@@ -720,7 +720,7 @@ end
 
 # returns (llML, llREML, beta, vb, M, ...) or `nothing` when M is not positive definite;
 # dofit: the final fit (uses the weight matrix A when given)
-# opt-in prototype (METAFOR_MV_VECLIB=1): .ll.rma.mv in R's call order, through R's LAPACK and vecLib (see mv_rorder.jl)
+# R-order path (METAFOR_MV_VECLIB): .ll.rma.mv in R's call order, through R's LAPACK and vecLib (see mv_rorder.jl)
 function _mv_ll_r(par, c::_MvCtx; dofit::Bool=false, kw...)
     R = MvROrder
     pbeta = Float64[]
@@ -1340,7 +1340,7 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
     U = nothing
     sig_s = sigma2s; tau_s = tau2s; gam_s = gamma2s
     if !V0 && MvROrder.ON[]
-        # opt-in prototype: R's chol(chol2inv(chol(V))) and the products of rma.mv's start-value block, through R's libraries
+        # R-order path: R's chol(chol2inv(chol(V))) and the products of rma.mv's start-value block, through R's libraries
         R = MvROrder
         U = try
             R.chol(R.chol2inv(R.chol(Vk)))

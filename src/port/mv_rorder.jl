@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# PROTOTYPE (opt-in, default OFF): rma_mv() in R's arithmetic on macOS arm64.
+# rma_mv() in R's arithmetic on macOS arm64 (default ON there when the libraries are found, OFF elsewhere; METAFOR_MV_VECLIB=0 opts out, =1 forces).
 #
 # The oracle's R 4.6.0 runs rma.mv() on Apple's vecLib BLAS (libRblas.dylib is a symlink to libRblas.vecLib.dylib)
 # and on R's own bundled reference LAPACK (libRlapack.dylib, which calls that BLAS). This module calls exactly those
@@ -10,7 +10,7 @@
 #   determinant -> DGETRF + sum log|u_ii|   solve() -> DGESV
 #   %*%         -> DGEMV or DGEMM (R's matprod rule), crossprod -> DGEMM('T','N') / DSYRK('U','T'), tcrossprod -> DSYRK('U','N')
 # and, inside nlminb (PORT), DD7TPR = ddot_ and DV2NRM = dnrm2_ of vecLib.
-# Switch: ENV METAFOR_MV_VECLIB=1, or `Metafor.MvROrder.set!(true)`. Without it nothing here is called.
+# Switch: default on macOS arm64 (see resolve_default), ENV METAFOR_MV_VECLIB=0/1, or `Metafor.MvROrder.set!(on)`. When off nothing here is called.
 
 module MvROrder
 
@@ -116,17 +116,30 @@ function with_nlminb_hook(f)
     end
 end
 
-function __init__()
-    if get(ENV, "METAFOR_MV_VECLIB", "") == "1"
-        try
-            ON[] = _load()
-        catch e
-            WHY[] = sprint(showerror, e)
-            ON[] = false
-        end
-        ON[] || @warn "METAFOR_MV_VECLIB=1 ignored, rma_mv stays in its default arithmetic: $(WHY[])"
-        _setnl(ON[])
+# Default resolution (owner ruling of 16 Dec 2026): ON by default only on macOS arm64 when vecLib and R's libRlapack are found, OFF everywhere else;
+# METAFOR_MV_VECLIB=0 opts out, =1 forces it on (a one-line @info, no error, when it cannot be honored); any other value (or unset) means the default.
+# Pure function so the logic can be tested: returns (on, message), message is empty unless an explicit =1 could not be honored.
+function resolve_default(envval::AbstractString, apple_arm64::Bool, loader::Function)
+    envval == "0" && return (false, "")
+    if envval == "1"
+        ok = loader()
+        return (ok, ok ? "" : "METAFOR_MV_VECLIB=1 cannot be honored, rma_mv stays in its default arithmetic: $(WHY[])")
     end
+    apple_arm64 || return (false, "")
+    return (loader(), "")
+end
+
+function __init__()
+    ev = get(ENV, "METAFOR_MV_VECLIB", "")
+    on, msg = try
+        resolve_default(ev, Sys.isapple() && Sys.ARCH === :aarch64, _load)
+    catch e
+        WHY[] = sprint(showerror, e)
+        (false, ev == "1" ? "METAFOR_MV_VECLIB=1 cannot be honored, rma_mv stays in its default arithmetic: $(WHY[])" : "")
+    end
+    ON[] = on
+    _setnl(on)
+    isempty(msg) || @info msg
 end
 
 # ---- the ddot / dnrm2 of vecLib for nlminb (called from NlminbDrmnf with contiguous vectors)
