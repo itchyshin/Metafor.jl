@@ -1860,6 +1860,11 @@ const SCOPE_NAMES = Set(["vif", "cumul"])   # the group record is not shown to b
 # recorded, counts that do not conflict), and the wire lists exactly as many cases for it as it has unmatched cases. One more unmatched case, or a record
 # that is weaker for another reason, keeps the name Partly. The label is then "Measured, K cases set aside" (K = the cases of every record, added).
 const NOISE_WIRE = let f = joinpath(ROOT, "noise_wire.json"); isfile(f) ? JSON.parsefile(f) : Dict{String,Any}() end
+# 16 Dec 2026 (L3b): the Mac-only notice. The comparisons behind the labels of these four names (and the rma_mv rows of the Verification page) were run on macOS arm64,
+# where rma_mv uses R's order of arithmetic by default. check.jl requires the notice (id mv-rorder-notice) on exactly these pages and on verification.html.
+const MV_RORDER_NAMES = ["confint_rma_mv", "SummaryRmaMv", "rstandard", "rstudent"]
+const MV_RORDER_NOTICE = "Measured on macOS arm64. There, rma_mv uses R's call order and vecLib arithmetic by default (rma_mv fits are about 1.4 times slower); on other systems the earlier path is used and the comparison with R behind this label was not run there. METAFOR_MV_VECLIB=0 opts out; =1 opts in."
+mv_rorder_notice_html() = "<p class=\"note\" id=\"mv-rorder-notice\"><strong>Platform.</strong> " * esc(MV_RORDER_NOTICE) * "</p>"
 const NOISE_WIRE_APPLIED = Dict{String,Tuple{Int,Vector{String}}}()   # name => (cases set aside in wired records, noise and set-aside together; the wired record ids)
 # Step 4, the owner's four set-aside rules (12 Dec 2026, Shinichi: "yes, set aside" to each; planning/w5/EVENING-DAY5.md). setaside_wire.json lists, per
 # name and record, failing cases set aside under one rule each: {name: {"cases": {record_id: [{"case", "rule" (R1..R4), "evidence", "note"}]}}}. They count
@@ -2389,6 +2394,7 @@ function function_page!(e::Export, refs, prim, status, ev, section)
         lowered = kind != :gaps ? "" : kind != gk ? "; the group's own label is $(klabel(gk, ev.id)), and this function's label is lower for the reason given next" :
             (allm && !isempty(step2_reasons(ev))) ? "; every recorded case matched, and the label comes from: " * join(step2_reasons(ev), "; ") : ""
         println(out, statusbox(kind, "<p><strong>Status: $(nbadge(e.name))</strong>$(kind == :gaps ? " ($(esc(matched_note(ev))) for the group$(esc(lowered)))" : ""). $why (<a href=\"index.html#label-key\">Key to the labels</a> on the Reference index; <a href=\"../verification.html#how-to-read\">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p>"))
+        e.name in MV_RORDER_NAMES && println(out, mv_rorder_notice_html())
         println(out, ev_block(ev, e.name))
         nn = length(ev.names) + length(ev.loose)
         println(out, "<p class=\"note\">", nn == 1 ? "These are the figures of the group above, and this is the only name in that group." : "These figures are for the whole group of $nn names tested together (the Group line above); they are not a count for this function alone.", " See <a href=\"../verification.html#$(ev.id)\">this group on the Verification page</a>.</p>")
@@ -2903,6 +2909,7 @@ function main()
     nfresh = count(is_fresh, EVIDENCE); nfreshnames = count(n -> haskey(measured, n) && is_fresh(measured[n]), [e.name for e in exports])
     unrec_eg = (i = findfirst(e -> group_kind(e) == :unrec && !endswith(e.title, RESIDUAL_SUFFIX), EVIDENCE); i === nothing ? "" : (let ev = EVIDENCE[i], (c, p) = ev_counts(ev); c === nothing || p === nothing ? "" : " (for example, for $(ev.title), $(p) passes are recorded against $(c) R cases)" end))
     println(io, "<p class=\"lead\">We ran the same inputs through R's metafor (version 5.3-4) and through this package, and compared the answers.</p>")
+    println(io, mv_rorder_notice_html())
     println(io, "<p>Each row of the large table below is one group of functions that were tested together: how many R cases were run, how many matched, and what did not match. Every one of the $(length(exports)) names in the package then gets one label from its group's figures, by one rule. The small table here counts the names per label.</p>")
     println(io, label_key_html(counts = true))
     println(io, "<p class=\"small\">A name that belongs to a compared group is not thereby shown to agree with R; read its label. The three folded parts below give the detail.</p>")

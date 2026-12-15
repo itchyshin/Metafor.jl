@@ -1090,6 +1090,19 @@ println("examples checked: ", nex, "; pages containing the word port: ", nport, 
 println("html files: ", length(files), "; internal links checked: ", nlinks, " (with fragment: ", nfrag, "); external links not checked: ", nexternal)
 println("plot pages checked: ", nplotpages, " of ", length(PLOT_IDS), "; pages with lane-prefixed names (code blocks included): ", nlane)
 println("exports with a page and a status: ", nexp, "; pages with a wrong navbar: ", nbadnav)
+# 16 Dec 2026 (L3b): the Mac-only rma_mv notice (id mv-rorder-notice) must be printed on verification.html and on exactly the four export pages whose label rests on the R-order path, and nowhere else.
+let want = Set(["confint_rma_mv", "SummaryRmaMv", "rstandard", "rstudent"]), pagesof = Dict{String,String}(), has = Set{String}()
+    for line in eachline(joinpath(BUILDDIR, "exports.tsv"))
+        n, p = split(line, '\t'); pagesof[joinpath(HTML, p)] = n
+    end
+    for f in files
+        occursin("id=\"mv-rorder-notice\"", read(f, String)) && push!(has, f)
+    end
+    wantfiles = Set([[f for (f, n) in pagesof if n in want]; joinpath(HTML, "verification.html")])
+    has == wantfiles || push!(bad, "mv-rorder notice on the wrong pages: extra $(sort([relpath(f, HTML) for f in setdiff(has, wantfiles)])), missing $(sort([relpath(f, HTML) for f in setdiff(wantfiles, has)]))")
+    vp = read(joinpath(HTML, "verification.html"), String)
+    occursin("There, rma_mv uses R&#39;s call order and vecLib arithmetic by default", vp) || occursin("There, rma_mv uses R's call order and vecLib arithmetic by default", vp) || push!(bad, "verification.html: the notice wording changed")
+end
 # 16 Dec 2026 (L1c): the pinned wire files must be the files of commit 83303c0; evidence copies must be byte-identical to their originals; note overrides must match the wire's old text.
 # METAFOR_PIN_ROOT (default: this folder) lets a negative control point the check at a tampered copy. A later overlay that edits a wire file on purpose has to update these pins.
 import SHA, JSON
