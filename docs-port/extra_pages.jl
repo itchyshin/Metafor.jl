@@ -250,7 +250,7 @@ function _xp_fix(e)
         if fi !== nothing
             # a fresh record measures the exported function itself: the older caution no longer applies
             g = EVIDENCE[fi]; (c, p) = ev_counts(g)
-            m *= " The 446 of 446 is the older record of a set of functions that is not exported. The exported $(nn) was compared with R directly on 4 December 2026 (group '$(g.title)': " * (c === nothing || p === nothing ? "see the Verification page" : "$p of $c cases matched") * "; Verification page)."
+            m *= " The 446 of 446 is the older record of a set of functions that is not exported. The exported $(nn) was compared with R directly on $(startswith(get(FRESH_LANE, g.id, ""), "jl-l3-") ? "16 December" : "4 December") 2026 (group '$(g.title)': " * (c === nothing || p === nothing ? "see the Verification page" : "$p of $c cases matched") * "; Verification page)."
         else
         m *= nn in _XP_INFL ?
             " Caution: the influence-group match was measured through a newer set of functions that is not exported. The exported function of this name is the earlier version, which that match does not cover (see Limitations)." * (nn == "leave1out" ? " Apart from that, the only comparison with R of the exported leave1out is the worked BCG example on the Examples page; that is one example, not a test group." : " No test group measures the exported function of this name against R.") * _xp_home_group(nn) :
@@ -281,7 +281,7 @@ function compared_body(NAMEMAP, SECTIONS, exports, fname, kinds)
     page_of = Dict(e.name => fname(e.name, e.istype) for e in exports)
     for e in entries; _xp_effective!(e, page_of); end
     for e in entries
-        string(e["r_name"]) in SUPERSEDED_ENTRIES && (e["match_with_R"] = string(e["match_with_R"]) * " This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.")
+        string(e["r_name"]) in SUPERSEDED_ENTRIES && (e["match_with_R"] = string(e["match_with_R"]) * " This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December$(let nn = e["native_name"]; (nn !== nothing && any(g -> is_fresh(g) && string(nn) in g.names && startswith(get(FRESH_LANE, g.id, ""), "jl-l3-"), EVIDENCE)) ? ", and for this name 16 December" : ""; end)); their label comes from that fresh group, not from this entry's wording.")
     end
     OTHER = "Not placed in a reference section yet"
     function sec(e)

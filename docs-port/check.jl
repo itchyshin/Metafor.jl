@@ -1101,7 +1101,7 @@ let want = Set(["confint_rma_mv", "SummaryRmaMv", "rstandard", "rstudent"]), pag
     wantfiles = Set([[f for (f, n) in pagesof if n in want]; joinpath(HTML, "verification.html")])
     has == wantfiles || push!(bad, "mv-rorder notice on the wrong pages: extra $(sort([relpath(f, HTML) for f in setdiff(has, wantfiles)])), missing $(sort([relpath(f, HTML) for f in setdiff(wantfiles, has)]))")
     vp = read(joinpath(HTML, "verification.html"), String)
-    occursin("There, rma_mv uses R&#39;s call order and vecLib arithmetic by default", vp) || occursin("There, rma_mv uses R's call order and vecLib arithmetic by default", vp) || push!(bad, "verification.html: the notice wording changed")
+    (occursin("There, rma_mv uses R&#39;s call order and vecLib arithmetic by default", vp) || occursin("There, rma_mv uses R's call order and vecLib arithmetic by default", vp)) && occursin("libRlapack", vp) || push!(bad, "verification.html: the notice wording changed or no longer names libRlapack")
 end
 # 16 Dec 2026 (L1c): the pinned wire files must be the files of commit 83303c0; evidence copies must be byte-identical to their originals; note overrides must match the wire's old text.
 # METAFOR_PIN_ROOT (default: this folder) lets a negative control point the check at a tampered copy. A later overlay that edits a wire file on purpose has to update these pins.

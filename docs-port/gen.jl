@@ -1863,7 +1863,7 @@ const NOISE_WIRE = let f = joinpath(ROOT, "noise_wire.json"); isfile(f) ? JSON.p
 # 16 Dec 2026 (L3b): the Mac-only notice. The comparisons behind the labels of these four names (and the rma_mv rows of the Verification page) were run on macOS arm64,
 # where rma_mv uses R's order of arithmetic by default. check.jl requires the notice (id mv-rorder-notice) on exactly these pages and on verification.html.
 const MV_RORDER_NAMES = ["confint_rma_mv", "SummaryRmaMv", "rstandard", "rstudent"]
-const MV_RORDER_NOTICE = "Measured on macOS arm64. There, rma_mv uses R's call order and vecLib arithmetic by default (rma_mv fits are about 1.4 times slower); on other systems the earlier path is used and the comparison with R behind this label was not run there. METAFOR_MV_VECLIB=0 opts out; =1 opts in."
+const MV_RORDER_NOTICE = "Measured on macOS arm64. There, rma_mv uses R's call order and vecLib arithmetic by default, provided R's own libRlapack library is also found (rma_mv fits are about 1.4 times slower); on other systems, or on a Mac where R's libRlapack is not found, the earlier path is used silently and the comparison with R behind this label was not run there. METAFOR_MV_VECLIB=0 opts out; =1 opts in."
 mv_rorder_notice_html() = "<p class=\"note\" id=\"mv-rorder-notice\"><strong>Platform.</strong> " * esc(MV_RORDER_NOTICE) * "</p>"
 const NOISE_WIRE_APPLIED = Dict{String,Tuple{Int,Vector{String}}}()   # name => (cases set aside in wired records, noise and set-aside together; the wired record ids)
 # Step 4, the owner's four set-aside rules (12 Dec 2026, Shinichi: "yes, set aside" to each; planning/w5/EVENING-DAY5.md). setaside_wire.json lists, per
