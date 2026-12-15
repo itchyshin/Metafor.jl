@@ -256,8 +256,13 @@ function _con_vcov_UN_chol(vars, covs)
     for i in 1:n
         L[i, i] = vars[i]
     end
-    return L * L'
+    return MvROrder.ON[] ? MvROrder.tcrossprod(L) : L * L'     # R: tcrossprod(G) = DSYRK
 end
+
+# stats::cov2cor()'s arithmetic (R: Is = sqrt(1/diag(V)); r = Is * V * rep(Is, each = p)), lower triangle in _lowtri order
+_mv_cov2cor_lower(E0, nn) = MvROrder.ON[] ?
+    [(sqrt(1 / E0[i, i]) * E0[i, j]) * sqrt(1 / E0[j, j]) for (i, j) in _lowtri(nn)] :
+    [E0[i, j] / sqrt(E0[i, i] * E0[j, j]) for (i, j) in _lowtri(nn)]
 
 # ---------------------------------------------------------------- '~ inner | outer' terms
 
@@ -390,7 +395,8 @@ function _dist_matrix(spec, innerM_k, first_labels, st)
         end
         for i in 1:n, j in 1:n
             d = abs.(innerM_k[i, :] .- innerM_k[j, :])
-            D[i, j] = meth == "euclidean" ? sqrt(sum(abs2, d)) : meth == "maximum" ? maximum(d) : sum(d)
+            D[i, j] = meth == "euclidean" ? (MvROrder.ON[] ? sqrt(foldl((acc, z) -> fma(z, z, acc), d; init=0.0)) : sqrt(sum(abs2, d))) :   # R's dist() accumulates dev*dev with a fused multiply-add on arm64
+                      meth == "maximum" ? maximum(d) : sum(d)
         end
         return D
     end
@@ -516,6 +522,9 @@ function _proc_afterna(AS, keep::AbstractVector{Bool}, tau2::Vector{Float64}, rh
     return term_parts, info
 end
 
+# tcrossprod(Z2) of a term: the stored product, or R's DSYRK result in the R-order path
+_z2z2t(T) = MvROrder.ON[] ? MvROrder.tcrossprod(T.Z2) : T.Z2Z2t
+
 # ---------------------------------------------------------------- .con.E(): G or H matrix from (transformed) parameters
 
 function _con_E(v, r, T::_Term; vctransf::Bool=true, vccov::Bool=false, cholesky::Bool=T.chol, nearpd::Bool=false)
@@ -525,13 +534,13 @@ function _con_E(v, r, T::_Term; vctransf::Bool=true, vccov::Bool=false, cholesky
     tiny = eps(Float64) * 10
     if !cholesky
         if vctransf
-            v = [isnan(T.tau2_arg[i]) ? exp(v[i]) : T.tau2_arg[i] for i in eachindex(v)]
+            v = [isnan(T.tau2_arg[i]) ? MvROrder.mexp(v[i]) : T.tau2_arg[i] for i in eachindex(v)]
             if st == "CAR"
-                r = [isnan(T.rho_arg[i]) ? 1 / (1 + exp(-r[i])) : T.rho_arg[i] for i in eachindex(r)]
+                r = [isnan(T.rho_arg[i]) ? 1 / (1 + MvROrder.mexp(-r[i])) : T.rho_arg[i] for i in eachindex(r)]
             elseif sp
-                r = [isnan(T.rho_arg[i]) ? exp(r[i]) : T.rho_arg[i] for i in eachindex(r)]
+                r = [isnan(T.rho_arg[i]) ? MvROrder.mexp(r[i]) : T.rho_arg[i] for i in eachindex(r)]
             else
-                r = [isnan(T.rho_arg[i]) ? tanh(r[i]) : T.rho_arg[i] for i in eachindex(r)]
+                r = [isnan(T.rho_arg[i]) ? MvROrder.mtanh(r[i]) : T.rho_arg[i] for i in eachindex(r)]
             end
         else
             v = [isnan(T.tau2_arg[i]) ? v[i] : T.tau2_arg[i] for i in eachindex(v)]
@@ -562,7 +571,7 @@ function _con_E(v, r, T::_Term; vctransf::Bool=true, vccov::Bool=false, cholesky
             E0 = _con_vcov_UN_chol(v, r)
             nn = length(v)
             v = [E0[i, i] for i in 1:nn]
-            r = [E0[i, j] / sqrt(E0[i, i] * E0[j, j]) for (i, j) in _lowtri(nn)]   # cov2cor
+            r = _mv_cov2cor_lower(E0, nn)   # cov2cor
             for i in eachindex(v); isnan(T.tau2_arg[i]) || (v[i] = T.tau2_arg[i]); end
             for i in eachindex(r); isnan(T.rho_arg[i]) || (r[i] = T.rho_arg[i]); end
         end
@@ -571,37 +580,52 @@ function _con_E(v, r, T::_Term; vctransf::Bool=true, vccov::Bool=false, cholesky
             E = _nearpd(E)
             nn = size(E, 1)
             v = [E[i, i] for i in 1:nn]
-            r = [E[i, j] / sqrt(E[i, i] * E[j, j]) for (i, j) in _lowtri(nn)]
+            r = _mv_cov2cor_lower(E, nn)
         end
     elseif st == "GDIAG"
         E = Matrix(Diagonal(v))
     elseif st in ("ID", "DIAG")
         E = Matrix(Diagonal(st == "ID" ? fill(v[1], n) : v))
     elseif st == "AR"
-        E = [r[1]^abs(i - j) for i in 1:n, j in 1:n]
-        sv = sqrt(v[1])
-        E = (sv * sv) .* E
+        if MvROrder.ON[]
+            # R: toeplitz(ARMAacf(ar = r, lag.max = n - 1)), then diag(sqrt(v)) %*% E %*% diag(sqrt(v)) (a diagonal factor adds only zeros)
+            ac = MvROrder.armaacf1(r[1], n)
+            sv = sqrt(v[1])
+            E = [(sv * ac[abs(i - j) + 1]) * sv for i in 1:n, j in 1:n]
+        else
+            E = [r[1]^abs(i - j) for i in 1:n, j in 1:n]
+            sv = sqrt(v[1])
+            E = (sv * sv) .* E
+        end
         for i in 1:n; E[i, i] = v[1]; end
     elseif st == "HAR"
-        E = [sqrt(v[i]) * r[1]^abs(i - j) * sqrt(v[j]) for i in 1:n, j in 1:n]
+        if MvROrder.ON[]
+            ac = MvROrder.armaacf1(r[1], n)
+            E = [(sqrt(v[i]) * ac[abs(i - j) + 1]) * sqrt(v[j]) for i in 1:n, j in 1:n]
+        else
+            E = [sqrt(v[i]) * r[1]^abs(i - j) * sqrt(v[j]) for i in 1:n, j in 1:n]
+        end
         for i in 1:n; E[i, i] = v[i]; end
     elseif st == "CAR"
         if n > 1
-            E = [r[1]^abs(T.values[i] - T.values[j]) for i in 1:n, j in 1:n]
+            E = MvROrder.ON[] ? [MvROrder.rpow(r[1], abs(T.values[i] - T.values[j])) for i in 1:n, j in 1:n] :
+                                [r[1]^abs(T.values[i] - T.values[j]) for i in 1:n, j in 1:n]
         else
             E = ones(1, 1)
         end
         sv = sqrt(v[1])
-        E = (sv * sv) .* E
+        E = MvROrder.ON[] ? (sv .* E) .* sv : (sv * sv) .* E
         for i in 1:n; E[i, i] = v[1]; end
     elseif st == "SPEXP"
-        E = v[1] .* exp.(-T.Dmat ./ r[1]) .* T.Z2Z2t
+        E = v[1] .* MvROrder.mexp.(-T.Dmat ./ r[1]) .* _z2z2t(T)
     elseif st == "SPGAU"
-        E = v[1] .* exp.(-T.Dmat .^ 2 ./ r[1]^2) .* T.Z2Z2t
+        E = v[1] .* MvROrder.mexp.(-T.Dmat .^ 2 ./ r[1]^2) .* _z2z2t(T)
     elseif st == "SPLIN"
-        E = v[1] .* ((1 .- T.Dmat ./ r[1]) .* (T.Dmat .< r[1])) .* T.Z2Z2t
+        E = v[1] .* ((1 .- T.Dmat ./ r[1]) .* (T.Dmat .< r[1])) .* _z2z2t(T)
     elseif st == "SPRAT"
-        E = v[1] .* (1 .- (T.Dmat ./ r[1]) .^ 2 ./ (1 .+ (T.Dmat ./ r[1]) .^ 2)) .* T.Z2Z2t
+        E = v[1] .* (1 .- (T.Dmat ./ r[1]) .^ 2 ./ (1 .+ (T.Dmat ./ r[1]) .^ 2)) .* _z2z2t(T)
+    elseif st == "SPSPH"
+        E = v[1] .* ((1 .- 3 / 2 .* T.Dmat ./ r[1] .+ 1 / 2 .* (MvROrder.ON[] ? MvROrder.mpow.(T.Dmat ./ r[1], 3.0) : (T.Dmat ./ r[1]) .^ 3)) .* (T.Dmat .< r[1])) .* _z2z2t(T)
     elseif st == "SPSPH"
         E = v[1] .* ((1 .- 3 / 2 .* T.Dmat ./ r[1] .+ 1 / 2 .* (T.Dmat ./ r[1]) .^ 3) .* (T.Dmat .< r[1])) .* T.Z2Z2t
     else
@@ -654,7 +678,7 @@ function _mv_build(par, c::_MvCtx; vctransf::Bool=true, vccov::Bool=false, chol=
     sigma2 = [0.0]; tau2 = [0.0]; rho = [0.0]; gamma2 = [0.0]; phi = [0.0]; G = nothing; H = nothing
     if c.withS
         vars = par[1:c.sigma2s]
-        sigma2 = vctransf ? [isnan(c.sigma2_arg[j]) ? exp(vars[j]) : c.sigma2_arg[j] for j in 1:c.sigma2s] :
+        sigma2 = vctransf ? [isnan(c.sigma2_arg[j]) ? MvROrder.mexp(vars[j]) : c.sigma2_arg[j] for j in 1:c.sigma2s] :
                  [isnan(c.sigma2_arg[j]) ? vars[j] : c.sigma2_arg[j] for j in 1:c.sigma2s]
         vctransf || (sigma2 = [x < 0 ? 0.0 : x for x in sigma2])
         sigma2 = [x <= eps(Float64) * 10 ? 0.0 : x for x in sigma2]
@@ -674,7 +698,7 @@ function _mv_build(par, c::_MvCtx; vctransf::Bool=true, vccov::Bool=false, chol=
             haskey(c.vccon, :rho) && (rho = _mv_vccon_avg(rho, c.vccon[:rho]))
             tau2, rho, G = _con_E(tau2, rho, T; vctransf=false, vccov=vccov, cholesky=false, nearpd=c.nearpd)
         end
-        M .+= (T.Z1 * G * T.Z1') .* T.Z2Z2t
+        M .+= MvROrder.ON[] ? MvROrder.mm(MvROrder.mm(T.Z1, G), Matrix(T.Z1')) .* MvROrder.tcrossprod(T.Z2) : (T.Z1 * G * T.Z1') .* T.Z2Z2t
     end
     pos += c.tau2s + c.rhos
     if c.H !== nothing
@@ -687,7 +711,7 @@ function _mv_build(par, c::_MvCtx; vctransf::Bool=true, vccov::Bool=false, chol=
             haskey(c.vccon, :phi) && (phi = _mv_vccon_avg(phi, c.vccon[:phi]))
             gamma2, phi, H = _con_E(gamma2, phi, T; vctransf=false, vccov=vccov, cholesky=false, nearpd=c.nearpd)
         end
-        M .+= (T.Z1 * H * T.Z1') .* T.Z2Z2t
+        M .+= MvROrder.ON[] ? MvROrder.mm(MvROrder.mm(T.Z1, H), Matrix(T.Z1')) .* MvROrder.tcrossprod(T.Z2) : (T.Z1 * H * T.Z1') .* T.Z2Z2t
     end
     # R: if (nearpd) M <- as.matrix(nearPD(M)$mat)
     c.nearpd && (M = _nearpd(M))
@@ -696,7 +720,61 @@ end
 
 # returns (llML, llREML, beta, vb, M, ...) or `nothing` when M is not positive definite;
 # dofit: the final fit (uses the weight matrix A when given)
+# opt-in prototype (METAFOR_MV_VECLIB=1): .ll.rma.mv in R's call order, through R's LAPACK and vecLib (see mv_rorder.jl)
+function _mv_ll_r(par, c::_MvCtx; dofit::Bool=false, kw...)
+    R = MvROrder
+    pbeta = Float64[]
+    if c.optbeta
+        pbeta = par[1:c.p]
+        par = par[(c.p + 1):end]
+    end
+    M, sigma2, tau2, rho, gamma2, phi, G, H = _mv_build(par, c; kw...)
+    all(isfinite, M) || return nothing
+    X = c.X; Y = reshape(Float64.(c.Y), :, 1); k, p = c.k, c.p
+    local W, stXWX, stXAX
+    useA = dofit && c.A !== nothing
+    try
+        W = R.chol2inv(R.chol(M))
+        if useA
+            stXAX = R.chol2inv(R.chol(R.mm(R.mm(Matrix(X'), c.A), X)))
+        else
+            XWX = R.mm(R.mm(Matrix(X'), W), X)
+            stXWX = R.chol2inv(R.chol(XWX))
+        end
+    catch e
+        e isa R.RLinAlgError && return nothing
+        rethrow()
+    end
+    cXW = R.crossprod(X, W)
+    beta = c.optbeta ? copy(pbeta) : useA ? vec(R.mm(R.mm(stXAX, R.crossprod(X, c.A)), Y)) : vec(R.mm(R.mm(stXWX, cXW), Y))
+    beta = [isnan(c.beta_arg[j]) ? beta[j] : c.beta_arg[j] for j in 1:p]
+    bcol = reshape(beta, :, 1)
+    res = Y .- R.mm(X, bcol)
+    RSS = R.mm(R.mm(Matrix(res'), W), res)[1, 1]
+    if c.optbeta && (c.lambda1 > 0 || c.lambda2 > 0)
+        bpen = c.intercept ? beta[2:end] : beta
+        RSS += c.lambda1 * sum(abs.(bpen)) + c.lambda2 * dot(bpen, bpen)
+    end
+    ldM = R.detmod(M)
+    l2pi = MvROrder.llog(2 * pi)
+    llML = -1 / 2 * k * l2pi - 1 / 2 * ldM - 1 / 2 * RSS
+    ll = -1 / 2 * (k - p) * l2pi
+    ll = ll + (c.REMLf ? 1 / 2 * R.detmod(R.crossprod(X)) : 0.0)
+    ll = ll + -1 / 2 * ldM
+    ll = ll - 1 / 2 * R.detmod(R.mm(cXW, X))
+    llREML = ll - 1 / 2 * RSS
+    if useA
+        Xt = Matrix(X')
+        vb = R.mm(R.mm(R.mm(R.mm(R.mm(R.mm(stXAX, Xt), c.A), M), c.A), X), stXAX)
+    else
+        vb = stXWX
+    end
+    return (llML=llML, llREML=llREML, beta=beta, vb=vb, M=M, sigma2=sigma2, tau2=tau2, rho=rho,
+            gamma2=gamma2, phi=phi, G=G, H=H)
+end
+
 function _mv_ll(par, c::_MvCtx; dofit::Bool=false, kw...)
+    MvROrder.ON[] && return _mv_ll_r(par, c; dofit=dofit, kw...)
     pbeta = Float64[]
     if c.optbeta                       # R: beta <- par[1:pX]; par <- par[-c(1:pX)]
         pbeta = par[1:c.p]
@@ -1260,7 +1338,43 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
     QE = missing
     total = 0.0
     U = nothing
-    if !V0
+    sig_s = sigma2s; tau_s = tau2s; gam_s = gamma2s
+    if !V0 && MvROrder.ON[]
+        # opt-in prototype: R's chol(chol2inv(chol(V))) and the products of rma.mv's start-value block, through R's libraries
+        R = MvROrder
+        U = try
+            R.chol(R.chol2inv(R.chol(Vk)))
+        catch e
+            e isa R.RLinAlgError ? nothing : rethrow()
+        end
+        Ycol = reshape(Float64.(Y), :, 1)
+        bFE = nothing
+        if U !== nothing && !any(isinf, U)
+            sX = R.mm(U, X); sY = R.mm(U, Ycol)
+            bFE = try
+                R.solve(R.crossprod(sX), R.crossprod(sX, sY))
+            catch e
+                e isa R.RLinAlgError ? nothing : rethrow()
+            end
+            if bFE !== nothing
+                total = max(0.001 * (sig_s + tau_s + gam_s),
+                            _r_var(vec(Ycol) .- vec(R.mm(X, bFE))) - 1 / _r_mean(Float64[1 / Vk[i, i] for i in 1:k]))
+                rr = vec(sY .- R.mm(sX, bFE)); QE = 0.0
+                for z in rr; QE += z^2; end
+            else
+                total = _r_var(vec(Ycol))
+            end
+        end
+        if U === nothing || any(isinf, U)
+            U = nothing
+            if k > p
+                bb = X \ Y
+                total = sum(abs2, Y .- X * bb) / (k - p)
+            else
+                total = _r_var(Float64.(vec(Y))) / 100
+            end
+        end
+    elseif !V0
         Cv = try
             cholesky(Symmetric(Vk))
         catch
@@ -1276,8 +1390,9 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
             Cu !== nothing && (U = Matrix(Cu.U))
         end
     end
-    sig_s = sigma2s; tau_s = tau2s; gam_s = gamma2s
-    if U === nothing || any(isinf, U)
+    if MvROrder.ON[] && !V0
+        # start values already set by the R-order block above
+    elseif U === nothing || any(isinf, U)
         if k > p
             bb = X \ Y
             total = sum(abs2, Y .- X * bb) / (k - p)
@@ -1342,12 +1457,12 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
             covs = [Ucho[j, i] for (i, j) in _lowtri(ntau)]
             return [Ucho[i, i] for i in 1:ntau], isempty(covs) ? [0.0] : covs
         end
-        rr = st == "CAR" ? log.(ri_ ./ (1 .- ri_)) : _isSP(st) ? log.(ri_) : atanh.(ri_)
-        return log.(vi_), rr
+        rr = st == "CAR" ? MvROrder.mlog.(ri_ ./ (1 .- ri_)) : _isSP(st) ? MvROrder.mlog.(ri_) : MvROrder.matanh.(ri_)
+        return MvROrder.mlog.(vi_), rr
     end
     tau_blk, rho_blk = _init_block(withG, gstruct[1], chol_ctl[1], tau2_init, rho_init, tau2s, "G")
     gam_blk, phi_blk = _init_block(withH, gstruct[2], chol_ctl[2], gamma2_init, phi_init, gamma2s, "H")
-    sig_blk = withS ? log.(sigma2_init) : [0.0]
+    sig_blk = withS ? MvROrder.mlog.(sigma2_init) : [0.0]
     par0 = vcat(sig_blk, tau_blk, rho_blk, gam_blk, phi_blk)
     length(par0) == sigma2s + tau2s + rhos + gamma2s + phis || throw(ArgumentError("Length of the initial values does not match the number of variance components."))
     # which parameters influence the objective

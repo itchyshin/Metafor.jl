@@ -905,7 +905,12 @@ function cooks_distance(x::MvRefit; cluster=nothing, reestimate=true, btt=nothin
     miss, clf, cl = _clusters(cluster, f)
     ids = _unique(cl)
     bt = _set_btt(btt, f.p, false, f.coefnames)
-    svb = _chol2inv(f.vb[bt, bt])
+    ron = Metafor.MvROrder.ON[]     # opt-in R-order arithmetic (METAFOR_MV_VECLIB): crossprod(dfb, svb) %*% dfb through vecLib
+    svb = ron ? try
+        Metafor.MvROrder.chol2inv(Metafor.MvROrder.chol(Matrix{Float64}(f.vb[bt, bt])))
+    catch e
+        e isa Metafor.MvROrder.RLinAlgError ? throw(ErrorException("error in evaluating the argument 'x' in selecting a method for function 'chol2inv': " * e.msg)) : rethrow()
+    end : _chol2inv(f.vb[bt, bt])
     vals = fill(NaN, length(ids), 1)
     for (i, idv) in enumerate(ids)
         res = try
@@ -915,7 +920,12 @@ function cooks_distance(x::MvRefit; cluster=nothing, reestimate=true, btt=nothin
         end
         any(res.coef_na) && continue
         dfb = f.beta[bt] .- res.beta[bt]
-        vals[i, 1] = dfb' * svb * dfb
+        if ron
+            dfm = reshape(Float64.(dfb), :, 1)
+            vals[i, 1] = Metafor.MvROrder.mm(Metafor.MvROrder.crossprod(dfm, svb), dfm)[1, 1]
+        else
+            vals[i, 1] = dfb' * svb * dfb
+        end
     end
     v, _ = _mvnamed(f, vals, miss, clf, ids, na)
     return v[:, 1]

@@ -17,7 +17,7 @@ function _mv_vccon_avg(x::AbstractVector, ids::AbstractVector)
             sel = [i for i in 1:n if ids[mod1(i, m)] == id]
             vals = x[sel]
         end
-        mu = isempty(vals) ? NaN : sum(vals) / length(vals)
+        mu = isempty(vals) ? NaN : MvROrder.ON[] ? _r_mean(Float64.(vals)) : sum(vals) / length(vals)
         for i in sel
             i <= n && (x[i] = mu)
         end
@@ -42,9 +42,55 @@ end
 
 # Matrix::nearPD(x) with its defaults (corr=FALSE, keepDiag=FALSE, do2eigen=TRUE, doSym=FALSE, doDykstra=TRUE,
 # eig.tol=1e-6, conv.tol=1e-7, posd.tol=1e-8, maxit=100, conv.norm.type="I"), returning the matrix
+# Matrix::nearPD() in R's arithmetic (opt-in, METAFOR_MV_VECLIB): eigen() = DSYEVR of R's LAPACK, products by vecLib, norm(, "I") = dlange
+function _nearpd_r(x::Matrix{Float64}; keepDiag::Bool=false, eig_tol=1e-6, conv_tol=1e-7, posd_tol=1e-8, maxit::Int=100)
+    R = MvROrder
+    n = size(x, 2)
+    issym = all(abs(x[i, j] - x[j, i]) <= 100 * eps(Float64) * max(1.0, abs(x[i, j])) for i in 1:n, j in 1:n)
+    issym || (x = (x .+ x') ./ 2)
+    diagX0 = [x[i, i] for i in 1:n]
+    D_S = zeros(n, n); X = copy(x)
+    iter = 0; converged = false
+    function nrmI(A)      # dlange('I'): row sums accumulated over the columns in order, then the maximum
+        w = zeros(n)
+        for j in 1:n, i in 1:n
+            w[i] += abs(A[i, j])
+        end
+        return maximum(w)
+    end
+    while iter < maxit && !converged
+        Y = X
+        Rm = Y .- D_S
+        d, Q = R.symeig(Rm)
+        pp = d .> eig_tol * d[1]
+        any(pp) || throw(ErrorException("Matrix seems negative semi-definite"))
+        Qp = Q[:, pp]
+        X = R.tcrossprod(Qp .* d[pp]', Qp)
+        D_S = X .- Rm
+        keepDiag && for i in 1:n; X[i, i] = diagX0[i]; end
+        conv = nrmI(Y .- X) / nrmI(Y)
+        iter += 1
+        converged = conv <= conv_tol
+    end
+    converged || @warn "'nearPD()' did not converge in $iter iterations"
+    d, Q = R.symeig(X)
+    Eps = posd_tol * abs(d[1])
+    if d[n] < Eps
+        d = [di < Eps ? Eps : di for di in d]
+        o_diag = [X[i, i] for i in 1:n]
+        X = R.mm(Q, d .* Matrix(Q'))
+        D = sqrt.(max.(Eps, o_diag) ./ [X[i, i] for i in 1:n])
+        X = (D .* X) .* D'
+    end
+    keepDiag && for i in 1:n; X[i, i] = diagX0[i]; end
+    for jj in 1:n, ii in (jj + 1):n; X[ii, jj] = X[jj, ii]; end     # as.matrix() of the dpoMatrix: the upper triangle is what is stored
+    return X
+end
+
 function _nearpd(x::AbstractMatrix; keepDiag::Bool=false, eig_tol=1e-6, conv_tol=1e-7, posd_tol=1e-8, maxit::Int=100)
     x = Matrix{Float64}(x)
     n = size(x, 2)
+    MvROrder.ON[] && return _nearpd_r(x; keepDiag=keepDiag, eig_tol=eig_tol, conv_tol=conv_tol, posd_tol=posd_tol, maxit=maxit)
     # R: ensureSymmetry = !isSymmetric(x) (tolerance 100 * .Machine$double.eps), then symmpart(x)
     issym = all(abs(x[i, j] - x[j, i]) <= 100 * eps(Float64) * max(1.0, abs(x[i, j])) for i in 1:n, j in 1:n)
     issym || (x = (x .+ x') ./ 2)
