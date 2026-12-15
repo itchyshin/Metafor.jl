@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-14 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-15 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-14, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-15, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
 <h1>Compared with R</h1>
 <p class="project">For each R function: what it is called here, which arguments were renamed, how the results differ, and what was actually compared with R.</p>
 <p>The <strong>status</strong> says what has been measured. Each entry shows one label, the same one its function has on every page; the recorded details below it are quoted without the record's own status words. The label is derived from the records by one rule that is also used on the <a href="reference/index.html">Reference</a> and <a href="verification.html">Verification</a> pages, so one function has one label everywhere. An entry that describes several Julia names shows the weakest of their labels. An entry with no Julia name of its own takes its label from its recorded wording, and is never shown stronger than Group result only. A group of functions gets the label of the first step that applies:</p>
@@ -1130,7 +1130,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Prints the result of deltamethod() as R does.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Implemented together with deltamethod(), coef_deltamethod and vcov_deltamethod. Compared with R's own function (R package calculus) on 17 fresh cases: print equal line by line, at the default digits and at digits=2.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 7 failing cases set aside (R unstable)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-escalc" data-native="print_escalc">
@@ -1255,7 +1255,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>rtext_regtest returns the text that R's print.regtest() writes to the console, as a string. The result of the test itself is still a dictionary-like object.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The printer is chosen by function name (the result carries no class); digits default to R's 4.</li><li>regtest(ret_fit=true) needs the fitted model, which regtest() does not keep: it throws.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 2 failing cases set aside (R fault, not copied, printed digit flip)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). One skipped (broken) test remains in the group. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-rma-glmm" data-native="print_rma_glmm">
@@ -1446,7 +1446,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>R returns a formula object chosen by type (mods, yi, scale). Julia returns the stored moderator formula (x.formula_mods) as it was stored.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Only generalised linear mixed-model fits have this function in Julia; it is not exported (call it as Metafor.formula).</li><li>There is no type argument, so the formula of the effect sizes (yi) and of the scale model cannot be extracted this way.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 1 failing case set aside (R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. (no comparison recorded for this function) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-loglik-matreg" data-native="logLik">
@@ -1468,7 +1468,7 @@
 <tr><th>Argument renames</th><td><code>object</code> becomes <code>x</code>; <code>asdf</code> becomes <code>(none)</code></td></tr>
 <tr><th>How results differ</th><td>R returns the design matrix (or a data frame when asdf=TRUE); location-scale models give list(location, scale). Julia returns the stored matrix x.X.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Only generalised linear mixed-model fits have this function in Julia; it is not exported (call it as Metafor.model_matrix).</li><li>There is no asdf option, and no switch for how missing studies are treated (R follows options(&quot;na.action&quot;)).</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 4 failing cases set aside (R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. (no comparison recorded for this function) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-se-rma" data-native="se / se_rma">

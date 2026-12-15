@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-14 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-15 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-14, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-15, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <h1>Reference</h1>
 <p class="small r-link-line">R's own documentation: <a href="https://wviechtb.github.io/metafor/reference/index.html">every R function, one page each</a> (Wolfgang Viechtbauer's site).</p>
 <p>Every function and result type in the package (330 in all: 261 functions and 69 types, of which 17 are data types listed last), grouped as in R's metafor documentation. Click a name to see how to call it. Each name is listed once, in the section of its main R topic; a section near the end holds names that have no R counterpart, and the last section, Data types, holds the building blocks that hold your data.</p>
@@ -157,7 +157,7 @@
 <tr><td><a href="qqnorm_rma_mv.html"><code>qqnorm_rma_mv</code></a></td><td>qqnorm.rma.mv</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="radial.html"><code>radial</code></a></td><td>radial, radial.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="regplot.html"><code>regplot</code></a></td><td>regplot, regplot.rma</td><td><span class="badge ok">Measured, 1 case set aside</span></td></tr>
-<tr><td><a href="rtext_profile.html"><code>rtext_profile</code></a></td><td>print.profile.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="rtext_profile.html"><code>rtext_profile</code></a></td><td>print.profile.rma</td><td><span class="badge ok">Measured; 2 failing cases set aside (printed digit flip)</span></td></tr>
 </tbody></table>
 <h2 id="publication-bias">Publication Bias</h2><p>Functions for detecting, assessing the impact of, and correcting for publication bias (funnel plot asymmetry / small-study effects).</p>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
@@ -216,7 +216,7 @@
 <tr><td><a href="format_list_anova.html"><code>format_list_anova</code></a></td><td>print.list.anova.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="matreg_print.html"><code>matreg_print</code></a></td><td>print.matreg</td><td><span class="badge ok">Measured, 1 case set aside</span></td></tr>
 <tr><td><a href="matreg_summary.html"><code>matreg_summary</code></a></td><td>summary.matreg</td><td><span class="badge ok">Measured, 1 case set aside</span></td></tr>
-<tr><td><a href="print_deltamethod.html"><code>print_deltamethod</code></a></td><td>print.deltamethod</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="print_deltamethod.html"><code>print_deltamethod</code></a></td><td>print.deltamethod</td><td><span class="badge ok">Measured; 7 failing cases set aside (R unstable)</span></td></tr>
 <tr><td><a href="print_escalc.html"><code>print_escalc</code></a></td><td>print.escalc</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="print_rma_glmm.html"><code>print_rma_glmm</code></a></td><td>print.rma.glmm</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="rtext.html"><code>rtext</code></a></td><td>print.rma.uni, print.rma.mh, print.rma.peto, ...</td><td><span class="badge caution">Group member, not itemised</span></td></tr>
@@ -226,7 +226,7 @@
 <tr><td><a href="rtext_mv.html"><code>rtext_mv</code></a></td><td>print.rma.mv</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="rtext_permutest.html"><code>rtext_permutest</code></a></td><td>print.permutest.rma.uni</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="rtext_ranktest.html"><code>rtext_ranktest</code></a></td><td>print.ranktest</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="rtext_regtest.html"><code>rtext_regtest</code></a></td><td>print.regtest</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="rtext_regtest.html"><code>rtext_regtest</code></a></td><td>print.regtest</td><td><span class="badge ok">Measured; 2 failing cases set aside (R fault, not copied, printed digit flip)</span></td></tr>
 </tbody></table>
 <h2 id="extractor-functions">Extractor Functions</h2><p>Functions to extract various elements from model objects.</p>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
@@ -234,8 +234,8 @@
 <tr><td><a href="BIC.html"><code>BIC</code></a></td><td>BIC.matreg, BIC.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="coef.html"><code>coef</code></a></td><td>coef.deltamethod, coef.matreg, coef.permutest.rma.uni, ...</td><td><span class="badge ok">Measured; 7 failing cases set aside (R unstable, glmm optimiser end point)</span></td></tr>
 <tr><td><a href="coef_deltamethod.html"><code>coef_deltamethod</code></a></td><td>coef.deltamethod</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="formula.html"><code>formula</code></a></td><td>formula.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="formula_rma.html"><code>formula_rma</code></a></td><td>formula.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="formula.html"><code>formula</code></a></td><td>formula.rma</td><td><span class="badge ok">Measured; 1 failing case set aside (R fault, not copied)</span></td></tr>
+<tr><td><a href="formula_rma.html"><code>formula_rma</code></a></td><td>formula.rma</td><td><span class="badge ok">Measured; 1 failing case set aside (R fault, not copied)</span></td></tr>
 <tr><td><a href="logLik.html"><code>logLik</code></a></td><td>logLik.matreg, logLik.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="matreg_AIC.html"><code>matreg_AIC</code></a></td><td>AIC.matreg</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="matreg_BIC.html"><code>matreg_BIC</code></a></td><td>BIC.matreg</td><td><span class="badge ok">Measured</span></td></tr>
@@ -243,8 +243,8 @@
 <tr><td><a href="matreg_confint.html"><code>matreg_confint</code></a></td><td>confint.matreg</td><td><span class="badge ok">Measured, 1 case set aside</span></td></tr>
 <tr><td><a href="matreg_sigma.html"><code>matreg_sigma</code></a></td><td>sigma.matreg</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="matreg_vcov.html"><code>matreg_vcov</code></a></td><td>vcov.matreg</td><td><span class="badge ok">Measured, 1 case set aside</span></td></tr>
-<tr><td><a href="model_matrix.html"><code>model_matrix</code></a></td><td>model.matrix.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
-<tr><td><a href="model_matrix_rma.html"><code>model_matrix_rma</code></a></td><td>model.matrix.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="model_matrix.html"><code>model_matrix</code></a></td><td>model.matrix.rma</td><td><span class="badge ok">Measured; 4 failing cases set aside (R fault, not copied)</span></td></tr>
+<tr><td><a href="model_matrix_rma.html"><code>model_matrix_rma</code></a></td><td>model.matrix.rma</td><td><span class="badge ok">Measured; 4 failing cases set aside (R fault, not copied)</span></td></tr>
 <tr><td><a href="se.html"><code>se</code></a></td><td>se</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="se_rma.html"><code>se_rma</code></a></td><td>se.rma</td><td><span class="badge partial">Partly matches R</span></td></tr>
 <tr><td><a href="sigma.html"><code>sigma</code></a></td><td>sigma.matreg</td><td><span class="badge ok">Measured</span></td></tr>
@@ -388,7 +388,7 @@
 <tr><td><a href="ICTable-class.html"><code>ICTable</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="InflRma-class.html"><code>InflRma</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="Leave1outRma-class.html"><code>Leave1outRma</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="list_datasets.html"><code>list_datasets</code></a></td><td>no R equivalent</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="list_datasets.html"><code>list_datasets</code></a></td><td>no R equivalent</td><td><span class="badge ok">Measured; 2 failing cases set aside (deliberate difference)</span></td></tr>
 <tr><td><a href="ListAnovaRma-class.html"><code>ListAnovaRma</code></a> <span class="tag">type</span></td><td>class list.anova.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="ListRma-class.html"><code>ListRma</code></a> <span class="tag">type</span></td><td>class list.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="ListSelmodelConfint-class.html"><code>ListSelmodelConfint</code></a> <span class="tag">type</span></td><td>no R equivalent</td><td><span class="badge ok">Measured</span></td></tr>
