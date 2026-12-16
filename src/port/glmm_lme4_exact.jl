@@ -1131,7 +1131,7 @@ function _l4x_glmer(fam::Symbol, link::Symbol, x, n, X, Z, lamfn, theta0, lower,
             push!(warns, "convergence code 4 from Nelder_Mead: failure to converge in $maxfun evaluations")
         end
     else
-        throw(NotImplementedInPort("glmer() stage 2 with bobyqa on lme4's arithmetic"))
+        throw(ArgumentError("_l4x_glmer: stage 2 must be Nelder_Mead (other optimizers use the default path, see _l4_fit)"))
     end
     singular = minimum(par .- lower2) < 1e-4
     g = nothing; H = nothing
