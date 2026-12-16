@@ -237,7 +237,7 @@ end
 """
     emmprep(x; verbose=false, data, df, sigma, tran, at, cov_reduce=true, cov_keep=2) -> EmmGrid
 
-R's `emmprep()` for `rma.uni`, `rma.ls`, `rma.mv`, `rma.glmm` and `selmodel` fits: the reference grid that R builds with
+R's `emmprep()` for `rma.uni`, `rma.ls`, `rma.mv`, `rma.glmm`, `rma.mh`, `rma.peto` and `selmodel` fits: the reference grid that R builds with
 `emmeans::qdrg()` from the model formula, the data of the fit (rows of `subset` and without missing values; `data`
 replaces them), the coefficients and their var-cov matrix, the degrees of freedom (`Inf` for `test = "z"`, else the
 smallest `ddf`), `sigma = sqrt(tau2)` and the transformation implied by the measure. `at` (a NamedTuple, Dict or
@@ -250,7 +250,7 @@ res = rma(dat.yi, dat.vi; mods="~ alloc", data=dat, measure="RR")
 emmeans(emmprep(res), "~ alloc"; type="response")
 ```
 """
-function emmprep(x::Union{RmaUni,RmaLs,RmaMv,RmaGlmm,RmaUniSelmodel}; verbose::Bool=false, data=nothing, df=nothing, sigma=nothing, tran=nothing, at=nothing,
+function emmprep(x::Union{RmaUni,RmaLs,RmaMv,RmaGlmm,RmaUniSelmodel,RmaMh,RmaPeto}; verbose::Bool=false, data=nothing, df=nothing, sigma=nothing, tran=nothing, at=nothing,
                  cov_reduce=true, cov_keep::Integer=2)
     hasproperty(x, :coef_na) && any(x.coef_na) &&
         throw(ErrorException("Cannot use function when some redundant predictors were dropped from the model."))
@@ -271,6 +271,7 @@ function emmprep(x::Union{RmaUni,RmaLs,RmaMv,RmaGlmm,RmaUniSelmodel}; verbose::B
     end
     cols = data === nothing ? _emm_fit_data(x) : _emm_user_data(data)
     a = emmprep_args(x; df=df, sigma=sigma, tran=nothing)
+    a.bhat isa Number && (a = merge(a, (bhat=[Float64(a.bhat)],)))        # rma.mh, rma.peto: R's coef is a vector of length 1
     if verbose
         isfinite(a.df) && println("Degrees of freedom: ", _util_cat(round(a.df; digits=2)), " ")
         s0 = sigma !== nothing ? Float64(sigma) : (x isa RmaLs || x isa RmaMv) ? NaN : sqrt(x.tau2)
@@ -295,7 +296,14 @@ function emmprep(x::Union{RmaUni,RmaLs,RmaMv,RmaGlmm,RmaUniSelmodel}; verbose::B
     cov_keep == 2 || push!(extra, :cov_keep => cov_keep)
     call = (; formula=f, data=cols, coef=a.bhat, vcov=a.V, df=a.df, sigma=a.sigma, extra...)
     # R (qdrg): update.formula(formula, response ~ .) stores the expanded form, e.g. "~a * b" -> "~a + b + a:b"
-    return EmmGrid(update_formula(f, "~ ."), a.bhat, a.V, a.names, a.df, a.sigma, tr, r2, levels, grid, X, call)
+    bh, Vg = a.bhat, a.V
+    if x isa Union{RmaMh,RmaPeto}
+        # R: rma.mh and rma.peto have no coefficient names, so the name handed to qdrg is NA and no coefficient matches the
+        # "(Intercept)" column of the grid: the grid has bhat NA and a 0 x 0 var-cov matrix (emmeans() then gives 0 and SE 0).
+        # `names` keeps "(Intercept)": R's NA name is an R fault that the port does not copy.
+        bh = [NaN]; Vg = zeros(0, 0)
+    end
+    return EmmGrid(update_formula(f, "~ ."), bh, Vg, a.names, a.df, a.sigma, tr, r2, levels, grid, X, call)
 end
 
 # R: .chkclass(class(x), must = "rma")
@@ -410,8 +418,12 @@ function emmeans(g::EmmGrid, specs="~1"; by=nothing, type::AbstractString="link"
         end
         L[i, :] = vec(sum(g.linfct[keep, :]; dims=1)) ./ count(keep)
     end
-    est = L * g.bhat
-    se = Float64[sqrt(max(0.0, dot(L[i, :], g.V * L[i, :]))) for i in 1:n]
+    # R (emmeans): only the coefficients that are not NA are used; g.V is then the var-cov matrix of those (R: 0 x 0 when none is left)
+    act = findall(!isnan, g.bhat)
+    Lw = L[:, act]
+    Vw = size(g.V, 1) == length(g.bhat) ? g.V[act, act] : g.V
+    est = Lw * g.bhat[act]
+    se = Float64[sqrt(max(0.0, dot(Lw[i, :], Vw * Lw[i, :]))) for i in 1:n]
     q = isfinite(g.df) ? quantile(TDist(g.df), 1 - (1 - level) / 2) : quantile(Normal(), 1 - (1 - level) / 2)
     lo = est .- q .* se; hi = est .+ q .* se
     label = "emmean"
