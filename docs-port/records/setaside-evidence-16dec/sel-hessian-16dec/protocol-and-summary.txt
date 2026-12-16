@@ -1,0 +1,26 @@
+Selection-model Hessian standard errors: R's own movement under the agreed jitter (live R 4.6.0, metafor 5.3-4, 16 Dec 2026)
+
+Owner decision of 16 Dec 2026: rule R1 may cover the selection-model Hessian standard-error cases, one case at a time, only where the evidence holds.
+
+Protocol (the agreed R1 protocol). Every non-integer input of the R call (yi and vi of the data set the fit is built on) is changed by a random relative 1e-12
+(uniform in (-1, 1)), seeds 1 to 20; seed 0 is the unchanged call and reproduces the stored R result (checked: 0 differences for the 14 + 5 cases; for the argsweep case
+all numbers equal, only the run time differs). Julia's values are those of the unchanged source (commit 2bd9d66 of the Julia port) on the same inputs. An element that
+fails the record's tolerance is covered when R's largest movement over seeds 1-20 is at least the gap between Julia and R, or R itself returns Julia's value in some seed.
+A printed line is covered when R prints Julia's whole line in some seed, or every differing printed token moves by at least the gap in some seed ("token level", marked).
+A case is covered only when every failing element (every differing line) is covered. Seed 0 and the seeds are in the tables (column "R values seeds 1..20").
+Replicate: a second block of 20 seeds (21 to 40) was run for the fits and summary records as a check on the draw (replicate-seeds21-40-*.tsv).
+
+Cases (20): selmodel_fresh 14 (S_beta_small 6, S_step_fe 4, S_step3 2, S_step_mods 2), SummarySelmodel_fresh 5, argsweep_selmodel_fresh 1.
+All 20 are covered. Smallest move/gap per case (first block of 20 seeds; second block):
+  S_beta_small/*  21.2 (18.0)       S_step_fe fit, vcov  3.05 (1.55)      S_step_fe, S_step3, S_step_mods print and summary: printed text, see the table
+  summary/S_k3_hn 23.9 (16.2)       summary/S_hn_less 4.02 (3.22)         summary/S_step4 1.16 (1.33)
+  summary/S_negexp 1.19 (0.98; R returns Julia's value in 4 to 20 seeds, so covered)   summary/S_ex14_hn 1.13 (1.14)
+  selmodel.rma.uni::prec 2.09 (1.70)
+The cases with a smallest ratio below 1.5 in either block are S_negexp, S_ex14_hn, S_step4 and S_step_fe (second block 1.55): thin margins, stated as such on the page.
+
+Supporting check (not part of the rule): R's own Hessian settings. hessian-settings-gaps.txt gives, for the same models, the relative gap between R and Julia at the same
+numDeriv setting r = 4, 6 (the default of selmodel), 8, 10, 12, 16 and hesspack = "calculus", and hessian-settings-R.json / -julia.json give both sides' standard errors.
+The gap grows with r by orders of magnitude (for example S_step_fe se.delta: 4e-8 at r = 4, 1.3e-6 at the default r = 6, 6e-3 at r = 12; S_negexp se: 5e-8, 1.5e-6, 2e-3),
+and R's own standard error changes by 1e-5 to 0.5 (relative) across these settings. R and Julia agree closely where the Richardson extrapolation is short and drift apart
+where it is long, on both sides: the standard errors are noise-limited by the extrapolation, as for rma.glmm CM.EL, but at selmodel's default r = 6 rather than at r = 16.
+pracma is not installed in the R library used, so hesspack = "pracma" was not run.

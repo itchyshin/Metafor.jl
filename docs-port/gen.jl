@@ -1889,7 +1889,7 @@ let f = joinpath(ROOT, "setaside_note_overrides.json")
 end
 # 16 Dec 2026: setaside_wire_additions.json appends set-aside entries without editing the pinned setaside_wire.json. The build STOPS if an added case is already in the wire
 # for that record, or if an entry has no "case", "rule", "evidence" or "note".
-let f = joinpath(ROOT, "setaside_wire_additions.json")
+for f in (joinpath(ROOT, "setaside_wire_additions.json"), joinpath(ROOT, "setaside_wire_additions_jd.json"))   # 16 Dec 2026 (lane JD): a second additions file (R1, selection-model Hessian standard errors), read after the first
     if isfile(f)
         for (name, w) in JSON.parsefile(f)["additions"]
             dst = get!(get!(SETASIDE_WIRE, name, Dict{String,Any}("cases" => Dict{String,Any}())), "cases", Dict{String,Any}())
@@ -1897,8 +1897,8 @@ let f = joinpath(ROOT, "setaside_wire_additions.json")
                 have = Set(strip(string(get(x, "case", ""))) for x in get(dst, rid, []) if x isa AbstractDict)
                 lst = get!(dst, rid, Any[])
                 for x in xs
-                    all(k -> haskey(x, k) && !isempty(strip(string(x[k]))), ("case", "rule", "evidence", "note")) || error("setaside_wire_additions.json: an entry for $name / $rid lacks case, rule, evidence or note")
-                    strip(string(x["case"])) in have && error("setaside_wire_additions.json: $(x["case"]) is already in the wire for $rid")
+                    all(k -> haskey(x, k) && !isempty(strip(string(x[k]))), ("case", "rule", "evidence", "note")) || error("$(basename(f)): an entry for $name / $rid lacks case, rule, evidence or note")
+                    strip(string(x["case"])) in have && error("$(basename(f)): $(x["case"]) is already in the wire for $rid")
                     push!(lst, Dict{String,Any}(x))
                 end
             end
