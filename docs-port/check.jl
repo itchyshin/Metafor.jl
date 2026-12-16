@@ -1149,6 +1149,22 @@ let af = joinpath(PIN_ROOT, "setaside_wire_additions.json")
         end
     end
 end
+# 16 Dec 2026: noise_wire_additions.json is pinned too; its names may not repeat a name of the pinned noise_wire.json, its evidence files must exist, and every entry must carry the owner ruling.
+let af = joinpath(PIN_ROOT, "noise_wire_additions.json")
+    if !isfile(af)
+        push!(bad, "noise_wire_additions.json is missing")
+    else
+        bytes2hex(SHA.sha256(read(af))) == "7b2b465e683417946d9832acbc8b7aac42bfccb44cacb2047453e95fd0145020" || push!(bad, "pinned file noise_wire_additions.json changed")
+        nw = JSON.parsefile(joinpath(PIN_ROOT, "noise_wire.json"))
+        for (name, w) in JSON.parsefile(af)["additions"]
+            haskey(nw, name) && push!(bad, "noise addition $name repeats a name of the pinned noise_wire.json")
+            for ev in w["evidence"]
+                isfile(joinpath(PIN_ROOT, ev)) || push!(bad, "noise addition $name: evidence file $ev is missing")
+            end
+            occursin("owner's ruling of 16 December 2026", w["summary"]) || push!(bad, "noise addition $name: no owner ruling of 16 December 2026 in the summary")
+        end
+    end
+end
 if isempty(bad)
     println("LINK CHECK PASSED")
 else

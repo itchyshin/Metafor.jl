@@ -1860,6 +1860,17 @@ const SCOPE_NAMES = Set(["vif", "cumul"])   # the group record is not shown to b
 # recorded, counts that do not conflict), and the wire lists exactly as many cases for it as it has unmatched cases. One more unmatched case, or a record
 # that is weaker for another reason, keeps the name Partly. The label is then "Measured, K cases set aside" (K = the cases of every record, added).
 const NOISE_WIRE = let f = joinpath(ROOT, "noise_wire.json"); isfile(f) ? JSON.parsefile(f) : Dict{String,Any}() end
+# 16 Dec 2026: noise_wire_additions.json appends R-noise names without editing the pinned noise_wire.json. The build STOPS if an added name is already in the wire
+# or if an entry has no "cases", "evidence" or "summary".
+let f = joinpath(ROOT, "noise_wire_additions.json")
+    if isfile(f)
+        for (name, w) in JSON.parsefile(f)["additions"]
+            haskey(NOISE_WIRE, name) && error("noise_wire_additions.json: $name is already in noise_wire.json")
+            all(k -> haskey(w, k) && !isempty(w[k]), ("cases", "evidence", "summary")) || error("noise_wire_additions.json: the entry for $name lacks cases, evidence or summary")
+            NOISE_WIRE[name] = w
+        end
+    end
+end
 # 16 Dec 2026 (L3b): the Mac-only notice. The comparisons behind the labels of these four names (and the rma_mv rows of the Verification page) were run on macOS arm64,
 # where rma_mv uses R's order of arithmetic by default. check.jl requires the notice (id mv-rorder-notice) on exactly these pages and on verification.html.
 const MV_RORDER_NAMES = ["confint_rma_mv", "SummaryRmaMv", "rstandard", "rstudent"]
