@@ -1,0 +1,4 @@
+cooks_distance (influence-cooks.distance-u_bcgna-193) and dfbetas (influence-dfbetas-u_bcgna-194): rule R2, live R, 16 December 2026
+
+With options(na.action = "na.fail") R 5.3-4 stops with its own internal error "object 'out' not found" (nafail-193-194.out, live R 4.6.0), for the model of the case (bcg with one missing yi, REML). No branch of influence.rma.uni assigns `out` under na.fail (the lines are listed in the 14 Dec evidence, records/evidence-14dec/jl-infl-plots-14dec/evidence/r2-nafail.out). The same calls under the default na.omit return a result in R. The port stops with R's intended message 'Missing values in results.'. The error is deterministic, so no jitter applies to it.
+The script nafail-193-194.R reads the data of the case from the lane oracle (oracle-jl-influence-bias.json in the same folder as the script when run).

@@ -1905,6 +1905,28 @@ let f = joinpath(ROOT, "setaside_wire_additions.json")
         end
     end
 end
+# 16 Dec 2026 (lane JC): setaside_wire_jc.json (pinned in check.jl) changes the in-memory wire without editing setaside_wire.json.
+#   "retire": a pinned entry for a case that now MATCHES in the current record is dropped (the wire needs exactly the record's unmatched cases). The build STOPS if the
+#   entry is not there, if its note is not the recorded old text, or if the record's own text still lists the case.
+#   "replace": rule, evidence and note of one pinned entry are replaced (old rule and old note must match, or the build STOPS).
+let f = joinpath(ROOT, "setaside_wire_jc.json")
+    if isfile(f)
+        J = JSON.parsefile(f)
+        findx(o) = (xs = get(get(get(SETASIDE_WIRE, o["name"], Dict()), "cases", Dict()), o["record"], []); i = findfirst(x -> x isa AbstractDict && strip(string(get(x, "case", ""))) == o["case"], xs); (xs, i))
+        for o in J["retire"]
+            xs, i = findx(o); i === nothing && error("setaside_wire_jc.json: no wire entry for $(o["case"]) in $(o["record"]); refusing to retire")
+            string(xs[i]["note"]) == o["old_note"] || error("setaside_wire_jc.json: the note of $(o["case"]) is no longer the recorded old text; refusing to retire")
+            j = findfirst(e -> e.id == o["record"], FRESH_ALL); j === nothing && error("setaside_wire_jc.json: record $(o["record"]) is not a fresh record")
+            occursin(o["case"], FRESH_ALL[j].gaps) && error("setaside_wire_jc.json: record $(o["record"]) still lists $(o["case"]) as unmatched; refusing to retire")
+            deleteat!(xs, i)
+        end
+        for o in J["replace"]
+            xs, i = findx(o); i === nothing && error("setaside_wire_jc.json: no wire entry for $(o["case"]) in $(o["record"]); refusing to replace")
+            (string(xs[i]["note"]) == o["old_note"] && string(xs[i]["rule"]) == o["old_rule"]) || error("setaside_wire_jc.json: the rule or note of $(o["case"]) is no longer the recorded old text; refusing to replace")
+            xs[i]["rule"] = o["rule"]; xs[i]["evidence"] = o["evidence"]; xs[i]["note"] = o["note"]
+        end
+    end
+end
 # 16 Dec 2026 (L1b): setaside_wire.json itself is never edited (pinned). setaside_evidence_paths.json maps an old evidence path to a byte-identical copy under another name; only the path that is printed changes.
 let f = joinpath(ROOT, "setaside_evidence_paths.json")
     if isfile(f)

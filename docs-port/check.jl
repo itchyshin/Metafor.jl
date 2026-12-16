@@ -1149,6 +1149,31 @@ let af = joinpath(PIN_ROOT, "setaside_wire_additions.json")
         end
     end
 end
+# 16 Dec 2026 (lane JC): setaside_wire_jc.json is pinned. Retired entries must be entries of the pinned wire with the recorded old note; replaced entries likewise (old rule and note);
+# every evidence file must exist; an R1 entry must carry the owner decision of 16 Dec 2026 (Q5); a retired case may not be printed on any page.
+let jf = joinpath(PIN_ROOT, "setaside_wire_jc.json")
+    if !isfile(jf)
+        push!(bad, "setaside_wire_jc.json is missing")
+    else
+        bytes2hex(SHA.sha256(read(jf))) == "8bec36ec0eb34bea9657bbeac2ecf5f4febf943c204df46425b6243992c29377" || push!(bad, "pinned file setaside_wire_jc.json changed")
+        wire = JSON.parsefile(joinpath(PIN_ROOT, "setaside_wire.json")); J = JSON.parsefile(jf)
+        pick(o) = [x for x in get(get(get(wire, o["name"], Dict()), "cases", Dict()), o["record"], []) if strip(string(get(x, "case", ""))) == o["case"]]
+        for o in J["retire"]
+            hit = pick(o)
+            (length(hit) == 1 && string(hit[1]["note"]) == o["old_note"]) || push!(bad, "wire retirement for $(o["case"]): no single wire entry with the recorded old note")
+            any(f -> occursin(o["case"], read(f, String)), files) && push!(bad, "retired case $(o["case"]) is still printed on a page")
+        end
+        for o in J["replace"]
+            hit = pick(o)
+            (length(hit) == 1 && string(hit[1]["note"]) == o["old_note"] && string(hit[1]["rule"]) == o["old_rule"]) || push!(bad, "wire replacement for $(o["case"]): no single wire entry with the recorded old rule and note")
+            for ev in o["evidence"]
+                isfile(joinpath(PIN_ROOT, ev)) || push!(bad, "wire replacement for $(o["case"]): evidence file $ev is missing")
+                endswith(ev, ".md") && push!(bad, "wire replacement for $(o["case"]): evidence file $ev is a .md file")
+            end
+            o["rule"] == "R1" && !occursin("Owner decision of 16 Dec 2026", o["note"]) && push!(bad, "wire replacement for $(o["case"]): an R1 entry without the owner decision")
+        end
+    end
+end
 if isempty(bad)
     println("LINK CHECK PASSED")
 else
