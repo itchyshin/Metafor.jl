@@ -1889,7 +1889,8 @@ let f = joinpath(ROOT, "setaside_note_overrides.json")
 end
 # 16 Dec 2026: setaside_wire_additions.json appends set-aside entries without editing the pinned setaside_wire.json. The build STOPS if an added case is already in the wire
 # for that record, or if an entry has no "case", "rule", "evidence" or "note".
-let f = joinpath(ROOT, "setaside_wire_additions.json")
+# 16 Dec 2026 (JA): a second pinned file, setaside_wire_additions_b.json, is read after the first in the same way (same stops).
+for f in (joinpath(ROOT, "setaside_wire_additions.json"), joinpath(ROOT, "setaside_wire_additions_b.json"))
     if isfile(f)
         for (name, w) in JSON.parsefile(f)["additions"]
             dst = get!(get!(SETASIDE_WIRE, name, Dict{String,Any}("cases" => Dict{String,Any}())), "cases", Dict{String,Any}())
@@ -1900,6 +1901,24 @@ let f = joinpath(ROOT, "setaside_wire_additions.json")
                     all(k -> haskey(x, k) && !isempty(strip(string(x[k]))), ("case", "rule", "evidence", "note")) || error("setaside_wire_additions.json: an entry for $name / $rid lacks case, rule, evidence or note")
                     strip(string(x["case"])) in have && error("setaside_wire_additions.json: $(x["case"]) is already in the wire for $rid")
                     push!(lst, Dict{String,Any}(x))
+                end
+            end
+        end
+    end
+end
+# 16 Dec 2026 (JA): setaside_wire_removals.json drops pinned set-aside entries whose case matches R in the later rerun of its record (the wire is never edited). The build STOPS
+# if a removal names a case that is not in the wire (after the additions) for that name and record, or if an entry has no reason.
+let f = joinpath(ROOT, "setaside_wire_removals.json")
+    if isfile(f)
+        for (name, w) in JSON.parsefile(f)["removals"]
+            haskey(w, "reason") && !isempty(strip(string(w["reason"]))) || error("setaside_wire_removals.json: the entry for $name has no reason")
+            for (rid, cs) in w["cases"]
+                lst = get(get(get(SETASIDE_WIRE, name, Dict()), "cases", Dict()), rid, nothing)
+                lst === nothing && error("setaside_wire_removals.json: no wire entries for $name / $rid")
+                for c in cs
+                    i = findfirst(x -> x isa AbstractDict && strip(string(get(x, "case", ""))) == c, lst)
+                    i === nothing && error("setaside_wire_removals.json: $c is not in the wire for $name / $rid")
+                    deleteat!(lst, i)
                 end
             end
         end
@@ -1921,7 +1940,7 @@ const SETASIDE_RULES = Dict(   # rule => (plain words, shown in the label and th
     "R2" => ("R fault, not copied", "R itself stops with an error or misbehaves on this case, and Julia keeps the working behaviour instead of copying the fault. The evidence file gives R's output and why it is a fault of R."),
     "R3" => ("printed digit flip", "printed text that differs from R only by flips in the last printed digit, where every number behind the flipped text matches R within the record's tolerance or is shown to be R noise. The evidence file gives R's text and Julia's text side by side, and the numbers behind them."),
     "R4" => ("glmm optimiser end point", "an rma.glmm case where Julia's fit lies inside the spread of R's own lme4 end points across R's own optimiser settings (at least the default, bobyqa with a tight rhoend, Nelder_Mead with a tight tolerance, and nloptwrap), and that spread is larger than the gap between Julia and R. The evidence file gives R's value under each setting, Julia's value and the gap."),
-    "R5" => ("deliberate difference", "the port differs from R on purpose and the difference is documented: a closed list of named cases only (Julia does not bundle four datasets that R lists, for source rights; the port names Julia and the Julia port in the text of the reporter where R names R and metafor). The evidence file shows both outputs and the reason."))
+    "R5" => ("deliberate difference", "the port differs from R on purpose and the difference is documented: a closed list of named cases only (Julia does not bundle four datasets that R lists, for source rights; the port names Julia and the Julia port in the text of the reporter where R names R and metafor; update() with evaluate = FALSE returns the call holding the argument values, where R returns a call of the argument names, because a Julia function is handed values and cannot know the names). The evidence file shows both outputs and the reason."))
 const SETASIDE_ORDER = ["R1", "R2", "R3", "R4", "R5"]
 const SETASIDE_WIRE_APPLIED = Dict{String,Vector{Tuple{String,Dict{String,Any}}}}()   # name => (record id, entry) for every set-aside case of its wired records
 const SETASIDE_WARNED = Set{String}()

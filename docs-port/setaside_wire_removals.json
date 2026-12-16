@@ -1,0 +1,55 @@
+{
+ "_note": "16 Dec 2026 (lane JA): removals from the pinned setaside_wire.json, read by gen.jl; the wire stays byte-identical.",
+ "removals": {
+  "rma_mv": {
+   "reason": "These 18 cases were set aside under R1 on 13 Dec 2026 (rma_mv random-slope refits, R unstable). In the rerun of the record on 16 Dec 2026 (default R-order path on macOS arm64) every one of them matches R: the record lists one unmatched case, V_fe/ranef, and says the 17 random-slope cases, the confint case of the UN fit and the nested predict cases now match. A set-aside entry for a case that matches is stale, and it would keep the record from being counted. The pinned wire is not edited; the entries are dropped here.",
+   "cases": {
+    "rma_mv_fits_fresh": [
+     "V_slope/AIC",
+     "V_slope/BIC",
+     "V_slope/anova",
+     "V_slope/coef",
+     "V_slope/confint",
+     "V_slope/deviance",
+     "V_slope/fit",
+     "V_slope/fitstats",
+     "V_slope/fitted",
+     "V_slope/logLik",
+     "V_slope/predict",
+     "V_slope/ranef",
+     "V_slope/residuals",
+     "V_slope/vcov",
+     "V_slope/weights",
+     "V_bk_un_int/confint",
+     "V_nest_mods/predict",
+     "V_nest_t/predict"
+    ]
+   }
+  },
+  "RmaMv": {
+   "reason": "These 18 cases were set aside under R1 on 13 Dec 2026 (rma_mv random-slope refits, R unstable). In the rerun of the record on 16 Dec 2026 (default R-order path on macOS arm64) every one of them matches R: the record lists one unmatched case, V_fe/ranef, and says the 17 random-slope cases, the confint case of the UN fit and the nested predict cases now match. A set-aside entry for a case that matches is stale, and it would keep the record from being counted. The pinned wire is not edited; the entries are dropped here.",
+   "cases": {
+    "rma_mv_fits_fresh": [
+     "V_slope/AIC",
+     "V_slope/BIC",
+     "V_slope/anova",
+     "V_slope/coef",
+     "V_slope/confint",
+     "V_slope/deviance",
+     "V_slope/fit",
+     "V_slope/fitstats",
+     "V_slope/fitted",
+     "V_slope/logLik",
+     "V_slope/predict",
+     "V_slope/ranef",
+     "V_slope/residuals",
+     "V_slope/vcov",
+     "V_slope/weights",
+     "V_bk_un_int/confint",
+     "V_nest_mods/predict",
+     "V_nest_t/predict"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,8 @@
+item	value
+function	update / update_rma with evaluate = FALSE
+R returns	an unevaluated call of symbols: rma.uni(yi = yi, vi = vi, mods = ~ablat, data = dat, method = "DL") (records/fault2-R-update-evaluate-false.out)
+Julia port returns	the call holding the evaluated argument vectors: rma_uni(yi = Union{Missing, Float64}[-0.889..., ...], ...)
+reason	a Julia function is handed values and cannot know the names of its arguments; owner ruling 16 Dec 2026: deliberate difference, no macro, no argnames option
+evaluate = TRUE	unaffected (matches R)
+sweep case	argsweep_update_fresh, update.rma/evaluate (record: 2 of 3 matched)
+status	PROPOSED entry; not wired. R5 is a closed list of named cases (list_datasets rights, reporter wording); adding this case needs the owner to extend that list
