@@ -54,21 +54,19 @@ if MG.GlmmROrder._platform_ok() && MG.MvROrder.available()
         try
             for (case, mk) in sort(collect(CASES); by=first)
                 o = OR_["cases"][case]
-                log1 = Any[]
-                MG._L4_STAGE1_LOG[] = log1
+                log1 = Vector{Vector{Float64}}(); starts = Int[]
+                MG._L4_STAGE1_LOG[] = log1; MG._L4X_CALL_START[] = starts
                 fit = try
                     quiet(() -> MG.rma_glmm(; mk()...))
                 finally
-                    MG._L4_STAGE1_LOG[] = nothing
+                    MG._L4_STAGE1_LOG[] = nothing; MG._L4X_CALL_START[] = nothing
                 end
                 @test fit.beta == hx.(o["beta"])
                 @test fit.se == hx.(o["se"])
                 @test fit.tau2 == hx(o["tau2"])
                 # every first-stage deviance (bobyqa calls) of every glmer() call equals R's, in R's order
-                calls = Vector{Vector{Float64}}[]
-                for e in log1
-                    isempty(e) ? push!(calls, Vector{Float64}[]) : push!(calls[end], e)
-                end
+                bounds = vcat(starts, length(log1))
+                calls = [log1[(bounds[i] + 1):bounds[i + 1]] for i in 1:length(starts)]
                 @test length(calls) == length(o["glmer"])
                 for (g, c) in zip(o["glmer"], calls)
                     @test [v[end] for v in c] == hx.(g["stage1_f"])

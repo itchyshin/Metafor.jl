@@ -1058,6 +1058,7 @@ end
 # Test hook: when set to a vector, the exact path pushes [par..., deviance] of every stage-2 evaluation into it
 # (stage 1 uses `_L4_STAGE1_LOG` of glmm_lme4.jl).
 const _L4_STAGE2_LOG = Ref{Any}(nothing)
+const _L4X_CALL_START = Ref{Any}(nothing)
 
 """
     _l4x_glmer(fam, link, x, n, X, Z, lamfn, theta0, lower, grp, off, re; nAGQ, start, calc_derivs, maxfun,
@@ -1086,8 +1087,10 @@ function _l4x_glmer(fam::Symbol, link::Symbol, x, n, X, Z, lamfn, theta0, lower,
     lo = Float64.(lower)
     warns = String[]
     nfev = Ref(0)
-    (lg = _L4_STAGE1_LOG[]) === nothing || push!(lg, Float64[])        # test hooks: an empty entry starts a glmer() call
+    # test hooks: the stage-2 log gets an empty entry at the start of each glmer() call; `_L4X_CALL_START` gets the length
+    # of the stage-1 log at that moment (the stage-1 log itself keeps its format: one entry per evaluation)
     (lg = _L4_STAGE2_LOG[]) === nothing || push!(lg, Float64[])
+    (cs = _L4X_CALL_START[]) === nothing || push!(cs, (lg1 = _L4_STAGE1_LOG[]) === nothing ? 0 : length(lg1))
     _l4x_init!(m, mustart; tol)
     dev0(th) = (nfev[] += 1; _l4x_dev0(m, th; tol))
     th0 = start === nothing ? Float64.(theta0) : Float64.(start)
