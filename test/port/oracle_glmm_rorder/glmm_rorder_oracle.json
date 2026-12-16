@@ -1,0 +1,1172 @@
+{
+ "source": "R 4.6.0, metafor 5.3-4, lme4 2.0-1, minqa 1.2.8, macOS arm64 (vecLib); trace script planning/w5/julia-l2-build-16dec/scripts/r_trace.R; values as hexadecimal doubles",
+ "data": {
+  "bcg": {
+   "ai": [
+    4,
+    6,
+    3,
+    62,
+    33,
+    180,
+    8,
+    505,
+    29,
+    17,
+    186,
+    5,
+    27
+   ],
+   "bi": [
+    119,
+    300,
+    228,
+    13536,
+    5036,
+    1361,
+    2537,
+    87886,
+    7470,
+    1699,
+    50448,
+    2493,
+    16886
+   ],
+   "ci": [
+    11,
+    29,
+    11,
+    248,
+    47,
+    372,
+    10,
+    499,
+    45,
+    65,
+    141,
+    3,
+    29
+   ],
+   "di": [
+    128,
+    274,
+    209,
+    12619,
+    5761,
+    1079,
+    619,
+    87892,
+    7232,
+    1600,
+    27197,
+    2338,
+    17825
+   ],
+   "ablatc": [
+    11,
+    22,
+    9,
+    19,
+    -20,
+    11,
+    -14,
+    -20,
+    -6,
+    9,
+    -15,
+    0,
+    0
+   ]
+  },
+  "BZ": {
+   "tpos": [
+    4,
+    0,
+    3,
+    62,
+    33,
+    180,
+    8,
+    505,
+    29,
+    17,
+    186,
+    5,
+    27
+   ],
+   "tneg": [
+    119,
+    300,
+    228,
+    13536,
+    5036,
+    1361,
+    2537,
+    87886,
+    7470,
+    1699,
+    50448,
+    2493,
+    16886
+   ],
+   "cpos": [
+    11,
+    29,
+    11,
+    248,
+    47,
+    0,
+    10,
+    499,
+    45,
+    65,
+    141,
+    3,
+    29
+   ],
+   "cneg": [
+    128,
+    274,
+    209,
+    12619,
+    5761,
+    1079,
+    619,
+    87892,
+    7232,
+    1600,
+    27197,
+    2338,
+    17825
+   ],
+   "ablatc": [
+    11,
+    22,
+    9,
+    19,
+    -20,
+    11,
+    -14,
+    -20,
+    -6,
+    9,
+    -15,
+    0,
+    0
+   ]
+  },
+  "RG": {
+   "x1i": [
+    10,
+    8,
+    15,
+    3,
+    12,
+    7,
+    9,
+    20
+   ],
+   "t1i": [
+    100,
+    120,
+    150,
+    90,
+    110,
+    130,
+    95,
+    200
+   ],
+   "x2i": [
+    5,
+    9,
+    6,
+    7,
+    4,
+    10,
+    8,
+    12
+   ],
+   "t2i": [
+    105,
+    115,
+    140,
+    100,
+    120,
+    125,
+    100,
+    190
+   ]
+  }
+ },
+ "cases": {
+  "bcg_umfs": {
+   "call": [
+    "rma.glmm(ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, ",
+    "    measure = \"OR\", model = \"UM.FS\", method = \"ML\")"
+   ],
+   "beta": [
+    "-0x1.7d73b283c75b3p-1"
+   ],
+   "se": [
+    "0x1.678eac2c58c5ap-3"
+   ],
+   "tau2": "0x1.2dfaf346a42abp-2",
+   "glmer": [
+    {
+     "stage1": 22,
+     "stage2": 1738,
+     "stage1_f": [
+      "0x1.6c49a0898c424p+7",
+      "0x1.6c49a0898c424p+7",
+      "0x1.7224b5b68ce0bp+7",
+      "0x1.66b86d681fb0bp+7",
+      "0x1.62daf89e3a3eep+7",
+      "0x1.87be70312d5f6p+7",
+      "0x1.64cb8e39962bcp+7",
+      "0x1.6314c08791bd0p+7",
+      "0x1.62b0518b6ca93p+7",
+      "0x1.62963507690dap+7",
+      "0x1.6290a69519840p+7",
+      "0x1.628ecbbe974c0p+7",
+      "0x1.628ec97314e5ep+7",
+      "0x1.628ec94261fd3p+7",
+      "0x1.628ec98ddfd37p+7",
+      "0x1.628ec94279c57p+7",
+      "0x1.628ec9424099fp+7",
+      "0x1.628ec9424261ep+7",
+      "0x1.628ec942409e8p+7",
+      "0x1.628ec942409e9p+7",
+      "0x1.628ec942409a0p+7",
+      "0x1.628ec9424099fp+7"
+     ]
+    }
+   ]
+  },
+  "rr_umfs": {
+   "call": [
+    "rma.glmm(ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, ",
+    "    measure = \"RR\", model = \"UM.FS\", method = \"ML\")"
+   ],
+   "beta": [
+    "-0x1.6d847f6dacfc4p-1"
+   ],
+   "se": [
+    "0x1.5a4483b36ce98p-3"
+   ],
+   "tau2": "0x1.15a4b11c37231p-2",
+   "glmer": [
+    {
+     "stage1": 22,
+     "stage2": 1952,
+     "stage1_f": [
+      "0x1.6db0120d9c57ap+7",
+      "0x1.6db0120d9c57ap+7",
+      "0x1.73bb27110e6e5p+7",
+      "0x1.67d0c4d207639p+7",
+      "0x1.6368323d27b33p+7",
+      "0x1.838ab352f1eb9p+7",
+      "0x1.655854a07ca32p+7",
+      "0x1.6329dd1e0409cp+7",
+      "0x1.62fa94a5b9bd0p+7",
+      "0x1.62d261d7b786fp+7",
+      "0x1.62d4c3d6eed24p+7",
+      "0x1.62d2b1e7a138cp+7",
+      "0x1.62d25f2580d9cp+7",
+      "0x1.62d25f879558dp+7",
+      "0x1.62d25f2399076p+7",
+      "0x1.62d25f2453e31p+7",
+      "0x1.62d25f239b469p+7",
+      "0x1.62d25f239a968p+7",
+      "0x1.62d25f2399036p+7",
+      "0x1.62d25f2399084p+7",
+      "0x1.62d25f2399037p+7",
+      "0x1.62d25f2399036p+7"
+     ]
+    }
+   ]
+  },
+  "rd_umfs": {
+   "call": [
+    "rma.glmm(ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, ",
+    "    measure = \"RD\", model = \"UM.FS\", method = \"ML\")"
+   ],
+   "beta": [
+    "-0x1.98a186de5424ep-6"
+   ],
+   "se": [
+    "0x1.4eee4c2428fa9p-7"
+   ],
+   "tau2": "0x1.4a15400c30657p-10",
+   "glmer": [
+    {
+     "stage1": 42,
+     "stage2": 214,
+     "stage1_f": [
+      "0x1.270bf60d85f64p+8",
+      "0x1.270bf60d85f64p+8",
+      "0x1.2bc7d760fd1a6p+8",
+      "0x1.2141c231a52eap+8",
+      "0x1.19cd83b575406p+8",
+      "0x1.fb6981b5cb346p+7",
+      "0x1.b094d6fd04083p+8",
+      "0x1.07f4e32a436a7p+8",
+      "0x1.01b57ea7e8d88p+8",
+      "0x1.fc5d0ae3684eap+7",
+      "0x1.fa71a392bae2ep+7",
+      "0x1.f9754ab2fd7a6p+7",
+      "0x1.f76e8899d8476p+7",
+      "0x1.f323f31e0c60ep+7",
+      "0x1.e96c69bcbee3fp+7",
+      "0x1.cf9c297587f62p+7",
+      "0x1.b094d6fd04083p+8",
+      "0x1.d5c3f304a78f6p+7",
+      "0x1.d0df834e7ad3dp+7",
+      "0x1.ce9a944dbc748p+7",
+      "0x1.cd96f25bf3d55p+7",
+      "0x1.cb8ab43fcf2e6p+7",
+      "0x1.c76afaf33672cp+7",
+      "0x1.bff8e76b1ef92p+7",
+      "0x1.eccbdc6fece5cp+7",
+      "0x1.c15a8de4e1c16p+7",
+      "0x1.bf37b39d60306p+7",
+      "0x1.bea6d98a50cdcp+7",
+      "0x1.be3a035925d64p+7",
+      "0x1.bdf37e21d1064p+7",
+      "0x1.bdf1b6565fdcdp+7",
+      "0x1.bdeeafc8374fcp+7",
+      "0x1.bdee9ab0ff79ep+7",
+      "0x1.bdef18d589d46p+7",
+      "0x1.bdee94dcd34c9p+7",
+      "0x1.bdee9558cb6d0p+7",
+      "0x1.bdee94d3841bep+7",
+      "0x1.bdee94d5ac478p+7",
+      "0x1.bdee94d388da6p+7",
+      "0x1.bdee94d38a44cp+7",
+      "0x1.bdee94d384160p+7",
+      "0x1.bdee94d384160p+7"
+     ]
+    }
+   ]
+  },
+  "pln_umfs": {
+   "call": [
+    "rma.glmm(xi = tpos, mi = tneg, data = bcg, measure = \"PLN\", model = \"UM.FS\", ",
+    "    method = \"ML\")"
+   ],
+   "beta": [
+    "-0x1.3d01c921588ccp+2"
+   ],
+   "se": [
+    "0x1.4afc2c73c7ab5p-2"
+   ],
+   "tau2": "0x1.421bca50fa96dp+0",
+   "glmer": [
+    {
+     "stage1": 17,
+     "stage2": 60,
+     "stage1_f": [
+      "0x1.f1fa283beeb8ap+6",
+      "0x1.f1fa283beeb8ap+6",
+      "0x1.f128849b878a8p+6",
+      "0x1.fd8638f722020p+6",
+      "0x1.f0b6dbfa7abc8p+6",
+      "0x1.f0b76b1335d34p+6",
+      "0x1.f0b69e453d341p+6",
+      "0x1.f0b6ad2441a18p+6",
+      "0x1.f0b69df79e839p+6",
+      "0x1.f0b69df7c457ap+6",
+      "0x1.f0b69df87b43cp+6",
+      "0x1.f0b69df78e55ap+6",
+      "0x1.f0b69df78fa1ap+6",
+      "0x1.f0b69df78e5a2p+6",
+      "0x1.f0b69df78e59cp+6",
+      "0x1.f0b69df78e566p+6",
+      "0x1.f0b69df78e55ap+6"
+     ]
+    }
+   ]
+  },
+  "g_irr": {
+   "call": [
+    "rma.glmm(x1i = x1i, x2i = x2i, t1i = t1i, t2i = t2i, data = RG, ",
+    "    measure = \"IRR\", model = \"UM.FS\", method = \"ML\")"
+   ],
+   "beta": [
+    "0x1.3ef52e70647f6p-2"
+   ],
+   "se": [
+    "0x1.72290e49cb97fp-3"
+   ],
+   "tau2": "0x1.9ed4a23a998b3p-6",
+   "glmer": [
+    {
+     "stage1": 24,
+     "stage2": 556,
+     "stage1_f": [
+      "0x1.3c87237389560p+6",
+      "0x1.3c87237389560p+6",
+      "0x1.43ed44f4a4967p+6",
+      "0x1.350bc308cc636p+6",
+      "0x1.2e225cf91261cp+6",
+      "0x1.272119dce4d02p+6",
+      "0x1.273933db7b922p+6",
+      "0x1.2720fe3911023p+6",
+      "0x1.2717e5953c9e9p+6",
+      "0x1.271b5d4a6713ep+6",
+      "0x1.2718c59e37d96p+6",
+      "0x1.2717c0876fc7cp+6",
+      "0x1.2717c99cef0d0p+6",
+      "0x1.2717bf88af3acp+6",
+      "0x1.2717bf86496f8p+6",
+      "0x1.2717bf9c83b21p+6",
+      "0x1.2717bf844b78fp+6",
+      "0x1.2717bf846acd7p+6",
+      "0x1.2717bf844bcd8p+6",
+      "0x1.2717bf844bc58p+6",
+      "0x1.2717bf844b795p+6",
+      "0x1.2717bf844b7a1p+6",
+      "0x1.2717bf844b78ep+6",
+      "0x1.2717bf844b78ep+6"
+     ]
+    }
+   ]
+  },
+  "plo_umfs_mod": {
+   "call": [
+    "rma.glmm(xi = tpos, mi = tneg, mods = ~ablatc, data = bcg, measure = \"PLO\", ",
+    "    model = \"UM.FS\", method = \"ML\")"
+   ],
+   "beta": [
+    "-0x1.3bc43799d0a60p+2",
+    "0x1.3c73d2e2922bep-5"
+   ],
+   "se": [
+    "0x1.30c148687ccfdp-2",
+    "0x1.5c31adac83fa1p-6"
+   ],
+   "tau2": "0x1.0e1b4b1cc766ep+0",
+   "glmer": [
+    {
+     "stage1": 15,
+     "stage2": 93,
+     "stage1_f": [
+      "0x1.e5826620e91a4p+6",
+      "0x1.e5826620e91a4p+6",
+      "0x1.e7a23303c027dp+6",
+      "0x1.ec2e69bf7f88ap+6",
+      "0x1.e584bd680b0c6p+6",
+      "0x1.e574062e02919p+6",
+      "0x1.e574317ae86efp+6",
+      "0x1.e5740a7f5b51dp+6",
+      "0x1.e574022a6b29cp+6",
+      "0x1.e5740268830c0p+6",
+      "0x1.e574022aeff1fp+6",
+      "0x1.e574022a6a40cp+6",
+      "0x1.e574022a6a455p+6",
+      "0x1.e574022a6a422p+6",
+      "0x1.e574022a6a40cp+6"
+     ]
+    }
+   ]
+  },
+  "glZ": {
+   "call": [
+    "rma.glmm(ai = tpos, bi = tneg, ci = cpos, di = cneg, data = BZ, ",
+    "    measure = \"OR\", model = \"UM.FS\", method = \"ML\")"
+   ],
+   "beta": [
+    "-0x1.f6fac3d67afccp-2"
+   ],
+   "se": [
+    "0x1.0214884776795p-1"
+   ],
+   "tau2": "0x1.878ba3074c8bdp+1",
+   "glmer": [
+    {
+     "stage1": 25,
+     "stage2": 3343,
+     "stage1_f": [
+      "0x1.957d4f00cdf84p+7",
+      "0x1.957d4f00cdf84p+7",
+      "0x1.8de20f9d143fep+7",
+      "0x1.a44cdbdeb9f60p+7",
+      "0x1.8b72c44db3c93p+7",
+      "0x1.89e42ddb20d36p+7",
+      "0x1.897c9ae6f57ecp+7",
+      "0x1.88e148277b5e3p+7",
+      "0x1.88af02bea913cp+7",
+      "0x1.8879ee514e6aep+7",
+      "0x1.886ca9e36757cp+7",
+      "0x1.885faf9f268a4p+7",
+      "0x1.88558d0ec041cp+7",
+      "0x1.884947683ce0dp+7",
+      "0x1.8847073bcb720p+7",
+      "0x1.8846c1319888dp+7",
+      "0x1.884696861fa45p+7",
+      "0x1.88469983f28fap+7",
+      "0x1.8846968c2a6b2p+7",
+      "0x1.884696860d853p+7",
+      "0x1.884696860dbccp+7",
+      "0x1.884696860d852p+7",
+      "0x1.884696860d858p+7",
+      "0x1.884696860d850p+7",
+      "0x1.884696860d850p+7"
+     ]
+    }
+   ]
+  },
+  "bcg_umrs_mod": {
+   "call": [
+    "rma.glmm(ai = tpos, bi = tneg, ci = cpos, di = cneg, mods = ~ablatc, ",
+    "    data = bcg, measure = \"OR\", model = \"UM.RS\", method = \"ML\")"
+   ],
+   "beta": [
+    "-0x1.6d6a377ed8392p-1",
+    "-0x1.0b22415da39abp-5"
+   ],
+   "se": [
+    "0x1.0ff8c5b8a3248p-4",
+    "0x1.e9df36e6c1dc1p-9"
+   ],
+   "tau2": "0x1.3251b3bc60116p-8",
+   "glmer": [
+    {
+     "stage1": 25,
+     "stage2": 141,
+     "stage1_f": [
+      "0x1.f11bf4b4f55bcp+7",
+      "0x1.f11bf4b4f55bcp+7",
+      "0x1.e8b180784e8bbp+7",
+      "0x1.02ce978ba6121p+8",
+      "0x1.e7cdc3ff65f46p+7",
+      "0x1.e68613bb1b600p+7",
+      "0x1.e62f574cb0120p+7",
+      "0x1.e614f0f49380dp+7",
+      "0x1.e5c490e8a37b0p+7",
+      "0x1.e59d804ce5baep+7",
+      "0x1.e586cd39598c2p+7",
+      "0x1.e575db1116a44p+7",
+      "0x1.e563ca833a528p+7",
+      "0x1.e562a8ea9cc00p+7",
+      "0x1.e56207396d4a2p+7",
+      "0x1.e561fdcd61ce6p+7",
+      "0x1.e561fd3676d38p+7",
+      "0x1.e561fd4068b82p+7",
+      "0x1.e561fd36168b2p+7",
+      "0x1.e561fd3616f00p+7",
+      "0x1.e561fd3616e65p+7",
+      "0x1.e561fd36168bcp+7",
+      "0x1.e561fd36168cap+7",
+      "0x1.e561fd36168b5p+7",
+      "0x1.e561fd36168b2p+7"
+     ]
+    },
+    {
+     "stage1": 17,
+     "stage2": 650,
+     "stage1_f": [
+      "0x1.b552581958530p+7",
+      "0x1.b552581958530p+7",
+      "0x1.b65198a48a4e0p+7",
+      "0x1.b8f9de0a3ac98p+7",
+      "0x1.b54ec228fbfc4p+7",
+      "0x1.b546ba5185136p+7",
+      "0x1.b546e659fc19ep+7",
+      "0x1.b546b5f93ddf0p+7",
+      "0x1.b546b4b85654ap+7",
+      "0x1.b546b4b899704p+7",
+      "0x1.b546b4b8b2a76p+7",
+      "0x1.b546b4b855d4bp+7",
+      "0x1.b546b4b856a0cp+7",
+      "0x1.b546b4b855d6cp+7",
+      "0x1.b546b4b855d6ep+7",
+      "0x1.b546b4b855d52p+7",
+      "0x1.b546b4b855d4bp+7"
+     ]
+    },
+    {
+     "stage1": 73,
+     "stage2": 173,
+     "stage1_f": [
+      "0x1.039bd17b0b568p+8",
+      "0x1.039bd17b0b568p+8",
+      "0x1.010681b71abf4p+8",
+      "0x1.0640a56c43de4p+8",
+      "0x1.0a48ded1950a4p+8",
+      "0x1.fb54e440f028ap+7",
+      "0x1.ed93643c46c1cp+7",
+      "0x1.e75ab37992da3p+7",
+      "0x1.e866686f8e79bp+7",
+      "0x1.e797ace7327c6p+7",
+      "0x1.e699f4807c2aep+7",
+      "0x1.e629d8256e2bap+7",
+      "0x1.e60ec86b7be16p+7",
+      "0x1.e5e353720bbdap+7",
+      "0x1.e5bf0d38d6052p+7",
+      "0x1.e589cffe98477p+7",
+      "0x1.e56ba5da89ad1p+7",
+      "0x1.e53e588594e58p+7",
+      "0x1.e53d81d4506bbp+7",
+      "0x1.e53afae520f02p+7",
+      "0x1.e535ce4f83348p+7",
+      "0x1.e53a720123db7p+7",
+      "0x1.e537c6453dbfep+7",
+      "0x1.e535b60fbd87cp+7",
+      "0x1.e535500d0bb5bp+7",
+      "0x1.e5354c1f65448p+7",
+      "0x1.e535446c8b48dp+7",
+      "0x1.e5353b778ab3ap+7",
+      "0x1.e5353a4891171p+7",
+      "0x1.e535401ff69e9p+7",
+      "0x1.e53534fdad902p+7",
+      "0x1.e5352c0da781cp+7",
+      "0x1.e53520c8edce7p+7",
+      "0x1.e5351f9ddec2ap+7",
+      "0x1.e5351a37de9b1p+7",
+      "0x1.e53518524cdeap+7",
+      "0x1.e5351861cc76cp+7",
+      "0x1.e5351a04c0db6p+7",
+      "0x1.e5351718739a8p+7",
+      "0x1.e53515d5446f8p+7",
+      "0x1.e53515e7ff582p+7",
+      "0x1.e53515f7833d5p+7",
+      "0x1.e53515b5448b6p+7",
+      "0x1.e535157c5dbe7p+7",
+      "0x1.e53515283ef0bp+7",
+      "0x1.e53514f8cc40fp+7",
+      "0x1.e53514f6d9600p+7",
+      "0x1.e53515036c732p+7",
+      "0x1.e53514eba8cd4p+7",
+      "0x1.e53514d9750dap+7",
+      "0x1.e53514c5d1352p+7",
+      "0x1.e53514c64fc5cp+7",
+      "0x1.e53514cb3f38ep+7",
+      "0x1.e53514be4fa2ep+7",
+      "0x1.e53514b6a5cbfp+7",
+      "0x1.e53514b695229p+7",
+      "0x1.e53514b9e6e2cp+7",
+      "0x1.e53514b49c6f8p+7",
+      "0x1.e53514b3c65e0p+7",
+      "0x1.e53514b39eb6ep+7",
+      "0x1.e53514b37b8bap+7",
+      "0x1.e53514b375c99p+7",
+      "0x1.e53514b36c646p+7",
+      "0x1.e53514b360b24p+7",
+      "0x1.e53514b352bfbp+7",
+      "0x1.e53514b34dd0dp+7",
+      "0x1.e53514b34de2ep+7",
+      "0x1.e53514b34f8dbp+7",
+      "0x1.e53514b34dd07p+7",
+      "0x1.e53514b34dd7cp+7",
+      "0x1.e53514b34dcd9p+7",
+      "0x1.e53514b34dcdep+7",
+      "0x1.e53514b34dcd9p+7"
+     ]
+    }
+   ]
+  },
+  "bcg_umrs": {
+   "call": [
+    "rma.glmm(ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, ",
+    "    measure = \"OR\", model = \"UM.RS\", method = \"ML\")"
+   ],
+   "beta": [
+    "-0x1.85ee57bafff78p-1"
+   ],
+   "se": [
+    "0x1.73a3aa66fcb83p-3"
+   ],
+   "tau2": "0x1.4782f41dc189ep-2",
+   "glmer": [
+    {
+     "stage1": 23,
+     "stage2": 101,
+     "stage1_f": [
+      "0x1.8c7ac69bedbecp+8",
+      "0x1.8c7ac69bedbecp+8",
+      "0x1.897eaac57eec6p+8",
+      "0x1.9489794ab134bp+8",
+      "0x1.895d19eea05d8p+8",
+      "0x1.89131d055c9e9p+8",
+      "0x1.88f06a32bc69dp+8",
+      "0x1.88e7894a74120p+8",
+      "0x1.88d314bf749cep+8",
+      "0x1.88ce6caac08d0p+8",
+      "0x1.88c889ac44bbfp+8",
+      "0x1.88c58b63c208ap+8",
+      "0x1.88c51ce728966p+8",
+      "0x1.88c50f26061d2p+8",
+      "0x1.88c50f12e8b2cp+8",
+      "0x1.88c50e4878704p+8",
+      "0x1.88c50e50ecefap+8",
+      "0x1.88c50e488eb23p+8",
+      "0x1.88c50e4878996p+8",
+      "0x1.88c50e4878b5ep+8",
+      "0x1.88c50e48786f6p+8",
+      "0x1.88c50e48786fap+8",
+      "0x1.88c50e48786f6p+8"
+     ]
+    },
+    {
+     "stage1": 16,
+     "stage2": 822,
+     "stage1_f": [
+      "0x1.b5dd7f6a9f93dp+7",
+      "0x1.b5dd7f6a9f93dp+7",
+      "0x1.b58d11f1b2e50p+7",
+      "0x1.bbd52262868f5p+7",
+      "0x1.b546b5762097ap+7",
+      "0x1.b54735fa677aap+7",
+      "0x1.b547055aad627p+7",
+      "0x1.b546b4b8e3fa6p+7",
+      "0x1.b546b4db59b96p+7",
+      "0x1.b546b4b855d59p+7",
+      "0x1.b546b4b899b2cp+7",
+      "0x1.b546b4b856955p+7",
+      "0x1.b546b4b855d53p+7",
+      "0x1.b546b4b855d8ep+7",
+      "0x1.b546b4b855d4cp+7",
+      "0x1.b546b4b855d4cp+7"
+     ]
+    },
+    {
+     "stage1": 64,
+     "stage2": 137,
+     "stage1_f": [
+      "0x1.039cd81a63cbcp+8",
+      "0x1.039cd81a63cbcp+8",
+      "0x1.0139bd52a4e0ap+8",
+      "0x1.065dae75a39f6p+8",
+      "0x1.0a90904942d8bp+8",
+      "0x1.fd42388714b20p+7",
+      "0x1.fe1a0ae7ab491p+7",
+      "0x1.fa3fe3606528ep+7",
+      "0x1.faf56aa41703ep+7",
+      "0x1.fb172689f1114p+7",
+      "0x1.f9aa01c7045f6p+7",
+      "0x1.f98e47c104432p+7",
+      "0x1.f9893b6065d0ep+7",
+      "0x1.f987b78cabf54p+7",
+      "0x1.f978c29f88adcp+7",
+      "0x1.f961236c3bfb6p+7",
+      "0x1.f9515abd198eep+7",
+      "0x1.f956784cdb681p+7",
+      "0x1.f94c5dd1999b6p+7",
+      "0x1.f942a2113848cp+7",
+      "0x1.f93d4927ed376p+7",
+      "0x1.f937923201675p+7",
+      "0x1.f93a6b7ef660ep+7",
+      "0x1.f936ede0695d0p+7",
+      "0x1.f936ccbf1fa59p+7",
+      "0x1.f9376195128c7p+7",
+      "0x1.f93623f424270p+7",
+      "0x1.f934ff8b60699p+7",
+      "0x1.f933f61a66947p+7",
+      "0x1.f933c4f99a2c9p+7",
+      "0x1.f933b0aaebb96p+7",
+      "0x1.f9339c902fa01p+7",
+      "0x1.f9334c3806af0p+7",
+      "0x1.f932e9a22dc5ap+7",
+      "0x1.f932dc90cb77ap+7",
+      "0x1.f932c3727190bp+7",
+      "0x1.f932bceef3a8ep+7",
+      "0x1.f932bbb40cfacp+7",
+      "0x1.f932b89b9d17ep+7",
+      "0x1.f932b898bbbefp+7",
+      "0x1.f932b7f9976b8p+7",
+      "0x1.f932b73a66cefp+7",
+      "0x1.f932b71cf0b2bp+7",
+      "0x1.f932b7358e70ep+7",
+      "0x1.f932b7132a097p+7",
+      "0x1.f932b70a90d94p+7",
+      "0x1.f932b6fce3dfcp+7",
+      "0x1.f932b6ef947ecp+7",
+      "0x1.f932b6eea7777p+7",
+      "0x1.f932b6f14de04p+7",
+      "0x1.f932b6ec4cf64p+7",
+      "0x1.f932b6e8bbbe4p+7",
+      "0x1.f932b6e6aead8p+7",
+      "0x1.f932b6e72da88p+7",
+      "0x1.f932b6e69804ap+7",
+      "0x1.f932b6e603e37p+7",
+      "0x1.f932b6e5f6a07p+7",
+      "0x1.f932b6e5f7d1ap+7",
+      "0x1.f932b6e5f6550p+7",
+      "0x1.f932b6e5f7f0ep+7",
+      "0x1.f932b6e5f655ap+7",
+      "0x1.f932b6e5f659ep+7",
+      "0x1.f932b6e5f655ap+7",
+      "0x1.f932b6e5f6550p+7"
+     ]
+    }
+   ]
+  },
+  "bcg_umfs_mod": {
+   "call": [
+    "rma.glmm(ai = tpos, bi = tneg, ci = cpos, di = cneg, mods = ~ablatc, ",
+    "    data = bcg, measure = \"OR\", model = \"UM.FS\", method = \"ML\")"
+   ],
+   "beta": [
+    "-0x1.66e9d3d76e684p-1",
+    "-0x1.1108480571545p-5"
+   ],
+   "se": [
+    "0x1.841182bac9f10p-5",
+    "0x1.6d1548963e41fp-9"
+   ],
+   "tau2": "0x0.0p+0",
+   "glmer": [
+    {
+     "stage1": 17,
+     "stage2": 595,
+     "stage1_f": [
+      "0x1.6879a3099e1bdp+7",
+      "0x1.6879a3099e1bdp+7",
+      "0x1.6f765ed09fbe5p+7",
+      "0x1.60e1fb61c0604p+7",
+      "0x1.58da02461a2dbp+7",
+      "0x1.4a162b66606ccp+7",
+      "0x1.46b623b0c012bp+7",
+      "0x1.46bb195f42614p+7",
+      "0x1.46b664a7312d3p+7",
+      "0x1.46b633f03b191p+7",
+      "0x1.46b623d157637p+7",
+      "0x1.46b623b8e5e75p+7",
+      "0x1.46b623b0c0e84p+7",
+      "0x1.46b623b0c0482p+7",
+      "0x1.46b623b0c014bp+7",
+      "0x1.46b623b0c012dp+7",
+      "0x1.46b623b0c012bp+7"
+     ]
+    }
+   ]
+  },
+  "bcg_umfs_n1": {
+   "call": [
+    "rma.glmm(ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, ",
+    "    measure = \"OR\", model = \"UM.FS\", method = \"ML\", nAGQ = 1)"
+   ],
+   "beta": [
+    "-0x1.7d7f193122817p-1"
+   ],
+   "se": [
+    "0x1.67e11398333adp-3"
+   ],
+   "tau2": "0x1.2e956c0d71927p-2",
+   "glmer": [
+    {
+     "stage1": 22,
+     "stage2": 1431,
+     "stage1_f": [
+      "0x1.6c49a0898c424p+7",
+      "0x1.6c49a0898c424p+7",
+      "0x1.7224b5b68ce0bp+7",
+      "0x1.66b86d681fb0bp+7",
+      "0x1.62daf89e3a3eep+7",
+      "0x1.87be70312d5f6p+7",
+      "0x1.64cb8e39962bcp+7",
+      "0x1.6314c08791bd0p+7",
+      "0x1.62b0518b6ca93p+7",
+      "0x1.62963507690dap+7",
+      "0x1.6290a69519840p+7",
+      "0x1.628ecbbe974c0p+7",
+      "0x1.628ec97314e5ep+7",
+      "0x1.628ec94261fd3p+7",
+      "0x1.628ec98ddfd37p+7",
+      "0x1.628ec94279c57p+7",
+      "0x1.628ec9424099fp+7",
+      "0x1.628ec9424261ep+7",
+      "0x1.628ec942409e8p+7",
+      "0x1.628ec942409e9p+7",
+      "0x1.628ec942409a0p+7",
+      "0x1.628ec9424099fp+7"
+     ]
+    }
+   ]
+  },
+  "bcg_cmal": {
+   "call": [
+    "rma.glmm(ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, ",
+    "    measure = \"OR\", model = \"CM.AL\", method = \"ML\")"
+   ],
+   "beta": [
+    "-0x1.71b9519fdac1ap-1"
+   ],
+   "se": [
+    "0x1.652cd554d8bfbp-3"
+   ],
+   "tau2": "0x1.27a3afa373911p-2",
+   "glmer": [
+    {
+     "stage1": 23,
+     "stage2": 55,
+     "stage1_f": [
+      "0x1.969efc5f29a98p+6",
+      "0x1.969efc5f29a98p+6",
+      "0x1.a23961bc62a08p+6",
+      "0x1.8b8d19172ffa4p+6",
+      "0x1.83afc22a8f952p+6",
+      "0x1.c6e7bb88806f6p+6",
+      "0x1.8768d9fc377bap+6",
+      "0x1.840190aa91130p+6",
+      "0x1.83506b4dcb2fap+6",
+      "0x1.83102f5209a6ap+6",
+      "0x1.82f5ee8a5ab04p+6",
+      "0x1.82f28df2a59e0p+6",
+      "0x1.82f279b4b92e0p+6",
+      "0x1.82f2bc5894e5ap+6",
+      "0x1.82f278e227c0cp+6",
+      "0x1.82f2794d0252ap+6",
+      "0x1.82f278e075c2fp+6",
+      "0x1.82f278e0791b4p+6",
+      "0x1.82f278e079729p+6",
+      "0x1.82f278e075d04p+6",
+      "0x1.82f278e075c79p+6",
+      "0x1.82f278e075c26p+6",
+      "0x1.82f278e075c26p+6"
+     ]
+    }
+   ]
+  },
+  "plo_umfs": {
+   "call": [
+    "rma.glmm(xi = tpos, mi = tneg, data = bcg, measure = \"PLO\", model = \"UM.FS\", ",
+    "    method = \"ML\")"
+   ],
+   "beta": [
+    "-0x1.3bd95ac1b9818p+2"
+   ],
+   "se": [
+    "0x1.5333eb68bc378p-2"
+   ],
+   "tau2": "0x1.52f4ad5489faep+0",
+   "glmer": [
+    {
+     "stage1": 18,
+     "stage2": 63,
+     "stage1_f": [
+      "0x1.f35743307dab1p+6",
+      "0x1.f35743307dab1p+6",
+      "0x1.f197610ba5428p+6",
+      "0x1.00424211ca030p+7",
+      "0x1.f16d98819aa8ep+6",
+      "0x1.f1687f53b5039p+6",
+      "0x1.f168bdd183a74p+6",
+      "0x1.f168488526504p+6",
+      "0x1.f1683706e40a6p+6",
+      "0x1.f1683743e4819p+6",
+      "0x1.f168370609a52p+6",
+      "0x1.f168370688fadp+6",
+      "0x1.f16837060a7a4p+6",
+      "0x1.f16837060b48ap+6",
+      "0x1.f1683706099cep+6",
+      "0x1.f1683706099fdp+6",
+      "0x1.f1683706099d0p+6",
+      "0x1.f1683706099cep+6"
+     ]
+    }
+   ]
+  },
+  "pr_umfs": {
+   "call": [
+    "rma.glmm(xi = tpos, mi = tneg, data = bcg, measure = \"PR\", model = \"UM.FS\", ",
+    "    method = \"ML\")"
+   ],
+   "beta": [
+    "0x1.0b72409e1ad63p-6"
+   ],
+   "se": [
+    "0x1.081a7d51babb3p-7"
+   ],
+   "tau2": "0x1.abcfeff2623aep-11",
+   "glmer": [
+    {
+     "stage1": 33,
+     "stage2": 53,
+     "stage1_f": [
+      "0x1.d5abb3caa65c8p+7",
+      "0x1.d5abb3caa65c8p+7",
+      "0x1.df24d973204e0p+7",
+      "0x1.ca14beba18a56p+7",
+      "0x1.bb26bf0820f6ep+7",
+      "0x1.82913b67dac32p+7",
+      "0x1.eb2e04eb5594fp+9",
+      "0x1.974fd2c850e32p+7",
+      "0x1.8d285973a4f4cp+7",
+      "0x1.87532adab87b4p+7",
+      "0x1.8432cec5406ccp+7",
+      "0x1.814852c3bbea6p+7",
+      "0x1.7ff74ebda6138p+7",
+      "0x1.7d3b5782b848ap+7",
+      "0x1.774ea18e3dda8p+7",
+      "0x1.691655a093a0dp+7",
+      "0x1.3cfd5d0135cb6p+7",
+      "0x1.eb2e04eb5594fp+9",
+      "0x1.47d9193d3f13ap+7",
+      "0x1.4203d672d1331p+7",
+      "0x1.3aceb1ea57d0ep+7",
+      "0x1.38a8e0bd05b63p+7",
+      "0x1.3a2609d65aaf4p+7",
+      "0x1.38b13f3c74ccep+7",
+      "0x1.38a5faea05887p+7",
+      "0x1.38a5ed991f832p+7",
+      "0x1.38a5ed93af053p+7",
+      "0x1.38a5ed393dfcep+7",
+      "0x1.38a5ed3cf9b9ep+7",
+      "0x1.38a5ed3947520p+7",
+      "0x1.38a5ed3947bb2p+7",
+      "0x1.38a5ed393dfc8p+7",
+      "0x1.38a5ed393dfc8p+7"
+     ]
+    }
+   ]
+  },
+  "irln_umfs": {
+   "call": [
+    "rma.glmm(xi = x1i, ti = t1i, data = RG, measure = \"IRLN\", model = \"UM.FS\", ",
+    "    method = \"ML\")"
+   ],
+   "beta": [
+    "-0x1.3c6811b3995d0p+1"
+   ],
+   "se": [
+    "0x1.bee9056fb9beap-4"
+   ],
+   "tau2": "0x0.0p+0",
+   "glmer": [
+    {
+     "stage1": 17,
+     "stage2": 28,
+     "stage1_f": [
+      "0x1.a474eaf6d47cdp+5",
+      "0x1.a474eaf6d47cdp+5",
+      "0x1.b74fd63288d63p+5",
+      "0x1.8f49437db1ca2p+5",
+      "0x1.77cac06acf9f9p+5",
+      "0x1.4ac883fa7f50ap+5",
+      "0x1.4405594101278p+5",
+      "0x1.441305bc8f144p+5",
+      "0x1.44058691ea036p+5",
+      "0x1.4405649513e70p+5",
+      "0x1.4405599a22ac3p+5",
+      "0x1.44055941e5546p+5",
+      "0x1.44055941036fbp+5",
+      "0x1.4405594101b9ap+5",
+      "0x1.44055941012d7p+5",
+      "0x1.4405594101278p+5",
+      "0x1.4405594101278p+5"
+     ]
+    }
+   ]
+  },
+  "irr_umrs": {
+   "call": [
+    "rma.glmm(x1i = x1i, x2i = x2i, t1i = t1i, t2i = t2i, data = RG, ",
+    "    measure = \"IRR\", model = \"UM.RS\", method = \"ML\")"
+   ],
+   "beta": [
+    "0x1.42117904c8d82p-2"
+   ],
+   "se": [
+    "0x1.742505beaa98fp-3"
+   ],
+   "tau2": "0x1.1f9941c3c9eecp-5",
+   "glmer": [
+    {
+     "stage1": 16,
+     "stage2": 73,
+     "stage1_f": [
+      "0x1.84e512f789bc0p+6",
+      "0x1.84e512f789bc0p+6",
+      "0x1.8fd2f41545891p+6",
+      "0x1.77ed042f44eaap+6",
+      "0x1.6827f8792cda0p+6",
+      "0x1.3df52259c0693p+6",
+      "0x1.3031d4927c3b4p+6",
+      "0x1.305dda1c1fe43p+6",
+      "0x1.3032458ee4d80p+6",
+      "0x1.3031d5b3bca04p+6",
+      "0x1.3031d49560b72p+6",
+      "0x1.3031d49283a2dp+6",
+      "0x1.3031d4927e153p+6",
+      "0x1.3031d4927c4e3p+6",
+      "0x1.3031d4927c3b4p+6",
+      "0x1.3031d4927c3b4p+6"
+     ]
+    },
+    {
+     "stage1": 17,
+     "stage2": 328,
+     "stage1_f": [
+      "0x1.10eba2c612626p+6",
+      "0x1.10eba2c612626p+6",
+      "0x1.10ebaf9e31faep+6",
+      "0x1.10eb9843c3e85p+6",
+      "0x1.10eb90174a32ep+6",
+      "0x1.10eb86bfdf9efp+6",
+      "0x1.10eb8594f1fe9p+6",
+      "0x1.10eb8597ef405p+6",
+      "0x1.10eb8594f9a5bp+6",
+      "0x1.10eb8594f2123p+6",
+      "0x1.10eb8594f1fecp+6",
+      "0x1.10eb8594f1feap+6",
+      "0x1.10eb8594f1fe9p+6",
+      "0x1.10eb8594f1fe9p+6",
+      "0x1.10eb8594f1fe9p+6",
+      "0x1.10eb8594f1fe9p+6",
+      "0x1.10eb8594f1fe9p+6"
+     ]
+    },
+    {
+     "stage1": 43,
+     "stage2": 177,
+     "stage1_f": [
+      "0x1.98983f9887cbcp+6",
+      "0x1.98983f9887cbcp+6",
+      "0x1.a374265414792p+6",
+      "0x1.9fb8ca1200dc3p+6",
+      "0x1.8bbf49ac24e0cp+6",
+      "0x1.7ac11c41d6d44p+6",
+      "0x1.4fe69b48bbd78p+6",
+      "0x1.30311d75b2610p+6",
+      "0x1.3127ce945d459p+6",
+      "0x1.3031d4927c3b4p+6",
+      "0x1.305d23145289dp+6",
+      "0x1.302cc4c5f2453p+6",
+      "0x1.3024daeabd6cap+6",
+      "0x1.300d8e4d543b4p+6",
+      "0x1.2fe42598b6069p+6",
+      "0x1.300c7c265d71cp+6",
+      "0x1.30930e58d0973p+6",
+      "0x1.2fe3ce34e5decp+6",
+      "0x1.2fe3831ccd460p+6",
+      "0x1.2fe3cdc05f0a0p+6",
+      "0x1.2fe3fd4a3a5e8p+6",
+      "0x1.2fe346e9ac891p+6",
+      "0x1.2fe2fad674c01p+6",
+      "0x1.2fe2e9fb9fb37p+6",
+      "0x1.2fe2e9ceeb4bfp+6",
+      "0x1.2fe2e9b0a513ap+6",
+      "0x1.2fe2e79936ac2p+6",
+      "0x1.2fe2e80b3846ap+6",
+      "0x1.2fe2e75789d68p+6",
+      "0x1.2fe2e7567907ap+6",
+      "0x1.2fe2e7559b1cep+6",
+      "0x1.2fe2e75598308p+6",
+      "0x1.2fe2e75acf7c9p+6",
+      "0x1.2fe2e75523095p+6",
+      "0x1.2fe2e755237b7p+6",
+      "0x1.2fe2e75523843p+6",
+      "0x1.2fe2e755309c1p+6",
+      "0x1.2fe2e75521b9ap+6",
+      "0x1.2fe2e75521bbfp+6",
+      "0x1.2fe2e75521bbdp+6",
+      "0x1.2fe2e75521d2cp+6",
+      "0x1.2fe2e75521b90p+6",
+      "0x1.2fe2e75521b90p+6"
+     ]
+    }
+   ]
+  }
+ }
+}

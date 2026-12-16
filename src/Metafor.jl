@@ -101,6 +101,7 @@ include("port/robust.jl")
 include("port/glmm_engine.jl")
 include("port/bobyqa.jl")         # minqa::bobyqa (Powell's BOBYQA), stage 1 of glmer(); lane jl-bobyqa-r2-13dec
 include("port/glmm_lme4.jl")      # lme4::glmer() emulation used by rma_glmm
+include("port/glmm_lme4_exact.jl") # glmer() in lme4's own arithmetic: default on for macOS arm64 when R's libraries are found, off elsewhere (METAFOR_GLMM_VECLIB=0 opts out, =1 forces)
 include("port/rma_glmm.jl")
 
 # slices S4 and S7
