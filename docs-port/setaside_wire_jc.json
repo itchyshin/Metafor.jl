@@ -1,0 +1,63 @@
+{
+ "_note": "16 Dec 2026 (lane JC): setaside_wire.json stays unchanged and SHA-pinned. This file (own pin in check.jl) does two things to the in-memory wire, found by name + record id + case id, and the build STOPS if an old text no longer matches. 'retire': pinned entries for cases that now MATCH in the current record (the rma_mv R-order path, 16 Dec 2026); gen.jl also stops if the record's own text still names the case as unmatched. 'replace': a pinned entry whose rule stays but whose evidence and note are replaced by a live-R rerun of 16 Dec 2026 (the old evidence file is a .md file, which the site check rejects on a page, and describes an earlier port state). Owner decision of 16 Dec 2026 (Q5): R1 may cover the uncentred-moderator rma.uni influence cases, case by case, only where the evidence holds.",
+ "retire": [
+  {
+   "name": "cooks_distance",
+   "record": "infl_cooks_distance_fresh",
+   "case": "influence-cooks.distance-mv_fix-331",
+   "old_rule": "R1",
+   "old_note": "The one failing element is reached by R's own movement under the agreed jitter (seeds 1..20); seed 0 reproduces the stored R result to 4e-15.",
+   "reason": "the case matches in the record of 16 December 2026 (rma_mv R-order path); the record's text no longer lists it as unmatched"
+  },
+  {
+   "name": "cooks_distance",
+   "record": "infl_cooks_distance_fresh",
+   "case": "influence-cooks.distance-mv_fix-344",
+   "old_rule": "R1",
+   "old_note": "All 3 failing elements are reached by R's own movement under the agreed jitter (seeds 1..20); seed 0 reproduces the stored R result to 4e-15.",
+   "reason": "the case matches in the record of 16 December 2026 (rma_mv R-order path); the record's text no longer lists it as unmatched"
+  },
+  {
+   "name": "dfbetas",
+   "record": "infl_dfbetas_fresh",
+   "case": "influence-dfbetas-mv_fix-333",
+   "old_rule": "R1",
+   "old_note": "All 4 failing elements (ill-conditioned fit with fixed variance components, gaps 3.6e-11 to 4.2e-11) are reached by R's own movement under the agreed jitter: weakest 1.62 times the gap (seeds 1..20; seed 0 reproduces the oracle).",
+   "reason": "the case matches in the record of 16 December 2026 (rma_mv R-order path); the record's text no longer lists it as unmatched"
+  }
+ ],
+ "replace": [
+  {
+   "name": "cooks_distance",
+   "record": "infl_cooks_distance_fresh",
+   "case": "influence-cooks.distance-u_bcg_mod2-058",
+   "old_rule": "R1",
+   "old_note": "For the record's failing element ([9]) R moves 2.6 times the gap to Julia under the agreed jitter (seeds 1..20); seed 0 reproduces the stored R result to 4e-15.",
+   "rule": "R1",
+   "evidence": [
+    "records/setaside-evidence-16dec/jc-uni-influence/cooks-058-analysis.txt",
+    "records/setaside-evidence-16dec/jc-uni-influence/cooks-058-jitter.R",
+    "records/setaside-evidence-16dec/jc-uni-influence/cooks-058-jitter-elements.tsv",
+    "records/setaside-evidence-16dec/jc-uni-influence/cooks-058-element9-by-seed.tsv",
+    "records/setaside-evidence-16dec/jc-uni-influence/cooks-058-julia-values.jl",
+    "records/setaside-evidence-16dec/jc-uni-influence/cooks-058-julia-values.tsv",
+    "records/setaside-evidence-16dec/jc-uni-influence/cooks-058-inputs.tsv"
+   ],
+   "note": "Owner decision of 16 Dec 2026: R1 covers the uncentred-moderator rma.uni influence cases, case by case, where the evidence holds. Here it holds. The case has one failing element, [9] (bcg, REML, mods ablat + year, uncentred year). Gap between Julia and R: 3.06e-11 absolute (1.29e-9 relative). Under the agreed jitter (relative 1e-12 on yi and vi, seeds 1 to 20, live R 5.3-4, 16 Dec 2026) R's own value moves by up to 7.87e-11, which is 2.58 times the gap, and 9 of 20 seeds move it by at least the gap. Seed 0 reproduces the stored R result for all 13 elements to 2.3e-15 relative. The other 12 elements match within the tolerance."
+  },
+  {
+   "name": "cooks_distance",
+   "record": "infl_cooks_distance_fresh",
+   "case": "influence-cooks.distance-u_bcgna-193",
+   "old_rule": "R2",
+   "old_note": "Under na.fail R fails with \"object 'out' not found\" because no branch assigns it. Julia gives R's own message 'Missing values in results.' for data with missing values.",
+   "rule": "R2",
+   "evidence": [
+    "records/setaside-evidence-16dec/jc-uni-influence/nafail-cooks-dfbetas-analysis.txt",
+    "records/setaside-evidence-16dec/jc-uni-influence/nafail-193-194.R",
+    "records/setaside-evidence-16dec/jc-uni-influence/nafail-193-194.out"
+   ],
+   "note": "Under na.fail R fails with \"object 'out' not found\" because no branch assigns it. Julia gives R's own message 'Missing values in results.' for data with missing values. Run again against live R 4.6.0 / metafor 5.3-4 on 16 Dec 2026 (the same model: bcg, REML, one missing yi): na.fail gives the error, the default na.omit returns a result."
+  }
+ ]
+}

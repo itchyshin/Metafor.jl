@@ -1,0 +1,15 @@
+cooks_distance, case influence-cooks.distance-u_bcg_mod2-058 (rma.uni, bcg, REML, mods = ablat + year; record infl_cooks_distance_fresh): rule R1, live R, 16 December 2026
+
+Owner ruling (16 Dec 2026): R1 may cover the uncentred-moderator rma.uni influence cases, case by case, only where the evidence holds.
+
+Protocol (the agreed one, as in the 13 Dec evidence): relative 1e-12 * U(-1,1) on every non-integer input element (yi, vi; ablat and year are integers and are not touched), independent per element, set.seed(s), s = 1..20; seed 0 = no jitter. One R process per seed. R 4.6.0, metafor 5.3-4 (cooks-058-jitter.R).
+Seed 0 reproduces the lane oracle for all 13 elements to at most 2.3e-15 relative (cooks-058-jitter-elements.tsv, last column).
+Julia values: Julia, at the base of this change, on the same 13 inputs (cooks-058-inputs.tsv; cooks-058-julia-values.jl, cooks-058-julia-values.tsv). Element 9 equals the value in the record (0.023722929135621205).
+
+Failing elements of the case: exactly one, element 9 (the record's text names [9]; the table cooks-058-jitter-elements.tsv checks all 13 against the lane tolerance, rel 1e-9 plus abs 1e-12: only element 9 fails).
+  R seed 0       0.023722929105046878
+  Julia          0.023722929135621205
+  gap            3.06e-11 absolute (1.29e-9 relative to R)
+  R's own largest movement over seeds 1..20: 7.87e-11 = 2.58 times the gap; 9 of 20 seeds move R by at least the gap (cooks-058-element9-by-seed.tsv).
+So R moves by more than the gap under an input change of 1e-12 relative. The case is R-unstable (R1): the fit has the uncentred moderators ablat + year (condition number about 4.7e5), and the last digits of R's Cook's distance are not determined to the tolerance.
+The other 12 elements are within the lane tolerance, so the case is set aside for this one element only.
