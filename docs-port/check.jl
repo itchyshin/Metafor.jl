@@ -1149,6 +1149,32 @@ let af = joinpath(PIN_ROOT, "setaside_wire_additions.json")
         end
     end
 end
+# 16 Dec 2026: setaside_wire_additions_r7.json (rule R7, owner decision of 16 Dec 2026) is pinned; R7 may be used for the case qqnorm / qqnorm_fresh / qqnorm.labelout and nothing else, its evidence files must exist, and it may not repeat a case of the pinned wire or of the other additions file.
+let af = joinpath(PIN_ROOT, "setaside_wire_additions_r7.json")
+    if !isfile(af)
+        push!(bad, "setaside_wire_additions_r7.json is missing")
+    else
+        bytes2hex(SHA.sha256(read(af))) == "7587d888fda932c65cc126f1ad8ab95a5efb7a496e11a0cc6d5b1d2710f68b95" || push!(bad, "pinned file setaside_wire_additions_r7.json changed")
+        wire = JSON.parsefile(joinpath(PIN_ROOT, "setaside_wire.json")); wire2 = JSON.parsefile(joinpath(PIN_ROOT, "setaside_wire_additions.json"))["additions"]
+        for (name, w) in JSON.parsefile(af)["additions"], (rid, xs) in w["cases"], x in xs
+            for ev in x["evidence"]
+                isfile(joinpath(PIN_ROOT, ev)) || push!(bad, "R7 addition $(x["case"]): evidence file $ev is missing")
+            end
+            (x["rule"] == "R7" && (name, rid, x["case"]) == ("qqnorm", "qqnorm_fresh", "qqnorm.labelout")) || push!(bad, "R7 addition $name / $rid / $(x["case"]): rule R7 is for qqnorm.labelout only")
+            occursin("Owner decision of 16 Dec 2026", x["note"]) || push!(bad, "R7 addition $(x["case"]): the note lacks the owner decision")
+            for src in (wire, wire2)
+                any(y -> strip(string(get(y, "case", ""))) == x["case"], get(get(get(src, name, Dict()), "cases", Dict()), rid, [])) && push!(bad, "R7 addition $(x["case"]) repeats an entry of another wire file")
+            end
+        end
+    end
+end
+# R7 may not appear in any other wire file either
+for (f, key) in (("setaside_wire.json", nothing), ("setaside_wire_additions.json", "additions"))
+    d = JSON.parsefile(joinpath(PIN_ROOT, f)); d = key === nothing ? d : d[key]
+    for (name, w) in d, (rid, xs) in get(w, "cases", Dict()), x in xs
+        get(x, "rule", "") == "R7" && push!(bad, "$f: rule R7 appears for $name / $(get(x, "case", "")); it is used only in setaside_wire_additions_r7.json")
+    end
+end
 # 16 Dec 2026: noise_wire_additions.json is pinned too; its names may not repeat a name of the pinned noise_wire.json, its evidence files must exist, and every entry must carry the owner ruling.
 let af = joinpath(PIN_ROOT, "noise_wire_additions.json")
     if !isfile(af)

@@ -1,0 +1,21 @@
+{
+ "_note": "16 Dec 2026: rule R7, owner ruling of 16 Dec 2026 (ADOPT R7, for the case qqnorm.labelout only). Pinned file; setaside_wire.json and setaside_wire_additions.json are unedited. gen.jl and check.jl accept an R7 entry for this one case only: name qqnorm, record qqnorm_fresh, case qqnorm.labelout.",
+ "additions": {
+  "qqnorm": {
+   "cases": {
+    "qqnorm_fresh": [
+     {
+      "case": "qqnorm.labelout",
+      "rule": "R7",
+      "evidence": [
+       "records/setaside-evidence-16dec/qqnorm-r7-16dec/qqnorm-labelout-R7.txt",
+       "records/setaside-evidence-16dec/qqnorm-r7-16dec/R-labelout.tsv",
+       "records/setaside-evidence-16dec/qqnorm-r7-16dec/julia-labelout.tsv"
+      ],
+      "note": "qqnorm(label = \"out\") without a seed on the bcg risk-ratio fit: the simulated envelope is drawn from random numbers, and R's come from its own clock-seeded stream. With the same seed on both sides R and Julia agree to 2.7e-15 (3 seeds, 26 envelope values). Without a seed, 100 runs of R differ from each other by 0.05 to 0.29 at the envelope positions compared, and the mean of 100 Julia runs lies inside R's range at all 26 positions. Owner decision of 16 Dec 2026."
+     }
+    ]
+   }
+  }
+ }
+}

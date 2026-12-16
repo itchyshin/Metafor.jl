@@ -1916,6 +1916,24 @@ let f = joinpath(ROOT, "setaside_wire_additions.json")
         end
     end
 end
+# 16 Dec 2026: setaside_wire_additions_r7.json (owner decision of 16 Dec 2026: rule R7, for qqnorm.labelout only). Same append as above; the build STOPS if R7 is used for any case but qqnorm / qqnorm_fresh / qqnorm.labelout.
+let f = joinpath(ROOT, "setaside_wire_additions_r7.json")
+    if isfile(f)
+        for (name, w) in JSON.parsefile(f)["additions"]
+            dst = get!(get!(SETASIDE_WIRE, name, Dict{String,Any}("cases" => Dict{String,Any}())), "cases", Dict{String,Any}())
+            for (rid, xs) in get(w, "cases", Dict())
+                have = Set(strip(string(get(x, "case", ""))) for x in get(dst, rid, []) if x isa AbstractDict)
+                lst = get!(dst, rid, Any[])
+                for x in xs
+                    all(k -> haskey(x, k) && !isempty(strip(string(x[k]))), ("case", "rule", "evidence", "note")) || error("setaside_wire_additions_r7.json: an entry for $name / $rid lacks case, rule, evidence or note")
+                    (x["rule"] == "R7" && (name, rid, strip(string(x["case"]))) == ("qqnorm", "qqnorm_fresh", "qqnorm.labelout")) || error("setaside_wire_additions_r7.json: rule R7 is for qqnorm / qqnorm_fresh / qqnorm.labelout only, not $name / $rid / $(x["case"])")
+                    strip(string(x["case"])) in have && error("setaside_wire_additions_r7.json: $(x["case"]) is already in the wire for $rid")
+                    push!(lst, Dict{String,Any}(x))
+                end
+            end
+        end
+    end
+end
 # 16 Dec 2026 (L1b): setaside_wire.json itself is never edited (pinned). setaside_evidence_paths.json maps an old evidence path to a byte-identical copy under another name; only the path that is printed changes.
 let f = joinpath(ROOT, "setaside_evidence_paths.json")
     if isfile(f)
@@ -1932,8 +1950,10 @@ const SETASIDE_RULES = Dict(   # rule => (plain words, shown in the label and th
     "R2" => ("R fault, not copied", "R itself stops with an error or misbehaves on this case, and Julia keeps the working behaviour instead of copying the fault. The evidence file gives R's output and why it is a fault of R."),
     "R3" => ("printed digit flip", "printed text that differs from R only by flips in the last printed digit, where every number behind the flipped text matches R within the record's tolerance or is shown to be R noise. The evidence file gives R's text and Julia's text side by side, and the numbers behind them."),
     "R4" => ("glmm optimiser end point", "an rma.glmm case where Julia's fit lies inside the spread of R's own lme4 end points across R's own optimiser settings (at least the default, bobyqa with a tight rhoend, Nelder_Mead with a tight tolerance, and nloptwrap), and that spread is larger than the gap between Julia and R. The evidence file gives R's value under each setting, Julia's value and the gap."),
-    "R5" => ("deliberate difference", "the port differs from R on purpose and the difference is documented: a closed list of named cases only (Julia does not bundle four datasets that R lists, for source rights; the port names Julia and the Julia port in the text of the reporter where R names R and metafor). The evidence file shows both outputs and the reason."))
-const SETASIDE_ORDER = ["R1", "R2", "R3", "R4", "R5"]
+    "R5" => ("deliberate difference", "the port differs from R on purpose and the difference is documented: a closed list of named cases only (Julia does not bundle four datasets that R lists, for source rights; the port names Julia and the Julia port in the text of the reporter where R names R and metafor). The evidence file shows both outputs and the reason."),
+    "R7" => ("R random numbers cannot be repeated", "a plot case whose call draws random numbers without a seed, so that R's value comes from R's own clock-seeded stream and no input reproduces it. It is shown by: the same call with a seed on both sides agrees with R (largest difference below 1e-9, three seeds), and 100 unseeded runs of R differ from each other by at least the gap while the mean of 100 unseeded runs of Julia lies inside R's range at every compared position. This rule is used for one case only, qqnorm.labelout of the record qqnorm_fresh (owner decision of 16 Dec 2026); the build and the check stop if it is used for any other case. The evidence file shows both sets of runs."))
+
+const SETASIDE_ORDER = ["R1", "R2", "R3", "R4", "R5", "R7"]
 const SETASIDE_WIRE_APPLIED = Dict{String,Vector{Tuple{String,Dict{String,Any}}}}()   # name => (record id, entry) for every set-aside case of its wired records
 const SETASIDE_WARNED = Set{String}()
 setaside_files(x) = (e = get(x, "evidence", nothing); String[string(f) for f in (e isa AbstractVector ? e : e === nothing ? [] : [e]) if !isempty(strip(string(f)))])
