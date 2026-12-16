@@ -1221,6 +1221,26 @@ let jf = joinpath(PIN_ROOT, "setaside_wire_jc.json")
         end
     end
 end
+# 16 Dec 2026 (lane JD): setaside_wire_additions_jd.json is pinned too (R1, selection-model Hessian standard errors; owner decision of 16 Dec 2026). Its entries must point to evidence files that exist,
+# may not repeat a case of the pinned wire or of the first additions file, and every entry must carry the owner decision.
+let af = joinpath(PIN_ROOT, "setaside_wire_additions_jd.json")
+    if !isfile(af)
+        push!(bad, "setaside_wire_additions_jd.json is missing")
+    else
+        bytes2hex(SHA.sha256(read(af))) == "408387a595a7289e2d2cb20328b9486d5b4454c884d7a2d2d5a5f7fa1210de03" || push!(bad, "pinned file setaside_wire_additions_jd.json changed")
+        wire = JSON.parsefile(joinpath(PIN_ROOT, "setaside_wire.json"))
+        first_add = JSON.parsefile(joinpath(PIN_ROOT, "setaside_wire_additions.json"))["additions"]
+        for (name, w) in JSON.parsefile(af)["additions"], (rid, xs) in w["cases"], x in xs
+            for ev in x["evidence"]
+                isfile(joinpath(PIN_ROOT, ev)) || push!(bad, "set-aside addition (jd) $(x["case"]): evidence file $ev is missing")
+            end
+            any(y -> strip(string(get(y, "case", ""))) == x["case"], get(get(get(wire, name, Dict()), "cases", Dict()), rid, [])) && push!(bad, "set-aside addition (jd) $(x["case"]) repeats an entry of the pinned wire")
+            any(y -> strip(string(get(y, "case", ""))) == x["case"], get(get(get(first_add, name, Dict()), "cases", Dict()), rid, [])) && push!(bad, "set-aside addition (jd) $(x["case"]) repeats an entry of the first additions file")
+            x["rule"] == "R1" || push!(bad, "set-aside addition (jd) $(x["case"]): the rule is not R1")
+            occursin("Owner decision of 16 Dec 2026", x["note"]) || push!(bad, "set-aside addition (jd) $(x["case"]): an entry without the owner decision")
+        end
+    end
+end
 if isempty(bad)
     println("LINK CHECK PASSED")
 else
