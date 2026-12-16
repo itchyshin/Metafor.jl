@@ -12,7 +12,7 @@
        "records/setaside-evidence-16dec/emm-glmm-16dec/glmm_int-R4-r-settings.tsv",
        "records/setaside-evidence-16dec/emm-glmm-16dec/glmm_int-R4-analysis.txt"
       ],
-      "note": "rma.glmm UM.FS fit (bcg, OR): Julia's coefficient -0.7450133, R's default -0.7450233 (relative gap 1.3e-5); vcov 7.5e-5, sigma 8.0e-6 (relative). R's own lme4 end points under its default, bobyqa (tight rhoend) and Nelder_Mead (tight tolerances) settings, all converged without warning, spread over 7.1e-5 (coefficient), 7.8e-6 (vcov) and 6.6e-5 (sigma), which is more than each gap, and Julia's value lies inside each spread (live R, 16 Dec 2026, evidence files)."
+      "note": "rma.glmm UM.FS fit (bcg, OR): Julia's coefficient -0.7450133, R's default -0.7450233. Absolute gaps between Julia and R's default: 1.0e-5 (coefficient), 2.3e-6 (vcov), 4.3e-6 (sigma). R's own lme4 end points under its default, bobyqa (tight rhoend) and Nelder_Mead (tight tolerances) settings, all converged without warning, spread over 7.1e-5 (coefficient), 7.8e-6 (vcov) and 6.6e-5 (sigma), each more than the gap in the same units, and Julia's value lies inside each spread (live R, 16 Dec 2026, evidence files)."
      },
      {
       "case": "emmprep/mh_rr/args",
@@ -46,7 +46,7 @@
        "records/setaside-evidence-16dec/emm-glmm-16dec/glmm_int-R4-r-settings.tsv",
        "records/setaside-evidence-16dec/emm-glmm-16dec/glmm_int-R4-analysis.txt"
       ],
-      "note": "rma.glmm UM.FS fit (bcg, OR): Julia's coefficient -0.7450133, R's default -0.7450233 (relative gap 1.3e-5); vcov 7.5e-5, sigma 8.0e-6 (relative). R's own lme4 end points under its default, bobyqa (tight rhoend) and Nelder_Mead (tight tolerances) settings, all converged without warning, spread over 7.1e-5 (coefficient), 7.8e-6 (vcov) and 6.6e-5 (sigma), which is more than each gap, and Julia's value lies inside each spread (live R, 16 Dec 2026, evidence files)."
+      "note": "rma.glmm UM.FS fit (bcg, OR): Julia's coefficient -0.7450133, R's default -0.7450233. Absolute gaps between Julia and R's default: 1.0e-5 (coefficient), 2.3e-6 (vcov), 4.3e-6 (sigma). R's own lme4 end points under its default, bobyqa (tight rhoend) and Nelder_Mead (tight tolerances) settings, all converged without warning, spread over 7.1e-5 (coefficient), 7.8e-6 (vcov) and 6.6e-5 (sigma), each more than the gap in the same units, and Julia's value lies inside each spread (live R, 16 Dec 2026, evidence files)."
      },
      {
       "case": "emmprep_args/mh_rr",

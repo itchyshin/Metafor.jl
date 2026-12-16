@@ -1138,7 +1138,7 @@ let af = joinpath(PIN_ROOT, "setaside_wire_additions.json")
     if !isfile(af)
         push!(bad, "setaside_wire_additions.json is missing")
     else
-        bytes2hex(SHA.sha256(read(af))) == "3ea35f48f538895d15d98ef9f65f5f3b2d335bdd6e8b5696e359feae6dd0e157" || push!(bad, "pinned file setaside_wire_additions.json changed")
+        bytes2hex(SHA.sha256(read(af))) == "0a4cf5db054c0a49fe7f46cc12a83d41d05130ba27ff3731edf45bb2bdf9eb42" || push!(bad, "pinned file setaside_wire_additions.json changed")
         wire = JSON.parsefile(joinpath(PIN_ROOT, "setaside_wire.json"))
         for (name, w) in JSON.parsefile(af)["additions"], (rid, xs) in w["cases"], x in xs
             for ev in x["evidence"]
