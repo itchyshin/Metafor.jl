@@ -1,0 +1,205 @@
+{
+ "source": "live R 4.6.0, metafor 5.3-4, macOS arm64, 16 Dec 2026 (scripts cmel-r-settings.R and cmel-jlfix14-r4.R in this folder). rma.glmm(measure='OR', model='CM.EL', method='ML'); se of R's default Hessian (numDeriv r = 16) and of R's other settings. Only data sets where R's r = 4 and pracma results agree with each other to 1e-6 relative are listed as reference cases.",
+ "cases": {
+  "lao": {
+   "default_se": [
+    "0x1.4a17296119d3ap-2"
+   ],
+   "r4_se": [
+    "0x1.4b370fc3150b7p-2"
+   ],
+   "pracma_se": [
+    "0x1.4b370ed7bcd26p-2"
+   ],
+   "tau2": [
+    "0x1.03ed43b0bda51p+0"
+   ]
+  },
+  "egger": {
+   "default_se": [
+    "0x1.da5bc60385f00p-3"
+   ],
+   "r4_se": [
+    "0x1.da533c289643ep-3"
+   ],
+   "pracma_se": [
+    "0x1.da533d3c567c9p-3"
+   ],
+   "tau2": [
+    "0x1.45f065d9af083p-2"
+   ]
+  },
+  "bcg": {
+   "default_se": [
+    "0x1.70c676b869014p-3"
+   ],
+   "r4_se": [
+    "0x1.70c9a4dd3ecf6p-3"
+   ],
+   "pracma_se": [
+    "0x1.70c9ab9313012p-3"
+   ],
+   "pracma_se_tau2": [
+    "0x1.4a297df6021eep-3"
+   ],
+   "r4_se_tau2": [
+    "0x1.4a29039db938ep-3"
+   ],
+   "tau2": [
+    "0x1.3f1d36ef710f7p-2"
+   ],
+   "default_QE_Wld": [
+    "0x1.0c7425e6f5443p+8"
+   ],
+   "r4_QE_Wld": [
+    "0x1.462e3485e4f0dp+7"
+   ]
+  }
+ },
+ "data": {
+  "lao": {
+   "ai": [
+    4,
+    22,
+    53,
+    5,
+    5,
+    6,
+    11,
+    4,
+    3,
+    1,
+    5,
+    0,
+    1,
+    8,
+    12
+   ],
+   "n1i": [
+    48,
+    69,
+    497,
+    121,
+    55,
+    34,
+    125,
+    48,
+    62,
+    25,
+    25,
+    29,
+    39,
+    173,
+    38
+   ],
+   "ci": [
+    7,
+    2,
+    53,
+    10,
+    7,
+    2,
+    4,
+    4,
+    5,
+    5,
+    2,
+    2,
+    2,
+    7,
+    2
+   ],
+   "n2i": [
+    56,
+    73,
+    257,
+    120,
+    53,
+    33,
+    63,
+    51,
+    61,
+    25,
+    25,
+    27,
+    49,
+    173,
+    42
+   ]
+  },
+  "egger": {
+   "ai": [
+    1,
+    9,
+    2,
+    1,
+    10,
+    1,
+    1,
+    0,
+    6,
+    1,
+    2,
+    5,
+    4,
+    90,
+    4,
+    2216
+   ],
+   "n1i": [
+    40,
+    135,
+    200,
+    48,
+    150,
+    59,
+    25,
+    22,
+    76,
+    27,
+    89,
+    23,
+    130,
+    1159,
+    107,
+    29011
+   ],
+   "ci": [
+    2,
+    23,
+    7,
+    1,
+    8,
+    9,
+    3,
+    1,
+    11,
+    7,
+    12,
+    13,
+    8,
+    118,
+    17,
+    2103
+   ],
+   "n2i": [
+    36,
+    135,
+    200,
+    46,
+    148,
+    56,
+    23,
+    21,
+    75,
+    27,
+    80,
+    33,
+    122,
+    1157,
+    108,
+    29039
+   ]
+  }
+ }
+}

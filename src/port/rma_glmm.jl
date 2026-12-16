@@ -790,7 +790,13 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
         end
         ml_res = nothing
         if method == "ML" && lme4
-            ml_res = l4try(() -> _l4_cond_ml(famc, linkc, X, x1, n1v, off1, k, p, nAGQ, l4ctrl))
+            # For CM.EL this glmer() fit only gives the start of nlminb() on the exact-likelihood objective, which is not computed in
+            # R's arithmetic (BiasedUrn's density and integrate() are not reproduced bit for bit); starting it from lme4-exact
+            # values gains nothing and moves knife-edge fits (dat with two studies: R's nlminb stops with convergence = 1), so the
+            # lme4-order path (glmm_lme4_exact.jl) is not used here.
+            cmel_start = measure == "OR" && model == "CM.EL"
+            ml_res = l4try(() -> cmel_start ? GlmmROrder.without(() -> _l4_cond_ml(famc, linkc, X, x1, n1v, off1, k, p, nAGQ, l4ctrl)) :
+                                              _l4_cond_ml(famc, linkc, X, x1, n1v, off1, k, p, nAGQ, l4ctrl))
             ml_res === nothing && cannot("ML")
             # R: ll.QE - 1/2 * deviance(res.ML); the conditional models use logLik(res.ML) when ll.QE is NA
             ll_ML = QEconv ? ll_QE - 0.5 * ml_res.dev_cond : onegrp ? NaN : ml_res.ll
@@ -1214,6 +1220,17 @@ function _glmm_fit_cmel(tab, X, fe, qe, QEconv, ml_res, ml_exact, k, p, method, 
         # R: method "T0": the coefficients and their var-cov matrix are those of the FE model, tau^2 = exp(par), se.tau2 = 0
         parm = vcat(bfe, parm[p + 1])
         hML = inv(vb_fe)
+    elseif !rpath && hesspack != "pracma" && (a_ = numderiv_ctrl(hessianCtrl, nothing); haskey(a_, "r") && a_["r"] === nothing)
+        # Ruling of 16 Dec 2026 (R2 read widely): R's default numDeriv Hessian of this objective (r = 16 Richardson steps)
+        # is dominated by rounding and integration noise, and R's own other settings (r = 4 to 10, hesspack "pracma",
+        # "calculus") contradict it (dat.bcg: QE.Wld 268.45 against 163.09, se 1e-5 to 1e-4 relative). With the default
+        # hessianCtrl the port therefore takes an accurate Hessian: numDeriv's Richardson scheme with r = 4, at the end
+        # point of the fit (as R evaluates its Hessian), of the objective integrated to a tight tolerance (`ftight`), so
+        # that the differences are not taken of integration error. On dat.bcg this agrees with R's own r = 6, 8, 10,
+        # pracma and calculus results to 1e-7 (se) and 1e-7 (se.tau2); r = 4 of R's own (loosely integrated) objective
+        # is 3e-7 / 6e-6 away and fails outright on one data set where R's other settings work. An r given in
+        # hessianCtrl, hesspack = "pracma" and R's step-for-step path (dnchgcalc = "dnoncenhypergeom") keep R's recipe.
+        hML = numderiv_hessian(ftight, parm; method_args=numderiv_ctrl(hessianCtrl, 4))
     else
         hML = hess(fobj, parm_h)
     end

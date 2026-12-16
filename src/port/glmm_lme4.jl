@@ -861,6 +861,13 @@ One `glmer()` fit as rma_glmm() requests it (see `_l4_glmer`); `ctrl` is a `_L4C
 """
 function _l4_fit(fam, link, x, n, X, Z, lamfn, theta0, lower, grp, off; nAGQ::Int=1, ctrl::_L4Ctrl=_L4Ctrl(), start=nothing,
                  stage1::Symbol=:search)
+    if GlmmROrder.ON[] && nAGQ >= 1 && size(X, 2) < 32 && ctrl.opt2 == "Nelder_Mead"   # lme4's own arithmetic (glmm_lme4_exact.jl); stage 2 with bobyqa keeps the default path
+        re = _l4x_re_structure(Z, lamfn, length(theta0))
+        re === nothing ||
+            return _l4x_glmer(fam, link, x, n, X, Z, lamfn, theta0, lower, grp, off, re; nAGQ, start,
+                              calc_derivs=ctrl.calc_derivs, maxfun=ctrl.maxfun, boundary_tol=ctrl.boundary_tol,
+                              opt1=ctrl.opt1, opt2=ctrl.opt2, tol=ctrl.tol)
+    end
     m = _L4Model(fam, link, x, n, X, Z, lamfn, theta0, lower, grp, off; tol=ctrl.tol)
     return _l4_glmer(m; nAGQ, start, calc_derivs=ctrl.calc_derivs, maxfun=ctrl.maxfun, boundary_tol=ctrl.boundary_tol,
                      opt1=ctrl.opt1, opt2=ctrl.opt2, stage1)

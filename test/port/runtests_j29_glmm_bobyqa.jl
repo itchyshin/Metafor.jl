@@ -95,8 +95,14 @@ end
     Rf = Float64.(GFS["fitted"]); Rr = Float64.(GFS["residuals"])
     println("  G_FS beta: port ", fit.beta[1], "  R ", GFS["beta"], "  gap ", abs(fit.beta[1] - GFS["beta"]))
     # Kind B is NOT met (gap 1.0e-5 after this lane, 2.2e-5 before); see the header and REPORT.md.
-    @test_broken all(isapprox.(fv, Rf; rtol=1e-6, atol=1e-8))
-    @test_broken all(isapprox.(rv, Rr; rtol=1e-6, atol=1e-8))
+    # With lme4's order of arithmetic (default on macOS arm64, glmm_lme4_exact.jl) the fit is R's bit for bit and kind B is met.
+    if BQM.GlmmROrder.ON[]
+        @test all(isapprox.(fv, Rf; rtol=1e-6, atol=1e-8))
+        @test all(isapprox.(rv, Rr; rtol=1e-6, atol=1e-8))
+    else
+        @test_broken all(isapprox.(fv, Rf; rtol=1e-6, atol=1e-8))
+        @test_broken all(isapprox.(rv, Rr; rtol=1e-6, atol=1e-8))
+    end
     # What is met: the gap is smaller than the largest move of R's own end point when the Nelder-Mead start is
     # perturbed by 1e-15 relative (planning/w5/jl-bobyqa-r2-13dec/scratch/sens_nm.R and sens_nm.out: R's end points
     # -0.7450233255 (default), -0.7450106166, -0.7450105766, -0.7450145294; largest move 1.27e-5).

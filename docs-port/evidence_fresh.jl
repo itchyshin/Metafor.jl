@@ -19,7 +19,10 @@
 using JSON
 
 const EVIDENCE_OLD = copy(EVIDENCE)
-const W5 = get(ENV, "METAFOR_W5", joinpath(PLAN, "w5", "docs-wire-jl-14dec-d", "w5view"))   # 14 Dec 2026: the lane folders rerun on commit c37b705 (planning/w5/docs-wire-jl-14dec, scripts/build_view.py), with the objects lane replaced by its rerun with one name-map entry added (planning/w5/docs-wire-jl-14dec-b) and the fit-printing lane replaced by its rerun on commit 785d036 (planning/w5/jl-fitprints-rerun-14dec, copied to docs-wire-jl-14dec-d/fitprints with the wording of its "Matched by Julia" and Source lines corrected); every other folder of planning/w5 is linked in unchanged
+# 16 Dec 2026 (lane L2): commit and basis sentence of the records rerun with the lme4-order path of rma_glmm
+const L2_COMMIT = "0795b67"
+const L2_BASIS = " BASIS OF THE 16 DECEMBER RERUN: every figure was measured on macOS arm64, where the glmer() fits of rma_glmm use lme4's own order of arithmetic by default (METAFOR_GLMM_VECLIB not set; Julia commit $(L2_COMMIT)) and rma_mv uses R's order of arithmetic by default. On other systems these paths are off and the earlier arithmetic is used; the comparison with R behind this record was not run there. METAFOR_GLMM_VECLIB=0 opts out and =1 opts in."
+const W5 = get(ENV, "METAFOR_W5", joinpath(PLAN, "w5", "julia-l2-build-16dec", "w5view"))   # 16 Dec 2026 (lane L2): the view below with the seven lane folders rerun on macOS arm64 with the default lme4-order path of rma_glmm replaced (planning/w5/julia-l2-build-16dec, scripts/build_view.py; mh, fits, result classes, text and formula utilities, list.rma coercions, plot data, emm core); before:   # 14 Dec 2026: the lane folders rerun on commit c37b705 (planning/w5/docs-wire-jl-14dec, scripts/build_view.py), with the objects lane replaced by its rerun with one name-map entry added (planning/w5/docs-wire-jl-14dec-b) and the fit-printing lane replaced by its rerun on commit 785d036 (planning/w5/jl-fitprints-rerun-14dec, copied to docs-wire-jl-14dec-d/fitprints with the wording of its "Matched by Julia" and Source lines corrected); every other folder of planning/w5 is linked in unchanged
 # (path under W5, lane); the order is the order of the keeper rule above
 # post-fix rerun lane => the lane of the first comparison it replaces (the tables below are keyed by the first lane)
 const _R9_BASE = Dict("jl-lastnames-r2" => "jl-lastnames", "jl-resid-influence-allclasses-r2" => "jl-resid-influence-allclasses",
@@ -76,6 +79,7 @@ const FRESH_SOURCES = [("jl-escalc-j24/evidence-jl-escalc-fresh.jl", "jl-escalc-
                        ("jl-plot-class-errors-r2-12dec/evidence-jl-plot-class-errors-r2-12dec.jl", "jl-plot-class-errors-r2-12dec"),   # 12 Dec 2026 post-fix rerun (folder jl-plot-class-errors-r2-12dec), replaces the j24 run of the same comparison;   # round 12: post-fix rerun, supersedes the first comparison;                           # plot data of 22 thinly covered plot names
                        ("jl-matreg-selconfint-r2-12dec/objects/evidence-jl-w2-summary-sel-matreg-objects-12dec-fresh.jl", "jl-summary-sel-matreg-objects-12dec"),   # 12 Dec 2026 post-fix rerun (folder jl-matreg-selconfint-r2-12dec/objects), replaces the j24 run of the same comparison;   # round 13: post-fix rerun, not blind; summary, call, selmodel confint and matreg objects
                        ("../../docs-wire-jl-16dec-l3b/records/evidence-jl-l3-objects-16dec-fresh.jl", "jl-l3-objects-16dec"),   # 16 Dec 2026 (lane L3): rerun on macOS arm64 with the default R-order path (no environment variable), new record copy, replaces the record(s) of the lane above
+                       ("../../julia-l2-build-16dec/records/evidence-jl-l2-objects-16dec-fresh.jl", "jl-l2-objects-16dec"),   # 16 Dec 2026 (lane L2): rerun on macOS arm64 with the default lme4-order path of rma_glmm (no environment variable), new record copy, replaces the record(s) of the lane above
                        ("jl-w2-escalc-frame-containers-r3-fix1-j24/evidence-jl-w2-escalc-frame-containers-r3-fresh-j21.jl", "jl-w2-escalc-frame-containers-r3-fix1-j24"),   # round 13: post-fix rerun, not blind; escalc, frame, factor and container classes
                        # round 11 (6 Dec 2026): appended after round 10, so a name that an earlier record covers stays with that record and the weakest label wins
                        ("jl-w2-glmm-permls-gosh-r2-j24/evidence-jl-w2-glmm-permls-gosh-r2-fresh.jl", "jl-w2-glmm-permls-gosh-r2-j24"),   # 10 Dec 2026: permutest of location-scale models (permutest_ls_fresh); replaces the 22-case lane-report record permutest_ls of evidence.jl by name
@@ -1021,6 +1025,11 @@ function _load_fresh()
         end
         (occursin("rerun of 8 December 2026", src) || occursin("another team was changing that tree", note)) && (occursin("docs-wire-jl-14dec", realpath(srcfile)) || occursin("jl-fitprints-rerun-14dec", realpath(srcfile))) &&
             (src *= ". The figures of this record come from a rerun of the Julia side at Julia commit " * (occursin("jl-fitprints-rerun-14dec", realpath(srcfile)) ? "785d036" : "c37b705") * " on " * (occursin("jl-fitprints-rerun-14dec", realpath(srcfile)) || occursin("docs-wire-jl-14dec-b", realpath(srcfile)) ? "14" : "13") * " December 2026")   # the fit-printing lane was rerun once more at 785d036 (folder jl-fitprints-rerun-14dec)
+        # 16 Dec 2026 (L2): a record file of the L2 rerun (a lane folder of planning/w5/julia-l2-build-16dec) keeps the text of its lane, figures from the rerun; one factual sentence and the basis of the measurement are added
+        if occursin("julia-l2-build-16dec", realpath(srcfile)) && !occursin("/records/", realpath(srcfile))
+            src *= ". The figures of this record come from a rerun of the Julia side on 16 December 2026 at Julia commit $(L2_COMMIT) on macOS arm64 (folder julia-l2-build-16dec)"
+            note *= L2_BASIS
+        end
         push!(out, Ev(id, w(e.title), nm, copy(e.loose), w(e.rcases * get(_R7_TOL_ADD, (l0, e.id), "")), lanef in _C37_LANES ? _c37(w(e.julia)) : w(e.julia), w(e.gaps), src, lanef in _C37_LANES ? w(note) : w(note)))
     end
     for (rel, lane) in FRESH_SOURCES
@@ -1042,6 +1051,7 @@ function _load_fresh()
         lane == "jl-resid-influence-allclasses-r4-j24" && (evs = Ev[])     # 16 Dec 2026 (L3): replaced by jl-l3-resid-16dec
         lane == "jl-j25fixes-r4-j26" && (evs = Ev[])     # 16 Dec 2026 (L3): replaced by jl-l3-j25-16dec
         lane == "jl-summary-sel-matreg-objects-12dec" && (evs = Ev[])     # 16 Dec 2026 (L3): replaced by jl-l3-objects-16dec
+        lane == "jl-l3-objects-16dec" && (evs = Ev[])     # 16 Dec 2026 (L2): replaced by jl-l2-objects-16dec
         lane == "jl-fits-postfix-13dec" && (evs = [e for e in evs if e.id != "rma_mv_fits_fresh_13dec"])     # 16 Dec 2026 (L3): replaced by jl-l3-fits-16dec
         lane == "jl-update-simulate-allclasses-r2-j24" && (evs = [e for e in evs if !(e.id in ("simulate_fresh", "formula_fresh", "model_matrix_fresh"))])     # 16 Dec 2026 (L1): formula and model_matrix are replaced by jl-l1-update-simulate-16dec
         lane == "jl-fit-prints-sel-r2-r3-fix1-j24" && (evs = [e for e in evs if e.id != "rtext_profile_fresh"])     # 16 Dec 2026 (L1): replaced by jl-l1-fit-prints-16dec

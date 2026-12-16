@@ -1267,6 +1267,39 @@ let af = joinpath(PIN_ROOT, "setaside_wire_additions_jd.json")
         end
     end
 end
+# 16 Dec 2026 (L2): the Mac-only rma_glmm notice (id glmm-rorder-notice) must be printed on verification.html and on exactly the export pages whose label rests on the
+# lme4-order path, and nowhere else; the wording must keep the platform, the libRlapack condition and the switch.
+let want = Set(["DeltaMethod", "EmmGrid", "EmmSummary", "addpoly_predict", "addpoly_rma", "as_data_frame_list_rma", "as_matrix", "as_matrix_list_rma", "emmeans", "fit_call", "head_list_rma"]), pagesof = Dict{String,String}(), has = Set{String}()
+    for line in eachline(joinpath(BUILDDIR, "exports.tsv"))
+        n, p = split(line, '\t'); pagesof[joinpath(HTML, p)] = n
+    end
+    for f in files
+        occursin("id=\"glmm-rorder-notice\"", read(f, String)) && push!(has, f)
+    end
+    wantfiles = Set([[f for (f, n) in pagesof if n in want]; joinpath(HTML, "verification.html")])
+    has == wantfiles || push!(bad, "glmm-rorder notice on the wrong pages: extra $(sort([relpath(f, HTML) for f in setdiff(has, wantfiles)])), missing $(sort([relpath(f, HTML) for f in setdiff(wantfiles, has)]))")
+    vp = read(joinpath(HTML, "verification.html"), String)
+    (occursin("Measured on macOS arm64. There, the glmer() fits of rma_glmm use lme4", vp) && occursin("libRlapack", vp) && occursin("METAFOR_GLMM_VECLIB=0 opts out", vp)) || push!(bad, "verification.html: the glmm-rorder notice wording changed")
+end
+# 16 Dec 2026 (L2, stage 3b): setaside_wire_cmel_16dec.json (CM.EL default Hessian) is pinned by its own sha256; its entries must point to evidence files that exist,
+# may not repeat a case of the pinned wire or of setaside_wire_additions.json, must be rule R2 and must cite the owner ruling of 16 Dec 2026.
+let cf = joinpath(PIN_ROOT, "setaside_wire_cmel_16dec.json")
+    if !isfile(cf)
+        push!(bad, "setaside_wire_cmel_16dec.json is missing")
+    else
+        bytes2hex(SHA.sha256(read(cf))) == "6ef6ed3d53cb1f90ff6f63e606dccb1c026783d89dedee3cf63bd52e71e60de3" || push!(bad, "pinned file setaside_wire_cmel_16dec.json changed")
+        wire = JSON.parsefile(joinpath(PIN_ROOT, "setaside_wire.json")); adds = JSON.parsefile(joinpath(PIN_ROOT, "setaside_wire_additions.json"))["additions"]
+        for (name, w) in JSON.parsefile(cf)["additions"], (rid, xs) in w["cases"], x in xs
+            for ev in x["evidence"]
+                isfile(joinpath(PIN_ROOT, ev)) || push!(bad, "CM.EL set-aside $(x["case"]): evidence file $ev is missing")
+            end
+            for src in (wire, adds)
+                any(y -> strip(string(get(y, "case", ""))) == x["case"], get(get(get(src, name, Dict()), "cases", Dict()), rid, [])) && push!(bad, "CM.EL set-aside $(x["case"]) repeats an earlier wire entry")
+            end
+            (x["rule"] == "R2" && occursin("Owner ruling of 16 Dec 2026", x["note"])) || push!(bad, "CM.EL set-aside $(x["case"]): not an R2 entry citing the owner ruling of 16 Dec 2026")
+        end
+    end
+end
 if isempty(bad)
     println("LINK CHECK PASSED")
 else

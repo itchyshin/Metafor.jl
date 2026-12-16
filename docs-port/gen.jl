@@ -1876,6 +1876,12 @@ end
 const MV_RORDER_NAMES = ["confint_rma_mv", "SummaryRmaMv", "rstandard", "rstudent"]
 const MV_RORDER_NOTICE = "Measured on macOS arm64. There, rma_mv uses R's call order and vecLib arithmetic by default, provided R's own libRlapack library is also found (rma_mv fits are about 1.4 times slower); on other systems, or on a Mac where R's libRlapack is not found, the earlier path is used silently and the comparison with R behind this label was not run there. METAFOR_MV_VECLIB=0 opts out; =1 opts in."
 mv_rorder_notice_html() = "<p class=\"note\" id=\"mv-rorder-notice\"><strong>Platform.</strong> " * esc(MV_RORDER_NOTICE) * "</p>"
+# 16 Dec 2026 (L2): the Mac-only notice of the lme4-order path of rma_glmm. The comparisons behind the labels of these names were run on macOS arm64, where the
+# glmer() fits of rma_glmm use lme4's own order of arithmetic by default; the label of each rests on rma.glmm cases that match R only with that path.
+# check.jl requires the notice (id glmm-rorder-notice) on exactly these pages and on verification.html.
+const GLMM_RORDER_NAMES = ["DeltaMethod", "EmmGrid", "EmmSummary", "addpoly_predict", "addpoly_rma", "as_data_frame_list_rma", "as_matrix", "as_matrix_list_rma", "emmeans", "fit_call", "head_list_rma"]
+const GLMM_RORDER_NOTICE = "Measured on macOS arm64. There, the glmer() fits of rma_glmm use lme4's own order of arithmetic by default (no measurable cost), provided R's own libRlapack library is also found; on other systems, or on a Mac where R's libRlapack is not found, the earlier path is used silently and the comparison with R behind this label was not run there. METAFOR_GLMM_VECLIB=0 opts out; =1 opts in."
+glmm_rorder_notice_html() = "<p class=\"note\" id=\"glmm-rorder-notice\"><strong>Platform.</strong> " * esc(GLMM_RORDER_NOTICE) * "</p>"
 const NOISE_WIRE_APPLIED = Dict{String,Tuple{Int,Vector{String}}}()   # name => (cases set aside in wired records, noise and set-aside together; the wired record ids)
 # Step 4, the owner's four set-aside rules (12 Dec 2026, Shinichi: "yes, set aside" to each; planning/w5/EVENING-DAY5.md). setaside_wire.json lists, per
 # name and record, failing cases set aside under one rule each: {name: {"cases": {record_id: [{"case", "rule" (R1..R4), "evidence", "note"}]}}}. They count
@@ -1902,7 +1908,8 @@ end
 # for that record, or if an entry has no "case", "rule", "evidence" or "note".
 # 16 Dec 2026 (JA): a second pinned file, setaside_wire_additions_b.json, is read after the first in the same way (same stops).
 # 16 Dec 2026 (lane JD): a third, setaside_wire_additions_jd.json (R1, selection-model Hessian standard errors), is read after those two.
-for f in (joinpath(ROOT, "setaside_wire_additions.json"), joinpath(ROOT, "setaside_wire_additions_b.json"), joinpath(ROOT, "setaside_wire_additions_jd.json"))
+# 16 Dec 2026 (L2): setaside_wire_cmel_16dec.json (CM.EL default Hessian, owner ruling of 16 Dec 2026) is read the same way, after those three.
+for f in (joinpath(ROOT, "setaside_wire_additions.json"), joinpath(ROOT, "setaside_wire_additions_b.json"), joinpath(ROOT, "setaside_wire_additions_jd.json"), joinpath(ROOT, "setaside_wire_cmel_16dec.json"))
     if isfile(f)
         for (name, w) in JSON.parsefile(f)["additions"]
             dst = get!(get!(SETASIDE_WIRE, name, Dict{String,Any}("cases" => Dict{String,Any}())), "cases", Dict{String,Any}())
@@ -2485,6 +2492,7 @@ function function_page!(e::Export, refs, prim, status, ev, section)
             (allm && !isempty(step2_reasons(ev))) ? "; every recorded case matched, and the label comes from: " * join(step2_reasons(ev), "; ") : ""
         println(out, statusbox(kind, "<p><strong>Status: $(nbadge(e.name))</strong>$(kind == :gaps ? " ($(esc(matched_note(ev))) for the group$(esc(lowered)))" : ""). $why (<a href=\"index.html#label-key\">Key to the labels</a> on the Reference index; <a href=\"../verification.html#how-to-read\">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p>"))
         e.name in MV_RORDER_NAMES && println(out, mv_rorder_notice_html())
+        e.name in GLMM_RORDER_NAMES && println(out, glmm_rorder_notice_html())
         println(out, ev_block(ev, e.name))
         nn = length(ev.names) + length(ev.loose)
         println(out, "<p class=\"note\">", nn == 1 ? "These are the figures of the group above, and this is the only name in that group." : "These figures are for the whole group of $nn names tested together (the Group line above); they are not a count for this function alone.", " See <a href=\"../verification.html#$(ev.id)\">this group on the Verification page</a>.</p>")
@@ -3000,6 +3008,7 @@ function main()
     unrec_eg = (i = findfirst(e -> group_kind(e) == :unrec && !endswith(e.title, RESIDUAL_SUFFIX), EVIDENCE); i === nothing ? "" : (let ev = EVIDENCE[i], (c, p) = ev_counts(ev); c === nothing || p === nothing ? "" : " (for example, for $(ev.title), $(p) passes are recorded against $(c) R cases)" end))
     println(io, "<p class=\"lead\">We ran the same inputs through R's metafor (version 5.3-4) and through this package, and compared the answers.</p>")
     println(io, mv_rorder_notice_html())
+    println(io, glmm_rorder_notice_html())
     println(io, "<p>Each row of the large table below is one group of functions that were tested together: how many R cases were run, how many matched, and what did not match. Every one of the $(length(exports)) names in the package then gets one label from its group's figures, by one rule. The small table here counts the names per label.</p>")
     println(io, label_key_html(counts = true))
     println(io, "<p class=\"small\">A name that belongs to a compared group is not thereby shown to agree with R; read its label. The three folded parts below give the detail.</p>")
