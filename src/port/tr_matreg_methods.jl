@@ -150,7 +150,8 @@ end
 
 R's `predict()` for a `matreg` fit. `newmods` is a number or vector (R: a vector; element names via `names`) or a
 matrix (dimnames via `colnames`/`rownames`; named columns are matched to the model's predictors as in R). Returns a
-`MatregPredict`, or `(pred=MatregPredict, vcov=Matrix, vcov_names=Vector{String})` when `vcov=true` and no `transf`.
+`MatregPredict`, or, when `vcov=true` and no `transf`, a [`MatregPredictVcov`](@ref): R's `list(pred, vcov)` (`pred` the `MatregPredict`,
+`vcov` the matrix, `vcov_names` its dimnames).
 """
 function matreg_predict(x::Matreg, newmods=nothing; intercept=nothing, addx::Bool=false, level=nothing, adjust::Bool=false,
                         digits=nothing, transf=nothing, targs=nothing, vcov::Bool=false, names=nothing, colnames=nothing,
@@ -249,9 +250,33 @@ function matreg_predict(x::Matreg, newmods=nothing; intercept=nothing, addx::Boo
     # R: na.fail tests any(!x$not.na); matreg fits have no 'not.na', so it never fails.
     out = MatregPredict(pred[keep], se[keep], ci_lb[keep], ci_ub[keep], addx ? reshape(Xn[keep, :], :, p) : nothing,
                         addx ? rown : String[], slab[keep], d, do_transf, x.test != "z" ? Float64(x.df_residual) : nothing)
-    (vcov && !do_transf) && return (pred=out, vcov=vcp[keep, keep], vcov_names=vnames[keep])
+    (vcov && !do_transf) && return MatregPredictVcov(RmaList((pred=out, vcov=vcp[keep, keep]), "list"), vnames[keep])
     out
 end
+
+"""
+    MatregPredictVcov
+
+R: the `list(pred = <predict.matreg>, vcov = <vcovmat>)` that `predict(<matreg>, vcov = TRUE)` returns (no `transf`).
+`x.pred` and `x.vcov` are R's two elements; `x.vcov_names` holds the dimnames of `vcov`. It prints as R prints the list.
+"""
+struct MatregPredictVcov
+    rl::RmaList
+    vcov_names::Vector{String}
+end
+function Base.getproperty(x::MatregPredictVcov, s::Symbol)
+    s === :rl && return getfield(x, :rl)
+    s === :vcov_names && return getfield(x, :vcov_names)
+    return getproperty(getfield(x, :rl), s)
+end
+Base.propertynames(x::MatregPredictVcov, private::Bool=false) = (keys(getfield(x, :rl))..., :vcov_names)
+Base.keys(x::MatregPredictVcov) = keys(getfield(x, :rl))
+Base.haskey(x::MatregPredictVcov, s::Symbol) = haskey(getfield(x, :rl), s)
+Base.getindex(x::MatregPredictVcov, s) = getfield(x, :rl)[s]
+Base.length(x::MatregPredictVcov) = length(getfield(x, :rl))
+Base.iterate(x::MatregPredictVcov, st...) = iterate(getfield(x, :rl), st...)
+Base.show(io::IO, m::MIME"text/plain", x::MatregPredictVcov) = show(io, m, getfield(x, :rl))
+Base.show(io::IO, x::MatregPredictVcov) = show(io, getfield(x, :rl))
 
 function matreg_print(io::IO, x::MatregPredict; digits=nothing)
     d = _mr_digits(x.digits, digits)

@@ -21,11 +21,11 @@ function _as_rmalist(x::PredictRma)
         push!(nt, :pi_lb => x.pi_lb, :pi_ub => x.pi_ub, :cr_lb => ex.cr_lb, :cr_ub => ex.cr_ub)
     end
     haskey(ex, :prob) && push!(nt, :prob => ex.prob)
-    haskey(ex, :X) && push!(nt, :X => RArray(Matrix{Float64}(ex.X); dimnames=(nothing, ex.Xnames)))
-    haskey(ex, :Z) && push!(nt, :Z => RArray(Matrix{Float64}(ex.Z); dimnames=(nothing, ex.Znames)))
-    for k in (:tau2_level, :gamma2_level)         # R: columns of the table, before 'slab'
+    for k in (:tau2_level, :gamma2_level)         # R (predict.rma): out$tau2.level, out$gamma2.level come before out$X and out$slab
         haskey(ex, k) && push!(nt, k => ex[k])
     end
+    haskey(ex, :X) && push!(nt, :X => RArray(Matrix{Float64}(ex.X); dimnames=(nothing, ex.Xnames)))
+    haskey(ex, :Z) && push!(nt, :Z => RArray(Matrix{Float64}(ex.Z); dimnames=(nothing, ex.Znames)))
     push!(nt, :slab => _slabs(x), :digits => get(ex, :digits, nothing), :method => x.method, :transf => x.transf)
     for k in (:pred_type, :ddf, :pi_dist, :pi_ddf, :pi_se)
         haskey(ex, k) && push!(nt, k => ex[k])

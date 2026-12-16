@@ -319,7 +319,7 @@ function _list_columns(x, d)
         haskey(ex, :prob) && (push!(names, :prob); push!(cols, ex.prob))
         # R: rma.mv predict(tau2.levels / gamma2.levels) adds these columns ahead of X (they are formatted as text, not numbers)
         for k in (:tau2_level, :gamma2_level)
-            haskey(ex, k) && (push!(names, k); push!(cols, string.(ex[k])))
+            haskey(ex, k) && (push!(names, k); push!(cols, [ismissing(v) ? "NA" : string(v) for v in ex[k]]))   # R: NA_character_ prints as NA
         end
         nx = 0
         if haskey(ex, :X)
