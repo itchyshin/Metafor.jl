@@ -1165,6 +1165,37 @@ let af = joinpath(PIN_ROOT, "noise_wire_additions.json")
         end
     end
 end
+# 16 Dec 2026 (lane JA): two more pinned files. setaside_wire_additions_b.json (R2 for the rma_mv V_fe/ranef harness case, R5 for update with evaluate = FALSE; both owner decisions of 16 Dec 2026)
+# and setaside_wire_removals.json (18 stale R1 entries of rma_mv and RmaMv whose cases match R in the 16 Dec rerun). Their entries must carry the decision, point to evidence files that exist,
+# repeat no case of the pinned wire or of the first additions file, and every removal must name an entry of the pinned wire.
+let bf = joinpath(PIN_ROOT, "setaside_wire_additions_b.json"), rf = joinpath(PIN_ROOT, "setaside_wire_removals.json")
+    wire = JSON.parsefile(joinpath(PIN_ROOT, "setaside_wire.json"))
+    af = joinpath(PIN_ROOT, "setaside_wire_additions.json")
+    prev = isfile(af) ? JSON.parsefile(af)["additions"] : Dict{String,Any}()
+    if !isfile(bf)
+        push!(bad, "setaside_wire_additions_b.json is missing")
+    else
+        bytes2hex(SHA.sha256(read(bf))) == "9777b15bbe44717637412f6a68c03634668bcee54c58dd134d9760893654bf46" || push!(bad, "pinned file setaside_wire_additions_b.json changed")
+        for (name, w) in JSON.parsefile(bf)["additions"], (rid, xs) in w["cases"], x in xs
+            for ev in x["evidence"]
+                isfile(joinpath(PIN_ROOT, ev)) || push!(bad, "set-aside addition (b) $(x["case"]): evidence file $ev is missing")
+            end
+            c = strip(string(x["case"]))
+            any(y -> strip(string(get(y, "case", ""))) == c, get(get(get(wire, name, Dict()), "cases", Dict()), rid, [])) && push!(bad, "set-aside addition (b) $c repeats an entry of the pinned wire")
+            any(y -> strip(string(get(y, "case", ""))) == c, get(get(get(prev, name, Dict()), "cases", Dict()), rid, [])) && push!(bad, "set-aside addition (b) $c repeats an entry of the first additions file")
+            x["rule"] in ("R2", "R5") || push!(bad, "set-aside addition (b) $c: rule $(x["rule"]) is not one of the two ruled (R2, R5)")
+            occursin("Owner decision of 16 Dec 2026", x["note"]) || push!(bad, "set-aside addition (b) $c: the owner decision of 16 Dec 2026 is not cited")
+        end
+    end
+    if !isfile(rf)
+        push!(bad, "setaside_wire_removals.json is missing")
+    else
+        bytes2hex(SHA.sha256(read(rf))) == "95564628ec29bd52ef1e16d2317fc575ed240726747c64d44c39940df7f51596" || push!(bad, "pinned file setaside_wire_removals.json changed")
+        for (name, w) in JSON.parsefile(rf)["removals"], (rid, cs) in w["cases"], c in cs
+            any(y -> strip(string(get(y, "case", ""))) == c, get(get(get(wire, name, Dict()), "cases", Dict()), rid, [])) || push!(bad, "set-aside removal $c ($name / $rid) is not an entry of the pinned wire")
+        end
+    end
+end
 if isempty(bad)
     println("LINK CHECK PASSED")
 else
