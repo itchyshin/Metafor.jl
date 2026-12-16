@@ -1133,6 +1133,22 @@ let pf = joinpath(PIN_ROOT, "setaside_evidence_paths.json")
         end
     end
 end
+# 16 Dec 2026: setaside_wire_additions.json is pinned too; its entries must point to evidence files that exist, may not repeat a case of the pinned wire, and every R2 entry must carry the owner decision.
+let af = joinpath(PIN_ROOT, "setaside_wire_additions.json")
+    if !isfile(af)
+        push!(bad, "setaside_wire_additions.json is missing")
+    else
+        bytes2hex(SHA.sha256(read(af))) == "3ea35f48f538895d15d98ef9f65f5f3b2d335bdd6e8b5696e359feae6dd0e157" || push!(bad, "pinned file setaside_wire_additions.json changed")
+        wire = JSON.parsefile(joinpath(PIN_ROOT, "setaside_wire.json"))
+        for (name, w) in JSON.parsefile(af)["additions"], (rid, xs) in w["cases"], x in xs
+            for ev in x["evidence"]
+                isfile(joinpath(PIN_ROOT, ev)) || push!(bad, "set-aside addition $(x["case"]): evidence file $ev is missing")
+            end
+            any(y -> strip(string(get(y, "case", ""))) == x["case"], get(get(get(wire, name, Dict()), "cases", Dict()), rid, [])) && push!(bad, "set-aside addition $(x["case"]) repeats an entry of the pinned wire")
+            x["rule"] == "R2" && !occursin("Owner decision of 16 Dec 2026", x["note"]) && push!(bad, "set-aside addition $(x["case"]): an R2 entry without the owner decision")
+        end
+    end
+end
 if isempty(bad)
     println("LINK CHECK PASSED")
 else

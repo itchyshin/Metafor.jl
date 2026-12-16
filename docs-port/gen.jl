@@ -1887,6 +1887,24 @@ let f = joinpath(ROOT, "setaside_note_overrides.json")
         end
     end
 end
+# 16 Dec 2026: setaside_wire_additions.json appends set-aside entries without editing the pinned setaside_wire.json. The build STOPS if an added case is already in the wire
+# for that record, or if an entry has no "case", "rule", "evidence" or "note".
+let f = joinpath(ROOT, "setaside_wire_additions.json")
+    if isfile(f)
+        for (name, w) in JSON.parsefile(f)["additions"]
+            dst = get!(get!(SETASIDE_WIRE, name, Dict{String,Any}("cases" => Dict{String,Any}())), "cases", Dict{String,Any}())
+            for (rid, xs) in get(w, "cases", Dict())
+                have = Set(strip(string(get(x, "case", ""))) for x in get(dst, rid, []) if x isa AbstractDict)
+                lst = get!(dst, rid, Any[])
+                for x in xs
+                    all(k -> haskey(x, k) && !isempty(strip(string(x[k]))), ("case", "rule", "evidence", "note")) || error("setaside_wire_additions.json: an entry for $name / $rid lacks case, rule, evidence or note")
+                    strip(string(x["case"])) in have && error("setaside_wire_additions.json: $(x["case"]) is already in the wire for $rid")
+                    push!(lst, Dict{String,Any}(x))
+                end
+            end
+        end
+    end
+end
 # 16 Dec 2026 (L1b): setaside_wire.json itself is never edited (pinned). setaside_evidence_paths.json maps an old evidence path to a byte-identical copy under another name; only the path that is printed changes.
 let f = joinpath(ROOT, "setaside_evidence_paths.json")
     if isfile(f)
