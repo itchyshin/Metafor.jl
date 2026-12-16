@@ -1214,6 +1214,15 @@ function _glmm_fit_cmel(tab, X, fe, qe, QEconv, ml_res, ml_exact, k, p, method, 
         # R: method "T0": the coefficients and their var-cov matrix are those of the FE model, tau^2 = exp(par), se.tau2 = 0
         parm = vcat(bfe, parm[p + 1])
         hML = inv(vb_fe)
+    elseif !rpath && hesspack != "pracma" && (a_ = numderiv_ctrl(hessianCtrl, nothing); haskey(a_, "r") && a_["r"] === nothing)
+        # Ruling of 16 Dec 2026 (R2 read widely): R's default numDeriv Hessian of this objective (r = 16 Richardson steps)
+        # is dominated by rounding and integration noise, and R's own other settings (r = 4 to 10, hesspack "pracma",
+        # "calculus") contradict it (dat.bcg: QE.Wld 268.45 against 163.09, se 1e-5 to 1e-4 relative). With the default
+        # hessianCtrl the port therefore takes an accurate Hessian: numDeriv's Richardson scheme with r = 4, at the end
+        # point of the fit (as R evaluates its Hessian), on the same objective. This equals R's own result with
+        # control = list(hessianCtrl = list(r = 4)) (dat.bcg: se and se.tau2 to 1e-9 relative). An r given in
+        # hessianCtrl, hesspack = "pracma" and R's step-for-step path (dnchgcalc = "dnoncenhypergeom") keep R's recipe.
+        hML = numderiv_hessian(fobj, parm; method_args=numderiv_ctrl(hessianCtrl, 4))
     else
         hML = hess(fobj, parm_h)
     end
