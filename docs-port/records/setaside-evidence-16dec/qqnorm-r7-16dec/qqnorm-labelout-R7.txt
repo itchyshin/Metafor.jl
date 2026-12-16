@@ -1,0 +1,17 @@
+Rule R7, case qqnorm.labelout (record qqnorm_fresh): evidence
+=============================================================
+Case: qqnorm of the bcg risk-ratio fit (method DL), label = "out" (which switches the simulated envelope on), no seed. The stored R values and the port's values for the envelope
+differ by up to 0.086 (the points of the envelope polygon); the envelope is drawn from random numbers, and with no seed each side draws its own.
+
+1. Same seed on both sides, R and the port agree (3 seeds; the 26 y values of the envelope polygon): maximum absolute difference 2.7e-15.
+2. No seed: 100 runs of R and 100 runs of the port (files R-labelout.tsv, julia-labelout.tsv; scripts R-labelout.R, julia-labelout.jl, analyse-labelout.py).
+   R's own runs differ from each other by 0.05 to 0.29 (range over 100 runs, at positions 1, 5, 13, 26), as large as or larger than the stored gaps (largest 0.086); the port's mean of its 100 runs lies inside R's range at 26 of 26 positions, and its run-to-run spread equals R's.
+   A value that R gives in one unseeded run is therefore not a value any run of R repeats, and the port cannot be expected to equal it.
+Output of analyse-labelout.py:
+== labelout: polygon y, 26 values
+  seed1234: max |R - port| over 26 values = 2.22e-15
+  seed7: max |R - port| over 26 values = 2.44e-15
+  seed99: max |R - port| over 26 values = 2.66e-15
+  unseeded 100 runs each: port mean inside R's min..max for 26/26 positions; max |z| of (port mean - R mean)/(R sd/10) = 1.93
+  R run-to-run sd (positions 1,5,13,26): [0.0529, 0.0119, 0.0213, 0.0236]  port: [0.0486, 0.013, 0.0225, 0.0215]
+  R range (max-min) at positions 1,5,13,26: [0.289, 0.053, 0.115, 0.1]
