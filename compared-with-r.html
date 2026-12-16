@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-15 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-16 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-15, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-16, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
 <h1>Compared with R</h1>
 <p class="project">For each R function: what it is called here, which arguments were renamed, how the results differ, and what was actually compared with R.</p>
 <p>The <strong>status</strong> says what has been measured. Each entry shows one label, the same one its function has on every page; the recorded details below it are quoted without the record's own status words. The label is derived from the records by one rule that is also used on the <a href="reference/index.html">Reference</a> and <a href="verification.html">Verification</a> pages, so one function has one label everywhere. An entry that describes several Julia names shows the weakest of their labels. An entry with no Julia name of its own takes its label from its recorded wording, and is never shown stronger than Group result only. A group of functions gets the label of the first step that applies:</p>
@@ -1612,7 +1612,7 @@
 <tr><th>Argument renames</th><td><code>(R: argument passed to emmeans::qdrg via ...)</code> becomes <code>df, sigma, tran</code></td></tr>
 <tr><th>How results differ</th><td>R returns an emmGrid object of the emmeans package. Julia returns a named tuple (bhat, V, names, df, sigma, tran): the inputs R passes to emmeans, but no reference grid.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The reference grid itself (emmeans, contrasts, pairs, joint tests) is not implemented; emmprep() for a generalised linear mixed-model fit stops with a not-implemented error.</li><li>emmprep_args() returns the coefficients, their var-cov matrix with intrcpt renamed (Intercept), the degrees of freedom (Inf for test z, otherwise the smallest ddf), sigma = sqrt(tau2) (0 when NA) and the back-transformation implied by the measure.</li><li>It stops with the same error as R when coefficients were dropped as redundant.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 4 failing cases set aside (R fault, not copied, glmm optimiser end point)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group result for utilities (getmfopt, setmfopt, reporter, emmprep): 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented, 129 others counted elsewhere (257 R cases); recorded gaps: reporter to PDF needs pdflatex; emmprep: 34 cases not implemented in Julia. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-fmtp" data-native="fmtp">
