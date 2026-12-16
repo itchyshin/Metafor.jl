@@ -790,7 +790,13 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
         end
         ml_res = nothing
         if method == "ML" && lme4
-            ml_res = l4try(() -> _l4_cond_ml(famc, linkc, X, x1, n1v, off1, k, p, nAGQ, l4ctrl))
+            # For CM.EL this glmer() fit only gives the start of nlminb() on the exact-likelihood objective, which is not computed in
+            # R's arithmetic (BiasedUrn's density and integrate() are not reproduced bit for bit); starting it from lme4-exact
+            # values gains nothing and moves knife-edge fits (dat with two studies: R's nlminb stops with convergence = 1), so the
+            # lme4-order path (glmm_lme4_exact.jl) is not used here.
+            cmel_start = measure == "OR" && model == "CM.EL"
+            ml_res = l4try(() -> cmel_start ? GlmmROrder.without(() -> _l4_cond_ml(famc, linkc, X, x1, n1v, off1, k, p, nAGQ, l4ctrl)) :
+                                              _l4_cond_ml(famc, linkc, X, x1, n1v, off1, k, p, nAGQ, l4ctrl))
             ml_res === nothing && cannot("ML")
             # R: ll.QE - 1/2 * deviance(res.ML); the conditional models use logLik(res.ML) when ll.QE is NA
             ll_ML = QEconv ? ll_QE - 0.5 * ml_res.dev_cond : onegrp ? NaN : ml_res.ll
