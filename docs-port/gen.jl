@@ -59,7 +59,7 @@ end
 
 # 16 Dec 2026 (merge C, review of merge B): the Julia commits named in record text (c37b705, 8b4bf7f, 785d036, 83303c0, b0a18f4, 0795b67) are local commits of the porting work and are not on GitHub. A page marks each as
 # "local commit <sha>" (text only, never inside a tag); check.jl rejects an unmarked sha. 0031b3e is R metafor's own commit (published) and stays as it is.
-const LOCAL_COMMITS = ["c37b705", "8b4bf7f", "785d036", "83303c0", "b0a18f4", "0795b67"]
+const LOCAL_COMMITS = ["c37b705", "8b4bf7f", "785d036", "83303c0", "b0a18f4", "0795b67", "0800ed7"]
 function local_commits_html(h::AbstractString)
     io = IOBuffer()
     for s in split(h, r"(?=<)|(?<=>)")   # tag and text segments
