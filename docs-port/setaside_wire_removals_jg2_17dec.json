@@ -1,0 +1,17 @@
+{
+ "_note": "17 Dec 2026 (lane jl-jg2-16dec): removals from the pinned setaside_wire.json, read by gen.jl in the same block as setaside_wire_removals_glmm_16dec.json; the wire files stay byte-identical. Each name lists the record ids and the case ids of the entries retired because the case now matches R in the rerun of its lane on the merged tree; per-case evidence in the file named under \"evidence\". Owner decision of 16 Dec 2026. Noise entries are not touched (the noise wires have no removal mechanism).",
+ "removals": {
+  "coef": {
+   "reason": "In the rerun on 17 Dec 2026 of the lane that holds the record (frozen runner, oracle and compare script; only the Julia source path changed, to the merged tree of 16 Dec 2026, where the rma_glmm lane L2 and the rma.mv R-order path L3 are in), the case below matches R within the record's tolerance, and it failed in the run behind the published record. A set-aside entry for a case that matches R is stale, and the wire must list exactly the record's unmatched cases (the rule used since the first owner ruling), so the stale entry would keep the record from being counted. The pinned wire is not edited; the entry is dropped here, and gen.jl stops unless the entries left for each record are exactly the record's unmatched cases. Owner decision of 16 Dec 2026: retire the set-aside entries of cases that now pass, through a new pinned removals file with per-case evidence. Per-case table: the evidence file (old run: fail with the first recorded difference; new run: match, with the largest relative gap). Cases: the two rma_glmm UM.FS coefficient cases (R3/R4 entries) of the record coef_fresh. The three rma.ls cases of the record stay set aside (R1).",
+   "evidence": [
+    "records/setaside-evidence-17dec/jg2-removals-17dec/evidence-removed-cases.tsv"
+   ],
+   "cases": {
+    "coef_fresh": [
+     "coef/GL_umfs",
+     "coef/GL_umfs_t"
+    ]
+   }
+  }
+ }
+}
