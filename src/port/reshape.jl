@@ -202,19 +202,20 @@ _aschar(f::RFactor) = labels(f)
 # strength, with punctuation not ignored: three levels compared one after the other over the whole string
 # (primary: the letter; secondary: accents and letter variants such as ø, ł, ß; tertiary: case and forms such as ª, ²).
 # The weights of each character come from ICU itself (src/port/collation_root.jl, made by
-# test/port/make_collation_root.R; the Japanese blocks in src/port/collation_root_ja.jl, test/port/make_collation_ja.R): Latin (with ligatures and letters such as æ, œ, ß, ø, đ, ł, þ, ŋ), Greek, Cyrillic,
+# test/port/make_collation_root.R; the Japanese blocks in src/port/collation_root_ja.jl, test/port/make_collation_ja.R; further scripts in src/port/collation_root_more.jl, test/port/make_collation_more.R): Latin (with ligatures and letters such as æ, œ, ß, ø, đ, ł, þ, ŋ), Greek, Cyrillic,
 # punctuation, symbols and digits, and kana, Japanese punctuation and half-width and full-width forms. A precomposed letter is compared through its canonical decomposition (as ICU does).
 # Characters outside the table come after all of these, by code point. Equal at all three levels: code point order.
 # Checked against R 4.6.0 in en_AU.UTF-8 (ICU 78.1): test/port/runtests_jlfix10.jl, test/port/runtests_jlfix11.jl.
 # R in the C locale (LC_COLLATE=C) sorts by byte instead ("Banana" before "apple"); that is not followed.
 include("collation_root.jl")
 include("collation_root_ja.jl")   # kana, Japanese punctuation, half-width and full-width forms (lane JH)
+include("collation_root_more.jl") # Armenian, Hebrew, Arabic, Devanagari, Georgian, Hangul, Greek extended (lane JH)
 const _COLL_ROOT = Ref{Dict{Char,NTuple{3,Vector{UInt8}}}}()
 function _coll_root()
     isassigned(_COLL_ROOT) && return _COLL_ROOT[]
     d = Dict{Char,NTuple{3,Vector{UInt8}}}()
     _hexbytes(s) = UInt8[parse(UInt8, s[i:i+1]; base=16) for i in 1:2:length(s)]
-    for data in (_COLL_ROOT_DATA, _COLL_ROOT_DATA_JA), ln in eachline(IOBuffer(data))
+    for data in (_COLL_ROOT_DATA, _COLL_ROOT_DATA_JA, _COLL_ROOT_DATA_MORE), ln in eachline(IOBuffer(data))
         isempty(ln) && continue
         f = split(ln, '|')
         d[Char(parse(UInt32, f[1]; base=16))] = (_hexbytes(f[2]), _hexbytes(f[3]), _hexbytes(f[4]))

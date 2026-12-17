@@ -8,7 +8,13 @@ oc <- stri_opts_collator(locale="root")
 key <- function(s) as.integer(charToRaw(stri_sort_key(s, opts_collator=oc)))
 split_levels <- function(k) { i <- which(k == 1L); list(p=k[seq_len(i[1]-1)], s=k[(i[1]+1):(i[2]-1)][seq_len(max(0,i[2]-i[1]-1))], t=k[-(1:i[2])]) }
 dec <- function(b, lo, mid, hi) { out <- integer(0); for (x in b) { if (x >= 5 && x < mid) out <- c(out, rep(5L, x-4)) else if (x >= mid && x <= hi) out <- c(out, rep(5L, hi+1-x)) else out <- c(out, x) }; out }
-dsec <- function(b) dec(b, 5, 0x25, 0x45)
+# A secondary weight whose lead byte is E2 or higher is two bytes long (ICU writes the high byte, then the low byte); the low byte
+# can lie in the range of the common-weight counts and must not be read as one (the Hebrew points and Arabic marks).
+dsec <- function(b) { out <- integer(0); i <- 1
+  while (i <= length(b)) { x <- b[i]
+    if (x >= 0xE2) { out <- c(out, b[i:min(i+1, length(b))]); i <- i + 2 }
+    else { out <- c(out, dec(x, 5, 0x25, 0x45)); i <- i + 1 } }
+  out }
 dter <- function(b) dec(b, 5, 0x65, 0xC5)
 cps <- c(0x3000:0x30FF, 0x31F0:0x31FF, 0x3200:0x33FF, 0xFF00:0xFFEF)
 ch <- intToUtf8(cps, multiple=TRUE)
