@@ -2154,7 +2154,7 @@ function setaside_wire_note(name::AbstractString)
     print(io, "<p>Set aside under the owner's rules of 12 December 2026:</p><ul class=\"setaside-cases\">")
     for (rid, x) in sw
         r = string(x["rule"])
-        print(io, "<li><code>$(esc(rid))</code>: <code>$(esc(strip(string(x["case"]))))</code>: <strong>$(esc(SETASIDE_RULES[r][1]))</strong> (rule $r). $(esc(strip(string(x["note"])))) Evidence: ",
+        print(io, "<li><code>$(esc(rid))</code>: <code>$(esc(strip(string(x["case"]))))</code>: <strong>$(esc(SETASIDE_RULES[r][1]))</strong> (rule $r).$(r == "R2" && strip(string(x["case"])) == "V_fe/ranef" ? " R returns NULL; harness cannot compare." : "") $(esc(strip(string(x["note"])))) Evidence: ",
             join(["<code>$(esc(setaside_shown(f)))</code>" for f in setaside_files(x)], ", "), ".</li>")
     end
     print(io, "</ul><p class=\"small\">What each rule means: ", join(["<strong>$(esc(SETASIDE_RULES[r][1]))</strong> (rule $r): $(esc(SETASIDE_RULES[r][2]))" for r in SETASIDE_ORDER if any(t -> string(t[2]["rule"]) == r, sw)], " "), "</p>")

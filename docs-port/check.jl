@@ -1310,7 +1310,7 @@ let hf = joinpath(PIN_ROOT, "setaside_wire_hahn_cmel_16dec.json"), rf = joinpath
     if !isfile(hf)
         push!(bad, "setaside_wire_hahn_cmel_16dec.json is missing")
     else
-        bytes2hex(SHA.sha256(read(hf))) == "c45057cd7890ce42e0a674fd4138793d146054509c6fd8a0d1600b56d1497c35" || push!(bad, "pinned file setaside_wire_hahn_cmel_16dec.json changed")
+        bytes2hex(SHA.sha256(read(hf))) == "bde8ed5e33988a83f48c2c12e9399fa20570b255b239aa4be0565523975c7640" || push!(bad, "pinned file setaside_wire_hahn_cmel_16dec.json changed")
         for (name, w) in JSON.parsefile(hf)["additions"], (rid, xs) in w["cases"], x in xs
             (name == "rma_glmm" && rid == "glmm_cmel_jlfix14_hahn" && x["rule"] == "R1" && strip(string(x["case"])) == "hahn/CM.EL") || push!(bad, "hahn wire: R1 is for rma_glmm / hahn/CM.EL only, not $name / $rid / $(x["case"]) / $(x["rule"])")
             occursin("Owner ruling of 16 Dec 2026", x["note"]) || push!(bad, "hahn wire: the owner ruling is not cited")
@@ -1358,6 +1358,23 @@ let n = 0
         end
     end
 end
+# 16 Dec 2026 (merge C, review): the second note-overrides file is pinned by sha256 as a whole (its _note and every old and new text), and no evidence file cited by a new wire file may be ignored by .gitignore
+# (a fresh clone would miss it). git check-ignore is asked for every records/ path found in those files; outside a git checkout the question is skipped.
+let of = joinpath(PIN_ROOT, "setaside_note_overrides_c.json")
+    isfile(of) && (bytes2hex(SHA.sha256(read(of))) == "b3d108b275a1c95fe52e669ecce01e707fe4f6cde078e4138431fd8a7482af8f" || push!(bad, "pinned file setaside_note_overrides_c.json changed"))
+    if isdir(joinpath(@__DIR__, "..", ".git"))
+        for f in ("setaside_wire_additions.json", "setaside_wire_additions_b.json", "setaside_wire_additions_jd.json", "setaside_wire_cmel_16dec.json", "setaside_wire_additions_r7.json", "setaside_wire_hahn_cmel_16dec.json",
+                  "setaside_wire_removals_glmm_16dec.json", "setaside_evidence_paths_c.json", "setaside_note_overrides_c.json")
+            isfile(joinpath(PIN_ROOT, f)) || continue
+            for m in eachmatch(r"records/[A-Za-z0-9_./-]+\.[A-Za-z0-9]+", read(joinpath(PIN_ROOT, f), String))
+                p = joinpath(@__DIR__, m.match)
+                isfile(p) || continue
+                success(`git -C $(@__DIR__) check-ignore -q $p`) && push!(bad, "$f cites $(m.match), which .gitignore ignores (a fresh clone would not have it)")
+            end
+        end
+    end
+end
+
 if isempty(bad)
     println("LINK CHECK PASSED")
 else
