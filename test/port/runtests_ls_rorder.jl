@@ -131,7 +131,7 @@ withintol(a, b) = length(a) == length(b) && all(i -> (isnan(a[i]) && isnan(b[i])
 
 if ARM_MAC && MP.MvROrder.available()
     @testset "ls_rorder: fits against R at the lane tolerance (macOS arm64)" begin
-        nbit = 0; ntot = 0
+        nbit = Dict{String,Int}(); ntot = Ref(0)
         for id in MODELS
             @testset "$id" begin
                 if haskey(T, (id, "ERR"))
@@ -141,11 +141,11 @@ if ARM_MAC && MP.MvROrder.available()
                     for (nm, v) in q
                         @test withintol(v, T[(id, nm)])
                     end
-                    global ntot += 1; global nbit += all(nm -> sameall(q[nm], T[(id, nm)]), keys(q))
+                    ntot[] += 1; for nm in keys(q); nbit[nm] = get(nbit, nm, 0) + sameall(q[nm], T[(id, nm)]); end
                 end
             end
         end
-        @info "ls_rorder: $nbit of $ntot fits bit-identical to R in all of beta, alpha, vb, va, tau2, QS, QM"
+        @info "ls_rorder: fits bit-identical to R, of $(ntot[]): " * join(["$(split(nm, '.')[2]) $(nbit[nm])" for nm in sort(collect(keys(nbit)))], ", ")
     end
 
     @testset "ls_rorder: default arithmetic unchanged when switched off (golden values of the arithmetic of 16 Dec 2026, macOS arm64)" begin

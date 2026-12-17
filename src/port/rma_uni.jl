@@ -1694,6 +1694,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
     alpha_fix_v = Bool[]
     tau2 = tau2v
     if isls
+        ro_ls = _lsr_on() && !optbeta && link == "log"     # rma.ls default fit (log link, beta from the weighted fit) in R's order of arithmetic (ls_rorder.jl)
         Zm_ = Zm
         coef_na_Z = _redundant(Zm_)
         Z_f_ = Z_f
@@ -1735,7 +1736,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
                 mZ[j, j] = is_d[j] ? 1.0 : 1 / sdZ[j - 1]
             end
             for j in 2:q
-                is_d[j] || (Zopt[:, j] = (Zm_[:, j] .- meanZ[j - 1]) ./ sdZ[j - 1])
+                is_d[j] || (Zopt[:, j] = ro_ls ? _lsr_scale(Zm_[:, j]) : (Zm_[:, j] .- meanZ[j - 1]) ./ sdZ[j - 1])
             end
         end
         # fixed alpha values (R: 'alpha' argument; NA = estimate); given on the original scale, rescaled with diag(inv(mZ))
@@ -1763,7 +1764,9 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
         # regression of the log squared residuals are then skipped
         alpha_init_eff = (k == 1 && Z_int_only) ? -10000.0 : con[:alpha_init]
         a0 = Float64[]
-        if alpha_init_eff === nothing
+        if alpha_init_eff === nothing && ro_ls
+            a0 = _lsr_alpha_init(yi, vi, Matrix{Float64}(X), Matrix{Float64}(Zopt))
+        elseif alpha_init_eff === nothing
             fit0 = with_logger(NullLogger()) do
                 rma_uni(yi, vi; mods=X, intercept=false, method="HE", skipr2=true)
             end
@@ -1785,7 +1788,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
         mapinv(a, lb, ub) = (isinf(lb) || isinf(ub)) ? a : log((a - lb) / (ub - a))
         dmap(u, lb, ub) = (isinf(lb) || isinf(ub)) ? 1.0 : (ub - lb) * exp(-u) / (1 + exp(-u))^2
         reml = method == "REML"
-        negll(a) = _ll_rma_ls(a, yi, vi, X, Zopt, reml, con[:REMLf], con[:tau2_min], con[:tau2_max])
+        negll(a) = _ll_rma_ls_sel(a, yi, vi, X, Zopt, reml, con[:REMLf], con[:tau2_min], con[:tau2_max])
         grad(a) = _ll_rma_ls_grad(a, yi, vi, X, Zopt, reml)
         free = findall(isnan, afix)
         expand(af) = (a = copy(afix); a[free] = af; a)
@@ -1795,7 +1798,9 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
             # R: nlminb(start = alpha.init, .ll.rma.ls, control = optcontrol) over all q coefficients (a bounded one on
             # its logit scale); a fixed coefficient stays in the parameter vector and is overwritten inside the objective.
             # Then .chkconv(): an error unless the convergence code is 0 (permutest and profile drop such a refit, as R does).
-            res_nl = _nlminb_fit(u -> negll(fixa(mapf.(u, amin, amax))), mapinv.(a0, amin, amax), optcontrol; verbose=vlev > 0, help="rma")
+            res_nl = _lsr_with_nlminb() do     # R-order path: nlminb's ddot / dnrm2 from vecLib (scoped to this call)
+                _nlminb_fit(u -> negll(fixa(mapf.(u, amin, amax))), mapinv.(a0, amin, amax), optcontrol; verbose=vlev > 0, help="rma")
+            end
         end
         # R: optim(par = alpha.init, .ll.rma.ls, method = optmethod, control = optcontrol) with the default numerical
         # gradient, over all q coefficients (a bounded one on its logit scale), then .chkconv(): an error unless the
@@ -1840,7 +1845,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
             # R: method.args = con$hessianCtrl (r = 8 unless given), numderiv.jl
             Hf = numderiv_hessian(af -> negll(expand(af)), a_hat[free]; method_args=numderiv_ctrl(con[:hessianCtrl], 8))
             H[free, free] = Hf
-            iH = _chol2inv(Hf)
+            iH = ro_ls ? _lsr_chol2inv(Hf) : _chol2inv(Hf)
             if iH === nothing || any(!isfinite, iH)
                 @warn "Error when trying to invert the Hessian."
             else
@@ -1852,14 +1857,15 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
         alpha_hat = copy(a_hat)
         va = vcov_a
         if mZ !== nothing
-            alpha_hat = mZ * a_hat
+            _ro = ro_ls
+            alpha_hat = _ro ? vec(MvROrder.mm(Matrix{Float64}(mZ), _lsr_col(a_hat))) : mZ * a_hat
             fixd = isnan.(afix) .== false
             if any(fixd)
                 va = copy(va); va[fixd, :] .= 0.0; va[:, fixd] .= 0.0
-                va = mZ * va * mZ'
+                va = _ro ? MvROrder.mm(MvROrder.mm(Matrix{Float64}(mZ), va), Matrix{Float64}(transpose(mZ))) : mZ * va * mZ'
                 va[fixd, :] .= NaN; va[:, fixd] .= NaN
             else
-                va = mZ * va * mZ'
+                va = _ro ? MvROrder.mm(MvROrder.mm(Matrix{Float64}(mZ), va), Matrix{Float64}(transpose(mZ))) : mZ * va * mZ'
             end
         end
         # R: warn when an estimate sits at one of its bounds
@@ -1872,7 +1878,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
         att_idx = _set_btt(att, q, Z_incl, znames)
         m_alpha = length(att_idx)
         ddf_alpha = test in ("knha", "adhoc", "t") ? k - q : missing
-        QS = any(isnan, va[att_idx, att_idx]) ? NaN : _wald_form(alpha_hat[att_idx], va[att_idx, att_idx])
+        QS = any(isnan, va[att_idx, att_idx]) ? NaN : (ro_ls ? _lsr_wald(alpha_hat[att_idx], va[att_idx, att_idx]) : _wald_form(alpha_hat[att_idx], va[att_idx, att_idx]))
         se_alpha = sqrt.(diag(va))
         zval_alpha = alpha_hat ./ se_alpha
         if test in ("knha", "adhoc", "t")
@@ -1889,7 +1895,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
         end
         ci_lb_alpha = alpha_hat .- crit_alpha .* se_alpha
         ci_ub_alpha = alpha_hat .+ crit_alpha .* se_alpha
-        tau2 = link == "log" ? exp.(Zfull * alpha_hat) : Zfull * alpha_hat
+        tau2 = link == "log" ? (ro_ls ? MvROrder.lexp.(vec(MvROrder.mm(Matrix{Float64}(Zfull), _lsr_col(alpha_hat)))) : exp.(Zfull * alpha_hat)) : Zfull * alpha_hat
         znames_u = znames
     end
     _isFE(method) && (tau2 = 0.0)

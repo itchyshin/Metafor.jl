@@ -68,6 +68,7 @@ include("port/mv_rorder.jl")      # rma_mv in R's arithmetic: default on for mac
 include("port/nlminb_drmnf.jl")   # R's nlminb(): PORT routine DRMNF (submodule NlminbDrmnf)
 include("port/optim_s2.jl")
 include("port/rma_uni.jl")
+include("port/ls_rorder.jl")      # rma.ls (log link) in R's arithmetic: default on for macOS arm64 when vecLib and R's libRlapack are found, off elsewhere (METAFOR_LS_VECLIB=0 opts out, =1 forces)
 include("port/rma_ls_extras.jl")  # location-scale: link="identity", optbeta, randhet (JLFIX12)
 include("port/uni_methods.jl")
 include("port/rma_mh_peto.jl")
