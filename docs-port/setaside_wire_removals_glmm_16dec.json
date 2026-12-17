@@ -1,0 +1,154 @@
+{
+ "_note": "16 Dec 2026 (merge C of the rma_glmm lane L2): removals from the pinned setaside_wire.json and the additions files, read by gen.jl after all additions and after the JA and JC changes; the wire files stay byte-identical. Each name lists the record ids and the case ids of the entries retired because the case now matches R; per-case evidence in the file named under \"evidence\". Owner decision of 16 Dec 2026.",
+ "removals": {
+  "RmaGlmm": {
+   "reason": "In the rerun of the glmm fits and the glmm result methods on 16 Dec 2026 (default arithmetic on macOS arm64, where the glmer() fits of rma_glmm use lme4's own order of arithmetic), 23 cases of the record glmm_fits_fresh (UM.FS, FE with test t and with level 90, UM.RS) and the UM.RS fit case of the record glmm_fresh match R within the record's tolerance. They were set aside under R3 (printed digit flip) or R4 (glmm optimiser end point). The five CM.EL cases of glmm_fits_fresh and the CM.EL case of glmm_fresh stay set aside. A set-aside entry for a case that matches R is stale, and the wire must list exactly the record's unmatched cases (the rule used since the first owner ruling), so it would keep the record from being counted. The pinned wire is not edited; the entries are dropped here, and gen.jl stops unless the entries left for each record are exactly the record's unmatched cases. Owner decision of 16 Dec 2026: retire the set-aside entries of cases that now pass, through a new pinned removals file with per-case evidence. Per-case table: the evidence file (old run: fail with the first recorded difference; new run: match, with the largest relative gap).",
+   "evidence": [
+    "records/setaside-evidence-16dec/glmm-removals-16dec/evidence-removed-cases.tsv"
+   ],
+   "cases": {
+    "glmm_fits_fresh": [
+     "G_FS_lvl90/coef",
+     "G_FS_lvl90/deviance",
+     "G_FS_lvl90/fit",
+     "G_FS_lvl90/fitstats",
+     "G_FS_lvl90/fitted",
+     "G_FS_lvl90/predict",
+     "G_FS_lvl90/residuals",
+     "G_FS_lvl90/vcov",
+     "G_FS_t/coef",
+     "G_FS_t/deviance",
+     "G_FS_t/fitstats",
+     "G_FS_t/fitted",
+     "G_FS_t/residuals",
+     "G_FS_t/vcov",
+     "G_UM.FS/coef",
+     "G_UM.FS/deviance",
+     "G_UM.FS/fitstats",
+     "G_UM.FS/fitted",
+     "G_UM.FS/residuals",
+     "G_UM.FS/vcov",
+     "G_UM.RS/fit",
+     "G_UM.RS/print",
+     "G_UM.RS/summary"
+    ],
+    "glmm_fresh": [
+     "G_UM.RS/fit"
+    ]
+   }
+  },
+  "SummaryRma": {
+   "reason": "In the rerun of the text and print comparison on 16 Dec 2026 the two cases V_kon/print-ranef and V_kon_mods/print-ranef of the record print_fresh match R, so the record has no unmatched case. A set-aside entry for a case that matches R is stale, and the wire must list exactly the record's unmatched cases (the rule used since the first owner ruling), so it would keep the record from being counted. The pinned wire is not edited; the entries are dropped here, and gen.jl stops unless the entries left for each record are exactly the record's unmatched cases. Owner decision of 16 Dec 2026: retire the set-aside entries of cases that now pass, through a new pinned removals file with per-case evidence. Per-case table: the evidence file (old run: fail with the first recorded difference; new run: match, with the largest relative gap).",
+   "evidence": [
+    "records/setaside-evidence-16dec/glmm-removals-16dec/evidence-removed-cases.tsv"
+   ],
+   "cases": {
+    "print_fresh": [
+     "V_kon/print-ranef",
+     "V_kon_mods/print-ranef"
+    ]
+   }
+  },
+  "SummaryRmaX": {
+   "reason": "In the rerun of the text and print comparison on 16 Dec 2026 the two cases V_kon/print-ranef and V_kon_mods/print-ranef of the record print_fresh match R, so the record has no unmatched case. A set-aside entry for a case that matches R is stale, and the wire must list exactly the record's unmatched cases (the rule used since the first owner ruling), so it would keep the record from being counted. The pinned wire is not edited; the entries are dropped here, and gen.jl stops unless the entries left for each record are exactly the record's unmatched cases. Owner decision of 16 Dec 2026: retire the set-aside entries of cases that now pass, through a new pinned removals file with per-case evidence. Per-case table: the evidence file (old run: fail with the first recorded difference; new run: match, with the largest relative gap).",
+   "evidence": [
+    "records/setaside-evidence-16dec/glmm-removals-16dec/evidence-removed-cases.tsv"
+   ],
+   "cases": {
+    "print_fresh": [
+     "V_kon/print-ranef",
+     "V_kon_mods/print-ranef"
+    ]
+   }
+  },
+  "as_data_frame_list_confint": {
+   "reason": "In the rerun of the list.rma coercions on 16 Dec 2026 the case adf/CI_Mv (set aside under R1) matches R. The entry adf/CI_Sbeta stays set aside. A set-aside entry for a case that matches R is stale, and the wire must list exactly the record's unmatched cases (the rule used since the first owner ruling), so it would keep the record from being counted. The pinned wire is not edited; the entries are dropped here, and gen.jl stops unless the entries left for each record are exactly the record's unmatched cases. Owner decision of 16 Dec 2026: retire the set-aside entries of cases that now pass, through a new pinned removals file with per-case evidence. Per-case table: the evidence file (old run: fail with the first recorded difference; new run: match, with the largest relative gap).",
+   "evidence": [
+    "records/setaside-evidence-16dec/glmm-removals-16dec/evidence-removed-cases.tsv"
+   ],
+   "cases": {
+    "as_data_frame_list_confint_coercion_fresh": [
+     "adf/CI_Mv"
+    ]
+   }
+  },
+  "predict": {
+   "reason": "In the rerun on 16 Dec 2026 the case V_kon_mods/predict of the record methods_predict_fresh matches R, so the record has no unmatched case. A set-aside entry for a case that matches R is stale, and the wire must list exactly the record's unmatched cases (the rule used since the first owner ruling), so it would keep the record from being counted. The pinned wire is not edited; the entries are dropped here, and gen.jl stops unless the entries left for each record are exactly the record's unmatched cases. Owner decision of 16 Dec 2026: retire the set-aside entries of cases that now pass, through a new pinned removals file with per-case evidence. Per-case table: the evidence file (old run: fail with the first recorded difference; new run: match, with the largest relative gap).",
+   "evidence": [
+    "records/setaside-evidence-16dec/glmm-removals-16dec/evidence-removed-cases.tsv"
+   ],
+   "cases": {
+    "methods_predict_fresh": [
+     "V_kon_mods/predict"
+    ]
+   }
+  },
+  "print_rma_glmm": {
+   "reason": "In the rerun of 16 Dec 2026 (default arithmetic on macOS arm64) 10 cases of the record glmm_methods_fresh (7 UM.FS cases, 3 UM.RS print and summary cases) match R within the record's tolerance. They were set aside under R3 or R4. The four CM.EL cases stay set aside. A set-aside entry for a case that matches R is stale, and the wire must list exactly the record's unmatched cases (the rule used since the first owner ruling), so it would keep the record from being counted. The pinned wire is not edited; the entries are dropped here, and gen.jl stops unless the entries left for each record are exactly the record's unmatched cases. Owner decision of 16 Dec 2026: retire the set-aside entries of cases that now pass, through a new pinned removals file with per-case evidence. Per-case table: the evidence file (old run: fail with the first recorded difference; new run: match, with the largest relative gap).",
+   "evidence": [
+    "records/setaside-evidence-16dec/glmm-removals-16dec/evidence-removed-cases.tsv"
+   ],
+   "cases": {
+    "glmm_methods_fresh": [
+     "G_UM.FS/coef",
+     "G_UM.FS/deviance",
+     "G_UM.FS/fitstats",
+     "G_UM.FS/fitted",
+     "G_UM.FS/predict-lvl90",
+     "G_UM.FS/residuals",
+     "G_UM.FS/vcov",
+     "G_UM.RS/print",
+     "G_UM.RS/print-showfit",
+     "G_UM.RS/summary"
+    ]
+   }
+  },
+  "rma_glmm": {
+   "reason": "In the rerun of the glmm fits and the glmm result methods on 16 Dec 2026 (default arithmetic on macOS arm64, where the glmer() fits of rma_glmm use lme4's own order of arithmetic), 23 cases of the record glmm_fits_fresh (UM.FS, FE with test t and with level 90, UM.RS) and the UM.RS fit case of the record glmm_fresh match R within the record's tolerance. They were set aside under R3 (printed digit flip) or R4 (glmm optimiser end point). The five CM.EL cases of glmm_fits_fresh and the CM.EL case of glmm_fresh stay set aside. A set-aside entry for a case that matches R is stale, and the wire must list exactly the record's unmatched cases (the rule used since the first owner ruling), so it would keep the record from being counted. The pinned wire is not edited; the entries are dropped here, and gen.jl stops unless the entries left for each record are exactly the record's unmatched cases. Owner decision of 16 Dec 2026: retire the set-aside entries of cases that now pass, through a new pinned removals file with per-case evidence. Per-case table: the evidence file (old run: fail with the first recorded difference; new run: match, with the largest relative gap).",
+   "evidence": [
+    "records/setaside-evidence-16dec/glmm-removals-16dec/evidence-removed-cases.tsv"
+   ],
+   "cases": {
+    "glmm_fits_fresh": [
+     "G_FS_lvl90/coef",
+     "G_FS_lvl90/deviance",
+     "G_FS_lvl90/fit",
+     "G_FS_lvl90/fitstats",
+     "G_FS_lvl90/fitted",
+     "G_FS_lvl90/predict",
+     "G_FS_lvl90/residuals",
+     "G_FS_lvl90/vcov",
+     "G_FS_t/coef",
+     "G_FS_t/deviance",
+     "G_FS_t/fitstats",
+     "G_FS_t/fitted",
+     "G_FS_t/residuals",
+     "G_FS_t/vcov",
+     "G_UM.FS/coef",
+     "G_UM.FS/deviance",
+     "G_UM.FS/fitstats",
+     "G_UM.FS/fitted",
+     "G_UM.FS/residuals",
+     "G_UM.FS/vcov",
+     "G_UM.RS/fit",
+     "G_UM.RS/print",
+     "G_UM.RS/summary"
+    ],
+    "glmm_fresh": [
+     "G_UM.RS/fit"
+    ]
+   }
+  },
+  "vcov_mat": {
+   "reason": "In the rerun of the list.rma coercions on 16 Dec 2026 the case vcov/V_G0_fitted (set aside under R4, a glmm fit) matches R. The other two entries (V_Ls_fixed, V_Hor_resid) stay set aside. A set-aside entry for a case that matches R is stale, and the wire must list exactly the record's unmatched cases (the rule used since the first owner ruling), so it would keep the record from being counted. The pinned wire is not edited; the entries are dropped here, and gen.jl stops unless the entries left for each record are exactly the record's unmatched cases. Owner decision of 16 Dec 2026: retire the set-aside entries of cases that now pass, through a new pinned removals file with per-case evidence. Per-case table: the evidence file (old run: fail with the first recorded difference; new run: match, with the largest relative gap).",
+   "evidence": [
+    "records/setaside-evidence-16dec/glmm-removals-16dec/evidence-removed-cases.tsv"
+   ],
+   "cases": {
+    "vcov_mat_coercion_fresh": [
+     "vcov/V_G0_fitted"
+    ]
+   }
+  }
+ }
+}

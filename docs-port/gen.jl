@@ -57,6 +57,25 @@ function fname(name::String, istype::Bool)
     istype ? "$(base)-class.html" : "$(base).html"
 end
 
+# 16 Dec 2026 (merge C, review of merge B): the Julia commits named in record text (c37b705, 8b4bf7f, 785d036, 83303c0, b0a18f4, 0795b67) are local commits of the porting work and are not on GitHub. A page marks each as
+# "local commit <sha>" (text only, never inside a tag); check.jl rejects an unmarked sha. 0031b3e is R metafor's own commit (published) and stays as it is.
+const LOCAL_COMMITS = ["c37b705", "8b4bf7f", "785d036", "83303c0", "b0a18f4", "0795b67"]
+function local_commits_html(h::AbstractString)
+    io = IOBuffer()
+    for s in split(h, r"(?=<)|(?<=>)")   # tag and text segments
+        if startswith(s, "<")
+            print(io, s)
+        else
+            s = String(s)
+            for sha in LOCAL_COMMITS
+                s = replace(s, Regex("(?<!local )commit " * sha * "(?![0-9A-Za-z_-])") => "local commit " * sha)
+                s = replace(s, Regex("(?<![0-9A-Za-z./_-])(?<!commit )" * sha * "(?![0-9A-Za-z_-])") => "local commit " * sha)
+            end
+            print(io, s)
+        end
+    end
+    String(take!(io))
+end
 const PAGES = Dict{String,String}()          # relative path => html
 const PAGE_TITLES = Dict{String,String}()
 
@@ -1873,13 +1892,16 @@ let f = joinpath(ROOT, "noise_wire_additions.json")
 end
 # 16 Dec 2026 (L3b): the Mac-only notice. The comparisons behind the labels of these four names (and the rma_mv rows of the Verification page) were run on macOS arm64,
 # where rma_mv uses R's order of arithmetic by default. check.jl requires the notice (id mv-rorder-notice) on exactly these pages and on verification.html.
-const MV_RORDER_NAMES = ["confint_rma_mv", "SummaryRmaMv", "rstandard", "rstudent"]
+# 16 Dec 2026 (merge C): as_data_frame_confint and as_data_frame_list_confint are added: in the rerun of the list.rma coercions on macOS arm64 the rma_mv confint cases adf/CI_Mv and adf/CI_Mv_s1 match R (they did not in the earlier run), which is the R-order path of rma_mv.
+# 16 Dec 2026 (merge C, review of merge B): rma_mv, RmaMv, cooks_distance and dfbetas are added: they are Measured only on the macOS arm64 rerun with the R-order path of rma_mv on (rma_mv_fits_fresh 741 of 742; the retired cooks_distance and dfbetas cases match only on that path).
+const MV_RORDER_NAMES = ["confint_rma_mv", "SummaryRmaMv", "rstandard", "rstudent", "as_data_frame_confint", "as_data_frame_list_confint", "rma_mv", "RmaMv", "cooks_distance", "dfbetas"]
 const MV_RORDER_NOTICE = "Measured on macOS arm64. There, rma_mv uses R's call order and vecLib arithmetic by default, provided R's own libRlapack library is also found (rma_mv fits are about 1.4 times slower); on other systems, or on a Mac where R's libRlapack is not found, the earlier path is used silently and the comparison with R behind this label was not run there. METAFOR_MV_VECLIB=0 opts out; =1 opts in."
 mv_rorder_notice_html() = "<p class=\"note\" id=\"mv-rorder-notice\"><strong>Platform.</strong> " * esc(MV_RORDER_NOTICE) * "</p>"
 # 16 Dec 2026 (L2): the Mac-only notice of the lme4-order path of rma_glmm. The comparisons behind the labels of these names were run on macOS arm64, where the
 # glmer() fits of rma_glmm use lme4's own order of arithmetic by default; the label of each rests on rma.glmm cases that match R only with that path.
 # check.jl requires the notice (id glmm-rorder-notice) on exactly these pages and on verification.html.
-const GLMM_RORDER_NAMES = ["DeltaMethod", "EmmGrid", "EmmSummary", "addpoly_predict", "addpoly_rma", "as_data_frame_list_rma", "as_matrix", "as_matrix_list_rma", "emmeans", "fit_call", "head_list_rma"]
+# 16 Dec 2026 (merge C): emmprep, RmaGlmm, print_rma_glmm and vcov_mat are added: their labels, or the set-aside cases printed on their pages, change with the rerun of the rma_glmm cases on macOS arm64 (emmprep: grid-glmm matches; RmaGlmm and print_rma_glmm: the glmm cases that matched only with lme4's order of arithmetic are no longer set aside; vcov_mat: V_G0_fitted).
+const GLMM_RORDER_NAMES = ["DeltaMethod", "EmmGrid", "EmmSummary", "addpoly_predict", "addpoly_rma", "as_data_frame_list_rma", "as_matrix", "as_matrix_list_rma", "emmeans", "fit_call", "head_list_rma", "emmprep", "RmaGlmm", "print_rma_glmm", "vcov_mat"]
 const GLMM_RORDER_NOTICE = "Measured on macOS arm64. There, the glmer() fits of rma_glmm use lme4's own order of arithmetic by default (no measurable cost), provided R's own libRlapack library is also found; on other systems, or on a Mac where R's libRlapack is not found, the earlier path is used silently and the comparison with R behind this label was not run there. METAFOR_GLMM_VECLIB=0 opts out; =1 opts in."
 glmm_rorder_notice_html() = "<p class=\"note\" id=\"glmm-rorder-notice\"><strong>Platform.</strong> " * esc(GLMM_RORDER_NOTICE) * "</p>"
 const NOISE_WIRE_APPLIED = Dict{String,Tuple{Int,Vector{String}}}()   # name => (cases set aside in wired records, noise and set-aside together; the wired record ids)
@@ -1909,7 +1931,8 @@ end
 # 16 Dec 2026 (JA): a second pinned file, setaside_wire_additions_b.json, is read after the first in the same way (same stops).
 # 16 Dec 2026 (lane JD): a third, setaside_wire_additions_jd.json (R1, selection-model Hessian standard errors), is read after those two.
 # 16 Dec 2026 (L2): setaside_wire_cmel_16dec.json (CM.EL default Hessian, owner ruling of 16 Dec 2026) is read the same way, after those three.
-for f in (joinpath(ROOT, "setaside_wire_additions.json"), joinpath(ROOT, "setaside_wire_additions_b.json"), joinpath(ROOT, "setaside_wire_additions_jd.json"), joinpath(ROOT, "setaside_wire_cmel_16dec.json"))
+# 16 Dec 2026 (merge C): setaside_wire_hahn_cmel_16dec.json (R1 for the hahn CM.EL case only, owner ruling of 16 Dec 2026) is read last; the build STOPS if it names any other case or rule (checked just below).
+for f in (joinpath(ROOT, "setaside_wire_additions.json"), joinpath(ROOT, "setaside_wire_additions_b.json"), joinpath(ROOT, "setaside_wire_additions_jd.json"), joinpath(ROOT, "setaside_wire_cmel_16dec.json"), joinpath(ROOT, "setaside_wire_hahn_cmel_16dec.json"))
     if isfile(f)
         for (name, w) in JSON.parsefile(f)["additions"]
             dst = get!(get!(SETASIDE_WIRE, name, Dict{String,Any}("cases" => Dict{String,Any}())), "cases", Dict{String,Any}())
@@ -1940,6 +1963,13 @@ let f = joinpath(ROOT, "setaside_wire_additions_r7.json")
                     push!(lst, Dict{String,Any}(x))
                 end
             end
+        end
+    end
+end
+let f = joinpath(ROOT, "setaside_wire_hahn_cmel_16dec.json")
+    if isfile(f)
+        for (name, w) in JSON.parsefile(f)["additions"], (rid, xs) in w["cases"], x in xs
+            (name == "rma_glmm" && rid == "glmm_cmel_jlfix14_hahn" && x["rule"] == "R1" && strip(string(x["case"])) == "hahn/CM.EL") || error("setaside_wire_hahn_cmel_16dec.json: rule R1 is for the hahn CM.EL case only, not $name / $rid / $(x["case"]) / $(x["rule"])")
         end
     end
 end
@@ -1983,8 +2013,34 @@ let f = joinpath(ROOT, "setaside_wire_jc.json")
         end
     end
 end
+# 16 Dec 2026 (merge C, owner decision of 16 Dec 2026): setaside_wire_removals_glmm_16dec.json drops pinned set-aside entries whose case matches R in the rerun of its record (rma_glmm lane L2); the wire is never edited.
+# The build STOPS if a removal names a case that is not in the wire at that point, if an entry has no reason or no evidence file, if the record is not a fresh record, or if, after the removals, the entries left for
+# a name and record (set-aside and R noise, distinct case ids) are not exactly as many as the record's unmatched cases (so a case that still fails can not be dropped by mistake).
+let f = joinpath(ROOT, "setaside_wire_removals_glmm_16dec.json")
+    if isfile(f)
+        for (name, w) in JSON.parsefile(f)["removals"]
+            haskey(w, "reason") && !isempty(strip(string(w["reason"]))) || error("setaside_wire_removals_glmm_16dec.json: the entry for $name has no reason")
+            ef = get(w, "evidence", []); (!isempty(ef) && all(e -> isfile(joinpath(ROOT, string(e))), ef)) || error("setaside_wire_removals_glmm_16dec.json: the entry for $name has no evidence file that exists")
+            for (rid, cs) in w["cases"]
+                lst = get(get(get(SETASIDE_WIRE, name, Dict()), "cases", Dict()), rid, nothing)
+                lst === nothing && error("setaside_wire_removals_glmm_16dec.json: no wire entries for $name / $rid")
+                for c in cs
+                    i = findfirst(x -> x isa AbstractDict && strip(string(get(x, "case", ""))) == c, lst)
+                    i === nothing && error("setaside_wire_removals_glmm_16dec.json: $c is not in the wire for $name / $rid")
+                    deleteat!(lst, i)
+                end
+                j = findfirst(e -> e.id == rid, FRESH_ALL); j === nothing && error("setaside_wire_removals_glmm_16dec.json: record $rid is not a fresh record")
+                cnt, pas = ev_counts(FRESH_ALL[j])
+                nzl = (nw = get(NOISE_WIRE, name, nothing); nw === nothing ? [] : get(nw["cases"], rid, []))
+                nleft = length(unique(vcat(String[strip(string(x["case"])) for x in lst if x isa AbstractDict], String[string(x) for x in nzl])))
+                (cnt !== nothing && pas !== nothing && nleft == cnt - pas) || error("setaside_wire_removals_glmm_16dec.json: after the removals $name / $rid keeps $nleft wire entries but the record has $(cnt === nothing || pas === nothing ? "unknown" : string(cnt - pas)) unmatched cases; refusing")
+            end
+        end
+    end
+end
 # 16 Dec 2026 (L1b): setaside_wire.json itself is never edited (pinned). setaside_evidence_paths.json maps an old evidence path to a byte-identical copy under another name; only the path that is printed changes.
-let f = joinpath(ROOT, "setaside_evidence_paths.json")
+# 16 Dec 2026 (merge C): a second map, setaside_evidence_paths_c.json, is read the same way.
+for f in (joinpath(ROOT, "setaside_evidence_paths.json"), joinpath(ROOT, "setaside_evidence_paths_c.json"))
     if isfile(f)
         pm = JSON.parsefile(f)["paths"]
         for (_, w) in SETASIDE_WIRE, (_, xs) in get(w, "cases", Dict()), x in (xs isa AbstractVector ? xs : [xs])
@@ -1996,7 +2052,7 @@ let f = joinpath(ROOT, "setaside_evidence_paths.json")
 end
 const SETASIDE_RULES = Dict(   # rule => (plain words, shown in the label and the note; what the evidence file shows)
     "R1" => ("R unstable", "R's own result turns NA, jumps to another optimum, or moves by at least the gap between Julia and R when every non-integer input of the R call is changed by a random relative 1e-12 (seeds 1 to 20; seed 0 reproduces the stored R result), including at a parameter boundary. The evidence file gives R's value for each seed."),
-    "R2" => ("R fault, not copied", "R itself stops with an error or misbehaves on this case, and Julia keeps the working behaviour instead of copying the fault. The evidence file gives R's output and why it is a fault of R."),
+    "R2" => ("R fault, not copied", "R itself stops with an error or misbehaves on this case, and Julia keeps the working behaviour instead of copying the fault. In one case (the ranef() call on a fixed-effect rma.mv fit) R returns NULL and Julia returns nothing as well; the comparison harness stores NULL as an empty list, so there is nothing to compare, and the case is set aside as a harness limit, not as a fault that Julia avoids. The evidence file gives R's output and why it is a fault of R."),
     "R3" => ("printed digit flip", "printed text that differs from R only by flips in the last printed digit, where every number behind the flipped text matches R within the record's tolerance or is shown to be R noise. The evidence file gives R's text and Julia's text side by side, and the numbers behind them."),
     "R4" => ("glmm optimiser end point", "an rma.glmm case where Julia's fit lies inside the spread of R's own lme4 end points across R's own optimiser settings (at least the default, bobyqa with a tight rhoend, Nelder_Mead with a tight tolerance, and nloptwrap), and that spread is larger than the gap between Julia and R. The evidence file gives R's value under each setting, Julia's value and the gap."),
     "R5" => ("deliberate difference", "the port differs from R on purpose and the difference is documented: a closed list of named cases only (Julia does not bundle four datasets that R lists, for source rights; the port names Julia and the Julia port in the text of the reporter where R names R and metafor; update() with evaluate = FALSE returns the call holding the argument values, where R returns a call of the argument names, because a Julia function is handed values and cannot know the names). The evidence file shows both outputs and the reason."),
@@ -3178,7 +3234,7 @@ Then check that the terminal is in the right folder:
     SITE_URL = rstrip(get(ENV, "METAFOR_SITE_URL", "https://itchyshin.github.io/Metafor.jl"), '/')
     for (p, body0) in PAGES_RAW
         body = public_words(p, body0)
-        PAGES[p] = superscripts_html(fill_src_links(page_shell(PAGE_TITLES[p], body, tree, p; notice = banner("../"^count(==('/'), p)), footer = SITE_FOOTER, build_note = build_note)))
+        PAGES[p] = local_commits_html(superscripts_html(fill_src_links(page_shell(PAGE_TITLES[p], body, tree, p; notice = banner("../"^count(==('/'), p)), footer = SITE_FOOTER, build_note = build_note))))
         # evidence pages are indexed: a canonical link in the head, no noindex
         (startswith(p, "r-check/") || p == "index.html") && (PAGES[p] = replace(PAGES[p], "</head>" => "<link rel=\"canonical\" href=\"$(SITE_URL)/$(p)\">\n</head>"; count = 1))
     end

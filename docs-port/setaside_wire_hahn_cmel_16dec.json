@@ -1,0 +1,23 @@
+{
+ "_note": "16 Dec 2026 (merge C, owner ruling of 16 Dec 2026): the hahn CM.EL case, rule R1 (R unstable), as a new pinned wire file read after the other additions. No fresh record of the site contains this case (it is a case of test/port/runtests_jlfix14.jl), so no label depends on it; the entry waits for a record that lists the case, under the record id given. The ruling covers this one case; check.jl and gen.jl stop if the file names any other case or rule.",
+ "additions": {
+  "rma_glmm": {
+   "cases": {
+    "glmm_cmel_jlfix14_hahn": [
+     {
+      "case": "hahn/CM.EL",
+      "rule": "R1",
+      "evidence": [
+       "records/setaside-evidence-16dec/hahn-cmel-16dec/hahn-nine-settings.tsv",
+       "records/setaside-evidence-16dec/hahn-cmel-16dec/hahn-r-settings.R",
+       "records/setaside-evidence-16dec/hahn-cmel-16dec/hahn-r-settings.json",
+       "records/setaside-evidence-16dec/hahn-cmel-16dec/hahn-r-settings.log",
+       "records/setaside-evidence-16dec/hahn-cmel-16dec/port-hahn.jl"
+      ],
+      "note": "rma.glmm CM.EL, ML, on the hahn table of test/port/oracle_jlfix14 (OR; 3 studies with NAs omitted). The estimate agrees (beta -0.49225), tau2 is almost zero (0.000149) and the Hessian in log tau2 is nearly singular, so R's standard error is not reproducible by R itself: under nine settings of R (default r = 16 and dnchgcalc = dnoncenhypergeom 5.6e-7; hessianCtrl r = 4, 6, 8, 10, 12: 1.97e-3, 3.1e-4, 1.3e-4, 3.6e-5, 9.0e-6; hesspack pracma 4.6e-5; hesspack calculus 2.4e-4) the se runs from 5.6e-7 to 1.97e-3 and no two independent settings agree (live R, 16 Dec 2026; table in the evidence file). The port takes the accurate Hessian (se 0.140). Owner ruling of 16 Dec 2026: R1 for this case only, case by case, no wider rule."
+     }
+    ]
+   }
+  }
+ }
+}

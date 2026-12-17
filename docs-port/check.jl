@@ -1090,8 +1090,8 @@ println("examples checked: ", nex, "; pages containing the word port: ", nport, 
 println("html files: ", length(files), "; internal links checked: ", nlinks, " (with fragment: ", nfrag, "); external links not checked: ", nexternal)
 println("plot pages checked: ", nplotpages, " of ", length(PLOT_IDS), "; pages with lane-prefixed names (code blocks included): ", nlane)
 println("exports with a page and a status: ", nexp, "; pages with a wrong navbar: ", nbadnav)
-# 16 Dec 2026 (L3b): the Mac-only rma_mv notice (id mv-rorder-notice) must be printed on verification.html and on exactly the four export pages whose label rests on the R-order path, and nowhere else.
-let want = Set(["confint_rma_mv", "SummaryRmaMv", "rstandard", "rstudent"]), pagesof = Dict{String,String}(), has = Set{String}()
+# 16 Dec 2026 (L3b): the Mac-only rma_mv notice (id mv-rorder-notice) must be printed on verification.html and on exactly the ten export pages whose label rests on the R-order path (merge C added as_data_frame_confint, as_data_frame_list_confint, rma_mv, RmaMv, cooks_distance and dfbetas), and nowhere else.
+let want = Set(["confint_rma_mv", "SummaryRmaMv", "rstandard", "rstudent", "as_data_frame_confint", "as_data_frame_list_confint", "rma_mv", "RmaMv", "cooks_distance", "dfbetas"]), pagesof = Dict{String,String}(), has = Set{String}()
     for line in eachline(joinpath(BUILDDIR, "exports.tsv"))
         n, p = split(line, '\t'); pagesof[joinpath(HTML, p)] = n
     end
@@ -1113,7 +1113,7 @@ for (f, h) in WIRE_PINS
     got = bytes2hex(SHA.sha256(read(joinpath(PIN_ROOT, f))))
     got == h || push!(bad, "pinned file $f changed: sha256 $got, pinned $h")
 end
-let pf = joinpath(PIN_ROOT, "setaside_evidence_paths.json")
+for pf in (joinpath(PIN_ROOT, "setaside_evidence_paths.json"), joinpath(PIN_ROOT, "setaside_evidence_paths_c.json"))
     if isfile(pf)
         for (o, n) in JSON.parsefile(pf)["paths"]
             fo, fn = joinpath(PIN_ROOT, o), joinpath(PIN_ROOT, n)
@@ -1269,7 +1269,7 @@ let af = joinpath(PIN_ROOT, "setaside_wire_additions_jd.json")
 end
 # 16 Dec 2026 (L2): the Mac-only rma_glmm notice (id glmm-rorder-notice) must be printed on verification.html and on exactly the export pages whose label rests on the
 # lme4-order path, and nowhere else; the wording must keep the platform, the libRlapack condition and the switch.
-let want = Set(["DeltaMethod", "EmmGrid", "EmmSummary", "addpoly_predict", "addpoly_rma", "as_data_frame_list_rma", "as_matrix", "as_matrix_list_rma", "emmeans", "fit_call", "head_list_rma"]), pagesof = Dict{String,String}(), has = Set{String}()
+let want = Set(["DeltaMethod", "EmmGrid", "EmmSummary", "addpoly_predict", "addpoly_rma", "as_data_frame_list_rma", "as_matrix", "as_matrix_list_rma", "emmeans", "fit_call", "head_list_rma", "emmprep", "RmaGlmm", "print_rma_glmm", "vcov_mat"]), pagesof = Dict{String,String}(), has = Set{String}()
     for line in eachline(joinpath(BUILDDIR, "exports.tsv"))
         n, p = split(line, '\t'); pagesof[joinpath(HTML, p)] = n
     end
@@ -1297,6 +1297,63 @@ let cf = joinpath(PIN_ROOT, "setaside_wire_cmel_16dec.json")
                 any(y -> strip(string(get(y, "case", ""))) == x["case"], get(get(get(src, name, Dict()), "cases", Dict()), rid, [])) && push!(bad, "CM.EL set-aside $(x["case"]) repeats an earlier wire entry")
             end
             (x["rule"] == "R2" && occursin("Owner ruling of 16 Dec 2026", x["note"])) || push!(bad, "CM.EL set-aside $(x["case"]): not an R2 entry citing the owner ruling of 16 Dec 2026")
+        end
+    end
+end
+# 16 Dec 2026 (merge C): setaside_wire_hahn_cmel_16dec.json (owner ruling of 16 Dec 2026: R1 for the hahn CM.EL case only) and setaside_wire_removals_glmm_16dec.json (65 stale entries of cases that match R in the
+# rerun of 16 Dec 2026) are pinned by sha256. Hahn: one entry, rule R1, case hahn/CM.EL, evidence files exist, the owner ruling is cited, no repeat of another wire file. Removals: every removed case is an entry of the
+# pinned wire or of an additions file, every evidence file exists, and the evidence table has one row per removed case, each with old result fail and new result match.
+let hf = joinpath(PIN_ROOT, "setaside_wire_hahn_cmel_16dec.json"), rf = joinpath(PIN_ROOT, "setaside_wire_removals_glmm_16dec.json")
+    wire = JSON.parsefile(joinpath(PIN_ROOT, "setaside_wire.json"))
+    adds = [JSON.parsefile(joinpath(PIN_ROOT, f))["additions"] for f in ("setaside_wire_additions.json", "setaside_wire_additions_b.json", "setaside_wire_additions_jd.json", "setaside_wire_cmel_16dec.json", "setaside_wire_additions_r7.json") if isfile(joinpath(PIN_ROOT, f))]
+    if !isfile(hf)
+        push!(bad, "setaside_wire_hahn_cmel_16dec.json is missing")
+    else
+        bytes2hex(SHA.sha256(read(hf))) == "c45057cd7890ce42e0a674fd4138793d146054509c6fd8a0d1600b56d1497c35" || push!(bad, "pinned file setaside_wire_hahn_cmel_16dec.json changed")
+        for (name, w) in JSON.parsefile(hf)["additions"], (rid, xs) in w["cases"], x in xs
+            (name == "rma_glmm" && rid == "glmm_cmel_jlfix14_hahn" && x["rule"] == "R1" && strip(string(x["case"])) == "hahn/CM.EL") || push!(bad, "hahn wire: R1 is for rma_glmm / hahn/CM.EL only, not $name / $rid / $(x["case"]) / $(x["rule"])")
+            occursin("Owner ruling of 16 Dec 2026", x["note"]) || push!(bad, "hahn wire: the owner ruling is not cited")
+            for ev in x["evidence"]
+                isfile(joinpath(PIN_ROOT, ev)) || push!(bad, "hahn wire: evidence file $ev is missing")
+            end
+            for src in [wire; adds]
+                any(y -> strip(string(get(y, "case", ""))) == x["case"], get(get(get(src, name, Dict()), "cases", Dict()), rid, [])) && push!(bad, "hahn wire: $(x["case"]) repeats an entry of another wire file")
+            end
+        end
+    end
+    if !isfile(rf)
+        push!(bad, "setaside_wire_removals_glmm_16dec.json is missing")
+    else
+        bytes2hex(SHA.sha256(read(rf))) == "4fa82b905967bff770ab1027caf8010457e96a59648d75ff789ad2d5dc9427e1" || push!(bad, "pinned file setaside_wire_removals_glmm_16dec.json changed")
+        rows = Set{Tuple{String,String,String}}(); evs = Set{String}()
+        for (name, w) in JSON.parsefile(rf)["removals"]
+            for e in w["evidence"]; push!(evs, string(e)); isfile(joinpath(PIN_ROOT, e)) || push!(bad, "glmm removal ($name): evidence file $e is missing"); end
+            for (rid, cs) in w["cases"], c in cs
+                inwire = any(src -> any(y -> strip(string(get(y, "case", ""))) == c, get(get(get(src, name, Dict()), "cases", Dict()), rid, [])), [wire; adds])
+                inwire || push!(bad, "glmm removal $c ($name / $rid) is not an entry of the pinned wire or the additions files")
+                push!(rows, (name, rid, c))
+            end
+        end
+        got = Set{Tuple{String,String,String}}()
+        for e in evs, line in eachline(joinpath(PIN_ROOT, e))
+            (isempty(line) || startswith(line, "#") || startswith(line, "name\t")) && continue
+            f = split(line, '\t'); (f[5] == "fail" && f[7] == "match") || push!(bad, "glmm removal evidence: $(f[1]) / $(f[3]) is not fail then match")
+            push!(got, (f[1], f[2], f[3]))
+        end
+        got == rows || push!(bad, "glmm removal evidence table does not have exactly one row per removed case: $(length(rows)) removals, $(length(got)) rows")
+    end
+end
+# 16 Dec 2026 (merge C, review of merge B): a Julia commit sha on a page must be marked "local commit <sha>" (the porting commits are not on GitHub). Any 7-character hex word with a digit and a letter in the
+# text of a page (outside tags) that is not marked is rejected, except 0031b3e, R metafor's own published commit.
+let n = 0
+    for f in files
+        s = replace(read(f, String), r"<script.*?</script>"s => " ", r"<style.*?</style>"s => " ", r"<[^>]*>" => " ")
+        for m in eachmatch(r"(?<![0-9A-Za-z./_#-])[0-9a-f]{7}(?![0-9A-Za-z_-])", s)
+            w = m.match
+            (occursin(r"[0-9]", w) && occursin(r"[a-f]", w)) || continue
+            w == "0031b3e" && continue
+            pre = s[max(1, m.offset - 13):prevind(s, m.offset)]
+            endswith(pre, "local commit ") || (n += 1; n <= 20 && push!(bad, "$(relpath(f, HTML)): commit sha $w is not marked 'local commit'"))
         end
     end
 end

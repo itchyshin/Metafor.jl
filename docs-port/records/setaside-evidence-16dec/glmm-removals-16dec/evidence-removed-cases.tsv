@@ -1,0 +1,73 @@
+# Cases whose set-aside entry is retired because the case matches R in the rerun of 16 Dec 2026. old = run behind the published record (lanes/<lane>/prev/<file>), new = rerun (lanes/<lane>/<file>); same oracle and tolerance.
+# sha256 fits/prev/results-jl-fits.json 4bf4303f75aa4af55cc93b8e527b5246833214e7a94242cde3c161fad2fb477b
+# sha256 fits/results-jl-fits.json b24d79d401342e2a5bcad5967e18c8b1e3c5761920a25f38070467f8e187ae3b
+# sha256 listcoerc/prev/results-jl-w2-listrma-coercion-thin.json a27a97354dd1d2dde5ce7817f75675b42c199965715810253f5855ef9297af74
+# sha256 listcoerc/results-jl-w2-listrma-coercion-thin.json 7b78ce3f93c8897b9aefb33d5c466e58b8533c0c74811481d76cbe42de159e3e
+# sha256 mh/prev/results-jl-mh-methods.json e145577a9171e96822c0b127a6f2a9b4481bab4ea6e1610d2ca33b8947613eb4
+# sha256 mh/results-jl-mh-methods.json 9e1a45d1a5acf8cecffb31a3421e749bbd12029d1f1c94378ba5d68a6bbd2f05
+name	record	case	old_rule	old_result	old_first_difference	new_result	new_max_rel_gap	new_numbers_compared	results_file
+RmaGlmm	glmm_fits_fresh	G_FS_lvl90/coef	R4	fail	[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.470556772871507e-16	1	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_FS_lvl90/deviance	R4	fail	[1]: got 3.593501082610885, R 3.59336913887165 (rel gap 3.6718671011989255e-5)	match	2.471714943205142e-16	1	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_FS_lvl90/fit	R4	fail	beta[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.5104727610162355e-15	17	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_FS_lvl90/fitstats	R4	fail	[2]: got 3.593501082610885, R 3.59336913887165 (rel gap 3.6718671011989255e-5)	match	8.790719536603265e-14	5	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_FS_lvl90/fitted	R4	fail	[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.470556772871507e-16	13	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_FS_lvl90/predict	R4	fail	pred[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.5104727610162355e-15	9	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_FS_lvl90/residuals	R4	fail	[1]: got -0.19368086317590283, R -0.19367081534485 (rel gap 5.1880976671326365e-5)	match	2.4363236382597206e-15	13	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_FS_lvl90/vcov	R4	fail	[1]: got 0.030825424956500452, R 0.0308231025986454 (rel gap 7.534471416760381e-5)	match	6.75359712575999e-16	1	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_FS_t/coef	R4	fail	[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.470556772871507e-16	1	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_FS_t/deviance	R4	fail	[1]: got 3.593501082610885, R 3.59336913887165 (rel gap 3.6718671011989255e-5)	match	2.471714943205142e-16	1	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_FS_t/fitstats	R4	fail	[2]: got 3.593501082610885, R 3.59336913887165 (rel gap 3.6718671011989255e-5)	match	8.790719536603265e-14	5	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_FS_t/fitted	R4	fail	[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.470556772871507e-16	13	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_FS_t/residuals	R4	fail	[1]: got -0.19368086317590283, R -0.19367081534485 (rel gap 5.1880976671326365e-5)	match	2.4363236382597206e-15	13	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_FS_t/vcov	R4	fail	[1]: got 0.030825424956500452, R 0.0308231025986454 (rel gap 7.534471416760381e-5)	match	6.75359712575999e-16	1	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_UM.FS/coef	R4	fail	[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.470556772871507e-16	1	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_UM.FS/deviance	R4	fail	[1]: got 3.593501082610885, R 3.59336913887165 (rel gap 3.6718671011989255e-5)	match	2.471714943205142e-16	1	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_UM.FS/fitstats	R4	fail	[2]: got 3.593501082610885, R 3.59336913887165 (rel gap 3.6718671011989255e-5)	match	8.790719536603265e-14	5	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_UM.FS/fitted	R4	fail	[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.470556772871507e-16	13	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_UM.FS/residuals	R4	fail	[1]: got -0.19368086317590283, R -0.19367081534485 (rel gap 5.1880976671326365e-5)	match	2.4363236382597206e-15	13	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_UM.FS/vcov	R4	fail	[1]: got 0.030825424956500452, R 0.0308231025986454 (rel gap 7.534471416760381e-5)	match	6.75359712575999e-16	1	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_UM.RS/fit	R4	fail	QM[1]: got 17.613789461379103, R 17.6137674042864 (rel gap 1.2522643337536388e-6)	match	2.8238133479100572e-15	17	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_UM.RS/print	R3	fail	text differs: line 14: Julia 'Wld(df = 12) = 161.1955, p-val < .0001' | R 'Wld(df = 12) = 161.1954, p-val < .0001'	match	0.0	0	fits/results-jl-fits.json
+RmaGlmm	glmm_fits_fresh	G_UM.RS/summary	R3	fail	text differs: line 17: Julia 'Wld(df = 12) = 161.1955, p-val < .0001' | R 'Wld(df = 12) = 161.1954, p-val < .0001'	match	0.0	0	fits/results-jl-fits.json
+RmaGlmm	glmm_fresh	G_UM.RS/fit	R4	fail	QM[1]: got 17.613789461379103, R 17.6137674042864 (rel gap 1.2522643337536388e-6)	match	2.8238133479100572e-15	17	mh/results-jl-mh-methods.json
+SummaryRma	print_fresh	V_kon/print-ranef	R3	fail	text differs: line 11: Julia '91   0.05711692 0.1110446 -0.160526464  0.274760309' | R '91   0.05711692 0.1110446 -0.160526464  0.274760308'	match	0.0	0	mh/results-jl-mh-methods.json
+SummaryRma	print_fresh	V_kon_mods/print-ranef	R1	fail	text differs: line 3: Julia '11  -0.14745372 0.1928386 -0.52541040  0.2305029670' | R '11  -0.14745370 0.1928386 -0.52541035  0.2305029495'	match	0.0	0	mh/results-jl-mh-methods.json
+SummaryRmaX	print_fresh	V_kon/print-ranef	R3	fail	text differs: line 11: Julia '91   0.05711692 0.1110446 -0.160526464  0.274760309' | R '91   0.05711692 0.1110446 -0.160526464  0.274760308'	match	0.0	0	mh/results-jl-mh-methods.json
+SummaryRmaX	print_fresh	V_kon_mods/print-ranef	R1	fail	text differs: line 3: Julia '11  -0.14745372 0.1928386 -0.52541040  0.2305029670' | R '11  -0.14745370 0.1928386 -0.52541035  0.2305029495'	match	0.0	0	mh/results-jl-mh-methods.json
+as_data_frame_list_confint	as_data_frame_list_confint_coercion_fresh	adf/CI_Mv	R1	fail	as_data_frame_list_confint numeric: values values[2]: got 1.0280979421666772e-5, R 1.0316359828528316e-5 (abs gap 3.5380406861544296e-8, rel 0.0034295437004538353)	match	3.586798429451031e-15		listcoerc/results-jl-w2-listrma-coercion-thin.json
+predict	methods_predict_fresh	V_kon_mods/predict	R1	fail	ci.lb[5]: got -0.0009237687454706767, R -0.000923752615806711 (rel gap 1.746102115402726e-5)	match	7.22579269314382e-14	560	mh/results-jl-mh-methods.json
+print_rma_glmm	glmm_methods_fresh	G_UM.FS/coef	R4	fail	[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.470556772871507e-16	1	mh/results-jl-mh-methods.json
+print_rma_glmm	glmm_methods_fresh	G_UM.FS/deviance	R4	fail	[1]: got 3.593501082610885, R 3.59336913887165 (rel gap 3.6718671011989255e-5)	match	2.471714943205142e-16	1	mh/results-jl-mh-methods.json
+print_rma_glmm	glmm_methods_fresh	G_UM.FS/fitstats	R4	fail	[2]: got 3.593501082610885, R 3.59336913887165 (rel gap 3.6718671011989255e-5)	match	8.790719536603265e-14	5	mh/results-jl-mh-methods.json
+print_rma_glmm	glmm_methods_fresh	G_UM.FS/fitted	R4	fail	[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.470556772871507e-16	13	mh/results-jl-mh-methods.json
+print_rma_glmm	glmm_methods_fresh	G_UM.FS/predict-lvl90	R4	fail	pred[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.5104727610162355e-15	9	mh/results-jl-mh-methods.json
+print_rma_glmm	glmm_methods_fresh	G_UM.FS/residuals	R4	fail	[1]: got -0.19368086317590283, R -0.19367081534485 (rel gap 5.1880976671326365e-5)	match	2.4363236382597206e-15	13	mh/results-jl-mh-methods.json
+print_rma_glmm	glmm_methods_fresh	G_UM.FS/vcov	R4	fail	[1]: got 0.030825424956500452, R 0.0308231025986454 (rel gap 7.534471416760381e-5)	match	6.75359712575999e-16	1	mh/results-jl-mh-methods.json
+print_rma_glmm	glmm_methods_fresh	G_UM.RS/print	R3	fail	text differs: line 14: Julia 'Wld(df = 12) = 161.1955, p-val < .0001' | R 'Wld(df = 12) = 161.1954, p-val < .0001'	match	0.0	0	mh/results-jl-mh-methods.json
+print_rma_glmm	glmm_methods_fresh	G_UM.RS/print-showfit	R3	fail	text differs: line 17: Julia 'Wld(df = 12) = 161.1955, p-val < .0001' | R 'Wld(df = 12) = 161.1954, p-val < .0001'	match	0.0	0	mh/results-jl-mh-methods.json
+print_rma_glmm	glmm_methods_fresh	G_UM.RS/summary	R3	fail	text differs: line 17: Julia 'Wld(df = 12) = 161.1955, p-val < .0001' | R 'Wld(df = 12) = 161.1954, p-val < .0001'	match	0.0	0	mh/results-jl-mh-methods.json
+rma_glmm	glmm_fits_fresh	G_FS_lvl90/coef	R4	fail	[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.470556772871507e-16	1	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_FS_lvl90/deviance	R4	fail	[1]: got 3.593501082610885, R 3.59336913887165 (rel gap 3.6718671011989255e-5)	match	2.471714943205142e-16	1	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_FS_lvl90/fit	R4	fail	beta[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.5104727610162355e-15	17	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_FS_lvl90/fitstats	R4	fail	[2]: got 3.593501082610885, R 3.59336913887165 (rel gap 3.6718671011989255e-5)	match	8.790719536603265e-14	5	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_FS_lvl90/fitted	R4	fail	[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.470556772871507e-16	13	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_FS_lvl90/predict	R4	fail	pred[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.5104727610162355e-15	9	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_FS_lvl90/residuals	R4	fail	[1]: got -0.19368086317590283, R -0.19367081534485 (rel gap 5.1880976671326365e-5)	match	2.4363236382597206e-15	13	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_FS_lvl90/vcov	R4	fail	[1]: got 0.030825424956500452, R 0.0308231025986454 (rel gap 7.534471416760381e-5)	match	6.75359712575999e-16	1	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_FS_t/coef	R4	fail	[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.470556772871507e-16	1	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_FS_t/deviance	R4	fail	[1]: got 3.593501082610885, R 3.59336913887165 (rel gap 3.6718671011989255e-5)	match	2.471714943205142e-16	1	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_FS_t/fitstats	R4	fail	[2]: got 3.593501082610885, R 3.59336913887165 (rel gap 3.6718671011989255e-5)	match	8.790719536603265e-14	5	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_FS_t/fitted	R4	fail	[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.470556772871507e-16	13	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_FS_t/residuals	R4	fail	[1]: got -0.19368086317590283, R -0.19367081534485 (rel gap 5.1880976671326365e-5)	match	2.4363236382597206e-15	13	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_FS_t/vcov	R4	fail	[1]: got 0.030825424956500452, R 0.0308231025986454 (rel gap 7.534471416760381e-5)	match	6.75359712575999e-16	1	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_UM.FS/coef	R4	fail	[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.470556772871507e-16	1	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_UM.FS/deviance	R4	fail	[1]: got 3.593501082610885, R 3.59336913887165 (rel gap 3.6718671011989255e-5)	match	2.471714943205142e-16	1	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_UM.FS/fitstats	R4	fail	[2]: got 3.593501082610885, R 3.59336913887165 (rel gap 3.6718671011989255e-5)	match	8.790719536603265e-14	5	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_UM.FS/fitted	R4	fail	[1]: got -0.7450132776944893, R -0.745023325525543 (rel gap 1.3486599290753808e-5)	match	4.470556772871507e-16	13	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_UM.FS/residuals	R4	fail	[1]: got -0.19368086317590283, R -0.19367081534485 (rel gap 5.1880976671326365e-5)	match	2.4363236382597206e-15	13	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_UM.FS/vcov	R4	fail	[1]: got 0.030825424956500452, R 0.0308231025986454 (rel gap 7.534471416760381e-5)	match	6.75359712575999e-16	1	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_UM.RS/fit	R4	fail	QM[1]: got 17.613789461379103, R 17.6137674042864 (rel gap 1.2522643337536388e-6)	match	2.8238133479100572e-15	17	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_UM.RS/print	R3	fail	text differs: line 14: Julia 'Wld(df = 12) = 161.1955, p-val < .0001' | R 'Wld(df = 12) = 161.1954, p-val < .0001'	match	0.0	0	fits/results-jl-fits.json
+rma_glmm	glmm_fits_fresh	G_UM.RS/summary	R3	fail	text differs: line 17: Julia 'Wld(df = 12) = 161.1955, p-val < .0001' | R 'Wld(df = 12) = 161.1954, p-val < .0001'	match	0.0	0	fits/results-jl-fits.json
+rma_glmm	glmm_fresh	G_UM.RS/fit	R4	fail	QM[1]: got 17.613789461379103, R 17.6137674042864 (rel gap 1.2522643337536388e-6)	match	2.8238133479100572e-15	17	mh/results-jl-mh-methods.json
+vcov_mat	vcov_mat_coercion_fresh	vcov/V_G0_fitted	R4	fail	vcov_mat numeric: values values[1]: got 0.030825424956500452, R 0.03082310259864542 (abs gap 2.322357855032847e-6, rel 7.53447141669284e-5)	match	0.0		listcoerc/results-jl-w2-listrma-coercion-thin.json
