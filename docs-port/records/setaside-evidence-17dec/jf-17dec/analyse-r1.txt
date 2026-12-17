@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""JF 17 Dec 2026: R1 check of the failing update_allclasses cases that are not R2 (MH/PE X rows).  Uses core.py of jl-setaside-R1-13dec unchanged.
+Port values: rerun2/out-jl.json. R: stored out-r.json = seed 0, r1/out-r-seed<s>.json for seeds 1..20. Tolerance of the record: kind A rtol 1e-10 + atol 1e-12, kind B rtol 1e-6 + atol 1e-8."""
+import json, sys, math
+sys.path.insert(0, "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w5/jl-setaside-R1-13dec")
+import core
+H = "/Users/z3437171/Dropbox/Github Local/metafor-py/planning/w5/julia-jf-16dec/records/ua-rerun/"
+spec = {c['id']: c for c in json.load(open(H + "rerun2/spec.json"))['cases']}
+R0 = {c['id']: c for c in json.load(open(H + "out-r.json"))['cases']}
+PJ = {c['id']: c for c in json.load(open(H + "rerun2/out-jl.json"))['cases']}
+RS = [{c['id']: c for c in json.load(open(H + f"r1/out-r-seed{s}.json"))['cases']} for s in range(1, 21)]
+ids = [l.strip() for l in open(H + "r1/ids.txt") if l.strip()]
+rows = []; summ = []
+for cid in ids:
+    kind = spec[cid]['kind']; rtol, atol = (1e-10, 1e-12) if kind == 'A' else (1e-6, 1e-8)
+    els = []
+    for it, v in R0[cid]['items'].items():
+        if v['k'] != 'n' or it not in PJ[cid]['items']: continue
+        pv = PJ[cid]['items'][it]['v']
+        for i, (r0, p) in enumerate(zip(v['v'], pv)):
+            rs = []
+            for s in range(20):
+                try: rs.append(RS[s][cid]['items'][it]['v'][i])
+                except Exception: rs.append(None)
+            e = core.elem(p, r0, rs, rtol, atol, f"{it}[{i+1}]")
+            if e: els.append(e); rows.append(core.row("update", "update_allclasses_fresh", cid, e))
+    bad = [e for e in els if e['verdict'].startswith("NOT MET")]
+    worst = min((e['ratio'] for e in els if e['ratio'] == e['ratio']), default=float('nan'))
+    summ.append((cid, kind, len(els), len(bad), worst, [e['label'] + " ratio %.2f" % e['ratio'] for e in bad]))
+with open(H + "r1/r1-elements.tsv", "w") as f:
+    f.write("\t".join(core.HDR) + "\n")
+    for r in rows: f.write("\t".join(map(str, r)) + "\n")
+with open(H + "r1/r1-summary.tsv", "w") as f:
+    f.write("case\tkind\tfailing_elements\telements_NOT_MET\tmin_move_over_gap\tnot_met_list\n")
+    for s in summ: f.write("%s\t%s\t%d\t%d\t%.3g\t%s\n" % (s[0], s[1], s[2], s[3], s[4], "; ".join(s[5])))
+print(open(H + "r1/r1-summary.tsv").read())

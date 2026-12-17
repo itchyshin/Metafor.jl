@@ -1121,7 +1121,7 @@ for pf in (joinpath(PIN_ROOT, "setaside_evidence_paths.json"), joinpath(PIN_ROOT
             read(fo) == read(fn) || push!(bad, "evidence path map: $n is not byte-identical to $o")
         end
     end
-    for of in (joinpath(PIN_ROOT, "setaside_note_overrides.json"), joinpath(PIN_ROOT, "setaside_note_overrides_c.json"))
+    for of in (joinpath(PIN_ROOT, "setaside_note_overrides.json"), joinpath(PIN_ROOT, "setaside_note_overrides_c.json"), joinpath(PIN_ROOT, "setaside_note_overrides_d.json"))
     if isfile(of)
         wire = JSON.parsefile(joinpath(PIN_ROOT, "setaside_wire.json"))
         for o in JSON.parsefile(of)["overrides"]
@@ -1270,7 +1270,7 @@ let af = joinpath(PIN_ROOT, "setaside_wire_additions_jd.json")
 end
 # 16 Dec 2026 (L2): the Mac-only rma_glmm notice (id glmm-rorder-notice) must be printed on verification.html and on exactly the export pages whose label rests on the
 # lme4-order path, and nowhere else; the wording must keep the platform, the libRlapack condition and the switch.
-let want = Set(["DeltaMethod", "EmmGrid", "EmmSummary", "addpoly_predict", "addpoly_rma", "as_data_frame_list_rma", "as_matrix", "as_matrix_list_rma", "emmeans", "fit_call", "head_list_rma", "emmprep", "RmaGlmm", "print_rma_glmm", "vcov_mat"]), pagesof = Dict{String,String}(), has = Set{String}()
+let want = Set(["DeltaMethod", "EmmGrid", "EmmSummary", "addpoly_predict", "addpoly_rma", "as_data_frame_list_rma", "as_matrix", "as_matrix_list_rma", "emmeans", "fit_call", "head_list_rma", "emmprep", "RmaGlmm", "print_rma_glmm", "vcov_mat", "update_rma"]), pagesof = Dict{String,String}(), has = Set{String}()
     for line in eachline(joinpath(BUILDDIR, "exports.tsv"))
         n, p = split(line, '\t'); pagesof[joinpath(HTML, p)] = n
     end
@@ -1364,7 +1364,8 @@ let of = joinpath(PIN_ROOT, "setaside_note_overrides_c.json")
     isfile(of) && (bytes2hex(SHA.sha256(read(of))) == "b3d108b275a1c95fe52e669ecce01e707fe4f6cde078e4138431fd8a7482af8f" || push!(bad, "pinned file setaside_note_overrides_c.json changed"))
     if isdir(joinpath(@__DIR__, "..", ".git"))
         for f in ("setaside_wire_additions.json", "setaside_wire_additions_b.json", "setaside_wire_additions_jd.json", "setaside_wire_cmel_16dec.json", "setaside_wire_additions_r7.json", "setaside_wire_hahn_cmel_16dec.json",
-                  "setaside_wire_removals_glmm_16dec.json", "setaside_evidence_paths_c.json", "setaside_note_overrides_c.json")
+                  "setaside_wire_removals_glmm_16dec.json", "setaside_evidence_paths_c.json", "setaside_note_overrides_c.json",
+                  "setaside_wire_additions_17dec.json", "setaside_wire_removals_17dec.json", "noise_wire_removals_17dec.json")
             isfile(joinpath(PIN_ROOT, f)) || continue
             for m in eachmatch(r"records/[A-Za-z0-9_./-]+\.[A-Za-z0-9]+", read(joinpath(PIN_ROOT, f), String))
                 p = joinpath(@__DIR__, m.match)
@@ -1373,6 +1374,129 @@ let of = joinpath(PIN_ROOT, "setaside_note_overrides_c.json")
             end
         end
     end
+end
+
+# 17 Dec 2026 (merge D, owner rulings of 17 Dec 2026): three new files are pinned by sha256: setaside_wire_additions_17dec.json (radial/gEL R2; the 8 labbe legend cases R2; update and update_rma: G_bcg_CMEL-level90 R2 and
+# LS_bcg-formula_plus_year R1), setaside_wire_removals_17dec.json (the stale R2 entry update/G_bcg_UMFS-formula_ablat) and noise_wire_removals_17dec.json (the 3 stale rma.mv noise entries). Each of them is checked for the exact set of
+# entries, for evidence files that exist and are not ignored by .gitignore, and, for the removals, for one evidence row "fail then match" per removed case whose two result files still have the sha256 written in the table. A missing or
+# unreadable file is reported as one problem line, never as a traceback. The page checks: the labbe page states the legend fault with the counts 8 of 13, radial and plot_infl no longer carry the old caution and name the drawing check,
+# Limitations and News say that the conflict is settled for the two names, and update, update_rma and COMPATIBILITY.md say that the old J31 test fails on one assertion and was left untouched.
+let
+    wfile = "setaside_wire_additions_17dec.json"; sfile = "setaside_wire_removals_17dec.json"; nfile = "noise_wire_removals_17dec.json"
+    PINS17 = (wfile => "12a6cdadef1549f186c731e2546970f871600b1ae34f80350e094b1c61b80c58", sfile => "0809a47e630337eb93b94e821005bdc5200c2c742485cb71780624df0ef1a0eb", nfile => "d424710f27406227d5d753d76e008d8f3479dbe893daa1f9ff0440d4bb6d06b1", "setaside_note_overrides_d.json" => "33f4d8c0f41070074b285b5e49d54cf3905c6942ef8bf483b7a06ece503ab456")
+    okfile = Dict{String,Bool}()
+    for (f, h) in PINS17
+        p = joinpath(PIN_ROOT, f)
+        if !isfile(p)
+            push!(bad, "$f is missing"); okfile[f] = false
+        elseif bytes2hex(SHA.sha256(read(p))) != h
+            push!(bad, "pinned file $f changed"); okfile[f] = false
+        else
+            okfile[f] = true
+        end
+    end
+    readj(f) = try JSON.parsefile(joinpath(PIN_ROOT, f)) catch err; push!(bad, "$f cannot be read: $(first(split(sprint(showerror, err), '\n')))"); nothing end
+    evok(f, ev) = (isfile(joinpath(PIN_ROOT, ev)) || push!(bad, "$f: evidence file $ev is missing"))
+    labbe8 = ["labbe/lty$(a)-legend-ci$(b)pi$(c)" for a in (3, 4) for b in (0, 1) for c in (0, 1)]
+    wantw = Set{Tuple{String,String,String,String}}([("radial", "radial_data_fresh", "radial/gEL", "R2")])
+    for c in labbe8; push!(wantw, ("labbe", "labbe_lty_fresh", c, "R2")); end
+    for nm in ("update", "update_rma"); push!(wantw, (nm, "update_allclasses_fresh", "update/G_bcg_CMEL-level90", "R2")); push!(wantw, (nm, "update_allclasses_fresh", "update/LS_bcg-formula_plus_year", "R1")); end
+    wire17 = isfile(joinpath(PIN_ROOT, "setaside_wire.json")) ? JSON.parsefile(joinpath(PIN_ROOT, "setaside_wire.json")) : Dict{String,Any}()
+    adds17 = [JSON.parsefile(joinpath(PIN_ROOT, f))["additions"] for f in ("setaside_wire_additions.json", "setaside_wire_additions_b.json", "setaside_wire_additions_jd.json", "setaside_wire_cmel_16dec.json", "setaside_wire_additions_r7.json", "setaside_wire_hahn_cmel_16dec.json") if isfile(joinpath(PIN_ROOT, f))]
+    inwire17(name, rid, c) = any(src -> any(y -> strip(string(get(y, "case", ""))) == c, get(get(get(src, name, Dict()), "cases", Dict()), rid, [])), [[wire17]; adds17])
+    if get(okfile, wfile, false) && (J = readj(wfile)) !== nothing
+        gotw = Set{Tuple{String,String,String,String}}()
+        try
+            for (name, w) in J["additions"], (rid, xs) in w["cases"], x in xs
+                push!(gotw, (name, rid, strip(string(x["case"])), string(x["rule"])))
+                for ev in x["evidence"]
+                    evok(wfile, ev)
+                end
+                x["rule"] == "R2" && !occursin("Owner ruling of 17 Dec 2026", x["note"]) && push!(bad, "$wfile: $(x["case"]) does not cite the owner ruling of 17 Dec 2026")
+                name == "labbe" && !occursin("8 of the 13 live-R calls", x["note"]) && push!(bad, "$wfile: $(x["case"]) does not state the legend fault with the counts 8 of the 13")
+                inwire17(name, rid, strip(string(x["case"]))) && push!(bad, "$wfile: $(x["case"]) repeats an entry of another wire file")
+            end
+        catch err
+            push!(bad, "$wfile is not in the expected form: $(first(split(sprint(showerror, err), '\n')))")
+        end
+        gotw == wantw || push!(bad, "$wfile does not hold exactly the expected entries: missing $(sort(collect(setdiff(wantw, gotw)))), extra $(sort(collect(setdiff(gotw, wantw))))")
+    end
+    # the two removals files
+    function evrows17(f, evs)
+        rows = Set{Tuple{String,String,String}}()
+        for e in evs
+            p = joinpath(PIN_ROOT, e)
+            (endswith(e, ".tsv") && isfile(p)) || continue
+            for line in eachline(p)
+                (isempty(line) || startswith(line, "#") || startswith(line, "name\t")) && continue
+                g = split(line, '\t')
+                if length(g) >= 7 && g[4] == "fail" && g[6] == "match"
+                    push!(rows, (String(g[1]), String(g[2]), String(g[3])))
+                else
+                    push!(bad, "$f: evidence row of $(first(g, 3)) is not fail then match")
+                end
+            end
+            hl = join(filter(l -> startswith(l, "#"), readlines(p)), " ")
+            for (fn, key) in (("compare-details-earlier-run.json", "old = compare-details-earlier-run.json (sha256 "), ("compare-details-rerun-17dec.json", "new = compare-details-rerun-17dec.json (sha256 "))
+                q = joinpath(dirname(p), fn)
+                (isfile(q) && occursin(key * bytes2hex(SHA.sha256(read(q))) * ")", hl)) || push!(bad, "$f: the result file $fn is missing or does not have the sha256 written in $(basename(p))")
+            end
+        end
+        rows
+    end
+    wantrem = Set{Tuple{String,String,String}}()
+    for nm in ("update", "update_rma"), c in ("update/MV_bcg-formula_plus", "update/MV_bcgna-formula_plus", "update/MV_bcgna_m1-formula_plus"); push!(wantrem, (nm, "update_allclasses_fresh", c)); end
+    wantsrem = Set{Tuple{String,String,String}}([(nm, "update_allclasses_fresh", "update/G_bcg_UMFS-formula_ablat") for nm in ("update", "update_rma")])
+    for (f, want, kind) in ((nfile, wantrem, :noise), (sfile, wantsrem, :setaside))
+        get(okfile, f, false) || continue
+        (J = readj(f)) === nothing && continue
+        rem = Set{Tuple{String,String,String}}(); evs = String[]
+        try
+            nwire = kind == :noise ? JSON.parsefile(joinpath(PIN_ROOT, "noise_wire.json")) : nothing
+            for (name, w) in J["removals"]
+                for e in w["evidence"]; push!(evs, string(e)); evok(f, e); end
+                isempty(strip(string(get(w, "reason", "")))) && push!(bad, "$f: the entry for $name has no reason")
+                for (rid, cs) in w["cases"], c in cs
+                    push!(rem, (name, rid, string(c)))
+                    if kind == :noise
+                        string(c) in [string(x) for x in get(get(get(nwire, name, Dict()), "cases", Dict()), rid, [])] || push!(bad, "$f: $c is not an entry of noise_wire.json for $name")
+                    else
+                        inwire17(name, rid, string(c)) || push!(bad, "$f: $c is not an entry of the pinned wire for $name")
+                    end
+                end
+            end
+        catch err
+            push!(bad, "$f is not in the expected form: $(first(split(sprint(showerror, err), '\n')))")
+        end
+        rem == want || push!(bad, "$f does not remove exactly the expected cases: missing $(sort(collect(setdiff(want, rem)))), extra $(sort(collect(setdiff(rem, want))))")
+        rows = evrows17(f, unique(evs))
+        rows == rem || push!(bad, "$f: the evidence table does not have exactly one row per removed case ($(length(rem)) removals, $(length(rows)) rows)")
+    end
+    # evidence cited by the page text (drawing check) exists and is not ignored
+    for ev in ("records/evidence-17dec/jp-17dec/drawing/draw-check-output.txt", "records/evidence-17dec/jp-17dec/drawing/draw-results.json")
+        p = joinpath(@__DIR__, ev)
+        isfile(p) || push!(bad, "drawing evidence $ev is missing")
+        isfile(p) && isdir(joinpath(@__DIR__, "..", ".git")) && success(`git -C $(@__DIR__) check-ignore -q $p`) && push!(bad, "drawing evidence $ev is ignored by .gitignore (a fresh clone would not have it)")
+    end
+    # page checks
+    pagesof17 = Dict{String,String}()
+    for line in eachline(joinpath(BUILDDIR, "exports.tsv")); n, p = split(line, '\t'); pagesof17[n] = joinpath(HTML, p); end
+    pg(n) = haskey(pagesof17, n) && isfile(pagesof17[n]) ? read(pagesof17[n], String) : (push!(bad, "page of $n not found for the merge D checks"); "")
+    pl = pg("labbe"); (occursin("8 of the 13 live-R calls", pl) && occursin("legend", pl) && occursin("R2", pl)) || push!(bad, "labbe page: the legend fault is not stated with the counts 8 of the 13")
+    for n in ("radial", "plot_infl")
+        pp = pg(n)
+        occursin("Drawing check of 17 December 2026", pp) || push!(bad, "$n page: the drawing check of 17 December 2026 is not named")
+        occursin(r"records disagree|disagree on whether", pp) && push!(bad, "$n page: the lifted caution (records disagree on the renderer) is still printed")
+    end
+    for n in ("update", "update_rma")
+        pu = pg(n)
+        (occursin("runtests_j31_updfam.jl", pu) && occursin("runtests_j31_updfam_jf16.jl", pu)) || push!(bad, "$n page: the old J31 test and its new copy are not named")
+    end
+    for (fn, must) in (("limitations.html", "A drawing check of 2026-12-17 settles it"), ("news.html", "2026-12-17"))
+        p = joinpath(HTML, fn); (isfile(p) && occursin(must, read(p, String))) || push!(bad, "$fn: the text '$must' is missing")
+    end
+    cm = joinpath(@__DIR__, "..", "COMPATIBILITY.md")
+    isfile(cm) && (c = read(cm, String); (occursin("runtests_j31_updfam_jf16.jl", c) && occursin("8 of the 13 calls differ", c) && occursin("17 December 2026", c)) || push!(bad, "COMPATIBILITY.md: the J31 test note or the labbe legend counts are missing"))
 end
 
 if isempty(bad)

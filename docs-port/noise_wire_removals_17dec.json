@@ -1,0 +1,37 @@
+{
+ "_note": "17 Dec 2026 (merge D, owner ruling of 17 Dec 2026): drops entries of the pinned noise_wire.json for cases that match R in the rerun of the record (the pinned file is never edited). The build STOPS if a removed case is not in the noise wire for that name and record, if the evidence table has no row 'fail then match' for it, or if the record is not a fresh record.",
+ "removals": {
+  "update": {
+   "reason": "the three rma.mv cases MV_bcg-formula_plus, MV_bcgna-formula_plus and MV_bcgna_m1-formula_plus match R in the rerun of 17 Dec 2026 on the merged tree (they failed in the earlier run of the record); their noise entries are stale.",
+   "evidence": [
+    "records/noise-evidence-17dec/jf-17dec/stale-noise-cases.tsv",
+    "records/noise-evidence-17dec/jf-17dec/compare-details-rerun-17dec.json",
+    "records/noise-evidence-17dec/jf-17dec/compare-details-earlier-run.json"
+   ],
+   "cases": {
+    "update_allclasses_fresh": [
+     "update/MV_bcg-formula_plus",
+     "update/MV_bcgna-formula_plus",
+     "update/MV_bcgna_m1-formula_plus"
+    ]
+   },
+   "summary_note": "After the removal of the three stale rma.mv cases (they match R in the rerun of 17 Dec 2026), 4 cases of this record stay wired here as R noise; the figures above (7 cases) were measured before the rerun."
+  },
+  "update_rma": {
+   "reason": "the three rma.mv cases MV_bcg-formula_plus, MV_bcgna-formula_plus and MV_bcgna_m1-formula_plus match R in the rerun of 17 Dec 2026 on the merged tree (they failed in the earlier run of the record); their noise entries are stale.",
+   "evidence": [
+    "records/noise-evidence-17dec/jf-17dec/stale-noise-cases.tsv",
+    "records/noise-evidence-17dec/jf-17dec/compare-details-rerun-17dec.json",
+    "records/noise-evidence-17dec/jf-17dec/compare-details-earlier-run.json"
+   ],
+   "cases": {
+    "update_allclasses_fresh": [
+     "update/MV_bcg-formula_plus",
+     "update/MV_bcgna-formula_plus",
+     "update/MV_bcgna_m1-formula_plus"
+    ]
+   },
+   "summary_note": "After the removal of the three stale rma.mv cases (they match R in the rerun of 17 Dec 2026), 4 cases of this record stay wired here as R noise; the figures above (7 cases) were measured before the rerun."
+  }
+ }
+}

@@ -59,7 +59,7 @@ end
 
 # 16 Dec 2026 (merge C, review of merge B): the Julia commits named in record text (c37b705, 8b4bf7f, 785d036, 83303c0, b0a18f4, 0795b67) are local commits of the porting work and are not on GitHub. A page marks each as
 # "local commit <sha>" (text only, never inside a tag); check.jl rejects an unmarked sha. 0031b3e is R metafor's own commit (published) and stays as it is.
-const LOCAL_COMMITS = ["c37b705", "8b4bf7f", "785d036", "83303c0", "b0a18f4", "0795b67", "0800ed7"]
+const LOCAL_COMMITS = ["c37b705", "8b4bf7f", "785d036", "83303c0", "b0a18f4", "0795b67", "0800ed7", "6e371d0"]
 function local_commits_html(h::AbstractString)
     io = IOBuffer()
     for s in split(h, r"(?=<)|(?<=>)")   # tag and text segments
@@ -1800,12 +1800,12 @@ function count_conflict(ev::Ev)
     cases === nothing || passes === nothing ? "" : count_caveat(ev.rcases, ev.julia, ev.gaps)
 end
 # group-level label from the record alone (see the policy above)
-const LIMITED_GROUPS = Set(["profile_ls", "permutest_ls", "llplot", "funnel", "forest", "qqnorm", "plot_rma", "radial", "plot_infl", "gosh", "plot_profile", "cumul_plots"])  # their cautions name a feature that is not implemented, or a case outside the stated agreement
+const LIMITED_GROUPS = Set(["profile_ls", "permutest_ls", "llplot", "funnel", "forest", "qqnorm", "plot_rma", "gosh", "plot_profile", "cumul_plots"])  # (radial and plot_infl left this set on 17 Dec 2026, owner ruling: see CARRIED_LIMITS) their cautions name a feature that is not implemented, or a case outside the stated agreement
 istr(ev::Ev) = startswith(ev.id, "tr-")
 # A limit of an old record that a fresh record does not lift: the caution is about whether the figure can be drawn (the renderer), and the fresh
 # records compare numbers and drawing steps only (they say "Not covered: drawing"). The fresh record that replaced such an old record keeps the
 # old record's caution and its place in step 2. To lift one, take the old id out of this set (an owner decision; nothing else needs changing).
-const CARRIED_LIMITS = ["plot_infl", "radial"]
+const CARRIED_LIMITS = String[]   # 17 Dec 2026 (merge D, owner ruling of 17 Dec 2026): plot_infl and radial lifted on the drawing evidence (records/evidence-17dec/jp-17dec/drawing: every drawn case draws, panels equal R's plot() calls, stacked-fraction labels typeset)
 carried_from(ev::Ev) = is_fresh(ev) ? (i = findfirst(o -> get(FRESH_ALIAS, o, "") == ev.id, CARRIED_LIMITS); i === nothing ? nothing : CARRIED_LIMITS[i]) : nothing
 is_limited(ev::Ev) = ev.id in LIMITED_GROUPS || carried_from(ev) !== nothing
 group_caution(ev::Ev) = haskey(GROUP_CAUTION, ev.id) ? GROUP_CAUTION[ev.id] : (o = carried_from(ev); o === nothing ? "" : get(GROUP_CAUTION, o, ""))
@@ -1901,7 +1901,8 @@ mv_rorder_notice_html() = "<p class=\"note\" id=\"mv-rorder-notice\"><strong>Pla
 # glmer() fits of rma_glmm use lme4's own order of arithmetic by default; the label of each rests on rma.glmm cases that match R only with that path.
 # check.jl requires the notice (id glmm-rorder-notice) on exactly these pages and on verification.html.
 # 16 Dec 2026 (merge C): emmprep, RmaGlmm, print_rma_glmm and vcov_mat are added: their labels, or the set-aside cases printed on their pages, change with the rerun of the rma_glmm cases on macOS arm64 (emmprep: grid-glmm matches; RmaGlmm and print_rma_glmm: the glmm cases that matched only with lme4's order of arithmetic are no longer set aside; vcov_mat: V_G0_fitted).
-const GLMM_RORDER_NAMES = ["DeltaMethod", "EmmGrid", "EmmSummary", "addpoly_predict", "addpoly_rma", "as_data_frame_list_rma", "as_matrix", "as_matrix_list_rma", "emmeans", "fit_call", "head_list_rma", "emmprep", "RmaGlmm", "print_rma_glmm", "vcov_mat"]
+const GLMM_RORDER_NAMES = ["DeltaMethod", "EmmGrid", "EmmSummary", "addpoly_predict", "addpoly_rma", "as_data_frame_list_rma", "as_matrix", "as_matrix_list_rma", "emmeans", "fit_call", "head_list_rma", "emmprep", "RmaGlmm", "print_rma_glmm", "vcov_mat", "update_rma"]
+# 17 Dec 2026 (merge D): update_rma is added: it is Measured only through the update cases of rma.glmm fits that match R on the lme4-order path. Measured by rerunning the update lane on this tree with METAFOR_GLMM_VECLIB=0: 9 more update cases of rma.glmm fits fail (24 failing update cases instead of 15; planning/w5/julia-merge-d-16dec/logs/glmm-path).
 const GLMM_RORDER_NOTICE = "Measured on macOS arm64. There, the glmer() fits of rma_glmm use lme4's own order of arithmetic by default (no measurable cost), provided R's own libRlapack library is also found; on other systems, or on a Mac where R's libRlapack is not found, the earlier path is used silently and the comparison with R behind this label was not run there. METAFOR_GLMM_VECLIB=0 opts out; =1 opts in."
 glmm_rorder_notice_html() = "<p class=\"note\" id=\"glmm-rorder-notice\"><strong>Platform.</strong> " * esc(GLMM_RORDER_NOTICE) * "</p>"
 const NOISE_WIRE_APPLIED = Dict{String,Tuple{Int,Vector{String}}}()   # name => (cases set aside in wired records, noise and set-aside together; the wired record ids)
@@ -1914,7 +1915,7 @@ const SETASIDE_WIRE = let f = joinpath(ROOT, "setaside_wire.json"); isfile(f) ? 
 # 16 Dec 2026 (L1c): setaside_note_overrides.json replaces the printed note of single cases whose pinned note went stale or was worded wrongly. Keyed by record id + case id;
 # the build STOPS if the wire's note is not exactly the recorded old text, or if an override matches no entry.
 # 16 Dec 2026 (merge C): a second file, setaside_note_overrides_c.json (the closing sentence that names an internal patch file is dropped from 33 R4 notes), is read the same way.
-for f in (joinpath(ROOT, "setaside_note_overrides.json"), joinpath(ROOT, "setaside_note_overrides_c.json"))
+for f in (joinpath(ROOT, "setaside_note_overrides.json"), joinpath(ROOT, "setaside_note_overrides_c.json"), joinpath(ROOT, "setaside_note_overrides_d.json"))   # merge D: _d replaces the word "port" in 9 update notes
     if isfile(f)
         for o in JSON.parsefile(f)["overrides"]
             hit = 0
@@ -1933,7 +1934,7 @@ end
 # 16 Dec 2026 (lane JD): a third, setaside_wire_additions_jd.json (R1, selection-model Hessian standard errors), is read after those two.
 # 16 Dec 2026 (L2): setaside_wire_cmel_16dec.json (CM.EL default Hessian, owner ruling of 16 Dec 2026) is read the same way, after those three.
 # 16 Dec 2026 (merge C): setaside_wire_hahn_cmel_16dec.json (R1 for the hahn CM.EL case only, owner ruling of 16 Dec 2026) is read last; the build STOPS if it names any other case or rule (checked just below).
-for f in (joinpath(ROOT, "setaside_wire_additions.json"), joinpath(ROOT, "setaside_wire_additions_b.json"), joinpath(ROOT, "setaside_wire_additions_jd.json"), joinpath(ROOT, "setaside_wire_cmel_16dec.json"), joinpath(ROOT, "setaside_wire_hahn_cmel_16dec.json"))
+for f in (joinpath(ROOT, "setaside_wire_additions.json"), joinpath(ROOT, "setaside_wire_additions_b.json"), joinpath(ROOT, "setaside_wire_additions_jd.json"), joinpath(ROOT, "setaside_wire_cmel_16dec.json"), joinpath(ROOT, "setaside_wire_hahn_cmel_16dec.json"), joinpath(ROOT, "setaside_wire_additions_17dec.json"))   # merge D (17 Dec 2026): the owner rulings of 17 Dec 2026 (radial/gEL, labbe legend, update CM.EL and R1), pinned in check.jl
     if isfile(f)
         for (name, w) in JSON.parsefile(f)["additions"]
             dst = get!(get!(SETASIDE_WIRE, name, Dict{String,Any}("cases" => Dict{String,Any}())), "cases", Dict{String,Any}())
@@ -2036,6 +2037,70 @@ let f = joinpath(ROOT, "setaside_wire_removals_glmm_16dec.json")
                 nleft = length(unique(vcat(String[strip(string(x["case"])) for x in lst if x isa AbstractDict], String[string(x) for x in nzl])))
                 (cnt !== nothing && pas !== nothing && nleft == cnt - pas) || error("setaside_wire_removals_glmm_16dec.json: after the removals $name / $rid keeps $nleft wire entries but the record has $(cnt === nothing || pas === nothing ? "unknown" : string(cnt - pas)) unmatched cases; refusing")
             end
+        end
+    end
+end
+# 17 Dec 2026 (merge D): setaside_wire_removals_17dec.json drops the pinned set-aside entry of update / update_rma for update/G_bcg_UMFS-formula_ablat, which matches R since the source change of this merge (same housekeeping as
+# the removals of 16 Dec 2026). The build STOPS if the file is unreadable, if an entry has no reason or no evidence file that exists, if the evidence table has no row "fail then match" for a removed case, if a removed case is not in the wire,
+# if the record is not a fresh record. The count check (entries left = the record's unmatched cases) is made once for both removals of this merge, at the end of the noise removals just below.
+let f = joinpath(ROOT, "setaside_wire_removals_17dec.json")
+    if isfile(f)
+        J = try JSON.parsefile(f) catch err; error("setaside_wire_removals_17dec.json: cannot be read: $(sprint(showerror, err))") end
+        haskey(J, "removals") || error("setaside_wire_removals_17dec.json: no \"removals\" key")
+        for (name, w) in J["removals"]
+            haskey(w, "reason") && !isempty(strip(string(w["reason"]))) || error("setaside_wire_removals_17dec.json: the entry for $name has no reason")
+            ef = get(w, "evidence", []); (!isempty(ef) && all(e -> isfile(joinpath(ROOT, string(e))), ef)) || error("setaside_wire_removals_17dec.json: the entry for $name has no evidence file that exists")
+            rows = Set{Tuple{String,String,String}}()
+            for e in ef, line in eachline(joinpath(ROOT, string(e)))
+                (endswith(string(e), ".tsv") && !isempty(line) && !startswith(line, "#") && !startswith(line, "name\t")) || continue
+                g = split(line, '\t'); length(g) >= 7 && g[4] == "fail" && g[6] == "match" && push!(rows, (g[1], g[2], g[3]))
+            end
+            for (rid, cs) in w["cases"]
+                lst = get(get(get(SETASIDE_WIRE, name, Dict()), "cases", Dict()), rid, nothing)
+                lst === nothing && error("setaside_wire_removals_17dec.json: no wire entries for $name / $rid")
+                for c in cs
+                    (name, rid, string(c)) in rows || error("setaside_wire_removals_17dec.json: the evidence table has no row 'fail then match' for $name / $rid / $c")
+                    i = findfirst(x -> x isa AbstractDict && strip(string(get(x, "case", ""))) == c, lst)
+                    i === nothing && error("setaside_wire_removals_17dec.json: $c is not in the wire for $name / $rid")
+                    deleteat!(lst, i)
+                end
+                j = findfirst(e -> e.id == rid, FRESH_ALL); j === nothing && error("setaside_wire_removals_17dec.json: record $rid is not a fresh record")
+            end
+        end
+    end
+end
+# 17 Dec 2026 (merge D, owner ruling of 17 Dec 2026): noise_wire_removals_17dec.json drops entries of the pinned noise_wire.json for cases that match R in the rerun of their record (the pinned file is never edited).
+# The build STOPS if the file is unreadable, if an entry has no reason, no summary_note or no evidence file that exists, if a removed case is not in the noise wire for that name and record, if the evidence table (stale-noise-cases.tsv)
+# has no row "fail then match" for a removed case, if the record is not a fresh record, or if, after the removals, the noise and set-aside entries left for the name and record are not exactly the record's unmatched cases.
+let f = joinpath(ROOT, "noise_wire_removals_17dec.json")
+    if isfile(f)
+        J = try JSON.parsefile(f) catch err; error("noise_wire_removals_17dec.json: cannot be read: $(sprint(showerror, err))") end
+        haskey(J, "removals") || error("noise_wire_removals_17dec.json: no \"removals\" key")
+        for (name, w) in J["removals"]
+            haskey(w, "reason") && !isempty(strip(string(w["reason"]))) || error("noise_wire_removals_17dec.json: the entry for $name has no reason")
+            haskey(w, "summary_note") && !isempty(strip(string(w["summary_note"]))) || error("noise_wire_removals_17dec.json: the entry for $name has no summary_note")
+            ef = get(w, "evidence", []); (!isempty(ef) && all(e -> isfile(joinpath(ROOT, string(e))), ef)) || error("noise_wire_removals_17dec.json: the entry for $name has no evidence file that exists")
+            rows = Set{Tuple{String,String,String}}()
+            for e in ef, line in eachline(joinpath(ROOT, string(e)))
+                (endswith(string(e), ".tsv") && !isempty(line) && !startswith(line, "#") && !startswith(line, "name\t")) || continue
+                g = split(line, '\t'); length(g) >= 7 && g[4] == "fail" && g[6] == "match" && push!(rows, (g[1], g[2], g[3]))
+            end
+            haskey(NOISE_WIRE, name) || error("noise_wire_removals_17dec.json: $name is not in the noise wire")
+            for (rid, cs) in w["cases"]
+                lst = get(NOISE_WIRE[name]["cases"], rid, nothing)
+                lst === nothing && error("noise_wire_removals_17dec.json: no noise entries for $name / $rid")
+                for c in cs
+                    (name, rid, string(c)) in rows || error("noise_wire_removals_17dec.json: the evidence table has no row 'fail then match' for $name / $rid / $c")
+                    i = findfirst(x -> string(x) == c, lst)
+                    i === nothing && error("noise_wire_removals_17dec.json: $c is not in the noise wire for $name / $rid")
+                    deleteat!(lst, i)
+                end
+                j = findfirst(e -> e.id == rid, FRESH_ALL); j === nothing && error("noise_wire_removals_17dec.json: record $rid is not a fresh record")
+                cnt, pas = ev_counts(FRESH_ALL[j])
+                nleft = length(unique(vcat(String[string(x) for x in lst], String[strip(string(x["case"])) for x in get(get(get(SETASIDE_WIRE, name, Dict()), "cases", Dict()), rid, []) if x isa AbstractDict])))
+                (cnt !== nothing && pas !== nothing && nleft == cnt - pas) || error("noise_wire_removals_17dec.json: after the removals $name / $rid keeps $nleft wire entries but the record has $(cnt === nothing || pas === nothing ? "unknown" : string(cnt - pas)) unmatched cases; refusing")
+            end
+            NOISE_WIRE[name]["summary"] = string(NOISE_WIRE[name]["summary"]) * " " * string(w["summary_note"])
         end
     end
 end
@@ -2196,6 +2261,11 @@ end
 const DOC_NOTES = Dict(
     "read_metadat" => "The help text above writes the file name as <code>dat.&lt;name&gt;.csv</code>. In practice the file must be called <code>dat.bcg.csv</code> for the name <code>\"dat.bcg\"</code> or <code>\"bcg\"</code> (the prefix <code>dat.</code> is added once if it is missing; it is not doubled), as in the examples. This was read from the source code, not tested on this site.",
     "qqnorm" => "Called with only a fit, qqnorm uses R's default <code>envelope = true</code>, which Julia does not implement, so the call ends in a not-implemented error. Use <code>qqnorm(fit; envelope = false)</code>.",
+    "radial" => "Drawing check of 17 December 2026 (evidence: <code>records/evidence-17dec/jp-17dec/drawing/draw-check-output.txt</code> and <code>draw-results.json</code>): every recorded case of radial() that R draws was drawn with CairoMakie in the current Julia code (42 cases drawn; the 6 cases in which R stops have no figure), the number of panels equals the number of <code>plot()</code> calls R made in every drawn case, and no drawing failed; the stacked fractions and square roots in the axis labels are typeset (the item of 27 November that was listed as open). This is a drawing check of re-drawn figures, not a pixel comparison with R.",
+    "plot_infl" => "Drawing check of 17 December 2026 (evidence: <code>records/evidence-17dec/jp-17dec/drawing/draw-check-output.txt</code> and <code>draw-results.json</code>): every recorded case of plot_infl() that R draws was drawn with CairoMakie in the current Julia code (24 cases drawn; the 5 cases in which R stops have no figure), the number of panels equals the number of <code>plot()</code> calls R made in every drawn case, and no drawing failed; the 8-panel layout of the default call is drawn as a 4 by 2 grid with titles, reference lines and limit lines. This is a drawing check of re-drawn figures, not a pixel comparison with R.",
+    "labbe" => "Drawing check of 17 December 2026 (evidence: <code>records/evidence-17dec/jp-17dec/drawing/draw-check-output.txt</code> and <code>draw-results.json</code>): every recorded case of labbe() that R draws was drawn with CairoMakie in the current Julia code (49 cases drawn; the 8 cases in which R stops have no figure), the number of panels equals the number of <code>plot()</code> calls R made in every drawn case, and no drawing failed. This is a drawing check of re-drawn figures, not a pixel comparison with R. R's own legend fault, stated exactly: with an <code>lty</code> of length 3 or 4 and <code>legend = TRUE</code>, R builds its legend with an index that is longer than its four legend vectors, so R's legend entries are shifted (for lty of length 3 and ci = pi = FALSE, R lists the confidence-interval entry although ci is FALSE) or a fifth entry is NA. In 8 of the 13 live-R calls of the evidence table (record <code>labbe_lty_fresh</code>) the legend call differs from R's for that reason; the 5 other calls (lty of length 2, or no legend) equal R's. The 8 cases are set aside under rule R2 (owner ruling of 17 December 2026) and are listed on this page; Julia draws the entries that ci and pi ask for and does not copy R's fault.",
+    "update" => "<code>update()</code> of an <code>rma.glmm</code> fit that has no moderators, called with a formula, now stops with R's message <code>formula expected</code> (R's <code>update.rma</code> passes the missing <code>mods</code> to <code>update.formula</code> unchecked). The older test file <code>runtests_j31_updfam.jl</code> (test folder) pins Julia's earlier message on that one assertion and now fails on it; it is left untouched, and the new copy <code>runtests_j31_updfam_jf16.jl</code> pins R's message and passes.",
+    "update_rma" => "<code>update()</code> of an <code>rma.glmm</code> fit that has no moderators, called with a formula, now stops with R's message <code>formula expected</code> (R's <code>update.rma</code> passes the missing <code>mods</code> to <code>update.formula</code> unchecked). The older test file <code>runtests_j31_updfam.jl</code> (test folder) pins Julia's earlier message on that one assertion and now fails on it; it is left untouched, and the new copy <code>runtests_j31_updfam_jf16.jl</code> pins R's message and passes.",
 )
 glmm_notimpl() = (m = match(r"(\d+) not implemented", evold("glmm_methods").ev.julia); m === nothing ? "some" : m[1])
 escalc_measures_run() = (m = match(r"(\d+) measures", evx("escalc_fresh").ev.rcases); m === nothing ? "some" : "$(m[1]) of 90")
@@ -2212,9 +2282,7 @@ const GROUP_CAUTION = Dict(
     "forest" => "forest.mods2 differs from R by 3.7e-11 (absolute) because R's own fit is ill-conditioned, and it is the one case counted as unmatched ($(evx("forest").passes) of $(evx("forest").cases) matched) in this record (it passes in the full run of 1 December). The records give no tolerance for the plot comparisons, so it is not clear why a difference this small counts as unmatched. Drawing a forest plot also needs the CairoMakie package (see Plots).",
     "qqnorm" => "The record of $(evx("qqnorm").passes) of $(evx("qqnorm").cases) matches is older than the envelope: in the 1 December ledger the default call (envelope=true, as in R) draws the envelope with R's random-number generator and smoother and equals R on 6 fresh cases (seeds 901 to 905, checked on an Apple-silicon Mac). On Linux R's own random normal and smoother differ in the last bits, so an envelope there can differ from R's at about 1e-8.",
     "plot_rma" => "qqplot=true is not implemented in Julia, although the record lists no unmatched case. Also, the records disagree on whether the multi-panel renderer is ready (see Plots).",
-    "radial" => "The records disagree on whether the radial plot is ready to ship (see Plots), so the match of the recorded drawing steps does not show that the figure is usable.",
-    "plot_infl" => "The records disagree on whether the multi-panel renderer is ready (see Plots), so the match of the recorded drawing steps does not show that the figure is usable.",
-    "gosh" => "The records disagree on whether the multi-panel renderer is ready (see Plots). The random-subset option is implemented since this record (8 fresh random-subset runs equal R, the ledger of 1 December), and gosh is an exported function; the match recorded here was made through an internal helper of the earlier version.",
+            "gosh" => "The records disagree on whether the multi-panel renderer is ready (see Plots). The random-subset option is implemented since this record (8 fresh random-subset runs equal R, the ledger of 1 December), and gosh is an exported function; the match recorded here was made through an internal helper of the earlier version.",
     "glmm" => "The Julia record gives its gaps in percent (0.4 to 3.7%, one case 21%). Julia's match counts have no recorded tolerance, so 'match' here may use a looser rule than 1e-4; the record does not say. A second record of the same R cases, with gap sizes written as fractions of R's value, is on the three-way comparison page (section 9).",
     "plot_profile" => "The recorded cases ($(evx("plot_profile").cases)) compare the data and shapes of the plot with R (the plot is re-drawn, not a pixel copy). They do not by themselves verify the profile computation behind it. The profile computation is recorded as matching R under profile.rma.uni and profile.rma.mv ($(evx("profile").passes) of $(evx("profile").cases) cases), but that record does not say these cases are the ones used for the plot. So the profile computation for plot.profile is not separately verified.",
     "selmodel" => "The number $(selmodel_notported()) in the gap text counts R test cases, not optimisers: $(evx("selmodel").cases) R cases were recorded and $(evx("selmodel").passes) matched, so $(evx("selmodel").cases - evx("selmodel").passes) did not. The record names three optimisers (Nelder-Mead, nlminb and stepcon) for these cases and does not say which case needs which. Since then Nelder-Mead and nlminb are available and stepcon is fitted (a translation of Rsolnp); in the 1 December ledger 210 of the $(evx("selmodel").cases) cases match and the 2 that do not are stale stepcon cases, because the old oracle was made without Rsolnp (a second person compared stepcon with new R runs, see the Limitations page). The Base functions page lists a Julia translation of R's general Nelder-Mead routine (optim); that row is about the routine that rma.mv can use, not about selmodel, so the two statements refer to different things.",
@@ -3397,9 +3465,9 @@ function limitations_body(exports, _unused, fun_rows)
             ("Two plot calculations differ from R by about 1e-10 (1.3e-10 for llplot with odds ratios and 3.7e-11 for forest.mods2; the older records give no tolerance for the plot comparisons, so it is not stated whether either counts as matched; the plot groups measured again on 3 and 4 December state their tolerance on the Verification page); a free funnel of a multilevel model differs by 2.5e-8. The envelope of normal Q-Q plots (qqnorm) and random-subset GOSH plots are available since these records were made.",
              "The tiny differences are unlikely to matter for a picture. qqnorm(fit) draws R's default envelope with R's random-number generator (checked on 6 fresh cases on an Apple-silicon Mac; on Linux the last bits of R's own random normal and smoother differ, about 1e-8), and gosh draws random subsets as R does (8 fresh runs equal R).",
              "llplot OR: 1.3e-10 (BiasedUrn rounding in R; 1.3e-12 in a later fresh check). forest.mods2: 3.7e-11 absolute (R's own fit is ill-conditioned). qqnorm envelope=TRUE and gosh random subsets were not ported in the older records and are ported since (second-person checks, 1 December ledger)."),
-            ("Two reports disagree on whether the multi-panel plots and the radial plot are ready: the plot notes say they were fixed on 2026-11-27, but a later summary still lists them as not ready to ship.",
-             "Treat these plots as unfinished until this is settled (see the Plots page).",
-             "The Julia multi-panel renderer and radial plot are reported as fixed (2026-11-27) and, in a later summary, as not yet ready to ship. See the Plots page.")]),
+            ("Two reports disagreed on whether the multi-panel plots and the radial plot are ready: the plot notes said they were fixed on 2026-11-27, but a later summary still listed them as not ready to ship. A drawing check of 2026-12-17 settles it for radial() and plot_infl(): every recorded case that R draws is also drawn in Julia (radial 42 cases, plot_infl 24 cases, labbe 49 cases), the number of panels equals the number of plot() calls R made, and the stacked-fraction labels of radial are typeset. The check is a drawing check of re-drawn figures, not a pixel comparison with R. For plot_rma() and gosh() the old caution is kept, because this check did not cover them.",
+             "radial() and plot_infl() are no longer listed as unfinished; their figures are re-drawn, not copied pixel by pixel. Treat plot_rma() and gosh() as unconfirmed until they are checked in the same way (see the Plots page).",
+             "The Julia multi-panel renderer and radial plot were reported as fixed (2026-11-27) and, in a later summary, as not yet ready to ship. Drawing check of 2026-12-17 (CairoMakie, every non-error recorded case of radial, plot_infl and labbe): all draw, panels equal R's plot() calls, stacked-fraction labels typeset (owner ruling of 2026-12-17: the carried limit of radial and plot_infl is lifted). plot_rma and gosh keep the caution.")]),
         ("Influence functions (outlier and leave-one-out checks)", "", [
             ("There are two versions of the influence functions (leave1out, hatvalues, rstandard, rstudent, influence, cooks_distance and dfbetas). The ones you get under these names are the earlier versions. A newer set matched R in $(evold("influence_family").passes) of $(evold("influence_family").cases) test cases in an older record, but it is not exported, so that older match says nothing about what you get when you call these names. A fresh run of 4 December compared the exported functions themselves with R 5.3-4: $(fresh_infl_counts()). Not every case matched; the unmatched cases are listed on the Verification page.",
              "The exported functions are now measured against R by their own groups (the Verification page lists them, with the cases that differ: for example, fits with an uncentred year moderator, where the differences are between about 1e-9 and 1e-7 and R's own result is poorly conditioned, and calls with na.action = na.fail, where R stops with an internal error and Julia does not). The one worked example on record is also the leave1out BCG example on the Examples page, which agrees with R to about $(@sprintf("%.0e", maxdiff(JSON.parsefile(joinpath(ROOT, "examples", "leave1out-bcg.json"))))) (its largest recorded absolute difference). If you use these diagnostics to find outliers, read the unmatched cases for your kind of model, especially rma_mv. Which set becomes the default is still undecided.",
@@ -3460,7 +3528,8 @@ function news_pages!()
     println(io, """<ul>
 <li><strong>2026-11-26 (night).</strong> The first five groups of work wrote the Julia code and reference test suites: effect sizes and reshape, univariate models and result methods, plots, diagnostics, bias, robust, profile, selmodel and permutest, rma.mv, vcalc and matreg.</li>
 <li><strong>2026-11-27.</strong> The second to sixth groups of work were merged into <code>Metafor.jl</code>, giving 205 exported names at the time of the merge (the current build has $(NEXPORTS[])). The sixth group added rma.glmm methods, utilities and the dataset loader.</li>
-<li><strong>2026-11-27.</strong> Plots: the plot notes say the Julia renderer now lays out multi-panel plots and that the radial plot was fixed except for stacked fractions. A later project summary still lists the multi-panel figures and the radial plot as not ready to ship. The two statements conflict, and this site cannot settle which is right; treat these plots as unconfirmed (see <a href="plots.html">Plots</a>).</li>
+<li><strong>2026-11-27.</strong> Plots: the plot notes say the Julia renderer now lays out multi-panel plots and that the radial plot was fixed except for stacked fractions. A later project summary still lists the multi-panel figures and the radial plot as not ready to ship. The two statements conflict, and this site cannot settle which is right; treat these plots as unconfirmed (see <a href="plots.html">Plots</a>). Settled for <code>radial()</code> and <code>plot_infl()</code> on 2026-12-17 (entry below); still open for <code>plot_rma()</code> and <code>gosh()</code>.</li>
+<li><strong>2026-12-17.</strong> Plots: a drawing check settles the 2026-11-27 conflict for <code>radial()</code> and <code>plot_infl()</code> (every recorded case that R draws is drawn in Julia, the panels equal R's <code>plot()</code> calls, the stacked-fraction labels of radial are typeset; a drawing check, not a pixel comparison). They are no longer listed as unconfirmed; <code>plot_rma()</code> and <code>gosh()</code> keep the caution. <code>labbe()</code>: R's own legend fault for an <code>lty</code> of length 3 or 4 with <code>legend = TRUE</code> (8 of 13 live-R calls) is not copied (see <a href="reference/labbe.html">labbe</a>).</li>
 <li><strong>2026-11-27.</strong> Univariate models: switching the exported influence functions to the newer set was tried and rolled back, and a broken test of an exact multivariate-normal probability calculation (pmvnorm) was replaced. A finding for later work: a root-finding step used in one p-value calculation (uniroot) should clamp its end values to plus or minus the largest representable number (DBL_MAX), as R does; this moved saddlepoint p-values by about 1e-6.</li>
 </ul>""")
     println(io, "<h2>R metafor NEWS</h2><p>R's own changelog is on Wolfgang Viechtbauer's site: <a href=\"https://wviechtb.github.io/metafor/news/index.html\">metafor NEWS</a>. It describes the R package, not this package: not every item exists in the Julia version, so check <a href=\"limitations.html\">Limitations</a>.</p>")

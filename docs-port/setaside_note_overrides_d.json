@@ -1,0 +1,59 @@
+{
+ "_note": "17 Dec 2026 (merge D): third note-overrides file, read like the two before. The pinned wire stays unchanged. The nine R2 notes of update (rma.mh / rma.peto fits with an NA) name the Julia package as 'port', a word the site check rejects on a function page; update_rma shows them now that it is Measured. Only that word is changed.",
+ "overrides": [
+  {
+   "record": "update_allclasses_fresh",
+   "case": "update/MH_bcgna-measure_RR",
+   "old": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json.",
+   "new": "The only failing items are X and X.dim (R 13 rows or 4 rows, Julia 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). Julia returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+  },
+  {
+   "record": "update_allclasses_fresh",
+   "case": "update/MH_bcgna-correct_FALSE",
+   "old": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json.",
+   "new": "The only failing items are X and X.dim (R 13 rows or 4 rows, Julia 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). Julia returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+  },
+  {
+   "record": "update_allclasses_fresh",
+   "case": "update/MH_bcgna-formula_ignored",
+   "old": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json.",
+   "new": "The only failing items are X and X.dim (R 13 rows or 4 rows, Julia 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). Julia returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+  },
+  {
+   "record": "update_allclasses_fresh",
+   "case": "update/MH_bcgna-level90",
+   "old": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json.",
+   "new": "The only failing items are X and X.dim (R 13 rows or 4 rows, Julia 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). Julia returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+  },
+  {
+   "record": "update_allclasses_fresh",
+   "case": "update/MH_bcgna-subset_num",
+   "old": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json.",
+   "new": "The only failing items are X and X.dim (R 13 rows or 4 rows, Julia 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). Julia returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+  },
+  {
+   "record": "update_allclasses_fresh",
+   "case": "update/PE_bcgna-level90",
+   "old": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json.",
+   "new": "The only failing items are X and X.dim (R 13 rows or 4 rows, Julia 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). Julia returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+  },
+  {
+   "record": "update_allclasses_fresh",
+   "case": "update/PE_bcgna-formula_ignored",
+   "old": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json.",
+   "new": "The only failing items are X and X.dim (R 13 rows or 4 rows, Julia 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). Julia returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+  },
+  {
+   "record": "update_allclasses_fresh",
+   "case": "update/PE_bcgna-to_all",
+   "old": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json.",
+   "new": "The only failing items are X and X.dim (R 13 rows or 4 rows, Julia 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). Julia returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+  },
+  {
+   "record": "update_allclasses_fresh",
+   "case": "update/PE_bcgna-subset_num",
+   "old": "The only failing items are X and X.dim (R 13 rows or 4 rows, port 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). The port returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json.",
+   "new": "The only failing items are X and X.dim (R 13 rows or 4 rows, Julia 12 or 3). In live R x$X is not a field of rma.mh and rma.peto objects; `$` partially matches X.f, which has k.f rows, so update() of a fit with an NA (k = 12, k.f = 13) reports 13 rows (subset 1:4: 4 rows for k = 3). Julia returns the rows of the fitted studies. Same R fault as the model_matrix R2 entries already in setaside_wire.json."
+  }
+ ]
+}
