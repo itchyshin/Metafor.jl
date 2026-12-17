@@ -1383,7 +1383,7 @@ end
 # Limitations and News say that the conflict is settled for the two names, and update, update_rma and COMPATIBILITY.md say that the old J31 test fails on one assertion and was left untouched.
 let
     wfile = "setaside_wire_additions_17dec.json"; sfile = "setaside_wire_removals_17dec.json"; nfile = "noise_wire_removals_17dec.json"
-    PINS17 = (wfile => "12a6cdadef1549f186c731e2546970f871600b1ae34f80350e094b1c61b80c58", sfile => "0809a47e630337eb93b94e821005bdc5200c2c742485cb71780624df0ef1a0eb", nfile => "d424710f27406227d5d753d76e008d8f3479dbe893daa1f9ff0440d4bb6d06b1", "setaside_note_overrides_d.json" => "33f4d8c0f41070074b285b5e49d54cf3905c6942ef8bf483b7a06ece503ab456")
+    PINS17 = (wfile => "12a6cdadef1549f186c731e2546970f871600b1ae34f80350e094b1c61b80c58", sfile => "50bb0996972a9b71df69e151e326b8c8c96301833626eff63767353ddd195e67", nfile => "d424710f27406227d5d753d76e008d8f3479dbe893daa1f9ff0440d4bb6d06b1", "setaside_note_overrides_d.json" => "33f4d8c0f41070074b285b5e49d54cf3905c6942ef8bf483b7a06ece503ab456")
     okfile = Dict{String,Bool}()
     for (f, h) in PINS17
         p = joinpath(PIN_ROOT, f)
@@ -1477,6 +1477,27 @@ let
         p = joinpath(@__DIR__, ev)
         isfile(p) || push!(bad, "drawing evidence $ev is missing")
         isfile(p) && isdir(joinpath(@__DIR__, "..", ".git")) && success(`git -C $(@__DIR__) check-ignore -q $p`) && push!(bad, "drawing evidence $ev is ignored by .gitignore (a fresh clone would not have it)")
+    end
+    # (a) the Mac-only notices: every page that carries a notice must carry its headline and its conditions, not only the id (all pages with either id, not only verification.html)
+    nnotice = 0
+    for (id, switch) in (("mv-rorder-notice", "METAFOR_MV_VECLIB=0 opts out"), ("glmm-rorder-notice", "METAFOR_GLMM_VECLIB=0 opts out"))
+        for f in files
+            h = read(f, String)
+            occursin("id=\"$id\"", h) || continue
+            ms = collect(eachmatch(Regex("<p class=\"note\" id=\"$id\">(.*?)</p>", "s"), h))
+            length(ms) == 1 || (push!(bad, "$(relpath(f, HTML)): the notice $id is not exactly one paragraph"); continue)
+            t = replace(ms[1].captures[1], r"<[^>]*>" => "")
+            nnotice += 1
+            (occursin("Platform.", t) && occursin("Measured on macOS arm64.", t) && occursin("libRlapack", t) && occursin(switch, t)) || push!(bad, "$(relpath(f, HTML)): the notice $id lost its headline (Measured on macOS arm64.), its libRlapack condition or its switch")
+        end
+    end
+    nnotice == 28 || push!(bad, "only $nnotice Mac-only notices found on the pages (expected 28)")
+    # (b) strings that must appear on no page at all (branch and folder names of the porting work, tools, local paths)
+    FORBID17 = r"jl-merge-|jl-jp-|jl-jf-|jl-r7-|jl-l2|m2/local-snapshot|codex/|docs-l1c|pkgdown-sites|gh-pages|claude|codex|subagent|anthropic|/private/tmp|scratchpad|/Users/|metafor-work|totoro|dropbox|NOT FOR PUBLISH"i
+    nforb = 0
+    for f in files
+        m = match(FORBID17, read(f, String))
+        m === nothing || (nforb += 1; nforb <= 10 && push!(bad, "$(relpath(f, HTML)): forbidden string '$(m.match)' on a page"))
     end
     # page checks
     pagesof17 = Dict{String,String}()

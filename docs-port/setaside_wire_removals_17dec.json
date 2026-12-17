@@ -2,7 +2,7 @@
  "_note": "17 Dec 2026 (merge D): drops the pinned set-aside entry of update / update_rma for update/G_bcg_UMFS-formula_ablat (rule R2). The case matches R since the source change of this merge (3 lines in src/port/tr_rma_model_object_utilities.jl). The pinned wire is never edited. The build STOPS if the removed case is not in the wire, if the evidence table has no row 'fail then match' for it, if the record is not a fresh record, or if the entries left for the record are not exactly its unmatched cases.",
  "removals": {
   "update": {
-   "reason": "update() of an rma.glmm fit without mods, called with a formula, stops with R's message \"formula expected\" since the source change of this merge, so the case matches R and the set-aside entry (R's behaviour was not copied before) is stale.",
+   "reason": "update() of an rma.glmm fit without mods, called with a formula, stops with R's message \"formula expected\" since the source change of this merge, so the case matches R and the set-aside entry (R's behaviour was not copied before) is stale. User ruling of 17 Dec 2026 (chat): match R and retire the entry; this reverses the earlier J31 choice, whose test file still pins the old message.",
    "evidence": [
     "records/noise-evidence-17dec/jf-17dec/stale-setaside-cases.tsv",
     "records/noise-evidence-17dec/jf-17dec/compare-details-rerun-17dec.json",
@@ -15,7 +15,7 @@
    }
   },
   "update_rma": {
-   "reason": "update() of an rma.glmm fit without mods, called with a formula, stops with R's message \"formula expected\" since the source change of this merge, so the case matches R and the set-aside entry (R's behaviour was not copied before) is stale.",
+   "reason": "update() of an rma.glmm fit without mods, called with a formula, stops with R's message \"formula expected\" since the source change of this merge, so the case matches R and the set-aside entry (R's behaviour was not copied before) is stale. User ruling of 17 Dec 2026 (chat): match R and retire the entry; this reverses the earlier J31 choice, whose test file still pins the old message.",
    "evidence": [
     "records/noise-evidence-17dec/jf-17dec/stale-setaside-cases.tsv",
     "records/noise-evidence-17dec/jf-17dec/compare-details-rerun-17dec.json",
