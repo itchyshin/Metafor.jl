@@ -1753,7 +1753,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
             mZ = nothing; Zopt = copy(Zm_)       # R: the Z matrix is only rescaled when alpha[1] is not fixed
         end
         if mZ !== nothing && any(!isnan, afix)
-            afix = diag(inv(mZ)) .* afix
+            afix = (ro_ls ? diag(_lsr_imZ(mZ)) : diag(inv(mZ))) .* afix     # R: imZ <- solve(mZ) (LAPACK dgesv); alpha <- diag(imZ) * alpha
         end
         if optbeta || link == "identity"
             a_hat, vcov_a, H, ls_extra = _rma_ls_fit_general(yi, vi, X, Zm_, Zopt, mZ, afix, amin, amax, unbounded, con,
@@ -1779,7 +1779,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
         end
         if alpha_init_eff !== nothing                   # R: control alpha.init (on the original scale)
             a0 = Float64.(collect(alpha_init_eff isa Number ? [alpha_init_eff] : alpha_init_eff))
-            mZ === nothing || (a0 = mZ \ a0)
+            mZ === nothing || (a0 = ro_ls ? vec(MvROrder.mm(_lsr_imZ(mZ), _lsr_col(a0))) : mZ \ a0)   # R: c(imZ %*% cbind(alpha.init))
         end
         length(a0) == q || throw(ArgumentError("Length of the 'alpha.init' argument ($(length(a0))) does not match the actual number of parameters ($q)."))
         any(isnan, a0) && throw(ArgumentError("No missing values allowed in 'alpha.init'."))

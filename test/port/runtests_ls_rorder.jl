@@ -148,6 +148,31 @@ if ARM_MAC && MP.MvROrder.available()
         @info "ls_rorder: fits bit-identical to R, of $(ntot[]): " * join(["$(split(nm, '.')[2]) $(nbit[nm])" for nm in sort(collect(keys(nbit)))], ", ")
     end
 
+    # Profile-likelihood CIs of the scale coefficients refit the model at every point of a root search whose path is chaotic in the last bits.
+    # With R's order of arithmetic (and R's own qchisq value) the search follows R's path: the bound R cannot obtain is NaN here too.
+    # Expected values: R 5.3-4 confint() on the same data, printed with 17 digits (17 Dec 2026).
+    @testset "ls_rorder: scale CIs by refit follow R's root search (NaN where R cannot obtain a bound)" begin
+        was = MP.LsROrder.ON[]; MP.ls_rorder!(true)
+        try
+            ci(x) = quiet_ci(x)
+            quiet_ci(x) = Base.CoreLogging.with_logger(Base.CoreLogging.NullLogger()) do; MP.confint(x); end
+            d = (yi=[0.3, 0.5, -0.1], vi=[0.04, 0.09, 0.05], x=[1.0, 2.0, 4.0], z=[0.2, 0.7, 0.4])
+            g = Base.CoreLogging.with_logger(Base.CoreLogging.NullLogger()) do; MP.rma_uni(d.yi, d.vi; data=d, method="REML", mods="~ x", scale="~ z"); end
+            c = ci(g)
+            @test getproperty(c, Symbol("1")).random[1, 2] == -130.69243029522238 && getproperty(c, Symbol("1")).random[1, 3] == 159.73519258304958
+            @test isnan(getproperty(c, Symbol("2")).random[1, 2]) && getproperty(c, Symbol("2")).random[1, 3] == 1675.0159735922507
+            bcg = JSON.parsefile(joinpath(@__DIR__, "oracle_ls_rorder", "bcg_ls2.json"))
+            nb = (yi=Float64.(bcg["yi"]), vi=Float64.(bcg["vi"]), ablat=Float64.(bcg["ablat"]), year=Float64.(bcg["year"]))
+            f = Base.CoreLogging.with_logger(Base.CoreLogging.NullLogger()) do; MP.rma_uni(nb.yi, nb.vi; data=nb, method="REML", mods="~ ablat + year", scale="~ ablat + year"); end
+            c = ci(f)
+            @test isnan(getproperty(c, Symbol("1")).random[1, 2]) && isnan(getproperty(c, Symbol("1")).random[1, 3])
+            @test isnan(getproperty(c, Symbol("2")).random[1, 2]) && getproperty(c, Symbol("2")).random[1, 3] == 0.45453952341900239
+            @test getproperty(c, Symbol("3")).random[1, 2] == -0.15363408920121963 && getproperty(c, Symbol("3")).random[1, 3] == 0.81262011106392784
+        finally
+            MP.ls_rorder!(was)
+        end
+    end
+
     @testset "ls_rorder: default arithmetic unchanged when switched off (golden values of the arithmetic of 16 Dec 2026, macOS arm64)" begin
         gold = Dict{Tuple{String,String},Vector{Float64}}()
         for (i, l) in enumerate(eachline(joinpath(ODIR, "ls_rorder_base_golden.tsv")))
