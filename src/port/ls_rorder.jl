@@ -368,9 +368,8 @@ end
 # R: imZ <- solve(mZ), the inverse of the rescaling matrix (La_solve, DGESV against diag(q))
 _lsr_imZ(mZ) = MvROrder.solve(Matrix{Float64}(mZ), Matrix{Float64}(I, size(mZ, 1), size(mZ, 1)))
 
-# R: qchisq(1 - level, df = 1) differs from the exact quantile in the last 1 to 3 bits (R's qgamma stops at its own Newton tolerance). The refit
-# profile of rma.ls is chaotic in those bits (the root search takes its first interior point from the objective), so R's own values are kept for
-# the usual significance levels (measured with R 5.3-4 / R 4.5, qchisq(1 - alpha, 1)); any other level falls back to the exact quantile.
-const _LSR_QCHISQ1 = Dict(0.2 => 1.6423744151498156, 0.1 => 2.7055434540954155, 0.05 => 3.8414588206941263, 0.01 => 6.6348966010212136,
-                          0.001 => 10.827566170662731, 0.5 => 0.45493642311957283, 0.3 => 1.0741941708575848)
-_lsr_qchisq1(alp::Real) = get(_LSR_QCHISQ1, Float64(alp), quantile(Chisq(1), 1 - alp))
+# R: qchisq(1 - level, df = 1) differs from the exact quantile in the last 1 to 12 bits (R's qgamma stops at its own tolerances: AS 91 start, Taylor
+# steps to 5e-7, then Newton steps). The refit profile of rma.ls is chaotic in those bits (the root search takes its first interior point from the
+# objective), so the value is R's own: RNmath.qchisq is a translation of R's nmath qgamma.c / pgamma.c (bit for bit against live R on macOS arm64
+# for any level, df and tail; test/port/runtests_rmath_qgamma.jl). A table of seven levels did this before; any other level used the exact quantile.
+_lsr_qchisq1(alp::Real) = RNmath.qchisq(1 - Float64(alp), 1.0)
