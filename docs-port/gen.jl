@@ -1913,7 +1913,8 @@ const NOISE_WIRE_APPLIED = Dict{String,Tuple{Int,Vector{String}}}()   # name => 
 const SETASIDE_WIRE = let f = joinpath(ROOT, "setaside_wire.json"); isfile(f) ? JSON.parsefile(f) : Dict{String,Any}() end
 # 16 Dec 2026 (L1c): setaside_note_overrides.json replaces the printed note of single cases whose pinned note went stale or was worded wrongly. Keyed by record id + case id;
 # the build STOPS if the wire's note is not exactly the recorded old text, or if an override matches no entry.
-let f = joinpath(ROOT, "setaside_note_overrides.json")
+# 16 Dec 2026 (merge C): a second file, setaside_note_overrides_c.json (the closing sentence that names an internal patch file is dropped from 33 R4 notes), is read the same way.
+for f in (joinpath(ROOT, "setaside_note_overrides.json"), joinpath(ROOT, "setaside_note_overrides_c.json"))
     if isfile(f)
         for o in JSON.parsefile(f)["overrides"]
             hit = 0

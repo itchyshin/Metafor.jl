@@ -1,0 +1,203 @@
+{
+ "_note": "16 Dec 2026 (merge C): second note-overrides file, read like setaside_note_overrides.json. The pinned wire stays unchanged. The printed note of each R4 case drops the closing sentence that names an internal patch file ('Valid for the port after the patch jl-glmm-14dec-v6.patch'); the rest of the note is unchanged. gen.jl stops if the wire's note is not exactly the recorded old text.",
+ "overrides": [
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_FS_lvl90/coef",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_FS_lvl90/deviance",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_FS_lvl90/fit",
+   "old": "9 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "9 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_FS_lvl90/fitstats",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_FS_lvl90/fitted",
+   "old": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_FS_lvl90/predict",
+   "old": "6 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "6 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_FS_lvl90/residuals",
+   "old": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_FS_lvl90/vcov",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_FS_t/coef",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_FS_t/deviance",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_FS_t/fitstats",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_FS_t/fitted",
+   "old": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_FS_t/residuals",
+   "old": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_FS_t/vcov",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_UM.FS/coef",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_UM.FS/deviance",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_UM.FS/fitstats",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_UM.FS/fitted",
+   "old": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_UM.FS/residuals",
+   "old": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_UM.FS/vcov",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_UM.RS/fit",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_CM.EL/predict",
+   "old": "8 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "8 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fits_fresh",
+   "case": "G_CM.EL/vcov",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-fits-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_fresh",
+   "case": "G_UM.RS/fit",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_methods_fresh",
+   "case": "G_UM.FS/coef",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_methods_fresh",
+   "case": "G_UM.FS/deviance",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_methods_fresh",
+   "case": "G_UM.FS/fitstats",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_methods_fresh",
+   "case": "G_UM.FS/fitted",
+   "old": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_methods_fresh",
+   "case": "G_UM.FS/predict-lvl90",
+   "old": "6 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "6 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_methods_fresh",
+   "case": "G_UM.FS/residuals",
+   "old": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "13 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_methods_fresh",
+   "case": "G_UM.FS/vcov",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_methods_fresh",
+   "case": "G_CM.EL/predict",
+   "old": "8 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "8 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv)."
+  },
+  {
+   "record": "glmm_methods_fresh",
+   "case": "G_CM.EL/vcov",
+   "old": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). Valid for the port after the patch jl-glmm-14dec-v6.patch.",
+   "new": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv)."
+  }
+ ]
+}

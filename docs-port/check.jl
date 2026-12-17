@@ -1121,7 +1121,7 @@ for pf in (joinpath(PIN_ROOT, "setaside_evidence_paths.json"), joinpath(PIN_ROOT
             read(fo) == read(fn) || push!(bad, "evidence path map: $n is not byte-identical to $o")
         end
     end
-    of = joinpath(PIN_ROOT, "setaside_note_overrides.json")
+    for of in (joinpath(PIN_ROOT, "setaside_note_overrides.json"), joinpath(PIN_ROOT, "setaside_note_overrides_c.json"))
     if isfile(of)
         wire = JSON.parsefile(joinpath(PIN_ROOT, "setaside_wire.json"))
         for o in JSON.parsefile(of)["overrides"]
@@ -1131,6 +1131,7 @@ for pf in (joinpath(PIN_ROOT, "setaside_evidence_paths.json"), joinpath(PIN_ROOT
             # the old text must not be printed on any page any more
             any(f -> occursin(replace(o["old"], "&" => "&amp;"), read(f, String)), files) && push!(bad, "note override for $(o["case"]): the old note is still on a page")
         end
+    end
     end
 end
 # 16 Dec 2026: setaside_wire_additions.json is pinned too; its entries must point to evidence files that exist, may not repeat a case of the pinned wire, and every R2 entry must carry the owner decision.
