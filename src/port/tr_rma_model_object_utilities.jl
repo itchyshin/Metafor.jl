@@ -613,6 +613,9 @@ function update_rma(x, formula_=nothing; evaluate::Bool=true, kwargs...)
         end
         if "rma.glmm" in cls
             mods = c[:mods]
+            # R: update.formula(object$call$mods, formula.) is called without a check; with no 'mods' in the call stats' C code stops
+            # with "formula expected" (metafor handles a missing mods formula for rma.uni / rma.mv only)
+            mods === nothing && throw(ArgumentError("formula expected"))
             _tr_isformula(mods) || throw(ArgumentError("'old' must be a formula"))
             c[:mods] = update_formula(mods, formula_)
         end
