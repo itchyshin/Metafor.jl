@@ -83,7 +83,7 @@
 <p class="notice">Preview built 2026-12-17, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>plot</code></h1>
-<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.plot" href="#Metafor.plot"><code>Metafor.plot</code></a><span class="docstring-category">Function</span><a class="docstring-source" href="https://github.com/itchyshin/Metafor.jl/blob/main/src/port/tr_rma_model_object_utilities.jl#L731-L737" title="The definition in the package source on GitHub">source</a></header><div class="docstring-body"><pre class="sig" id="julia-methods">plot(x::RmaUni, args...; draw=true, rec=nothing, qqplot=false,
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.plot" href="#Metafor.plot"><code>Metafor.plot</code></a><span class="docstring-category">Function</span><a class="docstring-source" href="https://github.com/itchyshin/Metafor.jl/blob/main/src/port/tr_rma_model_object_utilities.jl#L734-L740" title="The definition in the package source on GitHub">source</a></header><div class="docstring-body"><pre class="sig" id="julia-methods">plot(x::RmaUni, args...; draw=true, rec=nothing, qqplot=false,
     forest_kw=(;), funnel_kw=(;), radial_kw=(;), qqnorm_kw=(;),
     file=nothing)
 plot(x::RmaMh, args...; draw=true, rec=nothing, qqplot=false,
@@ -330,10 +330,10 @@ plot(x::RmaUniSelmodel, args...; xlim=nothing, ylim=nothing, n=1000,
 <dl class="ev">
 <dt>Group</dt><dd>plot on rma.mv and rma.glmm fits</dd>
 <dt>R reference cases</dt><dd>2 (fresh R 5.3-4 calls: plot() on an rma.mv and an rma.glmm fit, where R stops; the plots plot() draws for other classes are recorded under plot_rma and the other plot functions; 2 of them are R errors); exact comparison only (texts, NULL, error texts), no numeric values. Tolerance as the comparison script applies it: exact, rtol 0 and atol 0 after the text normalisation stated here.</dd>
-<dt>Matched by Julia</dt><dd>2 of 2 matched (rerun of 8 December 2026, not blind; same inputs both sides). 2 of 2 R errors raised in Julia with R's text.</dd>
+<dt>Matched by Julia</dt><dd>2 of 2 matched (rerun of 17 December 2026 (merged tree), not blind; same inputs both sides). 2 of 2 R errors raised in Julia with R's text.</dd>
 <dt>Unmatched, measured gap</dt><dd>none</dd>
 <dt>Tolerance recorded</dt><dd>exact, rtol 0 and atol 0</dd>
-<dt>Source</dt><dd><code>rerun of 8 December 2026, not blind, against the stored R results of this comparison. The figures of this record come from a rerun of the Julia side at Julia local commit c37b705 on 13 December 2026</code></dd>
+<dt>Source</dt><dd><code>rerun of 17 December 2026 (merged tree plus one source change to update), not blind, against the stored R results of this comparison</code></dd>
 </dl>
 <p class="notice">A second fresh record covers this function too: plot: the plot generic (10 of 10 matched; label Measured). Its figures are in the note below. The most cautious label of the records is the one shown for this function.</p>
 <p class="notice">A second fresh record covers this function too: plot: argument sweep (every argument of the R function, one non-default value each) (10 of 10 matched; label Measured). Its figures are in the note below. The most cautious label of the records is the one shown for this function.</p>

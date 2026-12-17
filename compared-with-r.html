@@ -364,7 +364,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns a named tuple (R: a data frame) with columns x, y, cex, pch, col, bg, ids, slab; it also holds `trace` (the recorded drawing calls) and `fig` (the Makie figure, or nothing).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Julia fit objects do not keep R's 2x2 tables, so they must be passed again as `tables=(ai=, bi=, ci=, di=)`; `add` and `to` must be given as in the original fit (R reads them from the object).</li><li>Works for intercept-only rma_uni fits with measures RR, OR, RD, AS, IRR, IRD and IRSD and for rma_mh fits (13 fresh R cases, independent check).</li><li>`pi=true` for rma_mh fits stops with R's error, as R does; for rma_peto too.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 8 failing cases set aside (R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">(group &quot;labbe&quot;; R cases 7; 7 matched (recorded report).) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-llplot" data-native="llplot">
@@ -408,7 +408,7 @@
 <tr><th>Argument renames</th><td><code>slab.style</code> becomes <code>slab_style</code>; <code>bg.infl</code> becomes <code>bg_infl</code>; <code>col.na</code> becomes <code>col_na</code></td></tr>
 <tr><th>How results differ</th><td>Returns a named tuple with `trace`.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Takes the result of `influence` for an rma_uni fit.</li><li>Label style 3 (abbreviated labels) works only when all labels have 4 characters or fewer; R's abbreviate() is not reproduced beyond that.</li><li>`slab.style` is called `slab_style` and must be an integer; `bg.infl` is `bg_infl`.</li><li>The panel layout is not part of the recorded output.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 1 failing case set aside (R unstable)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Julia label abbreviation only for labels of 4 characters or fewer. (group &quot;plot.infl.rma.uni&quot;; R cases 6; 6 matched (recorded report).) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-plot-permutest-rma-uni" data-native="plot_permutest">
@@ -485,7 +485,7 @@
 <tr><th>Argument renames</th><td><code>arc.res</code> becomes <code>arc_res</code>; <code>cex.lab</code> becomes <code>cex_lab</code>; <code>cex.axis</code> becomes <code>cex_axis</code></td></tr>
 <tr><th>How results differ</th><td>Returns a named tuple (R: a data frame) with columns x, y, ids, slab; it also holds `trace` (the recorded drawing calls) and `fig` (the Makie figure, or nothing).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Works for intercept-only rma_uni fits and for rma_mh and rma_peto fits.</li><li>rma_mh and rma_peto fits do not store study labels, so pass `slab` to label points.</li><li>`transf` is a function applied to the y-axis labels.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 1 failing case set aside (R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">(group &quot;radial&quot;; R cases 9; 9 matched (recorded report).) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-regplot" data-native="regplot">

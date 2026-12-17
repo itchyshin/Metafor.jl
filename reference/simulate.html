@@ -178,10 +178,10 @@ Dict{String, Array{Float64, 1}} with 5 entries:
 <dl class="ev">
 <dt>Group</dt><dd>simulate on rma fits</dd>
 <dt>R reference cases</dt><dd>16 (fresh R 5.3-4 calls: simulate(fit, nsim, seed, olim) on rma.uni, rma.ls, rma.mv, k = 1, k = 2, a fit with a missing moderator under na.omit and na.exclude, the restored generator state after a seeded call, a call without a seed; errors for nsim = 0, olim of length 1, rma.mh and rma.glmm; 4 of them are R errors); rtol 1e-8 (plus atol 1e-10) for refits and draws from rma.uni, rma.mh and rma.peto fits and rtol 1e-6 (plus atol 1e-8) for those from rma.mv and rma.ls fits</dd>
-<dt>Matched by Julia</dt><dd>16 of 16 matched (rerun of 8 December 2026, not blind; same inputs both sides). 12 of 12 successful R results matched (largest relative gap among the matching cases 1.2e-9). 4 of 4 R errors raised in Julia with R's text.</dd>
+<dt>Matched by Julia</dt><dd>16 of 16 matched (rerun of 17 December 2026 (merged tree), not blind; same inputs both sides). 12 of 12 successful R results matched (largest relative gap among the matching cases 2.8e-10). 4 of 4 R errors raised in Julia with R's text.</dd>
 <dt>Unmatched, measured gap</dt><dd>none</dd>
 <dt>Tolerance recorded</dt><dd>rtol 1e-8; rtol 1e-6</dd>
-<dt>Source</dt><dd><code>rerun of 8 December 2026, not blind, against the stored R results of this comparison. The figures of this record come from a rerun of the Julia side at Julia local commit c37b705 on 13 December 2026</code></dd>
+<dt>Source</dt><dd><code>rerun of 17 December 2026 (merged tree plus one source change to update), not blind, against the stored R results of this comparison</code></dd>
 </dl>
 <p class="notice">A second fresh record covers this function too: simulate (simulate.rma) (119 of 122 matched; label Partly matches R). Its figures are in the note below. The most cautious label of the records is the one shown for this function.</p>
 <p class="notice">A second fresh record covers this function too: simulate: argument sweep (every argument of the R function, one non-default value each) (4 of 4 matched; label Measured). Its figures are in the note below. The most cautious label of the records is the one shown for this function.</p>

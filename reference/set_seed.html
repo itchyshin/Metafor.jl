@@ -98,10 +98,10 @@ set_seed(seed::Union{Real, AbstractString})</pre></div></article>
 <dl class="ev">
 <dt>Group</dt><dd>set_seed (R set.seed)</dd>
 <dt>R reference cases</dt><dd>8 (fresh R 5.3-4 calls: set.seed(s); runif(5) for six seeds, set.seed(1.7) and set.seed(&quot;a&quot;); 1 of them is an R error); rtol 1e-12 (plus atol 1e-14) for every draw</dd>
-<dt>Matched by Julia</dt><dd>8 of 8 matched (rerun of 8 December 2026, not blind; same inputs both sides). 7 of 7 successful R results matched (largest relative gap among the matching cases 0). 1 of 1 R errors raised in Julia with R's text.</dd>
+<dt>Matched by Julia</dt><dd>8 of 8 matched (rerun of 17 December 2026 (merged tree), not blind; same inputs both sides). 7 of 7 successful R results matched (largest relative gap among the matching cases 0). 1 of 1 R errors raised in Julia with R's text.</dd>
 <dt>Unmatched, measured gap</dt><dd>none</dd>
 <dt>Tolerance recorded</dt><dd>rtol 1e-12</dd>
-<dt>Source</dt><dd><code>rerun of 8 December 2026, not blind, against the stored R results of this comparison. The figures of this record come from a rerun of the Julia side at Julia local commit c37b705 on 13 December 2026</code></dd>
+<dt>Source</dt><dd><code>rerun of 17 December 2026 (merged tree plus one source change to update), not blind, against the stored R results of this comparison</code></dd>
 </dl>
 <p class="notice">A second fresh record covers this function too: rnorm_r and set_seed (set.seed; rnorm) (24 of 24 matched; label Measured). Its figures are in the note below. The most cautious label of the records is the one shown for this function.</p>
 <p class="notice">A second fresh record covers this function too: set_seed: R set.seed() (20 of 20 matched; label Measured). Its figures are in the note below. The most cautious label of the records is the one shown for this function.</p>
