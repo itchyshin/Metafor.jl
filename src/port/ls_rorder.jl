@@ -334,3 +334,33 @@ function _lsr_wald(b, A)
     bm = _lsr_col(b)
     return MvROrder.mm(MvROrder.mm(Matrix{Float64}(transpose(bm)), iA), bm)[1, 1]
 end
+
+# R: beta <- stXWX %*% crossprod(X, W) %*% as.matrix(yi), W = diag(wi), evaluated from the left
+function _lsr_beta(stXWX, X, wi, Y)
+    k = length(wi)
+    W = zeros(k, k)
+    for i in 1:k
+        W[i, i] = wi[i]
+    end
+    return vec(MvROrder.mm(MvROrder.mm(Matrix{Float64}(stXWX), MvROrder.crossprod(Matrix{Float64}(X), W)), _lsr_col(Y)))
+end
+
+# R: RSS.f <- sum(wi * c(yi - X %*% beta)^2)
+_lsr_rss(yi, X, beta, wi) = _lsr_sum(wi .* _lsr_sq.(yi .- vec(MvROrder.mm(Matrix{Float64}(X), _lsr_col(beta)))))
+
+# R: ll.ML and ll.REML after the fit, in R's operation order
+function _lsr_fit_ll(vi, X, tauk, wi, RSS, REMLf)
+    k, p = size(X)
+    Xm = Matrix{Float64}(X)
+    W = zeros(k, k)
+    for i in 1:k
+        W[i, i] = wi[i]
+    end
+    slog = _lsr_sum(MvROrder.llog.(vi .+ tauk))
+    l2pi = MvROrder.llog(2 * pi)
+    llML = -1 / 2 * k * l2pi - 1 / 2 * slog - 1 / 2 * RSS
+    d1 = REMLf ? 1 / 2 * MvROrder.detmod(MvROrder.crossprod(Xm)) : 0.0
+    d2 = MvROrder.detmod(MvROrder.mm(MvROrder.crossprod(Xm, W), Xm))
+    llREML = -1 / 2 * (k - p) * l2pi + d1 + -1 / 2 * slog - 1 / 2 * d2 - 1 / 2 * RSS
+    return llML, llREML
+end

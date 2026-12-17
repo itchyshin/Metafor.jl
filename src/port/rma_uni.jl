@@ -1693,6 +1693,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
     ls_extra = nothing
     alpha_fix_v = Bool[]
     tau2 = tau2v
+    ro_ls = false
     if isls
         ro_ls = _lsr_on() && !optbeta && link == "log"     # rma.ls default fit (log link, beta from the weighted fit) in R's order of arithmetic (ls_rorder.jl)
         Zm_ = Zm
@@ -1915,13 +1916,15 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
                 beta = ls_extra.beta
                 vb = ls_extra.vb
             else
-            stXWX = _invcalc(X, wi)
+            # rma.ls in R's order (ls_rorder.jl): R's .invcalc() (LINPACK qr, which stops with "singular matrix 'a' in solve" when the
+            # weighted model matrix is rank deficient, as happens when tau2 is huge for all but one study) and R's products for beta
+            stXWX = ro_ls ? _lsr_invcalc(X, wi) : _invcalc(X, wi)
             # wi .* Y, not W * Y: the zeros off the diagonal of W times an infinite outcome would give NaN, where R's
             # crossprod(X, W) %*% Y gives +-Inf
-            beta = _wls_beta(stXWX, X, wi, Y)
+            beta = ro_ls ? _lsr_beta(stXWX, X, wi, Y) : _wls_beta(stXWX, X, wi, Y)
             vb = stXWX
             end
-            RSS_f = sum(wi .* (yi .- X * beta) .^ 2)
+            RSS_f = ro_ls ? _lsr_rss(yi, X, beta, wi) : sum(wi .* (yi .- X * beta) .^ 2)
             RSS_knha = RSS_f
         end
         if wts !== nothing
@@ -1954,7 +1957,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
     beta = vec(beta)
 
     ddf = test in ("knha", "adhoc", "t") ? (dfs === nothing ? k - p : Int(dfs)) : missing
-    QM = any(isnan, vb[btt, btt]) ? NaN : _wald_form(beta[btt], vb[btt, btt])
+    QM = any(isnan, vb[btt, btt]) ? NaN : (ro_ls ? _lsr_wald(beta[btt], vb[btt, btt]) : _wald_form(beta[btt], vb[btt, btt]))
     se = sqrt.(diag(vb))
     zval = beta ./ se
     if test in ("knha", "adhoc", "t")
@@ -2007,6 +2010,9 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
     ll_ML = -k / 2 * log(2π) - sum(log.(vi .+ tauk)) / 2 - RSS_f / 2
     ll_REML = -(k - p) / 2 * log(2π) + (con[:REMLf] ? logdet(Symmetric(X' * X)) / 2 : 0.0) -
               sum(log.(vi .+ tauk)) / 2 - logdet(Symmetric(X' * W * X)) / 2 - RSS_f / 2
+    if ro_ls && weighted && wts === nothing && !(ls_extra !== nothing && optbeta)
+        ll_ML, ll_REML = _lsr_fit_ll(vi, X, tauk, wi, RSS_f, con[:REMLf])   # R's order, as in the objective
+    end
     if randhet && ls_extra !== nothing      # R: ll.ML <- -opt.res$value; ll.REML <- NA
         ll_ML = -ls_extra.value
         ll_REML = NaN
