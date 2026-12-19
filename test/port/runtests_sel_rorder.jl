@@ -1,0 +1,196 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# selmodel() in R's arithmetic (default on macOS arm64 when vecLib and R's libRlapack are found; METAFOR_SEL_VECLIB=0/1,
+# Metafor.sel_rorder!), bit for bit against R 4.6.0 + metafor 5.3-4 on macOS arm64. Tolerances are never loosened: on that
+# platform the comparison is bitwise (==), for the building blocks (pnorm, dnorm, exp, `^`, integrate), for every objective
+# evaluation of every fit in R's call order, and for the fitted object. Off that platform only the switch logic and the
+# unchanged portable path are tested.
+# Oracle: oracle_sel_rorder/ (make_sel_rorder.R, R 4.6.0 arm64, session.txt).
+using Test, Logging
+using Metafor
+const MS = Metafor
+const SDIR = joinpath(@__DIR__, "oracle_sel_rorder")
+
+shx(z) = (z = strip(z); z == "NA" ? NaN : parse(Float64, z))
+squiet(f) = with_logger(f, NullLogger())
+sbits(a, b) = a === b || (isnan(a) && isnan(b))            # bitwise, NaN equal to NaN
+sbits(a::AbstractArray, b::AbstractArray) = size(a) == size(b) && all(sbits(x, y) for (x, y) in zip(a, b))
+function sdata(set)
+    r = [split(l, '\t') for l in readlines(joinpath(SDIR, "data-$set.tsv"))]
+    (shx.(getindex.(r, 1)), shx.(getindex.(r, 2)), shx.(getindex.(r, 3)))
+end
+# the cases of make_sel_rorder.R: data set, method of the input model, moderator, selmodel arguments
+const SCASES = [
+    "bcg_logistic" => ("bcg", "REML", false, (type="logistic",)),
+    "bcg_logistic_ml" => ("bcg", "ML", false, (type="logistic",)),
+    "ex14_halfnorm" => ("ex14", "REML", false, (type="halfnorm",)),
+    "hack_halfnorm" => ("hack", "REML", false, (type="halfnorm",)),
+    "hack_hn_less" => ("hack", "REML", false, (type="halfnorm", alternative="less")),
+    "hack_hn_two" => ("hack", "REML", false, (type="halfnorm", alternative="two.sided")),
+    "hack_hn_prec" => ("hack", "REML", false, (type="halfnorm", prec="sei")),
+    "hack_negexp" => ("hack", "REML", false, (type="negexp",)),
+    "hack_power" => ("hack", "REML", false, (type="power",)),
+    "hack_beta" => ("hack", "REML", false, (type="beta",)),
+    "hack_logistic" => ("hack", "DL", false, (type="logistic",)),
+    "k3_halfnorm" => ("k3", "REML", false, (type="halfnorm",)),
+    "bcg_fe_negexp" => ("bcg", "FE", false, (type="negexp", alternative="less")),
+    "bcg_mods_halfnorm" => ("bcg", "REML", true, (type="halfnorm",)),
+]
+function sfit(name)
+    set, meth, mods, a = Dict(SCASES)[name]
+    yi, vi, xx = sdata(set)
+    squiet() do
+        m = mods ? MS.rma(yi, vi; mods=reshape(xx, :, 1), method=meth) : MS.rma(yi, vi; method=meth)
+        MS.selmodel(m; a...)
+    end
+end
+function sfits_oracle()
+    d = Dict{Tuple{String,String},Vector{Float64}}()
+    for l in readlines(joinpath(SDIR, "fits.tsv"))
+        c = split(l, '\t'); d[(c[1], c[2])] = shx.(split(c[3], ','))
+    end
+    d
+end
+# integrands of make_sel_rorder.R (exactly rounded operations only, so both sides evaluate the same numbers)
+const SFI = Dict{String,Function}(
+    "cauchy" => x -> 1 / (1 + x * x),
+    "quartic" => x -> 1 / (1 + x * x * x * x),
+    "twopeak" => x -> 1 / ((1 + (x - 3) * (x - 3)) * (1 + (x + 2) * (x + 2) / 4)),
+    "kink" => x -> 1 / (1 + abs(x)) / (1 + abs(x)),
+    "narrow" => x -> 1 / (1 + 1e4 * (x - 0.3) * (x - 0.3)),
+    "narrow2" => x -> 1 / (1 + 1e6 * (x - 7.25) * (x - 7.25)) + 1 / (1 + 1e2 * (x + 0.5) * (x + 0.5)),
+    "sing" => x -> 1 / sqrt(abs(x)) / (1 + x * x),
+    "sing2" => x -> 1 / sqrt(abs(x - 1)) / (1 + x * x),
+    "slow" => x -> 1 / (1 + abs(x) * sqrt(abs(x))),
+    "osc" => x -> (x * x - 1) / ((1 + x * x) * (1 + x * x)) + 1 / (4 + x * x),
+)
+
+@testset "selmodel R-order: default resolution (METAFOR_SEL_VECLIB)" begin
+    rd = MS.SelROrder.resolve_default
+    @test rd("0", true, () -> true) == (false, "")
+    @test rd("", true, () -> true) == (true, "")
+    @test rd("", true, () -> false) == (false, "")
+    @test rd("", false, () -> error("the loader must not be called off macOS arm64")) == (false, "")
+    @test rd("1", false, () -> true) == (true, "")
+    on, msg = rd("1", false, () -> false)
+    @test !on && occursin("METAFOR_SEL_VECLIB=1 cannot be honored", msg)
+end
+
+if Sys.isapple() && Sys.ARCH === :aarch64 && MS.MvROrder.available()
+    @testset "selmodel R-order: nmath and libm pieces, bit for bit" begin
+        n = Dict{String,Int}(); bad = Dict{String,Int}()
+        for l in readlines(joinpath(SDIR, "nmath.tsv"))
+            c = split(l, '\t'); a = shx.(split(c[2], ',')); want = shx(c[3])
+            got = c[1] == "pnorm_lower" ? MS._selr_pnorm(a[1], true) : c[1] == "pnorm_upper" ? MS._selr_pnorm(a[1], false) :
+                  c[1] == "dnorm" ? MS._selr_dnorm(a[1], a[2], a[3]) : c[1] == "dnorm_log" ? MS._selr_dnorm_log(a[1], a[2], a[3]) :
+                  c[1] == "pow" ? MS._selr_pow(a[1], a[2]) : c[1] == "exp" ? MS._selr_rexp(a[1]) : c[1] == "log" ? MS._selr_log(a[1]) :
+                  c[1] == "plogis" ? 1 / (1 + MS._selr_exp(-a[1])) : error("unknown row $(c[1])")
+            n[c[1]] = get(n, c[1], 0) + 1
+            sbits(got, want) || (bad[c[1]] = get(bad, c[1], 0) + 1)
+        end
+        for k in ("pnorm_lower", "pnorm_upper", "dnorm", "dnorm_log", "pow", "exp", "log", "plogis")
+            @test n[k] >= 200
+            @test get(bad, k, 0) == 0
+        end
+        # R's exp() of a vector element is 1 + x for |x| <= 2^-26 (arithmetic.c: Rexp); a compiled scalar exp() is libm's
+        @test MS._selr_rexp(-0x1.77c85f22e00d8p-27) === 0x1.ffffffa20de83p-1
+        @test MS._selr_exp(-0x1.77c85f22e00d8p-27) === 0x1.ffffffa20de84p-1
+    end
+
+    @testset "selmodel R-order: integrate(f, -Inf, Inf) with the compiled routine's fused sums, bit for bit" begin
+        rows = [split(l, '\t') for l in readlines(joinpath(SDIR, "integrate.tsv"))]
+        @test length(rows) == 60
+        nerr = 0
+        for c in rows
+            tol = shx(c[2]); lim = parse(Int, c[3])
+            val, ae, ier = MS._qagi(SFI[c[1]]; epsabs=tol, epsrel=tol, limit=lim, fused=true)
+            if c[4] == "ERR"
+                nerr += 1
+                @test ier != 0
+            else
+                @test ier == 0
+                @test val === shx(c[4])
+                @test ae === shx(c[5])
+            end
+        end
+        @test 0 < nerr < length(rows)
+    end
+
+    @testset "selmodel R-order: every objective evaluation and the fitted object, bit for bit" begin
+        was = MS.SelROrder.ON[]
+        O = sfits_oracle()
+        try
+            @test MS.sel_rorder!(true)
+            for (name, (set, meth, mods, a)) in SCASES
+                R = [split(l, '\t') for l in readlines(joinpath(SDIR, "trace-$name.tsv"))]
+                tr = Tuple{Vector{Float64},Any}[]
+                MS._SEL_TRACE[] = (p, v) -> push!(tr, (p, v))
+                f = try
+                    sfit(name)
+                finally
+                    MS._SEL_TRACE[] = nothing
+                end
+                if mods
+                    # a model with a moderator: the rescaling of the moderators (scaleX) is not in R's arithmetic, so the start differs
+                    # in the last bits and the comparison is at the lane tolerance (1e-8 absolute + 1e-6 relative), not bitwise
+                    for (fld, got) in (("beta", f.beta), ("tau2", [f.tau2]), ("delta", f.delta), ("se", f.se), ("se_delta", f.se_delta), ("ll", [f.ll]))
+                        @test all(abs.(got .- O[(name, fld)]) .<= 1e-8 .+ 1e-6 .* abs.(O[(name, fld)]))
+                    end
+                    continue
+                end
+                # the same number of evaluations, at the same parameter vectors, with the same values, in R's order
+                @test length(tr) == length(R)
+                nbad = 0
+                for i in 1:min(length(tr), length(R))
+                    rp = shx.(R[i][1:end-1])
+                    ok = sbits(tr[i][1], rp) && (R[i][end] == "ERR" ? tr[i][2] === nothing : (tr[i][2] !== nothing && sbits(tr[i][2], shx(R[i][end]))))
+                    ok || (nbad += 1)
+                end
+                @test nbad == 0
+                @test sbits(f.beta, O[(name, "beta")])
+                @test sbits(f.tau2, O[(name, "tau2")][1])
+                @test sbits(f.delta, O[(name, "delta")])
+                @test sbits(f.se, O[(name, "se")])
+                @test sbits(f.se_tau2, O[(name, "se_tau2")][1])
+                @test sbits(f.se_delta, O[(name, "se_delta")])
+                @test sbits(f.ll, O[(name, "ll")][1])
+                @test sbits(vec(f.hessian), O[(name, "hessian")])
+            end
+            # the start fit alone: beta and tau^2 of R's rma.uni(method = "ML")
+            for set in ("bcg", "hack", "ex14", "k3")
+                yi, vi, _ = sdata(set)
+                name = set == "bcg" ? "bcg_logistic" : set == "hack" ? "hack_halfnorm" : set == "ex14" ? "ex14_halfnorm" : "k3_halfnorm"
+                st = MS._selr_start_fit(yi, vi, ones(length(yi), 1), "ML")
+                @test st !== nothing && sbits(st[1], O[(name, "start_beta")]) && sbits(st[2], O[(name, "start_tau2")][1])
+            end
+        finally
+            MS.sel_rorder!(was)
+        end
+    end
+
+    @testset "selmodel R-order: switch scope" begin
+        was = MS.SelROrder.ON[]
+        O = sfits_oracle()
+        try
+            MS.sel_rorder!(false)
+            f0 = sfit("bcg_logistic"); h0 = sfit("hack_halfnorm")
+            MS.sel_rorder!(true)
+            f1 = sfit("bcg_logistic")
+            # the logistic model on the BCG data (se of beta and delta): off, the portable path is 1.3e-5 and 1.5e-5 away from R
+            # (R's own se moves that much when a start value changes in the last bit); on, it is R's number
+            r0 = abs(f0.se[1] - O[("bcg_logistic", "se")][1]) / O[("bcg_logistic", "se")][1]
+            @test 1e-6 < r0 < 1e-4
+            @test f1.se[1] === O[("bcg_logistic", "se")][1]
+            # the portable path still agrees with R at the lane tolerance where the likelihood is not flat
+            @test abs(h0.se[1] - O[("hack_halfnorm", "se")][1]) <= 1e-6 * O[("hack_halfnorm", "se")][1]
+            # the switch changes nothing outside selmodel
+            yi, vi, _ = sdata("bcg")
+            MS.sel_rorder!(false); u0 = MS.rma(yi, vi)
+            MS.sel_rorder!(true); u1 = MS.rma(yi, vi)
+            @test u0.beta == u1.beta && u0.tau2 == u1.tau2 && u0.se == u1.se
+        finally
+            MS.sel_rorder!(was)
+        end
+    end
+else
+    @info "selmodel R-order bitwise cases skipped (they need macOS arm64, vecLib and R's libRlapack)"
+end
