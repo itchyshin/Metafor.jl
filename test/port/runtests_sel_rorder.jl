@@ -172,7 +172,8 @@ if Sys.isapple() && Sys.ARCH === :aarch64 && MS.MvROrder.available()
         # (as in R); the bound of the likelihood ratio is R's qchisq() and the grid limits use R's qnorm().
         CI = Dict("bcg_beta_less" => ("bcg", "ML", (type="beta", alternative="less")), "bcg_logistic" => ("bcg", "REML", (type="logistic",)),
                   "ex14_halfnorm" => ("ex14", "REML", (type="halfnorm",)), "hack_halfnorm" => ("hack", "REML", (type="halfnorm",)),
-                  "hack_negexp" => ("hack", "REML", (type="negexp",)))
+                  "hack_negexp" => ("hack", "REML", (type="negexp",)), "bcg_beta" => ("bcg", "ML", (type="beta",)),
+                  "bcg15_beta" => ("bcg15", "ML", (type="beta",)))
         was = MS.SelROrder.ON[]
         try
             @test MS.sel_rorder!(true)
@@ -183,7 +184,7 @@ if Sys.isapple() && Sys.ARCH === :aarch64 && MS.MvROrder.available()
                 squiet(() -> MS.selmodel(MS.rma(yi, vi; method=m); a...))
             end
             rows = [split(l, '\t') for l in readlines(joinpath(SDIR, "ci.tsv"))]
-            @test length(rows) == 11
+            @test length(rows) == 17
             nna = 0
             for c in rows
                 f = cfit(c[1]); want = shx.(split(c[3], ','))
@@ -192,9 +193,14 @@ if Sys.isapple() && Sys.ARCH === :aarch64 && MS.MvROrder.available()
                 @test r.lb_sign == (c[4] == "-" ? "" : c[4]) && r.ub_sign == (c[5] == "-" ? "" : c[5])
                 nna += count(isnan, want)
             end
-            @test nna == 1          # the upper bound of delta.2 of the beta model on the BCG data is NA in R, and here
+            @test nna == 1          # the upper bound of delta.2 of the beta model (alternative = "less") on the BCG data is NA in R, and here
+            # the mirrored model (alternative = "greater"): the upper bound of delta.1 is R's 3.7182
+            @test squiet(() -> MS.confint_selmodel(cfit("bcg_beta"); delta=1)).random[3] === 0x1.dbef0cd6da642p+1
+            # the same data rounded to 15 significant digits: R's own bound moves to 3.7695 (a last-digit change of the data moves R
+            # by 0.051), and the port follows it to the last bit
+            @test squiet(() -> MS.confint_selmodel(cfit("bcg15_beta"); delta=1)).random[3] === 0x1.e27de9d754192p+1
             prow = [split(l, '\t') for l in readlines(joinpath(SDIR, "profile.tsv"))]
-            @test length(prow) == 11
+            @test length(prow) == 17
             for c in prow
                 f = cfit(c[1])
                 p = squiet(() -> c[2] == "tau2" ? MS.profile_selmodel(f; tau2=true, steps=5) : MS.profile_selmodel(f; delta=parse(Int, c[2][6:end]), steps=5))

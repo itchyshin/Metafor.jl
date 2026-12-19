@@ -8,12 +8,17 @@
 suppressMessages(library(metafor))
 rd <- function(set) { d <- read.table(sprintf("data-%s.tsv", set)); list(yi = as.numeric(d$V1), vi = as.numeric(d$V2)) }
 hx <- function(x) paste(ifelse(is.na(x), "NA", sprintf("%a", x)), collapse = ",")
+# the BCG data written with 15 significant digits (as a JSON file stores them): R's own upper bound of delta.1 of the beta model
+# is 3.7695 on these numbers and 3.7182 on the unrounded ones
+b <- rd("bcg"); writeLines(paste(sprintf("%a", as.numeric(sprintf("%.15g", b$yi))), sprintf("%a", as.numeric(sprintf("%.15g", b$vi))), sprintf("%a", 0), sep = "\t"), "data-bcg15.tsv")
 CASES <- list(
   bcg_beta_less  = list(set = "bcg",  method = "ML",   args = list(type = "beta", alternative = "less")),
   bcg_logistic   = list(set = "bcg",  method = "REML", args = list(type = "logistic")),
   ex14_halfnorm  = list(set = "ex14", method = "REML", args = list(type = "halfnorm")),
   hack_halfnorm  = list(set = "hack", method = "REML", args = list(type = "halfnorm")),
-  hack_negexp    = list(set = "hack", method = "REML", args = list(type = "negexp"))
+  hack_negexp    = list(set = "hack", method = "REML", args = list(type = "negexp")),
+  bcg_beta       = list(set = "bcg",  method = "ML",   args = list(type = "beta")),
+  bcg15_beta     = list(set = "bcg15", method = "ML",  args = list(type = "beta"))
 )
 ci <- character(0); pr <- character(0)
 for (n in names(CASES)) {
