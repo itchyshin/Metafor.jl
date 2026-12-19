@@ -17,7 +17,10 @@ const _QK15_WG = (0.0, 0.129484966168869693270611432679082, 0.0, 0.2797053914892
                   0.0, 0.381830050505118944950369775488975, 0.0, 0.417959183673469387755102040816327)
 
 # 15-point transformed Gauss-Kronrod rule on (a,b) subset of (0,1]; inf == 2 means (-Inf, Inf)
-function _dqk15i(f, boun, inf, a, b)
+# fused = true: the Gauss-Kronrod sums as the compiled rdqk15i of R 4.6.0 on macOS arm64 evaluates them (clang contracts
+# `sum += w * v` into a fused multiply-add: resg, resk, resabs and resasc; read from the disassembly of libR.dylib), and
+# the power in the error estimate by the system libm. Used by selmodel()'s R-order path (sel_rorder.jl).
+function _dqk15i(f, boun, inf, a, b, fused::Bool=false)
     epmach = eps(Float64); uflow = floatmin(Float64)
     dinf = min(1, inf)
     centr = (a + b) / 2; hlgth = (b - a) / 2
@@ -34,20 +37,27 @@ function _dqk15i(f, boun, inf, a, b)
         v2 = fv(absc2) / absc2 / absc2
         fv1[j] = v1; fv2[j] = v2
         fsum = v1 + v2
-        resg += _QK15_WG[j] * fsum
-        resk += _QK15_WGK[j] * fsum
-        resabs += _QK15_WGK[j] * (abs(v1) + abs(v2))
+        if fused
+            resg = fma(_QK15_WG[j], fsum, resg)
+            resk = fma(_QK15_WGK[j], fsum, resk)
+            resabs = fma(_QK15_WGK[j], abs(v1) + abs(v2), resabs)
+        else
+            resg += _QK15_WG[j] * fsum
+            resk += _QK15_WGK[j] * fsum
+            resabs += _QK15_WGK[j] * (abs(v1) + abs(v2))
+        end
     end
     reskh = resk * 0.5
     resasc = _QK15_WGK[8] * abs(fc - reskh)
     for j in 1:7
-        resasc += _QK15_WGK[j] * (abs(fv1[j] - reskh) + abs(fv2[j] - reskh))
+        resasc = fused ? fma(_QK15_WGK[j], abs(fv1[j] - reskh) + abs(fv2[j] - reskh), resasc) :
+                         resasc + _QK15_WGK[j] * (abs(fv1[j] - reskh) + abs(fv2[j] - reskh))
     end
     result = resk * hlgth
     resasc *= hlgth; resabs *= hlgth
     abserr = abs((resk - resg) * hlgth)
     if resasc != 0 && abserr != 0
-        abserr = resasc * min(1.0, (abserr * 200 / resasc)^1.5)
+        abserr = resasc * min(1.0, fused ? SelROrder.lpow(abserr * 200 / resasc, 1.5) : (abserr * 200 / resasc)^1.5)
     end
     if resabs > uflow / (epmach * 50)
         abserr = max(epmach * 50 * resabs, abserr)
@@ -196,7 +206,7 @@ end
 R's `integrate(f, -Inf, Inf, subdivisions=limit, rel.tol=epsrel, abs.tol=epsabs)` (QUADPACK dqagie with
 inf = 2). `ier != 0` corresponds to a non-zero error code of R's integrate().
 """
-function _qagi(f; epsabs=eps(Float64)^0.25, epsrel=eps(Float64)^0.25, limit::Int=100)
+function _qagi(f; epsabs=eps(Float64)^0.25, epsrel=eps(Float64)^0.25, limit::Int=100, fused::Bool=false)
     epmach = eps(Float64); uflow = floatmin(Float64); oflow = floatmax(Float64)
     inf = 2; boun = 0.0
     alist = zeros(limit + 1); blist = zeros(limit + 1); rlist = zeros(limit + 1); elist = zeros(limit + 1)
@@ -204,7 +214,7 @@ function _qagi(f; epsabs=eps(Float64)^0.25, epsrel=eps(Float64)^0.25, limit::Int
     rlist2 = zeros(52); res3la = zeros(3)
     alist[1] = 0.0; blist[1] = 1.0
     ier = 0
-    result, abserr, defabs, resabs = _dqk15i(f, boun, inf, 0.0, 1.0)
+    result, abserr, defabs, resabs = _dqk15i(f, boun, inf, 0.0, 1.0, fused)
     last = 1
     rlist[1] = result; elist[1] = abserr; iord[1] = 1
     dres = abs(result)
@@ -228,8 +238,8 @@ function _qagi(f; epsabs=eps(Float64)^0.25, epsrel=eps(Float64)^0.25, limit::Int
         a1 = alist[maxerr]; b1 = (alist[maxerr] + blist[maxerr]) / 2
         a2 = b1; b2 = blist[maxerr]
         erlast = errmax
-        area1, error1, resabs1, defab1 = _dqk15i(f, boun, inf, a1, b1)
-        area2, error2, resabs2, defab2 = _dqk15i(f, boun, inf, a2, b2)
+        area1, error1, resabs1, defab1 = _dqk15i(f, boun, inf, a1, b1, fused)
+        area2, error2, resabs2, defab2 = _dqk15i(f, boun, inf, a2, b2, fused)
         area12 = area1 + area2; erro12 = error1 + error2
         errsum = errsum + erro12 - errmax
         area = area + area12 - rlist[maxerr]

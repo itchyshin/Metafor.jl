@@ -111,6 +111,7 @@ include("port/forest.jl")
 include("port/permutest.jl")
 include("port/solnp.jl")            # Rsolnp::solnp() (submodule SolnpPort), JLFIX15
 include("port/selmodel.jl")
+include("port/sel_rorder.jl")       # selmodel in R's arithmetic: default on for macOS arm64 when vecLib and R's libRlapack are found, off elsewhere (METAFOR_SEL_VECLIB=0 opts out, =1 forces)
 include("port/optim_lbfgsb.jl")     # R optim(method="L-BFGS-B"): lbfgsb.c (submodule OptimLbfgsb), JLFIX15
 include("port/conv_blue.jl")        # conv_fivenum method blue (metaBLUE) and the hook for the add-on MetaforEstmeansd, JLFIX15
 include("port/forest_regplot_mv_selmodel.jl")  # forest/regplot for rma.mv and selmodel fits (before forest_trace.jl, regplot.jl)
