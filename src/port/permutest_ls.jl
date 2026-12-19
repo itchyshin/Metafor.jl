@@ -22,6 +22,30 @@ using ..Metafor: RmaLs, rma_uni, _set_btt, _perm_pvals, _each_uperm, _row_classe
 
 export permutest_ls
 
+"""
+    PermFrame
+
+R's `data.frame(beta.perm)` etc. in the value of `permutest.rma.ls()`: a matrix (one row per permutation, `AbstractMatrix{Float64}`, so every
+matrix consumer keeps working) that also carries R's column names (`names(out\$alpha.perm) <- colnames(x\$Z)`). A column is reached by name as in
+R's `out\$alpha.perm\$ablat`, i.e. `out["alpha.perm"].ablat` (a name with a dot is also found with `_`), or by position; `colnames(m)` gives the names.
+"""
+struct PermFrame <: AbstractMatrix{Float64}
+    data::Matrix{Float64}
+    names::Vector{String}
+end
+Base.size(m::PermFrame) = size(getfield(m, :data))
+Base.getindex(m::PermFrame, i::Int, j::Int) = getfield(m, :data)[i, j]
+Base.IndexStyle(::Type{PermFrame}) = IndexCartesian()
+colnames(m::PermFrame) = getfield(m, :names)
+Base.propertynames(m::PermFrame, private::Bool=false) = (Symbol.(colnames(m))..., (private ? (:data, :names) : ())...)
+function Base.getproperty(m::PermFrame, s::Symbol)
+    nm = colnames(m)
+    j = findfirst(n -> Symbol(n) === s || Symbol(replace(n, "." => "_")) === s, nm)
+    j !== nothing && return getfield(m, :data)[:, j]
+    (s === :data || s === :names) && return getfield(m, s)
+    throw(KeyError(String(s)))
+end
+
 _qm(v) = ismissing(v) ? NaN : float(v)
 
 function _refit(x, yi, X, Z, intercept; btt=nothing, att=nothing, skiphes=false)
@@ -178,9 +202,14 @@ function permutest_ls(x::RmaLs; exact=false, iter=1000, btt=nothing, att=nothing
         end
         out["pval"] = _perm_pvals(con["alternative"], con["p2defn"], con["stat"], comptol, zp, bp, zobs, bobs)
         out["QMp"] = _nanmean_pred(QMp_, e -> e >= _qm(x.QM) - comptol)
-        out["QM.perm"] = QMp_; out["zval.perm"] = zp; out["beta.perm"] = bp
+        # R: out$zval.perm <- data.frame(zval.perm); out$beta.perm <- data.frame(beta.perm); names(...) <- colnames(x$X)
+        bnames = length(coefnames0) == nc ? coefnames0 : coefnames0[1:min(nc, length(coefnames0))]
+        out["QM.perm"] = QMp_; out["zval.perm"] = PermFrame(zp, bnames); out["beta.perm"] = PermFrame(bp, bnames)
     else
         out["pval"] = x.pval; out["QMp"] = _qm(x.QMp); X_exact_iter = 0.0
+        # R: beta.perm <- NA_real_ etc.; data.frame(NA_real_) is one NA cell whose column is named after the element
+        out["QM.perm"] = NaN
+        out["zval.perm"] = PermFrame(fill(NaN, 1, 1), ["zval.perm"]); out["beta.perm"] = PermFrame(fill(NaN, 1, 1), ["beta.perm"])
     end
     Z_exact_iter = Z_int_only ? NaN : _exact_iter(Zm)
     push!(iexact, Z_exact_iter)
@@ -219,9 +248,13 @@ function permutest_ls(x::RmaLs; exact=false, iter=1000, btt=nothing, att=nothing
         end
         out["pval.alpha"] = [x.alpha_fix[j] ? NaN : pa[j] for j in 1:q]
         out["QSp"] = _nanmean_pred(QSp_, e -> e >= _qm(x.QS) - comptol)
-        out["QS.perm"] = QSp_; out["zval.alpha.perm"] = zap; out["alpha.perm"] = ap
+        # R: names(out$zval.alpha.perm) <- names(out$alpha.perm) <- colnames(x$Z)
+        anames = length(alphanames0) == q ? alphanames0 : alphanames0[1:min(q, length(alphanames0))]
+        out["QS.perm"] = QSp_; out["zval.alpha.perm"] = PermFrame(zap, anames); out["alpha.perm"] = PermFrame(ap, anames)
     else
         out["pval.alpha"] = x.pval_alpha; out["QSp"] = NaN; Z_exact_iter = 0.0
+        out["QS.perm"] = NaN
+        out["zval.alpha.perm"] = PermFrame(fill(NaN, 1, 1), ["zval.alpha.perm"]); out["alpha.perm"] = PermFrame(fill(NaN, 1, 1), ["alpha.perm"])
     end
     exact == "i" && return Float64.(iexact)
     out["exact.iter"] = X_exact_iter; out["Z.exact.iter"] = Z_exact_iter

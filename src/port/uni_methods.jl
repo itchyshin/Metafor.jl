@@ -708,7 +708,7 @@ function _confint_ls(x::RmaLs; level=nothing, fixed::Bool=false, random::Bool=tr
         merge!(con, _ctrl_dict(control))
         con[:vc_min] > vc && throw(ErrorException("Lower bound of interval to be searched must be <= estimated value of component."))
         con[:vc_max] < vc && throw(ErrorException("Upper bound of interval to be searched must be >= estimated value of component."))
-        objective = quantile(Chisq(1), 1 - alp)
+        objective = _lsr_on() ? _lsr_qchisq1(alp) : quantile(Chisq(1), 1 - alp)   # R: qchisq(1 - level, df = 1)
         ml = x.method == "ML"
         ll_obj = ml ? x.fit_stats.ML[1] : x.fit_stats.REML[1]
         afix = [x.alpha_fix[j] ? x.alpha[j] : NaN for j in 1:x.q]

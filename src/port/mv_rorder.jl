@@ -116,6 +116,17 @@ function with_nlminb_hook(f)
     end
 end
 
+# the same, independent of MvROrder.ON[] (rma.ls fits, whose own switch is LsROrder.ON): vecLib's ddot / dnrm2 inside nlminb for the duration of f only
+function with_nlminb_hook_forced(f)
+    od, on_, oldon = NL_DDOT[], NL_DNRM2[], NL_ON[]
+    NL_DDOT[] = ddot; NL_DNRM2[] = dnrm2; NL_ON[] = true
+    try
+        return f()
+    finally
+        NL_DDOT[] = od; NL_DNRM2[] = on_; NL_ON[] = oldon
+    end
+end
+
 # Default resolution (owner ruling of 16 Dec 2026): ON by default only on macOS arm64 when vecLib and R's libRlapack are found, OFF everywhere else;
 # METAFOR_MV_VECLIB=0 opts out, =1 forces it on (a one-line @info, no error, when it cannot be honored); any other value (or unset) means the default.
 # Pure function so the logic can be tested: returns (on, message), message is empty unless an explicit =1 could not be honored.
