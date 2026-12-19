@@ -1005,9 +1005,12 @@ end
 """
     anova(x::Rma; btt, X, att, Z, rhs, adjust, digits, fixed, test, L, abbrev) -> AnovaWald
     anova(x1, x2; refit=false, df, test="LRT") -> AnovaLRT
+    anova(x1, x2, more...; refit=false, df, test="LRT") -> AnovaLRT
 
 Wald-type test of the coefficients `btt` (and, for location-scale models, of the scale coefficients `att`), of linear contrasts of
 the location (`X`) or scale coefficients (`Z`), or a likelihood ratio test of two nested models (R: `anova.rma`).
+
+- `more`: after two models, further models (or other values) given by position. As in R they are matched, in this order, to `btt`, `X`, `att`, `Z`, `rhs`, `adjust`, `digits` and `refit`. With two models R does not use `btt`, `X` and `rhs`, so `anova(m1, m2, m3)` is the comparison of `m1` and `m2`; a fifth or sixth model stops unless the first model is a location-scale model, and a model in the place of `adjust` or `digits` stops, with R's messages.
 """
 # a 'list' in R: a vector whose elements are themselves vectors (of coefficient numbers or names); R's list(2, 3:4)
 # is written [2, 3:4] (or [[2], 3:4])
@@ -1183,10 +1186,10 @@ function Logging.handle_message(l::_RefitProbe, level, msg, _module, group, id, 
         Logging.handle_message(l.inner, level, msg, _module, group, id, file, line; kw...)
     nothing
 end
-function anova(object::Rma, object2, a3, rest...; kwargs...)
+function anova(object::Rma, object2, more, rest...; kwargs...)
     kw = Dict{Symbol,Any}(kwargs)
     free = Symbol[f for f in _ANOVA_FORMALS if !haskey(kw, f)]
-    pos = (a3, rest...)
+    pos = (more, rest...)
     for i in 1:min(length(pos), length(free)); kw[free[i]] = pos[i]; end
     nextra = length(pos) - min(length(pos), length(free))
     # R: .chkclass(object) comes first; the two-model methods raise R's text for these classes
