@@ -1,0 +1,6 @@
+# 19 Dec 2026 (merge E): the three cases of the predict/confint all-classes lane that read the dat.bcg CM.EL fit through predict, vcov and summary (case ids GL_cmel). Owner ruling of 17-18 Dec 2026: the CM.EL ruling of 16 Dec 2026 (rule R2) covers them.
+# first_difference = the first difference of the rerun of 17 Dec 2026 at local commit 402c0dd (same oracle, spec and tolerance); the values of the same fit are in guard.tsv of the 16 Dec evidence (R default r = 16, R hessianCtrl r = 4, R pracma reference, port).
+case	status_in_rerun	first_difference	same_fit_in_guard_table
+predict/GL_cmel	fail	predict numbers (kind B) ci.lb[1]: got -1.1067454435646882, R -1.1067334614823572 (abs gap 1.1982082330996846e-5, rel 1.0826529374966274e-5)	predict (rows G_CM.EL/predict of guard.tsv: the same se, ci and pi limits)
+vcov/GL_cmel	fail	vcov numbers (kind B) v[1]: got 0.032425980278114566, R 0.032423778604570054 (abs gap 2.201673544512117e-6, rel 6.790305261342355e-5)	vcov (row G_CM.EL/vcov of guard.tsv: the same vb)
+summary/GL_cmel	fail	summary: printed text: first differing line 13: port "Wld(df = 12) = 163.0895, p-val < .0001" | R "Wld(df = 12) = 268.4537, p-val < .0001"	summary (row G_CM.EL/summary of guard.tsv: the same printed Wld statistic, 163.0895 against R's 268.4537 with the default r = 16)

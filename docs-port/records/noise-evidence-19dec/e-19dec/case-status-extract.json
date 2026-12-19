@@ -1,0 +1,663 @@
+{
+ "note": "per retired entry: result file pairs (old, new) and the first difference in the old; sha256 of the result files in sha256",
+ "entries": [
+  {
+   "name": "Rma",
+   "record": "Rma_fresh",
+   "case": "rma/LS_bcg",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-l2-objects-16dec-s3",
+     "file": "results-jl-w2-summary-sel-matreg-objects.json",
+     "passed": false,
+     "first_difference": "rma numbers (kind B) ci.lb.alpha[1]: got -9.245225851220043, R -9.245393026664486 (abs gap 0.00016717544444233567, rel 1.8082026795419918e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-l2-objects-16dec-s3",
+     "file": "results-jl-w2-summary-sel-matreg-objects.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "Rma",
+   "record": "Rma_fresh",
+   "case": "rma/LS_bcg_knha",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-l2-objects-16dec-s3",
+     "file": "results-jl-w2-summary-sel-matreg-objects.json",
+     "passed": false,
+     "first_difference": "rma numbers (kind B) ci.lb.alpha[1]: got -10.069474992316309, R -10.06966272592411 (abs gap 0.0001877336078006664, rel 1.864348518022859e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-l2-objects-16dec-s3",
+     "file": "results-jl-w2-summary-sel-matreg-objects.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "Rma",
+   "record": "Rma_fresh",
+   "case": "rma/LS_bcg_s",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-l2-objects-16dec-s3",
+     "file": "results-jl-w2-summary-sel-matreg-objects.json",
+     "passed": false,
+     "first_difference": "rma numbers (kind B) QS[1]: got 9.69685327012982e-6, R 9.684873100282594e-6 (abs gap 1.1980169847225657e-8, rel 0.0012369981230705117)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-l2-objects-16dec-s3",
+     "file": "results-jl-w2-summary-sel-matreg-objects.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "Rma",
+   "record": "Rma_fresh",
+   "case": "rma/LS_k3",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-l2-objects-16dec-s3",
+     "file": "results-jl-w2-summary-sel-matreg-objects.json",
+     "passed": false,
+     "first_difference": "rma numbers (kind B) QSp[1]: got 0.9999078696410453, R 0.9999297242454055 (abs gap 2.1854604360216356e-5, rel 2.1856140316969654e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-l2-objects-16dec-s3",
+     "file": "results-jl-w2-summary-sel-matreg-objects.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "Rma",
+   "record": "Rma_fresh",
+   "case": "rma/LS_ties",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-l2-objects-16dec-s3",
+     "file": "results-jl-w2-summary-sel-matreg-objects.json",
+     "passed": false,
+     "first_difference": "rma numbers (kind B) I2[5]: got 1.0819321813734722e-7, R 1.2395145935382646e-7 (abs gap 1.5758241216479243e-8, rel 0.12713235728428537)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-l2-objects-16dec-s3",
+     "file": "results-jl-w2-summary-sel-matreg-objects.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "Rma",
+   "record": "Rma_fresh",
+   "case": "rma/LS_zerovi",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-l2-objects-16dec-s3",
+     "file": "results-jl-w2-summary-sel-matreg-objects.json",
+     "passed": false,
+     "first_difference": "rma numbers (kind B) ci.ub.alpha[1]: got 2.145533494274986, R 2.145536362377051 (abs gap 2.8681020647347566e-6, rel 1.336776255591945e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-l2-objects-16dec-s3",
+     "file": "results-jl-w2-summary-sel-matreg-objects.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "as_data_frame",
+   "record": "as_data_frame_coercion_fresh",
+   "case": "adf/AN_Ls2_a23",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": false,
+     "first_difference": "as_data_frame numeric: columns QS[1]: got 1.282837951221032, R 1.2829028665109576 (abs gap 6.491528992569329e-5, rel 5.060031559695547e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "as_data_frame",
+   "record": "as_data_frame_coercion_fresh",
+   "case": "adf/CI_Ls2",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": false,
+     "first_difference": "as_data_frame numeric: values values[2]: got 0.10020084220918522, R 0.10020107277735903 (abs gap 2.305681738035137e-7, rel 2.3010549429527847e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "as_data_frame",
+   "record": "as_data_frame_coercion_fresh",
+   "case": "adf/LA_Ls_att",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": false,
+     "first_difference": "as_data_frame numeric: columns QS[1]: got 0.5527333229377044, R 0.5527057509777876 (abs gap 2.7571959916761202e-5, rel 4.988542252000066e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "as_data_frame",
+   "record": "as_data_frame_coercion_fresh",
+   "case": "adf/VIF_Ls2",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": false,
+     "first_difference": "as_data_frame numeric: columns vif[1]: got 1.00022641632444, R 1.0002302852701344 (abs gap 3.868945694263104e-6, rel 3.868054938186769e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "as_data_frame",
+   "record": "as_data_frame_coercion_fresh",
+   "case": "adf/VIF_Ls2_b2",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": false,
+     "first_difference": "as_data_frame numeric: columns vif[1]: got 1.00022641632444, R 1.0002302852701344 (abs gap 3.868945694263104e-6, rel 3.868054938186769e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "as_data_frame_anova",
+   "record": "as_data_frame_anova_coercion_fresh",
+   "case": "adf/AN_Ls2_a23",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": false,
+     "first_difference": "as_data_frame_anova numeric: columns QS[1]: got 1.282837951221032, R 1.2829028665109576 (abs gap 6.491528992569329e-5, rel 5.060031559695547e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "as_data_frame_list_anova",
+   "record": "as_data_frame_list_anova_coercion_fresh",
+   "case": "adf/LA_Ls_att",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": false,
+     "first_difference": "as_data_frame_list_anova numeric: columns QS[1]: got 0.5527333229377044, R 0.5527057509777876 (abs gap 2.7571959916761202e-5, rel 4.988542252000066e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "as_data_frame_list_confint",
+   "record": "as_data_frame_list_confint_coercion_fresh",
+   "case": "adf/CI_Ls2",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": false,
+     "first_difference": "as_data_frame_list_confint numeric: values values[2]: got 0.10020084220918522, R 0.10020107277735903 (abs gap 2.305681738035137e-7, rel 2.3010549429527847e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "as_data_frame_vif",
+   "record": "as_data_frame_vif_coercion_fresh",
+   "case": "adf/VIF_Ls2",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": false,
+     "first_difference": "as_data_frame_vif numeric: columns vif[1]: got 1.00022641632444, R 1.0002302852701344 (abs gap 3.868945694263104e-6, rel 3.868054938186769e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "as_data_frame_vif",
+   "record": "as_data_frame_vif_coercion_fresh",
+   "case": "adf/VIF_Ls2_b2",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": false,
+     "first_difference": "as_data_frame_vif numeric: columns vif[1]: got 1.00022641632444, R 1.0002302852701344 (abs gap 3.868945694263104e-6, rel 3.868054938186769e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "profile_rma_ls",
+   "record": "profile_ls_fresh",
+   "case": "LS_REML/all/steps=4",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-robust-profile-j24",
+     "file": "results-jl-profile.json",
+     "passed": false,
+     "first_difference": "profile ls: grid LS_REML/all/steps=4[1]/alpha[1]: got -7.259389013325059, R -7.26086160544326 (abs gap 0.0014725921182012769, rel 0.00020281231046978182)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-robust-profile-j24",
+     "file": "results-jl-profile.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "profile_rma_ls",
+   "record": "profile_ls_fresh",
+   "case": "LS_REML/alpha=1/steps=5",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-robust-profile-j24",
+     "file": "results-jl-profile.json",
+     "passed": false,
+     "first_difference": "profile ls: grid LS_REML/alpha=1/steps=5/alpha[1]: got -7.259389013325059, R -7.26086160544326 (abs gap 0.0014725921182012769, rel 0.00020281231046978182)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-robust-profile-j24",
+     "file": "results-jl-profile.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "simulate",
+   "record": "simulate_allclasses_fresh",
+   "case": "simulate/MV_konst_m1-seed2026_n3_olim",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-simulate-allclasses-r2-12dec",
+     "file": "compare-details.json",
+     "passed": false,
+     "first_difference": "item values: 3 of 168 values differ; first [40] port 0.0038645555686701583 R 0.003864535497535182 (abs gap 2.01e-08)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-simulate-allclasses-r2-12dec",
+     "file": "compare-details.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "simulate",
+   "record": "simulate_allclasses_fresh",
+   "case": "simulate/MV_konst_m1-seed42_n1",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-simulate-allclasses-r2-12dec",
+     "file": "compare-details.json",
+     "passed": false,
+     "first_difference": "item values: 3 of 56 values differ; first [1] port 0.009765352821849274 R 0.009765324642400736 (abs gap 2.82e-08)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-simulate-allclasses-r2-12dec",
+     "file": "compare-details.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "simulate",
+   "record": "simulate_allclasses_fresh",
+   "case": "simulate/MV_konst_m1-withvb_seed11_n2",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-simulate-allclasses-r2-12dec",
+     "file": "compare-details.json",
+     "passed": false,
+     "first_difference": "item values: 1 of 112 values differ; first [89] port -0.0033972269591558413 R -0.003397261162802062 (abs gap 3.42e-08)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-simulate-allclasses-r2-12dec",
+     "file": "compare-details.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "simulate_rma",
+   "record": "simulate_allclasses_fresh",
+   "case": "simulate/MV_konst_m1-seed2026_n3_olim",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-simulate-allclasses-r2-12dec",
+     "file": "compare-details.json",
+     "passed": false,
+     "first_difference": "item values: 3 of 168 values differ; first [40] port 0.0038645555686701583 R 0.003864535497535182 (abs gap 2.01e-08)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-simulate-allclasses-r2-12dec",
+     "file": "compare-details.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "simulate_rma",
+   "record": "simulate_allclasses_fresh",
+   "case": "simulate/MV_konst_m1-seed42_n1",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-simulate-allclasses-r2-12dec",
+     "file": "compare-details.json",
+     "passed": false,
+     "first_difference": "item values: 3 of 56 values differ; first [1] port 0.009765352821849274 R 0.009765324642400736 (abs gap 2.82e-08)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-simulate-allclasses-r2-12dec",
+     "file": "compare-details.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "simulate_rma",
+   "record": "simulate_allclasses_fresh",
+   "case": "simulate/MV_konst_m1-withvb_seed11_n2",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-simulate-allclasses-r2-12dec",
+     "file": "compare-details.json",
+     "passed": false,
+     "first_difference": "item values: 1 of 112 values differ; first [89] port -0.0033972269591558413 R -0.003397261162802062 (abs gap 3.42e-08)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-simulate-allclasses-r2-12dec",
+     "file": "compare-details.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "update",
+   "record": "update_allclasses_fresh",
+   "case": "update/LS_bcg-method_ML",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-update-simulate-allclasses-r2-j24",
+     "file": "compare-details.json",
+     "passed": false,
+     "first_difference": "item r.se.alpha: 2 of 2 values differ; first [0] port 3.150046592244725 R 3.1500411264382064 (abs gap 5.47e-06)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-update-simulate-allclasses-r2-j24",
+     "file": "compare-details.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "update",
+   "record": "update_allclasses_fresh",
+   "case": "update/LS_bcg_m1-formula_plus_year",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-update-simulate-allclasses-r2-j24",
+     "file": "compare-details.json",
+     "passed": false,
+     "first_difference": "item r.beta: 3 of 3 values differ; first [0] port -29.91813060006035 R -29.918351146234507 (abs gap 0.000221); item r.zval: 3 of 3 values differ; first [0] port -0.8929613521788996 R -0.8929673486081933 (abs gap 6e-06); item r.pval: 3 of 3 values differ; first [0] port 0.37187786972924786 R 0.371874"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-update-simulate-allclasses-r2-j24",
+     "file": "compare-details.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "update",
+   "record": "update_allclasses_fresh",
+   "case": "update/LS_bcgna-formula_plus_year",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-update-simulate-allclasses-r2-j24",
+     "file": "compare-details.json",
+     "passed": false,
+     "first_difference": "item r.tau2: 7 of 11 values differ; first [1] port 1.5524746881065354 R 1.552467091672257 (abs gap 7.6e-06); item r.I2: 6 of 11 values differ; first [4] port 5.436890126782119 R 5.436932644468573 (abs gap 4.25e-05); item r.H2: 5 of 11 values differ; first [1] port 46.89469397026629 R 46.894469402581"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-update-simulate-allclasses-r2-j24",
+     "file": "compare-details.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "update_rma",
+   "record": "update_allclasses_fresh",
+   "case": "update/LS_bcg-method_ML",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-update-simulate-allclasses-r2-j24",
+     "file": "compare-details.json",
+     "passed": false,
+     "first_difference": "item r.se.alpha: 2 of 2 values differ; first [0] port 3.150046592244725 R 3.1500411264382064 (abs gap 5.47e-06)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-update-simulate-allclasses-r2-j24",
+     "file": "compare-details.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "update_rma",
+   "record": "update_allclasses_fresh",
+   "case": "update/LS_bcg_m1-formula_plus_year",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-update-simulate-allclasses-r2-j24",
+     "file": "compare-details.json",
+     "passed": false,
+     "first_difference": "item r.beta: 3 of 3 values differ; first [0] port -29.91813060006035 R -29.918351146234507 (abs gap 0.000221); item r.zval: 3 of 3 values differ; first [0] port -0.8929613521788996 R -0.8929673486081933 (abs gap 6e-06); item r.pval: 3 of 3 values differ; first [0] port 0.37187786972924786 R 0.371874"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-update-simulate-allclasses-r2-j24",
+     "file": "compare-details.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "update_rma",
+   "record": "update_allclasses_fresh",
+   "case": "update/LS_bcgna-formula_plus_year",
+   "rule": "",
+   "old": [
+    {
+     "folder": "jl-update-simulate-allclasses-r2-j24",
+     "file": "compare-details.json",
+     "passed": false,
+     "first_difference": "item r.tau2: 7 of 11 values differ; first [1] port 1.5524746881065354 R 1.552467091672257 (abs gap 7.6e-06); item r.I2: 6 of 11 values differ; first [4] port 5.436890126782119 R 5.436932644468573 (abs gap 4.25e-05); item r.H2: 5 of 11 values differ; first [1] port 46.89469397026629 R 46.894469402581"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-update-simulate-allclasses-r2-j24",
+     "file": "compare-details.json",
+     "passed": true
+    }
+   ]
+  }
+ ],
+ "sha256": {
+  "old": {
+   "jl-fit-prints-sel-r2-r3-fix1-j24/results-jl-fit-prints-sel.json": "8bbe416a13e78474f3763530044de0b47a6640bc96a60c444da1030055820cc4",
+   "jl-fits-j24/results-jl-fits.json": "b24d79d401342e2a5bcad5967e18c8b1e3c5761920a25f38070467f8e187ae3b",
+   "jl-l2-objects-16dec-s3/results-jl-w2-summary-sel-matreg-objects.json": "cad7b5d5335b40663caa4b528576ac3ee3f03d9048da9a89a031d9277625eefa",
+   "jl-l3-j25-16dec-s3/results-j25fixes.json": "f43f5b62168c707a7ba0ee5b0442bbcfa1f9275063f8681b6b3a93071e61a2fa",
+   "jl-lastnames-r3-fix1-j24/results-jl-lastnames.json": "8f1595d0d3bafc33a26e02f5b3694c4f8887d009ab91aa56f109039dff2683ed",
+   "jl-matrix-helpers-r2-r3-fix1-j24/results-jl-matrix-helpers.json": "3c089cc6666d771a940ef5ecce6f83bb45087fb3696df0ae9c76b0081f364bdb",
+   "jl-predict-confint-allclasses-r2-j24/results-jl-predict-confint-allclasses.json": "29dd3854083402dbbc47caa1bf3f07d450191233b307d247808363ded5cd9182",
+   "jl-robust-profile-j24/results-jl-profile.json": "fc3de0fa57b6553da38bf04b3ff946341593d30d60d40b04a9e6e3989c4d88c2",
+   "jl-simulate-allclasses-r2-12dec/compare-details.json": "d14d79e05cb00653d458cf5878a7d5d79614405083f777a5fa3b57c2aab2fc1f",
+   "jl-update-simulate-allclasses-r2-j24/compare-details.json": "84df30b88a54506e20d991f8f5dbda71ba3db929fa5188ebe92ceed36e297181",
+   "jl-w2-listrma-coercion-thin-r3-j24/results-jl-w2-listrma-coercion-thin.json": "7b78ce3f93c8897b9aefb33d5c466e58b8533c0c74811481d76cbe42de159e3e"
+  },
+  "new": {
+   "jl-fit-prints-sel-r2-r3-fix1-j24/results-jl-fit-prints-sel.json": "9c31d388e2940f75f76381d2399d8ef77200f18fcfd531ef9c99671b1b9506c2",
+   "jl-fits-j24/results-jl-fits.json": "1dbb2aae485373be1abba82c29c7ca84a19a9c239a14dff236fed229da03ee69",
+   "jl-l2-objects-16dec-s3/results-jl-w2-summary-sel-matreg-objects.json": "5f6c1846525e9c6be773d55222af2155bbc64cc6448376732c4790e71339b58c",
+   "jl-l3-j25-16dec-s3/results-j25fixes.json": "d17154f5538c344ce61ba338f285bb8abb528e326813323e55930620516c4308",
+   "jl-lastnames-r3-fix1-j24/results-jl-lastnames.json": "d14a6e684bf0fad982eb332d7ea5e94ab81e8b8f60724f3805b1056acfeb849a",
+   "jl-matrix-helpers-r2-r3-fix1-j24/results-jl-matrix-helpers.json": "2a6cb0c6aef2d9cb9bfa9bb8a422b9a1bb390b69ad58473d0738f261dcc4fffe",
+   "jl-predict-confint-allclasses-r2-j24/results-jl-predict-confint-allclasses.json": "6cde8571a60e98701471559c377ea10753e4f8daf073bdb28a907fbc8a83124c",
+   "jl-robust-profile-j24/results-jl-profile.json": "c1e44083625288f9ea0c6ba97eecd4bbee5bb26e7ec05f5b306e5b9191ae279a",
+   "jl-simulate-allclasses-r2-12dec/compare-details.json": "6b78545006bc7e1c4d8eef4881851557109c01a2d1d6d2ba9748864667672167",
+   "jl-update-simulate-allclasses-r2-j24/compare-details.json": "de5d1aa53deb57ca12cd4301581ded5e1223b0074e36ea3abf0b5c0dbd754b3d",
+   "jl-w2-listrma-coercion-thin-r3-j24/results-jl-w2-listrma-coercion-thin.json": "64e40f85a5cdb80f41e1a07c3907efffce1dd980973e80e23cc816dc27e9c18d"
+  }
+ }
+}

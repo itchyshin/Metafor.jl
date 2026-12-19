@@ -1,0 +1,999 @@
+{
+ "note": "per retired entry: result file pairs (old, new) and the first difference in the old; sha256 of the result files in sha256",
+ "entries": [
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_m2/blup",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "pred[13]: got -0.1915232116310085, R -0.191522738513968 (rel gap 2.470291747915566e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_m2/coef",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "beta[2]: got -0.01356885270107192, R -0.0135688289928029 (rel gap 1.7472597696112489e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_m2/confint",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "[[1]]$random[1]: got -190.1045726067338, R -190.105419863402 (rel gap 4.456772820141136e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_m2/fit",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "beta[2]: got -0.01356885270107192, R -0.0135688289928029 (rel gap 1.7472597696112489e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_m2/fitted",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "location[4]: got -0.660982199931692, R -0.660981368895007 (rel gap 1.2572770188849735e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_m2/predict",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "pred[4]: got -0.660982199931692, R -0.660981368895007 (rel gap 1.2572770188849735e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_m2/print",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "text differs: line 13: Julia 'intrcpt  -48.6445  38.4852  -1.2640  0.2062  -124.0742  26.7851' | R 'intrcpt  -48.6446  38.4853  -1.2640  0.2062  -124.0743  26.7851'"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_m2/ranef",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "pred[1]: got 0.023190425517316284, R 0.0231902778167521 (rel gap 6.369072649866289e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_m2/residuals",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "[2]: got -0.2749237775516815, R -0.274924231697542 (rel gap 1.6518946244544222e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_m2/summary",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "text differs: line 16: Julia 'intrcpt  -48.6445  38.4852  -1.2640  0.2062  -124.0742  26.7851' | R 'intrcpt  -48.6446  38.4853  -1.2640  0.2062  -124.0743  26.7851'"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_m2/vcov",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "beta[1]: got 1481.1116109482055, R 1481.11448984051 (rel gap 1.943733806081055e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_m2/weights",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "[4]: got 0.5283183370666646, R 0.528314018149776 (rel gap 8.174904962402195e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_m_ml/fit",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "se.alpha[1]: got 893.0664806702081, R 893.164891137201 (rel gap 0.00011018174580021893)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_m_ml/print",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "text differs: line 22: Julia 'intrcpt  -17.7631  893.0665  -0.0199  0.9841  -1768.1412  1732.6151' | R 'intrcpt  -17.7631  893.1649  -0.0199  0.9841  -1768.3341  1732.8079'"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_m_ml/summary",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "text differs: line 25: Julia 'intrcpt  -17.7631  893.0665  -0.0199  0.9841  -1768.1412  1732.6151' | R 'intrcpt  -17.7631  893.1649  -0.0199  0.9841  -1768.3341  1732.8079'"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_m_ml/vcov",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "alpha[1]: got 797567.7388966711, R 797743.522760128 (rel gap 0.00022035135158317783)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_ml/predict-newscale",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "ci.ub[2]: got -0.054268544153756704, R -0.0542684766196737 (rel gap 1.2444440532154622e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_re/predict-newscale",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "ci.ub[2]: got 0.025286629040676134, R 0.0252867112394424 (rel gap 3.2506704999103286e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_re/vcov",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "alpha[1]: got 7.015775791029201, R 7.01578394726287 (rel gap 1.1625548520605474e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "RmaLs",
+   "record": "rma_ls_fresh",
+   "case": "L_zcor/confint",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": false,
+     "first_difference": "[[1]]$random[2]: got -19.459784499836108, R -19.5153828139216 (rel gap 0.0028489481664603325)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-fits-j24",
+     "file": "results-jl-fits.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "anova",
+   "record": "anova_fresh",
+   "case": "anova/LS_bcg_m2-btt",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": false,
+     "first_difference": "anova numbers (kind B) QM[1]: got 0.00804366335469881, R 0.008043921586994742 (abs gap 2.5823229593199826e-7, rel 3.210278632619981e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "coef",
+   "record": "coef_fresh",
+   "case": "coef/LS_bcg_m2",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": false,
+     "first_difference": "coef numbers (kind B) alpha[1]: got -102.66735068146544, R -102.66757963442467 (abs gap 0.00022895295923319736, rel 2.2300414604926452e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "coef",
+   "record": "coef_fresh",
+   "case": "coef/LS_k3",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": false,
+     "first_difference": "coef numbers (kind B) alpha[1]: got 14.147183568546506, R 14.521381143913597 (abs gap 0.3741975753670914, rel 0.025768731752071)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "coef",
+   "record": "coef_fresh",
+   "case": "coef/LS_ties",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": false,
+     "first_difference": "coef numbers (kind B) alpha[1]: got -54.4598510872919, R -54.37686663240354 (abs gap 0.08298445488836137, rel 0.001526098505258675)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "coef",
+   "record": "j25_coef_summary_x",
+   "case": "F4/ls/REML/z/nomods/scale-ablat",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-l3-j25-16dec-s3",
+     "file": "results-j25fixes.json",
+     "passed": false,
+     "first_difference": "alpha: column se [1]: got 2.3696030043887624, R 2.37099385573223 (rel 0.0005866111125108626)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-l3-j25-16dec-s3",
+     "file": "results-j25fixes.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "coef",
+   "record": "j25_coef_summary_x",
+   "case": "F4/ls/REML/z/nomods/scale-ablat+year",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-l3-j25-16dec-s3",
+     "file": "results-j25fixes.json",
+     "passed": false,
+     "first_difference": "alpha: column se [1]: got 205.8458321767232, R 205.844570547506 (rel 6.12903810793398e-6)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-l3-j25-16dec-s3",
+     "file": "results-j25fixes.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "confint",
+   "record": "confint_fresh",
+   "case": "confint/LS_bcg_m2",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": false,
+     "first_difference": "confint: printed text: first differing line 2: port \"alpha.1 -102.6674    NA    NA\" | R \"alpha.1 -102.6676    NA    NA\""
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "confint",
+   "record": "confint_fresh",
+   "case": "confint/LS_k3",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": false,
+     "first_difference": "confint: printed text: first differing line 2: port \"alpha.1  14.1472 <-127.3247 >155.6190\" | R \"alpha.1  14.5214 <-130.6924 >159.7352\""
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "confint",
+   "record": "confint_fresh",
+   "case": "confint/LS_na",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": false,
+     "first_difference": "confint: printed text: first differing line 1: port \"        estimate    ci.lb  ci.ub\" | R \"        estimate ci.lb  ci.ub\""
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "predict",
+   "record": "predict_fresh",
+   "case": "predict/MV_kon_nest_m1",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": false,
+     "first_difference": "predict numbers (kind B) ci.lb[5]: got -0.0009237687454706767, R -0.0009237526158067111 (abs gap 1.6129663965580576e-8, rel 1.746102115390989e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "se",
+   "record": "se_fresh",
+   "case": "se/Sls",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-matrix-helpers-r2-r3-fix1-j24",
+     "file": "results-jl-matrix-helpers.json",
+     "passed": false,
+     "first_difference": "se alpha numeric: values values[1]: got 2.1032064373958375, R 2.1031206075326625 (abs gap 8.582986317495767e-5, rel 4.081071854250503e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-matrix-helpers-r2-r3-fix1-j24",
+     "file": "results-jl-matrix-helpers.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "se",
+   "record": "se_fresh",
+   "case": "se/Sls-alpha",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-matrix-helpers-r2-r3-fix1-j24",
+     "file": "results-jl-matrix-helpers.json",
+     "passed": false,
+     "first_difference": "se numeric: values values[1]: got 2.1032064373958375, R 2.1031206075326625 (abs gap 8.582986317495767e-5, rel 4.081071854250503e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-matrix-helpers-r2-r3-fix1-j24",
+     "file": "results-jl-matrix-helpers.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "se",
+   "record": "se_fresh",
+   "case": "se/Sls-delta",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-matrix-helpers-r2-r3-fix1-j24",
+     "file": "results-jl-matrix-helpers.json",
+     "passed": false,
+     "first_difference": "se alpha numeric: values values[1]: got 2.1032064373958375, R 2.1031206075326625 (abs gap 8.582986317495767e-5, rel 4.081071854250503e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-matrix-helpers-r2-r3-fix1-j24",
+     "file": "results-jl-matrix-helpers.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "se_rma",
+   "record": "se_rma_fresh",
+   "case": "se.rma/Sls",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-matrix-helpers-r2-r3-fix1-j24",
+     "file": "results-jl-matrix-helpers.json",
+     "passed": false,
+     "first_difference": "se_rma alpha numeric: values values[1]: got 2.1032064373958375, R 2.1031206075326625 (abs gap 8.582986317495767e-5, rel 4.081071854250503e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-matrix-helpers-r2-r3-fix1-j24",
+     "file": "results-jl-matrix-helpers.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "se_rma",
+   "record": "se_rma_fresh",
+   "case": "se.rma/Sls-alpha",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-matrix-helpers-r2-r3-fix1-j24",
+     "file": "results-jl-matrix-helpers.json",
+     "passed": false,
+     "first_difference": "se_rma numeric: values values[1]: got 2.1032064373958375, R 2.1031206075326625 (abs gap 8.582986317495767e-5, rel 4.081071854250503e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-matrix-helpers-r2-r3-fix1-j24",
+     "file": "results-jl-matrix-helpers.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "se_rma",
+   "record": "se_rma_fresh",
+   "case": "se.rma/Sls-delta",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-matrix-helpers-r2-r3-fix1-j24",
+     "file": "results-jl-matrix-helpers.json",
+     "passed": false,
+     "first_difference": "se_rma alpha numeric: values values[1]: got 2.1032064373958375, R 2.1031206075326625 (abs gap 8.582986317495767e-5, rel 4.081071854250503e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-matrix-helpers-r2-r3-fix1-j24",
+     "file": "results-jl-matrix-helpers.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "se_rma",
+   "record": "se_rma_lastnames_fresh",
+   "case": "se_rma/LS_1",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-lastnames-r3-fix1-j24",
+     "file": "results-jl-lastnames.json",
+     "passed": false,
+     "first_difference": "se_rma se_rma.alpha[1]: got 3.419820433660904, R 3.4199057297486606 (abs gap 8.529608775642572e-5, rel 2.494106402245608e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-lastnames-r3-fix1-j24",
+     "file": "results-jl-lastnames.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "se_rma",
+   "record": "se_rma_lastnames_fresh",
+   "case": "se_rma/LS_1-type-alpha",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-lastnames-r3-fix1-j24",
+     "file": "results-jl-lastnames.json",
+     "passed": false,
+     "first_difference": "se_rma se_rma[1]: got 3.419820433660904, R 3.4199057297486606 (abs gap 8.529608775642572e-5, rel 2.494106402245608e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-lastnames-r3-fix1-j24",
+     "file": "results-jl-lastnames.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "update",
+   "record": "update_allclasses_fresh",
+   "case": "update/LS_bcg-formula_plus_year",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-update-simulate-allclasses-r2-j24",
+     "file": "compare-details.json",
+     "passed": false,
+     "first_difference": "item r.se: 2 of 2 values differ; first [0] port 18.527115208954374 R 18.527161146278182 (abs gap 4.59e-05); item r.zval: 2 of 2 values differ; first [0] port -4.6862494924286935 R -4.68623923909024 (abs gap 1.03e-05); item r.ci.ub: 1 of 2 values differ; first [0] port -50.51020569715541 R -50.510140"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-update-simulate-allclasses-r2-j24",
+     "file": "compare-details.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "update_rma",
+   "record": "update_allclasses_fresh",
+   "case": "update/LS_bcg-formula_plus_year",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-update-simulate-allclasses-r2-j24",
+     "file": "compare-details.json",
+     "passed": false,
+     "first_difference": "item r.se: 2 of 2 values differ; first [0] port 18.527115208954374 R 18.527161146278182 (abs gap 4.59e-05); item r.zval: 2 of 2 values differ; first [0] port -4.6862494924286935 R -4.68623923909024 (abs gap 1.03e-05); item r.ci.ub: 1 of 2 values differ; first [0] port -50.51020569715541 R -50.510140"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-update-simulate-allclasses-r2-j24",
+     "file": "compare-details.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "vcov",
+   "record": "vcov_fresh",
+   "case": "vcov/LS_bcg",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": false,
+     "first_difference": "vcov numbers (kind B) alpha[1]: got 11.695171798484655, R 11.695755200367717 (abs gap 0.0005834018830626064, rel 4.988150598810961e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "vcov",
+   "record": "vcov_fresh",
+   "case": "vcov/LS_bcg_knha",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": false,
+     "first_difference": "vcov numbers (kind B) alpha[1]: got 11.695171798484655, R 11.695755200367717 (abs gap 0.0005834018830626064, rel 4.988150598810961e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "vcov",
+   "record": "vcov_fresh",
+   "case": "vcov/LS_bcg_s",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": false,
+     "first_difference": "vcov numbers (kind B) alpha[1]: got 5.61501839840825, R 5.621611863919991 (abs gap 0.00659346551174167, rel 0.0011728781124252141)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "vcov",
+   "record": "vcov_fresh",
+   "case": "vcov/LS_na",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": false,
+     "first_difference": "vcov numbers (kind B) alpha[1]: got 11.473464182508302, R 11.473672596121848 (abs gap 0.00020841361354584365, rel 1.8164507641283784e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "vcov",
+   "record": "vcov_fresh",
+   "case": "vcov/LS_ties",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": false,
+     "first_difference": "vcov numbers (kind B) alpha[1]: got 1.2253344848597374e10, R 1.254094068999271e10 (abs gap 2.8759584139533615e8, rel 0.02293255733398284)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-predict-confint-allclasses-r2-j24",
+     "file": "results-jl-predict-confint-allclasses.json",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "vcov_mat",
+   "record": "vcov_mat_coercion_fresh",
+   "case": "vcov/V_Ls_fixed",
+   "rule": "R1",
+   "old": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": false,
+     "first_difference": "vcov_mat numeric: values values[1]: got 11.695171798484655, R 11.695755200367717 (abs gap 0.0005834018830626064, rel 4.988150598810961e-5)"
+    }
+   ],
+   "new": [
+    {
+     "folder": "jl-w2-listrma-coercion-thin-r3-j24",
+     "file": "results-jl-w2-listrma-coercion-thin.json",
+     "passed": true
+    }
+   ]
+  }
+ ],
+ "sha256": {
+  "old": {
+   "jl-fit-prints-sel-r2-r3-fix1-j24/results-jl-fit-prints-sel.json": "8bbe416a13e78474f3763530044de0b47a6640bc96a60c444da1030055820cc4",
+   "jl-fits-j24/results-jl-fits.json": "b24d79d401342e2a5bcad5967e18c8b1e3c5761920a25f38070467f8e187ae3b",
+   "jl-l2-objects-16dec-s3/results-jl-w2-summary-sel-matreg-objects.json": "cad7b5d5335b40663caa4b528576ac3ee3f03d9048da9a89a031d9277625eefa",
+   "jl-l3-j25-16dec-s3/results-j25fixes.json": "f43f5b62168c707a7ba0ee5b0442bbcfa1f9275063f8681b6b3a93071e61a2fa",
+   "jl-lastnames-r3-fix1-j24/results-jl-lastnames.json": "8f1595d0d3bafc33a26e02f5b3694c4f8887d009ab91aa56f109039dff2683ed",
+   "jl-matrix-helpers-r2-r3-fix1-j24/results-jl-matrix-helpers.json": "3c089cc6666d771a940ef5ecce6f83bb45087fb3696df0ae9c76b0081f364bdb",
+   "jl-predict-confint-allclasses-r2-j24/results-jl-predict-confint-allclasses.json": "29dd3854083402dbbc47caa1bf3f07d450191233b307d247808363ded5cd9182",
+   "jl-robust-profile-j24/results-jl-profile.json": "fc3de0fa57b6553da38bf04b3ff946341593d30d60d40b04a9e6e3989c4d88c2",
+   "jl-simulate-allclasses-r2-12dec/compare-details.json": "d14d79e05cb00653d458cf5878a7d5d79614405083f777a5fa3b57c2aab2fc1f",
+   "jl-update-simulate-allclasses-r2-j24/compare-details.json": "84df30b88a54506e20d991f8f5dbda71ba3db929fa5188ebe92ceed36e297181",
+   "jl-w2-listrma-coercion-thin-r3-j24/results-jl-w2-listrma-coercion-thin.json": "7b78ce3f93c8897b9aefb33d5c466e58b8533c0c74811481d76cbe42de159e3e"
+  },
+  "new": {
+   "jl-fit-prints-sel-r2-r3-fix1-j24/results-jl-fit-prints-sel.json": "9c31d388e2940f75f76381d2399d8ef77200f18fcfd531ef9c99671b1b9506c2",
+   "jl-fits-j24/results-jl-fits.json": "1dbb2aae485373be1abba82c29c7ca84a19a9c239a14dff236fed229da03ee69",
+   "jl-l2-objects-16dec-s3/results-jl-w2-summary-sel-matreg-objects.json": "5f6c1846525e9c6be773d55222af2155bbc64cc6448376732c4790e71339b58c",
+   "jl-l3-j25-16dec-s3/results-j25fixes.json": "d17154f5538c344ce61ba338f285bb8abb528e326813323e55930620516c4308",
+   "jl-lastnames-r3-fix1-j24/results-jl-lastnames.json": "d14a6e684bf0fad982eb332d7ea5e94ab81e8b8f60724f3805b1056acfeb849a",
+   "jl-matrix-helpers-r2-r3-fix1-j24/results-jl-matrix-helpers.json": "2a6cb0c6aef2d9cb9bfa9bb8a422b9a1bb390b69ad58473d0738f261dcc4fffe",
+   "jl-predict-confint-allclasses-r2-j24/results-jl-predict-confint-allclasses.json": "6cde8571a60e98701471559c377ea10753e4f8daf073bdb28a907fbc8a83124c",
+   "jl-robust-profile-j24/results-jl-profile.json": "c1e44083625288f9ea0c6ba97eecd4bbee5bb26e7ec05f5b306e5b9191ae279a",
+   "jl-simulate-allclasses-r2-12dec/compare-details.json": "6b78545006bc7e1c4d8eef4881851557109c01a2d1d6d2ba9748864667672167",
+   "jl-update-simulate-allclasses-r2-j24/compare-details.json": "de5d1aa53deb57ca12cd4301581ded5e1223b0074e36ea3abf0b5c0dbd754b3d",
+   "jl-w2-listrma-coercion-thin-r3-j24/results-jl-w2-listrma-coercion-thin.json": "64e40f85a5cdb80f41e1a07c3907efffce1dd980973e80e23cc816dc27e9c18d"
+  }
+ }
+}

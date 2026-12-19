@@ -1,0 +1,176 @@
+{
+ "_note": "19 Dec 2026 (merge E, owner ruling of 17 Dec 2026: stale entries are retired): drops entries of the pinned set-aside wires for cases that match R in the rerun of the record (the pinned files are never edited). The build STOPS if a removed case is not in the wire for that name and record, if the evidence table has no row 'fail then match' for it, if the record's own gap text still lists the case, or if more entries are left than the record has unmatched cases.",
+ "removals": {
+  "RmaLs": {
+   "reason": "In the rerun of 19 Dec 2026 on the merged tree (local commit c43e2ee; one of the five lanes rerun for this merge) of the lane that holds the record rma_ls_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 20 cases below match R within the tolerance of the record; they failed in the earlier run, for which the set-aside entries were written. The entries are stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/setaside-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/setaside-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "rma_ls_fresh": [
+     "L_m2/blup",
+     "L_m2/coef",
+     "L_m2/confint",
+     "L_m2/fit",
+     "L_m2/fitted",
+     "L_m2/predict",
+     "L_m2/print",
+     "L_m2/ranef",
+     "L_m2/residuals",
+     "L_m2/summary",
+     "L_m2/vcov",
+     "L_m2/weights",
+     "L_m_ml/fit",
+     "L_m_ml/print",
+     "L_m_ml/summary",
+     "L_m_ml/vcov",
+     "L_ml/predict-newscale",
+     "L_re/predict-newscale",
+     "L_re/vcov",
+     "L_zcor/confint"
+    ]
+   }
+  },
+  "anova": {
+   "reason": "In the rerun of 17 Dec 2026 at local commit 402c0dd (the ten lanes rerun for the R-order path of rma.ls; the model-utils record on that tree merged with the update fix of 17 Dec 2026) of the lane that holds the record anova_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 1 case below matches R within the tolerance of the record; it failed in the earlier run, for which the set-aside entry was written. The entry is stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/setaside-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/setaside-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "anova_fresh": [
+     "anova/LS_bcg_m2-btt"
+    ]
+   }
+  },
+  "coef": {
+   "reason": "In the rerun of 17 Dec 2026 at local commit 402c0dd (the ten lanes rerun for the R-order path of rma.ls; the model-utils record on that tree merged with the update fix of 17 Dec 2026) of the lane that holds the record the records below (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 5 cases below match R within the tolerance of the record; they failed in the earlier run, for which the set-aside entries were written. The entries are stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/setaside-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/setaside-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "coef_fresh": [
+     "coef/LS_bcg_m2",
+     "coef/LS_k3",
+     "coef/LS_ties"
+    ],
+    "j25_coef_summary_x": [
+     "F4/ls/REML/z/nomods/scale-ablat",
+     "F4/ls/REML/z/nomods/scale-ablat+year"
+    ]
+   }
+  },
+  "confint": {
+   "reason": "In the rerun of 17 Dec 2026 at local commit 402c0dd (the ten lanes rerun for the R-order path of rma.ls; the model-utils record on that tree merged with the update fix of 17 Dec 2026) of the lane that holds the record confint_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 3 cases below match R within the tolerance of the record; they failed in the earlier run, for which the set-aside entries were written. The entries are stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/setaside-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/setaside-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "confint_fresh": [
+     "confint/LS_bcg_m2",
+     "confint/LS_k3",
+     "confint/LS_na"
+    ]
+   }
+  },
+  "predict": {
+   "reason": "In the rerun of 17 Dec 2026 at local commit 402c0dd (the ten lanes rerun for the R-order path of rma.ls; the model-utils record on that tree merged with the update fix of 17 Dec 2026) of the lane that holds the record predict_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 1 case below matches R within the tolerance of the record; it failed in the earlier run, for which the set-aside entry was written. The entry is stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/setaside-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/setaside-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "predict_fresh": [
+     "predict/MV_kon_nest_m1"
+    ]
+   }
+  },
+  "se": {
+   "reason": "In the rerun of 17 Dec 2026 at local commit 402c0dd (the ten lanes rerun for the R-order path of rma.ls; the model-utils record on that tree merged with the update fix of 17 Dec 2026) of the lane that holds the record se_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 3 cases below match R within the tolerance of the record; they failed in the earlier run, for which the set-aside entries were written. The entries are stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/setaside-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/setaside-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "se_fresh": [
+     "se/Sls",
+     "se/Sls-alpha",
+     "se/Sls-delta"
+    ]
+   }
+  },
+  "se_rma": {
+   "reason": "In the rerun of 17 Dec 2026 at local commit 402c0dd (the ten lanes rerun for the R-order path of rma.ls; the model-utils record on that tree merged with the update fix of 17 Dec 2026) of the lane that holds the record the records below (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 5 cases below match R within the tolerance of the record; they failed in the earlier run, for which the set-aside entries were written. The entries are stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/setaside-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/setaside-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "se_rma_fresh": [
+     "se.rma/Sls",
+     "se.rma/Sls-alpha",
+     "se.rma/Sls-delta"
+    ],
+    "se_rma_lastnames_fresh": [
+     "se_rma/LS_1",
+     "se_rma/LS_1-type-alpha"
+    ]
+   }
+  },
+  "update": {
+   "reason": "In the rerun of 19 Dec 2026 on the merged tree (local commit c43e2ee; one of the five lanes rerun for this merge) of the lane that holds the record update_allclasses_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 1 case below matches R within the tolerance of the record; it failed in the earlier run, for which the set-aside entry was written. The entry is stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/setaside-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/setaside-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "update_allclasses_fresh": [
+     "update/LS_bcg-formula_plus_year"
+    ]
+   }
+  },
+  "update_rma": {
+   "reason": "In the rerun of 19 Dec 2026 on the merged tree (local commit c43e2ee; one of the five lanes rerun for this merge) of the lane that holds the record update_allclasses_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 1 case below matches R within the tolerance of the record; it failed in the earlier run, for which the set-aside entry was written. The entry is stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/setaside-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/setaside-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "update_allclasses_fresh": [
+     "update/LS_bcg-formula_plus_year"
+    ]
+   }
+  },
+  "vcov": {
+   "reason": "In the rerun of 17 Dec 2026 at local commit 402c0dd (the ten lanes rerun for the R-order path of rma.ls; the model-utils record on that tree merged with the update fix of 17 Dec 2026) of the lane that holds the record vcov_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 5 cases below match R within the tolerance of the record; they failed in the earlier run, for which the set-aside entries were written. The entries are stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/setaside-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/setaside-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "vcov_fresh": [
+     "vcov/LS_bcg",
+     "vcov/LS_bcg_knha",
+     "vcov/LS_bcg_s",
+     "vcov/LS_na",
+     "vcov/LS_ties"
+    ]
+   }
+  },
+  "vcov_mat": {
+   "reason": "In the rerun of 17 Dec 2026 at local commit 402c0dd (the ten lanes rerun for the R-order path of rma.ls; the model-utils record on that tree merged with the update fix of 17 Dec 2026) of the lane that holds the record vcov_mat_coercion_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 1 case below matches R within the tolerance of the record; it failed in the earlier run, for which the set-aside entry was written. The entry is stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/setaside-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/setaside-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "vcov_mat_coercion_fresh": [
+     "vcov/V_Ls_fixed"
+    ]
+   }
+  }
+ }
+}

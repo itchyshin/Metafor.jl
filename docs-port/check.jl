@@ -1545,6 +1545,130 @@ let
     isfile(cm) && (c = read(cm, String); (occursin("runtests_j31_updfam_jf16.jl", c) && occursin("8 of the 13 calls differ", c) && occursin("17 December 2026", c)) || push!(bad, "COMPATIBILITY.md: the J31 test note or the labbe legend counts are missing"))
 end
 
+# 19 Dec 2026 (merge E; owner rulings: stale entries are retired, the CM.EL ruling covers the dat.bcg CM.EL fit read through vcov, summary and predict, the R-order path of rma.ls is the default on macOS arm64 only,
+# R1 = R's own movement under the 20-seed relative 1e-12 jitter is at least the gap). New files, each pinned by sha256: the two removals files with their evidence tables and case extracts, the CM.EL read-through
+# wire with its table, the R1 wire with its ratio table. Checked: every removed case is an entry of a pinned wire or additions file; the evidence table has exactly one row "fail then match" per removed case;
+# every cited evidence file exists and is not ignored by .gitignore; the CM.EL file holds exactly its four entries; the R1 file uses rule R1 only and its ratio table shows a ratio of at least 1 with 20 seeds
+# for every element; the notice ls-rorder-notice stands on exactly the pages of LS names and on verification.html with its headline, the libRlapack condition and the switch; COMPATIBILITY.md names the old
+# j24 test that fails one assertion by design. A missing or unreadable file is one problem line, never a traceback.
+let
+    sfile = "setaside_wire_removals_e_19dec.json"; nfile = "noise_wire_removals_e_19dec.json"; cfile = "setaside_wire_cmel_e_19dec.json"; rfile = "setaside_wire_r1_e_19dec.json"
+    EE = "records/setaside-evidence-19dec/e-19dec"; EN = "records/noise-evidence-19dec/e-19dec"
+    PINS_E = (sfile => "0000000000000000000000000000000000000000000000000000000000000000", nfile => "0000000000000000000000000000000000000000000000000000000000000000", cfile => "0000000000000000000000000000000000000000000000000000000000000000", rfile => "0000000000000000000000000000000000000000000000000000000000000000",
+              "$EE/evidence-removed-cases.tsv" => "0000000000000000000000000000000000000000000000000000000000000000", "$EN/evidence-removed-cases.tsv" => "0000000000000000000000000000000000000000000000000000000000000000",
+              "$EE/case-status-extract.json" => "0000000000000000000000000000000000000000000000000000000000000000", "$EN/case-status-extract.json" => "0000000000000000000000000000000000000000000000000000000000000000",
+              "records/setaside-evidence-19dec/cmel-e/cmel-read-through-cases.tsv" => "0000000000000000000000000000000000000000000000000000000000000000",
+              "records/setaside-evidence-19dec/r1-e/r1-ratio-table.tsv" => "0000000000000000000000000000000000000000000000000000000000000000",
+              "records/evidence-19dec/print-token/evidence-print-token-19dec-fresh.jl" => "0000000000000000000000000000000000000000000000000000000000000000")
+    okf = Dict{String,Bool}()
+    for (f, h) in PINS_E
+        q = joinpath(PIN_ROOT, f)
+        okf[f] = isfile(q) ? (bytes2hex(SHA.sha256(read(q))) == h || (push!(bad, "pinned file $f changed"); false)) : (push!(bad, "$f is missing"); false)
+    end
+    readj(f) = try JSON.parsefile(joinpath(PIN_ROOT, f)) catch err; push!(bad, "$f cannot be read: $(first(split(sprint(showerror, err), '\n')))"); nothing end
+    ingit = isdir(joinpath(@__DIR__, "..", ".git"))
+    function evok(f, ev)
+        q = joinpath(PIN_ROOT, ev)
+        isfile(q) || (push!(bad, "$f: evidence file $ev is missing"); return)
+        q2 = joinpath(@__DIR__, ev)
+        ingit && isfile(q2) && success(`git -C $(@__DIR__) check-ignore -q $q2`) && push!(bad, "$f cites $ev, which .gitignore ignores (a fresh clone would not have it)")
+    end
+    addfiles = ("setaside_wire_additions.json", "setaside_wire_additions_b.json", "setaside_wire_additions_jd.json", "setaside_wire_cmel_16dec.json", "setaside_wire_additions_r7.json", "setaside_wire_hahn_cmel_16dec.json", "setaside_wire_additions_17dec.json")
+    wireE = isfile(joinpath(PIN_ROOT, "setaside_wire.json")) ? JSON.parsefile(joinpath(PIN_ROOT, "setaside_wire.json")) : Dict{String,Any}()
+    addsE = [JSON.parsefile(joinpath(PIN_ROOT, f))["additions"] for f in addfiles if isfile(joinpath(PIN_ROOT, f))]
+    inwire(name, rid, c) = any(src -> any(y -> y isa AbstractDict && strip(string(get(y, "case", ""))) == c, get(get(get(src, name, Dict()), "cases", Dict()), rid, [])), [[wireE]; addsE])
+    nwE = isfile(joinpath(PIN_ROOT, "noise_wire.json")) ? JSON.parsefile(joinpath(PIN_ROOT, "noise_wire.json")) : Dict{String,Any}()
+    if isfile(joinpath(PIN_ROOT, "noise_wire_additions.json"))
+        for (k, v) in JSON.parsefile(joinpath(PIN_ROOT, "noise_wire_additions.json"))["additions"]; nwE[k] = v; end
+    end
+    innoise(name, rid, c) = string(c) in [string(x) for x in get(get(get(nwE, name, Dict()), "cases", Dict()), rid, [])]
+    for (f, kind) in ((sfile, :setaside), (nfile, :noise))
+        get(okf, f, false) || continue
+        (J = readj(f)) === nothing && continue
+        rem = Set{Tuple{String,String,String}}(); evs = String[]
+        try
+            for (name, w) in J["removals"]
+                for e in w["evidence"]; push!(evs, string(e)); evok(f, string(e)); end
+                isempty(strip(string(get(w, "reason", "")))) && push!(bad, "$f: the entry for $name has no reason")
+                for (rid, cs) in w["cases"], c in cs
+                    push!(rem, (name, rid, string(c)))
+                    (kind == :noise ? innoise(name, rid, string(c)) : inwire(name, rid, string(c))) || push!(bad, "$f: $c is not an entry of the pinned $(kind == :noise ? "noise" : "set-aside") wire for $name / $rid")
+                end
+            end
+        catch err
+            push!(bad, "$f is not in the expected form: $(first(split(sprint(showerror, err), '\n')))")
+        end
+        isempty(rem) && push!(bad, "$f removes nothing")
+        rows = Tuple{String,String,String}[]
+        for e in unique(evs)
+            q = joinpath(PIN_ROOT, e); (endswith(e, ".tsv") && isfile(q)) || continue
+            for line in eachline(q)
+                (isempty(line) || startswith(line, "#") || startswith(line, "name\t")) && continue
+                g = split(line, '\t')
+                (length(g) >= 7 && g[4] == "fail" && g[6] == "match") ? push!(rows, (String(g[1]), String(g[2]), String(g[3]))) : push!(bad, "$f: evidence row of $(first(g, 3)) is not fail then match")
+            end
+        end
+        (length(rows) == length(Set(rows)) && Set(rows) == rem) || push!(bad, "$f: the evidence table does not have exactly one row per removed case ($(length(rem)) removals, $(length(rows)) rows)")
+    end
+    # the CM.EL read-through wire: exactly four entries, rule R2, the owner ruling cited
+    if get(okf, cfile, false) && (J = readj(cfile)) !== nothing
+        want = Set([("predict", "predict_fresh", "predict/GL_cmel", "R2"), ("vcov", "vcov_fresh", "vcov/GL_cmel", "R2"), ("SummaryRma", "summary_fresh", "summary/GL_cmel", "R2"), ("SummaryRmaX", "summary_fresh", "summary/GL_cmel", "R2")])
+        got = Set{Tuple{String,String,String,String}}()
+        try
+            for (name, w) in J["additions"], (rid, xs) in w["cases"], x in xs
+                push!(got, (name, rid, strip(string(x["case"])), string(x["rule"])))
+                for ev in x["evidence"]; evok(cfile, string(ev)); end
+                occursin("Owner ruling of 16 Dec 2026", x["note"]) && occursin("vcov, summary and predict", x["note"]) || push!(bad, "$cfile: $(x["case"]) does not cite the owner ruling and its extension to vcov, summary and predict")
+                inwire(name, rid, strip(string(x["case"]))) && push!(bad, "$cfile: $(x["case"]) repeats an entry of another wire file")
+            end
+        catch err
+            push!(bad, "$cfile is not in the expected form: $(first(split(sprint(showerror, err), '\n')))")
+        end
+        got == want || push!(bad, "$cfile does not hold exactly the expected entries: missing $(sort(collect(setdiff(want, got)))), extra $(sort(collect(setdiff(got, want))))")
+    end
+    # the R1 wire: rule R1 only; every element row of each case has 20 seeds and a ratio of at least 1
+    if get(okf, rfile, false) && (J = readj(rfile)) !== nothing
+        try
+            for (name, w) in J["additions"], (rid, xs) in w["cases"], x in xs
+                x["rule"] == "R1" || push!(bad, "$rfile: $(x["case"]) uses rule $(x["rule"]), not R1")
+                for ev in x["evidence"]; evok(rfile, string(ev)); end
+                inwire(name, rid, strip(string(x["case"]))) && push!(bad, "$rfile: $(x["case"]) repeats an entry of another wire file")
+                tabs = [string(e) for e in x["evidence"] if endswith(string(e), "r1-ratio-table.tsv")]
+                n = 0
+                for t in tabs, line in (isfile(joinpath(PIN_ROOT, t)) ? eachline(joinpath(PIN_ROOT, t)) : String[])
+                    g = split(line, '\t'); (length(g) >= 13 && g[1] == name && g[2] == rid && g[3] == strip(string(x["case"]))) || continue
+                    n += 1
+                    (length(split(g[12], ';')) == 20 && something(tryparse(Float64, g[9]), 0.0) >= 1.0 && startswith(g[13], "FOUND")) || push!(bad, "$rfile: the ratio table does not show R1 for $(x["case"]), element $(g[4])")
+                end
+                n > 0 || push!(bad, "$rfile: the ratio table has no row for $name / $rid / $(x["case"])")
+            end
+        catch err
+            push!(bad, "$rfile is not in the expected form: $(first(split(sprint(showerror, err), '\n')))")
+        end
+    end
+    # the Mac-only notice of the rma.ls path
+    wantls = Set([])
+    pagesofE = Dict{String,String}()
+    for line in eachline(joinpath(BUILDDIR, "exports.tsv")); n, q = split(line, '\t'); pagesofE[joinpath(HTML, q)] = n; end
+    hasls = Set{String}(); nls = 0
+    for f in files
+        h = read(f, String)
+        occursin("id=\"ls-rorder-notice\"", h) || continue
+        push!(hasls, f)
+        ms = collect(eachmatch(r"<p class=\"note\" id=\"ls-rorder-notice\">(.*?)</p>"s, h))
+        length(ms) == 1 || (push!(bad, "$(relpath(f, HTML)): the notice ls-rorder-notice is not exactly one paragraph"); continue)
+        t = replace(ms[1].captures[1], r"<[^>]*>" => ""); nls += 1
+        (occursin("Platform.", t) && occursin("Measured on macOS arm64.", t) && occursin("libRlapack", t) && occursin("METAFOR_LS_VECLIB=0 opts out", t)) || push!(bad, "$(relpath(f, HTML)): the notice ls-rorder-notice lost its headline (Measured on macOS arm64.), its libRlapack condition or its switch")
+    end
+    wantfilesE = Set([[f for (f, n) in pagesofE if n in wantls]; joinpath(HTML, "verification.html")])
+    hasls == wantfilesE || push!(bad, "ls-rorder notice on the wrong pages: extra $(sort([relpath(f, HTML) for f in setdiff(hasls, wantfilesE)])), missing $(sort([relpath(f, HTML) for f in setdiff(wantfilesE, hasls)]))")
+    nls == length(wantfilesE) || push!(bad, "only $nls ls-rorder notices found on the pages (expected $(length(wantfilesE)))")
+    # COMPATIBILITY.md and News name what this merge changes by design
+    cmE = joinpath(@__DIR__, "..", "COMPATIBILITY.md")
+    isfile(cmE) && (c = read(cmE, String); (occursin("runtests_j24_names_digits.jl", c) && occursin("runtests_j24_names_digits_ls17.jl", c) && occursin("fails one assertion", c)) || push!(bad, "COMPATIBILITY.md: the old j24 test that fails one assertion by design and its 17-digit copy are not named"))
+    let q = joinpath(HTML, "news.html"); (isfile(q) && occursin("2026-12-19", read(q, String))) || push!(bad, "news.html: the entry of 2026-12-19 is missing"); end
+end
+
 if isempty(bad)
     println("LINK CHECK PASSED")
 else

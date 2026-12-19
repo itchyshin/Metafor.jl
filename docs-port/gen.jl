@@ -59,7 +59,7 @@ end
 
 # 16 Dec 2026 (merge C, review of merge B): the Julia commits named in record text (c37b705, 8b4bf7f, 785d036, 83303c0, b0a18f4, 0795b67) are local commits of the porting work and are not on GitHub. A page marks each as
 # "local commit <sha>" (text only, never inside a tag); check.jl rejects an unmarked sha. 0031b3e is R metafor's own commit (published) and stays as it is.
-const LOCAL_COMMITS = ["c37b705", "8b4bf7f", "785d036", "83303c0", "b0a18f4", "0795b67", "0800ed7", "6e371d0"]
+const LOCAL_COMMITS = ["c37b705", "8b4bf7f", "785d036", "83303c0", "b0a18f4", "0795b67", "0800ed7", "6e371d0", "402c0dd", "c43e2ee"]   # merge E (19 Dec 2026): 402c0dd (rma.ls R-order path) and c43e2ee (the merged source tree the five lanes were rerun on)
 function local_commits_html(h::AbstractString)
     io = IOBuffer()
     for s in split(h, r"(?=<)|(?<=>)")   # tag and text segments
@@ -1905,6 +1905,12 @@ const GLMM_RORDER_NAMES = ["DeltaMethod", "EmmGrid", "EmmSummary", "addpoly_pred
 # 17 Dec 2026 (merge D): update_rma is added: it is Measured only through the update cases of rma.glmm fits that match R on the lme4-order path. Measured by rerunning the update lane on this tree with METAFOR_GLMM_VECLIB=0: 9 more update cases of rma.glmm fits fail (24 failing update cases instead of 15; planning/w5/julia-merge-d-16dec/logs/glmm-path).
 const GLMM_RORDER_NOTICE = "Measured on macOS arm64. There, the glmer() fits of rma_glmm use lme4's own order of arithmetic by default (no measurable cost), provided R's own libRlapack library is also found; on other systems, or on a Mac where R's libRlapack is not found, the earlier path is used silently and the comparison with R behind this label was not run there. METAFOR_GLMM_VECLIB=0 opts out; =1 opts in."
 glmm_rorder_notice_html() = "<p class=\"note\" id=\"glmm-rorder-notice\"><strong>Platform.</strong> " * esc(GLMM_RORDER_NOTICE) * "</p>"
+# 19 Dec 2026 (merge E, owner ruling: the R-order path of rma.ls is the default on macOS arm64 only): the Mac-only notice of that path. LS_RORDER_NAMES are the names with a record in which at least one
+# case matches R with the path on (the default) and does not match with METAFOR_LS_VECLIB=0 (measured per record: the five lanes rerun both ways on the merged tree, and the ten lanes of the rma.ls work
+# before and after the path; the list is written by scripts of the merge, not typed). check.jl requires the notice (id ls-rorder-notice) on exactly these pages and on verification.html.
+const LS_RORDER_NAMES = []
+const LS_RORDER_NOTICE = "Measured on macOS arm64. There, location-scale fits of rma_uni (R's rma.ls) use R's order of arithmetic by default, provided Apple's vecLib and R's own libRlapack library are also found; on other systems, or on a Mac where R's libRlapack is not found, the earlier path is used silently and the comparison with R behind this label was not run there. METAFOR_LS_VECLIB=0 opts out; =1 opts in."
+ls_rorder_notice_html() = "<p class=\"note\" id=\"ls-rorder-notice\"><strong>Platform.</strong> " * esc(LS_RORDER_NOTICE) * "</p>"
 const NOISE_WIRE_APPLIED = Dict{String,Tuple{Int,Vector{String}}}()   # name => (cases set aside in wired records, noise and set-aside together; the wired record ids)
 # Step 4, the owner's four set-aside rules (12 Dec 2026, Shinichi: "yes, set aside" to each; planning/w5/EVENING-DAY5.md). setaside_wire.json lists, per
 # name and record, failing cases set aside under one rule each: {name: {"cases": {record_id: [{"case", "rule" (R1..R4), "evidence", "note"}]}}}. They count
@@ -1934,7 +1940,7 @@ end
 # 16 Dec 2026 (lane JD): a third, setaside_wire_additions_jd.json (R1, selection-model Hessian standard errors), is read after those two.
 # 16 Dec 2026 (L2): setaside_wire_cmel_16dec.json (CM.EL default Hessian, owner ruling of 16 Dec 2026) is read the same way, after those three.
 # 16 Dec 2026 (merge C): setaside_wire_hahn_cmel_16dec.json (R1 for the hahn CM.EL case only, owner ruling of 16 Dec 2026) is read last; the build STOPS if it names any other case or rule (checked just below).
-for f in (joinpath(ROOT, "setaside_wire_additions.json"), joinpath(ROOT, "setaside_wire_additions_b.json"), joinpath(ROOT, "setaside_wire_additions_jd.json"), joinpath(ROOT, "setaside_wire_cmel_16dec.json"), joinpath(ROOT, "setaside_wire_hahn_cmel_16dec.json"), joinpath(ROOT, "setaside_wire_additions_17dec.json"))   # merge D (17 Dec 2026): the owner rulings of 17 Dec 2026 (radial/gEL, labbe legend, update CM.EL and R1), pinned in check.jl
+for f in (joinpath(ROOT, "setaside_wire_additions.json"), joinpath(ROOT, "setaside_wire_additions_b.json"), joinpath(ROOT, "setaside_wire_additions_jd.json"), joinpath(ROOT, "setaside_wire_cmel_16dec.json"), joinpath(ROOT, "setaside_wire_hahn_cmel_16dec.json"), joinpath(ROOT, "setaside_wire_additions_17dec.json"), joinpath(ROOT, "setaside_wire_cmel_e_19dec.json"), joinpath(ROOT, "setaside_wire_r1_e_19dec.json"))   # merge E (19 Dec 2026): the CM.EL read-through file and the R1 file of this merge are read last (their closed lists are checked below)   # merge D (17 Dec 2026): the owner rulings of 17 Dec 2026 (radial/gEL, labbe legend, update CM.EL and R1), pinned in check.jl
     if isfile(f)
         for (name, w) in JSON.parsefile(f)["additions"]
             dst = get!(get!(SETASIDE_WIRE, name, Dict{String,Any}("cases" => Dict{String,Any}())), "cases", Dict{String,Any}())
@@ -1965,6 +1971,33 @@ let f = joinpath(ROOT, "setaside_wire_additions_r7.json")
                     push!(lst, Dict{String,Any}(x))
                 end
             end
+        end
+    end
+end
+# 19 Dec 2026 (merge E): setaside_wire_cmel_e_19dec.json holds only the three GL_cmel cases (predict, vcov, summary of the dat.bcg CM.EL fit) under rule R2; the build STOPS if it names any other case, record or rule.
+let f = joinpath(ROOT, "setaside_wire_cmel_e_19dec.json")
+    if isfile(f)
+        ok = Set([("predict", "predict_fresh", "predict/GL_cmel"), ("vcov", "vcov_fresh", "vcov/GL_cmel"), ("SummaryRma", "summary_fresh", "summary/GL_cmel"), ("SummaryRmaX", "summary_fresh", "summary/GL_cmel")])
+        for (name, w) in JSON.parsefile(f)["additions"], (rid, xs) in w["cases"], x in xs
+            (x["rule"] == "R2" && (name, rid, strip(string(x["case"]))) in ok) || error("setaside_wire_cmel_e_19dec.json: the file is for the three GL_cmel cases under rule R2 only, not $name / $rid / $(x["case"]) / $(x["rule"])")
+        end
+    end
+end
+# 19 Dec 2026 (merge E): setaside_wire_r1_e_19dec.json may use rule R1 only, and only with a ratio table: every entry must cite an evidence file r1-ratio-table.tsv in which every row of its case (one row per
+# failing element) has 20 seeds and a ratio (R's largest own movement under the relative 1e-12 jitter / the gap between Julia and R) of at least 1, with the verdict FOUND. The build STOPS otherwise.
+let f = joinpath(ROOT, "setaside_wire_r1_e_19dec.json")
+    if isfile(f)
+        for (name, w) in JSON.parsefile(f)["additions"], (rid, xs) in w["cases"], x in xs
+            x["rule"] == "R1" || error("setaside_wire_r1_e_19dec.json: rule R1 only, not $(x["rule"]) for $name / $rid / $(x["case"])")
+            tabs = [string(e) for e in x["evidence"] if endswith(string(e), "r1-ratio-table.tsv")]
+            length(tabs) == 1 && isfile(joinpath(ROOT, tabs[1])) || error("setaside_wire_r1_e_19dec.json: $(x["case"]) cites no r1-ratio-table.tsv that exists")
+            hit = false
+            for line in eachline(joinpath(ROOT, tabs[1]))   # columns: name, record, case id, element, port value, R seed 0, gap, R max move over seeds 1-20, move/gap, ..., R values seeds 1..20, verdict
+                g = split(line, '\t'); (length(g) >= 13 && g[1] == name && g[2] == rid && g[3] == strip(string(x["case"]))) || continue
+                (length(split(g[12], ';')) == 20 && something(tryparse(Float64, g[9]), 0.0) >= 1.0 && startswith(g[13], "FOUND")) || error("setaside_wire_r1_e_19dec.json: the ratio table does not show R1 for $(x["case"]) element $(g[4]) (20 seeds, largest R move / gap at least 1)")
+                hit = true
+            end
+            hit || error("setaside_wire_r1_e_19dec.json: the ratio table has no row for $(x["case"])")
         end
     end
 end
@@ -2013,6 +2046,83 @@ let f = joinpath(ROOT, "setaside_wire_jc.json")
             (string(xs[i]["note"]) == o["old_note"] && string(xs[i]["rule"]) == o["old_rule"]) || error("setaside_wire_jc.json: the rule or note of $(o["case"]) is no longer the recorded old text; refusing to replace")
             xs[i]["rule"] = o["rule"]; xs[i]["evidence"] = o["evidence"]; xs[i]["note"] = o["note"]
         end
+    end
+end
+# 19 Dec 2026 (merge E): METAFOR_WIRE_ENTRIES=<file> writes every wire entry at this point (kind, name, record, case, rule) and <file>.records.tsv (record, cases, matched, names); and <file>.records.json (the records as read); with
+# METAFOR_WIRE_ENTRIES_STOP=1 the run ends here. Used only by the scripts that find stale entries; it changes no label and no page.
+let f = get(ENV, "METAFOR_WIRE_ENTRIES", "")
+    if !isempty(f)
+        open(f, "w") do io
+            println(io, "kind\tname\trecord\tcase\trule")
+            for (name, w) in SETASIDE_WIRE
+                w isa AbstractDict || continue
+                for (rid, xs) in get(w, "cases", Dict()), x in xs
+                    x isa AbstractDict && println(io, join(("setaside", name, rid, strip(string(get(x, "case", ""))), string(get(x, "rule", ""))), '\t'))
+                end
+            end
+            for (name, w) in NOISE_WIRE, (rid, cs) in get(w, "cases", Dict()), c in cs
+                println(io, join(("noise", name, rid, string(c), ""), '\t'))
+            end
+        end
+        open(f * ".records.tsv", "w") do io
+            println(io, "record\tcases\tmatched\tnames")
+            for e in FRESH_ALL
+                c, q = ev_counts(e); println(io, join((e.id, c === nothing ? "" : string(c), q === nothing ? "" : string(q), join(vcat(e.names, e.loose), ",")), '\t'))
+            end
+        end
+        open(f * ".records.json", "w") do io   # the records as the build reads them (after the wording rules), for the scripts that write a new record copy
+            JSON.print(io, [Dict("id" => e.id, "title" => e.title, "names" => e.names, "loose" => e.loose, "rcases" => e.rcases, "julia" => e.julia, "gaps" => e.gaps, "source" => e.source, "note" => e.note, "lane" => get(FRESH_LANE, e.id, "")) for e in FRESH_ALL])
+        end
+        get(ENV, "METAFOR_WIRE_ENTRIES_STOP", "") == "1" && exit(0)
+    end
+end
+# 19 Dec 2026 (merge E, owner ruling of 17 Dec 2026: stale entries are retired): setaside_wire_removals_e_19dec.json and noise_wire_removals_e_19dec.json drop entries of the pinned set-aside and noise wires
+# for cases that match R in the rerun of their record (the pinned files are never edited). They are read here, before the removals of 16 and 17 Dec 2026, whose count checks then see the wire without them.
+# The build STOPS if a file is unreadable, if an entry has no reason (noise: no summary_note) or no evidence file that exists, if the evidence table has no row "fail then match" for a removed case, if a
+# removed case is not in the wire for that name and record, if the record is not a fresh record, if the record's own gap text still lists the removed case, or (checked after all removals, E_REMOVED below)
+# if more entries are left for the name and record than the record has unmatched cases.
+_e_idchar(c::Char) = isletter(c) || isdigit(c) || c in ('_', '=', '-', '/')
+function _e_listed(cid::AbstractString, gaps::AbstractString)   # the case id stands in the gap text as a whole word
+    for r in findall(cid, gaps)
+        a = first(r) > firstindex(gaps) ? gaps[prevind(gaps, first(r))] : ' '
+        b = last(r) < lastindex(gaps) ? gaps[nextind(gaps, last(r))] : ' '
+        (_e_idchar(a) || a == '.' || _e_idchar(b)) || return true
+    end
+    false
+end
+const E_REMOVED = Set{Tuple{String,String}}()
+for (f, kind) in ((joinpath(ROOT, "setaside_wire_removals_e_19dec.json"), :setaside), (joinpath(ROOT, "noise_wire_removals_e_19dec.json"), :noise))
+    isfile(f) || continue
+    bn = basename(f)
+    J = try JSON.parsefile(f) catch err; error("$bn: cannot be read: $(sprint(showerror, err))") end
+    haskey(J, "removals") || error("$bn: no \"removals\" key")
+    for (name, w) in J["removals"]
+        haskey(w, "reason") && !isempty(strip(string(w["reason"]))) || error("$bn: the entry for $name has no reason")
+        kind == :noise && !(haskey(w, "summary_note") && !isempty(strip(string(w["summary_note"])))) && error("$bn: the entry for $name has no summary_note")
+        ef = get(w, "evidence", []); (!isempty(ef) && all(e -> isfile(joinpath(ROOT, string(e))), ef)) || error("$bn: the entry for $name has no evidence file that exists")
+        rows = Set{Tuple{String,String,String}}()
+        for e in ef
+            endswith(string(e), ".tsv") || continue
+            for line in eachline(joinpath(ROOT, string(e)))
+                (!isempty(line) && !startswith(line, "#") && !startswith(line, "name\t")) || continue
+                g = split(line, '\t'); length(g) >= 7 && g[4] == "fail" && g[6] == "match" && push!(rows, (g[1], g[2], g[3]))
+            end
+        end
+        kind == :noise && !haskey(NOISE_WIRE, name) && error("$bn: $name is not in the noise wire")
+        for (rid, cs) in w["cases"]
+            lst = kind == :noise ? get(NOISE_WIRE[name]["cases"], rid, nothing) : get(get(get(SETASIDE_WIRE, name, Dict()), "cases", Dict()), rid, nothing)
+            lst === nothing && error("$bn: no wire entries for $name / $rid")
+            j = findfirst(e -> e.id == rid, FRESH_ALL); j === nothing && error("$bn: record $rid is not a fresh record")
+            for c in cs
+                (name, rid, string(c)) in rows || error("$bn: the evidence table has no row 'fail then match' for $name / $rid / $c")
+                i = kind == :noise ? findfirst(x -> string(x) == c, lst) : findfirst(x -> x isa AbstractDict && strip(string(get(x, "case", ""))) == c, lst)
+                i === nothing && error("$bn: $c is not in the wire for $name / $rid")
+                _e_listed(last(split(string(c), "::")), FRESH_ALL[j].gaps) && error("$bn: record $rid still lists $c as unmatched; refusing to retire")
+                deleteat!(lst, i)
+            end
+            push!(E_REMOVED, (name, rid))
+        end
+        kind == :noise && (NOISE_WIRE[name]["summary"] = string(NOISE_WIRE[name]["summary"]) * " " * string(w["summary_note"]))
     end
 end
 # 16 Dec 2026 (merge C, owner decision of 16 Dec 2026): setaside_wire_removals_glmm_16dec.json drops pinned set-aside entries whose case matches R in the rerun of its record (rma_glmm lane L2); the wire is never edited.
@@ -2104,6 +2214,15 @@ let f = joinpath(ROOT, "noise_wire_removals_17dec.json")
             NOISE_WIRE[name]["summary"] = string(NOISE_WIRE[name]["summary"]) * " " * string(w["summary_note"])
         end
     end
+end
+# 19 Dec 2026 (merge E): the count check of the removals of this merge, after every removals file was read: for each name and record touched, the entries left (set-aside and R noise, distinct case ids)
+# must not be more than the record's unmatched cases (fewer is possible: an unmatched case that was never wired; the name then stays Partly).
+for (name, rid) in E_REMOVED
+    j = findfirst(e -> e.id == rid, FRESH_ALL); cnt, pas = ev_counts(FRESH_ALL[j])
+    sa = String[strip(string(x["case"])) for x in get(get(get(SETASIDE_WIRE, name, Dict()), "cases", Dict()), rid, []) if x isa AbstractDict]
+    nz = (nw = get(NOISE_WIRE, name, nothing); nw === nothing ? String[] : String[string(x) for x in get(nw["cases"], rid, [])])
+    nleft = length(unique(vcat(sa, nz)))
+    (cnt !== nothing && pas !== nothing && nleft <= cnt - pas) || error("removals of merge E: after the removals $name / $rid keeps $nleft wire entries but the record has $(cnt === nothing || pas === nothing ? "unknown" : string(cnt - pas)) unmatched cases; refusing")
 end
 # 16 Dec 2026 (L1b): setaside_wire.json itself is never edited (pinned). setaside_evidence_paths.json maps an old evidence path to a byte-identical copy under another name; only the path that is printed changes.
 # 16 Dec 2026 (merge C): a second map, setaside_evidence_paths_c.json, is read the same way.
@@ -2619,6 +2738,7 @@ function function_page!(e::Export, refs, prim, status, ev, section)
         println(out, statusbox(kind, "<p><strong>Status: $(nbadge(e.name))</strong>$(kind == :gaps ? " ($(esc(matched_note(ev))) for the group$(esc(lowered)))" : ""). $why (<a href=\"index.html#label-key\">Key to the labels</a> on the Reference index; <a href=\"../verification.html#how-to-read\">the full rule</a> on the Verification page.) This is the same label as on the Reference index, the Compared with R page and the Verification page.</p>"))
         e.name in MV_RORDER_NAMES && println(out, mv_rorder_notice_html())
         e.name in GLMM_RORDER_NAMES && println(out, glmm_rorder_notice_html())
+        e.name in LS_RORDER_NAMES && println(out, ls_rorder_notice_html())
         println(out, ev_block(ev, e.name))
         nn = length(ev.names) + length(ev.loose)
         println(out, "<p class=\"note\">", nn == 1 ? "These are the figures of the group above, and this is the only name in that group." : "These figures are for the whole group of $nn names tested together (the Group line above); they are not a count for this function alone.", " See <a href=\"../verification.html#$(ev.id)\">this group on the Verification page</a>.</p>")
@@ -3135,6 +3255,7 @@ function main()
     println(io, "<p class=\"lead\">We ran the same inputs through R's metafor (version 5.3-4) and through this package, and compared the answers.</p>")
     println(io, mv_rorder_notice_html())
     println(io, glmm_rorder_notice_html())
+    println(io, ls_rorder_notice_html())
     println(io, "<p>Each row of the large table below is one group of functions that were tested together: how many R cases were run, how many matched, and what did not match. Every one of the $(length(exports)) names in the package then gets one label from its group's figures, by one rule. The small table here counts the names per label.</p>")
     println(io, label_key_html(counts = true))
     println(io, "<p class=\"small\">A name that belongs to a compared group is not thereby shown to agree with R; read its label. The three folded parts below give the detail.</p>")
