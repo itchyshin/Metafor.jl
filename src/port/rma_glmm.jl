@@ -295,7 +295,8 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
                   test="z", level=95, btt=nothing, nAGQ::Int=7, verbose=false, digits=nothing, control=nothing,
                   na_action="na.omit", kwargs...)
     t_start = time()
-    measure === nothing && throw(ErrorException("argument is of length zero"))   # R: is.element(NULL, ...) in an if()
+    # R: if (missing(measure)) stop("Must specify the 'measure' argument.") (the default here stands for an argument not given)
+    measure === nothing && throw(ErrorException("Must specify the 'measure' argument."))
     measure = String(measure)
     measure in ("OR", "IRR", "PLO", "IRLN", "PR", "RR", "RD", "PLN") || throw(ArgumentError("Unknown 'measure' specified."))
     method = String(method)

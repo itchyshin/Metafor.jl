@@ -1129,6 +1129,20 @@ const _FALLBACK_ERRS = ("Iterative DL estimator did not converge.",
                         "Iterative SJ estimator did not converge.",
                         "Fisher scoring algorithm did not converge. See 'help(rma)' for possible remedies.")
 
+# R: match.arg(arg, choices) for a single string: the exact name, else the one choice it abbreviates, else R's error
+const _LS_OPTIMIZERS = ("optim", "nlminb", "uobyqa", "newuoa", "bobyqa", "nloptr", "nlm", "hjk", "nmk", "mads", "ucminf",
+                        "lbfgsb3c", "subplex", "BBoptim", "optimParallel", "constrOptim", "solnp", "alabama",
+                        "constrOptim.nl", "auglag", "Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent", "Rcgmin", "Rvmmin")
+function _ls_match_arg(arg, choices)
+    if arg isa Union{AbstractString,Symbol}
+        a = String(arg)
+        a in choices && return a
+        hits = [c for c in choices if startswith(c, a)]
+        length(hits) == 1 && return hits[1]
+    end
+    throw(ArgumentError("'arg' should be one of " * join(["\u201c$c\u201d" for c in choices], ", ")))
+end
+
 function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=nothing, scale=nothing, data=nothing,
                  slab=nothing, subset=nothing, method="REML", weighted::Bool=true, test="z", level=95,
                  btt=nothing, att=nothing, tau2=nothing, intercept::Bool=true, control=nothing,
@@ -1160,8 +1174,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
     method in _METHODS || throw(ArgumentError("Unknown 'method' specified."))
     (measure isa AbstractString && (measure == "GEN" || measure in _MEASURES_R)) || throw(ArgumentError("Unknown 'measure' specified."))
     # R: 'beta' (fixed location coefficients) is only used together with optbeta = TRUE, which is not translated; otherwise ignored
-    link in ("log", "identity") || throw(ArgumentError("Unknown 'link' specified."))
-    link = String(link)
+    link = _ls_match_arg(link, ("log", "identity"))      # R: match.arg(ddd$link, c("log", "identity"))
     model = scale === nothing ? "rma.uni" : "rma.ls"
     isls = model == "rma.ls"
     # R: both arguments only matter for location-scale models and are ignored (with a warning) otherwise
@@ -1395,6 +1408,9 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
         # R: optimizer="alabama" is a shortcut for "constrOptim.nl"; with link="identity" nlminb becomes constrOptim and
         # optimizers that cannot handle the inequality constraint are reset to constrOptim (with a warning); with
         # link="log" the constrained optimizers are refused
+        # R: match.arg() on both names (an exact name, or a unique abbreviation; anything else is an error)
+        con[:optimizer] = _ls_match_arg(con[:optimizer], _LS_OPTIMIZERS)
+        con[:optmethod] = _ls_match_arg(con[:optmethod], ("Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent"))
         String(con[:optimizer]) == "alabama" && (con[:optimizer] = "constrOptim.nl")
         # R: optimizer = "Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN" or "Brent" is a shortcut for optim() with that method
         if String(con[:optimizer]) in ("Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent")

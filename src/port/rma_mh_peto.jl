@@ -179,12 +179,12 @@ function _slab_setup(slab, k)
     return String[string(z) for z in slab], false
 end
 
-function _pair(x, what)
+function _pair(x, what, fn="rma.mh")
     xv = (x isa Tuple || x isa AbstractVector) ? collect(x) : [x]
     if length(xv) == 1
         xv = [xv[1], what == "add" ? 0.0 : what == "to" ? "none" : false]
     end
-    length(xv) == 2 || throw(ArgumentError("Argument '$what' should specify one or two values (see 'help(rma.mh)')."))
+    length(xv) == 2 || throw(ArgumentError("Argument '$what' should specify one or two values (see 'help($fn)')."))
     return xv[1], xv[2]
 end
 
@@ -235,8 +235,8 @@ function _fixed_fitstats(yi, vi, QE, k_yi)
 end
 
 # validation of add / to / drop00 (each: scalar or 2 values; 1st for escalc(), 2nd for the MH / Peto method)
-function _mh_prepare(add, to, drop00)
-    add1, add2 = _pair(add, "add"); to1, to2 = _pair(to, "to"); d1, d2 = _pair(drop00, "drop00")
+function _mh_prepare(add, to, drop00, fn="rma.mh")
+    add1, add2 = _pair(add, "add", fn); to1, to2 = _pair(to, "to", fn); d1, d2 = _pair(drop00, "drop00", fn)
     to1 in ("all", "only0", "if0all", "none") || throw(ArgumentError("Unknown 'to' argument specified."))
     to2 in ("all", "only0", "if0all", "none") || throw(ArgumentError("Unknown 'to' argument specified."))
     (add1 isa Real && add2 isa Real) || throw(ArgumentError("Argument 'add' should specify one or two numeric values."))
@@ -470,7 +470,7 @@ function _rma_peto_fit(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=not
                   data=nothing, slab=nothing, subset=nothing,
                   add=1 / 2, to="only0", drop00=true, level=95, verbose=false, digits=nothing, kwargs...)
     slab = _slab_from_data(slab, data)
-    pr = _mh_prepare(add, to, drop00)
+    pr = _mh_prepare(add, to, drop00, "rma.peto")
     addv = [pr.add1, pr.add2]; tov = [pr.to1, pr.to2]; dropv = [pr.d1, pr.d2]
     ai_ = _getx(ai, data); bi_ = _getx(bi, data); ci_ = _getx(ci, data); di_ = _getx(di, data)
     n1_ = _getx(n1i, data); n2_ = _getx(n2i, data)
