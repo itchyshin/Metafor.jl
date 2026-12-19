@@ -167,6 +167,46 @@ if Sys.isapple() && Sys.ARCH === :aarch64 && MS.MvROrder.available()
         end
     end
 
+    @testset "selmodel R-order: grid of 14 selection functions x 3 alternatives x 2 data sets x ML/FE, bit for bit" begin
+        # oracle_sel_rorder/make_sel_rorder_grid.R: estimates, standard errors, log-likelihood and the number of objective evaluations
+        was = MS.SelROrder.ON[]
+        try
+            @test MS.sel_rorder!(true)
+            rows = [split(l, '\t') for l in readlines(joinpath(SDIR, "grid.tsv"))]
+            @test length(rows) == 168
+            models = Dict{Any,Any}()
+            nsame = 0; nerr = 0; bad = String[]
+            for c in rows
+                set, meth, ty, alt = String.(split(c[1], '/'))
+                m = get!(models, (set, meth)) do
+                    yi, vi, _ = sdata(set); squiet(() -> MS.rma(yi, vi; method=meth))
+                end
+                n = Ref(0); MS._SEL_TRACE[] = (p, v) -> (n[] += 1)
+                f = try
+                    squiet(() -> MS.selmodel(m; type=ty, alternative=alt))
+                catch e
+                    e
+                finally
+                    MS._SEL_TRACE[] = nothing
+                end
+                if c[2] == "ERR"
+                    nerr += 1
+                    f isa Exception ? (nsame += 1) : push!(bad, c[1])
+                elseif !(f isa Exception) && n[] == parse(Int, c[3]) &&
+                       sbits(vcat(f.beta, f.tau2, f.delta, f.se, f.se_tau2, f.se_delta, f.ll), shx.(split(c[2], ',')))
+                    nsame += 1
+                else
+                    push!(bad, c[1])
+                end
+            end
+            isempty(bad) || @info "selmodel grid: not identical to R" bad
+            @test nerr == 3            # R stops in three cells, and so does the port
+            @test nsame == 168
+        finally
+            MS.sel_rorder!(was)
+        end
+    end
+
     @testset "selmodel R-order: confint() and profile(), bit for bit" begin
         # oracle_sel_rorder/make_sel_rorder_ci.R. A refit of profile() or confint() starts at the selection model's own estimates
         # (as in R); the bound of the likelihood ratio is R's qchisq() and the grid limits use R's qnorm().
@@ -227,6 +267,15 @@ if Sys.isapple() && Sys.ARCH === :aarch64 && MS.MvROrder.available()
             @test f1.se[1] === O[("bcg_logistic", "se")][1]
             # the portable path still agrees with R at the lane tolerance where the likelihood is not flat
             @test abs(h0.se[1] - O[("hack_halfnorm", "se")][1]) <= 1e-6 * O[("hack_halfnorm", "se")][1]
+            # with the switch on, a fit outside the path's conditions (a step function, another optimizer, an input model fitted
+            # with its own control settings) is the portable fit, unchanged
+            yh, vh, _ = sdata("hack")
+            for (kwm, kws) in (((method="ML",), (type="stepfun", steps=[0.025, 1.0])), ((method="ML",), (type="halfnorm", control=Dict("optimizer" => "nlminb"))),
+                               ((method="ML", control=Dict("threshold" => 1e-12)), (type="halfnorm",)))
+                MS.sel_rorder!(false); a0 = squiet(() -> MS.selmodel(MS.rma(yh, vh; kwm...); kws...))
+                MS.sel_rorder!(true); a1 = squiet(() -> MS.selmodel(MS.rma(yh, vh; kwm...); kws...))
+                @test sbits(vcat(a0.beta, a0.tau2, a0.delta, a0.se, a0.se_delta, a0.ll), vcat(a1.beta, a1.tau2, a1.delta, a1.se, a1.se_delta, a1.ll))
+            end
             # the switch changes nothing outside selmodel
             yi, vi, _ = sdata("bcg")
             MS.sel_rorder!(false); u0 = MS.rma(yi, vi)
