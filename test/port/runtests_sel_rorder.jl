@@ -167,6 +167,45 @@ if Sys.isapple() && Sys.ARCH === :aarch64 && MS.MvROrder.available()
         end
     end
 
+    @testset "selmodel R-order: confint() and profile(), bit for bit" begin
+        # oracle_sel_rorder/make_sel_rorder_ci.R. A refit of profile() or confint() starts at the selection model's own estimates
+        # (as in R); the bound of the likelihood ratio is R's qchisq() and the grid limits use R's qnorm().
+        CI = Dict("bcg_beta_less" => ("bcg", "ML", (type="beta", alternative="less")), "bcg_logistic" => ("bcg", "REML", (type="logistic",)),
+                  "ex14_halfnorm" => ("ex14", "REML", (type="halfnorm",)), "hack_halfnorm" => ("hack", "REML", (type="halfnorm",)),
+                  "hack_negexp" => ("hack", "REML", (type="negexp",)))
+        was = MS.SelROrder.ON[]
+        try
+            @test MS.sel_rorder!(true)
+            @test MS._selr_qchisq(0.95, 1.0, 3.841458820694124) === shx(readline(joinpath(SDIR, "qchisq.tsv")))
+            fits = Dict{String,Any}()
+            cfit(n) = get!(fits, n) do
+                set, m, a = CI[n]; yi, vi, _ = sdata(set)
+                squiet(() -> MS.selmodel(MS.rma(yi, vi; method=m); a...))
+            end
+            rows = [split(l, '\t') for l in readlines(joinpath(SDIR, "ci.tsv"))]
+            @test length(rows) == 11
+            nna = 0
+            for c in rows
+                f = cfit(c[1]); want = shx.(split(c[3], ','))
+                r = squiet(() -> c[2] == "tau2" ? MS.confint_selmodel(f; tau2=true) : MS.confint_selmodel(f; delta=parse(Int, c[2][6:end])))
+                @test sbits(vec(permutedims(r.random)), want)
+                @test r.lb_sign == (c[4] == "-" ? "" : c[4]) && r.ub_sign == (c[5] == "-" ? "" : c[5])
+                nna += count(isnan, want)
+            end
+            @test nna == 1          # the upper bound of delta.2 of the beta model on the BCG data is NA in R, and here
+            prow = [split(l, '\t') for l in readlines(joinpath(SDIR, "profile.tsv"))]
+            @test length(prow) == 11
+            for c in prow
+                f = cfit(c[1])
+                p = squiet(() -> c[2] == "tau2" ? MS.profile_selmodel(f; tau2=true, steps=5) : MS.profile_selmodel(f; delta=parse(Int, c[2][6:end]), steps=5))
+                @test sbits(collect(Float64, p[c[2] == "tau2" ? "tau2" : "delta"]), shx.(split(c[3], ',')))
+                @test sbits(collect(Float64, p["ll"]), shx.(split(c[4], ',')))
+            end
+        finally
+            MS.sel_rorder!(was)
+        end
+    end
+
     @testset "selmodel R-order: switch scope" begin
         was = MS.SelROrder.ON[]
         O = sfits_oracle()
