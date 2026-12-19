@@ -1111,7 +1111,7 @@ const _L4_STAGE2_LOG = Ref{Any}(nothing)
 const _L4X_CALL_START = Ref{Any}(nothing)
 
 """
-    _l4x_glmer(fam, link, x, n, X, Z, lamfn, theta0, lower, grp, off, re; nAGQ, start, calc_derivs, maxfun,
+    _l4x_glmer(fam, link, x, n, X, Z, lamfn, theta0, lower, grp, off, re; nAGQ, start, calc_derivs, check_conv, maxfun,
                boundary_tol, opt1, opt2, tol) -> NamedTuple
 
 `_l4_glmer` on lme4's own arithmetic (`_L4XModel`): R's optimizer sequence (optwrap("bobyqa") or lme4's Nelder_Mead
@@ -1119,7 +1119,7 @@ on the nAGQ = 0 deviance, then lme4's Nelder_Mead on the Laplace / adaptive Gaus
 check.boundary, vcov.merMod (solve() of the Hessian by R's DGESV, or unsc()). Same return value as `_l4_glmer`.
 """
 function _l4x_glmer(fam::Symbol, link::Symbol, x, n, X, Z, lamfn, theta0, lower, grp, off, re; nAGQ::Int=1, start=nothing,
-                    calc_derivs::Bool=true, maxfun::Int=10000, boundary_tol::Float64=1e-5, opt1::String="bobyqa",
+                    calc_derivs::Bool=true, check_conv::Bool=calc_derivs, maxfun::Int=10000, boundary_tol::Float64=1e-5, opt1::String="bobyqa",
                     opt2::String="Nelder_Mead", tol::Float64=1e-7)
     N = length(x)
     if fam === :binom
@@ -1203,7 +1203,7 @@ function _l4x_glmer(fam::Symbol, link::Symbol, x, n, X, Z, lamfn, theta0, lower,
         par = par_b
         fval = fn(par)
     end
-    calc_derivs && H !== nothing && append!(warns, _l4_checkconv(g, H, par, lower2, nth))
+    calc_derivs && check_conv && H !== nothing && append!(warns, _l4_checkconv(g, H, par, lower2, nth))
     beta = par[(nth + 1):end]
     theta = copy(m.theta)
     dev_cond = _l4x_devcond(m)

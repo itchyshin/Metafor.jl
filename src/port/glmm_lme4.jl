@@ -681,7 +681,7 @@ end
 # ---------------------------------------------------------------- glmer()
 
 """
-    _l4_glmer(m::_L4Model; nAGQ=1, start=nothing, calc_derivs=true, maxfun=10000, boundary_tol=1e-5)
+    _l4_glmer(m::_L4Model; nAGQ=1, start=nothing, calc_derivs=true, check_conv=calc_derivs, maxfun=10000, boundary_tol=1e-5)
 
 `lme4::glmer(..., nAGQ = nAGQ)` for the model held in `m` (`opt1`, `opt2`: the optimizers of the two stages,
 "bobyqa" or "Nelder_Mead"; the other keywords are the `glmerControl()` entries of the same name). Returns a named tuple:
@@ -689,7 +689,7 @@ end
 (`deviance()`, the sum of the deviance residuals at the conditional modes), `warnings`, `feval`, `nm_code`.
 Errors of lme4 (PIRLS failures) are raised as `ErrorException`.
 """
-function _l4_glmer(m::_L4Model; nAGQ::Int=1, start=nothing, calc_derivs::Bool=true, maxfun::Int=10000,
+function _l4_glmer(m::_L4Model; nAGQ::Int=1, start=nothing, calc_derivs::Bool=true, check_conv::Bool=calc_derivs, maxfun::Int=10000,
                    boundary_tol::Float64=1e-5, opt1::String="bobyqa", opt2::String="Nelder_Mead", stage1::Symbol=:search)
     warns = String[]
     p = size(m.X, 2)
@@ -761,7 +761,7 @@ function _l4_glmer(m::_L4Model; nAGQ::Int=1, start=nothing, calc_derivs::Bool=tr
         par = par_b
         fval = fn(par)
     end
-    calc_derivs && H !== nothing && append!(warns, _l4_checkconv(g, H, par, lower, m.nth))
+    calc_derivs && check_conv && H !== nothing && append!(warns, _l4_checkconv(g, H, par, lower, m.nth))
     beta = par[(m.nth + 1):end]
     theta = copy(m.theta)
     dev_cond = _l4_resdev(m)
@@ -804,16 +804,34 @@ end
 
 # ---------------------------------------------------------------- glmerControl() entries that rma_glmm() passes on
 
-"The entries of `control\$glmerCtrl` that change the fit: optimizers of the two stages, `calc.derivs`, `tolPwrss`, `optCtrl\$maxfun`, `boundary.tol`."
+"""
+The entries of `control\$glmerCtrl` that change the fit: optimizers of the two stages, `calc.derivs` (`nothing`: not given,
+lme4's rule decides, see `_l4_derivs_rule`), `tolPwrss`, `optCtrl\$maxfun`, `boundary.tol`, `check.conv.nobsmax`, `check.conv.nparmax`.
+"""
 struct _L4Ctrl
     opt1::String
     opt2::String
-    calc_derivs::Bool
+    calc_derivs::Union{Nothing,Bool}
     tol::Float64
     maxfun::Int
     boundary_tol::Float64
+    nobsmax::Float64
+    nparmax::Float64
 end
-_L4Ctrl() = _L4Ctrl("bobyqa", "Nelder_Mead", true, 1e-7, 10000, 1e-5)
+_L4Ctrl() = _L4Ctrl("bobyqa", "Nelder_Mead", nothing, 1e-7, 10000, 1e-5, 10000.0, 20.0)
+
+"""
+    _l4_derivs_rule(ctrl, nobs, npar) -> (calc_derivs, check_conv)
+
+lme4 2.0-1, glmer(): `calc.derivs <- control\$calc.derivs %||% (nobs < check.conv.nobsmax && npar < check.conv.nparmax)` with
+`nobs` the rows of the model frame and `npar` the number of second-stage parameters (theta and beta). Without the
+derivatives there is no finite-difference Hessian (vcov() comes from RX) and no convergence check. checkConv() itself
+skips the gradient and Hessian checks when `npar > check.conv.nparmax` (derivatives forced by `calc.derivs = TRUE`).
+"""
+function _l4_derivs_rule(ctrl::_L4Ctrl, nobs::Integer, npar::Integer)
+    cd = ctrl.calc_derivs === nothing ? (nobs < ctrl.nobsmax && npar < ctrl.nparmax) : ctrl.calc_derivs
+    return (cd, cd && !(npar > ctrl.nparmax))
+end
 
 function _l4_ctrl(d::AbstractDict)
     c = _L4Ctrl()
@@ -838,8 +856,9 @@ function _l4_ctrl(d::AbstractDict)
         ocd = Dict{String,Any}(String(k) => v for (k, v) in (oc isa NamedTuple ? pairs(oc) : oc))
         haskey(ocd, "maxfun") && (maxfun = Int(ocd["maxfun"]))
     end
-    return _L4Ctrl(opt1, opt2, cd_ === nothing ? true : cd_ === true, Float64(get(d, "tolPwrss", c.tol)), maxfun,
-                   Float64(get(d, "boundary.tol", c.boundary_tol)))
+    return _L4Ctrl(opt1, opt2, cd_ === nothing ? nothing : cd_ === true, Float64(get(d, "tolPwrss", c.tol)), maxfun,
+                   Float64(get(d, "boundary.tol", c.boundary_tol)), Float64(get(d, "check.conv.nobsmax", c.nobsmax)),
+                   Float64(get(d, "check.conv.nparmax", c.nparmax)))
 end
 
 # tight minimum of `fn` from `x0` under lower bounds (stands for minqa::bobyqa with rhoend = 2e-7 in stage 2)
@@ -861,15 +880,16 @@ One `glmer()` fit as rma_glmm() requests it (see `_l4_glmer`); `ctrl` is a `_L4C
 """
 function _l4_fit(fam, link, x, n, X, Z, lamfn, theta0, lower, grp, off; nAGQ::Int=1, ctrl::_L4Ctrl=_L4Ctrl(), start=nothing,
                  stage1::Symbol=:search)
+    calc_derivs, check_conv = _l4_derivs_rule(ctrl, length(x), length(theta0) + size(X, 2))
     if GlmmROrder.ON[] && nAGQ >= 1 && size(X, 2) < 32 && ctrl.opt2 == "Nelder_Mead"   # lme4's own arithmetic (glmm_lme4_exact.jl); stage 2 with bobyqa keeps the default path
         re = _l4x_re_structure(Z, lamfn, length(theta0))
         re === nothing ||
             return _l4x_glmer(fam, link, x, n, X, Z, lamfn, theta0, lower, grp, off, re; nAGQ, start,
-                              calc_derivs=ctrl.calc_derivs, maxfun=ctrl.maxfun, boundary_tol=ctrl.boundary_tol,
+                              calc_derivs, check_conv, maxfun=ctrl.maxfun, boundary_tol=ctrl.boundary_tol,
                               opt1=ctrl.opt1, opt2=ctrl.opt2, tol=ctrl.tol)
     end
     m = _L4Model(fam, link, x, n, X, Z, lamfn, theta0, lower, grp, off; tol=ctrl.tol)
-    return _l4_glmer(m; nAGQ, start, calc_derivs=ctrl.calc_derivs, maxfun=ctrl.maxfun, boundary_tol=ctrl.boundary_tol,
+    return _l4_glmer(m; nAGQ, start, calc_derivs, check_conv, maxfun=ctrl.maxfun, boundary_tol=ctrl.boundary_tol,
                      opt1=ctrl.opt1, opt2=ctrl.opt2, stage1)
 end
 
