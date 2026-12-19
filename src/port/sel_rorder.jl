@@ -107,6 +107,51 @@ _selr_on() = SelROrder.ON[]
 # (used by test/port/runtests_sel_rorder.jl to compare the evaluation sequence with R's; `nothing` otherwise).
 const _SEL_TRACE = Ref{Any}(nothing)
 
+# qnorm() and qchisq() of R itself: nmath's routines in libR.dylib, the library that R's libRlapack (opened by MvROrder) already
+# links, so no new library enters the process. Used for the two constants of profile() and confint() of a selection model
+# (qnorm(0.995) of the grid limits, qchisq(level, 1) of the likelihood-ratio bound); Distributions' values differ from R's in the
+# last bits (qchisq(0.95, 1): 4 ulps), and a bound of a flat profile moves by 1e-12 with them. `nothing` when libR is not found.
+# nmath reads R's constants R_PosInf, R_NegInf, R_NaN and R_NaReal, which R sets when it starts (arithmetic.c: InitArithmetic) and
+# which are zero in a libR that was only loaded; they are set here to R's values when they are still zero. A value that is not
+# within 1e-10 (relative) of Distributions' is not used.
+const _SELR_NMATH = Ref{Any}(missing)
+function _selr_nmath()
+    if _SELR_NMATH[] === missing
+        _SELR_NMATH[] = try
+            rl = MvROrder._find_rlapack()
+            h = isempty(rl) ? nothing : Base.Libc.Libdl.dlopen(joinpath(dirname(rl), "libR.dylib"); throw_error=false)
+            qn = h === nothing ? nothing : Base.Libc.Libdl.dlsym(h, :Rf_qnorm5; throw_error=false)
+            qc = h === nothing ? nothing : Base.Libc.Libdl.dlsym(h, :Rf_qchisq; throw_error=false)
+            if qn !== nothing && qc !== nothing
+                for (sym, v) in ((:R_PosInf, Inf), (:R_NegInf, -Inf), (:R_NaN, NaN), (:R_NaReal, reinterpret(Float64, 0x7ff00000000007a2)))
+                    g = Base.Libc.Libdl.dlsym(h, sym; throw_error=false)
+                    g === nothing && error("libR: $sym not found")
+                    unsafe_load(Ptr{Float64}(g)) === 0.0 && unsafe_store!(Ptr{Float64}(g), v)
+                end
+                (qn, qc)
+            else
+                nothing
+            end
+        catch
+            nothing
+        end
+    end
+    _SELR_NMATH[]
+end
+# upper = false: the lower-tail quantile at p. Outside 0 < p < 1 (where nmath may raise an R warning) the caller's value is kept.
+function _selr_qnorm(p::Float64, fallback::Float64)
+    nm = _selr_on() && 0 < p < 1 ? _selr_nmath() : nothing
+    nm === nothing && return fallback
+    v = ccall(nm[1], Float64, (Float64, Float64, Float64, Cint, Cint), p, 0.0, 1.0, 1, 0)
+    abs(v - fallback) <= 1e-10 * abs(fallback) ? v : fallback
+end
+function _selr_qchisq(p::Float64, df::Float64, fallback::Float64)
+    nm = _selr_on() && 0 < p < 1 && df > 0 ? _selr_nmath() : nothing
+    nm === nothing && return fallback
+    v = ccall(nm[2], Float64, (Float64, Float64, Cint, Cint), p, df, 1, 0)
+    abs(v - fallback) <= 1e-10 * abs(fallback) ? v : fallback
+end
+
 # ---------------------------------------------------------------- R's arithmetic helpers
 
 _selr_exp(x::Float64) = SelROrder.lexp(x)

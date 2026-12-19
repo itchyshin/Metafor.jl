@@ -907,9 +907,15 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     end
     # R-order path (sel_rorder.jl): beta and tau^2 of the start fit as R's rma.uni() computes them (to the last bit on
     # macOS arm64), for an input model without user weights, fixed tau^2 or control settings
+    # The start is the object's own beta and tau^2, as in R; R's rounding replaces them only when they are that fit (a profile or
+    # confint refit passes the selection model's estimates in an object with method "ML", and those stay the start).
     rstart = nothing
     if _selr_on() && rstart_ok
         rstart = _selr_start_fit(collect(Float64, x.yi), collect(Float64, x.vi), Matrix{Float64}(x.X), meth)
+        if rstart !== nothing
+            near(a, b) = abs(a - b) <= 1e-12 + 1e-8 * abs(b)
+            (length(rstart[1]) == length(x.beta) && all(near.(vec(x.beta), rstart[1])) && near(x.tau2, rstart[2])) || (rstart = nothing)
+        end
     end
     fe = meth in ("FE", "EE", "CE")
     tau2_arg = tau2 === nothing ? (fe ? 0.0 : (x.tau2_fix ? float(x.tau2) : NaN)) : float(tau2)
@@ -1107,7 +1113,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     tau2_max = float(con["tau2_max"])
     x.tau2 >= tau2_max && throw(ArgumentError("Value of 'tau2.max' must be > tau^2 value."))
     if con["tau2_init"] === nothing
-        tau2_init = rstart === nothing ? log(x.tau2 + 1e-3) : _selr_log(rstart[2] + 1e-3)
+        tau2_init = _selr_on() ? _selr_log((rstart === nothing ? x.tau2 : rstart[2]) + 1e-3) : log(x.tau2 + 1e-3)
     else
         t2i = collect(Float64, con["tau2_init"] isa Number ? [con["tau2_init"]] : con["tau2_init"])      # R's checks
         length(t2i) == 1 || throw(ArgumentError("Argument 'tau2.init' should specify a single value."))
