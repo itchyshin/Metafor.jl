@@ -2125,6 +2125,13 @@ for (f, kind) in ((joinpath(ROOT, "setaside_wire_removals_e_19dec.json"), :setas
         kind == :noise && (NOISE_WIRE[name]["summary"] = string(NOISE_WIRE[name]["summary"]) * " " * string(w["summary_note"]))
     end
 end
+# 19 Dec 2026 (review of merge E): the R1 entry of permutest.rma.ls::att was measured on earlier arithmetic and its note and table no longer
+# describe this build, so it is withdrawn here (the pinned wire is not edited). This only makes the label stricter.
+let lst = SETASIDE_WIRE["permutest"]["cases"]["argsweep_permutest_fresh"]
+    i = findfirst(x -> x isa AbstractDict && strip(string(get(x, "case", ""))) == "permutest.rma.ls::att", lst)
+    i === nothing && error("permutest.rma.ls::att is not in the set-aside wire; remove this withdrawal")
+    deleteat!(lst, i)
+end
 # 16 Dec 2026 (merge C, owner decision of 16 Dec 2026): setaside_wire_removals_glmm_16dec.json drops pinned set-aside entries whose case matches R in the rerun of its record (rma_glmm lane L2); the wire is never edited.
 # The build STOPS if a removal names a case that is not in the wire at that point, if an entry has no reason or no evidence file, if the record is not a fresh record, or if, after the removals, the entries left for
 # a name and record (set-aside and R noise, distinct case ids) are not exactly as many as the record's unmatched cases (so a case that still fails can not be dropped by mistake).
