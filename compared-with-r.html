@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-17 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-19 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-17, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-19, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
 <h1>Compared with R</h1>
 <p class="project">For each R function: what it is called here, which arguments were renamed, how the results differ, and what was actually compared with R.</p>
 <p>The <strong>status</strong> says what has been measured. Each entry shows one label, the same one its function has on every page; the recorded details below it are quoted without the record's own status words. The label is derived from the records by one rule that is also used on the <a href="reference/index.html">Reference</a> and <a href="verification.html">Verification</a> pages, so one function has one label everywhere. An entry that describes several Julia names shows the weakest of their labels. An entry with no Julia name of its own takes its label from its recorded wording, and is never shown stronger than Group result only. A group of functions gets the label of the first step that applies:</p>
@@ -430,8 +430,8 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns a named tuple with `trace`.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Draws only the plot half and only profiles with one parameter (comps == 1).</li><li>The profile object must be a named tuple or struct with fields tau2, ll, vc, maxll, xlim, ylim, method; it is not a profile.rma object. The comparison record covers the drawing only, and the profile calculation is measured separately under the profile functions.</li><li>`draw` is false by default.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">Plot half only. (group &quot;plot.profile&quot;; R cases 2; 2 matched (recorded report).) Caution: only the plot's data and shapes were compared with R (39 (fresh metafor 5.3-4 calls: plot.profile.rma on profile(fit, plot = FALSE) of rma.uni (REML, ML, DL, Knapp-Hartung, moderators), rma.mv (nested, CS, moderators; single and all components), selmodel (tau2, delta) and rma.ls (alpha) fits with cline, refline, labels, pch and limits; NA, k = 3, ties, vi = 0; trace and the numbers of the profile object (grid, ll, xlim, ylim, vc, maxll); 5 of them are R errors; 34 judged by kind B, 5 judged by kind T); kind A rtol 1e-10 (plus atol 1e-12) for cases with closed-form fits (FE, DL, MH, Peto, typed values, llplot GEN); kind B rtol 1e-6 (plus atol 1e-8) for cases with an iterative fit or a numerical algorithm (REML, ML, rma.mv, rma.glmm, rma.ls, selmodel, profiles, vif histograms, llplot OR); strings equal after trailing blanks are removed; NA positions, lengths and the sequence of graphics calls exact; where R stops Julia must stop with R's text (white space collapsed). cases). The profile computation behind the plot is recorded separately under the profile rows (39 of 39 matched (fresh run, same inputs both sides; metafor for Julia fits every model itself). 28 of 28 successful R results within the tolerance (largest relative gap among the matching cases 1.7e-8). rma.uni 25 of 25 (largest relative gap among its matching cases 2.1e-13); rma.mv 14 of 14 (largest relative gap among its matching cases 1.7e-8). 11 R errors: metafor for Julia raised an error in 11 of 11 and gave R's exact message in 11.), but the record does not say that these are the cases used for the plot, so the profile computation for this plot is not separately verified. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">Plot half only. (group &quot;plot.profile&quot;; R cases 2; 2 matched (recorded report).) Caution: only the plot's data and shapes were compared with R (39 (fresh metafor 5.3-4 calls: plot.profile.rma on profile(fit, plot = FALSE) of rma.uni (REML, ML, DL, Knapp-Hartung, moderators), rma.mv (nested, CS, moderators; single and all components), selmodel (tau2, delta) and rma.ls (alpha) fits with cline, refline, labels, pch and limits; NA, k = 3, ties, vi = 0; trace and the numbers of the profile object (grid, ll, xlim, ylim, vc, maxll); 5 of them are R errors; 34 judged by kind B, 5 judged by kind T); kind A rtol 1e-10 (plus atol 1e-12) for cases with closed-form fits (FE, DL, MH, Peto, typed values, llplot GEN); kind B rtol 1e-6 (plus atol 1e-8) for cases with an iterative fit or a numerical algorithm (REML, ML, rma.mv, rma.glmm, rma.ls, selmodel, profiles, vif histograms, llplot OR); strings equal after trailing blanks are removed; NA positions, lengths and the sequence of graphics calls exact; where R stops Julia must stop with R's text (white space collapsed). cases). The profile computation behind the plot is recorded separately under the profile rows (39 of 39 matched (fresh run, same inputs both sides; metafor for Julia fits every model itself). 28 of 28 successful R results within the tolerance (largest relative gap among the matching cases 2.1e-13). rma.uni 25 of 25 (largest relative gap among its matching cases 2.1e-13); rma.mv 14 of 14 (largest relative gap among its matching cases 8.7e-14). 11 R errors: metafor for Julia raised an error in 11 of 11 and gave R's exact message in 11.), but the record does not say that these are the cases used for the plot, so the profile computation for this plot is not separately verified. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-plot-rma" data-native="plot_rma">
 <h3><code>plot.rma</code></h3>
@@ -552,7 +552,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns an RmaUniSelmodel object (a table of p-value counts when ptable=true). Field names use underscores in place of R's dots.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Argument digits is not in the signature; rounding happens when printing.</li><li>A fitted model must be an RmaUni; the Julia fitted model does not keep sample sizes, so they are passed as ni.</li><li>The optimisers optim (BFGS, Nelder-Mead), nlminb and solnp are available, and type=&quot;stepcon&quot; is fitted (Rsolnp translation); nloptr, alabama and constrOptim.nl are not available. Only numDeriv is used for the Hessian.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 15 failing cases set aside (R unstable)</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'selmodel': 210 matched of 212 R cases (35 are R errors; the 1 December check, the older project notes said 208); gap: the 2 stepcon cases were stale-reference failures (the old reference was made without Rsolnp); stepcon is fitted since a later update; nloptr, alabama and constrOptim.nl are not available This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-tes" data-native="tes">
@@ -740,7 +740,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns the simulated outcomes as a NamedTuple, as R's simulate(object, nsim, seed) does for rma.uni, rma.ls and rma.mv fits.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>For rma_glmm fits the method raises R's 'Method not available' message, as R does.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 3 cases set aside</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-update-rma" data-native="update">
@@ -751,7 +751,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Re-fits the model with changed arguments, as R's update() does; for rma_glmm fits 12 reference cases are compared field by field (57 to 61 fields each).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The optimiser-dependent fields of the rma_glmm comparison are checked at a 1 percent tolerance (a mutation test shows that a coefficient 0.1 percent off would pass); changes of level, k and method are caught.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 12 failing cases set aside (R noise, R fault, not copied, deliberate difference)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). For rma_glmm: see the note in the record. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <h2 id="cmp-model-diagnostics">Model Diagnostics</h2>
@@ -1402,7 +1402,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns the estimates of a deltamethod() result.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Implemented.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 7 failing cases set aside (R unstable, glmm optimiser end point)</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-coef-matreg" data-native="matreg_coef">
@@ -1424,7 +1424,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns the table of estimate, se, zval or tval, df, pval, ci.lb and ci.ub of a permutest() result, as R's coef() does for the beta table.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Implemented.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 7 failing cases set aside (R unstable, glmm optimiser end point)</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-coef-rma" data-native="coef">
@@ -1435,7 +1435,7 @@
 <tr><th>Argument renames</th><td><code>object</code> becomes <code>x</code>; <code>... (type=)</code> becomes <code>type</code></td></tr>
 <tr><th>How results differ</th><td>R returns a named numeric vector (names are the row names of beta); a list(beta, alpha) for location-scale models and list(beta, delta) for selection models. Julia returns an unnamed Vector{Float64}; location-scale fits give a named tuple (beta=, alpha=). The coefficient names are kept in the fitted object (coefnames), not on the vector.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Coefficients come back without names, so look the names up in the fitted object when you print them next to the estimates.</li><li>type is an ordinary keyword argument; in R it is read from the extra arguments.</li><li>For selection-model fits only the location coefficients are returned; R also returns the delta coefficients and accepts type=&quot;delta&quot;. The Julia code has no branch for delta.</li><li>The summary-object method (coef.summary.rma) exists in Julia only for the generalised linear mixed-model summary, not for other summaries.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 7 failing cases set aside (R unstable, glmm optimiser end point)</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group result of 1291 matched out of 1295 R cases for the result-methods group (predict, confint, anova, coef, vcov, ...); recorded gap: confint for location-scale ML/REML fits, where R stops at the edge of its search window or at another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2). The gap belongs to confint, not to this function; no result is itemised for this function. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-formula-rma" data-native="formula (not exported)">
@@ -1501,7 +1501,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns the variance-covariance matrix of a deltamethod() result.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Implemented.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 1 failing case set aside (R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-vcov-matreg" data-native="matreg_vcov">
@@ -1523,7 +1523,7 @@
 <tr><th>Argument renames</th><td><code>object</code> becomes <code>x</code>; <code>options(na.action=)</code> becomes <code>na_action</code></td></tr>
 <tr><th>How results differ</th><td>R returns a matrix with row and column names (study labels for obs, marginal, fitted and resid) and class vcovmat for those types; for location-scale models list(beta, alpha), for selection models list(beta, delta). Julia returns a plain Matrix{Float64} (location-scale: named tuple (beta=, alpha=)); no study labels and no vcovmat class are attached in the code.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The handling of missing studies is chosen with the na_action keyword; R reads it from the global option na.action.</li><li>type=&quot;delta&quot; always stops with an error in Julia; R returns the delta var-cov matrix for selection models.</li><li>For selection-model fits type=&quot;fixed&quot; returns only the var-cov matrix of the location coefficients; R returns a list with the delta matrix as well.</li><li>Missing studies are filled with NaN where R fills with NA.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 1 failing case set aside (R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group result of 1291 matched out of 1295 R cases for the result-methods group (predict, confint, anova, coef, vcov, ...); recorded gap: confint for location-scale ML/REML fits, where R stops at the edge of its search window or at another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2). The gap belongs to confint, not to this function; no result is itemised for this function. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <h2 id="cmp-convenience-functions">Convenience Functions</h2>
@@ -2521,7 +2521,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: no native counterpart found.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No function that turns this result into a data table was found in the code, so read results from their fields.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 1 case set aside</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-as-data-frame-list-confint-rma" data-native="as_data_frame_list_confint">
@@ -2533,7 +2533,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: no native counterpart found.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No function that turns this result into a data table was found in the code, so read results from their fields.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 2 failing cases set aside (R noise, R unstable)</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 1 failing case set aside (R unstable)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-as-data-frame-list-rma" data-native="as_data_frame_list_rma">
@@ -2557,7 +2557,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Not applicable: no native counterpart found.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>No function that turns this result into a data table was found in the code, so read results from their fields.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 2 cases set aside</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-as-matrix-list-rma" data-native="as_matrix (also as_matrix_list_rma)">
