@@ -1113,7 +1113,7 @@ for (f, h) in WIRE_PINS
     got = bytes2hex(SHA.sha256(read(joinpath(PIN_ROOT, f))))
     got == h || push!(bad, "pinned file $f changed: sha256 $got, pinned $h")
 end
-for pf in (joinpath(PIN_ROOT, "setaside_evidence_paths.json"), joinpath(PIN_ROOT, "setaside_evidence_paths_c.json"))
+for pf in (joinpath(PIN_ROOT, "setaside_evidence_paths.json"), joinpath(PIN_ROOT, "setaside_evidence_paths_c.json"), joinpath(PIN_ROOT, "setaside_evidence_paths_e.json"))   # 19 Dec 2026 (merge E): third map
     if isfile(pf)
         for (o, n) in JSON.parsefile(pf)["paths"]
             fo, fn = joinpath(PIN_ROOT, o), joinpath(PIN_ROOT, n)
@@ -1554,12 +1554,13 @@ end
 let
     sfile = "setaside_wire_removals_e_19dec.json"; nfile = "noise_wire_removals_e_19dec.json"; cfile = "setaside_wire_cmel_e_19dec.json"; rfile = "setaside_wire_r1_e_19dec.json"
     EE = "records/setaside-evidence-19dec/e-19dec"; EN = "records/noise-evidence-19dec/e-19dec"
-    PINS_E = (sfile => "0000000000000000000000000000000000000000000000000000000000000000", nfile => "0000000000000000000000000000000000000000000000000000000000000000", cfile => "0000000000000000000000000000000000000000000000000000000000000000", rfile => "0000000000000000000000000000000000000000000000000000000000000000",
-              "$EE/evidence-removed-cases.tsv" => "0000000000000000000000000000000000000000000000000000000000000000", "$EN/evidence-removed-cases.tsv" => "0000000000000000000000000000000000000000000000000000000000000000",
-              "$EE/case-status-extract.json" => "0000000000000000000000000000000000000000000000000000000000000000", "$EN/case-status-extract.json" => "0000000000000000000000000000000000000000000000000000000000000000",
-              "records/setaside-evidence-19dec/cmel-e/cmel-read-through-cases.tsv" => "0000000000000000000000000000000000000000000000000000000000000000",
-              "records/setaside-evidence-19dec/r1-e/r1-ratio-table.tsv" => "0000000000000000000000000000000000000000000000000000000000000000",
-              "records/evidence-19dec/print-token/evidence-print-token-19dec-fresh.jl" => "0000000000000000000000000000000000000000000000000000000000000000")
+    PINS_E = (sfile => "383f78415974b51380df2dbb792763f58c7e1ba544449c4e21bc0a2de67c41d8", nfile => "8f6fb3ed26647a63da71ef665904d98e9d8118a1e512d4360d15b4ffef514696", cfile => "654e3b9c36b39e521875570768bf03a4966eabcfd9b5687f00b46bd2b779e028", rfile => "c91ec326c1b4e299ba8c5f3fab32ee334b5e43e1595096e71191087a22ea2c1e",
+              "$EE/evidence-removed-cases.tsv" => "75e407b29846a217d8794ed192e6e8d14f992c28d390f269a901d25723f6ca52", "$EN/evidence-removed-cases.tsv" => "7dd0f5c11b65092a52154bec8b68f79525a40ef12bc53483ab994dd620aff6aa",
+              "$EE/case-status-extract.json" => "22a6dab1adcea39a67b2cd200f66d045e94d27ef58119518b38a82930ec51f29", "$EN/case-status-extract.json" => "70fdec1364b2eed2fed2b229ac72570517a0d3a8b773e662cab8c25eec2cc74a",
+              "records/setaside-evidence-19dec/cmel-e/cmel-read-through-cases.tsv" => "0a65c4d436b03fc3dcaec08c7dc85a15923cadf0def53a75286d2adeea52dfed",
+              "records/setaside-evidence-19dec/r1-e/r1-ratio-table.tsv" => "2bf58ed679fd471e20b45f3f6d32904ab89ea8d86fc873b6da5810ff7343bc4f",
+              "setaside_evidence_paths_e.json" => "af0ca1507921b590ba9c672ea16183e0473ae4b130373dbdc7d7ce3b44fcd1bc", "records/setaside-evidence-19dec/permutest-e/permutest.txt" => "da5796483080e669c84f7af8ce191a6bf470a731514111b573d40a6f3e7859cb",
+              "records/evidence-19dec/print-token/evidence-print-token-19dec-fresh.jl" => "14beb09d446722487b39d05f3f90b1566fdf38bec8cf3680930c6adc37590c63")
     okf = Dict{String,Bool}()
     for (f, h) in PINS_E
         q = joinpath(PIN_ROOT, f)
@@ -1647,7 +1648,7 @@ let
         end
     end
     # the Mac-only notice of the rma.ls path
-    wantls = Set([])
+    wantls = Set(["PermutestRmaUni", "Rma", "RmaLs", "SummaryRma", "SummaryRmaX", "anova", "anova_list", "as_data_frame", "as_data_frame_anova", "as_data_frame_list_anova", "as_data_frame_list_confint", "as_data_frame_vif", "coef", "confint", "fitstats", "permutest", "permutest_ls", "plot_profile", "predict", "profile", "profile_rma_ls", "se", "se_rma", "update", "update_rma", "vcov", "vcov_mat"])
     pagesofE = Dict{String,String}()
     for line in eachline(joinpath(BUILDDIR, "exports.tsv")); n, q = split(line, '\t'); pagesofE[joinpath(HTML, q)] = n; end
     hasls = Set{String}(); nls = 0

@@ -1054,6 +1054,17 @@ function _load_fresh()
             lane == "jl-predict-print-r2-12dec" && (evs = [e for e in evs if !(e.id in _ARGSWEEP_13DEC_IDS)])     # replaced by the later run of 12 Dec 2026 (folder jl-selmodel-fmtt-r3-13dec)
             lane == "jl-selmodel-fmtt-r3-13dec" && (evs = [e for e in evs if e.id in _ARGSWEEP_13DEC_IDS])
         end
+        if lane == "jl-mh-methods-j24"     # 19 Dec 2026 (merge E): print_fresh is read from its new record copy (same record, same counts, with the tolerance of the comparison script written as a token); the lane's own record of that id is dropped
+            pe = joinpath(@__DIR__, "records", "evidence-19dec", "print-token", "evidence-print-token-19dec-fresh.jl")     # a tracked file of the repository (pinned in check.jl)
+            if !isfile(pe)
+                warn!("record copy of print_fresh (records/evidence-19dec/print-token) not found; the lane's own record is used")
+            else
+                me = Module(:FreshRecordsE); Base.include(me, pe)
+                cp = Dict(e.id => e for e in Base.invokelatest(getproperty, me, :EVIDENCE_FRESH))
+                (collect(keys(cp)) == ["print_fresh"] && any(e -> e.id == "print_fresh", evs)) || error("record copy of print_fresh: one record with that id expected")
+                evs = [haskey(cp, e.id) ? (c = cp[e.id]; Ev(c.id, c.title, c.names, c.loose, c.rcases, c.julia, c.gaps, c.source, c.note)) : e for e in evs]
+            end
+        end
         lane == "jl-text-formula-utils-r4-12dec" && (evs = [e for e in evs if !(e.id in ("emmprep_fresh_r4", "emmprep_args_fresh_r4"))])     # 16 Dec 2026 (L5): replaced by jl-mhfix-emm-16dec
         lane == "jl-influence-bias-j24" && (evs = Ev[])     # 16 Dec 2026 (L3): replaced by jl-l3-infl-16dec
         lane == "jl-resid-influence-allclasses-r4-j24" && (evs = Ev[])     # 16 Dec 2026 (L3): replaced by jl-l3-resid-16dec
