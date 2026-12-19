@@ -890,7 +890,11 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     end
 
     meth = x.method
-    rstart_ok = x.weights === nothing && x.weighted && !x.tau2_fix && isempty(getfield(x, :user_control))
+    # R-order path (sel_rorder.jl): used for the continuous selection functions with the default optimizer (optim, BFGS) when the
+    # input model was fitted with R's default settings (no user weights, no fixed tau^2, default threshold and iteration limit),
+    # so that the start of the fit can be R's. Every other fit takes the portable path unchanged.
+    rstart_ok = _selr_on() && !(type_ in ("stepfun", "stepcon", "trunc", "truncest")) && _selr_default_fit(x) &&
+                !any(kv -> startswith("optimizer", first(kv)) || startswith("optmethod", first(kv)), con_in)
     if !(meth in ("FE", "EE", "CE", "ML"))
         x = try
             with_logger(NullLogger()) do
@@ -905,12 +909,12 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
         end
         meth = "ML"
     end
-    # R-order path (sel_rorder.jl): beta and tau^2 of the start fit as R's rma.uni() computes them (to the last bit on
-    # macOS arm64), for an input model without user weights, fixed tau^2 or control settings
+    # beta and tau^2 of the start fit as R's rma.uni() computes them (to the last bit on macOS arm64).
     # The start is the object's own beta and tau^2, as in R; R's rounding replaces them only when they are that fit (a profile or
     # confint refit passes the selection model's estimates in an object with method "ML", and those stay the start).
     rstart = nothing
-    if _selr_on() && rstart_ok
+    ron = rstart_ok           # this fit runs in R's arithmetic
+    if ron
         rstart = _selr_start_fit(collect(Float64, x.yi), collect(Float64, x.vi), Matrix{Float64}(x.X), meth)
         if rstart !== nothing
             near(a, b) = abs(a - b) <= 1e-12 + 1e-8 * abs(b)
@@ -937,7 +941,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
         preci = ones(k)
     end
     if pval === nothing
-        pvals = _selr_on() ? [_selr_pval(yi[i], sqrt(vi[i]), alternative) for i in eachindex(yi)] : _selmodel_pval(yi, vi, alternative)
+        pvals = ron ? [_selr_pval(yi[i], sqrt(vi[i]), alternative) for i in eachindex(yi)] : _selmodel_pval(yi, vi, alternative)
     else      # R: the length is checked against x$k.all, then .getsubset(pvals, x$subset) and pvals[x$not.na]
         # (a `missing` value is R's NA, as NaN is)
         pvals = Float64[ismissing(v) ? NaN : Float64(v) for v in (pval isa Union{Number,Missing} ? [pval] : pval)]
@@ -1062,7 +1066,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
         # R: optim() warns about control names it does not know; the main fit runs under suppressWarnings, the
         # tau^2 = 0 fit (warn = true here) does not
         warn && !use_nlminb && !isempty(unknown_optnames) && @warn "unknown names in control: $(join(unknown_optnames, ", "))"
-        use_nlminb || return _sel_optim_dispatch(con["optmethod"], fn, par; optkw..., fused=_selr_on())
+        use_nlminb || return _sel_optim_dispatch(con["optmethod"], fn, par; optkw..., fused=ron)
         # R: nlminb() warns about control names it does not know (the main fit runs under suppressWarnings, the tau^2 = 0
         # fit does not); the text is R's, singular or plural by the number of control elements
         if warn && !isempty(optraw)
@@ -1113,7 +1117,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     tau2_max = float(con["tau2_max"])
     x.tau2 >= tau2_max && throw(ArgumentError("Value of 'tau2.max' must be > tau^2 value."))
     if con["tau2_init"] === nothing
-        tau2_init = _selr_on() ? _selr_log((rstart === nothing ? x.tau2 : rstart[2]) + 1e-3) : log(x.tau2 + 1e-3)
+        tau2_init = ron ? _selr_log((rstart === nothing ? x.tau2 : rstart[2]) + 1e-3) : log(x.tau2 + 1e-3)
     else
         t2i = collect(Float64, con["tau2_init"] isa Number ? [con["tau2_init"]] : con["tau2_init"])      # R's checks
         length(t2i) == 1 || throw(ArgumentError("Argument 'tau2.init' should specify a single value."))
@@ -1215,7 +1219,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
            wiRv=_selr_wi_factory(type_, false))
     # .selmodel.ll.cont in R's arithmetic when the R-order path is on (sel_rorder.jl); the step-function and truncation
     # likelihoods keep the portable arithmetic
-    llfun0 = td[:ll] == :cont ? (_selr_on() ? _selr_ll_cont : _sel_ll_cont) : td[:ll] == :stepfun ? _sel_ll_stepfun : _sel_ll_trunc
+    llfun0 = td[:ll] == :cont ? (ron ? _selr_ll_cont : _sel_ll_cont) : td[:ll] == :stepfun ? _sel_ll_stepfun : _sel_ll_trunc
     # test hook: every evaluation (parameters, value; `nothing` for an error) goes to _SEL_TRACE[] when it is set
     llfun = _SEL_TRACE[] === nothing ? llfun0 : function (par, a...; dofit=false)
         dofit && return llfun0(par, a...; dofit=true)
@@ -1273,7 +1277,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
             @warn "Error when trying to compute the Hessian."; nothing
         end
         if Hh !== nothing
-            iH = if _selr_on()
+            iH = if ron
                 _selr_chol2inv(Hh)                       # R: chol2inv(chol(H[hest, hest])) by libRlapack
             else
                 try

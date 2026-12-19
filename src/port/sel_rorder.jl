@@ -107,6 +107,14 @@ _selr_on() = SelROrder.ON[]
 # (used by test/port/runtests_sel_rorder.jl to compare the evaluation sequence with R's; `nothing` otherwise).
 const _SEL_TRACE = Ref{Any}(nothing)
 
+# the input model was fitted with the settings of R's default rma.uni() call that `_selr_start_fit` reproduces
+function _selr_default_fit(x)
+    con = getfield(x, :control)
+    x.weights === nothing && x.weighted && !x.tau2_fix && get(con, :threshold, NaN) == 1e-5 && get(con, :maxiter, -1) == 100 &&
+        get(con, :tau2_init, 0) === nothing && get(con, :stepadj, NaN) == 1.0 && get(con, :tau2_min, NaN) == 0.0 &&
+        get(con, :tau2_max, NaN) == 100.0 && get(con, :ll0check, false) === true
+end
+
 # qnorm() and qchisq() of R itself: nmath's routines in libR.dylib, the library that R's libRlapack (opened by MvROrder) already
 # links, so no new library enters the process. Used for the two constants of profile() and confint() of a selection model
 # (qnorm(0.995) of the grid limits, qchisq(level, 1) of the likelihood-ratio bound); Distributions' values differ from R's in the
