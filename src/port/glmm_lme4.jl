@@ -881,7 +881,7 @@ One `glmer()` fit as rma_glmm() requests it (see `_l4_glmer`); `ctrl` is a `_L4C
 function _l4_fit(fam, link, x, n, X, Z, lamfn, theta0, lower, grp, off; nAGQ::Int=1, ctrl::_L4Ctrl=_L4Ctrl(), start=nothing,
                  stage1::Symbol=:search)
     calc_derivs, check_conv = _l4_derivs_rule(ctrl, length(x), length(theta0) + size(X, 2))
-    if GlmmROrder.ON[] && nAGQ >= 1 && size(X, 2) < 32 && ctrl.opt2 == "Nelder_Mead"   # lme4's own arithmetic (glmm_lme4_exact.jl); stage 2 with bobyqa keeps the default path
+    if GlmmROrder.ON[] && nAGQ >= 1 && ctrl.opt2 == "Nelder_Mead"   # lme4's own arithmetic (glmm_lme4_exact.jl); stage 2 with bobyqa keeps the default path
         re = _l4x_re_structure(Z, lamfn, length(theta0))
         re === nothing ||
             return _l4x_glmer(fam, link, x, n, X, Z, lamfn, theta0, lower, grp, off, re; nAGQ, start,

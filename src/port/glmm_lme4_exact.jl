@@ -682,29 +682,84 @@ function _l4x_ltsolve!(m::_L4XModel, x::Vector{Float64})
     return x
 end
 
-# Eigen 3.4 llt_inplace<Lower>::unblocked (size < 32)
-function _l4x_llt(A::Matrix{Float64})
-    M = copy(A)
-    n = size(M, 1)
-    n >= 32 && throw(ArgumentError("Eigen's blocked LLT (p >= 32) is not translated"))
+# Eigen 3.4 llt_inplace<Lower>::unblocked on the square block M[o+1:o+n, o+1:o+n], in place
+function _l4x_llt_unblocked!(M::Matrix{Float64}, o::Int, n::Int)
     for k in 1:n
         rs = n - k
-        x = M[k, k]
-        k > 1 && (x = x - _l4x_dot(view(M, k, 1:(k - 1)), view(M, k, 1:(k - 1))))
+        x = M[o + k, o + k]
+        k > 1 && (x = x - _l4x_dot(view(M, o + k, (o + 1):(o + k - 1)), view(M, o + k, (o + 1):(o + k - 1))))
         x > 0 || throw(ErrorException("Downdated VtV is not positive definite"))
         x = sqrt(x)
-        M[k, k] = x
+        M[o + k, o + k] = x
         if k > 1 && rs > 0
-            upd = _l4x_rowdot(M[(k + 1):n, 1:(k - 1)], M[k, 1:(k - 1)])
+            upd = _l4x_rowdot(M[(o + k + 1):(o + n), (o + 1):(o + k - 1)], M[o + k, (o + 1):(o + k - 1)])
             for r in 1:rs
-                M[k + r, k] = M[k + r, k] - upd[r]
+                M[o + k + r, o + k] = M[o + k + r, o + k] - upd[r]
             end
         end
         if rs > 0
-            for r in (k + 1):n
-                M[r, k] = M[r, k] / x
+            for r in (o + k + 1):(o + n)
+                M[r, o + k] = M[r, o + k] / x
             end
         end
+    end
+    return M
+end
+
+# Eigen 3.4 llt_inplace<Lower>: unblocked below 32 columns, blocked from 32 on. The blocked branch takes blocks of
+# (n / 8 rounded down to a multiple of 16, at least 8, at most 128) columns; per block: the unblocked factor of A11;
+# A21 <- A21 A11^-T (triangular_solve_matrix, OnTheRight, Upper: panels of 4 columns, each first updated from the
+# columns already solved by the product kernel, then solved column by column with fused multiply-adds and a
+# multiplication by the reciprocal of the diagonal); A22 <- A22 - A21 A21' on the lower triangle (rankUpdate; the
+# columns inside the leading multiple of 4 come from the 4-column product kernel, the rest from the 1-column kernel).
+# Read against R: 19 UM.FS fits with 31 to 141 columns, every deviance of two of them (6344 and 6861 evaluations).
+function _l4x_llt(A::Matrix{Float64})
+    M = copy(A)
+    n = size(M, 1)
+    if n < 32
+        _l4x_llt_unblocked!(M, 0, n)
+        return LowerTriangular(M) |> Matrix
+    end
+    bsz = min(max(((n ÷ 8) ÷ 16) * 16, 8), 128)
+    k = 0
+    while k < n
+        bs = min(bsz, n - k)
+        rs = n - k - bs
+        _l4x_llt_unblocked!(M, k, bs)
+        if rs > 0
+            rows = (k + bs + 1):n
+            for j2 in 0:4:(bs - 1)
+                pw = min(bs - j2, 4)
+                if j2 > 0
+                    for c in 0:(pw - 1), r in rows
+                        acc = _l4x_acc(view(M, r, (k + 1):(k + j2)), view(M, k + j2 + c + 1, (k + 1):(k + j2)), pw == 4)
+                        M[r, k + j2 + c + 1] = M[r, k + j2 + c + 1] - acc
+                    end
+                end
+                for kk in 0:(pw - 1)
+                    j = k + j2 + kk + 1
+                    for k3 in 0:(kk - 1)
+                        b = M[j, k + j2 + k3 + 1]
+                        for r in rows
+                            M[r, j] = fma(-M[r, k + j2 + k3 + 1], b, M[r, j])
+                        end
+                    end
+                    inv = 1.0 / M[j, j]
+                    for r in rows
+                        M[r, j] = M[r, j] * inv
+                    end
+                end
+            end
+            mc = rs > 4 ? (rs ÷ 4) * 4 : rs
+            for c in 1:rs
+                full = rs <= 4 ? rs == 4 : c <= mc
+                for r in c:rs
+                    acc = _l4x_acc(view(M, k + bs + r, (k + 1):(k + bs)), view(M, k + bs + c, (k + 1):(k + bs)), full)
+                    M[k + bs + r, k + bs + c] = M[k + bs + r, k + bs + c] - acc
+                end
+            end
+        end
+        k += bsz
     end
     return LowerTriangular(M) |> Matrix
 end
