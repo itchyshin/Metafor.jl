@@ -170,7 +170,7 @@ function confint_rma_mv(x::RmaMv; refit, parm=nothing, level=nothing, fixed::Boo
         vc_lb = NaN; vc_ub = NaN; lb_conv = false; ub_conv = false
         con["vc.min"] > vc && throw(ConfintMvError("Lower bound of interval to be searched must be <= estimated value of component."))
         con["vc.max"] < vc && throw(ConfintMvError("Upper bound of interval to be searched must be >= estimated value of component."))
-        objective = quantile(Chisq(1), 1 - alp)
+        objective = RNmath.qchisq(1 - Float64(alp), 1.0)       # R: qchisq(1 - level, df = 1), its last bits included
         spat = (comp == "rho" && s1 in _CMV_SPAT_PHY) || (comp == "phi" && s2 in _CMV_SPAT_PHY)
         f(v) = _cmv_profile(v, x, refit, comp, pos, objective, verbose)
         tryf(v) = try
