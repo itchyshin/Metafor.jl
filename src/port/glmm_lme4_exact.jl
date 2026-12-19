@@ -20,8 +20,9 @@
 # of that specification. Copyright of the translated algorithms: lme4 authors (GPL >= 2), R Core Team (nmath, GPL >= 2),
 # Eigen (MPL 2), CHOLMOD (T. A. Davis, LGPL >= 2.1). No lme4 code is called.
 #
-# Supported: binomial (logit, log, identity links) and Poisson (log link); one scalar random-effects term, or
-# (group || study) as two scalar terms. Other structures ((group | study), cor = TRUE) keep the default path.
+# Supported: binomial (logit, log, identity links) and Poisson (log link); one scalar random-effects term,
+# (group || study) as two scalar terms, or the correlated term (group | study) of model = "UM.RS" with cor = TRUE
+# (Lambdat with one 2 x 2 upper-triangular block per study). Other structures keep the default path.
 
 module GlmmROrder
 
@@ -381,7 +382,8 @@ mutable struct _L4XModel
     baseoff::Vector{Float64}; offset::Vector{Float64}
     X::Matrix{Float64}
     zt_p::Vector{Int}; zt_i::Vector{Int}; zt_x::Vector{Float64}   # CSC of Zt (q x N), 1-based pointers
-    lind::Vector{Int}                                             # theta index of each diagonal entry of Lambdat
+    lam_p::Vector{Int}; lam_i::Vector{Int}                        # CSC pattern of Lambdat (q x q), 1-based
+    lind::Vector{Int}                                             # theta index of each stored entry of Lambdat
     lam_x::Vector{Float64}
     theta::Vector{Float64}
     perm::Vector{Int}; iperm::Vector{Int}
@@ -400,15 +402,19 @@ mutable struct _L4XModel
 end
 
 """
-    _L4XModel(fam, link, y, weights, offset, X, Z, lind, perm)
+    _L4XModel(fam, link, y, weights, offset, X, Z, lind, perm; lam_p, lam_i)
 
 lme4's merPredD / glmResp for glmer(y ~ 0 + X + (terms), weights, offset): `Z` the dense N x q random-effects
-design (the CSC of Zt keeps its non-zero entries row by row), `lind` the theta index of each diagonal entry of
-Lambdat, `perm` CHOLMOD's fill-reducing permutation (row k of L is row perm[k] of LamtUt).
+design (the CSC of Zt keeps its non-zero entries row by row), `lam_p`, `lam_i` the CSC pattern of Lambdat (default:
+diagonal), `lind` the theta index of each stored entry of Lambdat, `perm` CHOLMOD's fill-reducing permutation (row k
+of L is row perm[k] of LamtUt).
 """
 function _L4XModel(fam::Symbol, link::Symbol, y::Vector{Float64}, weights::Vector{Float64}, offset::Vector{Float64},
-                   X::Matrix{Float64}, Z::Matrix{Float64}, lind::Vector{Int}, perm::Vector{Int})
+                   X::Matrix{Float64}, Z::Matrix{Float64}, lind::Vector{Int}, perm::Vector{Int};
+                   lam_p::Vector{Int}=collect(1:(size(Z, 2) + 1)), lam_i::Vector{Int}=collect(1:size(Z, 2)))
     N, p = size(X); q = size(Z, 2)
+    (length(lam_p) == q + 1 && length(lam_i) == length(lind) == lam_p[end] - 1) ||
+        throw(ArgumentError("Lambdat: pattern and Lind do not fit"))
     zt_p = [1]; zt_i = Int[]; zt_x = Float64[]
     for r in 1:N
         for c in 1:q
@@ -422,7 +428,9 @@ function _L4XModel(fam::Symbol, link::Symbol, y::Vector{Float64}, weights::Vecto
     for (k, v) in enumerate(perm)
         iperm[v] = k
     end
-    lut_rows = [sort(unique(zt_i[zt_p[j]:(zt_p[j + 1] - 1)])) for j in 1:N]
+    # LamtUt = Lambdat * Ut: the pattern of column j is the union over the rows k of Ut(:, j) of Lambdat(:, k), sorted
+    lut_rows = [sort(unique([lam_i[pl] for pz in zt_p[j]:(zt_p[j + 1] - 1) for pl in lam_p[zt_i[pz]]:(lam_p[zt_i[pz] + 1] - 1)]))
+                for j in 1:N]
     a1_col = [sort([(iperm[i], idx) for (idx, i) in enumerate(lut_rows[j])]) for j in 1:N]
     a1_row = [Tuple{Int,Int}[] for _ in 1:q]
     for j in 1:N, (kp, idx) in a1_col[j]
@@ -450,8 +458,8 @@ function _L4XModel(fam::Symbol, link::Symbol, y::Vector{Float64}, weights::Vecto
     for k in 1:q, i in lpat[k]
         push!(lcol[i], k)
     end
-    m = _L4XModel(fam, link, N, p, q, copy(y), copy(weights), copy(offset), copy(offset), X, zt_p, zt_i, zt_x, lind,
-                  zeros(q), ones(maximum(lind; init=1)), perm, iperm, lut_rows, [zeros(length(r)) for r in lut_rows],
+    m = _L4XModel(fam, link, N, p, q, copy(y), copy(weights), copy(offset), copy(offset), X, zt_p, zt_i, zt_x, lam_p, lam_i,
+                  lind, zeros(length(lind)), ones(maximum(lind; init=1)), perm, iperm, lut_rows, [zeros(length(r)) for r in lut_rows],
                   copy(zt_x), a1_col, a1_row, lpat, lcol, zeros(q, q), 0.0, zeros(N, p), zeros(p, p), zeros(q, p),
                   zeros(p, p), false, zeros(q), zeros(p), zeros(q), zeros(p), zeros(q), zeros(p), zeros(N), zeros(N),
                   Float64[], Float64[], Float64[], Float64[], Float64[], zeros(N), 0, Int[], zeros(0, 3))
@@ -581,22 +589,26 @@ function _l4x_aic(m::_L4XModel)
 end
 
 function _l4x_set_lam!(m::_L4XModel)
-    for k in 1:m.q
+    for k in eachindex(m.lind)
         m.lam_x[k] = m.theta[m.lind[k]]
     end
     return m
 end
 _l4x_set_theta!(m::_L4XModel, theta) = (m.theta = Float64.(collect(theta)); _l4x_set_lam!(m))
 
-# LamtUt(i, j) = sum_k Lambdat(i, k) Ut(k, j), one fused multiply-add per step (Lambdat diagonal here)
+# LamtUt(i, j) = sum_k Lambdat(i, k) Ut(k, j), one fused multiply-add per step (merPredD::updateLamtUt: for each
+# stored Ut(k, j) in order, the stored entries of column k of Lambdat in order)
 function _l4x_update_lamtut!(m::_L4XModel)
     for j in 1:m.N
         rows = m.lut_rows[j]
         vals = zeros(length(rows))
         for pz in m.zt_p[j]:(m.zt_p[j + 1] - 1)
             kk = m.zt_i[pz]
-            idx = findfirst(==(kk), rows)
-            vals[idx] = fma(m.lam_x[kk], m.ut_x[pz], vals[idx])
+            yv = m.ut_x[pz]
+            for pl in m.lam_p[kk]:(m.lam_p[kk + 1] - 1)
+                idx = findfirst(==(m.lam_i[pl]), rows)
+                vals[idx] = fma(m.lam_x[pl], yv, vals[idx])
+            end
         end
         m.lut_x[j] = vals
     end
@@ -845,7 +857,14 @@ function _l4x_linpred(m::_L4XModel)
     res = m.p > 0 ? _l4x_rowdot(m.X, bb) : zeros(m.N)
     res = 0.0 .+ res
     uu = _l4x_u(m)
-    bv = [fma(m.lam_x[k], uu[k], 0.0) for k in 1:m.q]          # Lambdat' u (Lambdat diagonal)
+    bv = zeros(m.q)                                            # Lambdat' u: row k of Lambdat' is column k of Lambdat
+    for k in 1:m.q
+        tmp = 0.0
+        for pl in m.lam_p[k]:(m.lam_p[k + 1] - 1)
+            tmp = fma(m.lam_x[pl], uu[m.lam_i[pl]], tmp)
+        end
+        bv[k] = tmp
+    end
     out = copy(res)
     for j in 1:m.N
         tmp = 0.0
@@ -1039,11 +1058,15 @@ function _l4x_devcond(m::_L4XModel)
     return s
 end
 
-# (lind, perm) of lme4's Lambdat / CHOLMOD ordering when lamfn(theta) is diagonal with one theta per column: one scalar
-# term (nth = 1) or (group || study) (nth = 2, intercepts in the first half); `nothing` for any other structure
+# lme4's Lambdat (CSC pattern `lam_p`, `lam_i`; `lind`: theta index of each stored entry) and CHOLMOD's ordering `perm`
+# for the three structures of rma.glmm(): lamfn(theta) diagonal with one theta per column, as one scalar term (nth = 1)
+# or as (group || study) (nth = 2, intercepts in the first half); or (group | study) (nth = 3: per study the lower
+# triangle [theta1 0; theta2 theta3] of Lambda, columns interleaved by study, so Lambdat has theta1 in column 2i - 1
+# and theta2, theta3 in column 2i; CHOLMOD keeps the natural order of these 2 x 2 blocks). `nothing` for any other
+# structure.
 function _l4x_re_structure(Z::AbstractMatrix, lamfn::Function, nth::Int)
     q = size(Z, 2)
-    D = zeros(nth, q)
+    Ls = Matrix{Float64}[]
     for t in 1:nth
         e = zeros(nth); e[t] = 1.0
         Lm = try
@@ -1051,15 +1074,31 @@ function _l4x_re_structure(Z::AbstractMatrix, lamfn::Function, nth::Int)
         catch
             return nothing
         end
-        (size(Lm) == (q, q) && Lm == Diagonal(diag(Lm))) || return nothing
-        D[t, :] = diag(Lm)
+        size(Lm) == (q, q) || return nothing
+        push!(Ls, Lm)
+    end
+    if nth == 3 && iseven(q) && q >= 2
+        k = q ÷ 2
+        E = [zeros(q, q) for _ in 1:3]
+        for i in 1:k
+            E[1][2i - 1, 2i - 1] = 1.0; E[2][2i, 2i - 1] = 1.0; E[3][2i, 2i] = 1.0
+        end
+        Ls == E || return nothing
+        return (lind=repeat([1, 2, 3], k), perm=collect(1:q), lam_p=vcat([v for i in 0:(k - 1) for v in (3i + 1, 3i + 2)], 3k + 1),
+                lam_i=[v for i in 1:k for v in (2i - 1, 2i - 1, 2i)])
+    end
+    D = zeros(nth, q)
+    for t in 1:nth
+        Ls[t] == Diagonal(diag(Ls[t])) || return nothing
+        D[t, :] = diag(Ls[t])
     end
     (all(v -> v == 0 || v == 1, D) && all(==(1.0), vec(sum(D; dims=1)))) || return nothing
     lind = [argmax(D[:, c]) for c in 1:q]
-    nth == 1 && return (lind, collect(1:q))
+    diagpat = (lam_p=collect(1:(q + 1)), lam_i=collect(1:q))
+    nth == 1 && return (; lind, perm=collect(1:q), diagpat...)
     if nth == 2 && iseven(q) && lind == vcat(fill(1, q ÷ 2), fill(2, q ÷ 2))
         k = q ÷ 2
-        return (lind, [v for i in 1:k for v in (i, k + i)])
+        return (; lind, perm=[v for i in 1:k for v in (i, k + i)], diagpat...)
     end
     return nothing
 end
@@ -1091,10 +1130,10 @@ function _l4x_glmer(fam::Symbol, link::Symbol, x, n, X, Z, lamfn, theta0, lower,
         wt = ones(N); y = Float64.(x)
         mustart = y .+ 0.1
     end
-    lind, perm = re
     Xm = Matrix{Float64}(X); p = size(Xm, 2)
-    m = _L4XModel(fam, link, y, wt, Float64.(collect(off)), Xm, Matrix{Float64}(Z), lind, perm)
+    m = _L4XModel(fam, link, y, wt, Float64.(collect(off)), Xm, Matrix{Float64}(Z), re.lind, re.perm; lam_p=re.lam_p, lam_i=re.lam_i)
     nth = length(theta0)
+    _l4x_set_theta!(m, Float64.(theta0))               # mkReTrms: theta of the model before any fit (1 on the diagonal of a term, 0 below it)
     lo = Float64.(lower)
     warns = String[]
     nfev = Ref(0)

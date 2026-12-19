@@ -909,7 +909,10 @@ function _l4_um_rs_ml(fam, link, Xfit, const_, study_d, Zg, x_flat, n_flat, off_
         end
         r = _l4_fit(fam, link, x_flat, n_flat, hcat(Xfit, const_), Z, _l4_lam_us2(k), [1.0, 0.0, 1.0], [0.0, -Inf, 0.0],
                     repeat(1:k; inner=2), off_flat; nAGQ=1, ctrl, stage1=:bobyqa)
-        sigma2 = r.theta[1]^2; tau2 = r.theta[2]^2 + r.theta[3]^2
+        sigma2 = r.theta[1]^2
+        # R: VarCorr() takes tcrossprod(Lambda) of the 2 x 2 block; vecLib's dsyrk fuses the second product of entry [2, 2]
+        # (3000 of 3000 random blocks, lane jl-port-glmm). On lme4's arithmetic the same; the default path keeps the plain sum.
+        tau2 = GlmmROrder.ON[] ? fma(r.theta[3], r.theta[3], r.theta[2] * r.theta[2]) : r.theta[2]^2 + r.theta[3]^2
         rho = r.theta[1] * r.theta[2] / sqrt(tau2 * sigma2)
     else
         Z = hcat(study_d, study_d .* repeat(Float64.(Zg), k))
