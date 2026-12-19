@@ -1344,6 +1344,31 @@ let hf = joinpath(PIN_ROOT, "setaside_wire_hahn_cmel_16dec.json"), rf = joinpath
         got == rows || push!(bad, "glmm removal evidence table does not have exactly one row per removed case: $(length(rows)) removals, $(length(got)) rows")
     end
 end
+# 17 Dec 2026 (lane jl-jg2-16dec): setaside_wire_removals_jg2_17dec.json (2 stale entries of cases that match R in the rerun of their lane on the merged tree, same owner ruling of 16 Dec 2026) is pinned by sha256;
+# every removed case is an entry of the pinned wire, every evidence file exists, and the evidence table has exactly one row per removed case, each with old result fail and new result match.
+let rf = joinpath(PIN_ROOT, "setaside_wire_removals_jg2_17dec.json")
+    if !isfile(rf)
+        push!(bad, "setaside_wire_removals_jg2_17dec.json is missing")
+    else
+        wire = JSON.parsefile(joinpath(PIN_ROOT, "setaside_wire.json"))
+        bytes2hex(SHA.sha256(read(rf))) == "f9d9f41477e288bacf300b50ec44b975e67308ae4dc9f8e79e87003c5d1d85f1" || push!(bad, "pinned file setaside_wire_removals_jg2_17dec.json changed")
+        rows = Set{Tuple{String,String,String}}(); evs = Set{String}()
+        for (name, w) in JSON.parsefile(rf)["removals"]
+            for e in w["evidence"]; push!(evs, string(e)); isfile(joinpath(PIN_ROOT, e)) || push!(bad, "jg2 removal ($name): evidence file $e is missing"); end
+            for (rid, cs) in w["cases"], c in cs
+                any(y -> strip(string(get(y, "case", ""))) == c, get(get(get(wire, name, Dict()), "cases", Dict()), rid, [])) || push!(bad, "jg2 removal $c ($name / $rid) is not an entry of the pinned wire")
+                push!(rows, (name, rid, c))
+            end
+        end
+        got = Set{Tuple{String,String,String}}()
+        for e in evs, line in eachline(joinpath(PIN_ROOT, e))
+            (isempty(line) || startswith(line, "#") || startswith(line, "name\t")) && continue
+            f = split(line, '\t'); (f[5] == "fail" && f[7] == "match") || push!(bad, "jg2 removal evidence: $(f[1]) / $(f[3]) is not fail then match")
+            push!(got, (f[1], f[2], f[3]))
+        end
+        got == rows || push!(bad, "jg2 removal evidence table does not have exactly one row per removed case: $(length(rows)) removals, $(length(got)) rows")
+    end
+end
 # 16 Dec 2026 (merge C, review of merge B): a Julia commit sha on a page must be marked "local commit <sha>" (the porting commits are not on GitHub). Any 7-character hex word with a digit and a letter in the
 # text of a page (outside tags) that is not marked is rejected, except 0031b3e, R metafor's own published commit.
 let n = 0
@@ -1364,7 +1389,7 @@ let of = joinpath(PIN_ROOT, "setaside_note_overrides_c.json")
     isfile(of) && (bytes2hex(SHA.sha256(read(of))) == "b3d108b275a1c95fe52e669ecce01e707fe4f6cde078e4138431fd8a7482af8f" || push!(bad, "pinned file setaside_note_overrides_c.json changed"))
     if isdir(joinpath(@__DIR__, "..", ".git"))
         for f in ("setaside_wire_additions.json", "setaside_wire_additions_b.json", "setaside_wire_additions_jd.json", "setaside_wire_cmel_16dec.json", "setaside_wire_additions_r7.json", "setaside_wire_hahn_cmel_16dec.json",
-                  "setaside_wire_removals_glmm_16dec.json", "setaside_evidence_paths_c.json", "setaside_note_overrides_c.json",
+                  "setaside_wire_removals_glmm_16dec.json", "setaside_wire_removals_jg2_17dec.json", "setaside_evidence_paths_c.json", "setaside_note_overrides_c.json",
                   "setaside_wire_additions_17dec.json", "setaside_wire_removals_17dec.json", "noise_wire_removals_17dec.json")
             isfile(joinpath(PIN_ROOT, f)) || continue
             for m in eachmatch(r"records/[A-Za-z0-9_./-]+\.[A-Za-z0-9]+", read(joinpath(PIN_ROOT, f), String))

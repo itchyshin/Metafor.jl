@@ -2018,24 +2018,25 @@ end
 # 16 Dec 2026 (merge C, owner decision of 16 Dec 2026): setaside_wire_removals_glmm_16dec.json drops pinned set-aside entries whose case matches R in the rerun of its record (rma_glmm lane L2); the wire is never edited.
 # The build STOPS if a removal names a case that is not in the wire at that point, if an entry has no reason or no evidence file, if the record is not a fresh record, or if, after the removals, the entries left for
 # a name and record (set-aside and R noise, distinct case ids) are not exactly as many as the record's unmatched cases (so a case that still fails can not be dropped by mistake).
-let f = joinpath(ROOT, "setaside_wire_removals_glmm_16dec.json")
+# 17 Dec 2026 (lane jl-jg2-16dec): the same block reads a second removals file, setaside_wire_removals_jg2_17dec.json (cases that match R in the rerun of the records on the merged tree; same stops, same owner ruling of 16 Dec 2026).
+for f in (joinpath(ROOT, "setaside_wire_removals_glmm_16dec.json"), joinpath(ROOT, "setaside_wire_removals_jg2_17dec.json"))
     if isfile(f)
         for (name, w) in JSON.parsefile(f)["removals"]
-            haskey(w, "reason") && !isempty(strip(string(w["reason"]))) || error("setaside_wire_removals_glmm_16dec.json: the entry for $name has no reason")
-            ef = get(w, "evidence", []); (!isempty(ef) && all(e -> isfile(joinpath(ROOT, string(e))), ef)) || error("setaside_wire_removals_glmm_16dec.json: the entry for $name has no evidence file that exists")
+            haskey(w, "reason") && !isempty(strip(string(w["reason"]))) || error("$(basename(f)): the entry for $name has no reason")
+            ef = get(w, "evidence", []); (!isempty(ef) && all(e -> isfile(joinpath(ROOT, string(e))), ef)) || error("$(basename(f)): the entry for $name has no evidence file that exists")
             for (rid, cs) in w["cases"]
                 lst = get(get(get(SETASIDE_WIRE, name, Dict()), "cases", Dict()), rid, nothing)
-                lst === nothing && error("setaside_wire_removals_glmm_16dec.json: no wire entries for $name / $rid")
+                lst === nothing && error("$(basename(f)): no wire entries for $name / $rid")
                 for c in cs
                     i = findfirst(x -> x isa AbstractDict && strip(string(get(x, "case", ""))) == c, lst)
-                    i === nothing && error("setaside_wire_removals_glmm_16dec.json: $c is not in the wire for $name / $rid")
+                    i === nothing && error("$(basename(f)): $c is not in the wire for $name / $rid")
                     deleteat!(lst, i)
                 end
-                j = findfirst(e -> e.id == rid, FRESH_ALL); j === nothing && error("setaside_wire_removals_glmm_16dec.json: record $rid is not a fresh record")
+                j = findfirst(e -> e.id == rid, FRESH_ALL); j === nothing && error("$(basename(f)): record $rid is not a fresh record")
                 cnt, pas = ev_counts(FRESH_ALL[j])
                 nzl = (nw = get(NOISE_WIRE, name, nothing); nw === nothing ? [] : get(nw["cases"], rid, []))
                 nleft = length(unique(vcat(String[strip(string(x["case"])) for x in lst if x isa AbstractDict], String[string(x) for x in nzl])))
-                (cnt !== nothing && pas !== nothing && nleft == cnt - pas) || error("setaside_wire_removals_glmm_16dec.json: after the removals $name / $rid keeps $nleft wire entries but the record has $(cnt === nothing || pas === nothing ? "unknown" : string(cnt - pas)) unmatched cases; refusing")
+                (cnt !== nothing && pas !== nothing && nleft == cnt - pas) || error("$(basename(f)): after the removals $name / $rid keeps $nleft wire entries but the record has $(cnt === nothing || pas === nothing ? "unknown" : string(cnt - pas)) unmatched cases; refusing")
             end
         end
     end
