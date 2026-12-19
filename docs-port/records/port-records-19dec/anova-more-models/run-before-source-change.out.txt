@@ -1,0 +1,30 @@
+Julia side at the commit before the source change (402c0dd): 1 of 30 pass
+FAIL A/ML/m0-m1-m2 :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni)
+FAIL A/ML/m0-m2-m1 :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni)
+FAIL A/ML/m1-m0-m2 :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni)
+FAIL A/ML/m1-m2-m0 :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni)
+FAIL A/ML/m2-m0-m1 :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni)
+FAIL A/ML/m2-m1-m0 :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni)
+FAIL B/DL/m0-m1-m2 :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni)
+FAIL B/FE/m0-m1-m2 :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni)
+FAIL B/REML-refit/m2-m1-m0 :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni; refit::Bool)
+FAIL B/REML/m0-m1-m2 :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni)
+FAIL B/Wald/m0-m1-m2 :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni; test::String)
+FAIL B/mixed/ML-ML-REML :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni)
+FAIL C/ML/four :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni, ::RmaUni)
+FAIL C/REML-refit/four :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni, ::RmaUni; refit::Bool)
+FAIL D/ML/eight :: error text: R 'Can only specify 'att' for location-scale models.' | Julia 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni, ::RmaUni, ::RmaUn
+FAIL D/ML/five :: error text: R 'Can only specify 'att' for location-scale models.' | Julia 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni, ::RmaUni, ::RmaUn
+FAIL D/ML/six :: error text: R 'Can only specify 'att' for location-scale models.' | Julia 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni, ::RmaUni, ::RmaUn
+FAIL E/ls/eight :: error text: R 'Unknown 'adjust' method specified (see 'help(p.adjust)' for options).' | Julia 'MethodError: no method matching anova(::RmaLs, ::RmaLs, ::RmaLs, 
+FAIL E/ls/five :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaLs, ::RmaLs, ::RmaLs, ::RmaLs, ::RmaLs)
+FAIL E/ls/seven :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaLs, ::RmaLs, ::RmaLs, ::RmaLs, ::RmaLs, ::RmaLs, ::RmaLs)
+FAIL E/ls/six :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaLs, ::RmaLs, ::RmaLs, ::RmaLs, ::RmaLs, ::RmaLs)
+FAIL E/ls/three :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaLs, ::RmaLs, ::RmaLs)
+FAIL E/mv/v0-v1-v2 :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaMv, ::RmaMv, ::RmaMv)
+FAIL E/mv/v2-v1-v0 :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaMv, ::RmaMv, ::RmaMv)
+FAIL F/uni-uni-mv :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaMv)
+FAIL H/ML/nine :: error text: R ''list' object cannot be coerced to type 'double'' | Julia 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni, ::RmaUni, ::RmaUni
+FAIL I/same-two :: error text: R 'Models have the same number of parameters.' | Julia 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni)
+FAIL J/print/ML/m0-m1-m2 :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni)
+FAIL J/print/REML-refit/m2-m1-m0 :: R returns a result, Julia stops: 'MethodError: no method matching anova(::RmaUni, ::RmaUni, ::RmaUni; refit::Bool)

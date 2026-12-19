@@ -91,7 +91,8 @@ const FRESH_SOURCES = [("jl-escalc-j24/evidence-jl-escalc-fresh.jl", "jl-escalc-
                        ("jl-selmodel-fmtt-r3-13dec/evidence-jl-argsweep-fresh-r4-13dec.jl", "jl-selmodel-fmtt-r3-13dec"),   # 12 Dec 2026 post-fix rerun (not blind) of the two argument sweeps fmtt and plot.rma.uni.selmodel after commit c728c1d (folder jl-selmodel-fmtt-r3-13dec); its two records replace argsweep_fmtt_fresh and argsweep_plot_selmodel_fresh of the 12 Dec run (_ARGSWEEP_13DEC_IDS), every other record of the sweep stays with the 12 Dec run
                        ("jl-docs-wire-j26-11dec/evidence-jl-j25fixes-fresh-r4-j26.jl", "jl-j25fixes-r4-j26"),
                        ("../../docs-wire-jl-16dec-l3b/records/evidence-jl-l3-j25-16dec-fresh.jl", "jl-l3-j25-16dec"),   # 16 Dec 2026 (lane L3): rerun on macOS arm64 with the default R-order path (no environment variable), new record copy, replaces the record(s) of the lane above
-                       ("jl-notcovered-r3-j25/evidence-jl-notcovered-fresh.jl", "jl-notcovered-r3-j25")]   # 11 Dec 2026: robust(rma.mv) methods, unnamed coefficients, emmeans specs, coef(summary) of rma.ls / rma.mh / rma.peto (post-fix rerun; the first record of this comparison on the site)                                                  # argument sweep (round 13 rerun), rewritten to one record per Julia name (argsweep_records below)
+                       ("jl-notcovered-r3-j25/evidence-jl-notcovered-fresh.jl", "jl-notcovered-r3-j25"),   # 11 Dec 2026: robust(rma.mv) methods, unnamed coefficients, emmeans specs, coef(summary) of rma.ls / rma.mh / rma.peto (post-fix rerun; the first record of this comparison on the site)                                                  # argument sweep (round 13 rerun), rewritten to one record per Julia name (argsweep_records below)
+                       ("jl-port-records-19dec/evidence-jl-anova-more-models-19dec-fresh.jl", "jl-port-records-19dec")]   # 19 Dec 2026: anova with more than two models (30 live-R cases); the record file is the tracked copy in evidence_fresh/ (made in docs-port/records/port-records-19dec/anova-more-models)
 # Round 9 (6 Dec 2026): the six lanes ending in -r2 above are post-fix reruns (the Julia code was changed after the first comparison, with the failing cases in view; R was not rerun).
 # Each SUPERSEDES the record of the same comparison from 5 Dec 2026 at the same place in this list; the first record is no longer read. _R9_BASE gives the 5 Dec lane
 # name that the round 6 and round 7 tables below (renames, wording rules, notes) are keyed by.
@@ -137,6 +138,12 @@ end
 # The first record in FRESH_SOURCES keeps a name, so the methods record kept the type name as "Group member, not itemised" and the type's own record was dropped (its figures went to the note).
 # The type's own record keeps its name here, as for the names above; the methods record is remembered in SECOND_OF, so the weakest label of the two still wins.
 for n in ("AnovaLRT", "RmaList")
+    FRESH_OWNER[n] = "$(n)_fresh"
+end
+# 19 Dec 2026: the same rule for the other six result types and helpers that a methods or print record lists only as loose members while their own comparison is itemised in a
+# record of their own (AnovaWald_fresh 49 cases, Confint_fresh 89, FitStats_fresh 84, PredictRma_fresh 118, SummaryGlmm_fresh 14, rtext_fresh 44). All six are listed, whether their own
+# record is clean or not: the name then carries the weakest label of its own record and of the record that lists it as a member (SECOND_OF), not "Group member, not itemised".
+for n in ("AnovaWald", "Confint", "FitStats", "PredictRma", "SummaryGlmm", "rtext")
     FRESH_OWNER[n] = "$(n)_fresh"
 end
 const RESIDUAL_SUFFIX = " (names the fresh run did not cover)"
@@ -932,6 +939,48 @@ const NC_SUPERSEDE = [
      "robust() with clubSandwich = TRUE on 6 rma.uni fits and 3 rma.mv fits"),
     ("rma_uni_fits_fresh", r"Not covered: weights= other than GENQ, control= options, vi given as matrix, data frames with factor columns other than strings, x86-64\.", "Not covered: x86-64. The other items of the earlier note (weights, vi as a matrix, factor columns, and control settings tau2.init, threshold, stepadj, maxiter, tau2.max, tau2.min; no optimizer choice was run) are now covered by the record j25_rma_uni_args, 35 of 35 matched.", ["j25_rma_uni_args"],
      "custom weights with FE, DL, HE, REML and ML, weighted = FALSE, control lists (tau2.init, threshold, stepadj, maxiter, tau2.max, tau2.min), vi as a matrix, and factor columns (default levels, releveled, ordered, a factor slab); x86-64 stays not covered")]
+# 19 December 2026: the one item the 12 December step left ("anova of more than two models") is covered by the record anova_more_models_fresh (30 live-R cases).
+# Same rule as above: the old record file is not edited, the note is removed here only if every case of the covering record matched, and the old text is quoted in the note.
+# (record id of the OLD record, regex of the exact note left by the step above, covering record, what it covers)
+const NC_SUPERSEDE_19DEC = [
+    ("rma_uni_methods_fresh", r"\s*Not covered: anova of more than two models\. The other items of the earlier note \(pi\.type, newslab, vcov = TRUE, transf functions\) are now covered by the record j25_predict_extras, 28 of 28 matched\.",
+     "anova_more_models_fresh", "anova with three to nine models given by position (R matches them to btt, X, att, Z, rhs, adjust, digits), for rma.uni, location-scale and rma.mv fits, with R's results, warnings, error texts and printed output")]
+function _supersede_notcovered_19dec!(out::Vector{Ev})
+    byid = Dict(e.id => i for (i, e) in enumerate(out))
+    for (rec, rx, by, what) in NC_SUPERSEDE_19DEC
+        (haskey(byid, rec) && haskey(byid, by)) || continue      # the old or the covering record is not in this build
+        i = byid[rec]; e = out[i]
+        mm = match(rx, e.gaps)
+        mm === nothing && (push!(FRESH_LOG, "note of $(rec) NOT superseded on 19 Dec: the note left by the 12 December step was not found in its gap text"); continue)
+        st = _nc_matched(out[byid[by]])
+        (st === nothing || st[1] != st[2] || st[2] != st[3]) && (push!(FRESH_LOG, "note of $(rec) NOT superseded on 19 Dec: covering record $(by) has unmatched cases"); continue)
+        newgaps = strip(replace(e.gaps, rx => ""))
+        (isempty(newgaps) || occursin(r"^none found in the cases run \(no case fails\)\.?$", newgaps)) && (newgaps = "none")
+        txt = " Note superseded on 19 December 2026: the rest of the note read \"Not covered: anova of more than two models.\" The comparison of 19 December 2026, $(by) ($(st[1]) of $(st[2]) matched), covers $(what). The note is therefore removed; the other items stay covered by the record j25_predict_extras."
+        out[i] = Ev(e.id, e.title, e.names, e.loose, e.rcases, e.julia, newgaps, e.source, strip(e.note * txt))
+        push!(FRESH_LOG, "note of $(rec) superseded on 19 Dec by $(by): anova of more than two models")
+        j = get(byid, "j25_predict_extras", 0)       # its note says the item was left out as not designable; say what happened since
+        j == 0 || (o = out[j]; out[j] = Ev(o.id, o.title, o.names, o.loose, o.rcases, o.julia, o.gaps, o.source, strip(o.note * " On 19 December 2026 anova of more than two models was compared after all (record $(by))."))) 
+    end
+end
+# 19 December 2026: the print record states its comparison in words ("printed text compared line by line (exact, trailing blanks ignored)") and not as a tolerance token, so with every
+# case matched its label read "Matches R, tolerance not recorded". The comparison script of that record (run-jl-mh-methods.jl) tests the printed lines for equality after removing trailing
+# blanks and trailing empty lines, and R's error text for equality after white space is normalised: that is a tolerance of zero. The record file is not edited: the phrase is completed
+# here, in the text the generator reads, with the token the label rule reads ("exact, rtol 0 and atol 0"), and the earlier phrase is quoted in the note. Nothing else of the record changes.
+# (record id, the exact phrase of the record, the phrase with the token)
+const TOL_TOKEN_19DEC = [
+    ("print_fresh", "printed text compared line by line (exact, trailing blanks ignored)",
+     "printed text compared line by line (exact, rtol 0 and atol 0: every line must equal R's line; trailing blanks and trailing empty lines are ignored)")]
+function _tolerance_token_19dec!(out::Vector{Ev})
+    for (rec, old, new) in TOL_TOKEN_19DEC
+        i = findfirst(e -> e.id == rec, out); i === nothing && continue
+        e = out[i]
+        occursin(old, e.rcases) || (push!(FRESH_LOG, "tolerance token of $(rec) NOT written on 19 Dec: the phrase was not found in its R cases text"); continue)
+        txt = " Tolerance wording of 19 December 2026: the record said \"$(old)\". Its comparison script tests the printed lines, and R's error text, for equality, so the tolerance is written here as exact, with relative and absolute tolerance zero. No case and no figure changed."
+        out[i] = Ev(e.id, e.title, e.names, e.loose, replace(e.rcases, old => new), e.julia, e.gaps, e.source, strip(e.note * txt))
+        push!(FRESH_LOG, "tolerance of $(rec) written as a token on 19 Dec (exact, rtol 0 and atol 0)")
+    end
+end
 function _nc_matched(e::Ev)
     m = match(r"^(\d+) of (\d+) matched", strip(e.julia)); c = match(r"^(\d+)", strip(e.rcases))
     (m === nothing || c === nothing) && return nothing
@@ -1069,6 +1118,8 @@ function _load_fresh()
     c = "jl-fits-club" in FRESH_SKIP ? nothing : club_record("jl-fits-club-j24")
     c === nothing || add!(c, "jl-fits-club-j24", joinpath(W5, "jl-fits-club-j24", "run-club.log"))
     _supersede_notcovered!(out)
+    _supersede_notcovered_19dec!(out)
+    _tolerance_token_19dec!(out)
     out
 end
 
@@ -1092,7 +1143,7 @@ function wire_fresh!()
     end
     for (i, e) in enumerate(fresh)
         for s in unique(get(seconds, e.id, Ev[]))
-            extra = (e.id in ("AnovaLRT_fresh", "RmaList_fresh") ? " A fresh record of another comparison that lists this result type as a member of its group, without figures of its own for it (December 2026), " : " A second fresh record of the same function from another comparison (December 2026), ") * "$(s.title): R cases $(s.rcases) Result: $(s.julia)" * (isempty(strip(s.gaps)) || strip(s.gaps) == "none" ? "" : " Unmatched: $(s.gaps)")
+            extra = (e.id in ("AnovaLRT_fresh", "RmaList_fresh", "AnovaWald_fresh", "Confint_fresh", "FitStats_fresh", "PredictRma_fresh", "SummaryGlmm_fresh", "rtext_fresh") ? " A fresh record of another comparison that lists this result type as a member of its group, without figures of its own for it (December 2026), " : " A second fresh record of the same function from another comparison (December 2026), ") * "$(s.title): R cases $(s.rcases) Result: $(s.julia)" * (isempty(strip(s.gaps)) || strip(s.gaps) == "none" ? "" : " Unmatched: $(s.gaps)")
             fresh[i] = Ev(e.id, e.title, e.names, e.loose, e.rcases, e.julia, e.gaps, e.source, strip(e.note * extra))
             e = fresh[i]
         end

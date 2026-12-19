@@ -1270,7 +1270,7 @@ let af = joinpath(PIN_ROOT, "setaside_wire_additions_jd.json")
 end
 # 16 Dec 2026 (L2): the Mac-only rma_glmm notice (id glmm-rorder-notice) must be printed on verification.html and on exactly the export pages whose label rests on the
 # lme4-order path, and nowhere else; the wording must keep the platform, the libRlapack condition and the switch.
-let want = Set(["DeltaMethod", "EmmGrid", "EmmSummary", "addpoly_predict", "addpoly_rma", "as_data_frame_list_rma", "as_matrix", "as_matrix_list_rma", "emmeans", "fit_call", "head_list_rma", "emmprep", "RmaGlmm", "print_rma_glmm", "vcov_mat"]), pagesof = Dict{String,String}(), has = Set{String}()
+let want = Set(["DeltaMethod", "EmmGrid", "EmmSummary", "addpoly_predict", "addpoly_rma", "as_data_frame_list_rma", "as_matrix", "as_matrix_list_rma", "emmeans", "fit_call", "head_list_rma", "emmprep", "RmaGlmm", "print_rma_glmm", "vcov_mat", "FitStats", "PredictRma"]), pagesof = Dict{String,String}(), has = Set{String}()
     for line in eachline(joinpath(BUILDDIR, "exports.tsv"))
         n, p = split(line, '\t'); pagesof[joinpath(HTML, p)] = n
     end
