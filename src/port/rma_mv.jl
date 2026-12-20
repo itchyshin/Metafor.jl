@@ -1725,7 +1725,7 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
             end
             hest = [!all(abs.(hess[i, :]) .<= hesstol) for i in 1:size(hess, 1)]
             hess = hess[hest, hest]
-            vv = _chol2inv(hess)
+            vv = isempty(hess) ? nothing : _chol2inv(hess)      # all components fixed: R's chol() of a 0 x 0 matrix stops
             if vv === nothing || any(isnan, vv) || any(isinf, vv)
                 @warn "Error when trying to invert the Hessian."
             else
