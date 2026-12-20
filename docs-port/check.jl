@@ -1560,7 +1560,8 @@ let
               "records/setaside-evidence-19dec/cmel-e/cmel-read-through-cases.tsv" => "0a65c4d436b03fc3dcaec08c7dc85a15923cadf0def53a75286d2adeea52dfed",
               "records/setaside-evidence-19dec/r1-e/r1-ratio-table.tsv" => "2bf58ed679fd471e20b45f3f6d32904ab89ea8d86fc873b6da5810ff7343bc4f",
               "setaside_evidence_paths_e.json" => "af0ca1507921b590ba9c672ea16183e0473ae4b130373dbdc7d7ce3b44fcd1bc", "records/setaside-evidence-19dec/permutest-e/permutest.txt" => "da5796483080e669c84f7af8ce191a6bf470a731514111b573d40a6f3e7859cb",
-              "records/evidence-19dec/print-token/evidence-print-token-19dec-fresh.jl" => "14beb09d446722487b39d05f3f90b1566fdf38bec8cf3680930c6adc37590c63")
+              "records/evidence-19dec/print-token/evidence-print-token-19dec-fresh.jl" => "14beb09d446722487b39d05f3f90b1566fdf38bec8cf3680930c6adc37590c63",
+              "records/evidence-20dec/argsweep-glmm/evidence-jl-argsweep-fresh-r4-12dec.jl" => "9a5c1e78abc18c7c4d292521abebf1b0fef5fa59cfc3f68f3d1d7c84db700b2d", "records/evidence-20dec/argsweep-glmm/rows-jl-argsweep.tsv" => "09d6f9ff27255cc14c2cb6d0887c4938c9405d6f039f81c1785b968142e1d239", "records/evidence-20dec/argsweep-glmm/classification.tsv" => "2792ab7c4440738085e9986174c72232450481d3e61f5f296391783f5a1761d2")   # the last three: merge G2, 20 Dec 2026
     okf = Dict{String,Bool}()
     for (f, h) in PINS_E
         q = joinpath(PIN_ROOT, f)

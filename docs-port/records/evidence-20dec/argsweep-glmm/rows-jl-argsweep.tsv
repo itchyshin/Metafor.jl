@@ -1,0 +1,1873 @@
+fn	arg	status	verdict	kind	mode	r_effect	port_effect	base_verdict	detail
+[.escalc	x	in_base	match	A	value				
+[.escalc	i	in_base	match	A	value				
+[.escalc	...	dots	not_swept						"..." is not a named formal; no value is given
+[.list.rma	x	in_base	match	A	value				
+[.list.rma	i	in_base	match	A	value				
+[.list.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+[.vcovmat	x	in_base	match	B	value				
+[.vcovmat	i	in_base	match	B	value				
+[.vcovmat	j	in_base	match	B	value				
+[.vcovmat	...	dots	not_swept						"..." is not a named formal; no value is given
+$<-.escalc	x	in_base	match	A	value				
+$<-.escalc	name	in_base	match	A	value				
+$<-.escalc	value	in_base	match	A	value				
+$<-.list.rma	x	in_base	match	A	value				
+$<-.list.rma	name	in_base	match	A	value				
+$<-.list.rma	value	in_base	match	A	value				
+addpoly	x	in_base	match	A	trace				
+addpoly	...	dots	not_swept						"..." is not a named formal; no value is given
+addpoly.default	x	in_base	match	A	trace				
+addpoly.default	vi	in_base	match	A	trace				
+addpoly.default	sei	swept	match	A	trace	False	True	match	
+addpoly.default	ci.lb	swept	match	A	trace	True	True	match	
+addpoly.default	ci.ub	swept	match	A	trace	True	True	match	
+addpoly.default	pi.lb	swept	match	A	trace	True	True	match	
+addpoly.default	pi.ub	swept	match	A	trace	True	True	match	
+addpoly.default	rows	in_base	match	A	trace				
+addpoly.default	level	swept	match	A	trace	True	True	match	
+addpoly.default	annotate	swept	match	A	trace	True	True	match	
+addpoly.default	predstyle	swept	rejected	A	trace	True	None	match	port error MethodError: Cannot `convert` an object of type Float64 to an object of type Vector{Float64} The function `convert` exists, but no method is defined for this combination of argument types. Closest candidates are: convert(::Type{Array{S, N}}, !Matched::PooledAr
+addpoly.default	predlim	not_swept	not_swept						R stops in every call tried for addpoly.default ("Cannot extract the SE of the prediction interval." when the interval is given by pi.lb / pi.ub); predlim is swept for addpoly.rma and addpoly.predict.rma
+addpoly.default	digits	swept	differs	A	trace	True	True	match	trace: call 1 (text) labels: string at 1: R='-0.889 [-2.008,  0.229]' port='-0.889 [-2.008, 0.229]'
+addpoly.default	width	swept	match	A	trace	True	True	match	
+addpoly.default	mlab	swept	match	A	trace	True	True	match	
+addpoly.default	transf	swept	match	A	trace	True	True	match	
+addpoly.default	atransf	swept	match	A	trace	True	True	match	
+addpoly.default	targs	swept	match	A	trace	True	True	match	
+addpoly.default	efac	swept	match	A	trace	True	True	match	
+addpoly.default	col	swept	match	A	trace	True	True	match	
+addpoly.default	border	swept	match	A	trace	True	True	match	
+addpoly.default	lty	swept	match	A	trace	True	True	match	
+addpoly.default	fonts	swept	match	A	trace	False	True	match	
+addpoly.default	cex	swept	match	A	trace	True	True	match	
+addpoly.default	constarea	swept	match	A	trace	True	True	match	
+addpoly.default	...	dots	not_swept						"..." is not a named formal; no value is given
+addpoly.predict.rma	x	in_base	match	A	trace				
+addpoly.predict.rma	rows	in_base	match	A	trace				
+addpoly.predict.rma	annotate	swept	match	A	trace	True	True	match	
+addpoly.predict.rma	addpred	swept	match	A	trace	True	True	match	
+addpoly.predict.rma	predstyle	swept	match	A	trace	True	True	match	
+addpoly.predict.rma	predlim	swept	match	A	trace	True	True	match	
+addpoly.predict.rma	digits	swept	match	A	trace	True	True	match	
+addpoly.predict.rma	width	swept	match	A	trace	True	True	match	
+addpoly.predict.rma	mlab	swept	match	A	trace	True	True	match	
+addpoly.predict.rma	transf	swept	match	A	trace	True	True	match	
+addpoly.predict.rma	atransf	swept	match	A	trace	True	True	match	
+addpoly.predict.rma	targs	swept	match	A	trace	True	True	match	
+addpoly.predict.rma	efac	swept	match	A	trace	True	True	match	
+addpoly.predict.rma	col	swept	match	A	trace	True	True	match	
+addpoly.predict.rma	border	swept	match	A	trace	True	True	match	
+addpoly.predict.rma	lty	swept	match	A	trace	True	True	match	
+addpoly.predict.rma	fonts	swept	match	A	trace	False	True	match	
+addpoly.predict.rma	cex	swept	match	A	trace	True	True	match	
+addpoly.predict.rma	constarea	swept	match	A	trace	False	False	match	
+addpoly.predict.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+addpoly.rma	x	in_base	match	A	trace				
+addpoly.rma	row	in_base	match	A	trace				
+addpoly.rma	level	swept	match	A	trace	True	True	match	
+addpoly.rma	annotate	swept	match	A	trace	True	True	match	
+addpoly.rma	addpred	swept	differs	A	trace	False	True	match	trace: sequence of primitives differs: R=text,segments,polygon,text port=text,segments,segments,segments,polygon,text
+addpoly.rma	predstyle	swept	match	A	trace	True	True	match	
+addpoly.rma	predlim	swept	match	A	trace	True	True	match	
+addpoly.rma	digits	swept	match	A	trace	True	True	match	
+addpoly.rma	width	swept	match	A	trace	True	True	match	
+addpoly.rma	mlab	swept	match	A	trace	True	True	match	
+addpoly.rma	transf	swept	match	A	trace	True	True	match	
+addpoly.rma	atransf	swept	match	A	trace	True	True	match	
+addpoly.rma	targs	swept	match	A	trace	True	True	match	
+addpoly.rma	efac	swept	match	A	trace	True	True	match	
+addpoly.rma	col	swept	match	A	trace	True	True	match	
+addpoly.rma	border	swept	match	A	trace	True	True	match	
+addpoly.rma	lty	swept	match	A	trace	True	True	match	
+addpoly.rma	fonts	swept	match	A	trace	False	True	match	
+addpoly.rma	cex	swept	match	A	trace	True	True	match	
+addpoly.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+aggregate.escalc	x	in_base	match	A	value				
+aggregate.escalc	cluster	in_base	match	A	value				
+aggregate.escalc	time	swept	match	A	value	True	True	match	
+aggregate.escalc	obs	swept	match	A	value	True	True	match	
+aggregate.escalc	V	swept	match	A	value	True	True	match	
+aggregate.escalc	struct	swept	match	A	value	True	True	match	
+aggregate.escalc	rho	in_base	match	A	value				
+aggregate.escalc	phi	swept	match	A	value	True	True	match	
+aggregate.escalc	weighted	swept	match	A	value	True	True	match	
+aggregate.escalc	checkpd	swept	match	A	value	False	False	match	
+aggregate.escalc	fun	swept	match	A	value	False	False	match	
+aggregate.escalc	na.rm	swept	match	A	value	False	False	match	
+aggregate.escalc	addk	swept	match	A	value	True	True	match	
+aggregate.escalc	subset	swept	match	A	value	True	True	match	
+aggregate.escalc	select	swept	match	A	value	True	True	match	
+aggregate.escalc	digits	swept	match	A	value	True	True	match	
+aggregate.escalc	var.names	swept	match	A	value	False	False	match	
+aggregate.escalc	...	dots	not_swept						"..." is not a named formal; no value is given
+AIC.matreg	object	in_base	match	A	value				
+AIC.matreg	...	dots	not_swept						"..." is not a named formal; no value is given
+AIC.matreg	k	swept	match	A	value	False	False	match	
+AIC.matreg	correct	swept	match	A	value	True	True	match	
+AIC.matreg	REML	swept	match	A	value	True	True	match	
+AIC.rma	object	in_base	match	B	value				
+AIC.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+AIC.rma	k	swept	match	B	value	False	False	match	
+AIC.rma	correct	swept	match	B	value	True	True	match	
+anova.rma	object	in_base	match	A	value				
+anova.rma	object2	swept	match	B	value	True	True	match	
+anova.rma	btt	swept	match	A	value	True	True	match	
+anova.rma	X	swept	match	A	value	True	True	match	
+anova.rma	att	swept	differs	B	value	True	True	match	numbers: QSp[1]: port 0.997515905470547, R 0.997516945066201 (abs gap 1.04e-06, rel 1.04e-06, kind B)
+anova.rma	Z	swept	differs	B	value	True	True	match	numbers: QSp[1]: port 0.997515905470547, R 0.997516945066201 (abs gap 1.04e-06, rel 1.04e-06, kind B)
+anova.rma	rhs	swept	match	A	value	True	True	match	
+anova.rma	adjust	swept	match	A	value	True	True	match	
+anova.rma	digits	swept	match	A	value	True	True	match	
+anova.rma	refit	swept	match	B	value	True	True	match	
+anova.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+as.data.frame.anova.rma	x	in_base	match	A	value				
+as.data.frame.anova.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+as.data.frame.confint.rma	x	in_base	match	B	value				
+as.data.frame.confint.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+as.data.frame.list.anova.rma	x	in_base	match	A	value				
+as.data.frame.list.anova.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+as.data.frame.list.confint.rma	x	in_base	match	B	value				
+as.data.frame.list.confint.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+as.data.frame.list.rma	x	in_base	match	A	value				
+as.data.frame.list.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+as.data.frame.vif.rma	x	in_base	match	A	value				
+as.data.frame.vif.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+as.matrix.list.rma	x	in_base	match	A	value				
+as.matrix.list.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+baujat	x	in_base	match	A	trace				
+baujat	...	dots	not_swept						"..." is not a named formal; no value is given
+baujat.rma	x	in_base	match	A	trace				
+baujat.rma	xlim	swept	match	A	trace	True	True	match	
+baujat.rma	ylim	swept	match	A	trace	True	True	match	
+baujat.rma	xlab	swept	match	A	trace	True	True	match	
+baujat.rma	ylab	swept	match	A	trace	True	True	match	
+baujat.rma	cex	swept	match	A	trace	False	False	match	
+baujat.rma	symbol	swept	match	A	trace	True	True	match	
+baujat.rma	grid	swept	match	A	trace	True	True	match	
+baujat.rma	progbar	swept	match	A	trace	False	False	match	
+baujat.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+BIC.matreg	object	in_base	match	A	value				
+BIC.matreg	...	dots	not_swept						"..." is not a named formal; no value is given
+BIC.matreg	REML	swept	match	A	value	True	True	match	
+BIC.rma	object	in_base	match	B	value				
+BIC.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+bldiag	...	dots	not_swept						"..." is not a named formal; no value is given
+bldiag	order	swept	match	A	value	True	True	match	
+blsplit	x	in_base	match	A	value				
+blsplit	cluster	in_base	match	A	value				
+blsplit	fun	swept	match	A	value	True	True	match	
+blsplit	args	swept	match	A	value	True	True	match	
+blsplit	sort	swept	match	A	value	False	False	match	
+blup	x	in_base	match	A	value				
+blup	...	dots	not_swept						"..." is not a named formal; no value is given
+blup.rma.uni	x	in_base	match	A	value				
+blup.rma.uni	level	swept	match	A	value	True	True	match	
+blup.rma.uni	digits	swept	match	A	value	True	True	match	
+blup.rma.uni	transf	swept	match	A	value	True	True	match	
+blup.rma.uni	targs	swept	match	B	value	True	True	match	
+blup.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+cbind.escalc	...	dots	not_swept						"..." is not a named formal; no value is given
+cbind.escalc	deparse.level	swept	match	A	value	False	False	match	
+cmicalc	mi	in_base	match	A	value				
+cmicalc	method	swept	match	A	value	True	True	match	
+coef.deltamethod	object	in_base	match	B	value				
+coef.deltamethod	...	dots	not_swept						"..." is not a named formal; no value is given
+coef.matreg	object	in_base	match	A	value				
+coef.matreg	...	dots	not_swept						"..." is not a named formal; no value is given
+coef.permutest.rma.uni	object	in_base	match	A	value				
+coef.permutest.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+coef.rma	object	in_base	match	A	value				
+coef.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+coef.summary.rma	object	in_base	match	A	value				
+coef.summary.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+confint.matreg	object	in_base	match	A	value				
+confint.matreg	parm	swept	match	A	value	False	False	match	
+confint.matreg	level	swept	match	A	value	True	True	match	
+confint.matreg	digits	swept	match	A	value	True	True	match	
+confint.matreg	...	dots	not_swept						"..." is not a named formal; no value is given
+confint.rma.glmm	object	in_base	both_stop	B	value				Method not available for objects of class "rma.glmm".
+confint.rma.glmm	parm	swept	both_stop	B	value	None	None	both_stop	Method not available for objects of class "rma.glmm".
+confint.rma.glmm	level	swept	both_stop	B	value	None	None	both_stop	Method not available for objects of class "rma.glmm".
+confint.rma.glmm	digits	swept	both_stop	B	value	None	None	both_stop	Method not available for objects of class "rma.glmm".
+confint.rma.glmm	transf	swept	both_stop	B	value	None	None	both_stop	Method not available for objects of class "rma.glmm".
+confint.rma.glmm	targs	swept	both_stop	B	value	None	None	both_stop	Method not available for objects of class "rma.glmm".
+confint.rma.glmm	...	dots	not_swept						"..." is not a named formal; no value is given
+confint.rma.ls	object	in_base	match	B	value				
+confint.rma.ls	parm	not_swept	not_swept						R: confint.rma.ls stops unless parm is missing when alpha is given; the fixed-effects row covers the Wald part
+confint.rma.ls	level	swept	match	B	value	False	False	match	
+confint.rma.ls	fixed	swept	match	B	value	True	True	match	
+confint.rma.ls	alpha	in_base	match	B	value				
+confint.rma.ls	digits	swept	match	B	value	True	True	match	
+confint.rma.ls	transf	swept	match	B	value	False	False	match	
+confint.rma.ls	targs	swept	match	B	value	False	False	match	
+confint.rma.ls	verbose	swept	match	B	value	False	False	match	
+confint.rma.ls	control	swept	match	B	value	False	False	match	
+confint.rma.ls	...	dots	not_swept						"..." is not a named formal; no value is given
+confint.rma.mh	object	in_base	match	A	value				
+confint.rma.mh	parm	swept	match	A	value	False	False	match	
+confint.rma.mh	level	swept	match	A	value	True	True	match	
+confint.rma.mh	digits	swept	match	A	value	True	True	match	
+confint.rma.mh	transf	swept	match	A	value	True	True	match	
+confint.rma.mh	targs	swept	match	B	value	True	True	match	
+confint.rma.mh	...	dots	not_swept						"..." is not a named formal; no value is given
+confint.rma.mv	object	in_base	match	B	value				
+confint.rma.mv	parm	swept	match	B	value	True	True	match	
+confint.rma.mv	level	swept	match	B	value	True	True	match	
+confint.rma.mv	fixed	swept	match	B	value	True	True	match	
+confint.rma.mv	sigma2	in_base	match	B	value				
+confint.rma.mv	tau2	swept	match	B	value	True	True	match	
+confint.rma.mv	rho	swept	match	B	value	True	True	match	
+confint.rma.mv	gamma2	swept	match	B	value	True	True	match	
+confint.rma.mv	phi	swept	match	B	value	True	True	match	
+confint.rma.mv	digits	swept	match	B	value	True	True	match	
+confint.rma.mv	transf	swept	match	B	value	False	False	match	
+confint.rma.mv	targs	swept	match	B	value	False	False	match	
+confint.rma.mv	verbose	swept	match	B	value	False	False	match	
+confint.rma.mv	control	swept	match	B	value	True	True	match	
+confint.rma.mv	...	dots	not_swept						"..." is not a named formal; no value is given
+confint.rma.peto	object	in_base	match	A	value				
+confint.rma.peto	parm	swept	match	A	value	False	False	match	
+confint.rma.peto	level	swept	match	A	value	True	True	match	
+confint.rma.peto	digits	swept	match	A	value	True	True	match	
+confint.rma.peto	transf	swept	match	A	value	True	True	match	
+confint.rma.peto	targs	swept	match	B	value	True	True	match	
+confint.rma.peto	...	dots	not_swept						"..." is not a named formal; no value is given
+confint.rma.uni	object	in_base	match	B	value				
+confint.rma.uni	parm	swept	match	B	value	False	False	match	
+confint.rma.uni	level	swept	match	B	value	True	True	match	
+confint.rma.uni	fixed	swept	match	B	value	True	True	match	
+confint.rma.uni	random	swept	match	B	value	True	True	match	
+confint.rma.uni	type	swept	match	B	value	True	True	match	
+confint.rma.uni	digits	swept	match	B	value	True	True	match	
+confint.rma.uni	transf	swept	match	B	value	False	False	match	
+confint.rma.uni	targs	swept	match	B	value	True	True	match	
+confint.rma.uni	verbose	swept	match	B	value	False	False	match	
+confint.rma.uni	control	swept	match	B	value	True	True	match	
+confint.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+confint.rma.uni.selmodel	object	in_base	differs	B	value				numbers: random[3]: port 3.7694675733002407, R 3.71823273173212 (abs gap 0.0512, rel 0.0138, kind B)
+confint.rma.uni.selmodel	parm	swept	match	B	value	True	True	differs	
+confint.rma.uni.selmodel	level	swept	match	B	value	True	True	differs	
+confint.rma.uni.selmodel	fixed	swept	match	B	value	True	True	differs	
+confint.rma.uni.selmodel	tau2	swept	match	B	value	True	True	differs	
+confint.rma.uni.selmodel	delta	in_base	differs	B	value				numbers: random[3]: port 3.7694675733002407, R 3.71823273173212 (abs gap 0.0512, rel 0.0138, kind B)
+confint.rma.uni.selmodel	digits	swept	differs	B	value	True	True	differs	numbers: random[3]: port 3.7694675733002407, R 3.71823273173212 (abs gap 0.0512, rel 0.0138, kind B)
+confint.rma.uni.selmodel	transf	swept	differs	B	value	False	False	differs	numbers: random[3]: port 3.7694675733002407, R 3.71823273173212 (abs gap 0.0512, rel 0.0138, kind B)
+confint.rma.uni.selmodel	targs	swept	differs	B	value	False	False	differs	numbers: random[3]: port 3.7694675733002407, R 3.71823273173212 (abs gap 0.0512, rel 0.0138, kind B)
+confint.rma.uni.selmodel	verbose	swept	differs	B	value	False	False	differs	numbers: random[3]: port 3.7694675733002407, R 3.71823273173212 (abs gap 0.0512, rel 0.0138, kind B)
+confint.rma.uni.selmodel	control	swept	differs	B	value	True	True	differs	numbers: random[3]: port 3.7695480196169227, R 3.71820585561047 (abs gap 0.0513, rel 0.0138, kind B)
+confint.rma.uni.selmodel	...	dots	not_swept						"..." is not a named formal; no value is given
+contrmat	data	in_base	match	A	value				
+contrmat	grp1	in_base	match	A	value				
+contrmat	grp2	in_base	match	A	value				
+contrmat	last	swept	match	A	value	False	False	match	
+contrmat	shorten	swept	match	A	value	False	False	match	
+contrmat	minlen	swept	match	A	value	False	False	match	
+contrmat	check	swept	match	A	value	False	False	match	
+contrmat	append	swept	match	A	value	True	True	match	
+conv.2x2	ori	swept	match	A	value	True	True	match	
+conv.2x2	ri	in_base	match	A	value				
+conv.2x2	x2i	swept	match	A	value	True	True	match	
+conv.2x2	ni	in_base	match	A	value				
+conv.2x2	n1i	in_base	match	A	value				
+conv.2x2	n2i	in_base	match	A	value				
+conv.2x2	sens	swept	match	A	value	True	True	match	
+conv.2x2	spec	swept	match	A	value	True	True	match	
+conv.2x2	ppv	swept	match	A	value	True	True	match	
+conv.2x2	npv	swept	match	A	value	True	True	match	
+conv.2x2	correct	swept	match	A	value	True	True	match	
+conv.2x2	drop01	swept	match	A	value	False	False	match	
+conv.2x2	data	swept	match	A	value	True	True	match	
+conv.2x2	include	swept	match	A	value	True	True	match	
+conv.2x2	var.names	swept	match	A	value	True	True	match	
+conv.2x2	append	swept	match	A	value	False	False	match	
+conv.2x2	replace	swept	match	A	value	True	True	match	
+conv.2x2	...	dots	not_swept						"..." is not a named formal; no value is given
+conv.delta	yi	in_base	match	B	value				
+conv.delta	vi	in_base	match	B	value				
+conv.delta	ni	swept	match	B	value	False	True	match	
+conv.delta	data	swept	match	B	value	True	True	match	
+conv.delta	include	swept	match	B	value	False	False	match	
+conv.delta	transf	in_base	match	B	value				
+conv.delta	var.names	swept	match	B	value	True	True	match	
+conv.delta	append	swept	match	B	value	False	False	match	
+conv.delta	replace	swept	match	B	value	True	True	match	
+conv.delta	...	dots	not_swept						"..." is not a named formal; no value is given
+conv.fivenum	min	in_base	match	A	value				
+conv.fivenum	q1	in_base	match	A	value				
+conv.fivenum	median	in_base	match	A	value				
+conv.fivenum	q3	in_base	match	A	value				
+conv.fivenum	max	in_base	match	A	value				
+conv.fivenum	n	in_base	match	A	value				
+conv.fivenum	data	swept	match	A	value	True	True	match	
+conv.fivenum	include	swept	match	A	value	False	True	match	
+conv.fivenum	method	swept	match	A	value	False	False	match	
+conv.fivenum	dist	swept	match	A	value	True	True	match	
+conv.fivenum	transf	swept	match	A	value	False	False	match	
+conv.fivenum	test	swept	match	A	value	True	True	match	
+conv.fivenum	var.names	swept	match	A	value	True	True	match	
+conv.fivenum	append	swept	match	A	value	False	False	match	
+conv.fivenum	replace	swept	match	A	value	True	True	match	
+conv.fivenum	...	dots	not_swept						"..." is not a named formal; no value is given
+conv.wald	out	in_base	match	A	value				
+conv.wald	ci.lb	in_base	match	A	value				
+conv.wald	ci.ub	in_base	match	A	value				
+conv.wald	zval	swept	match	A	value	True	True	match	
+conv.wald	pval	swept	match	A	value	True	True	match	
+conv.wald	n	swept	match	A	value	True	True	match	
+conv.wald	data	swept	match	A	value	True	True	match	
+conv.wald	include	swept	match	A	value	True	True	match	
+conv.wald	level	swept	match	A	value	True	True	match	
+conv.wald	transf	swept	match	A	value	True	True	match	
+conv.wald	check	swept	match	A	value	False	False	match	
+conv.wald	var.names	swept	match	A	value	True	True	match	
+conv.wald	append	swept	match	A	value	False	False	match	
+conv.wald	replace	swept	match	A	value	True	True	match	
+conv.wald	...	dots	not_swept						"..." is not a named formal; no value is given
+cooks.distance.rma.mv	model	in_base	match	B	value				
+cooks.distance.rma.mv	progbar	swept	match	B	value	False	False	match	
+cooks.distance.rma.mv	cluster	swept	match	B	value	True	True	match	
+cooks.distance.rma.mv	reestimate	swept	match	B	value	True	True	match	
+cooks.distance.rma.mv	parallel	swept	match	B	value	False	False	match	
+cooks.distance.rma.mv	ncpus	swept	match	B	value	False	False	match	
+cooks.distance.rma.mv	cl	not_swept	not_swept						needs a cluster object of R package parallel; no value can be given to both sides
+cooks.distance.rma.mv	...	dots	not_swept						"..." is not a named formal; no value is given
+cooks.distance.rma.uni	model	in_base	match	A	value				
+cooks.distance.rma.uni	progbar	swept	match	A	value	False	False	match	
+cooks.distance.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+cumul	x	in_base	match	A	value				
+cumul	...	dots	not_swept						"..." is not a named formal; no value is given
+cumul.rma.mh	x	in_base	match	A	value				
+cumul.rma.mh	order	swept	match	A	value	True	True	match	
+cumul.rma.mh	digits	swept	match	A	value	True	True	match	
+cumul.rma.mh	transf	swept	match	A	value	True	True	match	
+cumul.rma.mh	targs	swept	match	A	value	True	True	match	
+cumul.rma.mh	collapse	swept	match	A	value	True	True	match	
+cumul.rma.mh	progbar	swept	match	A	value	False	False	match	
+cumul.rma.mh	...	dots	not_swept						"..." is not a named formal; no value is given
+cumul.rma.peto	x	in_base	match	A	value				
+cumul.rma.peto	order	swept	match	A	value	True	True	match	
+cumul.rma.peto	digits	swept	match	A	value	True	True	match	
+cumul.rma.peto	transf	swept	match	A	value	True	True	match	
+cumul.rma.peto	targs	swept	match	A	value	True	True	match	
+cumul.rma.peto	collapse	swept	match	A	value	True	True	match	
+cumul.rma.peto	progbar	swept	match	A	value	False	False	match	
+cumul.rma.peto	...	dots	not_swept						"..." is not a named formal; no value is given
+cumul.rma.uni	x	in_base	match	A	value				
+cumul.rma.uni	order	swept	match	A	value	True	True	match	
+cumul.rma.uni	digits	swept	match	A	value	True	True	match	
+cumul.rma.uni	transf	swept	match	A	value	True	True	match	
+cumul.rma.uni	targs	swept	match	A	value	True	True	match	
+cumul.rma.uni	collapse	swept	match	A	value	True	True	match	
+cumul.rma.uni	progbar	swept	match	A	value	False	False	match	
+cumul.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+deltamethod	x	in_base	match	B	value				
+deltamethod	vcov	in_base	match	B	value				
+deltamethod	fun	in_base	match	B	value				
+deltamethod	order	swept	match	B	value	True	True	match	
+deltamethod	level	swept	match	B	value	True	True	match	
+deltamethod	H0	swept	match	B	value	True	True	match	
+deltamethod	digits	swept	match	B	value	True	True	match	
+deviance.rma	object	in_base	match	B	value				
+deviance.rma	REML	swept	match	B	value	True	True	match	
+deviance.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+df.residual.rma	object	in_base	match	A	value				
+df.residual.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+dfbetas.rma.mv	model	in_base	match	B	value				
+dfbetas.rma.mv	progbar	swept	match	B	value	False	False	match	
+dfbetas.rma.mv	cluster	swept	match	B	value	True	True	match	
+dfbetas.rma.mv	reestimate	swept	match	B	value	True	True	match	
+dfbetas.rma.mv	parallel	swept	match	B	value	False	False	match	
+dfbetas.rma.mv	ncpus	swept	match	B	value	False	False	match	
+dfbetas.rma.mv	cl	not_swept	not_swept						needs a cluster object of R package parallel; no value can be given to both sides
+dfbetas.rma.mv	...	dots	not_swept						"..." is not a named formal; no value is given
+dfbetas.rma.uni	model	in_base	match	A	value				
+dfbetas.rma.uni	progbar	swept	match	A	value	False	False	match	
+dfbetas.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+dfround	x	in_base	match	A	value				
+dfround	digits	in_base	match	A	value				
+dfround	drop0	swept	match	A	value	True	True	match	
+emmprep	x	not_swept	not_swept						R package emmeans is not used in this lane (package 4, lane jl-emmprep, owns emmprep)
+emmprep	verbose	not_swept	not_swept						as for x: package 4 owns emmprep
+emmprep	...	dots	not_swept						"..." is not a named formal; no value is given
+escalc	measure	in_base	match	A	value				
+escalc	ai	in_base	match	A	value				
+escalc	bi	in_base	match	A	value				
+escalc	ci	in_base	match	A	value				
+escalc	di	in_base	match	A	value				
+escalc	n1i	swept	match	A	value	False	False	match	
+escalc	n2i	swept	match	A	value	False	False	match	
+escalc	x1i	swept	match	A	value	True	True	match	
+escalc	x2i	swept	match	A	value	True	True	match	
+escalc	t1i	swept	match	A	value	True	True	match	
+escalc	t2i	swept	match	A	value	True	True	match	
+escalc	m1i	swept	match	A	value	True	True	match	
+escalc	m2i	swept	match	A	value	True	True	match	
+escalc	sd1i	swept	match	A	value	True	True	match	
+escalc	sd2i	swept	match	A	value	True	True	match	
+escalc	xi	swept	match	A	value	True	True	match	
+escalc	mi	swept	match	A	value	True	True	match	
+escalc	ri	swept	match	A	value	True	True	match	
+escalc	ti	swept	match	A	value	True	True	match	
+escalc	fi	swept	match	A	value	True	True	match	
+escalc	pi	swept	match	A	value	True	True	match	
+escalc	sdi	swept	match	A	value	True	True	match	
+escalc	r2i	swept	match	A	value	True	True	match	
+escalc	mini	swept	match	A	value	True	True	match	
+escalc	maxi	swept	match	A	value	True	True	match	
+escalc	ni	swept	match	A	value	True	True	match	
+escalc	yi	swept	match	A	value	True	True	match	
+escalc	vi	swept	match	A	value	True	True	match	
+escalc	sei	swept	match	A	value	True	True	match	
+escalc	data	swept	match	A	value	True	True	match	
+escalc	slab	swept	match	A	value	False	False	match	
+escalc	flip	swept	match	A	value	True	True	match	
+escalc	subset	swept	match	A	value	True	True	match	
+escalc	include	swept	match	A	value	True	True	match	
+escalc	add	swept	match	A	value	False	False	match	
+escalc	to	swept	match	A	value	True	True	match	
+escalc	drop00	swept	match	A	value	False	False	match	
+escalc	vtype	swept	match	A	value	True	True	match	
+escalc	correct	swept	match	A	value	True	True	match	
+escalc	cutoff	swept	match	A	value	True	True	match	
+escalc	var.names	swept	match	A	value	True	True	match	
+escalc	add.measure	swept	match	A	value	True	True	match	
+escalc	append	swept	match	A	value	False	False	match	
+escalc	replace	swept	match	A	value	True	True	match	
+escalc	digits	swept	match	A	value	True	True	match	
+escalc	...	dots	not_swept						"..." is not a named formal; no value is given
+fitstats	object	in_base	match	B	value				
+fitstats	...	dots	not_swept						"..." is not a named formal; no value is given
+fitstats.rma	object	in_base	match	B	value				
+fitstats.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+fitstats.rma	REML	swept	match	B	value	True	True	match	
+fitted.rma	object	in_base	match	A	value				
+fitted.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+fmtp	p	in_base	match	A	value				
+fmtp	digits	swept	match	A	value	True	True	match	
+fmtp	pname	swept	match	A	value	True	True	match	
+fmtp	equal	swept	match	A	value	True	True	match	
+fmtp	sep	swept	match	A	value	True	True	match	
+fmtp	add0	swept	match	A	value	True	True	match	
+fmtp	quote	swept	match	A	value	True	True	match	
+fmtp2	p	in_base	match	A	value				
+fmtp2	cutoff	swept	match	A	value	True	True	match	
+fmtp2	pname	swept	match	A	value	True	True	match	
+fmtp2	sep	swept	match	A	value	True	True	match	
+fmtp2	add0	swept	match	A	value	True	True	match	
+fmtp2	quote	swept	match	A	value	True	True	match	
+fmtt	val	in_base	match	A	value				
+fmtt	tname	in_base	match	A	value				
+fmtt	df	swept	match	A	value	True	True	match	
+fmtt	df1	swept	match	A	value	True	True	match	
+fmtt	df2	swept	match	A	value	True	True	match	
+fmtt	pval	in_base	match	A	value				
+fmtt	digits	swept	match	A	value	True	True	match	
+fmtt	pname	swept	match	A	value	True	True	match	
+fmtt	format	swept	match	A	value	False	False	match	
+fmtt	sep	swept	match	A	value	True	True	match	
+fmtt	quote	swept	match	A	value	True	True	match	
+fmtt	call	swept	match	A	value	True	True	match	
+fmtt	...	dots	not_swept						"..." is not a named formal; no value is given
+fmtx	x	in_base	match	A	value				
+fmtx	digits	swept	match	A	value	True	True	match	
+fmtx	flag	swept	match	A	value	True	True	match	
+fmtx	quote	swept	match	A	value	True	True	match	
+fmtx	...	dots	not_swept						"..." is not a named formal; no value is given
+forest	x	in_base	match	A	trace				
+forest	...	dots	not_swept						"..." is not a named formal; no value is given
+forest.cumul.rma	x	in_base	match	A	trace				
+forest.cumul.rma	annotate	swept	match	A	trace	True	True	match	
+forest.cumul.rma	header	swept	match	A	trace	True	True	match	
+forest.cumul.rma	xlim	swept	match	A	trace	True	True	match	
+forest.cumul.rma	alim	swept	match	A	trace	True	True	match	
+forest.cumul.rma	olim	swept	match	A	trace	True	True	match	
+forest.cumul.rma	ylim	swept	match	A	trace	True	True	match	
+forest.cumul.rma	at	swept	match	A	trace	True	True	match	
+forest.cumul.rma	steps	swept	match	A	trace	True	True	match	
+forest.cumul.rma	refline	swept	match	A	trace	True	True	match	
+forest.cumul.rma	digits	swept	match	A	trace	True	True	match	
+forest.cumul.rma	width	swept	match	A	trace	True	True	match	
+forest.cumul.rma	xlab	swept	match	A	trace	True	True	match	
+forest.cumul.rma	ilab	swept	match	A	trace	True	True	match	
+forest.cumul.rma	ilab.lab	swept	match	A	trace	True	True	match	
+forest.cumul.rma	ilab.xpos	swept	match	A	trace	True	True	match	
+forest.cumul.rma	ilab.pos	swept	match	A	trace	True	True	match	
+forest.cumul.rma	transf	swept	match	A	trace	True	True	match	
+forest.cumul.rma	atransf	swept	match	A	trace	True	True	match	
+forest.cumul.rma	targs	swept	match	A	trace	True	True	match	
+forest.cumul.rma	rows	swept	match	A	trace	True	True	match	
+forest.cumul.rma	efac	swept	match	A	trace	True	True	match	
+forest.cumul.rma	pch	swept	match	A	trace	True	True	match	
+forest.cumul.rma	psize	swept	match	A	trace	True	True	match	
+forest.cumul.rma	col	swept	match	A	trace	True	True	match	
+forest.cumul.rma	colci	swept	match	A	trace	True	True	match	
+forest.cumul.rma	shade	swept	match	A	trace	True	True	match	
+forest.cumul.rma	colshade	swept	match	A	trace	False	False	match	
+forest.cumul.rma	lty	swept	match	A	trace	True	True	match	
+forest.cumul.rma	fonts	swept	match	A	trace	False	True	match	
+forest.cumul.rma	cex	swept	match	A	trace	True	True	match	
+forest.cumul.rma	cex.lab	swept	match	A	trace	True	True	match	
+forest.cumul.rma	cex.axis	swept	match	A	trace	True	True	match	
+forest.cumul.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+forest.default	x	in_base	match	A	trace				
+forest.default	vi	in_base	match	A	trace				
+forest.default	sei	swept	match	A	trace	False	True	match	
+forest.default	ci.lb	swept	match	A	trace	True	True	match	
+forest.default	ci.ub	swept	match	A	trace	True	True	match	
+forest.default	annotate	swept	match	A	trace	True	True	match	
+forest.default	showweights	swept	match	A	trace	True	True	match	
+forest.default	header	swept	match	A	trace	True	True	match	
+forest.default	xlim	swept	match	A	trace	True	True	match	
+forest.default	alim	swept	match	A	trace	True	True	match	
+forest.default	olim	swept	match	A	trace	True	True	match	
+forest.default	ylim	swept	match	A	trace	True	True	match	
+forest.default	at	swept	match	A	trace	True	True	match	
+forest.default	steps	swept	match	A	trace	True	True	match	
+forest.default	level	swept	match	A	trace	True	True	match	
+forest.default	refline	swept	match	A	trace	True	True	match	
+forest.default	digits	swept	match	A	trace	True	True	match	
+forest.default	width	swept	match	A	trace	True	True	match	
+forest.default	xlab	swept	match	A	trace	True	True	match	
+forest.default	slab	swept	match	A	trace	True	True	match	
+forest.default	ilab	swept	match	A	trace	True	True	match	
+forest.default	ilab.lab	swept	match	A	trace	True	True	match	
+forest.default	ilab.xpos	swept	match	A	trace	True	True	match	
+forest.default	ilab.pos	swept	match	A	trace	True	True	match	
+forest.default	order	swept	match	A	trace	True	True	match	
+forest.default	subset	swept	match	A	trace	True	True	match	
+forest.default	transf	swept	match	A	trace	True	True	match	
+forest.default	atransf	swept	match	A	trace	True	True	match	
+forest.default	targs	swept	match	A	trace	True	True	match	
+forest.default	rows	swept	match	A	trace	True	True	match	
+forest.default	efac	swept	match	A	trace	True	True	match	
+forest.default	pch	swept	match	A	trace	True	True	match	
+forest.default	psize	swept	match	A	trace	True	True	match	
+forest.default	plim	swept	match	A	trace	True	True	match	
+forest.default	col	swept	match	A	trace	True	True	match	
+forest.default	colci	swept	match	A	trace	True	True	match	
+forest.default	shade	swept	match	A	trace	True	True	match	
+forest.default	colshade	swept	match	A	trace	False	False	match	
+forest.default	lty	swept	match	A	trace	True	True	match	
+forest.default	fonts	swept	match	A	trace	False	True	match	
+forest.default	cex	swept	match	A	trace	True	True	match	
+forest.default	cex.lab	swept	match	A	trace	True	True	match	
+forest.default	cex.axis	swept	match	A	trace	True	True	match	
+forest.default	...	dots	not_swept						"..." is not a named formal; no value is given
+forest.rma	x	in_base	match	A	trace				
+forest.rma	annotate	swept	match	A	trace	True	True	match	
+forest.rma	addfit	swept	match	A	trace	True	True	match	
+forest.rma	addpred	swept	match	A	trace	True	True	match	
+forest.rma	predstyle	swept	match	A	trace	True	True	match	
+forest.rma	preddist	swept	match	A	trace	True	True	match	
+forest.rma	showweights	swept	match	A	trace	True	True	match	
+forest.rma	header	swept	match	A	trace	True	True	match	
+forest.rma	xlim	swept	match	A	trace	True	True	match	
+forest.rma	alim	swept	match	A	trace	True	True	match	
+forest.rma	olim	swept	match	A	trace	True	True	match	
+forest.rma	ylim	swept	match	A	trace	True	True	match	
+forest.rma	predlim	swept	match	A	trace	True	True	match	
+forest.rma	at	swept	match	A	trace	True	True	match	
+forest.rma	steps	swept	match	A	trace	True	True	match	
+forest.rma	level	swept	match	A	trace	True	True	match	
+forest.rma	refline	swept	match	A	trace	True	True	match	
+forest.rma	digits	swept	match	A	trace	True	True	match	
+forest.rma	width	swept	match	A	trace	True	True	match	
+forest.rma	xlab	swept	match	A	trace	True	True	match	
+forest.rma	slab	swept	match	A	trace	True	True	match	
+forest.rma	mlab	swept	match	A	trace	True	True	match	
+forest.rma	ilab	swept	match	A	trace	True	True	match	
+forest.rma	ilab.lab	swept	match	A	trace	True	True	match	
+forest.rma	ilab.xpos	swept	match	A	trace	True	True	match	
+forest.rma	ilab.pos	swept	match	A	trace	True	True	match	
+forest.rma	order	swept	match	A	trace	True	True	match	
+forest.rma	transf	swept	match	A	trace	True	True	match	
+forest.rma	atransf	swept	match	A	trace	True	True	match	
+forest.rma	targs	swept	match	A	trace	True	True	match	
+forest.rma	rows	swept	match	A	trace	True	True	match	
+forest.rma	efac	swept	match	A	trace	True	True	match	
+forest.rma	pch	swept	match	A	trace	True	True	match	
+forest.rma	psize	swept	match	A	trace	True	True	match	
+forest.rma	plim	swept	match	A	trace	True	True	match	
+forest.rma	colout	swept	match	A	trace	True	True	match	
+forest.rma	colci	swept	match	A	trace	True	True	match	
+forest.rma	col	swept	match	A	trace	True	True	match	
+forest.rma	border	swept	match	A	trace	True	True	match	
+forest.rma	shade	swept	match	A	trace	True	True	match	
+forest.rma	colshade	swept	match	A	trace	False	False	match	
+forest.rma	lty	swept	match	A	trace	True	True	match	
+forest.rma	fonts	swept	match	A	trace	False	True	match	
+forest.rma	cex	swept	match	A	trace	True	True	match	
+forest.rma	cex.lab	swept	match	A	trace	True	True	match	
+forest.rma	cex.axis	swept	match	A	trace	True	True	match	
+forest.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+formula.rma	x	in_base	match	A	value				
+formula.rma	type	swept	match	A	value	True	True	match	
+formula.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+fsn	x	in_base	match	A	value				
+fsn	vi	in_base	match	A	value				
+fsn	sei	swept	match	A	value	False	False	match	
+fsn	subset	swept	match	A	value	True	True	match	
+fsn	data	swept	match	A	value	False	False	match	
+fsn	type	swept	match	A	value	True	True	match	
+fsn	alpha	swept	match	A	value	True	True	match	
+fsn	target	swept	match	A	value	True	True	match	
+fsn	method	swept	match	B	value	True	True	match	
+fsn	exact	swept	match	B	value	True	True	match	
+fsn	verbose	swept	match	A	value	False	False	match	
+fsn	digits	swept	match	A	value	True	True	match	
+fsn	...	dots	not_swept						"..." is not a named formal; no value is given
+funnel	x	in_base	match	A	trace				
+funnel	...	dots	not_swept						"..." is not a named formal; no value is given
+funnel.default	x	in_base	match	A	trace				
+funnel.default	vi	in_base	match	A	trace				
+funnel.default	sei	swept	match	A	trace	False	True	match	
+funnel.default	ni	swept	match	A	trace	True	True	match	
+funnel.default	subset	swept	match	A	trace	True	True	match	
+funnel.default	yaxis	swept	match	A	trace	True	True	match	
+funnel.default	xlim	swept	match	A	trace	True	True	match	
+funnel.default	ylim	swept	match	A	trace	True	True	match	
+funnel.default	xlab	swept	match	A	trace	True	True	match	
+funnel.default	ylab	swept	match	A	trace	True	True	match	
+funnel.default	slab	swept	match	A	trace	True	True	match	
+funnel.default	steps	swept	match	A	trace	True	True	match	
+funnel.default	at	swept	match	A	trace	True	True	match	
+funnel.default	atransf	swept	match	A	trace	True	True	match	
+funnel.default	targs	swept	match	A	trace	True	True	match	
+funnel.default	digits	swept	match	A	trace	True	True	match	
+funnel.default	level	swept	match	A	trace	True	True	match	
+funnel.default	back	swept	match	A	trace	True	True	match	
+funnel.default	shade	swept	match	A	trace	True	True	match	
+funnel.default	hlines	swept	match	A	trace	True	True	match	
+funnel.default	refline	swept	match	A	trace	True	True	match	
+funnel.default	lty	swept	match	A	trace	True	True	match	
+funnel.default	pch	swept	match	A	trace	True	True	match	
+funnel.default	col	swept	match	A	trace	True	True	match	
+funnel.default	bg	swept	match	A	trace	True	True	match	
+funnel.default	label	swept	match	A	trace	True	True	match	
+funnel.default	offset	swept	match	A	trace	True	True	match	
+funnel.default	legend	swept	match	A	trace	True	True	match	
+funnel.default	...	dots	not_swept						"..." is not a named formal; no value is given
+funnel.rma	x	in_base	match	A	trace				
+funnel.rma	yaxis	swept	match	A	trace	True	True	match	
+funnel.rma	xlim	swept	match	A	trace	True	True	match	
+funnel.rma	ylim	swept	match	A	trace	True	True	match	
+funnel.rma	xlab	swept	match	A	trace	True	True	match	
+funnel.rma	ylab	swept	match	A	trace	True	True	match	
+funnel.rma	slab	swept	match	A	trace	True	True	match	
+funnel.rma	steps	swept	match	A	trace	True	True	match	
+funnel.rma	at	swept	match	A	trace	True	True	match	
+funnel.rma	atransf	swept	match	A	trace	True	True	match	
+funnel.rma	targs	swept	match	A	trace	True	True	match	
+funnel.rma	digits	swept	match	A	trace	True	True	match	
+funnel.rma	level	swept	match	A	trace	True	True	match	
+funnel.rma	addtau2	swept	match	A	trace	True	True	match	
+funnel.rma	type	swept	match	A	trace	True	True	match	
+funnel.rma	back	swept	match	A	trace	True	True	match	
+funnel.rma	shade	swept	match	A	trace	True	True	match	
+funnel.rma	hlines	swept	match	A	trace	True	True	match	
+funnel.rma	refline	swept	match	A	trace	True	True	match	
+funnel.rma	lty	swept	match	A	trace	True	True	match	
+funnel.rma	pch	swept	match	A	trace	True	True	match	
+funnel.rma	pch.fill	swept	match	A	trace	True	True	match	
+funnel.rma	col	swept	match	A	trace	True	True	match	
+funnel.rma	bg	swept	match	A	trace	True	True	match	
+funnel.rma	label	swept	match	A	trace	True	True	match	
+funnel.rma	offset	swept	match	A	trace	True	True	match	
+funnel.rma	legend	swept	match	A	trace	True	True	match	
+funnel.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+getmfopt	x	in_base	match	A	value				
+getmfopt	default	swept	match	A	value	True	True	match	
+gosh	x	in_base	match	A	value				
+gosh	...	dots	not_swept						"..." is not a named formal; no value is given
+gosh.rma	x	in_base	match	A	value				
+gosh.rma	subsets	swept	match	A	value	True	True	match	
+gosh.rma	progbar	swept	match	A	value	False	False	match	
+gosh.rma	parallel	swept	match	A	value	False	False	match	
+gosh.rma	ncpus	swept	match	A	value	False	False	match	
+gosh.rma	cl	not_swept	not_swept						needs a cluster object of R package parallel; no value can be given to both sides
+gosh.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+hatvalues.rma.mv	model	in_base	match	B	value				
+hatvalues.rma.mv	type	swept	match	B	value	True	True	match	
+hatvalues.rma.mv	...	dots	not_swept						"..." is not a named formal; no value is given
+hatvalues.rma.uni	model	in_base	match	A	value				
+hatvalues.rma.uni	type	swept	match	A	value	True	True	match	
+hatvalues.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+hc	object	in_base	match	A	value				
+hc	...	dots	not_swept						"..." is not a named formal; no value is given
+hc.rma.uni	object	in_base	match	A	value				
+hc.rma.uni	digits	swept	match	A	value	True	True	match	
+hc.rma.uni	transf	swept	match	A	value	True	True	match	
+hc.rma.uni	targs	swept	match	B	value	True	True	match	
+hc.rma.uni	control	swept	match	A	value	True	True	match	
+hc.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+head.list.rma	x	in_base	match	A	value				
+head.list.rma	n	swept	match	A	value	True	True	match	
+head.list.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+hettest	x	in_base	match	B	value				
+hettest	vi	swept	match	B	value	True	True	match	
+hettest	sei	swept	match	B	value	True	True	match	
+hettest	subset	swept	match	B	value	False	False	match	
+hettest	data	swept	match	B	value	True	True	match	
+hettest	method	swept	match	B	value	False	False	match	
+hettest	test	swept	match	B	value	True	True	match	
+hettest	boot	in_base	match	B	value				
+hettest	progbar	swept	match	B	value	False	False	match	
+hettest	digits	swept	match	B	value	True	True	match	
+hettest	control	swept	match	B	value	False	False	match	
+hettest	...	dots	not_swept						"..." is not a named formal; no value is given
+influence.rma.uni	model	in_base	match	A	value				
+influence.rma.uni	digits	swept	match	A	value	True	True	match	
+influence.rma.uni	progbar	swept	match	A	value	False	False	match	
+influence.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+labbe	x	in_base	match	A	trace				
+labbe	...	dots	not_swept						"..." is not a named formal; no value is given
+labbe.rma	x	in_base	match	A	trace				
+labbe.rma	xlim	swept	match	A	trace	True	True	match	
+labbe.rma	ylim	swept	match	A	trace	True	True	match	
+labbe.rma	lim	swept	match	A	trace	True	True	match	
+labbe.rma	xlab	swept	match	A	trace	True	True	match	
+labbe.rma	ylab	swept	match	A	trace	True	True	match	
+labbe.rma	flip	swept	match	A	trace	True	True	match	
+labbe.rma	ci	swept	match	A	trace	True	True	match	
+labbe.rma	pi	swept	match	A	trace	True	True	match	
+labbe.rma	grid	swept	match	A	trace	True	True	match	
+labbe.rma	legend	swept	match	A	trace	True	True	match	
+labbe.rma	add	swept	match	A	trace	False	False	match	
+labbe.rma	to	swept	match	A	trace	True	True	match	
+labbe.rma	transf	swept	match	A	trace	True	True	match	
+labbe.rma	targs	swept	match	A	trace	True	True	match	
+labbe.rma	pch	swept	match	A	trace	True	True	match	
+labbe.rma	psize	swept	match	A	trace	True	True	match	
+labbe.rma	plim	swept	match	A	trace	True	True	match	
+labbe.rma	col	swept	match	A	trace	True	True	match	
+labbe.rma	bg	swept	match	A	trace	True	True	match	
+labbe.rma	lty	swept	match	A	trace	True	True	match	
+labbe.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+leave1out	x	in_base	match	A	value				
+leave1out	...	dots	not_swept						"..." is not a named formal; no value is given
+leave1out.rma.mh	x	in_base	match	A	value				
+leave1out.rma.mh	cluster	swept	match	A	value	True	True	match	
+leave1out.rma.mh	digits	swept	match	A	value	True	True	match	
+leave1out.rma.mh	transf	swept	match	A	value	True	True	match	
+leave1out.rma.mh	targs	swept	match	A	value	True	True	match	
+leave1out.rma.mh	progbar	swept	match	A	value	False	False	match	
+leave1out.rma.mh	...	dots	not_swept						"..." is not a named formal; no value is given
+leave1out.rma.peto	x	in_base	match	A	value				
+leave1out.rma.peto	cluster	swept	match	A	value	True	True	match	
+leave1out.rma.peto	digits	swept	match	A	value	True	True	match	
+leave1out.rma.peto	transf	swept	match	A	value	True	True	match	
+leave1out.rma.peto	targs	swept	match	A	value	True	True	match	
+leave1out.rma.peto	progbar	swept	match	A	value	False	False	match	
+leave1out.rma.peto	...	dots	not_swept						"..." is not a named formal; no value is given
+leave1out.rma.uni	x	in_base	match	A	value				
+leave1out.rma.uni	cluster	swept	match	A	value	True	True	match	
+leave1out.rma.uni	digits	swept	match	A	value	True	True	match	
+leave1out.rma.uni	transf	swept	match	A	value	True	True	match	
+leave1out.rma.uni	targs	swept	match	A	value	True	True	match	
+leave1out.rma.uni	progbar	swept	match	A	value	False	False	match	
+leave1out.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+llplot	measure	in_base	match	A	trace				
+llplot	yi	in_base	match	A	trace				
+llplot	vi	in_base	match	A	trace				
+llplot	sei	swept	match	A	trace	False	True	match	
+llplot	ai	swept	match	A	trace	True	True	match	
+llplot	bi	swept	match	A	trace	True	True	match	
+llplot	ci	swept	match	A	trace	True	True	match	
+llplot	di	swept	match	A	trace	True	True	match	
+llplot	n1i	swept	match	A	trace	True	True	match	
+llplot	n2i	swept	match	A	trace	True	True	match	
+llplot	data	swept	match	A	trace	False	False	match	
+llplot	subset	swept	both_stop	A	trace	None	None	match	object 'id0' not found
+llplot	drop00	swept	match	A	trace	True	True	match	
+llplot	xvals	swept	match	A	trace	True	True	match	
+llplot	xlim	swept	match	A	trace	True	True	match	
+llplot	ylim	swept	match	A	trace	True	True	match	
+llplot	xlab	swept	match	A	trace	True	True	match	
+llplot	ylab	swept	match	A	trace	True	True	match	
+llplot	scale	swept	match	A	trace	True	True	match	
+llplot	lty	swept	match	A	trace	True	True	match	
+llplot	lwd	swept	match	A	trace	True	True	match	
+llplot	col	swept	match	A	trace	True	True	match	
+llplot	level	swept	match	A	trace	True	True	match	
+llplot	refline	swept	match	A	trace	True	True	match	
+llplot	...	dots	not_swept						"..." is not a named formal; no value is given
+logLik.matreg	object	in_base	match	A	value				
+logLik.matreg	REML	swept	match	A	value	True	True	match	
+logLik.matreg	...	dots	not_swept						"..." is not a named formal; no value is given
+logLik.rma	object	in_base	match	B	value				
+logLik.rma	REML	swept	match	B	value	True	True	match	
+logLik.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+matreg	y	in_base	match	A	value				
+matreg	x	in_base	match	A	value				
+matreg	R	in_base	match	A	value				
+matreg	n	in_base	match	A	value				
+matreg	V	swept	match	A	value	True	True	match	
+matreg	cov	swept	match	A	value	True	True	match	
+matreg	means	swept	match	A	value	True	True	match	
+matreg	ztor	swept	match	A	value	True	True	match	
+matreg	nearpd	swept	match	A	value	False	False	match	
+matreg	level	swept	match	A	value	True	True	match	
+matreg	digits	swept	match	A	value	True	True	match	
+matreg	...	dots	not_swept						"..." is not a named formal; no value is given
+metafor.news	(none)	not_swept	not_swept						metafor.news() has no formal argument and opens the NEWS file of the R package; the port has no counterpart (plan section 1 D)
+model.matrix.rma	object	in_base	match	A	value				
+model.matrix.rma	asdf	swept	match	A	value	True	True	match	
+model.matrix.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+nobs.rma	object	in_base	match	A	value				
+nobs.rma	all	swept	match	A	value	True	True	match	
+nobs.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+pairmat	x	in_base	match	A	value				
+pairmat	btt	in_base	match	A	value				
+pairmat	btt2	swept	match	A	value	True	True	match	
+pairmat	...	dots	not_swept						"..." is not a named formal; no value is given
+permutest	x	in_base	match	A	value				
+permutest	...	dots	not_swept						"..." is not a named formal; no value is given
+permutest.rma.ls	x	in_base	match	B	value				
+permutest.rma.ls	exact	in_base	match	B	value				
+permutest.rma.ls	iter	swept	match	B	value	True	True	match	
+permutest.rma.ls	btt	swept	differs	B	value	True	True	match	numbers: pval_alpha[1]: port 0.7, R 0.6 (abs gap 0.1, rel 0.167, kind B)
+permutest.rma.ls	att	swept	differs	B	value	True	True	match	numbers: se_alpha[1]: port 1.979868930961077, R 1.98012517546043 (abs gap 0.000256, rel 0.000129, kind B)
+permutest.rma.ls	progbar	swept	match	B	value	False	False	match	
+permutest.rma.ls	digits	swept	match	B	value	True	False	match	
+permutest.rma.ls	control	swept	match	B	value	False	False	match	
+permutest.rma.ls	...	dots	not_swept						"..." is not a named formal; no value is given
+permutest.rma.uni	x	in_base	match	A	value				
+permutest.rma.uni	exact	in_base	match	A	value				
+permutest.rma.uni	iter	swept	match	A	value	True	True	match	
+permutest.rma.uni	btt	swept	match	A	value	False	False	match	
+permutest.rma.uni	permci	swept	match	B	value	True	True	match	
+permutest.rma.uni	progbar	swept	match	A	value	False	False	match	
+permutest.rma.uni	digits	swept	match	A	value	True	True	match	
+permutest.rma.uni	control	swept	match	A	value	False	False	match	
+permutest.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+plot.cumul.rma	x	in_base	match	A	trace				
+plot.cumul.rma	yaxis	swept	match	A	trace	True	True	match	
+plot.cumul.rma	xlim	swept	match	A	trace	True	True	match	
+plot.cumul.rma	ylim	swept	match	A	trace	True	True	match	
+plot.cumul.rma	xlab	swept	match	A	trace	True	True	match	
+plot.cumul.rma	ylab	swept	match	A	trace	True	True	match	
+plot.cumul.rma	at	swept	match	A	trace	True	True	match	
+plot.cumul.rma	transf	swept	match	A	trace	True	True	match	
+plot.cumul.rma	atransf	swept	match	A	trace	True	True	match	
+plot.cumul.rma	targs	swept	match	A	trace	True	True	match	
+plot.cumul.rma	digits	swept	match	A	trace	True	True	match	
+plot.cumul.rma	cols	swept	match	A	trace	True	True	match	
+plot.cumul.rma	grid	swept	match	A	trace	True	True	match	
+plot.cumul.rma	pch	swept	match	A	trace	True	True	match	
+plot.cumul.rma	cex	swept	match	A	trace	True	True	match	
+plot.cumul.rma	lwd	swept	match	A	trace	True	True	match	
+plot.cumul.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+plot.gosh.rma	x	in_base	match	A	trace				
+plot.gosh.rma	het	swept	match	A	trace	True	True	match	
+plot.gosh.rma	pch	swept	match	A	trace	True	True	match	
+plot.gosh.rma	cex	swept	match	A	trace	True	True	match	
+plot.gosh.rma	out	swept	match	A	trace	True	True	match	
+plot.gosh.rma	col	swept	match	A	trace	True	True	match	
+plot.gosh.rma	alpha	swept	match	A	trace	True	True	match	
+plot.gosh.rma	border	swept	match	A	trace	True	True	match	
+plot.gosh.rma	xlim	swept	match	A	trace	True	True	match	
+plot.gosh.rma	ylim	swept	match	A	trace	False	False	match	
+plot.gosh.rma	xhist	swept	match	A	trace	True	True	match	
+plot.gosh.rma	yhist	swept	match	A	trace	True	True	match	
+plot.gosh.rma	hh	swept	match	A	trace	True	True	match	
+plot.gosh.rma	breaks	swept	match	A	trace	True	True	match	
+plot.gosh.rma	adjust	swept	match	A	trace	True	True	match	
+plot.gosh.rma	lwd	swept	match	A	trace	True	True	match	
+plot.gosh.rma	labels	swept	match	A	trace	True	True	match	
+plot.gosh.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+plot.infl.rma.uni	x	in_base	match	A	trace				
+plot.infl.rma.uni	plotinf	swept	match	A	trace	True	True	match	
+plot.infl.rma.uni	plotdfbs	swept	match	A	trace	True	True	match	
+plot.infl.rma.uni	dfbsnew	swept	match	A	trace	True	True	match	
+plot.infl.rma.uni	logcov	swept	match	A	trace	True	True	match	
+plot.infl.rma.uni	slab.style	swept	match	A	trace	False	True	match	
+plot.infl.rma.uni	las	swept	match	A	trace	True	True	match	
+plot.infl.rma.uni	pch	swept	match	A	trace	True	True	match	
+plot.infl.rma.uni	bg	swept	match	A	trace	True	True	match	
+plot.infl.rma.uni	bg.infl	swept	match	A	trace	True	True	match	
+plot.infl.rma.uni	col.na	swept	match	A	trace	False	False	match	
+plot.infl.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+plot.permutest.rma.uni	x	in_base	match	A	trace				
+plot.permutest.rma.uni	beta	swept	match	A	trace	False	False	match	
+plot.permutest.rma.uni	alpha	swept	differs	B	trace	True	True	match	trace: call 7 (density) x: value at 69: R=-0.0110851747701872 port=-0.011085087015048747 (abs gap 8.78e-08)
+plot.permutest.rma.uni	QM	swept	match	A	trace	True	True	match	
+plot.permutest.rma.uni	QS	swept	differs	B	trace	True	True	match	trace: call 11 (density) x: value at 69: R=-0.0110851747701872 port=-0.011085087015048747 (abs gap 8.78e-08)
+plot.permutest.rma.uni	breaks	swept	match	A	trace	True	True	match	
+plot.permutest.rma.uni	freq	swept	match	A	trace	True	True	match	
+plot.permutest.rma.uni	col	swept	match	A	trace	True	True	match	
+plot.permutest.rma.uni	border	swept	match	A	trace	True	True	match	
+plot.permutest.rma.uni	col.out	swept	match	A	trace	True	True	match	
+plot.permutest.rma.uni	col.ref	swept	match	A	trace	False	False	match	
+plot.permutest.rma.uni	col.density	swept	match	A	trace	False	False	match	
+plot.permutest.rma.uni	trim	swept	match	A	trace	True	True	match	
+plot.permutest.rma.uni	adjust	swept	match	A	trace	True	True	match	
+plot.permutest.rma.uni	lwd	swept	match	A	trace	True	True	match	
+plot.permutest.rma.uni	legend	swept	match	A	trace	False	False	match	
+plot.permutest.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+plot.profile.rma	x	in_base	match	B	trace				
+plot.profile.rma	xlim	swept	match	B	trace	True	True	match	
+plot.profile.rma	ylim	swept	match	B	trace	True	True	match	
+plot.profile.rma	pch	swept	match	B	trace	True	True	match	
+plot.profile.rma	xlab	swept	match	B	trace	True	True	match	
+plot.profile.rma	ylab	swept	match	B	trace	True	True	match	
+plot.profile.rma	main	swept	match	B	trace	True	True	match	
+plot.profile.rma	refline	swept	match	B	trace	True	True	match	
+plot.profile.rma	cline	swept	match	B	trace	True	True	match	
+plot.profile.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+plot.rma.glmm	x	in_base	both_stop	B	trace				Method not available for objects of class "rma.glmm".
+plot.rma.glmm	qqplot	swept	both_stop	B	trace	None	None	both_stop	Method not available for objects of class "rma.glmm".
+plot.rma.glmm	...	dots	not_swept						"..." is not a named formal; no value is given
+plot.rma.mh	x	in_base	match	A	trace				
+plot.rma.mh	qqplot	swept	match	A	trace	True	True	match	
+plot.rma.mh	...	dots	not_swept						"..." is not a named formal; no value is given
+plot.rma.mv	x	in_base	both_stop	B	trace				Method not available for objects of class "rma.mv".
+plot.rma.mv	qqplot	swept	both_stop	B	trace	None	None	both_stop	Method not available for objects of class "rma.mv".
+plot.rma.mv	...	dots	not_swept						"..." is not a named formal; no value is given
+plot.rma.peto	x	in_base	match	A	trace				
+plot.rma.peto	qqplot	swept	match	A	trace	True	True	match	
+plot.rma.peto	...	dots	not_swept						"..." is not a named formal; no value is given
+plot.rma.uni	x	in_base	match	A	trace				
+plot.rma.uni	qqplot	swept	match	A	trace	True	True	match	
+plot.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+plot.rma.uni.selmodel	x	in_base	match	B	trace				
+plot.rma.uni.selmodel	xlim	swept	match	B	trace	True	True	match	
+plot.rma.uni.selmodel	ylim	swept	match	B	trace	True	True	match	
+plot.rma.uni.selmodel	n	swept	match	B	trace	True	True	match	
+plot.rma.uni.selmodel	prec	swept	match	B	trace	True	True	match	
+plot.rma.uni.selmodel	scale	swept	match	B	trace	True	True	match	
+plot.rma.uni.selmodel	ci	swept	match	B	trace	True	True	match	
+plot.rma.uni.selmodel	reps	swept	match	B	trace	True	True	match	
+plot.rma.uni.selmodel	shade	swept	match	B	trace	True	True	match	
+plot.rma.uni.selmodel	rug	swept	match	B	trace	True	True	match	
+plot.rma.uni.selmodel	add	swept	match	B	trace	True	True	match	
+plot.rma.uni.selmodel	lty	swept	match	B	trace	True	True	match	
+plot.rma.uni.selmodel	lwd	swept	match	B	trace	True	True	match	
+plot.rma.uni.selmodel	...	dots	not_swept						"..." is not a named formal; no value is given
+plot.vif.rma	x	in_base	match	A	trace				
+plot.vif.rma	breaks	swept	match	A	trace	True	True	match	
+plot.vif.rma	freq	swept	match	A	trace	True	True	match	
+plot.vif.rma	col	swept	match	A	trace	True	True	match	
+plot.vif.rma	border	swept	match	A	trace	True	True	match	
+plot.vif.rma	col.out	swept	match	A	trace	True	True	match	
+plot.vif.rma	col.density	swept	match	A	trace	False	False	match	
+plot.vif.rma	trim	swept	match	A	trace	True	True	match	
+plot.vif.rma	adjust	swept	match	A	trace	True	True	match	
+plot.vif.rma	lwd	swept	match	A	trace	True	True	match	
+plot.vif.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+points.regplot	x	in_base	match	A	trace				
+points.regplot	...	dots	not_swept						"..." is not a named formal; no value is given
+predict.matreg	object	in_base	match	A	value				
+predict.matreg	newmods	in_base	match	A	value				
+predict.matreg	intercept	swept	match	A	value	True	True	match	
+predict.matreg	addx	swept	match	A	value	True	True	match	
+predict.matreg	level	swept	match	A	value	True	True	match	
+predict.matreg	adjust	swept	match	A	value	True	True	match	
+predict.matreg	digits	swept	match	A	value	True	True	match	
+predict.matreg	transf	swept	match	A	value	True	True	match	
+predict.matreg	targs	swept	match	A	value	True	True	match	
+predict.matreg	vcov	swept	match	A	value	True	True	match	
+predict.matreg	...	dots	not_swept						"..." is not a named formal; no value is given
+predict.rma	object	in_base	match	A	value				
+predict.rma	newmods	swept	match	A	value	True	True	match	
+predict.rma	intercept	swept	match	A	value	True	True	match	
+predict.rma	tau2.levels	swept	match	B	value	True	True	match	
+predict.rma	gamma2.levels	swept	match	B	value	True	True	match	
+predict.rma	hetvar	swept	match	B	value	True	True	match	
+predict.rma	prob	swept	match	A	value	True	True	match	
+predict.rma	addx	swept	match	A	value	True	True	match	
+predict.rma	level	swept	match	A	value	True	True	match	
+predict.rma	adjust	swept	match	A	value	True	True	match	
+predict.rma	digits	swept	match	A	value	True	True	match	
+predict.rma	transf	swept	match	A	value	True	True	match	
+predict.rma	targs	swept	match	A	value	True	True	match	
+predict.rma	vcov	swept	match	A	value	True	True	match	
+predict.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+predict.rma.ls	object	in_base	match	B	value				
+predict.rma.ls	newmods	swept	match	B	value	True	True	match	
+predict.rma.ls	intercept	swept	match	B	value	True	True	match	
+predict.rma.ls	addx	swept	match	B	value	True	True	match	
+predict.rma.ls	newscale	swept	differs	B	value	True	True	match	numbers: se[1]: port 0.5733635001594163, R 0.573394161505591 (abs gap 3.07e-05, rel 5.35e-05, kind B)
+predict.rma.ls	addz	swept	differs	B	value	True	True	match	numbers: se[1]: port 0.5733635001594163, R 0.573394161505591 (abs gap 3.07e-05, rel 5.35e-05, kind B)
+predict.rma.ls	prob	swept	match	B	value	True	True	match	
+predict.rma.ls	level	swept	match	B	value	True	True	match	
+predict.rma.ls	adjust	swept	differs	B	value	True	True	match	numbers: se[1]: port 0.5733635001594163, R 0.573394161505591 (abs gap 3.07e-05, rel 5.35e-05, kind B)
+predict.rma.ls	digits	swept	match	B	value	True	True	match	
+predict.rma.ls	transf	swept	match	B	value	True	True	match	
+predict.rma.ls	targs	swept	match	B	value	True	True	match	
+predict.rma.ls	vcov	swept	match	B	value	True	True	match	
+predict.rma.ls	...	dots	not_swept						"..." is not a named formal; no value is given
+print.anova.rma	x	in_base	match	A	text				
+print.anova.rma	digits	swept	match	A	text	True	True	match	
+print.anova.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+print.confint.matreg	x	in_base	match	A	text				
+print.confint.matreg	digits	swept	match	A	text	True	True	match	
+print.confint.matreg	...	dots	not_swept						"..." is not a named formal; no value is given
+print.confint.rma	x	in_base	match	B	text				
+print.confint.rma	digits	swept	match	B	text	True	True	match	
+print.confint.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+print.deltamethod	x	in_base	match	B	text				
+print.deltamethod	digits	swept	differs	B	text	True	False	match	text: first difference at line 1 (R has 5 lines, port 5): R 'estimate      se   zval  pval     ci.lb    ci.ub' | port 'estimate        se     zval    pval       ci.lb      ci.ub'
+print.deltamethod	signif.stars	swept	match	B	text	True	True	match	
+print.deltamethod	signif.legend	swept	match	B	text	True	True	match	
+print.deltamethod	...	dots	not_swept						"..." is not a named formal; no value is given
+print.escalc	x	in_base	match	A	text				
+print.escalc	digits	swept	differs	A	text	True	False	match	text: first difference at line 1 (R has 14 lines, port 14): R '   trial ablat year    yi   vi' | port '   trial ablat year      yi     vi'
+print.escalc	...	dots	not_swept						"..." is not a named formal; no value is given
+print.fsn	x	in_base	match	A	text				
+print.fsn	digits	swept	match	A	text	True	True	match	
+print.fsn	...	dots	not_swept						"..." is not a named formal; no value is given
+print.gosh.rma	x	in_base	differs	A	text				text: first difference at line 1 (R has 12 lines, port 1): R 'Model fits attempted: 63' | port '(res = (k = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3
+print.gosh.rma	digits	swept	differs	A	text	True	False	differs	text: first difference at line 1 (R has 12 lines, port 1): R 'Model fits attempted: 63' | port '(res = (k = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3
+print.gosh.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+print.hc.rma.uni	x	in_base	match	A	text				
+print.hc.rma.uni	digits	swept	match	A	text	True	True	match	
+print.hc.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+print.hettest	x	in_base	match	B	text				
+print.hettest	digits	swept	match	B	text	True	True	match	
+print.hettest	...	dots	not_swept						"..." is not a named formal; no value is given
+print.infl.rma.uni	x	in_base	match	A	text				
+print.infl.rma.uni	digits	swept	match	A	text	True	True	match	
+print.infl.rma.uni	infonly	swept	match	A	text	True	True	match	
+print.infl.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+print.list.anova.rma	x	in_base	match	A	text				
+print.list.anova.rma	digits	swept	match	A	text	True	True	match	
+print.list.anova.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+print.list.confint.rma	x	in_base	match	B	text				
+print.list.confint.rma	digits	swept	match	B	text	True	True	match	
+print.list.confint.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+print.list.rma	x	in_base	match	A	text				
+print.list.rma	digits	swept	match	A	text	True	True	match	
+print.list.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+print.matreg	x	in_base	match	A	text				
+print.matreg	digits	swept	match	A	text	True	True	match	
+print.matreg	signif.stars	swept	match	A	text	True	True	match	
+print.matreg	signif.legend	swept	match	A	text	True	True	match	
+print.matreg	...	dots	not_swept						"..." is not a named formal; no value is given
+print.permutest.rma.uni	x	in_base	differs	A	text				text: first difference at line 1 (R has 13 lines, port 1): R 'Test of Moderators (coefficient 2):¹' | port 'PermutestRmaUni(exact, iter=360, pval=[0.772222, 0.030556], QMp=0.030556)'
+print.permutest.rma.uni	digits	swept	differs	A	text	True	False	differs	text: first difference at line 1 (R has 13 lines, port 1): R 'Test of Moderators (coefficient 2):¹' | port 'PermutestRmaUni(exact, iter=360, pval=[0.772222, 0.030556], QMp=0.030556)'
+print.permutest.rma.uni	signif.stars	swept	match	A	text	True	True	differs	
+print.permutest.rma.uni	signif.legend	swept	match	A	text	True	True	differs	
+print.permutest.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+print.profile.rma	x	in_base	match	B	text				
+print.profile.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+print.ranktest	x	in_base	match	A	text				
+print.ranktest	digits	swept	match	A	text	True	True	match	
+print.ranktest	...	dots	not_swept						"..." is not a named formal; no value is given
+print.regtest	x	in_base	match	A	text				
+print.regtest	digits	swept	match	A	text	True	True	match	
+print.regtest	ret.fit	swept	match	A	text	True	True	match	
+print.regtest	...	dots	not_swept						"..." is not a named formal; no value is given
+print.rma.glmm	x	in_base	match	B	text				
+print.rma.glmm	digits	swept	match	B	text	True	True	match	
+print.rma.glmm	showfit	swept	match	B	text	True	True	match	
+print.rma.glmm	signif.stars	swept	match	B	text	True	True	match	
+print.rma.glmm	signif.legend	swept	match	B	text	True	True	match	
+print.rma.glmm	...	dots	not_swept						"..." is not a named formal; no value is given
+print.rma.mh	x	in_base	match	A	text				
+print.rma.mh	digits	swept	match	A	text	True	True	match	
+print.rma.mh	showfit	swept	match	A	text	True	True	match	
+print.rma.mh	...	dots	not_swept						"..." is not a named formal; no value is given
+print.rma.mv	x	in_base	match	B	text				
+print.rma.mv	digits	swept	match	B	text	True	True	match	
+print.rma.mv	showfit	swept	match	B	text	True	True	match	
+print.rma.mv	signif.stars	swept	match	B	text	True	True	match	
+print.rma.mv	signif.legend	swept	match	B	text	True	True	match	
+print.rma.mv	...	dots	not_swept						"..." is not a named formal; no value is given
+print.rma.peto	x	in_base	match	A	text				
+print.rma.peto	digits	swept	match	A	text	True	True	match	
+print.rma.peto	showfit	swept	match	A	text	True	True	match	
+print.rma.peto	...	dots	not_swept						"..." is not a named formal; no value is given
+print.rma.uni	x	in_base	match	A	text				
+print.rma.uni	digits	swept	match	A	text	True	True	match	
+print.rma.uni	showfit	swept	match	A	text	True	True	match	
+print.rma.uni	signif.stars	swept	match	A	text	True	True	match	
+print.rma.uni	signif.legend	swept	match	A	text	True	True	match	
+print.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+print.summary.matreg	x	in_base	match	A	text				
+print.summary.matreg	digits	swept	match	A	text	True	True	match	
+print.summary.matreg	signif.stars	swept	match	A	text	True	True	match	
+print.summary.matreg	signif.legend	swept	match	A	text	True	True	match	
+print.summary.matreg	...	dots	not_swept						"..." is not a named formal; no value is given
+print.summary.rma	x	in_base	match	A	text				
+print.summary.rma	digits	swept	match	A	text	True	True	match	
+print.summary.rma	showfit	swept	match	A	text	True	True	match	
+print.summary.rma	signif.stars	swept	match	A	text	True	True	match	
+print.summary.rma	signif.legend	swept	match	A	text	True	True	match	
+print.summary.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+print.tes	x	in_base	match	B	text				
+print.tes	digits	swept	match	B	text	True	True	match	
+print.tes	...	dots	not_swept						"..." is not a named formal; no value is given
+print.vcovmat	x	in_base	match	A	text				
+print.vcovmat	digits	swept	match	A	text	True	True	match	
+print.vcovmat	tol	swept	match	A	text	False	False	match	
+print.vcovmat	zero	swept	match	A	text	False	False	match	
+print.vcovmat	na	swept	match	A	text	False	False	match	
+print.vcovmat	...	dots	not_swept						"..." is not a named formal; no value is given
+print.vif.rma	x	in_base	match	A	text				
+print.vif.rma	digits	swept	match	A	text	True	True	match	
+print.vif.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+profile.rma.ls	fitted	in_base	differs	B	value				numbers: alpha[1]: port -0.18091977114419341, R -0.180995423626654 (abs gap 7.57e-05, rel 0.000418, kind B)
+profile.rma.ls	alpha	in_base	differs	B	value				numbers: alpha[1]: port -0.18091977114419341, R -0.180995423626654 (abs gap 7.57e-05, rel 0.000418, kind B)
+profile.rma.ls	xlim	swept	match	B	value	True	True	differs	
+profile.rma.ls	ylim	not_swept	not_swept						ylim only sets the axis of the plot that profile() draws; with plot=FALSE (needed for a value comparison) it has no effect
+profile.rma.ls	steps	in_base	differs	B	value				numbers: alpha[1]: port -0.18091977114419341, R -0.180995423626654 (abs gap 7.57e-05, rel 0.000418, kind B)
+profile.rma.ls	lltol	swept	differs	B	value	False	False	differs	numbers: alpha[1]: port -0.18091977114419341, R -0.180995423626654 (abs gap 7.57e-05, rel 0.000418, kind B)
+profile.rma.ls	progbar	in_base	differs	B	value				numbers: alpha[1]: port -0.18091977114419341, R -0.180995423626654 (abs gap 7.57e-05, rel 0.000418, kind B)
+profile.rma.ls	parallel	swept	differs	B	value	False	False	differs	numbers: alpha[1]: port -0.18091977114419341, R -0.180995423626654 (abs gap 7.57e-05, rel 0.000418, kind B)
+profile.rma.ls	ncpus	swept	differs	B	value	False	False	differs	numbers: alpha[1]: port -0.18091977114419341, R -0.180995423626654 (abs gap 7.57e-05, rel 0.000418, kind B)
+profile.rma.ls	cl	not_swept	not_swept						needs a cluster object of R package parallel; no value can be given to both sides
+profile.rma.ls	plot	in_base	differs	B	value				numbers: alpha[1]: port -0.18091977114419341, R -0.180995423626654 (abs gap 7.57e-05, rel 0.000418, kind B)
+profile.rma.ls	...	dots	not_swept						"..." is not a named formal; no value is given
+profile.rma.mv	fitted	in_base	match	B	value				
+profile.rma.mv	sigma2	in_base	match	B	value				
+profile.rma.mv	tau2	swept	match	B	value	True	True	match	
+profile.rma.mv	rho	swept	match	B	value	True	True	match	
+profile.rma.mv	gamma2	swept	match	B	value	True	True	match	
+profile.rma.mv	phi	swept	match	B	value	True	True	match	
+profile.rma.mv	xlim	swept	match	B	value	True	True	match	
+profile.rma.mv	ylim	not_swept	not_swept						ylim only sets the axis of the plot that profile() draws; with plot=FALSE (needed for a value comparison) it has no effect
+profile.rma.mv	steps	in_base	match	B	value				
+profile.rma.mv	lltol	swept	match	B	value	False	False	match	
+profile.rma.mv	progbar	in_base	match	B	value				
+profile.rma.mv	parallel	swept	match	B	value	False	False	match	
+profile.rma.mv	ncpus	swept	match	B	value	False	False	match	
+profile.rma.mv	cl	not_swept	not_swept						needs a cluster object of R package parallel; no value can be given to both sides
+profile.rma.mv	plot	in_base	match	B	value				
+profile.rma.mv	...	dots	not_swept						"..." is not a named formal; no value is given
+profile.rma.uni	fitted	in_base	match	B	value				
+profile.rma.uni	xlim	swept	match	B	value	True	True	match	
+profile.rma.uni	ylim	not_swept	not_swept						ylim only sets the axis of the plot that profile() draws; with plot=FALSE (needed for a value comparison) it has no effect
+profile.rma.uni	steps	in_base	match	B	value				
+profile.rma.uni	lltol	swept	match	B	value	False	False	match	
+profile.rma.uni	progbar	in_base	match	B	value				
+profile.rma.uni	parallel	swept	match	B	value	False	False	match	
+profile.rma.uni	ncpus	swept	match	B	value	False	False	match	
+profile.rma.uni	cl	not_swept	not_swept						needs a cluster object of R package parallel; no value can be given to both sides
+profile.rma.uni	plot	in_base	match	B	value				
+profile.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+profile.rma.uni.selmodel	fitted	in_base	match	B	value				
+profile.rma.uni.selmodel	tau2	swept	match	B	value	True	True	match	
+profile.rma.uni.selmodel	delta	in_base	match	B	value				
+profile.rma.uni.selmodel	xlim	swept	match	B	value	True	True	match	
+profile.rma.uni.selmodel	ylim	not_swept	not_swept						ylim only sets the axis of the plot that profile() draws; with plot=FALSE (needed for a value comparison) it has no effect
+profile.rma.uni.selmodel	steps	in_base	match	B	value				
+profile.rma.uni.selmodel	lltol	swept	match	B	value	False	False	match	
+profile.rma.uni.selmodel	progbar	in_base	match	B	value				
+profile.rma.uni.selmodel	parallel	swept	match	B	value	False	False	match	
+profile.rma.uni.selmodel	ncpus	swept	match	B	value	False	False	match	
+profile.rma.uni.selmodel	cl	not_swept	not_swept						needs a cluster object of R package parallel; no value can be given to both sides
+profile.rma.uni.selmodel	plot	in_base	match	B	value				
+profile.rma.uni.selmodel	...	dots	not_swept						"..." is not a named formal; no value is given
+qqnorm.rma.glmm	y	in_base	both_stop	B	trace				Method not available for objects of class "rma.glmm".
+qqnorm.rma.glmm	...	dots	not_swept						"..." is not a named formal; no value is given
+qqnorm.rma.mh	y	in_base	match	A	trace				
+qqnorm.rma.mh	type	swept	match	A	trace	True	True	match	
+qqnorm.rma.mh	pch	swept	match	A	trace	True	True	match	
+qqnorm.rma.mh	col	swept	match	A	trace	True	True	match	
+qqnorm.rma.mh	bg	swept	match	A	trace	True	True	match	
+qqnorm.rma.mh	grid	swept	match	A	trace	True	True	match	
+qqnorm.rma.mh	label	swept	match	A	trace	True	True	match	
+qqnorm.rma.mh	offset	swept	match	A	trace	True	True	match	
+qqnorm.rma.mh	pos	swept	match	A	trace	True	True	match	
+qqnorm.rma.mh	...	dots	not_swept						"..." is not a named formal; no value is given
+qqnorm.rma.mv	y	in_base	both_stop	B	trace				Method not available for objects of class "rma.mv".
+qqnorm.rma.mv	...	dots	not_swept						"..." is not a named formal; no value is given
+qqnorm.rma.peto	y	in_base	match	A	trace				
+qqnorm.rma.peto	type	swept	match	A	trace	True	True	match	
+qqnorm.rma.peto	pch	swept	match	A	trace	True	True	match	
+qqnorm.rma.peto	col	swept	match	A	trace	True	True	match	
+qqnorm.rma.peto	bg	swept	match	A	trace	True	True	match	
+qqnorm.rma.peto	grid	swept	match	A	trace	True	True	match	
+qqnorm.rma.peto	label	swept	match	A	trace	True	True	match	
+qqnorm.rma.peto	offset	swept	match	A	trace	True	True	match	
+qqnorm.rma.peto	pos	swept	match	A	trace	True	True	match	
+qqnorm.rma.peto	...	dots	not_swept						"..." is not a named formal; no value is given
+qqnorm.rma.uni	y	in_base	match	A	trace				
+qqnorm.rma.uni	type	swept	match	A	trace	True	True	match	
+qqnorm.rma.uni	pch	swept	match	A	trace	True	True	match	
+qqnorm.rma.uni	col	swept	match	A	trace	True	True	match	
+qqnorm.rma.uni	bg	swept	match	A	trace	True	True	match	
+qqnorm.rma.uni	grid	swept	match	A	trace	True	True	match	
+qqnorm.rma.uni	envelope	swept	match	A	trace	True	True	match	
+qqnorm.rma.uni	level	swept	match	A	trace	True	True	match	
+qqnorm.rma.uni	bonferroni	swept	match	A	trace	True	True	match	
+qqnorm.rma.uni	reps	swept	match	A	trace	True	True	match	
+qqnorm.rma.uni	smooth	swept	match	A	trace	True	True	match	
+qqnorm.rma.uni	bass	swept	match	A	trace	True	True	match	
+qqnorm.rma.uni	label	swept	match	A	trace	True	True	match	
+qqnorm.rma.uni	offset	swept	match	A	trace	True	True	match	
+qqnorm.rma.uni	pos	swept	match	A	trace	True	True	match	
+qqnorm.rma.uni	lty	swept	match	A	trace	True	True	match	
+qqnorm.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+radial	x	in_base	match	A	trace				
+radial	...	dots	not_swept						"..." is not a named formal; no value is given
+radial.rma	x	in_base	match	A	trace				
+radial.rma	center	swept	match	A	trace	True	True	match	
+radial.rma	xlim	swept	match	A	trace	True	True	match	
+radial.rma	zlim	swept	match	A	trace	True	True	match	
+radial.rma	xlab	swept	match	A	trace	True	True	match	
+radial.rma	zlab	swept	match	A	trace	True	True	match	
+radial.rma	atz	swept	match	A	trace	True	True	match	
+radial.rma	aty	swept	match	A	trace	True	True	match	
+radial.rma	steps	swept	match	A	trace	True	True	match	
+radial.rma	level	swept	match	A	trace	True	True	match	
+radial.rma	digits	swept	match	A	trace	True	True	match	
+radial.rma	transf	swept	match	A	trace	True	True	match	
+radial.rma	targs	swept	match	A	trace	True	True	match	
+radial.rma	pch	swept	match	A	trace	True	True	match	
+radial.rma	col	swept	match	A	trace	True	True	match	
+radial.rma	bg	swept	match	A	trace	True	True	match	
+radial.rma	back	swept	match	A	trace	True	True	match	
+radial.rma	arc.res	swept	match	A	trace	True	True	match	
+radial.rma	cex	swept	match	A	trace	True	True	match	
+radial.rma	cex.lab	swept	match	A	trace	True	True	match	
+radial.rma	cex.axis	swept	match	A	trace	True	True	match	
+radial.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+ranef	object	in_base	match	A	value				
+ranef	...	dots	not_swept						"..." is not a named formal; no value is given
+ranef.rma.mv	object	in_base	match	B	value				
+ranef.rma.mv	level	swept	match	B	value	True	True	match	
+ranef.rma.mv	digits	swept	match	B	value	False	False	match	
+ranef.rma.mv	transf	swept	match	B	value	True	True	match	
+ranef.rma.mv	targs	swept	match	B	value	True	True	match	
+ranef.rma.mv	verbose	swept	match	B	value	False	False	match	
+ranef.rma.mv	...	dots	not_swept						"..." is not a named formal; no value is given
+ranef.rma.uni	object	in_base	match	A	value				
+ranef.rma.uni	level	swept	match	A	value	True	True	match	
+ranef.rma.uni	digits	swept	match	A	value	True	True	match	
+ranef.rma.uni	transf	swept	match	A	value	True	True	match	
+ranef.rma.uni	targs	swept	match	B	value	True	True	match	
+ranef.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+ranktest	x	in_base	match	A	value				
+ranktest	vi	swept	match	A	value	False	False	match	
+ranktest	sei	swept	match	A	value	False	False	match	
+ranktest	subset	swept	match	A	value	False	False	match	
+ranktest	data	swept	match	A	value	False	False	match	
+ranktest	digits	swept	match	A	value	True	True	match	
+ranktest	...	dots	not_swept						"..." is not a named formal; no value is given
+rbind.escalc	...	dots	not_swept						"..." is not a named formal; no value is given
+rbind.escalc	deparse.level	swept	match	A	value	False	False	match	
+rcalc	x	in_base	match	A	value				
+rcalc	ni	in_base	match	A	value				
+rcalc	data	swept	match	A	value	True	True	match	
+rcalc	rtoz	swept	match	A	value	True	True	match	
+rcalc	nfun	swept	match	A	value	True	True	match	
+rcalc	sparse	swept	match	A	value	True	False	match	
+rcalc	...	dots	not_swept						"..." is not a named formal; no value is given
+regplot	x	in_base	match	A	trace				
+regplot	...	dots	not_swept						"..." is not a named formal; no value is given
+regplot.rma	x	in_base	match	A	trace				
+regplot.rma	mod	swept	match	A	trace	True	True	match	
+regplot.rma	pred	swept	match	A	trace	True	True	match	
+regplot.rma	ci	swept	match	A	trace	True	True	match	
+regplot.rma	pi	swept	match	A	trace	True	True	match	
+regplot.rma	shade	swept	match	A	trace	True	True	match	
+regplot.rma	xlim	swept	match	A	trace	True	True	match	
+regplot.rma	ylim	swept	match	A	trace	True	True	match	
+regplot.rma	predlim	swept	match	A	trace	True	True	match	
+regplot.rma	olim	swept	match	A	trace	True	True	match	
+regplot.rma	xlab	swept	match	A	trace	True	True	match	
+regplot.rma	ylab	swept	match	A	trace	True	True	match	
+regplot.rma	at	swept	match	A	trace	True	True	match	
+regplot.rma	digits	swept	match	A	trace	True	True	match	
+regplot.rma	transf	swept	match	A	trace	True	True	match	
+regplot.rma	atransf	swept	match	A	trace	True	True	match	
+regplot.rma	targs	swept	match	A	trace	True	True	match	
+regplot.rma	level	swept	match	A	trace	True	True	match	
+regplot.rma	pch	swept	match	A	trace	True	True	match	
+regplot.rma	psize	swept	match	A	trace	True	True	match	
+regplot.rma	plim	swept	match	A	trace	True	True	match	
+regplot.rma	col	swept	match	A	trace	True	True	match	
+regplot.rma	bg	swept	match	A	trace	True	True	match	
+regplot.rma	slab	swept	match	A	trace	True	True	match	
+regplot.rma	grid	swept	match	A	trace	True	True	match	
+regplot.rma	refline	swept	match	A	trace	True	True	match	
+regplot.rma	label	swept	match	A	trace	True	True	match	
+regplot.rma	offset	swept	match	A	trace	True	True	match	
+regplot.rma	labsize	swept	match	A	trace	True	True	match	
+regplot.rma	lcol	swept	match	A	trace	True	True	match	
+regplot.rma	lwd	swept	match	A	trace	True	True	match	
+regplot.rma	lty	swept	match	A	trace	True	True	match	
+regplot.rma	legend	swept	match	A	trace	True	True	match	
+regplot.rma	xvals	swept	match	A	trace	True	True	match	
+regplot.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+regtest	x	in_base	match	A	value				
+regtest	vi	swept	match	A	value	True	True	match	
+regtest	sei	swept	match	A	value	True	True	match	
+regtest	ni	swept	match	A	value	True	True	match	
+regtest	subset	swept	match	A	value	True	False	match	
+regtest	data	swept	match	A	value	True	True	match	
+regtest	model	swept	match	A	value	True	True	match	
+regtest	predictor	swept	match	A	value	True	True	match	
+regtest	ret.fit	swept	match	A	value	True	True	match	
+regtest	digits	swept	match	A	value	True	True	match	
+regtest	...	dots	not_swept						"..." is not a named formal; no value is given
+replmiss	x	in_base	match	A	value				
+replmiss	y	in_base	match	A	value				
+replmiss	data	swept	match	A	value	False	True	match	
+reporter	x	not_swept	not_swept						writes and renders an R Markdown file (needs rmarkdown / pandoc and opens a viewer): reporter rendering has no oracle (plan section 1 C)
+reporter	...	dots	not_swept						"..." is not a named formal; no value is given
+reporter.rma.uni	x	not_swept	not_swept						writes and renders an R Markdown file (needs rmarkdown / pandoc and opens a viewer): reporter rendering has no oracle (plan section 1 C)
+reporter.rma.uni	dir	not_swept	not_swept						writes and renders an R Markdown file (needs rmarkdown / pandoc and opens a viewer): reporter rendering has no oracle (plan section 1 C)
+reporter.rma.uni	filename	not_swept	not_swept						writes and renders an R Markdown file (needs rmarkdown / pandoc and opens a viewer): reporter rendering has no oracle (plan section 1 C)
+reporter.rma.uni	format	not_swept	not_swept						writes and renders an R Markdown file (needs rmarkdown / pandoc and opens a viewer): reporter rendering has no oracle (plan section 1 C)
+reporter.rma.uni	open	not_swept	not_swept						writes and renders an R Markdown file (needs rmarkdown / pandoc and opens a viewer): reporter rendering has no oracle (plan section 1 C)
+reporter.rma.uni	digits	not_swept	not_swept						writes and renders an R Markdown file (needs rmarkdown / pandoc and opens a viewer): reporter rendering has no oracle (plan section 1 C)
+reporter.rma.uni	forest	not_swept	not_swept						writes and renders an R Markdown file (needs rmarkdown / pandoc and opens a viewer): reporter rendering has no oracle (plan section 1 C)
+reporter.rma.uni	funnel	not_swept	not_swept						writes and renders an R Markdown file (needs rmarkdown / pandoc and opens a viewer): reporter rendering has no oracle (plan section 1 C)
+reporter.rma.uni	footnotes	not_swept	not_swept						writes and renders an R Markdown file (needs rmarkdown / pandoc and opens a viewer): reporter rendering has no oracle (plan section 1 C)
+reporter.rma.uni	verbose	not_swept	not_swept						writes and renders an R Markdown file (needs rmarkdown / pandoc and opens a viewer): reporter rendering has no oracle (plan section 1 C)
+reporter.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+residuals.rma	object	in_base	match	A	value				
+residuals.rma	type	swept	match	A	value	True	True	match	
+residuals.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+rma	yi	in_base	match	A	value				
+rma	vi	in_base	match	A	value				
+rma	sei	swept	match	A	value	True	True	match	
+rma	weights	swept	match	A	value	True	True	match	
+rma	ai	swept	match	A	value	True	True	match	
+rma	bi	swept	match	A	value	True	True	match	
+rma	ci	swept	match	A	value	True	True	match	
+rma	di	swept	match	A	value	True	True	match	
+rma	n1i	swept	match	A	value	True	True	match	
+rma	n2i	swept	match	A	value	True	True	match	
+rma	x1i	swept	match	A	value	True	True	match	
+rma	x2i	swept	match	A	value	True	True	match	
+rma	t1i	swept	match	A	value	True	True	match	
+rma	t2i	swept	match	A	value	True	True	match	
+rma	m1i	swept	match	A	value	True	True	match	
+rma	m2i	swept	match	A	value	True	True	match	
+rma	sd1i	swept	match	A	value	True	True	match	
+rma	sd2i	swept	match	A	value	True	True	match	
+rma	xi	swept	match	A	value	True	True	match	
+rma	mi	swept	match	A	value	True	True	match	
+rma	ri	swept	match	A	value	True	True	match	
+rma	ti	swept	match	A	value	True	True	match	
+rma	fi	swept	match	A	value	True	True	match	
+rma	pi	swept	match	A	value	True	True	match	
+rma	sdi	swept	match	A	value	True	True	match	
+rma	r2i	swept	match	A	value	True	True	match	
+rma	mini	swept	match	A	value	True	True	match	
+rma	maxi	swept	match	A	value	True	True	match	
+rma	ni	swept	match	A	value	True	True	match	
+rma	mods	swept	match	A	value	True	True	match	
+rma	scale	swept	differs	B	value	True	True	match	numbers: va[1]: port 5.617144921992683, R 5.62161186391999 (abs gap 0.00447, rel 0.000795, kind B)
+rma	measure	swept	match	A	value	True	True	match	
+rma	data	swept	match	A	value	True	False	match	
+rma	slab	swept	match	A	value	True	True	match	
+rma	subset	swept	match	A	value	True	True	match	
+rma	add	swept	match	A	value	True	True	match	
+rma	to	swept	match	A	value	True	True	match	
+rma	drop00	swept	match	A	value	True	True	match	
+rma	intercept	swept	match	A	value	True	True	match	
+rma	method	in_base	match	A	value				
+rma	weighted	swept	match	A	value	True	True	match	
+rma	test	swept	match	A	value	True	True	match	
+rma	level	swept	match	A	value	True	True	match	
+rma	btt	swept	match	A	value	True	True	match	
+rma	att	swept	differs	B	value	True	True	match	numbers: va[1]: port 3.9198809837849584, R 3.92089571049221 (abs gap 0.00101, rel 0.000259, kind B)
+rma	tau2	swept	match	A	value	True	True	match	
+rma	verbose	swept	match	A	value	True	False	match	
+rma	digits	swept	match	A	value	True	True	match	
+rma	control	swept	match	B	value	True	True	match	
+rma	...	dots	not_swept						"..." is not a named formal; no value is given
+rma.glmm	ai	in_base	match	B	value				
+rma.glmm	bi	in_base	match	B	value				
+rma.glmm	ci	in_base	match	B	value				
+rma.glmm	di	in_base	match	B	value				
+rma.glmm	n1i	swept	match	B	value	True	True	match	
+rma.glmm	n2i	swept	match	B	value	True	True	match	
+rma.glmm	x1i	swept	match	B	value	True	True	match	
+rma.glmm	x2i	swept	match	B	value	True	True	match	
+rma.glmm	t1i	swept	match	B	value	True	True	match	
+rma.glmm	t2i	swept	match	B	value	True	True	match	
+rma.glmm	xi	swept	match	B	value	True	True	match	
+rma.glmm	mi	swept	match	B	value	True	True	match	
+rma.glmm	ti	swept	match	B	value	True	True	match	
+rma.glmm	ni	swept	match	B	value	True	True	match	
+rma.glmm	mods	swept	match	B	value	True	True	match	
+rma.glmm	measure	in_base	match	B	value				
+rma.glmm	data	swept	match	B	value	True	True	match	
+rma.glmm	slab	swept	match	B	value	True	True	match	
+rma.glmm	subset	swept	match	B	value	True	True	match	
+rma.glmm	add	swept	match	B	value	True	True	match	
+rma.glmm	to	swept	match	B	value	True	True	match	
+rma.glmm	drop00	swept	match	B	value	True	True	match	
+rma.glmm	intercept	swept	match	B	value	True	True	match	
+rma.glmm	model	swept	match	B	value	True	True	match	
+rma.glmm	method	swept	match	B	value	True	True	match	
+rma.glmm	coding	swept	match	B	value	True	True	match	
+rma.glmm	cor	swept	match	B	value	True	True	match	
+rma.glmm	test	swept	match	B	value	True	True	match	
+rma.glmm	level	swept	match	B	value	True	True	match	
+rma.glmm	btt	swept	match	B	value	True	True	match	
+rma.glmm	nAGQ	swept	match	B	value	True	True	match	
+rma.glmm	verbose	swept	match	B	value	True	True	match	
+rma.glmm	digits	swept	match	B	value	True	True	match	
+rma.glmm	control	swept	match	B	value	True	True	match	
+rma.glmm	...	dots	not_swept						"..." is not a named formal; no value is given
+rma.mh	ai	in_base	match	A	value				
+rma.mh	bi	in_base	match	A	value				
+rma.mh	ci	in_base	match	A	value				
+rma.mh	di	in_base	match	A	value				
+rma.mh	n1i	swept	match	A	value	True	False	match	
+rma.mh	n2i	swept	match	A	value	True	False	match	
+rma.mh	x1i	swept	match	A	value	True	True	match	
+rma.mh	x2i	swept	match	A	value	True	True	match	
+rma.mh	t1i	swept	match	A	value	True	True	match	
+rma.mh	t2i	swept	match	A	value	True	True	match	
+rma.mh	measure	swept	match	A	value	True	True	match	
+rma.mh	data	swept	match	A	value	True	False	match	
+rma.mh	slab	swept	match	A	value	True	True	match	
+rma.mh	subset	swept	match	A	value	True	True	match	
+rma.mh	add	swept	match	A	value	True	True	match	
+rma.mh	to	swept	match	A	value	True	True	match	
+rma.mh	drop00	swept	match	A	value	True	True	match	
+rma.mh	correct	swept	match	A	value	True	True	match	
+rma.mh	level	swept	match	A	value	True	True	match	
+rma.mh	verbose	swept	match	A	value	False	False	match	
+rma.mh	digits	swept	match	A	value	True	True	match	
+rma.mh	...	dots	not_swept						"..." is not a named formal; no value is given
+rma.mv	yi	in_base	match	B	value				
+rma.mv	V	in_base	match	B	value				
+rma.mv	W	swept	match	B	value	True	True	match	
+rma.mv	mods	swept	match	B	value	True	True	match	
+rma.mv	data	in_base	match	B	value				
+rma.mv	slab	swept	match	B	value	True	True	match	
+rma.mv	subset	swept	match	B	value	True	True	match	
+rma.mv	random	in_base	match	B	value				
+rma.mv	struct	swept	match	B	value	True	True	match	
+rma.mv	intercept	swept	match	B	value	True	True	match	
+rma.mv	method	swept	match	B	value	True	True	match	
+rma.mv	test	swept	match	B	value	True	True	match	
+rma.mv	dfs	swept	match	B	value	True	True	match	
+rma.mv	level	swept	match	B	value	True	True	match	
+rma.mv	btt	swept	match	B	value	True	True	match	
+rma.mv	R	swept	match	B	value	True	True	match	
+rma.mv	Rscale	swept	match	B	value	True	True	match	
+rma.mv	sigma2	swept	match	B	value	True	True	match	
+rma.mv	tau2	swept	match	B	value	True	True	match	
+rma.mv	rho	swept	match	B	value	True	True	match	
+rma.mv	gamma2	swept	match	B	value	True	True	match	
+rma.mv	phi	swept	match	B	value	True	True	match	
+rma.mv	cvvc	swept	match	B	value	True	True	match	
+rma.mv	sparse	swept	match	B	value	True	True	match	
+rma.mv	verbose	swept	match	B	value	True	False	match	
+rma.mv	digits	swept	match	B	value	True	True	match	
+rma.mv	control	swept	match	B	value	True	True	match	
+rma.mv	...	dots	not_swept						"..." is not a named formal; no value is given
+rma.peto	ai	in_base	match	A	value				
+rma.peto	bi	in_base	match	A	value				
+rma.peto	ci	in_base	match	A	value				
+rma.peto	di	in_base	match	A	value				
+rma.peto	n1i	swept	match	A	value	True	False	match	
+rma.peto	n2i	swept	match	A	value	True	False	match	
+rma.peto	data	swept	match	A	value	True	False	match	
+rma.peto	slab	swept	match	A	value	True	True	match	
+rma.peto	subset	swept	match	A	value	True	True	match	
+rma.peto	add	swept	match	A	value	True	True	match	
+rma.peto	to	swept	match	A	value	True	True	match	
+rma.peto	drop00	swept	match	A	value	True	True	match	
+rma.peto	level	swept	match	A	value	True	True	match	
+rma.peto	verbose	swept	match	A	value	False	False	match	
+rma.peto	digits	swept	match	A	value	True	True	match	
+rma.peto	...	dots	not_swept						"..." is not a named formal; no value is given
+rma.uni	yi	in_base	match	A	value				
+rma.uni	vi	in_base	match	A	value				
+rma.uni	sei	swept	match	A	value	True	True	match	
+rma.uni	weights	swept	match	A	value	True	True	match	
+rma.uni	ai	swept	match	A	value	True	True	match	
+rma.uni	bi	swept	match	A	value	True	True	match	
+rma.uni	ci	swept	match	A	value	True	True	match	
+rma.uni	di	swept	match	A	value	True	True	match	
+rma.uni	n1i	swept	match	A	value	True	True	match	
+rma.uni	n2i	swept	match	A	value	True	True	match	
+rma.uni	x1i	swept	match	A	value	True	True	match	
+rma.uni	x2i	swept	match	A	value	True	True	match	
+rma.uni	t1i	swept	match	A	value	True	True	match	
+rma.uni	t2i	swept	match	A	value	True	True	match	
+rma.uni	m1i	swept	match	A	value	True	True	match	
+rma.uni	m2i	swept	match	A	value	True	True	match	
+rma.uni	sd1i	swept	match	A	value	True	True	match	
+rma.uni	sd2i	swept	match	A	value	True	True	match	
+rma.uni	xi	swept	match	A	value	True	True	match	
+rma.uni	mi	swept	match	A	value	True	True	match	
+rma.uni	ri	swept	match	A	value	True	True	match	
+rma.uni	ti	swept	match	A	value	True	True	match	
+rma.uni	fi	swept	match	A	value	True	True	match	
+rma.uni	pi	swept	match	A	value	True	True	match	
+rma.uni	sdi	swept	match	A	value	True	True	match	
+rma.uni	r2i	swept	match	A	value	True	True	match	
+rma.uni	mini	swept	match	A	value	True	True	match	
+rma.uni	maxi	swept	match	A	value	True	True	match	
+rma.uni	ni	swept	match	A	value	True	True	match	
+rma.uni	mods	swept	match	A	value	True	True	match	
+rma.uni	scale	swept	differs	B	value	True	True	match	numbers: va[1]: port 5.617144921992683, R 5.62161186391999 (abs gap 0.00447, rel 0.000795, kind B)
+rma.uni	measure	swept	match	A	value	True	True	match	
+rma.uni	data	swept	match	A	value	True	False	match	
+rma.uni	slab	swept	match	A	value	True	True	match	
+rma.uni	subset	swept	match	A	value	True	True	match	
+rma.uni	add	swept	match	A	value	True	True	match	
+rma.uni	to	swept	match	A	value	True	True	match	
+rma.uni	drop00	swept	match	A	value	True	True	match	
+rma.uni	intercept	swept	match	A	value	True	True	match	
+rma.uni	method	in_base	match	A	value				
+rma.uni	weighted	swept	match	A	value	True	True	match	
+rma.uni	test	swept	match	A	value	True	True	match	
+rma.uni	level	swept	match	A	value	True	True	match	
+rma.uni	btt	swept	match	A	value	True	True	match	
+rma.uni	att	swept	differs	B	value	True	True	match	numbers: va[1]: port 3.9198809837849584, R 3.92089571049221 (abs gap 0.00101, rel 0.000259, kind B)
+rma.uni	tau2	swept	match	A	value	True	True	match	
+rma.uni	verbose	swept	match	A	value	True	False	match	
+rma.uni	digits	swept	match	A	value	True	True	match	
+rma.uni	control	swept	match	B	value	True	True	match	
+rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+robust	x	in_base	match	A	value				
+robust	cluster	in_base	match	A	value				
+robust	...	dots	not_swept						"..." is not a named formal; no value is given
+robust.rma.mv	x	in_base	match	B	value				
+robust.rma.mv	cluster	in_base	match	B	value				
+robust.rma.mv	adjust	swept	match	B	value	True	True	match	
+robust.rma.mv	clubSandwich	not_swept	not_swept						R package clubSandwich is not installed in the oracle library (plan section 1 D): no R result
+robust.rma.mv	digits	swept	match	B	value	True	True	match	
+robust.rma.mv	...	dots	not_swept						"..." is not a named formal; no value is given
+robust.rma.uni	x	in_base	match	A	value				
+robust.rma.uni	cluster	in_base	match	A	value				
+robust.rma.uni	adjust	swept	match	A	value	True	True	match	
+robust.rma.uni	clubSandwich	not_swept	not_swept						R package clubSandwich is not installed in the oracle library (plan section 1 D): no R result
+robust.rma.uni	digits	swept	match	A	value	True	True	match	
+robust.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+rstandard.rma.mh	model	in_base	match	A	value				
+rstandard.rma.mh	digits	swept	match	A	value	True	True	match	
+rstandard.rma.mh	...	dots	not_swept						"..." is not a named formal; no value is given
+rstandard.rma.mv	model	in_base	match	B	value				
+rstandard.rma.mv	digits	swept	match	B	value	True	True	match	
+rstandard.rma.mv	cluster	swept	match	B	value	True	True	match	
+rstandard.rma.mv	...	dots	not_swept						"..." is not a named formal; no value is given
+rstandard.rma.peto	model	in_base	match	A	value				
+rstandard.rma.peto	digits	swept	match	A	value	True	True	match	
+rstandard.rma.peto	...	dots	not_swept						"..." is not a named formal; no value is given
+rstandard.rma.uni	model	in_base	match	A	value				
+rstandard.rma.uni	digits	swept	match	A	value	True	True	match	
+rstandard.rma.uni	type	swept	match	A	value	True	True	match	
+rstandard.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+rstudent.rma.mh	model	in_base	match	A	value				
+rstudent.rma.mh	digits	swept	match	A	value	True	True	match	
+rstudent.rma.mh	progbar	swept	match	A	value	False	False	match	
+rstudent.rma.mh	...	dots	not_swept						"..." is not a named formal; no value is given
+rstudent.rma.mv	model	in_base	match	B	value				
+rstudent.rma.mv	digits	swept	match	B	value	True	True	match	
+rstudent.rma.mv	progbar	swept	match	B	value	False	False	match	
+rstudent.rma.mv	cluster	swept	match	B	value	True	True	match	
+rstudent.rma.mv	reestimate	swept	match	B	value	True	True	match	
+rstudent.rma.mv	parallel	swept	match	B	value	False	False	match	
+rstudent.rma.mv	ncpus	swept	match	B	value	False	False	match	
+rstudent.rma.mv	cl	not_swept	not_swept						needs a cluster object of R package parallel; no value can be given to both sides
+rstudent.rma.mv	...	dots	not_swept						"..." is not a named formal; no value is given
+rstudent.rma.peto	model	in_base	match	A	value				
+rstudent.rma.peto	digits	swept	match	A	value	True	True	match	
+rstudent.rma.peto	progbar	swept	match	A	value	False	False	match	
+rstudent.rma.peto	...	dots	not_swept						"..." is not a named formal; no value is given
+rstudent.rma.uni	model	in_base	match	A	value				
+rstudent.rma.uni	digits	swept	match	A	value	True	True	match	
+rstudent.rma.uni	progbar	swept	match	A	value	False	False	match	
+rstudent.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+se	object	in_base	match	A	value				
+se	...	dots	not_swept						"..." is not a named formal; no value is given
+se.default	object	in_base	match	B	value				
+se.default	...	dots	not_swept						"..." is not a named formal; no value is given
+se.rma	object	in_base	match	A	value				
+se.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+selmodel	x	in_base	match	B	value				
+selmodel	...	dots	not_swept						"..." is not a named formal; no value is given
+selmodel.rma.uni	x	in_base	match	B	value				
+selmodel.rma.uni	type	in_base	match	B	value				
+selmodel.rma.uni	alternative	swept	match	B	value	True	True	match	
+selmodel.rma.uni	prec	swept	differs	B	value	True	True	match	numbers: se[1]: port 0.21698926580359965, R 0.216996337448619 (abs gap 7.07e-06, rel 3.26e-05, kind B)
+selmodel.rma.uni	subset	swept	match	B	value	True	True	match	
+selmodel.rma.uni	delta	swept	match	B	value	True	True	match	
+selmodel.rma.uni	steps	swept	match	B	value	True	True	match	
+selmodel.rma.uni	decreasing	swept	match	B	value	True	True	match	
+selmodel.rma.uni	verbose	swept	match	B	value	True	False	match	
+selmodel.rma.uni	digits	swept	match	B	value	True	True	match	
+selmodel.rma.uni	control	swept	match	B	value	True	True	match	
+selmodel.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+setmfopt	...	dots	not_swept						"..." is not a named formal; no value is given
+sigma.matreg	object	in_base	match	A	value				
+sigma.matreg	REML	swept	match	A	value	True	True	match	
+sigma.matreg	...	dots	not_swept						"..." is not a named formal; no value is given
+simulate.rma	object	in_base	match	A	value				
+simulate.rma	nsim	swept	match	A	value	True	True	match	
+simulate.rma	seed	swept	match	A	value	True	True	match	
+simulate.rma	olim	swept	match	A	value	True	True	match	
+simulate.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+summary.escalc	object	in_base	match	A	value				
+summary.escalc	out.names	swept	match	A	value	True	True	match	
+summary.escalc	var.names	swept	match	A	value	False	False	match	
+summary.escalc	H0	swept	match	A	value	True	True	match	
+summary.escalc	append	swept	match	A	value	True	True	match	
+summary.escalc	replace	swept	match	A	value	False	False	match	
+summary.escalc	level	swept	match	A	value	True	True	match	
+summary.escalc	olim	swept	match	A	value	True	True	match	
+summary.escalc	digits	swept	match	A	value	True	True	match	
+summary.escalc	transf	swept	match	A	value	True	True	match	
+summary.escalc	...	dots	not_swept						"..." is not a named formal; no value is given
+summary.matreg	object	in_base	match	A	value				
+summary.matreg	digits	swept	match	A	value	True	True	match	
+summary.matreg	...	dots	not_swept						"..." is not a named formal; no value is given
+summary.rma	object	in_base	match	A	value				
+summary.rma	digits	swept	match	A	value	True	True	match	
+summary.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+tail.list.rma	x	in_base	match	A	value				
+tail.list.rma	n	swept	match	A	value	True	True	match	
+tail.list.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+tes	x	in_base	match	B	value				
+tes	vi	in_base	match	B	value				
+tes	sei	swept	match	B	value	False	True	match	
+tes	subset	swept	match	B	value	True	True	match	
+tes	data	swept	match	B	value	False	False	match	
+tes	H0	swept	match	B	value	True	True	match	
+tes	alternative	swept	match	B	value	True	True	match	
+tes	alpha	swept	match	B	value	True	True	match	
+tes	theta	swept	match	B	value	True	True	match	
+tes	tau2	swept	match	B	value	True	True	match	
+tes	test	swept	match	B	value	True	True	match	
+tes	tes.alternative	swept	match	B	value	True	True	match	
+tes	progbar	swept	match	B	value	False	False	match	
+tes	tes.alpha	swept	match	B	value	True	True	match	
+tes	digits	swept	match	B	value	True	True	match	
+tes	...	dots	not_swept						"..." is not a named formal; no value is given
+to.long	measure	in_base	match	A	value				
+to.long	ai	in_base	match	A	value				
+to.long	bi	in_base	match	A	value				
+to.long	ci	in_base	match	A	value				
+to.long	di	in_base	match	A	value				
+to.long	n1i	swept	match	A	value	False	False	match	
+to.long	n2i	swept	match	A	value	False	False	match	
+to.long	x1i	swept	match	A	value	True	True	match	
+to.long	x2i	swept	match	A	value	True	True	match	
+to.long	t1i	swept	match	A	value	True	True	match	
+to.long	t2i	swept	match	A	value	True	True	match	
+to.long	m1i	swept	match	A	value	True	True	match	
+to.long	m2i	swept	match	A	value	True	True	match	
+to.long	sd1i	swept	match	A	value	True	True	match	
+to.long	sd2i	swept	match	A	value	True	True	match	
+to.long	xi	swept	match	A	value	True	True	match	
+to.long	mi	swept	match	A	value	True	True	match	
+to.long	ri	swept	match	A	value	True	True	match	
+to.long	ti	swept	match	A	value	True	True	match	
+to.long	sdi	swept	match	A	value	True	True	match	
+to.long	ni	swept	match	A	value	True	True	match	
+to.long	data	swept	match	A	value	True	True	match	
+to.long	slab	swept	match	A	value	True	True	match	
+to.long	subset	swept	match	A	value	True	True	match	
+to.long	add	swept	match	A	value	False	False	match	
+to.long	to	swept	match	A	value	True	True	match	
+to.long	drop00	swept	match	A	value	False	False	match	
+to.long	vlong	swept	match	A	value	True	True	match	
+to.long	append	swept	match	A	value	False	False	match	
+to.long	var.names	swept	match	A	value	True	True	match	
+to.table	measure	in_base	match	A	value				
+to.table	ai	in_base	match	A	value				
+to.table	bi	in_base	match	A	value				
+to.table	ci	in_base	match	A	value				
+to.table	di	in_base	match	A	value				
+to.table	n1i	swept	match	A	value	False	False	match	
+to.table	n2i	swept	match	A	value	False	False	match	
+to.table	x1i	swept	match	A	value	True	True	match	
+to.table	x2i	swept	match	A	value	True	True	match	
+to.table	t1i	swept	match	A	value	True	True	match	
+to.table	t2i	swept	match	A	value	True	True	match	
+to.table	m1i	swept	match	A	value	True	True	match	
+to.table	m2i	swept	match	A	value	True	True	match	
+to.table	sd1i	swept	match	A	value	True	True	match	
+to.table	sd2i	swept	match	A	value	True	True	match	
+to.table	xi	swept	match	A	value	True	True	match	
+to.table	mi	swept	match	A	value	True	True	match	
+to.table	ri	swept	match	A	value	True	True	match	
+to.table	ti	swept	match	A	value	True	True	match	
+to.table	sdi	swept	match	A	value	True	True	match	
+to.table	ni	swept	match	A	value	True	True	match	
+to.table	data	swept	match	A	value	False	False	match	
+to.table	slab	swept	match	A	value	True	True	match	
+to.table	subset	swept	match	A	value	True	True	match	
+to.table	add	swept	match	A	value	False	False	match	
+to.table	to	swept	match	A	value	True	True	match	
+to.table	drop00	swept	match	A	value	False	False	match	
+to.table	rows	swept	match	A	value	True	True	match	
+to.table	cols	swept	match	A	value	True	True	match	
+to.wide	data	in_base	match	A	value				
+to.wide	study	in_base	match	A	value				
+to.wide	grp	in_base	match	A	value				
+to.wide	ref	swept	match	A	value	True	True	match	
+to.wide	grpvars	in_base	match	A	value				
+to.wide	postfix	swept	match	A	value	True	True	match	
+to.wide	addid	swept	match	A	value	True	True	match	
+to.wide	addcomp	swept	match	A	value	True	True	match	
+to.wide	adddesign	swept	match	A	value	True	True	match	
+to.wide	minlen	swept	match	A	value	False	False	match	
+to.wide	var.names	swept	match	A	value	True	True	match	
+transf.abt	xi	in_base	match	A	value				
+transf.ahw	xi	in_base	match	A	value				
+transf.arcsin	xi	in_base	match	A	value				
+transf.clestod	xi	in_base	match	A	value				
+transf.dtobesd	xi	in_base	match	A	value				
+transf.dtocles	xi	in_base	match	A	value				
+transf.dtocles.int	xi	in_base	match	A	value				
+transf.dtocles.int	targs	in_base	match	A	value				
+transf.dtocliffd	xi	in_base	match	A	value				
+transf.dtolnor.logis	xi	in_base	match	A	value				
+transf.dtolnor.norm	xi	in_base	match	A	value				
+transf.dtomd	xi	in_base	match	A	value				
+transf.dtomd	targs	in_base	match	A	value				
+transf.dtoovl	xi	in_base	match	A	value				
+transf.dtorbis	xi	in_base	match	A	value				
+transf.dtorbis	n1i	in_base	match	A	value				
+transf.dtorbis	n2i	in_base	match	A	value				
+transf.dtorpb	xi	in_base	match	A	value				
+transf.dtorpb	n1i	in_base	match	A	value				
+transf.dtorpb	n2i	in_base	match	A	value				
+transf.dtou1	xi	in_base	match	A	value				
+transf.dtou2	xi	in_base	match	A	value				
+transf.dtou3	xi	in_base	match	A	value				
+transf.exp.int	xi	in_base	match	A	value				
+transf.exp.int	targs	in_base	match	A	value				
+transf.exp.mode	xi	in_base	match	A	value				
+transf.exp.mode	targs	in_base	match	A	value				
+transf.iabt	xi	in_base	match	A	value				
+transf.iabt.int	xi	in_base	match	A	value				
+transf.iabt.int	targs	in_base	match	A	value				
+transf.iabt.mode	xi	in_base	match	A	value				
+transf.iabt.mode	targs	in_base	match	A	value				
+transf.iahw	xi	in_base	match	A	value				
+transf.iahw.int	xi	in_base	match	A	value				
+transf.iahw.int	targs	in_base	match	A	value				
+transf.iahw.mode	xi	in_base	match	A	value				
+transf.iahw.mode	targs	in_base	match	A	value				
+transf.iarcsin	xi	in_base	match	A	value				
+transf.iarcsin.int	xi	in_base	match	A	value				
+transf.iarcsin.int	targs	in_base	match	A	value				
+transf.iarcsin.mode	xi	in_base	match	A	value				
+transf.iarcsin.mode	targs	in_base	match	A	value				
+transf.iirft	xi	in_base	match	A	value				
+transf.iirft	ti	in_base	match	A	value				
+transf.ilogit	xi	in_base	match	A	value				
+transf.ilogit.int	xi	in_base	match	A	value				
+transf.ilogit.int	targs	in_base	match	A	value				
+transf.ilogit.mode	xi	in_base	match	A	value				
+transf.ilogit.mode	targs	in_base	match	A	value				
+transf.ipft	xi	in_base	match	A	value				
+transf.ipft	ni	in_base	match	A	value				
+transf.ipft.hm	xi	in_base	match	A	value				
+transf.ipft.hm	targs	in_base	match	A	value				
+transf.iprobit	xi	in_base	match	A	value				
+transf.iprobit.int	xi	in_base	match	A	value				
+transf.iprobit.int	targs	in_base	match	A	value				
+transf.iprobit.mode	xi	in_base	match	A	value				
+transf.iprobit.mode	targs	in_base	match	A	value				
+transf.irft	xi	in_base	match	A	value				
+transf.irft	ti	in_base	match	A	value				
+transf.isqrt	xi	in_base	match	A	value				
+transf.lnortod.logis	xi	in_base	match	A	value				
+transf.lnortod.norm	xi	in_base	match	A	value				
+transf.lnortord	xi	in_base	match	A	value				
+transf.lnortord	pc	in_base	match	A	value				
+transf.lnortorr	xi	in_base	match	A	value				
+transf.lnortorr	pc	in_base	match	A	value				
+transf.lnortortet.digby	xi	in_base	match	A	value				
+transf.lnortortet.pearson	xi	in_base	match	A	value				
+transf.logit	xi	in_base	match	A	value				
+transf.pft	xi	in_base	match	A	value				
+transf.pft	ni	in_base	match	A	value				
+transf.probit	xi	in_base	match	A	value				
+transf.r2toz	xi	in_base	match	A	value				
+transf.rpbtod	xi	in_base	match	A	value				
+transf.rpbtod	n1i	in_base	match	A	value				
+transf.rpbtod	n2i	in_base	match	A	value				
+transf.rpbtorbis	xi	in_base	match	A	value				
+transf.rpbtorbis	pi	in_base	match	A	value				
+transf.rtod	xi	in_base	match	A	value				
+transf.rtod	n1i	in_base	match	A	value				
+transf.rtod	n2i	in_base	match	A	value				
+transf.rtorpb	xi	in_base	match	A	value				
+transf.rtorpb	pi	in_base	match	A	value				
+transf.rtoz	xi	in_base	match	A	value				
+transf.ztor	xi	in_base	match	A	value				
+transf.ztor.int	xi	in_base	match	A	value				
+transf.ztor.int	targs	in_base	match	A	value				
+transf.ztor.mode	xi	in_base	match	A	value				
+transf.ztor.mode	targs	in_base	match	A	value				
+transf.ztor2	xi	in_base	match	A	value				
+trimfill	x	in_base	match	A	value				
+trimfill	...	dots	not_swept						"..." is not a named formal; no value is given
+trimfill.rma.uni	x	in_base	match	A	value				
+trimfill.rma.uni	side	swept	match	A	value	False	False	match	
+trimfill.rma.uni	estimator	swept	match	A	value	True	True	match	
+trimfill.rma.uni	maxiter	swept	match	A	value	False	False	match	
+trimfill.rma.uni	verbose	swept	match	A	value	False	False	match	
+trimfill.rma.uni	ilim	swept	match	A	value	False	False	match	
+trimfill.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given
+update.rma	object	in_base	match	A	value				
+update.rma	formula.	in_base	match	A	value				
+update.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+update.rma	evaluate	swept	differs	A	value	True	True	match	text: first difference at line 1 (R has 1 lines, port 1): R 'rma.uni(yi = yi, vi = vi, mods = ~ablat, data = dat, method = "DL")' | port 'rma_uni(yi = [-0.889311333920205, -1.58538865720143, -1.34807314829969, -1.44155119002131, -0.217547322211296, -0.78611558
+vcalc	vi	in_base	match	A	value				
+vcalc	cluster	in_base	match	A	value				
+vcalc	subgroup	swept	match	A	value	True	True	match	
+vcalc	obs	swept	match	A	value	True	True	match	
+vcalc	type	swept	match	A	value	True	True	match	
+vcalc	time1	swept	match	A	value	True	True	match	
+vcalc	time2	swept	match	A	value	True	True	match	
+vcalc	grp1	swept	match	A	value	True	True	match	
+vcalc	grp2	swept	match	A	value	True	True	match	
+vcalc	w1	swept	match	A	value	True	True	match	
+vcalc	w2	swept	match	A	value	True	True	match	
+vcalc	data	swept	match	A	value	False	False	match	
+vcalc	rho	in_base	match	A	value				
+vcalc	phi	swept	match	A	value	True	True	match	
+vcalc	rvars	swept	match	A	value	True	True	match	
+vcalc	checkpd	swept	match	A	value	False	False	match	
+vcalc	nearpd	swept	match	A	value	True	True	match	
+vcalc	sparse	swept	match	A	value	True	False	match	
+vcalc	...	dots	not_swept						"..." is not a named formal; no value is given
+vcov.deltamethod	object	in_base	match	B	value				
+vcov.deltamethod	...	dots	not_swept						"..." is not a named formal; no value is given
+vcov.matreg	object	in_base	match	A	value				
+vcov.matreg	...	dots	not_swept						"..." is not a named formal; no value is given
+vcov.rma	object	in_base	match	A	value				
+vcov.rma	type	swept	match	A	value	True	True	match	
+vcov.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+vec2mat	x	in_base	match	A	value				
+vec2mat	diag	swept	match	A	value	True	True	match	
+vec2mat	corr	swept	match	A	value	True	True	match	
+vec2mat	dimnames	swept	match	A	value	True	True	match	
+vif	x	in_base	match	A	value				
+vif	...	dots	not_swept						"..." is not a named formal; no value is given
+vif.rma	x	in_base	match	A	value				
+vif.rma	btt	swept	match	A	value	True	True	match	
+vif.rma	att	swept	match	B	value	True	True	match	
+vif.rma	table	swept	match	A	value	True	True	match	
+vif.rma	reestimate	swept	match	A	value	True	True	match	
+vif.rma	sim	swept	match	A	value	True	True	match	
+vif.rma	progbar	swept	match	A	value	False	False	match	
+vif.rma	seed	swept	match	A	value	True	True	match	
+vif.rma	parallel	swept	match	A	value	True	True	match	
+vif.rma	ncpus	swept	match	A	value	True	True	match	
+vif.rma	cl	not_swept	not_swept						needs a cluster object of R package parallel; no value can be given to both sides
+vif.rma	digits	swept	match	A	value	True	True	match	
+vif.rma	...	dots	not_swept						"..." is not a named formal; no value is given
+weights.rma.glmm	object	in_base	both_stop	B	value				Method not available for objects of class "rma.glmm".
+weights.rma.glmm	...	dots	not_swept						"..." is not a named formal; no value is given
+weights.rma.mh	object	in_base	match	A	value				
+weights.rma.mh	type	swept	match	A	value	True	True	match	
+weights.rma.mh	...	dots	not_swept						"..." is not a named formal; no value is given
+weights.rma.mv	object	in_base	match	B	value				
+weights.rma.mv	type	swept	match	B	value	True	True	match	
+weights.rma.mv	...	dots	not_swept						"..." is not a named formal; no value is given
+weights.rma.peto	object	in_base	match	A	value				
+weights.rma.peto	type	swept	match	A	value	True	True	match	
+weights.rma.peto	...	dots	not_swept						"..." is not a named formal; no value is given
+weights.rma.uni	object	in_base	match	A	value				
+weights.rma.uni	type	swept	match	A	value	True	True	match	
+weights.rma.uni	...	dots	not_swept						"..." is not a named formal; no value is given

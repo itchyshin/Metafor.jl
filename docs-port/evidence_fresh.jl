@@ -1083,7 +1083,10 @@ function _load_fresh()
             note *= L2_BASIS
         end
         # 19 Dec 2026 (merge E): a record file of the five lanes rerun on the merged tree (planning/w5/julia-merge-e-19dec/lanes) keeps the text of its lane, figures from the rerun; one factual sentence and the basis of the measurement are added
-        if occursin("julia-merge-e-19dec/lanes", realpath(srcfile))
+        if id == "argsweep_rma_glmm_fresh" && isfile(joinpath(@__DIR__, "records", "evidence-20dec", "argsweep-glmm", "evidence-jl-argsweep-fresh-r4-12dec.jl"))
+            src *= ". The figures of this record come from a rerun of the Julia side on 20 December 2026 at Julia commit bc7f90fe on macOS arm64 with the default paths and 1 BLAS thread (record copy in docs-port/records/evidence-20dec/argsweep-glmm)"
+            note *= " BASIS OF THE 20 DECEMBER RERUN: the figures of this record were measured on macOS arm64, where the glmer() fits of rma_glmm use lme4's own order of arithmetic by default; the comparison with R was not run on other systems."
+        elseif occursin("julia-merge-e-19dec/lanes", realpath(srcfile))
             src *= ". The figures of this record come from a rerun of the Julia side on 19 December 2026 at Julia commit $(E_COMMIT) on macOS arm64 with the default paths (folder julia-merge-e-19dec/lanes)"
             note *= E_BASIS
         end
@@ -1102,6 +1105,19 @@ function _load_fresh()
             evs = argsweep_records(evs, rf, cf; nowlane = lane)
             lane == "jl-predict-print-r2-12dec" && (evs = [e for e in evs if !(e.id in _ARGSWEEP_13DEC_IDS)])     # replaced by the later run of 12 Dec 2026 (folder jl-selmodel-fmtt-r3-13dec)
             lane == "jl-selmodel-fmtt-r3-13dec" && (evs = [e for e in evs if e.id in _ARGSWEEP_13DEC_IDS])
+        end
+        if lane == "jl-predict-print-r2-12dec"     # 20 Dec 2026 (merge G2): the one record argsweep_rma_glmm_fresh is taken from the rerun of 20 Dec (tracked copies, pinned in check.jl); no other record is read from that run
+            gd = joinpath(@__DIR__, "records", "evidence-20dec", "argsweep-glmm")
+            g = joinpath(gd, "evidence-jl-argsweep-fresh-r4-12dec.jl")
+            if !isfile(g)
+                warn!("record copy of argsweep_rma_glmm_fresh (records/evidence-20dec/argsweep-glmm) not found; the lane's own record is used")
+            else
+                mg = Module(:FreshRecordsG); Base.include(mg, g)
+                raw = [Ev(e.id, e.title, e.names, e.loose, e.rcases, e.julia, e.gaps, e.source, e.note) for e in Base.invokelatest(getproperty, mg, :EVIDENCE_FRESH)]
+                new = [e for e in argsweep_records(raw, joinpath(gd, "rows-jl-argsweep.tsv"), joinpath(gd, "classification.tsv"); nowlane = lane) if e.id == "argsweep_rma_glmm_fresh"]
+                (length(new) == 1 && count(e -> e.id == "argsweep_rma_glmm_fresh", evs) == 1) || error("record copy of argsweep_rma_glmm_fresh: one record with that id expected")
+                evs = [e.id == "argsweep_rma_glmm_fresh" ? new[1] : e for e in evs]
+            end
         end
         if lane == "jl-mh-methods-j24"     # 19 Dec 2026 (merge E): print_fresh is read from its new record copy (same record, same counts, with the tolerance of the comparison script written as a token); the lane's own record of that id is dropped
             pe = joinpath(@__DIR__, "records", "evidence-19dec", "print-token", "evidence-print-token-19dec-fresh.jl")     # a tracked file of the repository (pinned in check.jl)
