@@ -1,0 +1,62 @@
+{
+ "_note": "20 Dec 2026 (lane jl-p100-a): stale setaside entries. Not read by gen.jl until an integrator adds the reader and the pin.",
+ "removals": {
+  "RmaUniSelmodel": {
+   "reason": "In the rerun of 20 Dec 2026 on local commit 5fedd0e0 (jl-merge-g2-20dec; stored R results, runner and comparison script unchanged) the cases below match R within the tolerance of the record. The entries are stale.",
+   "evidence": [
+    "records/setaside-evidence-p100/removals/evidence-removed-cases.tsv"
+   ],
+   "cases": {
+    "selmodel_fresh": [
+     "S_beta_small/anova",
+     "S_beta_small/fit",
+     "S_beta_small/predict",
+     "S_beta_small/print",
+     "S_beta_small/summary",
+     "S_beta_small/vcov"
+    ]
+   }
+  },
+  "SummarySelmodel": {
+   "reason": "In the rerun of 20 Dec 2026 on local commit 5fedd0e0 (jl-merge-g2-20dec; stored R results, runner and comparison script unchanged) the cases below match R within the tolerance of the record. The entries are stale.",
+   "evidence": [
+    "records/setaside-evidence-p100/removals/evidence-removed-cases.tsv"
+   ],
+   "cases": {
+    "SummarySelmodel_fresh": [
+     "summary/S_ex14_hn",
+     "summary/S_hn_less",
+     "summary/S_k3_hn",
+     "summary/S_negexp"
+    ]
+   }
+  },
+  "as_data_frame_list_confint": {
+   "reason": "In the rerun of 20 Dec 2026 on local commit 5fedd0e0 (jl-merge-g2-20dec; stored R results, runner and comparison script unchanged) the cases below match R within the tolerance of the record. The entries are stale.",
+   "evidence": [
+    "records/setaside-evidence-p100/removals/evidence-removed-cases.tsv"
+   ],
+   "cases": {
+    "as_data_frame_list_confint_coercion_fresh": [
+     "adf/CI_Sbeta"
+    ]
+   }
+  },
+  "selmodel": {
+   "reason": "In the rerun of 20 Dec 2026 on local commit 5fedd0e0 (jl-merge-g2-20dec; stored R results, runner and comparison script unchanged) the cases below match R within the tolerance of the record. The entries are stale.",
+   "evidence": [
+    "records/setaside-evidence-p100/removals/evidence-removed-cases.tsv"
+   ],
+   "cases": {
+    "selmodel_fresh": [
+     "S_beta_small/anova",
+     "S_beta_small/fit",
+     "S_beta_small/predict",
+     "S_beta_small/print",
+     "S_beta_small/summary",
+     "S_beta_small/vcov"
+    ]
+   }
+  }
+ }
+}
