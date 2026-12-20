@@ -285,11 +285,46 @@ end # module ProfileLikelihood
 """
     profile(x; ...)
 
-R's `profile()` generic with `plot = FALSE`: routes to `profile_rma_uni`, `profile_rma_ls`, `profile_rma_mv` or
-`profile_selmodel` by the class of the fit.
+R's `profile()` generic: routes to `profile_rma_uni`, `profile_rma_ls`, `profile_rma_mv` or `profile_selmodel` by
+the class of the fit. With `plot = true` (default `false`, unlike R) the profile is also drawn as R's
+`profile(..., plot = TRUE)` draws it: the keywords `pch`, `xlab`, `ylab`, `main`, `refline`, `cline` go to the plot,
+the graphics calls are recorded in `rec` (a `Recorder`), and `draw = true` (with `file`) renders them.
 """
 function profile end
 # the result is a ProfileRma (R class "profile.rma"; show_r.jl), which displays as R's print.profile.rma()
-profile(x::RmaUni; kwargs...) = _as_profile(ProfileLikelihood.profile_rma_uni(x; kwargs...))
-profile(x::RmaLs; kwargs...) = _as_profile(profile_rma_ls(x; kwargs...))
-profile(x::RmaUniSelmodel; kwargs...) = _as_profile(profile_selmodel(x; kwargs...))
+profile(x::RmaUni; kwargs...) = _profile_and_plot(k -> ProfileLikelihood.profile_rma_uni(x; k...), kwargs)
+profile(x::RmaLs; kwargs...) = _profile_and_plot(k -> profile_rma_ls(x; k...), kwargs)
+profile(x::RmaUniSelmodel; kwargs...) = _profile_and_plot(k -> profile_selmodel(x; k...), kwargs)
+
+# R: `profile(x, ..., plot = TRUE, ...)` draws the profile; the `...` that R passes on to plot.profile.rma() are these
+# keywords (with `rec` / `draw` / `file` of the port's plot functions). They are not passed to the profile computation.
+const _PROFILE_PLOT_KW = (:pch, :xlab, :ylab, :main, :refline, :cline, :rec, :draw, :file)
+function _profile_and_plot(f, kwargs)
+    doplot = get(kwargs, :plot, false) === true
+    fk = Dict{Symbol,Any}(k => v for (k, v) in kwargs if !(k in _PROFILE_PLOT_KW) && k != :plot)
+    pk = Dict{Symbol,Any}(k => v for (k, v) in kwargs if k in _PROFILE_PLOT_KW)
+    p = _as_profile(f(fk))
+    doplot && _profile_plot!(p, pk)
+    p
+end
+# The drawing of profile(plot = TRUE), as R makes it. One component: plot(sav, ...), i.e. plot_profile(p). Several
+# components: R (profile.rma.mv, profile.rma.ls, profile.rma.uni.selmodel) sets par(mfrow = n2mfrow(comps)) and calls
+# itself once per component with plot = TRUE, so every panel is drawn from that component's own object, which carries
+# the method: a REML fit gets "Restricted Log-Likelihood" on each panel. (plot(profile(x)) on the whole object, i.e.
+# plot_profile(p), has no method and draws "Log-Likelihood"; that is R's behaviour too and is left unchanged.)
+# The graphics calls go to `rec` (a Recorder, created when not given); `draw = true` renders them (one figure, mfrow).
+function _profile_plot!(p, pk)
+    r = get(pk, :rec, nothing); r === nothing && (r = Recorder())
+    draw = get(pk, :draw, false) === true; file = get(pk, :file, nothing)
+    kw = Dict{Symbol,Any}(k => v for (k, v) in pk if !(k in (:rec, :draw, :file)))
+    comps = Int(_plot_pf_get(p, "comps", 1))
+    if comps > 1
+        for q in _plot_pf_get(p, "parts")
+            plot_profile(q; rec=r, kw...)
+        end
+        draw && render_trace(r.calls; file=file, mfrow=_plot_n2mfrow(comps))
+    else
+        plot_profile(p; rec=r, draw=draw, file=file, kw...)
+    end
+    r
+end
