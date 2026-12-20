@@ -2262,13 +2262,23 @@ end
 # 16 Dec 2026 (L1b): setaside_wire.json itself is never edited (pinned). setaside_evidence_paths.json maps an old evidence path to a byte-identical copy under another name; only the path that is printed changes.
 # 16 Dec 2026 (merge C): a second map, setaside_evidence_paths_c.json, is read the same way.
 # 19 Dec 2026 (merge E): a third map, setaside_evidence_paths_e.json (permutest.md, printed for the first time now that permutest is Measured), is read the same way.
-for f in (joinpath(ROOT, "setaside_evidence_paths.json"), joinpath(ROOT, "setaside_evidence_paths_c.json"), joinpath(ROOT, "setaside_evidence_paths_e.json"))
+for f in (joinpath(ROOT, "setaside_evidence_paths.json"), joinpath(ROOT, "setaside_evidence_paths_c.json"), joinpath(ROOT, "setaside_evidence_paths_e.json"), joinpath(ROOT, "setaside_evidence_paths_n.json"))
     if isfile(f)
         pm = JSON.parsefile(f)["paths"]
         for (_, w) in SETASIDE_WIRE, (_, xs) in get(w, "cases", Dict()), x in (xs isa AbstractVector ? xs : [xs])
             x isa AbstractDict && haskey(x, "evidence") || continue
             e = x["evidence"]
             x["evidence"] = e isa AbstractVector ? Any[get(pm, string(p), p) for p in e] : get(pm, string(e), e)
+        end
+    end
+end
+# 20 Dec 2026 (merge G): setaside_evidence_paths_n.json also rewords listed phrases in the PRINTED note of the two jl-n-perm R1 files; the wire files are not edited.
+let f = joinpath(ROOT, "setaside_evidence_paths_n.json")
+    if isfile(f)
+        nm = JSON.parsefile(f)["notes"]
+        for (_, w) in SETASIDE_WIRE, (_, xs) in get(w, "cases", Dict()), x in (xs isa AbstractVector ? xs : [xs])
+            x isa AbstractDict && haskey(x, "note") && occursin("Measured on 20 Dec 2026 with the current port values", x["note"]) || x isa AbstractDict && get(x, "case", "") in ("plot.permutest.rma.uni::alpha", "plot.permutest.rma.uni::QS") && haskey(x, "note") || continue
+            x["note"] = replace(x["note"], (String(a) => String(b) for (a, b) in nm)...)
         end
     end
 end
