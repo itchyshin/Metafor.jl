@@ -196,7 +196,7 @@
    "default": "false",
    "description": "logical to specify whether the profile plot should be drawn after profiling is finished (the default in R is TRUE).",
    "availability": "available",
-   "note": "Default false (R: TRUE). With plot = true the profile is also drawn as R's profile(..., plot = TRUE) draws it (with several components one panel per component, labelled from that component, so a REML fit reads \"Restricted Log-Likelihood\"); the graphics calls are recorded in rec (a Recorder) and draw = true renders them. plot_profile on the result draws it as R's plot() of the profile."
+   "note": "Default false (R: TRUE). profile() with plot = true draws as R's profile(..., plot = TRUE) does (with several components one panel per component, labelled from that component, so a REML fit reads \"Restricted Log-Likelihood\"; the graphics calls go to rec, a Recorder, and draw = true renders them). The profile_rma_uni, profile_rma_ls, profile_rma_mv and profile_selmodel functions accept plot and do not draw: use profile(...; plot = true) or plot_profile on the result."
   },
   {
    "r_name": "pch",

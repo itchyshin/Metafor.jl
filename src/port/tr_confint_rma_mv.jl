@@ -306,7 +306,7 @@ stored design; `refit` may supply the refitting function.
 """
 function profile(x::RmaMv; refit=nothing, kwargs...)
     fitkw = _profile_fitkw(kwargs)
-    _profile_done(profile_rma_mv(x; refit=refit === nothing ? _cmv_default_refit(x) : refit, fitkw...), kwargs)
+    _profile_done(profile_rma_mv(x; refit=refit === nothing ? _cmv_default_refit(x) : refit, fitkw...), get(kwargs, :plot, false), Dict{Symbol,Any}(k => v for (k, v) in kwargs if k in _PROFILE_PLOT_KW))
 end
 
 """
