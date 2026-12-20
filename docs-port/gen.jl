@@ -25,7 +25,7 @@ const PYCSS = get(ENV, "METAFOR_PY_CSS", joinpath(WORK, "metafor-py-m2", "docs-p
 const RNEWS = get(ENV, "METAFOR_RNEWS", joinpath(WORK, "pinned-metafor-0031b3e", "metafor-0031b3ea9d76a38fde69961af957a3fe16f40c1a", "NEWS.md"))
 const BUILD_DATE = string(Dates.today())
 const GH_REPO = "https://github.com/itchyshin/Metafor.jl"
-const GH_REF = "main"      # the one place to change the branch or tag the source links point to
+const GH_REF = get(ENV, "METAFOR_SOURCE_REF", "main")
 
 const WARNINGS = String[]
 warn!(msg) = (push!(WARNINGS, msg); @warn msg)
@@ -374,8 +374,9 @@ function source_url(name::String)
     # real path (src/port/...) is put in afterwards, so the link carries the plain folder name
     "@@SRCLINK$(length(SRC_LINKS))@@"
 end
-# The published site: the public repository does not hold these source files, so the location is plain text (file name and lines), not a link.
-publish_build() = !isempty(get(ENV, "METAFOR_PUBLISH", "")) || get(ENV, "METAFOR_LINKS_MODE", "local") == "public"
+# A public build without a configured source ref lists the location without linking to unpublished code.
+unlinked_source_build() = isempty(get(ENV, "METAFOR_SOURCE_REF", "")) &&
+    (!isempty(get(ENV, "METAFOR_PUBLISH", "")) || get(ENV, "METAFOR_LINKS_MODE", "local") == "public")
 function source_plain(url)
     m = match(r"/([^/#]+)#L(\d+)(?:-L(\d+))?\z", url)
     m === nothing && return ""
@@ -1675,7 +1676,7 @@ end
 # plain words and decides nothing; the rule is RULE_STEPS / NAME_STEPS (rule_html), shown in full on the Verification and Compared with R pages.
 # `counts` adds the number of names that carry each label (the same counts as kind_counts_html).
 const LABEL_KEY = [
-    (:measured, "Every recorded R case matched within a recorded tolerance, and no gap is listed."),
+    (:measured, "Every recorded R case matched within a recorded tolerance or is listed as a set-aside under the verification rules."),
     (:recorded, "Every recorded case matched, but no tolerance is recorded, so how closely is not known."),
     (:gaps, "At least one recorded case did not match, or a gap, a failed test or a missing feature is listed. The function's page says how many cases matched."),
     (:trtest, "A test file compared the function with stored R 5.3-4 output. The label is shown with its counts (N of M assertions passed)."),
@@ -2894,7 +2895,7 @@ function function_page!(e::Export, refs, prim, status, ev, section)
     summary = t !== nothing ? esc(RD[t]["title"]) : plain(doc_summary(e.doc))
     su = source_url(e.name)
     println(io, raw!("<article class=\"docstring docstring-lead\"><header class=\"docstring-header\"><a class=\"docstring-binding\" id=\"Metafor." * esc(e.name) * "\" href=\"#Metafor." * esc(e.name) * "\"><code>Metafor." * esc(e.name) * "</code></a><span class=\"docstring-category\">" * kindlabel * "</span>" *
-        (su === nothing ? "" : publish_build() ? "<span class=\"docstring-source\">" * replace(su, "@@SRCLINK" => "@@SRCTEXT") * "</span>" : "<a class=\"docstring-source\" href=\"" * su * "\" title=\"The definition in the package source on GitHub\">source</a>") * "</header><div class=\"docstring-body\">" *
+        (su === nothing ? "" : unlinked_source_build() ? "<span class=\"docstring-source\">" * replace(su, "@@SRCLINK" => "@@SRCTEXT") * "</span>" : "<a class=\"docstring-source\" href=\"" * su * "\" title=\"The definition in the package source on GitHub\">source</a>") * "</header><div class=\"docstring-body\">" *
         (isempty(sigtxt) ? (e.isfun && t === nothing ? "<p>No method signature other than the keyword-only stub was found in the module.</p>" : "") : "<pre class=\"sig\" id=\"julia-methods\">" * sigtxt * "</pre>") *
         (isempty(summary) ? "" : "<p class=\"lead docstring-summary\">" * summary * "</p>") * "</div></article>"))
     # pages with an R help topic: R's sections first, then everything this site adds in one box (Notes for Julia users)
@@ -3587,7 +3588,7 @@ function main()
     println(io, "<p class=\"small r-link-line\">R's own documentation: <a href=\"https://wviechtb.github.io/metafor/reference/index.html\">every R function, one page each</a> (Wolfgang Viechtbauer's site).</p>")
     first_cmd = "rma_uni([-0.5, -0.9, -1.2, -0.3, -0.7, -0.4], [0.05, 0.08, 0.1, 0.06, 0.04, 0.07]; method=\"REML\")"   # step 4 below; its output is produced here, by the same call
     first_out = rstrip(sprint(show, MIME"text/plain"(), Core.eval(Main.Metafor, Meta.parse(first_cmd))))
-    println(io, """<div class="notice"><p><strong>This is an early preview, and the source code is not published yet.</strong> Publication is pending. A clone or download of the public repository does not contain the code this site describes, so the commands on this page do not work there. The package is also not on Julia's package registry, so <code>Pkg.add("Metafor")</code> does not work, and there is no one-line install.</p><p>The commands below show what a reader who has a copy of the project folder (the folder that contains <code>Project.toml</code> and <code>src/Metafor.jl</code>) would run. The outputs shown on this page were produced from the developers' working copy, with Julia $(VERSION).</p></div>""")
+    println(io, """<div class="notice"><p><strong>This is an early preview.</strong> Its source is available in <a href="$(GH_REPO)/pull/2">draft PR #2</a>. The default branch does not contain this preview. The package is also not on Julia's package registry, so <code>Pkg.add("Metafor")</code> does not work, and there is no one-line install.</p><p>The commands below show what a reader who has a copy of the project folder (the folder that contains <code>Project.toml</code> and <code>src/Metafor.jl</code>) would run. The outputs shown on this page were produced from the developers' working copy, with Julia $(VERSION).</p></div>""")
     println(io, "<h2>Before you start: run it from a terminal</h2>")
     println(io, """<p>Every command on this page is run in a terminal that is <strong>inside the project folder</strong>. From any other folder the commands fail.</p>
 <ol>
@@ -3899,7 +3900,7 @@ function home!(exports, nfun, ntype, ndoc, nmeas, nloose, nnv)
     body = """
 <h1>Metafor.jl</h1>
 <p class="lead"><strong>metafor for Julia</strong> (the package <code>Metafor</code>) brings the R package <strong>metafor</strong> (version 5.3-4), developed by Wolfgang Viechtbauer, to Julia users. It follows R's functions, arguments and results closely, and is checked against real R output wherever a comparison exists.</p>
-<p><strong>Status: early local preview.</strong> The package is called <code>Metafor</code>. It is not on Julia's package registry, so <code>Pkg.add("Metafor")</code> does not work yet. The source code is not published yet (publication is pending), so a clone of the public repository does not contain it. <a href="getting-started.html">Getting started</a> shows the commands that a reader with a copy of the project folder would run. Each page states what was compared with R and what was not.</p>
+<p><strong>Status: development preview.</strong> The package is called <code>Metafor</code>. It is not on Julia's package registry, so <code>Pkg.add("Metafor")</code> does not work yet. The source is available in <a href="$(GH_REPO)/pull/2">draft PR #2</a>. The default branch does not contain this preview. <a href="getting-started.html">Getting started</a> shows the commands that a reader with a copy of the project folder would run. Each page states what was compared with R and what was not.</p>
 <h2>Manual outline</h2>
 <ul class="outline">
 <li><a href="getting-started.html">Getting started</a>: real calls, run when this site was built.</li>
