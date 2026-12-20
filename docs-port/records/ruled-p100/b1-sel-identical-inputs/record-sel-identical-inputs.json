@@ -1,0 +1,1077 @@
+{
+ "port": "input bcg-R-exact-hex.tsv; Julia 1.13.4; port 468436e0",
+ "port_script": "run-port.jl",
+ "port_script_sha256": "f97a666410fedfbec5c9edbe17ac2ebfbe55f7e1b4b5929f2de35c0bb84b15c9",
+ "oracle": "oracle-sel-identical-inputs.json",
+ "oracle_sha256": "48ec373a00759433ea26d6ff57ef06bbfb9e80b5f2d487b3091d0408125c0a71",
+ "tolerance": "|port - R| <= 1e-8 or <= 1e-6 |R| for every number (kind \"opt\" of the old comparison, unchanged); NA positions exact; text and logical values exact",
+ "summary": {
+  "S_negexppow/fit": "7 of 7 values match (7 bit-equal)",
+  "S_negexppow/confint": "21 of 21 values match (21 bit-equal)",
+  "S_halfnorm/fit": "4 of 4 values match (4 bit-equal)",
+  "S_halfnorm/profile": "73 of 73 values match (49 bit-equal)"
+ },
+ "worst_rel_gap": 2.2075098249786552e-13,
+ "negative_control": {
+  "altered": [
+   "S_halfnorm/profile [[1]]$ci.lb[4] times 1.001",
+   "S_negexppow/confint [[2]]$ub.sign set to \"<\""
+  ],
+  "cases_failing": [
+   "S_halfnorm/profile",
+   "S_negexppow/confint"
+  ]
+ },
+ "rows": [
+  {
+   "case": "S_negexppow/fit",
+   "element": "beta",
+   "index": 1,
+   "port": "-0x1.a3812186a72bbp-1",
+   "R": "-0x1.a3812186a72bbp-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/fit",
+   "element": "tau2",
+   "index": 1,
+   "port": "0x1.175b5e31cdd37p-2",
+   "R": "0x1.175b5e31cdd37p-2",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/fit",
+   "element": "delta",
+   "index": 1,
+   "port": "0x1.0c19c76587fe5p-1",
+   "R": "0x1.0c19c76587fe5p-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/fit",
+   "element": "delta",
+   "index": 2,
+   "port": "0x1.77eb3ae55fd5p-2",
+   "R": "0x1.77eb3ae55fd5p-2",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/fit",
+   "element": "ll",
+   "index": 1,
+   "port": "-0x1.a0640a10c5edfp+3",
+   "R": "-0x1.a0640a10c5edfp+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/fit",
+   "element": "se.delta",
+   "index": 1,
+   "port": "0x1.814b8d9d40d4bp+0",
+   "R": "0x1.814b8d9d40d4bp+0",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/fit",
+   "element": "se.delta",
+   "index": 2,
+   "port": "0x1.9a8691062a6dap-1",
+   "R": "0x1.9a8691062a6dap-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[1]]$random",
+   "index": 1,
+   "port": "0x1.175b5e31cdd37p-2",
+   "R": "0x1.175b5e31cdd37p-2",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[1]]$random",
+   "index": 2,
+   "port": "0x1.0b6c6f59020f1p-1",
+   "R": "0x1.0b6c6f59020f1p-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[1]]$random",
+   "index": 3,
+   "port": "0x1.9bd128c235c69p-4",
+   "R": "0x1.9bd128c235c69p-4",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[1]]$random",
+   "index": 4,
+   "port": "0x1.44b1419716ee2p-2",
+   "R": "0x1.44b1419716ee2p-2",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[1]]$random",
+   "index": 5,
+   "port": "NA",
+   "R": "NA",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[1]]$random",
+   "index": 6,
+   "port": "NA",
+   "R": "NA",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[1]]$ci.null",
+   "index": 1,
+   "port": "s:FALSE",
+   "R": "s:FALSE",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[1]]$lb.sign",
+   "index": 1,
+   "port": "s:",
+   "R": "s:",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[1]]$ub.sign",
+   "index": 1,
+   "port": "s:",
+   "R": "s:",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[2]]$random",
+   "index": 1,
+   "port": "0x1.0c19c76587fe5p-1",
+   "R": "0x1.0c19c76587fe5p-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[2]]$random",
+   "index": 2,
+   "port": "0x0p+0",
+   "R": "0x0p+0",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[2]]$random",
+   "index": 3,
+   "port": "0x1.4p+3",
+   "R": "0x1.4p+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[2]]$ci.null",
+   "index": 1,
+   "port": "s:FALSE",
+   "R": "s:FALSE",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[2]]$lb.sign",
+   "index": 1,
+   "port": "s:",
+   "R": "s:",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[2]]$ub.sign",
+   "index": 1,
+   "port": "s:>",
+   "R": "s:>",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[3]]$random",
+   "index": 1,
+   "port": "0x1.77eb3ae55fd5p-2",
+   "R": "0x1.77eb3ae55fd5p-2",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[3]]$random",
+   "index": 2,
+   "port": "0x0p+0",
+   "R": "0x0p+0",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[3]]$random",
+   "index": 3,
+   "port": "0x1.4p+3",
+   "R": "0x1.4p+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[3]]$ci.null",
+   "index": 1,
+   "port": "s:FALSE",
+   "R": "s:FALSE",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[3]]$lb.sign",
+   "index": 1,
+   "port": "s:",
+   "R": "s:",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_negexppow/confint",
+   "element": "[[3]]$ub.sign",
+   "index": 1,
+   "port": "s:>",
+   "R": "s:>",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/fit",
+   "element": "beta",
+   "index": 1,
+   "port": "-0x1.a00e9cc21ba8bp-1",
+   "R": "-0x1.a00e9cc21ba8bp-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/fit",
+   "element": "tau2",
+   "index": 1,
+   "port": "0x1.16b1248f162ffp-2",
+   "R": "0x1.16b1248f162ffp-2",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/fit",
+   "element": "delta",
+   "index": 1,
+   "port": "0x1.0703436fe0dc7p-1",
+   "R": "0x1.0703436fe0dc7p-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/fit",
+   "element": "ll",
+   "index": 1,
+   "port": "-0x1.a0b75ba0ce87p+3",
+   "R": "-0x1.a0b75ba0ce87p+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ll",
+   "index": 1,
+   "port": "-0x1.301ca1c398884p+6",
+   "R": "-0x1.301ca1c398884p+6",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ll",
+   "index": 2,
+   "port": "-0x1.bbb9975c8f53fp+3",
+   "R": "-0x1.bbb9975c8f53fp+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ll",
+   "index": 3,
+   "port": "-0x1.a0b7af5d026p+3",
+   "R": "-0x1.a0b7af5d026p+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ll",
+   "index": 4,
+   "port": "-0x1.a7b2d27cabb83p+3",
+   "R": "-0x1.a7b2d27cabb83p+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ll",
+   "index": 5,
+   "port": "-0x1.b5eab695ad4f6p+3",
+   "R": "-0x1.b5eab695ad4f6p+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ll",
+   "index": 6,
+   "port": "-0x1.c66a3affa6aacp+3",
+   "R": "-0x1.c66a3affa6aacp+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$beta",
+   "index": 1,
+   "port": "-0x1.bf4526b35505cp-2",
+   "R": "-0x1.bf4526b35505cp-2",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$beta",
+   "index": 2,
+   "port": "-0x1.a8d2ce3bd3948p-1",
+   "R": "-0x1.a8d2ce3bd3948p-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$beta",
+   "index": 3,
+   "port": "-0x1.9fc291ccdaa1cp-1",
+   "R": "-0x1.9fc291ccdaa1cp-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$beta",
+   "index": 4,
+   "port": "-0x1.8045e7b11c5f5p-1",
+   "R": "-0x1.8045e7b11c5f5p-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$beta",
+   "index": 5,
+   "port": "-0x1.8377afb6857bdp-1",
+   "R": "-0x1.8377afb6857bdp-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$beta",
+   "index": 6,
+   "port": "-0x1.855680864a91cp-1",
+   "R": "-0x1.855680864a91cp-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ci.lb",
+   "index": 1,
+   "port": "-0x1.0c5c82a48877ap-1",
+   "R": "-0x1.0c5c82a488778p-1",
+   "rel_gap": 4.2363339544157897e-16,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ci.lb",
+   "index": 2,
+   "port": "-0x1.28fbeaa02bcb6p+0",
+   "R": "-0x1.28fbeaa02bcb2p+0",
+   "rel_gap": 7.656090497821058e-16,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ci.lb",
+   "index": 3,
+   "port": "-0x1.4f8d396e0fd1dp+0",
+   "R": "-0x1.4f8d396e0fd17p+0",
+   "rel_gap": 1.01641731006104e-15,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ci.lb",
+   "index": 4,
+   "port": "-0x1.643e076e203dfp+0",
+   "R": "-0x1.643e076e203d8p+0",
+   "rel_gap": 1.1169474569632044e-15,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ci.lb",
+   "index": 5,
+   "port": "-0x1.810572285ff0dp+0",
+   "R": "-0x1.810572285ff04p+0",
+   "rel_gap": 1.3287337750210475e-15,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ci.lb",
+   "index": 6,
+   "port": "-0x1.99f2fdc8b5b8cp+0",
+   "R": "-0x1.99f2fdc8b5b82p+0",
+   "rel_gap": 1.3865967039198134e-15,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ci.ub",
+   "index": 1,
+   "port": "-0x1.65d1481d991c3p-2",
+   "R": "-0x1.65d1481d991c7p-2",
+   "rel_gap": 6.354459220676056e-16,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ci.ub",
+   "index": 2,
+   "port": "-0x1.ff5b8e6e9f247p-2",
+   "R": "-0x1.ff5b8e6e9f257p-2",
+   "rel_gap": 1.7785882656467436e-15,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ci.ub",
+   "index": 3,
+   "port": "-0x1.40d5617b2b3fbp-2",
+   "R": "-0x1.40d5617b2b413p-2",
+   "rel_gap": 4.252180564589446e-15,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ci.ub",
+   "index": 4,
+   "port": "-0x1.c07e042fc216p-4",
+   "R": "-0x1.c07e042fc21d8p-4",
+   "rel_gap": 1.520920426669877e-14,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ci.ub",
+   "index": 5,
+   "port": "-0x1.391ec712c58p-7",
+   "R": "-0x1.391ec712c5ccp-7",
+   "rel_gap": 2.2075098249786552e-13,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ci.ub",
+   "index": 6,
+   "port": "0x1.49c7d426b26f8p-4",
+   "R": "0x1.49c7d426b2658p-4",
+   "rel_gap": 2.7578782814811248e-14,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$comps",
+   "index": 1,
+   "port": "0x1p+0",
+   "R": "0x1p+0",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ylim",
+   "index": 1,
+   "port": "-0x1.30830829feeeap+6",
+   "R": "-0x1.30830829feeeap+6",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$ylim",
+   "index": 2,
+   "port": "-0x1.9d84286d9b53dp+3",
+   "R": "-0x1.9d84286d9b53dp+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$vc",
+   "index": 1,
+   "port": "0x1.16b1248f162ffp-2",
+   "R": "0x1.16b1248f162ffp-2",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$maxll",
+   "index": 1,
+   "port": "-0x1.a0b75ba0ce87p+3",
+   "R": "-0x1.a0b75ba0ce87p+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$method",
+   "index": 1,
+   "port": "s:ML",
+   "R": "s:ML",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ll",
+   "index": 1,
+   "port": "-0x1.a2540bd8eef11p+3",
+   "R": "-0x1.a2540bd8eef11p+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ll",
+   "index": 2,
+   "port": "-0x1.a1cd42b02af77p+3",
+   "R": "-0x1.a1cd42b02af77p+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ll",
+   "index": 3,
+   "port": "-0x1.acad7ab721474p+3",
+   "R": "-0x1.acad7ab721474p+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ll",
+   "index": 4,
+   "port": "-0x1.c44023fd8a5b1p+3",
+   "R": "-0x1.c44023fd8a5b1p+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ll",
+   "index": 5,
+   "port": "-0x1.e95a723a7830ep+3",
+   "R": "-0x1.e95a723a7830ep+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ll",
+   "index": 6,
+   "port": "-0x1.0e1d7d68ca998p+4",
+   "R": "-0x1.0e1d7d68ca998p+4",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$beta",
+   "index": 1,
+   "port": "-0x1.7be318131bf5dp-1",
+   "R": "-0x1.7be318131bf5dp-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$beta",
+   "index": 2,
+   "port": "-0x1.b99237d64f236p-1",
+   "R": "-0x1.b99237d64f236p-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$beta",
+   "index": 3,
+   "port": "-0x1.ea9cce9cf35e5p-1",
+   "R": "-0x1.ea9cce9cf35e5p-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$beta",
+   "index": 4,
+   "port": "-0x1.09d5c593c02b4p+0",
+   "R": "-0x1.09d5c593c02b4p+0",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$beta",
+   "index": 5,
+   "port": "-0x1.1bc0bfaee0ad3p+0",
+   "R": "-0x1.1bc0bfaee0ad3p+0",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$beta",
+   "index": 6,
+   "port": "-0x1.2bd11c147199cp+0",
+   "R": "-0x1.2bd11c147199cp+0",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ci.lb",
+   "index": 1,
+   "port": "-0x1.1792d8b68c91ep+0",
+   "R": "-0x1.1792d8b68c919p+0",
+   "rel_gap": 1.016609131565418e-15,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ci.lb",
+   "index": 2,
+   "port": "-0x1.2ed81d4d8c6c2p+0",
+   "R": "-0x1.2ed81d4d8c6bep+0",
+   "rel_gap": 7.507942288482415e-16,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ci.lb",
+   "index": 3,
+   "port": "-0x1.45c36b8c3b9ecp+0",
+   "R": "-0x1.45c36b8c3b9e9p+0",
+   "rel_gap": 5.234789347938443e-16,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ci.lb",
+   "index": 4,
+   "port": "-0x1.5ac73a8840231p+0",
+   "R": "-0x1.5ac73a884022dp+0",
+   "rel_gap": 6.556745817970784e-16,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ci.lb",
+   "index": 5,
+   "port": "-0x1.6dffd8fa34aa4p+0",
+   "R": "-0x1.6dffd8fa34aap+0",
+   "rel_gap": 6.212405610752894e-16,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ci.lb",
+   "index": 6,
+   "port": "-0x1.7f65ae3d33874p+0",
+   "R": "-0x1.7f65ae3d3387p+0",
+   "rel_gap": 5.930499268563224e-16,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ci.ub",
+   "index": 1,
+   "port": "-0x1.9140fd723d8fep-2",
+   "R": "-0x1.9140fd723d91p-2",
+   "rel_gap": 2.549960568412836e-15,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ci.ub",
+   "index": 2,
+   "port": "-0x1.15743511856e9p-1",
+   "R": "-0x1.15743511856fp-1",
+   "rel_gap": 1.43412610950934e-15,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ci.ub",
+   "index": 3,
+   "port": "-0x1.49b2c6216f7f1p-1",
+   "R": "-0x1.49b2c6216f7f8p-1",
+   "rel_gap": 1.2068727345585169e-15,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ci.ub",
+   "index": 4,
+   "port": "-0x1.71c8a13e8066ep-1",
+   "R": "-0x1.71c8a13e80676p-1",
+   "rel_gap": 1.2297657741773828e-15,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ci.ub",
+   "index": 5,
+   "port": "-0x1.93034cc719604p-1",
+   "R": "-0x1.93034cc71960cp-1",
+   "rel_gap": 1.1283692453724027e-15,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ci.ub",
+   "index": 6,
+   "port": "-0x1.b07913d75f589p-1",
+   "R": "-0x1.b07913d75f591p-1",
+   "rel_gap": 1.0515047043254734e-15,
+   "bit_equal": false,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$comps",
+   "index": 1,
+   "port": "0x1p+0",
+   "R": "0x1p+0",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ylim",
+   "index": 1,
+   "port": "-0x1.0fb7170264332p+4",
+   "R": "-0x1.0fb7170264332p+4",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$ylim",
+   "index": 2,
+   "port": "-0x1.9d84286d9b53dp+3",
+   "R": "-0x1.9d84286d9b53dp+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$vc",
+   "index": 1,
+   "port": "0x1.0703436fe0dc7p-1",
+   "R": "0x1.0703436fe0dc7p-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$maxll",
+   "index": 1,
+   "port": "-0x1.a0b75ba0ce87p+3",
+   "R": "-0x1.a0b75ba0ce87p+3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$method",
+   "index": 1,
+   "port": "s:ML",
+   "R": "s:ML",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$tau2",
+   "index": 1,
+   "port": "0x0p+0",
+   "R": "0x0p+0",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$tau2",
+   "index": 2,
+   "port": "0x1.1828a4244799ep-3",
+   "R": "0x1.1828a4244799ep-3",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$tau2",
+   "index": 3,
+   "port": "0x1.1828a4244799ep-2",
+   "R": "0x1.1828a4244799ep-2",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$tau2",
+   "index": 4,
+   "port": "0x1.a43cf6366b66dp-2",
+   "R": "0x1.a43cf6366b66dp-2",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$tau2",
+   "index": 5,
+   "port": "0x1.1828a4244799ep-1",
+   "R": "0x1.1828a4244799ep-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[1]]$tau2",
+   "index": 6,
+   "port": "0x1.5e32cd2d59806p-1",
+   "R": "0x1.5e32cd2d59806p-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$delta",
+   "index": 1,
+   "port": "0x0p+0",
+   "R": "0x0p+0",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$delta",
+   "index": 2,
+   "port": "0x1.d9b86e7591e13p-1",
+   "R": "0x1.d9b86e7591e13p-1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$delta",
+   "index": 3,
+   "port": "0x1.d9b86e7591e13p+0",
+   "R": "0x1.d9b86e7591e13p+0",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$delta",
+   "index": 4,
+   "port": "0x1.634a52d82d68ep+1",
+   "R": "0x1.634a52d82d68ep+1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$delta",
+   "index": 5,
+   "port": "0x1.d9b86e7591e13p+1",
+   "R": "0x1.d9b86e7591e13p+1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "[[2]]$delta",
+   "index": 6,
+   "port": "0x1.281345097b2ccp+2",
+   "R": "0x1.281345097b2ccp+2",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  },
+  {
+   "case": "S_halfnorm/profile",
+   "element": "comps",
+   "index": 1,
+   "port": "0x1p+1",
+   "R": "0x1p+1",
+   "rel_gap": 0.0,
+   "bit_equal": true,
+   "match": true
+  }
+ ]
+}

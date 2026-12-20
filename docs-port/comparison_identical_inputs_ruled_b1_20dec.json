@@ -1,0 +1,69 @@
+{
+ "_note": "20 Dec 2026 (lane jl-p100-ruled; owner ruling B1 of 20 Dec 2026, answered Yes in chat: 'add a new comparison for S_negexppow/confint and S_halfnorm/profile with identical exact inputs on both sides, as new files; old oracle untouched; the page says so. Not a set-aside, so Q-E1 (No) stands.'). Each entry names an unmatched case of an older record and the case of the new record selmodel_identical_inputs_fresh (docs-port/records/ruled-p100/b1-sel-identical-inputs) that replaces it for the label. This is NOT a set-aside: no rule R1..R7 is used and the label wording must not say 'set aside'. The older record, its oracle and its figures are not edited. NOT READ BY gen.jl at jl-merge-g2-20dec: the integrator must add the reader (lane notes, planning/w5/jl-p100-ruled-20dec/NOTES.md). Closed list: exactly the two (record, case) pairs below, for exactly the names listed.",
+ "ruling": "B1, owner, 20 Dec 2026 (planning/w5/STATE-17dec.md, section OWNER RULINGS)",
+ "new_record": "selmodel_identical_inputs_fresh",
+ "new_record_file": "records/ruled-p100/b1-sel-identical-inputs/evidence-jl-sel-identical-inputs-ruled-20dec-fresh.jl",
+ "replacements": [
+  {
+   "names": [
+    "selmodel",
+    "RmaUniSelmodel"
+   ],
+   "record": "selmodel_fresh",
+   "case": "S_negexppow/confint",
+   "replaced_by": {
+    "record": "selmodel_identical_inputs_fresh",
+    "cases": [
+     "S_negexppow/fit",
+     "S_negexppow/confint"
+    ]
+   },
+   "evidence": [
+    "records/ruled-p100/b1-sel-identical-inputs/README.md",
+    "records/ruled-p100/b1-sel-identical-inputs/bcg-R-exact-hex.tsv",
+    "records/ruled-p100/b1-sel-identical-inputs/run-R.R",
+    "records/ruled-p100/b1-sel-identical-inputs/run-port.jl",
+    "records/ruled-p100/b1-sel-identical-inputs/R-out.txt",
+    "records/ruled-p100/b1-sel-identical-inputs/J-out.txt",
+    "records/ruled-p100/b1-sel-identical-inputs/make_record.py",
+    "records/ruled-p100/b1-sel-identical-inputs/oracle-sel-identical-inputs.json",
+    "records/ruled-p100/b1-sel-identical-inputs/record-sel-identical-inputs.json",
+    "records/ruled-p100/b1-sel-identical-inputs/equality-table.tsv",
+    "records/evidence-p100/sel-inputs/README.md",
+    "records/evidence-p100/sel-inputs/inputs-table.csv",
+    "records/evidence-p100/sel-inputs/equality-table.csv"
+   ],
+   "note": "In the older comparison of all fits, R ran on its own values of the BCG data while Julia read the same values written with 15 significant digits (12 of the 13 yi and 10 of the 13 vi differ by up to 4e-15 relative). For this selection-model fit that alone changes R's answer: R given the 15-digit values returns what Julia returned (lane J4, 20 Dec 2026). The new comparison gives both sides the identical numbers (R's own doubles, written exactly) and compares every element of the older case: the fit elements and the three confint() tables of the random-effects part with ci.null and the bound signs (28 values). All 28 match, 28 bit for bit; both sides return NA for the two upper limits (0.877 and 0.937 in the older comparison came from the 15-digit inputs, on R's side as well), and R warns that it cannot obtain the upper bound. Tolerance unchanged (relative 1e-6 or absolute 1e-8; NA positions exact). The older case is replaced for the label, not set aside; the older record keeps its own figures."
+  },
+  {
+   "names": [
+    "profile"
+   ],
+   "record": "profile_fits_fresh",
+   "case": "S_halfnorm/profile",
+   "replaced_by": {
+    "record": "selmodel_identical_inputs_fresh",
+    "cases": [
+     "S_halfnorm/fit",
+     "S_halfnorm/profile"
+    ]
+   },
+   "evidence": [
+    "records/ruled-p100/b1-sel-identical-inputs/README.md",
+    "records/ruled-p100/b1-sel-identical-inputs/bcg-R-exact-hex.tsv",
+    "records/ruled-p100/b1-sel-identical-inputs/run-R.R",
+    "records/ruled-p100/b1-sel-identical-inputs/run-port.jl",
+    "records/ruled-p100/b1-sel-identical-inputs/R-out.txt",
+    "records/ruled-p100/b1-sel-identical-inputs/J-out.txt",
+    "records/ruled-p100/b1-sel-identical-inputs/make_record.py",
+    "records/ruled-p100/b1-sel-identical-inputs/oracle-sel-identical-inputs.json",
+    "records/ruled-p100/b1-sel-identical-inputs/record-sel-identical-inputs.json",
+    "records/ruled-p100/b1-sel-identical-inputs/equality-table.tsv",
+    "records/evidence-p100/sel-inputs/README.md",
+    "records/evidence-p100/sel-inputs/inputs-table.csv",
+    "records/evidence-p100/sel-inputs/equality-table.csv"
+   ],
+   "note": "In the older comparison of all fits, R ran on its own values of the BCG data while Julia read the same values written with 15 significant digits (12 of the 13 yi and 10 of the 13 vi differ by up to 4e-15 relative). For this selection-model fit that alone changes R's answer: R given the 15-digit values returns what Julia returned (lane J4, 20 Dec 2026). The new comparison gives both sides the identical numbers (R's own doubles, written exactly) and compares every element of the older case: the fit elements and both components of profile(steps = 6): grid, log-likelihoods, coefficients, confidence limits, comps, ylim, vc, maxll, method (77 values). All 77 match, 53 bit for bit, largest relative gap 2.2e-13; in the older comparison the confidence limits of the intercept differed by up to 2.6e-2 relative, and R itself moves by up to 3.7e-2 between the two input sets. Tolerance unchanged (relative 1e-6 or absolute 1e-8). The older case is replaced for the label, not set aside; the older record keeps its own figures."
+  }
+ ]
+}
