@@ -96,7 +96,8 @@ const FRESH_SOURCES = [("jl-escalc-j24/evidence-jl-escalc-fresh.jl", "jl-escalc-
                        ("jl-l3-j25-16dec-s3/evidence-jl-l3-j25-16dec-fresh-s3.jl", "jl-l3-j25-16dec"),   # merge E (19 Dec 2026): the record of the rerun of 17 Dec 2026 (local commit 402c0dd), read through the view; before: ../../docs-wire-jl-16dec-l3b/records/evidence-jl-l3-j25-16dec-fresh.jl   # 16 Dec 2026 (lane L3): rerun on macOS arm64 with the default R-order path (no environment variable), new record copy, replaces the record(s) of the lane above
                        ("jl-notcovered-r3-j25/evidence-jl-notcovered-fresh.jl", "jl-notcovered-r3-j25"),   # 11 Dec 2026: robust(rma.mv) methods, unnamed coefficients, emmeans specs, coef(summary) of rma.ls / rma.mh / rma.peto (post-fix rerun; the first record of this comparison on the site)                                                  # argument sweep (round 13 rerun), rewritten to one record per Julia name (argsweep_records below)
                        ("jl-port-records-19dec/evidence-jl-anova-more-models-19dec-fresh.jl", "jl-port-records-19dec"),   # 19 Dec 2026: anova with more than two models (30 live-R cases); the record file is the tracked copy in evidence_fresh/ (made in docs-port/records/port-records-19dec/anova-more-models)
-                       ("jl-p100-ruled-20dec/evidence-jl-sel-identical-inputs-ruled-20dec-fresh.jl", "jl-p100-ruled-20dec")]   # 20 Dec 2026 (owner ruling B1): the comparison with identical inputs on both sides for S_negexppow/confint and S_halfnorm/profile; the record file is the tracked copy in evidence_fresh/ (made in docs-port/records/ruled-p100/b1-sel-identical-inputs)
+                       ("jl-p100-ruled-20dec/evidence-jl-sel-identical-inputs-ruled-20dec-fresh.jl", "jl-p100-ruled-20dec"),   # 20 Dec 2026 (owner ruling B1): the comparison with identical inputs on both sides for S_negexppow/confint and S_halfnorm/profile; the record file is the tracked copy in evidence_fresh/ (made in docs-port/records/ruled-p100/b1-sel-identical-inputs)
+                       ("jl-p100-profile2-20dec/evidence-jl-profile2-20dec-fresh.jl", "jl-p100-profile2-20dec")]   # 20 Dec 2026 (lane jl-p100-profile2): profile() plot output, parallel / ncpus and rma.mv profiles by component (59 live-R cases, identical inputs); the record file is the tracked copy in evidence_fresh/ (made in docs-port/records/p100/profile2)
 # Round 9 (6 Dec 2026): the six lanes ending in -r2 above are post-fix reruns (the Julia code was changed after the first comparison, with the failing cases in view; R was not rerun).
 # Each SUPERSEDES the record of the same comparison from 5 Dec 2026 at the same place in this list; the first record is no longer read. _R9_BASE gives the 5 Dec lane
 # name that the round 6 and round 7 tables below (renames, wording rules, notes) are keyed by.
@@ -967,6 +968,29 @@ const NC_SUPERSEDE = [
 const NC_SUPERSEDE_19DEC = [
     ("rma_uni_methods_fresh", r"\s*Not covered: anova of more than two models\. The other items of the earlier note \(pi\.type, newslab, vcov = TRUE, transf functions\) are now covered by the record j25_predict_extras, 28 of 28 matched\.",
      "anova_more_models_fresh", "anova with three to nine models given by position (R matches them to btt, X, att, Z, rhs, adjust, digits), for rma.uni, location-scale and rma.mv fits, with R's results, warnings, error texts and printed output")]
+# 20 December 2026 (lane jl-p100-profile2): the note "Not covered: plot output, parallel, the profile of rma.mv beyond one run each." of profile_fits_fresh is covered by the
+# record profile_plot_parallel_mv_fresh (59 live-R cases with identical inputs). Same rule as above: the old record file is not edited, the note is removed here only if every
+# case of the covering record matched, and the old text is quoted in the note.
+# (record id of the OLD record, regex of the exact note, covering record, what it covers)
+const NC_SUPERSEDE_20DEC = [
+    ("profile_fits_fresh", r"\s*Not covered: plot output, parallel, the profile of rma\.mv beyond one run each\.",
+     "profile_plot_parallel_mv_fresh", "profile(..., plot = TRUE) with its graphics calls on rma.uni, rma.mv, rma.ls and selmodel fits; the arguments parallel and ncpus (snow and multicore, R's switches and R's errors); and 29 profiles of 15 rma.mv fits by sigma2, tau2 or rho one at a time and all at once")]
+function _supersede_notcovered_20dec!(out::Vector{Ev})
+    byid = Dict(e.id => i for (i, e) in enumerate(out))
+    for (rec, rx, by, what) in NC_SUPERSEDE_20DEC
+        (haskey(byid, rec) && haskey(byid, by)) || continue      # the old or the covering record is not in this build
+        i = byid[rec]; e = out[i]
+        mm = match(rx, e.gaps)
+        mm === nothing && (push!(FRESH_LOG, "note of $(rec) NOT superseded on 20 Dec: the note was not found in its gap text"); continue)
+        st = _nc_matched(out[byid[by]])
+        (st === nothing || st[1] != st[2] || st[2] != st[3]) && (push!(FRESH_LOG, "note of $(rec) NOT superseded on 20 Dec: covering record $(by) has unmatched cases"); continue)
+        newgaps = strip(replace(e.gaps, rx => ""))
+        (isempty(newgaps) || occursin(r"^none found in the cases run \(no case fails\)\.?$", newgaps)) && (newgaps = "none")
+        txt = " Note superseded on 20 December 2026: this record used to say \"$(strip(mm.match))\" The comparison of 20 December 2026, $(by) ($(st[1]) of $(st[2]) matched), covers $(what). The note is therefore removed."
+        out[i] = Ev(e.id, e.title, e.names, e.loose, e.rcases, e.julia, newgaps, e.source, strip(e.note * txt))
+        push!(FRESH_LOG, "note of $(rec) superseded on 20 Dec by $(by): plot output, parallel, the profile of rma.mv beyond one run each")
+    end
+end
 function _supersede_notcovered_19dec!(out::Vector{Ev})
     byid = Dict(e.id => i for (i, e) in enumerate(out))
     for (rec, rx, by, what) in NC_SUPERSEDE_19DEC
@@ -1202,6 +1226,7 @@ function _load_fresh()
     c === nothing || add!(c, "jl-fits-club-j24", joinpath(W5, "jl-fits-club-j24", "run-club.log"))
     _supersede_notcovered!(out)
     _supersede_notcovered_19dec!(out)
+    _supersede_notcovered_20dec!(out)
     _tolerance_token_19dec!(out)
     out
 end

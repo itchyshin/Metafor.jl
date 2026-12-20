@@ -1876,6 +1876,42 @@ let
     nsel == length(wantfilesP) || push!(bad, "only $nsel sel-rorder notices found on the pages (expected $(length(wantfilesP)))")
 end
 
+# 20 Dec 2026 (lane jl-p100-profile2): the record profile_plot_parallel_mv_fresh (59 live-R cases: profile plot output, parallel / ncpus, rma.mv profiles by component) and the
+# removal of the note "Not covered: plot output, parallel, the profile of rma.mv beyond one run each." of profile_fits_fresh (NC_SUPERSEDE_20DEC in evidence_fresh.jl). Every file is
+# pinned by sha256; the results file must show 59 of 59 cases passing; the build must log the removal. A missing or unreadable file is one problem line, never a traceback.
+let
+    PINS_PF = ("evidence_fresh/evidence-jl-profile2-20dec-fresh.jl" => "d60f9162c668f70f054bfa37a42618361e4add543e9ee7a9c171bfe2ee8ec07f",
+               "records/p100/profile2/evidence-jl-profile2-20dec-fresh.jl" => "d60f9162c668f70f054bfa37a42618361e4add543e9ee7a9c171bfe2ee8ec07f",
+               "records/p100/profile2/results-profile2.json" => "2534582fb71f1dd55a7f56fe5050f85a45742ca10dea12eb334f9306ad3f54a1",
+               "records/p100/profile2/oracle-profile2.json" => "3e1ccae1e3b95d43d73778cd4f24cf3c0aa98e4c42b3d6f21224728ef821cbf8",
+               "records/p100/profile2/results-profile2-before-fixes.json" => "f5c1596149c14afef508ab9878e41b17a956528c22127bab8520a848b8387eb2",
+               "records/p100/profile2/SPEC.md" => "fb2693e0d830be815865c834d7d6c8c005e020ad3fce35a4bbba02cdc8b4b18b",
+               "records/p100/profile2/REPAIRS.md" => "2d8796ddd7038430259717d166e12cfcec219fb2812daee90d7490826caac1a2",
+               "records/p100/profile2/make-profile2.R" => "5da68b25ead04bb1f5f14776b6e1dcd378e596517844e249888bd60faf6954cf",
+               "records/p100/profile2/run-profile2.jl" => "76b28e880a217ac5fe887e9f775fbc76f23a737fc67942d3510d82c41c35740c",
+               "records/p100/profile2/run-profile2-before-fixes.jl" => "0036eee5f1353ddf84558e807ebc418fae4d41bd4730b18859ecc7602b1aab90",
+               "records/p100/profile2/run-profile2-output.txt" => "6d6b5984ac3c1d8b69c2589ed8b72f35d5a2731b3a4628e464b735bbe992309e",
+               "records/p100/profile2/trace-lib.R" => "88ccf6811af3aee8cb25a76fb0fdd8d78dee7cee039de82ddcc7d98db9d440a4",
+               "records/p100/profile2/compare-trace.jl" => "278f2eb5b1d7ef27b227eb55279153a4bb18686144b71e578be3b6969abbc6ce")
+    okpf = true
+    for (f, hh) in PINS_PF
+        q = joinpath(PIN_ROOT, f)
+        isfile(q) || (push!(bad, "$f is missing"); okpf = false; continue)
+        bytes2hex(SHA.sha256(read(q))) == hh || (push!(bad, "pinned file $f changed"); okpf = false)
+    end
+    if okpf
+        try
+            J = JSON.parsefile(joinpath(PIN_ROOT, "records/p100/profile2/results-profile2.json"))
+            (length(J["cases"]) == 59 && all(c -> c["pass"] === true, values(J["cases"]))) || push!(bad, "records/p100/profile2/results-profile2.json: not 59 of 59 cases passing")
+        catch err
+            push!(bad, "records/p100/profile2/results-profile2.json cannot be read: $(first(split(sprint(showerror, err), '\n')))")
+        end
+    end
+    fw = joinpath(BUILDDIR, "fresh-wiring.txt")
+    isfile(fw) && (any(l -> startswith(l, "note of profile_fits_fresh superseded on 20 Dec by profile_plot_parallel_mv_fresh"), eachline(fw)) ||
+                   push!(bad, "fresh-wiring.txt: the note of profile_fits_fresh was not superseded by profile_plot_parallel_mv_fresh"))
+end
+
 if isempty(bad)
     println("LINK CHECK PASSED")
 else
