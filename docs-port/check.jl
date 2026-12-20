@@ -1918,6 +1918,46 @@ let
                    push!(bad, "fresh-wiring.txt: the note of profile_fits_fresh was not superseded by profile_plot_parallel_mv_fresh"))
 end
 
+# 20 Dec 2026 (lane jl-p100-profile2): the record profile_ls_identical_inputs_fresh (the 5 profile.rma.ls cases of the argument sweep with identical 17-digit inputs) and the
+# supersede of the 8 profile.rma.ls rows of argsweep_profile_fresh (NC_SUPERSEDE_20DEC_ROWS in evidence_fresh.jl). Every file is pinned by sha256; the results must show 5 of 5
+# cases matching; the build must log the supersede. A missing or unreadable file is one problem line, never a traceback.
+let
+    PINS_LS = ("evidence_fresh/evidence-jl-profile-ls-exact17-20dec-fresh.jl" => "c6a9053f5e3cf817139840260ae6cc9580bc1d5b4c943010dac1c360a5a7b761",
+               "records/p100/profile-ls-exact17/SPEC.md" => "30008d08e05c65e9346fd13bc84751d5b0ad5215527df3bfc0c156cd38bf1f85",
+               "records/p100/profile-ls-exact17/compare-profile.py" => "62175d4563bf99e2d82615406dc0b1d97d10af561cc54ee3af24d0744d97731a",
+               "records/p100/profile-ls-exact17/compare.txt" => "faa90612cee1e6dfed234140df676cbfdad355d4fdfbf4215a13c5e1dc26374b",
+               "records/p100/profile-ls-exact17/data-jl-argsweep-exact17.json" => "97079168521f913f3712361b97ad1ae8129f10dfa59b350c38e9eb032c9d9241",
+               "records/p100/profile-ls-exact17/evidence-jl-profile-ls-exact17-20dec-fresh.jl" => "c6a9053f5e3cf817139840260ae6cc9580bc1d5b4c943010dac1c360a5a7b761",
+               "records/p100/profile-ls-exact17/exact-inputs.R" => "faf0c4d9c983dec63a9ef41bb540be51efea28c0269d6afedb7c5a035e15551f",
+               "records/p100/profile-ls-exact17/exact-inputs.tsv" => "c71790ad4dafd5d64ea719b21b8f688c11535bc4ac8660857b00c39229aa0d2d",
+               "records/p100/profile-ls-exact17/oracle-profile-ls.json" => "d8a6d8a19c40f9608fb4fa1b331f604782078a45027286b870566ac1eb9cb6ca",
+               "records/p100/profile-ls-exact17/per-function-counts.tsv" => "e4c44d54096c9e971ee9b6119e067dac548cac5142512cfacaa417b23b61d59a",
+               "records/p100/profile-ls-exact17/port-jl-argsweep.json" => "7ef0e48855e6eb99fd338703601d7b9191cd8d7326eaf52f4cdae7e99d18df01",
+               "records/p100/profile-ls-exact17/results-jl-argsweep.json" => "08b0fc7163ac73ef4150d6d5f0a4a1343bafae2ca7abbbc557bf9def4873e939",
+               "records/p100/profile-ls-exact17/rows-jl-argsweep.tsv" => "d615b3a6fed78695215d8d4ce9245a337e475b943c8245fcde72cb467d712a56",
+               "records/p100/profile-ls-exact17/run-port.txt" => "0377922ee38b90c12a292aa0940102fe7f1af8f58eb941d54314dca6d02ce191",
+               "records/p100/profile-ls-exact17/run-profile-ls17.jl" => "2e8c8f66cf3f80486e359404f8e8ef6a07495dcfb39d773b3105c05d359c5a60",
+               "records/p100/profile-ls-exact17/spec-jl-argsweep.json" => "3e3803f0c862f9c4f0495463b70958a71e0f8482caf09bdbfada6d311357522b",
+               "records/p100/profile-ls-exact17/spec-profile.json" => "f6175cb93529797241a5b3b56cee390bc1f87029b8947bab8a2f9ec2d4a1e498")
+    okls = true
+    for (f, hh) in PINS_LS
+        q = joinpath(PIN_ROOT, f)
+        isfile(q) || (push!(bad, "$f is missing"); okls = false; continue)
+        bytes2hex(SHA.sha256(read(q))) == hh || (push!(bad, "pinned file $f changed"); okls = false)
+    end
+    if okls
+        try
+            J = JSON.parsefile(joinpath(PIN_ROOT, "records/p100/profile-ls-exact17/results-jl-argsweep.json"))
+            (length(J["cases"]) == 5 && all(c -> c["verdict"] == "match", values(J["cases"]))) || push!(bad, "records/p100/profile-ls-exact17/results-jl-argsweep.json: not 5 of 5 cases matching")
+        catch err
+            push!(bad, "records/p100/profile-ls-exact17/results-jl-argsweep.json cannot be read: $(first(split(sprint(showerror, err), '\n')))")
+        end
+    end
+    fw = joinpath(BUILDDIR, "fresh-wiring.txt")
+    isfile(fw) && (any(l -> startswith(l, "rows of argsweep_profile_fresh superseded on 20 Dec by profile_ls_identical_inputs_fresh"), eachline(fw)) ||
+                   push!(bad, "fresh-wiring.txt: the 8 profile.rma.ls rows of argsweep_profile_fresh were not superseded"))
+end
+
 if isempty(bad)
     println("LINK CHECK PASSED")
 else

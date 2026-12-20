@@ -1,0 +1,127 @@
+{
+ "rows": [
+  {
+   "fn": "profile.rma.ls",
+   "arg": "fitted",
+   "status": "in_base",
+   "case": "profile.rma.ls::(base)",
+   "base": "profile.rma.ls::(base)"
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "alpha",
+   "status": "in_base",
+   "case": "profile.rma.ls::(base)",
+   "base": "profile.rma.ls::(base)"
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "xlim",
+   "status": "swept",
+   "case": "profile.rma.ls::xlim",
+   "base": "profile.rma.ls::(base)"
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "ylim",
+   "status": "not_swept",
+   "reason": "ylim only sets the axis of the plot that profile() draws; with plot=FALSE (needed for a value comparison) it has no effect"
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "steps",
+   "status": "in_base",
+   "case": "profile.rma.ls::(base)",
+   "base": "profile.rma.ls::(base)"
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "lltol",
+   "status": "swept",
+   "case": "profile.rma.ls::lltol",
+   "base": "profile.rma.ls::(base)"
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "progbar",
+   "status": "in_base",
+   "case": "profile.rma.ls::(base)",
+   "base": "profile.rma.ls::(base)"
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "parallel",
+   "status": "swept",
+   "case": "profile.rma.ls::parallel",
+   "base": "profile.rma.ls::(base)"
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "ncpus",
+   "status": "swept",
+   "case": "profile.rma.ls::ncpus",
+   "base": "profile.rma.ls::(base)"
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "cl",
+   "status": "not_swept",
+   "reason": "needs a cluster object of R package parallel; no value can be given to both sides"
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "plot",
+   "status": "in_base",
+   "case": "profile.rma.ls::(base)",
+   "base": "profile.rma.ls::(base)"
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "...",
+   "status": "dots",
+   "reason": "\"...\" is not a named formal; no value is given"
+  }
+ ],
+ "cases": [
+  {
+   "id": "profile.rma.ls::(base)",
+   "fn": "profile.rma.ls",
+   "mode": "value",
+   "kind": "B",
+   "r": "profile(uLS, alpha=2, steps=4, progbar=FALSE, plot=FALSE)",
+   "jl": "MP.profile(uLS; alpha=2, steps=4, progbar=false, plot=false)"
+  },
+  {
+   "id": "profile.rma.ls::xlim",
+   "fn": "profile.rma.ls",
+   "mode": "value",
+   "kind": "B",
+   "r": "profile(uLS, alpha=2, steps=4, progbar=FALSE, plot=FALSE, xlim=c(-0.2, 0.1))",
+   "jl": "MP.profile(uLS; alpha=2, steps=4, progbar=false, plot=false, xlim=[-0.2, 0.1])"
+  },
+  {
+   "id": "profile.rma.ls::lltol",
+   "fn": "profile.rma.ls",
+   "mode": "value",
+   "kind": "B",
+   "r": "profile(uLS, alpha=2, steps=4, progbar=FALSE, plot=FALSE, lltol=1e-6)",
+   "jl": "MP.profile(uLS; alpha=2, steps=4, progbar=false, plot=false, lltol=1e-6)"
+  },
+  {
+   "id": "profile.rma.ls::parallel",
+   "fn": "profile.rma.ls",
+   "mode": "value",
+   "kind": "B",
+   "r": "profile(uLS, alpha=2, steps=4, progbar=FALSE, plot=FALSE, parallel=\"snow\")",
+   "jl": "MP.profile(uLS; alpha=2, steps=4, progbar=false, plot=false, parallel=\"snow\")"
+  },
+  {
+   "id": "profile.rma.ls::ncpus",
+   "fn": "profile.rma.ls",
+   "mode": "value",
+   "kind": "B",
+   "r": "profile(uLS, alpha=2, steps=4, progbar=FALSE, plot=FALSE, parallel=\"snow\", ncpus=2)",
+   "jl": "MP.profile(uLS; alpha=2, steps=4, progbar=false, plot=false, parallel=\"snow\", ncpus=2)"
+  }
+ ]
+}

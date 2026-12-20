@@ -97,7 +97,8 @@ const FRESH_SOURCES = [("jl-escalc-j24/evidence-jl-escalc-fresh.jl", "jl-escalc-
                        ("jl-notcovered-r3-j25/evidence-jl-notcovered-fresh.jl", "jl-notcovered-r3-j25"),   # 11 Dec 2026: robust(rma.mv) methods, unnamed coefficients, emmeans specs, coef(summary) of rma.ls / rma.mh / rma.peto (post-fix rerun; the first record of this comparison on the site)                                                  # argument sweep (round 13 rerun), rewritten to one record per Julia name (argsweep_records below)
                        ("jl-port-records-19dec/evidence-jl-anova-more-models-19dec-fresh.jl", "jl-port-records-19dec"),   # 19 Dec 2026: anova with more than two models (30 live-R cases); the record file is the tracked copy in evidence_fresh/ (made in docs-port/records/port-records-19dec/anova-more-models)
                        ("jl-p100-ruled-20dec/evidence-jl-sel-identical-inputs-ruled-20dec-fresh.jl", "jl-p100-ruled-20dec"),   # 20 Dec 2026 (owner ruling B1): the comparison with identical inputs on both sides for S_negexppow/confint and S_halfnorm/profile; the record file is the tracked copy in evidence_fresh/ (made in docs-port/records/ruled-p100/b1-sel-identical-inputs)
-                       ("jl-p100-profile2-20dec/evidence-jl-profile2-20dec-fresh.jl", "jl-p100-profile2-20dec")]   # 20 Dec 2026 (lane jl-p100-profile2): profile() plot output, parallel / ncpus and rma.mv profiles by component (59 live-R cases, identical inputs); the record file is the tracked copy in evidence_fresh/ (made in docs-port/records/p100/profile2)
+                       ("jl-p100-profile2-20dec/evidence-jl-profile2-20dec-fresh.jl", "jl-p100-profile2-20dec"),   # 20 Dec 2026 (lane jl-p100-profile2): profile() plot output, parallel / ncpus and rma.mv profiles by component (59 live-R cases, identical inputs); the record file is the tracked copy in evidence_fresh/ (made in docs-port/records/p100/profile2)
+                       ("jl-p100-profile2-ls17-20dec/evidence-jl-profile-ls-exact17-20dec-fresh.jl", "jl-p100-profile2-ls17-20dec")]   # 20 Dec 2026 (lane jl-p100-profile2): the 5 profile.rma.ls cases of the argument sweep with identical 17-digit inputs; the record file is the tracked copy in evidence_fresh/ (made in docs-port/records/p100/profile-ls-exact17)
 # Round 9 (6 Dec 2026): the six lanes ending in -r2 above are post-fix reruns (the Julia code was changed after the first comparison, with the failing cases in view; R was not rerun).
 # Each SUPERSEDES the record of the same comparison from 5 Dec 2026 at the same place in this list; the first record is no longer read. _R9_BASE gives the 5 Dec lane
 # name that the round 6 and round 7 tables below (renames, wording rules, notes) are keyed by.
@@ -991,6 +992,31 @@ function _supersede_notcovered_20dec!(out::Vector{Ev})
         push!(FRESH_LOG, "note of $(rec) superseded on 20 Dec by $(by): plot output, parallel, the profile of rma.mv beyond one run each")
     end
 end
+# 20 December 2026 (lane jl-p100-profile2): the 8 unmatched rows of profile.rma.ls in argsweep_profile_fresh, classified there as R numerical noise, came from unequal
+# inputs (the port read R's doubles with 15 significant digits). The record profile_ls_identical_inputs_fresh reruns their 5 cases with R's own doubles on both sides,
+# against the unchanged R results, cases, runner, comparison script and tolerances. When that record is fully matched and the gap text of argsweep_profile_fresh is exactly
+# those 8 rows, the 8 rows are taken from the rerun: the count becomes 41 of 41 and the gap text "none"; the old count and gap text are quoted in the note. The old record
+# file is not edited. Nothing is set aside.
+const NC_SUPERSEDE_20DEC_ROWS = [("argsweep_profile_fresh", "profile_ls_identical_inputs_fresh",
+    ["profile.rma.ls/fitted", "profile.rma.ls/alpha", "profile.rma.ls/steps", "profile.rma.ls/lltol", "profile.rma.ls/progbar", "profile.rma.ls/parallel", "profile.rma.ls/ncpus", "profile.rma.ls/plot"])]
+function _supersede_rows_20dec!(out::Vector{Ev})
+    byid = Dict(e.id => i for (i, e) in enumerate(out))
+    for (rec, by, rows) in NC_SUPERSEDE_20DEC_ROWS
+        (haskey(byid, rec) && haskey(byid, by)) || continue      # the old or the covering record is not in this build
+        i = byid[rec]; e = out[i]
+        st = _nc_matched(out[byid[by]])
+        (st === nothing || st[1] != st[2] || st[2] != st[3] || strip(out[byid[by]].gaps) != "none") && (push!(FRESH_LOG, "rows of $(rec) NOT superseded on 20 Dec: covering record $(by) has unmatched cases"); continue)
+        m = match(r"^(\d+) of (\d+) judged arguments match R", strip(e.julia)); g = match(r"^(\d+) cases? do(?:es)? not match\.", strip(e.gaps))
+        ids = unique([x.captures[1] for x in eachmatch(r"(?:^|; )\s*(profile\.rma\.ls/[^\s:;]+):", split(e.gaps, "Case id and first recorded difference:"; limit = 2)[end])])
+        ok = m !== nothing && g !== nothing && parse(Int, g[1]) == length(rows) && parse(Int, m[2]) - parse(Int, m[1]) == length(rows) && sort(ids) == sort(rows)
+        ok || (push!(FRESH_LOG, "rows of $(rec) NOT superseded on 20 Dec: its counts or gap text are not exactly the $(length(rows)) rows of profile.rma.ls"); continue)
+        n = m[2]
+        julia = "$(n) of $(n) judged arguments match R when the $(length(rows)) rows of profile.rma.ls are taken from the rerun with identical inputs ($(by), $(st[1]) of $(st[2]) cases matched). The sweep itself: " * e.julia
+        txt = " Rows superseded on 20 December 2026: this record used to say \"$(strip(e.gaps))\" Those $(length(rows)) rows ($(join(rows, ", "))) were not R numerical noise: the port read R's inputs with 15 significant digits while R used its own doubles. The rerun with identical inputs, $(by) ($(st[1]) of $(st[2]) matched), matches all of them, so they count as matched and nothing is set aside."
+        out[i] = Ev(e.id, e.title, e.names, e.loose, e.rcases, julia, "none", e.source, strip(e.note * txt))
+        push!(FRESH_LOG, "rows of $(rec) superseded on 20 Dec by $(by): $(join(rows, ", "))")
+    end
+end
 function _supersede_notcovered_19dec!(out::Vector{Ev})
     byid = Dict(e.id => i for (i, e) in enumerate(out))
     for (rec, rx, by, what) in NC_SUPERSEDE_19DEC
@@ -1227,6 +1253,7 @@ function _load_fresh()
     _supersede_notcovered!(out)
     _supersede_notcovered_19dec!(out)
     _supersede_notcovered_20dec!(out)
+    _supersede_rows_20dec!(out)
     _tolerance_token_19dec!(out)
     out
 end

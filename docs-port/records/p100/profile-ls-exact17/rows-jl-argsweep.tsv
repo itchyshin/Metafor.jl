@@ -1,0 +1,13 @@
+fn	arg	status	verdict	kind	mode	r_effect	port_effect	base_verdict	detail
+profile.rma.ls	fitted	in_base	match	B	value				
+profile.rma.ls	alpha	in_base	match	B	value				
+profile.rma.ls	xlim	swept	match	B	value	True	True	match	
+profile.rma.ls	ylim	not_swept	not_swept						ylim only sets the axis of the plot that profile() draws; with plot=FALSE (needed for a value comparison) it has no effect
+profile.rma.ls	steps	in_base	match	B	value				
+profile.rma.ls	lltol	swept	match	B	value	False	False	match	
+profile.rma.ls	progbar	in_base	match	B	value				
+profile.rma.ls	parallel	swept	match	B	value	False	False	match	
+profile.rma.ls	ncpus	swept	match	B	value	False	False	match	
+profile.rma.ls	cl	not_swept	not_swept						needs a cluster object of R package parallel; no value can be given to both sides
+profile.rma.ls	plot	in_base	match	B	value				
+profile.rma.ls	...	dots	not_swept						"..." is not a named formal; no value is given

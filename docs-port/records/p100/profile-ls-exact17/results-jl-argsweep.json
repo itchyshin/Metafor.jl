@@ -1,0 +1,420 @@
+{
+ "cases": [
+  {
+   "id": "profile.rma.ls::(base)",
+   "fn": "profile.rma.ls",
+   "mode": "value",
+   "kind": "B",
+   "channels": {
+    "numbers": {
+     "comparable": true,
+     "ok": true,
+     "n": 7,
+     "n_ok": 7,
+     "rule": "paths",
+     "issues": [],
+     "n_issues": 0,
+     "maxgap": 3.801426456478078e-15,
+     "r_only": 3,
+     "port_only": 5,
+     "type_diff": 0
+    },
+    "text": {
+     "comparable": true,
+     "ok": true
+    }
+   },
+   "channels_used": [
+    "numbers",
+    "text"
+   ],
+   "verdict": "match",
+   "maxgap": 3.801426456478078e-15,
+   "issues": []
+  },
+  {
+   "id": "profile.rma.ls::xlim",
+   "fn": "profile.rma.ls",
+   "mode": "value",
+   "kind": "B",
+   "channels": {
+    "numbers": {
+     "comparable": true,
+     "ok": true,
+     "n": 7,
+     "n_ok": 7,
+     "rule": "paths",
+     "issues": [],
+     "n_issues": 0,
+     "maxgap": 2.865429967514771e-15,
+     "r_only": 3,
+     "port_only": 5,
+     "type_diff": 0
+    },
+    "text": {
+     "comparable": true,
+     "ok": true
+    }
+   },
+   "channels_used": [
+    "numbers",
+    "text"
+   ],
+   "verdict": "match",
+   "maxgap": 2.865429967514771e-15,
+   "issues": [],
+   "r_effect": true,
+   "port_effect": true,
+   "base_verdict": "match"
+  },
+  {
+   "id": "profile.rma.ls::lltol",
+   "fn": "profile.rma.ls",
+   "mode": "value",
+   "kind": "B",
+   "channels": {
+    "numbers": {
+     "comparable": true,
+     "ok": true,
+     "n": 7,
+     "n_ok": 7,
+     "rule": "paths",
+     "issues": [],
+     "n_issues": 0,
+     "maxgap": 3.801426456478078e-15,
+     "r_only": 3,
+     "port_only": 5,
+     "type_diff": 0
+    },
+    "text": {
+     "comparable": true,
+     "ok": true
+    }
+   },
+   "channels_used": [
+    "numbers",
+    "text"
+   ],
+   "verdict": "match",
+   "maxgap": 3.801426456478078e-15,
+   "issues": [],
+   "r_effect": false,
+   "port_effect": false,
+   "base_verdict": "match"
+  },
+  {
+   "id": "profile.rma.ls::parallel",
+   "fn": "profile.rma.ls",
+   "mode": "value",
+   "kind": "B",
+   "channels": {
+    "numbers": {
+     "comparable": true,
+     "ok": true,
+     "n": 7,
+     "n_ok": 7,
+     "rule": "paths",
+     "issues": [],
+     "n_issues": 0,
+     "maxgap": 3.801426456478078e-15,
+     "r_only": 3,
+     "port_only": 5,
+     "type_diff": 0
+    },
+    "text": {
+     "comparable": true,
+     "ok": true
+    }
+   },
+   "channels_used": [
+    "numbers",
+    "text"
+   ],
+   "verdict": "match",
+   "maxgap": 3.801426456478078e-15,
+   "issues": [],
+   "r_effect": false,
+   "port_effect": false,
+   "base_verdict": "match"
+  },
+  {
+   "id": "profile.rma.ls::ncpus",
+   "fn": "profile.rma.ls",
+   "mode": "value",
+   "kind": "B",
+   "channels": {
+    "numbers": {
+     "comparable": true,
+     "ok": true,
+     "n": 7,
+     "n_ok": 7,
+     "rule": "paths",
+     "issues": [],
+     "n_issues": 0,
+     "maxgap": 3.801426456478078e-15,
+     "r_only": 3,
+     "port_only": 5,
+     "type_diff": 0
+    },
+    "text": {
+     "comparable": true,
+     "ok": true
+    }
+   },
+   "channels_used": [
+    "numbers",
+    "text"
+   ],
+   "verdict": "match",
+   "maxgap": 3.801426456478078e-15,
+   "issues": [],
+   "r_effect": false,
+   "port_effect": false,
+   "base_verdict": "match"
+  }
+ ],
+ "rows": [
+  {
+   "fn": "profile.rma.ls",
+   "arg": "fitted",
+   "status": "in_base",
+   "case": "profile.rma.ls::(base)",
+   "verdict": "match",
+   "kind": "B",
+   "mode": "value",
+   "maxgap": 3.801426456478078e-15,
+   "first_issue": ""
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "alpha",
+   "status": "in_base",
+   "case": "profile.rma.ls::(base)",
+   "verdict": "match",
+   "kind": "B",
+   "mode": "value",
+   "maxgap": 3.801426456478078e-15,
+   "first_issue": ""
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "xlim",
+   "status": "swept",
+   "case": "profile.rma.ls::xlim",
+   "verdict": "match",
+   "kind": "B",
+   "mode": "value",
+   "r_effect": true,
+   "port_effect": true,
+   "base_verdict": "match",
+   "maxgap": 2.865429967514771e-15,
+   "first_issue": ""
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "ylim",
+   "status": "not_swept",
+   "verdict": "not_swept",
+   "why": "ylim only sets the axis of the plot that profile() draws; with plot=FALSE (needed for a value comparison) it has no effect"
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "steps",
+   "status": "in_base",
+   "case": "profile.rma.ls::(base)",
+   "verdict": "match",
+   "kind": "B",
+   "mode": "value",
+   "maxgap": 3.801426456478078e-15,
+   "first_issue": ""
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "lltol",
+   "status": "swept",
+   "case": "profile.rma.ls::lltol",
+   "verdict": "match",
+   "kind": "B",
+   "mode": "value",
+   "r_effect": false,
+   "port_effect": false,
+   "base_verdict": "match",
+   "maxgap": 3.801426456478078e-15,
+   "first_issue": ""
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "progbar",
+   "status": "in_base",
+   "case": "profile.rma.ls::(base)",
+   "verdict": "match",
+   "kind": "B",
+   "mode": "value",
+   "maxgap": 3.801426456478078e-15,
+   "first_issue": ""
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "parallel",
+   "status": "swept",
+   "case": "profile.rma.ls::parallel",
+   "verdict": "match",
+   "kind": "B",
+   "mode": "value",
+   "r_effect": false,
+   "port_effect": false,
+   "base_verdict": "match",
+   "maxgap": 3.801426456478078e-15,
+   "first_issue": ""
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "ncpus",
+   "status": "swept",
+   "case": "profile.rma.ls::ncpus",
+   "verdict": "match",
+   "kind": "B",
+   "mode": "value",
+   "r_effect": false,
+   "port_effect": false,
+   "base_verdict": "match",
+   "maxgap": 3.801426456478078e-15,
+   "first_issue": ""
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "cl",
+   "status": "not_swept",
+   "verdict": "not_swept",
+   "why": "needs a cluster object of R package parallel; no value can be given to both sides"
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "plot",
+   "status": "in_base",
+   "case": "profile.rma.ls::(base)",
+   "verdict": "match",
+   "kind": "B",
+   "mode": "value",
+   "maxgap": 3.801426456478078e-15,
+   "first_issue": ""
+  },
+  {
+   "fn": "profile.rma.ls",
+   "arg": "...",
+   "status": "dots",
+   "verdict": "not_swept",
+   "why": "\"...\" is not a named formal; no value is given"
+  }
+ ],
+ "port_setup_errors": {},
+ "r_setup_errors": [],
+ "port_source_state": {
+  "git_head": "4b54a14b9b100420a0c04d22e4b598da793ddea7",
+  "git_status_src": [
+   ""
+  ],
+  "run_started": "2026-12-20T12:23:05",
+  "src_mtimes": {
+   "src/Metafor.jl": "2026-12-20T09:40:25",
+   "src/legacy/MetaforPilot.jl": "2026-12-20T09:40:25",
+   "src/legacy/dependent.jl": "2026-12-20T09:40:25",
+   "src/port/baujat.jl": "2026-12-20T09:40:25",
+   "src/port/bias.jl": "2026-12-20T09:40:25",
+   "src/port/bobyqa.jl": "2026-12-20T09:40:25",
+   "src/port/collation_root.jl": "2026-12-20T09:40:25",
+   "src/port/collation_root_ja.jl": "2026-12-20T09:40:25",
+   "src/port/collation_root_more.jl": "2026-12-20T09:40:25",
+   "src/port/conv.jl": "2026-12-20T09:40:25",
+   "src/port/conv_blue.jl": "2026-12-20T09:40:25",
+   "src/port/cumul_bridge.jl": "2026-12-20T09:40:25",
+   "src/port/datasets.jl": "2026-12-20T09:40:25",
+   "src/port/emmprep.jl": "2026-12-20T09:40:25",
+   "src/port/escalc.jl": "2026-12-20T09:40:25",
+   "src/port/escalc_methods.jl": "2026-12-20T09:40:25",
+   "src/port/fmt.jl": "2026-12-20T09:40:25",
+   "src/port/forest.jl": "2026-12-20T09:40:25",
+   "src/port/forest_default.jl": "2026-12-20T09:40:25",
+   "src/port/forest_regplot_mv_selmodel.jl": "2026-12-20T09:40:25",
+   "src/port/forest_trace.jl": "2026-12-20T09:40:25",
+   "src/port/funnel.jl": "2026-12-20T09:40:25",
+   "src/port/funnel_extras.jl": "2026-12-20T09:40:25",
+   "src/port/funnel_trace.jl": "2026-12-20T09:40:25",
+   "src/port/glmm_cmel.jl": "2026-12-20T09:40:25",
+   "src/port/glmm_engine.jl": "2026-12-20T09:40:25",
+   "src/port/glmm_lme4.jl": "2026-12-20T09:40:25",
+   "src/port/glmm_lme4_exact.jl": "2026-12-20T09:40:25",
+   "src/port/glmm_lme4_exact_tables.jl": "2026-12-20T09:40:25",
+   "src/port/glmm_methods.jl": "2026-12-20T09:40:25",
+   "src/port/influence.jl": "2026-12-20T09:40:25",
+   "src/port/labbe.jl": "2026-12-20T09:40:25",
+   "src/port/llplot.jl": "2026-12-20T09:40:25",
+   "src/port/ls_rorder.jl": "2026-12-20T09:40:25",
+   "src/port/matreg.jl": "2026-12-20T09:40:25",
+   "src/port/mv_rorder.jl": "2026-12-20T09:40:25",
+   "src/port/nlminb_drmnf.jl": "2026-12-20T09:40:25",
+   "src/port/numderiv.jl": "2026-12-20T09:40:25",
+   "src/port/optim_lbfgsb.jl": "2026-12-20T09:40:25",
+   "src/port/optim_mv.jl": "2026-12-20T09:40:25",
+   "src/port/optim_s2.jl": "2026-12-20T09:40:25",
+   "src/port/options_util.jl": "2026-12-20T09:40:25",
+   "src/port/permutest.jl": "2026-12-20T09:40:25",
+   "src/port/permutest_ls.jl": "2026-12-20T09:40:25",
+   "src/port/plot_r_helpers.jl": "2026-12-20T09:40:25",
+   "src/port/plot_render.jl": "2026-12-20T09:40:25",
+   "src/port/plot_rma.jl": "2026-12-20T09:40:25",
+   "src/port/plot_rma_gosh_qq_rbase.jl": "2026-12-20T09:40:25",
+   "src/port/plot_trace.jl": "2026-12-20T09:40:25",
+   "src/port/plot_utils.jl": "2026-12-20T09:40:25",
+   "src/port/plots_glmm.jl": "2026-12-20T09:40:25",
+   "src/port/print_rma.jl": "2026-12-20T09:40:25",
+   "src/port/print_s5.jl": "2026-12-20T09:40:25",
+   "src/port/profile.jl": "2026-12-20T12:19:14",
+   "src/port/profile_ls.jl": "2026-12-20T10:17:56",
+   "src/port/profile_sel.jl": "2026-12-20T10:17:56",
+   "src/port/qqnorm_plot.jl": "2026-12-20T09:40:25",
+   "src/port/quadpack_qagi.jl": "2026-12-20T09:40:25",
+   "src/port/r_rng.jl": "2026-12-20T09:40:25",
+   "src/port/radial.jl": "2026-12-20T09:40:25",
+   "src/port/rcontainers.jl": "2026-12-20T09:40:25",
+   "src/port/regplot.jl": "2026-12-20T09:40:25",
+   "src/port/reshape.jl": "2026-12-20T09:40:25",
+   "src/port/rma_glmm.jl": "2026-12-20T09:40:25",
+   "src/port/rma_ls_extras.jl": "2026-12-20T09:40:25",
+   "src/port/rma_mh_peto.jl": "2026-12-20T09:40:25",
+   "src/port/rma_mv.jl": "2026-12-20T11:04:30",
+   "src/port/rma_mv_diagnostics.jl": "2026-12-20T11:04:30",
+   "src/port/rma_mv_extras.jl": "2026-12-20T09:40:25",
+   "src/port/rma_uni.jl": "2026-12-20T09:40:25",
+   "src/port/rmath_nmath.jl": "2026-12-20T09:40:25",
+   "src/port/robust.jl": "2026-12-20T09:40:25",
+   "src/port/robust_methods.jl": "2026-12-20T09:40:25",
+   "src/port/sel_rorder.jl": "2026-12-20T09:40:25",
+   "src/port/selmodel.jl": "2026-12-20T09:40:25",
+   "src/port/show_r.jl": "2026-12-20T09:40:25",
+   "src/port/solnp.jl": "2026-12-20T09:40:25",
+   "src/port/tetrachoric.jl": "2026-12-20T09:40:25",
+   "src/port/tr_Missing_plot_methods_and_plot_family_exports.jl": "2026-12-20T09:40:25",
+   "src/port/tr_Printing_of_permutest_gosh_profile_selmodel_objects.jl": "2026-12-20T09:40:25",
+   "src/port/tr_Selection_model_confint_and_plot.jl": "2026-12-20T09:40:25",
+   "src/port/tr_confint_rma_mv.jl": "2026-12-20T12:19:14",
+   "src/port/tr_contrast_pair_vector_matrix_helpers.jl": "2026-12-20T09:40:25",
+   "src/port/tr_deltamethod_and_se_generics.jl": "2026-12-20T09:40:25",
+   "src/port/tr_list_rma_vcovmat.jl": "2026-12-20T09:40:25",
+   "src/port/tr_list_rma_vcovmat_container_methods_and_as_data_frame_coercions.jl": "2026-12-20T09:40:25",
+   "src/port/tr_matreg_methods.jl": "2026-12-20T09:40:25",
+   "src/port/tr_missing_plot_methods.jl": "2026-12-20T09:40:25",
+   "src/port/tr_other_rma_mv_extractor_diagnostic_methods.jl": "2026-12-20T09:40:25",
+   "src/port/tr_print_permutest_gosh_profile_selmodel.jl": "2026-12-20T09:40:25",
+   "src/port/tr_print_rma_mv.jl": "2026-12-20T09:40:25",
+   "src/port/tr_print_rma_mv_R_style_text_output_for_multilevel_fits_.jl": "2026-12-20T09:40:25",
+   "src/port/tr_r_style_printing_of_bias_heterogeneity_influence_results.jl": "2026-12-20T09:40:25",
+   "src/port/tr_rma_model_object_utilities.jl": "2026-12-20T09:40:25",
+   "src/port/tr_rma_model_object_utilities_formula_model_matrix_update_simulate_.jl": "2026-12-20T09:40:25",
+   "src/port/tr_selmodel_confint_plot.jl": "2026-12-20T09:40:25",
+   "src/port/transf.jl": "2026-12-20T09:40:25",
+   "src/port/uni_methods.jl": "2026-12-20T09:40:25",
+   "src/port/vcalc.jl": "2026-12-20T09:40:25"
+  }
+ }
+}
