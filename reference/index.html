@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-19 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-19, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <h1>Reference</h1>
 <p class="small r-link-line">R's own documentation: <a href="https://wviechtb.github.io/metafor/reference/index.html">every R function, one page each</a> (Wolfgang Viechtbauer's site).</p>
 <p>Every function and result type in the package (330 in all: 261 functions and 69 types, of which 17 are data types listed last), grouped as in R's metafor documentation. Click a name to see how to call it. Each name is listed once, in the section of its main R topic; a section near the end holds names that have no R counterpart, and the last section, Data types, holds the building blocks that hold your data.</p>
@@ -112,7 +112,7 @@
 <h2 id="model-fitting">Model Fitting</h2><p>Main model fitting functions.</p>
 <table class="ref"><thead><tr><th>Name</th><th>R name</th><th>Status</th></tr></thead><tbody>
 <tr><td><a href="rma.html"><code>rma</code></a></td><td>rma</td><td><span class="badge ok">Measured, 5 cases set aside</span></td></tr>
-<tr><td><a href="rma_glmm.html"><code>rma_glmm</code></a></td><td>rma.glmm</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="rma_glmm.html"><code>rma_glmm</code></a></td><td>rma.glmm</td><td><span class="badge ok">Measured; 6 failing cases set aside (R fault, not copied, glmm optimiser end point)</span></td></tr>
 <tr><td><a href="rma_mh.html"><code>rma_mh</code></a></td><td>rma.mh</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="rma_mv.html"><code>rma_mv</code></a></td><td>rma.mv</td><td><span class="badge ok">Measured; 1 failing case set aside (R fault, not copied)</span></td></tr>
 <tr><td><a href="rma_peto.html"><code>rma_peto</code></a></td><td>rma.peto</td><td><span class="badge ok">Measured</span></td></tr>
@@ -138,7 +138,7 @@
 <tr><td><a href="plot_cumul.html"><code>plot_cumul</code></a></td><td>plot.cumul.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="plot_gosh.html"><code>plot_gosh</code></a></td><td>plot.gosh.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="plot_infl.html"><code>plot_infl</code></a></td><td>plot.infl.rma.uni</td><td><span class="badge ok">Measured; 1 failing case set aside (R unstable)</span></td></tr>
-<tr><td><a href="plot_permutest.html"><code>plot_permutest</code></a></td><td>plot.permutest.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="plot_permutest.html"><code>plot_permutest</code></a></td><td>plot.permutest.rma.uni</td><td><span class="badge ok">Measured; 2 failing cases set aside (R unstable)</span></td></tr>
 <tr><td><a href="plot_profile.html"><code>plot_profile</code></a></td><td>plot.profile.rma</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="plot_rma.html"><code>plot_rma</code></a></td><td>plot.rma</td><td><span class="badge ok">Measured; 2 failing cases set aside (R unstable, R fault, not copied)</span></td></tr>
 <tr><td><a href="plot_rma_glmm.html"><code>plot_rma_glmm</code></a></td><td>plot.rma.glmm</td><td><span class="badge ok">Measured</span></td></tr>
@@ -185,7 +185,7 @@
 <tr><td><a href="fitted.html"><code>fitted</code></a></td><td>fitted.rma</td><td><span class="badge ok">Measured; 1 failing case set aside (glmm optimiser end point)</span></td></tr>
 <tr><td><a href="hettest.html"><code>hettest</code></a></td><td>hettest</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="nobs.html"><code>nobs</code></a></td><td>nobs.rma</td><td><span class="badge ok">Measured</span></td></tr>
-<tr><td><a href="permutest.html"><code>permutest</code></a></td><td>permutest, permutest.rma.ls, permutest.rma.uni</td><td><span class="badge partial">Partly matches R</span></td></tr>
+<tr><td><a href="permutest.html"><code>permutest</code></a></td><td>permutest, permutest.rma.ls, permutest.rma.uni</td><td><span class="badge ok">Measured; 4 failing cases set aside (R unstable, R fault, not copied)</span></td></tr>
 <tr><td><a href="permutest_ls.html"><code>permutest_ls</code></a></td><td>permutest.rma.ls</td><td><span class="badge ok">Measured</span></td></tr>
 <tr><td><a href="predict.html"><code>predict</code></a></td><td>predict.matreg, predict.rma, predict.rma.ls</td><td><span class="badge ok">Measured; 4 failing cases set aside (R noise, R fault, not copied)</span></td></tr>
 <tr><td><a href="ranef.html"><code>ranef</code></a></td><td>ranef, ranef.rma.mv, ranef.rma.uni</td><td><span class="badge ok">Measured, 1 case set aside</span></td></tr>

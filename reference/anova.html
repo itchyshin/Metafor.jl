@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-19 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-19, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>anova</code></h1>
 <p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/anova.rma.html">anova.rma on the metafor reference site</a>.</p>
@@ -98,12 +98,12 @@ anova(object::RmaMv, object2::RmaMv; refit=false, df=nothing, test=nothing,
 anova(x::Rma; btt=nothing, X=nothing, att=nothing, Z=nothing, rhs=nothing,
     adjust=nothing, digits=nothing, refit=false, fixed=false, L=nothing,
     abbrev=false, test=nothing, df=nothing)
-anova(object::Rma, object2, more, rest...; btt=nothing, X=nothing,
-    att=nothing, Z=nothing, rhs=nothing, adjust=nothing, digits=nothing,
-    refit=false, fixed=false, L=nothing, abbrev=false, test=nothing,
-    df=nothing)
+anova(object::Rma, object2, more, rest...; att=nothing, Z=nothing,
+    adjust=nothing, refit=false, df=nothing, test=nothing, digits=nothing,
+    btt=nothing, X=nothing, rhs=nothing, fixed=false, L=nothing,
+    abbrev=false, kwargs...)
 anova(object::Rma, object2::Rma; refit=false, df=nothing, test=nothing,
-    digits=nothing)</pre><p class="lead docstring-summary">Likelihood Ratio and Wald-Type Tests for 'rma' Objects</p></div></article>
+    digits=nothing, att=nothing, Z=nothing, adjust=nothing, kwargs...)</pre><p class="lead docstring-summary">Likelihood Ratio and Wald-Type Tests for 'rma' Objects</p></div></article>
 <h2 id="description">Description</h2><p>Given a pair of nested models fitted by rma_uni() or by rma_mv(), the function compares the full and the reduced model in terms of fit statistics and via a likelihood ratio test. With a single model, it carries out a Wald-type test on one or several model coefficients, or of linear combinations of them.</p>
 <h2 id="usage">Usage</h2><p class="small">The Julia signature is at the top of this page. R's own usage is on <a id="r-usage" href="https://wviechtb.github.io/metafor/reference/anova.rma.html#ref-usage">R's reference page</a>.</p>
 <h2 id="arguments">Arguments</h2><table class="ref args" id="arguments-table"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th><th>Description</th></tr></thead><tbody><tr><td class="argname"><code>x</code>, <code>r</code></td><td class="rname"><code>object</code></td><td class="default">(required)</td><td>a model fitted with rma_uni() or rma_mv() (RmaUni, RmaLs or RmaMv).</td></tr><tr><td class="argname"><code>object2</code></td><td class="rname"><code>object2</code></td><td class="default">(required)</td><td>an (optional) second model of the same class, passed as the second positional argument. Only relevant when conducting a model comparison and likelihood ratio test. See 'Details'.</td></tr><tr><td class="argname"><code>btt</code></td><td class="rname"><code>btt</code></td><td class="default"><code>nothing</code></td><td>optional vector of indices (1-based) to specify which coefficients should be included in the Wald-type test. Can also be a string to search for (as a regular expression) in the coefficient names. For a list of index vectors or strings, use anova_list(). See 'Details'.<br><span class="small">In Julia: R's btt=list(2, 3, 4:5) corresponds to anova_list(x; btt=[2, 3, 4:5]).</span></td></tr><tr><td class="argname"><code>X</code></td><td class="rname"><code>X</code></td><td class="default"><code>nothing</code></td><td>optional numeric vector or matrix to specify one or more linear combinations of the coefficients in the model that should be tested. See 'Details'.</td></tr><tr><td class="argname"><code>att</code></td><td class="rname"><code>att</code></td><td class="default"><code>nothing</code></td><td>optional vector of indices to specify which scale coefficients should be included in the Wald-type test. Can also be a string to search for. For a list, use anova_list(). See 'Details'. Only relevant for location-scale models (see rma_uni).</td></tr><tr><td class="argname"><code>Z</code></td><td class="rname"><code>Z</code></td><td class="default"><code>nothing</code></td><td>optional numeric vector or matrix to specify one or more linear combinations of the scale coefficients in the model that should be tested. See 'Details'. Only relevant for location-scale models (see rma_uni).</td></tr><tr><td class="argname"><code>rhs</code></td><td class="rname"><code>rhs</code></td><td class="default"><code>nothing</code></td><td>optional scalar or vector of values for the right-hand side of the null hypothesis when testing a set of coefficients (via btt or att) or linear combinations thereof (via X or Z). If unspecified, this defaults to a vector of zeros of the appropriate length. See 'Details'.</td></tr><tr><td class="argname"><code>adjust</code></td><td class="rname"><code>adjust</code></td><td class="default"><code>nothing</code></td><td>optional argument to specify (as a string) a method for adjusting the p-values of Wald-type tests for multiple testing (&quot;holm&quot;, &quot;hochberg&quot;, &quot;hommel&quot;, &quot;bonferroni&quot;, &quot;BH&quot;, &quot;BY&quot;, &quot;fdr&quot;, or &quot;none&quot;; the same options as R's p.adjust). Can be abbreviated. Can also be a logical and if true, then a Bonferroni correction is used.</td></tr><tr><td class="argname"><code>digits</code></td><td class="rname"><code>digits</code></td><td class="default"><code>nothing</code></td><td>optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.</td></tr><tr><td class="argname"><code>refit</code></td><td class="rname"><code>refit</code></td><td class="default"><code>false</code></td><td>logical to specify whether models fitted with REML estimation and differing in their fixed effects should be refitted with ML estimation when conducting a likelihood ratio test (the default is false).</td></tr><tr><td class="argname"><code>fixed</code>, <code>L</code>, <code>abbrev</code>, <code>test</code>, <code>df</code>, <code>args</code>, <code>rest</code>, <code>kw...</code>, <code>kwargs...</code></td><td class="rname"><code>...</code></td><td class="default"><code>false</code>; <code>nothing</code>; (any number)</td><td>other arguments, given as keywords: fixed (match a btt/att string literally; default false), L (old name of X), abbrev (shorten the hypothesis labels; default false), test and df (for comparisons of two models).<br><span class="small">In Julia: Further positional values are collected by the positional splat. For <code>anova(x::RmaMv; ...)</code>, <code>anova(object::RmaMv, object2::RmaMv; ...)</code>, <code>anova(object::Rma, object2::Rma; ...)</code>: other keywords are accepted and not used. For <code>anova(r::RobustRma; ...)</code>, <code>anova(x::TrimfillRma, args...; ...)</code>, <code>anova(object::Rma, object2, more, rest...; ...)</code>: any other keyword is disregarded with a warning.</span></td></tr><tr><td class="argname"><code>object</code></td><td class="rname"><code>object</code></td><td class="default">(required)</td><td>The first fitted model of a model comparison (the same as x). <span class="small">Only for <code>anova(object::RmaMv, object2::RmaMv; ...)</code>, <code>anova(object::Rma, object2, more, rest...; ...)</code>, <code>anova(object::Rma, object2::Rma; ...)</code>.</span></td></tr><tr><td class="argname"><code>more</code></td><td class="rname"><em>(Julia only)</em></td><td class="default">(required)</td><td>after two models, further models (or other values) given by position. As in R they are matched, in this order, to <code>btt</code>, <code>X</code>, <code>att</code>, <code>Z</code>, <code>rhs</code>, <code>adjust</code>, <code>digits</code> and <code>refit</code>. With two models R does not use <code>btt</code>, <code>X</code> and <code>rhs</code>, so <code>anova(m1, m2, m3)</code> is the comparison of <code>m1</code> and <code>m2</code>; a fifth or sixth model stops unless the first model is a location-scale model, and a model in the place of <code>adjust</code> or <code>digits</code> stops, with R's messages. <span class="small">Only for <code>anova(object::Rma, object2, more, rest...; ...)</code>.</span></td></tr></tbody></table><h3 id="arguments-by-method">Arguments of each Julia method</h3><p class="small">The arguments and defaults each method has, as written in the source code of the package. What each argument means is in the table above.</p>
@@ -196,19 +196,19 @@ anova(object::Rma, object2::Rma; refit=false, df=nothing, test=nothing,
 <tr><td class="argname"><code>more</code></td><td class="rname"><em>(Julia only)</em></td><td class="default">(required)</td></tr>
 <tr><td class="argname"><code>rest...</code></td><td class="rname"><code>...</code></td><td class="default">(any number)</td></tr>
 <tr><td class="argname"><code>kwargs...</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><em>(not applicable)</em></td></tr>
-<tr><td class="argname"><code>btt</code></td><td class="rname"><code>btt</code></td><td class="default"><code>nothing</code></td></tr>
-<tr><td class="argname"><code>X</code></td><td class="rname"><code>X</code></td><td class="default"><code>nothing</code></td></tr>
 <tr><td class="argname"><code>att</code></td><td class="rname"><code>att</code></td><td class="default"><code>nothing</code></td></tr>
 <tr><td class="argname"><code>Z</code></td><td class="rname"><code>Z</code></td><td class="default"><code>nothing</code></td></tr>
-<tr><td class="argname"><code>rhs</code></td><td class="rname"><code>rhs</code></td><td class="default"><code>nothing</code></td></tr>
 <tr><td class="argname"><code>adjust</code></td><td class="rname"><code>adjust</code></td><td class="default"><code>nothing</code></td></tr>
-<tr><td class="argname"><code>digits</code></td><td class="rname"><code>digits</code></td><td class="default"><code>nothing</code></td></tr>
 <tr><td class="argname"><code>refit</code></td><td class="rname"><code>refit</code></td><td class="default"><code>false</code></td></tr>
+<tr><td class="argname"><code>df</code></td><td class="rname"><code>...</code></td><td class="default"><code>nothing</code></td></tr>
+<tr><td class="argname"><code>test</code></td><td class="rname"><code>...</code></td><td class="default"><code>nothing</code></td></tr>
+<tr><td class="argname"><code>digits</code></td><td class="rname"><code>digits</code></td><td class="default"><code>nothing</code></td></tr>
+<tr><td class="argname"><code>btt</code></td><td class="rname"><code>btt</code></td><td class="default"><code>nothing</code></td></tr>
+<tr><td class="argname"><code>X</code></td><td class="rname"><code>X</code></td><td class="default"><code>nothing</code></td></tr>
+<tr><td class="argname"><code>rhs</code></td><td class="rname"><code>rhs</code></td><td class="default"><code>nothing</code></td></tr>
 <tr><td class="argname"><code>fixed</code></td><td class="rname"><code>...</code></td><td class="default"><code>false</code></td></tr>
 <tr><td class="argname"><code>L</code></td><td class="rname"><code>...</code></td><td class="default"><code>nothing</code></td></tr>
 <tr><td class="argname"><code>abbrev</code></td><td class="rname"><code>...</code></td><td class="default"><code>false</code></td></tr>
-<tr><td class="argname"><code>test</code></td><td class="rname"><code>...</code></td><td class="default"><code>nothing</code></td></tr>
-<tr><td class="argname"><code>df</code></td><td class="rname"><code>...</code></td><td class="default"><code>nothing</code></td></tr>
 </tbody></table>
 <h4>Arguments of <code>anova(object::Rma, object2::Rma; ...)</code></h4>
 <table class="ref methods-args"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th></tr></thead><tbody>
@@ -219,6 +219,9 @@ anova(object::Rma, object2::Rma; refit=false, df=nothing, test=nothing,
 <tr><td class="argname"><code>test</code></td><td class="rname"><code>...</code></td><td class="default"><code>nothing</code></td></tr>
 <tr><td class="argname"><code>digits</code></td><td class="rname"><code>digits</code></td><td class="default"><code>nothing</code></td></tr>
 <tr><td class="argname"><code>kwargs...</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><em>(not applicable)</em></td></tr>
+<tr><td class="argname"><code>att</code></td><td class="rname"><code>att</code></td><td class="default"><code>nothing</code></td></tr>
+<tr><td class="argname"><code>Z</code></td><td class="rname"><code>Z</code></td><td class="default"><code>nothing</code></td></tr>
+<tr><td class="argname"><code>adjust</code></td><td class="rname"><code>adjust</code></td><td class="default"><code>nothing</code></td></tr>
 </tbody></table>
 
 <h2 id="details">Details</h2><p>There are three different ways to use the function:</p>

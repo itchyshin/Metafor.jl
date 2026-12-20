@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-19 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-19, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
 <h1>Compared with R</h1>
 <p class="project">For each R function: what it is called here, which arguments were renamed, how the results differ, and what was actually compared with R.</p>
 <p>The <strong>status</strong> says what has been measured. Each entry shows one label, the same one its function has on every page; the recorded details below it are quoted without the record's own status words. The label is derived from the records by one rule that is also used on the <a href="reference/index.html">Reference</a> and <a href="verification.html">Verification</a> pages, so one function has one label everywhere. An entry that describes several Julia names shows the weakest of their labels. An entry with no Julia name of its own takes its label from its recorded wording, and is never shown stronger than Group result only. A group of functions gets the label of the first step that applies:</p>
@@ -186,7 +186,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Result is a Julia struct (RmaGlmm), not an R list with a class attribute. Field names follow R with '.' replaced by '_' (ci.lb becomes ci_lb). Vector entries that are NA in R are NaN; single summary numbers that are NA in R are `missing`. There is no 1-vs-0 indexing change in the fields.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The measures OR, IRR, PLO, IRLN and also RR, RD, PR and PLN (experimental in R) are available; RR, RD, PR and PLN agree with R on fresh fits to 1.1e-7.</li><li>The R option getOption(&quot;na.action&quot;) is replaced by the keyword na_action (default &quot;na.omit&quot;).</li><li>Model fitting uses Julia's own optimiser and Hessian; the comparison record gives standard errors for model UM.RS that differ by 0.4 to 3.7 percent from R (exact Hessian against lme4 finite differences).</li><li>Moderators can be a vector, matrix, NamedTuple or a text formula with `data`.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 6 failing cases set aside (R fault, not copied, glmm optimiser end point)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">UM.RS se 0.4 to 3.7% relative difference (exact Hessian vs lme4 finite differences), one cor case 21%; CM.EL optimizer sweeps; 3 non-converged CM.EL cases; the CM.EL fixed-effect standard error is exact; RR, RD, PR and PLN work (9 fresh fits within 1.1e-7 of R). (group &quot;rma.glmm fits&quot;; R cases 336 of 339; 241 match, 35 unmatched, 49 R errors reproduced with R's exact message (re-run).; source the project notes sections 4, 5; utilities coverage record) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-rma-mh" data-native="rma_mh">
@@ -419,7 +419,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns the recorded drawing calls of the histograms, as the other plot functions do.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Histogram break rules other than 'Scott', 'Sturges', a number or break points raise a not-implemented error.</li><li>Drawing needs CairoMakie, loaded on demand; the tests compare the recorded graphics calls with R's, not pixels.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 2 failing cases set aside (R unstable)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-plot-profile-rma" data-native="plot_profile">
@@ -674,7 +674,7 @@
 <tr><th>Argument renames</th><td><code>permutest.rma.ls</code> becomes <code>permutest_ls</code>; <code>btt=x$btt</code> becomes <code>btt=nothing (default means all coefficients)</code></td></tr>
 <tr><th>How results differ</th><td>permutest returns a PermutestRmaUni object; the location-scale method has its own function and return type.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>The location-scale model has a separate function name, permutest_ls, not a method of permutest.</li><li>Random draws use R's own generator (same seed, same shuffles), so seeded results can be compared.</li><li>Progress bars are not implemented.</li><li>Permutation intervals for location-scale models are not available (a warning is given).</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 4 failing cases set aside (R unstable, R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Permutest (rma.uni): 50 matched of 50 R cases, recorded report; permutest_ls: 18 matched of 22 R cases, recorded report; gap: LSA6 x4: the rma.ls refits fail at different permutations; p-values differ by up to 14% This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-predict-matreg" data-native="predict / matreg_predict">
