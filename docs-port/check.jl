@@ -1647,6 +1647,33 @@ let
             push!(bad, "$rfile is not in the expected form: $(first(split(sprint(showerror, err), '\n')))")
         end
     end
+    # 20 Dec 2026 (lane jl-n-perm): two R1 files measured afresh on the current port values (permutest.rma.ls::att; the two rows of plot.permutest). Pinned files; each file holds exactly its closed
+    # list under rule R1; every element row has 20 seeds and a ratio of at least 1.
+    for (nf, want, pins) in (("setaside_wire_r1_n_20dec.json", [("permutest", "argsweep_permutest_fresh", "permutest.rma.ls::att")], ("setaside_wire_r1_n_20dec.json" => "b9e64202f9ace08d4ae7d32bf1c910760b62fdf259761b2f0036574cb5dbf9c9", "records/setaside-evidence-20dec/r1-n/r1-ratio-table.tsv" => "07acbbf5f5218408f04926d2dac668943e881c352f3ee551aae2e3fa3c063bb0", "records/setaside-evidence-20dec/r1-n/r1-permutest-ls-att.R" => "bfe6c526b3bd24908fae36a7f291e5145656b958546a44238aef475144dc8534", "records/setaside-evidence-20dec/r1-n/r1-permutest-ls-att-R.json" => "429e6aa5f4b8ca6e57824b7195c5c3bab394323856f26dad9fc27a301e65aa8d", "records/setaside-evidence-20dec/r1-n/make_r1_table.py" => "9a299a3e1215d08f4dce6c2961f4250a340d8a8e4d79c3a318ec946e2de275c9", "records/setaside-evidence-20dec/r1-n/port-att-bc7f90fe.txt" => "3fe4d731fa8166eadae434e62dcaac7c54402a39d5b3743f004a6022a8256cbf")),
+                             ("setaside_wire_r1_n_plot_20dec.json", [("plot_permutest", "argsweep_plot_permutest_fresh", "plot.permutest.rma.uni::QS"), ("plot_permutest", "argsweep_plot_permutest_fresh", "plot.permutest.rma.uni::alpha")], ("setaside_wire_r1_n_plot_20dec.json" => "4c4acebc215d7583fa4635d2657e8e2287b0ba5e984206f1a41b295f3c6a3438", "records/setaside-evidence-20dec/r1-n-plot/r1-ratio-table.tsv" => "abb6ae515f4df49faab2aaca930d4d5399ec3c460ce37b1ab33c5ad839215b7c", "records/setaside-evidence-20dec/r1-n-plot/r1-plot-permutest-ls.R" => "fa55840da45e026d0e5a41be6f53ef91009cfaa19df5c7d56bd55faff0f70e82", "records/setaside-evidence-20dec/r1-n-plot/r1-plot-permutest-ls-R.json" => "1c67f905b53e2a080500622d3ed43d5538f22bbe74b06b811cd52e36f5540014", "records/setaside-evidence-20dec/r1-n-plot/make_r1_table.py" => "55a9d911220f0e8575e509fda2fe21362fe6273c5d0805dbb35f647f59756921", "records/setaside-evidence-20dec/r1-n-plot/port-plot-permutest-ls-bc7f90fe.txt" => "398a6ee49c1577a671cde1f06bd5635758b085023a1d1f40dcd651b6b4eb23f0")))
+        okn = true
+        for (f, h) in pins
+            q = joinpath(PIN_ROOT, f)
+            isfile(q) ? (bytes2hex(SHA.sha256(read(q))) == h || (push!(bad, "pinned file $f changed"); okn = false)) : (push!(bad, "$f is missing"); okn = false)
+        end
+        (okn && (J = readj(nf)) !== nothing) || continue
+        try
+            ents = [(name, rid, x) for (name, w) in J["additions"] for (rid, xs) in w["cases"] for x in xs]
+            (sort([(n, r, strip(string(x["case"]))) for (n, r, x) in ents]) == want && all(e -> e[3]["rule"] == "R1", ents)) || push!(bad, "$nf does not hold exactly its expected entries under rule R1")
+            for (name, rid, x) in ents
+                for ev in x["evidence"]; evok(nf, string(ev)); end
+                n = 0
+                for t in [string(e) for e in x["evidence"] if endswith(string(e), "r1-ratio-table.tsv")], line in (isfile(joinpath(PIN_ROOT, t)) ? eachline(joinpath(PIN_ROOT, t)) : String[])
+                    g = split(line, '\t'); (length(g) >= 13 && g[1] == name && g[2] == rid && g[3] == strip(string(x["case"]))) || continue
+                    n += 1
+                    (length(split(g[12], ';')) == 20 && something(tryparse(Float64, g[9]), 0.0) >= 1.0 && startswith(g[13], "FOUND")) || push!(bad, "$nf: the ratio table does not show R1 for $(x["case"]), element $(g[4])")
+                end
+                n > 0 || push!(bad, "$nf: the ratio table has no row for $name / $rid / $(x["case"])")
+            end
+        catch err
+            push!(bad, "$nf is not in the expected form: $(first(split(sprint(showerror, err), '\n')))")
+        end
+    end
     # the Mac-only notice of the rma.ls path
     wantls = Set(["PermutestRmaUni", "Rma", "RmaLs", "SummaryRma", "SummaryRmaX", "anova", "anova_list", "as_data_frame", "as_data_frame_anova", "as_data_frame_list_anova", "as_data_frame_list_confint", "as_data_frame_vif", "coef", "confint", "fitstats", "permutest", "permutest_ls", "plot_profile", "predict", "profile", "profile_rma_ls", "se", "se_rma", "update", "update_rma", "vcov", "vcov_mat"])
     pagesofE = Dict{String,String}()

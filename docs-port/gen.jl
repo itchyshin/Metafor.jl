@@ -2135,6 +2135,31 @@ let lst = SETASIDE_WIRE["permutest"]["cases"]["argsweep_permutest_fresh"]
     i === nothing && error("permutest.rma.ls::att is not in the set-aside wire; remove this withdrawal")
     deleteat!(lst, i)
 end
+# 20 Dec 2026 (lane jl-n-perm): two new R1 files, each with a ratio table measured on the current port values (20 seeds, relative 1e-12 jitter, live R). setaside_wire_r1_n_20dec.json puts permutest.rma.ls::att
+# back; setaside_wire_r1_n_plot_20dec.json holds the two rows of plot.permutest. The build STOPS unless each file holds exactly its closed list of entries under rule R1 and every row of its
+# r1-ratio-table.tsv has 20 seeds, a ratio of at least 1 and the verdict FOUND.
+for (fn, want) in (("setaside_wire_r1_n_20dec.json", [("permutest", "argsweep_permutest_fresh", "permutest.rma.ls::att")]),
+                   ("setaside_wire_r1_n_plot_20dec.json", [("plot_permutest", "argsweep_plot_permutest_fresh", "plot.permutest.rma.uni::QS"), ("plot_permutest", "argsweep_plot_permutest_fresh", "plot.permutest.rma.uni::alpha")]))
+    f = joinpath(ROOT, fn)
+    isfile(f) || continue
+    ents = [(name, rid, x) for (name, w) in JSON.parsefile(f)["additions"] for (rid, xs) in w["cases"] for x in xs]
+    (sort([(n, r, strip(string(x["case"]))) for (n, r, x) in ents]) == want && all(e -> e[3]["rule"] == "R1", ents)) || error("$fn: the file is for exactly these entries under rule R1: $want")
+    for (name, rid, x) in ents
+        all(k -> haskey(x, k) && !isempty(strip(string(x[k]))), ("case", "rule", "evidence", "note")) || error("$fn: an entry lacks case, rule, evidence or note")
+        tabs = [string(e) for e in x["evidence"] if endswith(string(e), "r1-ratio-table.tsv")]
+        length(tabs) == 1 && isfile(joinpath(ROOT, tabs[1])) || error("$fn: $(x["case"]) cites no r1-ratio-table.tsv that exists")
+        nrow = 0
+        for line in eachline(joinpath(ROOT, tabs[1]))
+            g = split(line, '\t'); (length(g) >= 13 && g[1] == name && g[2] == rid && g[3] == strip(string(x["case"]))) || continue
+            (length(split(g[12], ';')) == 20 && something(tryparse(Float64, g[9]), 0.0) >= 1.0 && startswith(g[13], "FOUND")) || error("$fn: the ratio table does not show R1 for $(x["case"]) element $(g[4]) (20 seeds, largest R move / gap at least 1)")
+            nrow += 1
+        end
+        nrow > 0 || error("$fn: the ratio table has no row for $(x["case"])")
+        lst = get!(get!(get!(SETASIDE_WIRE, name, Dict{String,Any}("cases" => Dict{String,Any}())), "cases", Dict{String,Any}()), rid, Any[])
+        any(y -> y isa AbstractDict && strip(string(get(y, "case", ""))) == strip(string(x["case"])), lst) && error("$fn: $(x["case"]) is already in the wire for $rid")
+        push!(lst, Dict{String,Any}(x))
+    end
+end
 # 16 Dec 2026 (merge C, owner decision of 16 Dec 2026): setaside_wire_removals_glmm_16dec.json drops pinned set-aside entries whose case matches R in the rerun of its record (rma_glmm lane L2); the wire is never edited.
 # The build STOPS if a removal names a case that is not in the wire at that point, if an entry has no reason or no evidence file, if the record is not a fresh record, or if, after the removals, the entries left for
 # a name and record (set-aside and R noise, distinct case ids) are not exactly as many as the record's unmatched cases (so a case that still fails can not be dropped by mistake).
