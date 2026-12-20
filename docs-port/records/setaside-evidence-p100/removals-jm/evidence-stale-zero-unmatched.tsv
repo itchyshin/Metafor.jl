@@ -1,0 +1,10 @@
+# 20 Dec 2026, lane jl-merge-p100: wire entries of records that have no unmatched case at all. old = the failing row of the evidence table the entry cites (12 Dec 2026); new = the result files below (rerun of 20 Dec 2026 on local commit 5fedd0e). These entries enter no label (a record with no unmatched case is Measured without them); they are retired so that no page lists them.
+# sha256 155806f36216c94c11da386209c197f3c2d3c38bfeeaaa671a49158cf0b795f1 l2-objects/results-jl-w2-summary-sel-matreg-objects.json
+# sha256 9498d1b7d74c03049e0f115237e84c9a6cfc2227a8f99a180d5460a6ca2b24fa list-coercion/results-jl-w2-listrma-coercion-thin.json
+name	record	case	old_outcome	old_first_difference	new_outcome	new_max_rel_gap	old_wire	result_file
+SummaryRmaMv	SummaryRmaMv_fresh	summary/MV_long_two	fail	tau2[1]: Julia 0.000230625, R 0.000229268 (abs gap 1.35724e-06)	match	2.3e-15	setaside:setaside_wire.json	l2-objects/results-jl-w2-summary-sel-matreg-objects.json
+confint_rma_mv	confint_rma_mv_objects_fresh	cmv/MV_ber_un-all	fail	part3.random[2]: Julia -0.963051, R -1 (abs gap 0.0369487)	match	0	setaside:setaside_wire.json	l2-objects/results-jl-w2-summary-sel-matreg-objects.json
+confint_rma_mv	confint_rma_mv_objects_fresh	cmv/MV_ber_un-r1	fail	part1.random[2]: Julia -0.963051, R -1 (abs gap 0.0369487)	match	0	setaside:setaside_wire.json	l2-objects/results-jl-w2-summary-sel-matreg-objects.json
+confint_rma_mv	confint_rma_mv_objects_fresh	cmv/MV_ber_un_ml-r1	fail	part1.random[2]: Julia -1, R -0.964036 (abs gap 0.0359636)	match	0	setaside:setaside_wire.json	l2-objects/results-jl-w2-summary-sel-matreg-objects.json
+confint_rma_mv	confint_rma_mv_objects_fresh	cmv/MV_long_two-t1	fail	part1.random[1]: Julia 0.000230625, R 0.000229268 (abs gap 1.35724e-06)	match	0	setaside:setaside_wire.json	l2-objects/results-jl-w2-summary-sel-matreg-objects.json
+as_data_frame_confint	as_data_frame_confint_coercion_fresh	adf/CI_Mv_s1	fail	values[2] (sigma.1 estimate, R 1.0316e-5): Julia gap abs 3.54e-08 rel 3.43e-03	match	0	noise:noise_wire.json	list-coercion/results-jl-w2-listrma-coercion-thin.json

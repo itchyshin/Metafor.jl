@@ -1911,9 +1911,17 @@ glmm_rorder_notice_html() = "<p class=\"note\" id=\"glmm-rorder-notice\"><strong
 # 19 Dec 2026 (merge E, owner ruling: the R-order path of rma.ls is the default on macOS arm64 only): the Mac-only notice of that path. LS_RORDER_NAMES are the names with a record in which at least one
 # case matches R only with the path on (measured per record as more matching cases with the path on, the default, than with METAFOR_LS_VECLIB=0: the five lanes rerun both ways on the merged tree, and the ten lanes of the rma.ls work
 # before and after the path; the list is written by scripts of the merge, not typed). check.jl requires the notice (id ls-rorder-notice) on exactly these pages and on verification.html.
-const LS_RORDER_NAMES = ["PermutestRmaUni", "Rma", "RmaLs", "SummaryRma", "SummaryRmaX", "anova", "anova_list", "as_data_frame", "as_data_frame_anova", "as_data_frame_list_anova", "as_data_frame_list_confint", "as_data_frame_vif", "coef", "confint", "fitstats", "permutest", "permutest_ls", "plot_profile", "predict", "profile", "profile_rma_ls", "se", "se_rma", "update", "update_rma", "vcov", "vcov_mat"]
+# 20 Dec 2026 (merge p100): AnovaWald and rtext are added: in the reruns of 20 Dec 2026 their newly matching cases (AnovaWald/LS_bcg-att2; rtext/print/ls_int, rtext/summary/ls_int, rtext/summary-dig6/ls_mods)
+# fail again with METAFOR_LS_VECLIB=0 (the six lanes rerun both ways on the Mac, docs-port/records/p100/paths-off/paths-off-lost.tsv).
+const LS_RORDER_NAMES = ["AnovaWald", "rtext", "PermutestRmaUni", "Rma", "RmaLs", "SummaryRma", "SummaryRmaX", "anova", "anova_list", "as_data_frame", "as_data_frame_anova", "as_data_frame_list_anova", "as_data_frame_list_confint", "as_data_frame_vif", "coef", "confint", "fitstats", "permutest", "permutest_ls", "plot_profile", "predict", "profile", "profile_rma_ls", "se", "se_rma", "update", "update_rma", "vcov", "vcov_mat"]
 const LS_RORDER_NOTICE = "Measured on macOS arm64. There, location-scale fits of rma_uni (R's rma.ls) use R's order of arithmetic by default, provided Apple's vecLib and R's own libRlapack library are also found; on other systems, or on a Mac where R's libRlapack is not found, the earlier path is used silently and the comparison with R behind this label was not run there. METAFOR_LS_VECLIB=0 opts out; =1 opts in."
 ls_rorder_notice_html() = "<p class=\"note\" id=\"ls-rorder-notice\"><strong>Platform.</strong> " * esc(LS_RORDER_NOTICE) * "</p>"
+# 20 Dec 2026 (merge p100): the Mac-only notice of the R-order path of continuous selection models (selmodel; METAFOR_SEL_VECLIB, merge F). SEL_RORDER_NAMES are the names with a record of the reruns of
+# 20 Dec 2026 in which at least one case matches R with the path on (the default on macOS arm64) and fails with METAFOR_SEL_VECLIB=0 (the six lanes rerun both ways on the Mac, docs-port/records/p100/paths-off/paths-off-lost.tsv;
+# each lost case mapped to the names of its record). Records not rerun in this merge were not measured with the path off. check.jl requires the notice (id sel-rorder-notice) on exactly these pages and on verification.html.
+const SEL_RORDER_NAMES = ["Rma", "RmaUniSelmodel", "SummarySelmodel", "as_data_frame", "as_data_frame_list_confint", "profile", "se", "se_rma", "selmodel"]
+const SEL_RORDER_NOTICE = "Measured on macOS arm64. There, selection models (selmodel) use R's order of arithmetic by default, provided Apple's vecLib and R's own libRlapack library are also found; on other systems, or on a Mac where R's libRlapack is not found, the earlier path is used silently and the comparison with R behind this label was not run there. METAFOR_SEL_VECLIB=0 opts out; =1 opts in."
+sel_rorder_notice_html() = "<p class=\"note\" id=\"sel-rorder-notice\"><strong>Platform.</strong> " * esc(SEL_RORDER_NOTICE) * "</p>"
 const NOISE_WIRE_APPLIED = Dict{String,Tuple{Int,Vector{String}}}()   # name => (cases set aside in wired records, noise and set-aside together; the wired record ids)
 # Step 4, the owner's four set-aside rules (12 Dec 2026, Shinichi: "yes, set aside" to each; planning/w5/EVENING-DAY5.md). setaside_wire.json lists, per
 # name and record, failing cases set aside under one rule each: {name: {"cases": {record_id: [{"case", "rule" (R1..R4), "evidence", "note"}]}}}. They count
@@ -2160,6 +2168,49 @@ for (fn, want) in (("setaside_wire_r1_n_20dec.json", [("permutest", "argsweep_pe
         push!(lst, Dict{String,Any}(x))
     end
 end
+# 20 Dec 2026 (merge p100, lane jl-merge-p100): the wire files of lanes jl-p100-a (J1, J2) and jl-p100-ruled (owner rulings B2a, B2b, Q10 of 20 Dec 2026), the removals are read here, before the
+# removals of 16 Dec 2026 (whose count checks must see the wire after the reruns), the additions after the removals of merge E. The pinned wires are never edited. The build STOPS if a file is not readable, if a file holds anything but its closed list, if an entry lacks its fields or
+# an evidence file, if a removed case is still listed as unmatched by its record or has no row "fail then match" in its evidence table, if an added case is already wired, if an added case is not
+# listed as unmatched by its record, or if an R1 entry's ratio table does not show 20 seeds, a ratio of at least 1 and FOUND.
+const P100_TOUCHED = Set{Tuple{String,String}}()
+let
+    # (1) removals: stale entries whose case matches R in the rerun of 20 Dec 2026 (records under records/p100/rerun); the third and fourth files are this merge's own: rma/MV_long_two (it matched already in the published run and filled the place of the unwired failing case rma/S_ex14_hn in the count) and six entries of records with no unmatched case, found by the set check below
+    for (fn, kind, want) in (("setaside_wire_p100_removals.json", :setaside, 17), ("noise_wire_p100_removals.json", :noise, 3), ("setaside_wire_jm_p100_removals.json", :setaside, 5), ("noise_wire_jm_p100_removals.json", :noise, 2))
+        f = joinpath(ROOT, fn); isfile(f) || error("$fn: missing (merge p100)")
+        J = try JSON.parsefile(f) catch err; error("$fn: cannot be read: $(sprint(showerror, err))") end
+        haskey(J, "removals") || error("$fn: no \"removals\" key")
+        n = 0
+        for (name, w) in J["removals"]
+            haskey(w, "reason") && !isempty(strip(string(w["reason"]))) || error("$fn: the entry for $name has no reason")
+            kind == :noise && !(haskey(w, "summary_note") && !isempty(strip(string(w["summary_note"])))) && error("$fn: the entry for $name has no summary_note")
+            ef = get(w, "evidence", []); (!isempty(ef) && all(e -> isfile(joinpath(ROOT, string(e))), ef)) || error("$fn: the entry for $name has no evidence file that exists")
+            rows = Set{Tuple{String,String,String}}()
+            for e in ef
+                endswith(string(e), ".tsv") || continue
+                for line in eachline(joinpath(ROOT, string(e)))
+                    (!isempty(line) && !startswith(line, "#") && !startswith(line, "name\t")) || continue
+                    g = split(line, '\t'); length(g) >= 7 && g[4] == "fail" && g[6] == "match" && push!(rows, (g[1], g[2], g[3]))
+                end
+            end
+            kind == :noise && !haskey(NOISE_WIRE, name) && error("$fn: $name is not in the noise wire")
+            for (rid, cs) in w["cases"]
+                lst = kind == :noise ? get(NOISE_WIRE[name]["cases"], rid, nothing) : get(get(get(SETASIDE_WIRE, name, Dict()), "cases", Dict()), rid, nothing)
+                lst === nothing && error("$fn: no wire entries for $name / $rid")
+                j = findfirst(e -> e.id == rid, FRESH_ALL); j === nothing && error("$fn: record $rid is not a fresh record")
+                for c in cs
+                    (name, rid, string(c)) in rows || error("$fn: the evidence table has no row 'fail then match' for $name / $rid / $c")
+                    i = kind == :noise ? findfirst(x -> string(x) == c, lst) : findfirst(x -> x isa AbstractDict && strip(string(get(x, "case", ""))) == c, lst)
+                    i === nothing && error("$fn: $c is not in the wire for $name / $rid")
+                    _e_listed(last(split(string(c), "::")), FRESH_ALL[j].gaps) && error("$fn: record $rid still lists $c as unmatched; refusing to retire")
+                    deleteat!(lst, i); n += 1
+                end
+                push!(P100_TOUCHED, (name, rid))
+            end
+            kind == :noise && (NOISE_WIRE[name]["summary"] = string(NOISE_WIRE[name]["summary"]) * " " * string(w["summary_note"]))
+        end
+        n == want || error("$fn: $n removals read, $want expected (closed list)")
+    end
+end
 # 16 Dec 2026 (merge C, owner decision of 16 Dec 2026): setaside_wire_removals_glmm_16dec.json drops pinned set-aside entries whose case matches R in the rerun of its record (rma_glmm lane L2); the wire is never edited.
 # The build STOPS if a removal names a case that is not in the wire at that point, if an entry has no reason or no evidence file, if the record is not a fresh record, or if, after the removals, the entries left for
 # a name and record (set-aside and R noise, distinct case ids) are not exactly as many as the record's unmatched cases (so a case that still fails can not be dropped by mistake).
@@ -2259,10 +2310,125 @@ for (name, rid) in E_REMOVED
     nleft = length(unique(vcat(sa, nz)))
     (cnt !== nothing && pas !== nothing && nleft <= cnt - pas) || error("removals of merge E: after the removals $name / $rid keeps $nleft wire entries but the record has $(cnt === nothing || pas === nothing ? "unknown" : string(cnt - pas)) unmatched cases; refusing")
 end
+# 20 Dec 2026 (merge p100): the additions of lanes jl-p100-a and jl-p100-ruled (owner rulings B2a, B2b, Q10 of 20 Dec 2026); the removals of this merge are read earlier, before the removals of 16 Dec 2026 (their count checks see the record after the reruns).
+let
+    # (2) additions, each file a closed list of (name, record, case) under the rules given
+    for (fn, want, rules) in (("setaside_wire_p100_confint.json", [("confint", "argsweep_confint_fresh", "confint.rma.uni.selmodel::delta")], ("R1",)),
+                              ("setaside_wire_ruled_b2_20dec.json", [("Rma", "Rma_fresh", "rma/GL_niel_cmel"), ("Rma", "Rma_fresh", "rma/GL_tzero_cmel"), ("SummaryGlmm", "SummaryGlmm_fresh", "summary/GL_niel_cmel"), ("SummaryGlmm", "SummaryGlmm_fresh", "summary/GL_tzero_cmel")], ("R2",)),
+                              ("setaside_wire_ruled_cmel_summaryglmm_20dec.json", [("SummaryGlmm", "glmm_methods_fresh", "G_CM.EL/predict"), ("SummaryGlmm", "glmm_methods_fresh", "G_CM.EL/print"), ("SummaryGlmm", "glmm_methods_fresh", "G_CM.EL/summary"), ("SummaryGlmm", "glmm_methods_fresh", "G_CM.EL/vcov")], ("R2", "R4")),
+                              ("setaside_wire_ruled_q10_20dec.json", [("robust", "robust_fresh", "M_assmod/CS/vcov=CR3")], ("R1",)))
+        f = joinpath(ROOT, fn); isfile(f) || error("$fn: missing (merge p100)")
+        J = try JSON.parsefile(f) catch err; error("$fn: cannot be read: $(sprint(showerror, err))") end
+        ents = [(name, rid, x) for (name, w) in J["additions"] for (rid, xs) in w["cases"] for x in xs]
+        (sort([(n, r, strip(string(x["case"]))) for (n, r, x) in ents]) == sort(want) && all(e -> string(e[3]["rule"]) in rules, ents)) || error("$fn: the file is for exactly these entries under rule(s) $(join(rules, ", ")): $want")
+        for (name, rid, x) in ents
+            all(k -> haskey(x, k) && !isempty(strip(string(x[k]))), ("case", "rule", "evidence", "note")) || error("$fn: an entry lacks case, rule, evidence or note")
+            all(e -> isfile(joinpath(ROOT, string(e))), x["evidence"]) || error("$fn: an evidence file of $(x["case"]) does not exist")
+            c = strip(string(x["case"]))
+            j = findfirst(e -> e.id == rid, FRESH_ALL); j === nothing && error("$fn: record $rid is not a fresh record")
+            (_e_listed(c, FRESH_ALL[j].gaps) || _e_listed(last(split(c, "::")), FRESH_ALL[j].gaps)) || error("$fn: record $rid does not list $c as unmatched; refusing to set it aside")
+            if x["rule"] == "R1"
+                tabs = [string(e) for e in x["evidence"] if endswith(string(e), "r1-ratio-table.tsv")]
+                length(tabs) == 1 || error("$fn: $c cites no single r1-ratio-table.tsv")
+                nrow = 0
+                for line in eachline(joinpath(ROOT, tabs[1]))
+                    g = split(line, '\t'); (length(g) >= 13 && g[1] == name && g[2] == rid && g[3] == c) || continue
+                    (length(split(g[12], ';')) == 20 && something(tryparse(Float64, g[9]), 0.0) >= 1.0 && startswith(g[13], "FOUND")) || error("$fn: the ratio table does not show R1 for $c element $(g[4]) (20 seeds, largest R move / gap at least 1)")
+                    nrow += 1
+                end
+                nrow > 0 || error("$fn: the ratio table has no row for $c")
+            end
+            lst = get!(get!(get!(SETASIDE_WIRE, name, Dict{String,Any}("cases" => Dict{String,Any}())), "cases", Dict{String,Any}()), rid, Any[])
+            any(y -> y isa AbstractDict && strip(string(get(y, "case", ""))) == c, lst) && error("$fn: $c is already in the wire for $rid")
+            nz = (nw = get(NOISE_WIRE, name, nothing); nw === nothing ? String[] : String[string(y) for y in get(nw["cases"], rid, [])])
+            c in nz && error("$fn: $c is already in the noise wire for $name / $rid")
+            y = Dict{String,Any}(x)
+            # the note gives the value of the current Julia code; the record on the page holds the value of its own (earlier) run, so the integrator adds one sentence (the wire file is not edited)
+            fn == "setaside_wire_p100_confint.json" && (y["note"] = string(y["note"]) * " The argument-sweep record shown on this page was measured on an earlier tree, where Julia returned NaN for this limit (R's own value is NA in seed 5); the entry rests on R's movement, which holds for either value.")
+            push!(lst, y); push!(P100_TOUCHED, (name, rid))
+        end
+    end
+end
+# 20 Dec 2026 (merge p100): the wire entries of a name and record are compared as SETS with the cases the record lists as unmatched, not only counted (the count alone let a stale entry fill
+# the place of an unwired failing case). For every name and record that this merge touched, and for every record read from records/p100 (the reruns of 20 Dec 2026), each wired case (set-aside
+# or R noise) must be listed as unmatched in the record's gap text, and there must not be more distinct entries than unmatched cases. The build STOPS otherwise. For every other wired name and
+# record the same comparison is written to wire-set-check.tsv in the build folder (a report only; entries there were measured on earlier records and are not judged by this merge).
+const P100_RECORD_IDS = Set{String}()   # the records read from records/p100
+# a wired case counts as unmatched if the record's gap text names it (as written, after "::", or in the argument-sweep spelling "function/argument" with (base) written as object),
+# or if a result file of the reruns of 20 Dec 2026 (records/p100/rerun) has it, alone or after "<record>::", with pass false
+const P100_FAILS = let s = Set{String}()
+    for (r, _, fs) in walkdir(joinpath(ROOT, "records", "p100", "rerun")), f in fs
+        (startswith(f, "results-") && endswith(f, ".json")) || continue
+        C = get(JSON.parsefile(joinpath(r, f)), "cases", Dict())
+        C isa AbstractDict || continue
+        for (k, v) in C
+            v isa AbstractDict && get(v, "pass", get(v, "passed", true)) == false && (push!(s, string(k)); occursin("::", string(k)) && push!(s, last(split(string(k), "::"))))
+        end
+    end
+    s
+end
+_p100_unmatched(c, gaps) = _e_listed(c, gaps) || _e_listed(last(split(c, "::")), gaps) || _e_listed(replace(replace(c, "::(base)" => "/object"), "::" => "/"), gaps) || c in P100_FAILS
+let
+    for (id, p) in FRESH_SOURCE_FILE
+        occursin(joinpath("records", "p100"), p) && push!(P100_RECORD_IDS, id)
+    end
+    rows = String[]; bad = String[]
+    names = union(Set(keys(SETASIDE_WIRE)), Set(keys(NOISE_WIRE)))
+    for name in sort(collect(names))
+        rids = union(Set(keys(get(get(SETASIDE_WIRE, name, Dict()), "cases", Dict()))), Set(keys(get(get(NOISE_WIRE, name, Dict()), "cases", Dict()))))
+        for rid in sort(collect(rids))
+            sa = String[strip(string(x["case"])) for x in get(get(get(SETASIDE_WIRE, name, Dict()), "cases", Dict()), rid, []) if x isa AbstractDict]
+            nz = (nw = get(NOISE_WIRE, name, nothing); nw === nothing ? String[] : String[string(x) for x in get(nw["cases"], rid, [])])
+            ids = unique(vcat(sa, nz)); isempty(ids) && continue
+            j = findfirst(e -> e.id == rid, FRESH_ALL); j === nothing && continue      # an entry of an old (not fresh) record: not judged here
+            cnt, pas = ev_counts(FRESH_ALL[j]); un = (cnt === nothing || pas === nothing) ? -1 : cnt - pas
+            unl = [c for c in ids if !_p100_unmatched(c, FRESH_ALL[j].gaps)]
+            judged = (name, rid) in P100_TOUCHED || rid in P100_RECORD_IDS
+            push!(rows, join((name, rid, string(un), string(length(ids)), join(ids, ";"), join(unl, ";"), judged ? "judged" : "report"), '\t'))
+            judged || continue
+            isempty(unl) || push!(bad, "$name / $rid: wired case(s) $(join(unl, ", ")) not listed as unmatched by the record")
+            un >= 0 && length(ids) > un && push!(bad, "$name / $rid: $(length(ids)) wire entries but $un unmatched cases")
+        end
+    end
+    mkpath(BUILDDIR)
+    open(joinpath(BUILDDIR, "wire-set-check.tsv"), "w") do io
+        println(io, "name\trecord\tunmatched\twired\twired cases\twired cases not listed as unmatched\tstatus")
+        foreach(r -> println(io, r), rows)
+    end
+    isempty(bad) || error("wire set check (merge p100): " * join(bad, "; "))
+end
+# 20 Dec 2026 (merge p100, owner ruling B1): comparison_identical_inputs_ruled_b1_20dec.json names two older cases (selmodel_fresh / S_negexppow/confint for selmodel and RmaUniSelmodel;
+# profile_fits_fresh / S_halfnorm/profile for profile) that the new comparison with identical inputs (record selmodel_identical_inputs_fresh) would replace for the label. That is NOT a set-aside.
+# In this build both older cases match R in the rerun of 20 Dec 2026 (records/p100/rerun/fits), so nothing is replaced: the new record is read as further evidence for the three names (it is
+# fully matched, so it cannot weaken a label). The build STOPS if the file is not this closed list, if the new record is missing or not fully matched, if its own per-value record does not show
+# every replacing case matched, or if an older case is still unmatched (a replacement would then be needed, and this build has no reader that counts one).
+let f = joinpath(ROOT, "comparison_identical_inputs_ruled_b1_20dec.json")
+    isfile(f) || error("comparison_identical_inputs_ruled_b1_20dec.json: missing (merge p100)")
+    J = JSON.parsefile(f)
+    want = [(["RmaUniSelmodel", "selmodel"], "selmodel_fresh", "S_negexppow/confint"), (["profile"], "profile_fits_fresh", "S_halfnorm/profile")]
+    sort([(sort(String.(r["names"])), r["record"], r["case"]) for r in J["replacements"]]) == sort(want) || error("comparison_identical_inputs_ruled_b1_20dec.json: closed list violated")
+    jn = findfirst(e -> e.id == J["new_record"], FRESH_ALL); jn === nothing && error("ruling B1: record $(J["new_record"]) not read")
+    nr = FRESH_ALL[jn]; c, p = ev_counts(nr)
+    (c !== nothing && c == p && strip(nr.gaps) == "none") || error("ruling B1: record $(nr.id) is not fully matched")
+    rows = JSON.parsefile(joinpath(ROOT, "records", "ruled-p100", "b1-sel-identical-inputs", "record-sel-identical-inputs.json"))["rows"]
+    res = JSON.parsefile(joinpath(ROOT, "records", "p100", "rerun", "fits", "results-jl-fits.json"))["cases"]
+    for r in J["replacements"]
+        for rc in r["replaced_by"]["cases"]
+            rr = [x for x in rows if x["case"] == rc]
+            (!isempty(rr) && all(x -> x["match"] == true, rr)) || error("ruling B1: case $rc of the new comparison is not matched in its per-value record")
+        end
+        all(e -> isfile(joinpath(ROOT, string(e))), r["evidence"]) || error("ruling B1: an evidence file of $(r["case"]) does not exist")
+        j = findfirst(e -> e.id == r["record"], FRESH_ALL); j === nothing && error("ruling B1: record $(r["record"]) not read")
+        listed = _e_listed(r["case"], FRESH_ALL[j].gaps)
+        (!listed && get(get(res, r["case"], Dict()), "pass", false) == true) || error("ruling B1: $(r["case"]) is still unmatched in $(r["record"]); a replacement reader is needed and is not built in this merge")
+        push!(FRESH_LOG, "ruling B1: $(r["case"]) of $(r["record"]) matches R in the rerun of 20 Dec 2026, so it is not replaced; $(nr.id) is read as further evidence for $(join(r["names"], ", "))")
+    end
+end
+get(ENV, "METAFOR_P100_STOP", "") == "1" && (println("METAFOR_P100_STOP: the wiring of merge p100 was read without a stop; ending here"); exit(0))   # 20 Dec 2026 (merge p100): for the negative controls of the wiring only
 # 16 Dec 2026 (L1b): setaside_wire.json itself is never edited (pinned). setaside_evidence_paths.json maps an old evidence path to a byte-identical copy under another name; only the path that is printed changes.
 # 16 Dec 2026 (merge C): a second map, setaside_evidence_paths_c.json, is read the same way.
 # 19 Dec 2026 (merge E): a third map, setaside_evidence_paths_e.json (permutest.md, printed for the first time now that permutest is Measured), is read the same way.
-for f in (joinpath(ROOT, "setaside_evidence_paths.json"), joinpath(ROOT, "setaside_evidence_paths_c.json"), joinpath(ROOT, "setaside_evidence_paths_e.json"), joinpath(ROOT, "setaside_evidence_paths_n.json"))
+for f in (joinpath(ROOT, "setaside_evidence_paths.json"), joinpath(ROOT, "setaside_evidence_paths_c.json"), joinpath(ROOT, "setaside_evidence_paths_e.json"), joinpath(ROOT, "setaside_evidence_paths_n.json"), joinpath(ROOT, "setaside_evidence_paths_p100.json"))
     if isfile(f)
         pm = JSON.parsefile(f)["paths"]
         for (_, w) in SETASIDE_WIRE, (_, xs) in get(w, "cases", Dict()), x in (xs isa AbstractVector ? xs : [xs])
@@ -2280,6 +2446,14 @@ let f = joinpath(ROOT, "setaside_evidence_paths_n.json")
             x isa AbstractDict && haskey(x, "note") && occursin("Measured on 20 Dec 2026 with the current port values", x["note"]) || x isa AbstractDict && get(x, "case", "") in ("plot.permutest.rma.uni::alpha", "plot.permutest.rma.uni::QS") && haskey(x, "note") || continue
             x["note"] = replace(x["note"], (String(a) => String(b) for (a, b) in nm)...)
         end
+    end
+end
+# 20 Dec 2026 (merge p100): setaside_evidence_paths_p100.json rewords listed phrases in the PRINTED note of the entries this merge adds (P100_TOUCHED); the wire files are not edited.
+let f = joinpath(ROOT, "setaside_evidence_paths_p100.json")
+    nm = JSON.parsefile(f)["notes"]
+    for (name, w) in SETASIDE_WIRE, (rid, xs) in get(w, "cases", Dict()), x in (xs isa AbstractVector ? xs : [xs])
+        (string(name), string(rid)) in P100_TOUCHED && x isa AbstractDict && haskey(x, "note") || continue
+        x["note"] = replace(x["note"], (String(a) => String(b) for (a, b) in nm)...)
     end
 end
 const SETASIDE_RULES = Dict(   # rule => (plain words, shown in the label and the note; what the evidence file shows)
@@ -2785,6 +2959,7 @@ function function_page!(e::Export, refs, prim, status, ev, section)
         e.name in MV_RORDER_NAMES && println(out, mv_rorder_notice_html())
         e.name in GLMM_RORDER_NAMES && println(out, glmm_rorder_notice_html())
         e.name in LS_RORDER_NAMES && println(out, ls_rorder_notice_html())
+        e.name in SEL_RORDER_NAMES && println(out, sel_rorder_notice_html())
         println(out, ev_block(ev, e.name))
         nn = length(ev.names) + length(ev.loose)
         println(out, "<p class=\"note\">", nn == 1 ? "These are the figures of the group above, and this is the only name in that group." : "These figures are for the whole group of $nn names tested together (the Group line above); they are not a count for this function alone.", " See <a href=\"../verification.html#$(ev.id)\">this group on the Verification page</a>.</p>")
@@ -3302,6 +3477,7 @@ function main()
     println(io, mv_rorder_notice_html())
     println(io, glmm_rorder_notice_html())
     println(io, ls_rorder_notice_html())
+    println(io, sel_rorder_notice_html())
     println(io, "<p>Each row of the large table below is one group of functions that were tested together: how many R cases were run, how many matched, and what did not match. Every one of the $(length(exports)) names in the package then gets one label from its group's figures, by one rule. The small table here counts the names per label.</p>")
     println(io, label_key_html(counts = true))
     println(io, "<p class=\"small\">A name that belongs to a compared group is not thereby shown to agree with R; read its label. The three folded parts below give the detail.</p>")

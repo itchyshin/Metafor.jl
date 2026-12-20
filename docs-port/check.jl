@@ -1676,7 +1676,7 @@ let
         end
     end
     # the Mac-only notice of the rma.ls path
-    wantls = Set(["PermutestRmaUni", "Rma", "RmaLs", "SummaryRma", "SummaryRmaX", "anova", "anova_list", "as_data_frame", "as_data_frame_anova", "as_data_frame_list_anova", "as_data_frame_list_confint", "as_data_frame_vif", "coef", "confint", "fitstats", "permutest", "permutest_ls", "plot_profile", "predict", "profile", "profile_rma_ls", "se", "se_rma", "update", "update_rma", "vcov", "vcov_mat"])
+    wantls = Set(["AnovaWald", "rtext", "PermutestRmaUni", "Rma", "RmaLs", "SummaryRma", "SummaryRmaX", "anova", "anova_list", "as_data_frame", "as_data_frame_anova", "as_data_frame_list_anova", "as_data_frame_list_confint", "as_data_frame_vif", "coef", "confint", "fitstats", "permutest", "permutest_ls", "plot_profile", "predict", "profile", "profile_rma_ls", "se", "se_rma", "update", "update_rma", "vcov", "vcov_mat"])
     pagesofE = Dict{String,String}()
     for line in eachline(joinpath(BUILDDIR, "exports.tsv")); n, q = split(line, '\t'); pagesofE[joinpath(HTML, q)] = n; end
     hasls = Set{String}(); nls = 0
@@ -1696,6 +1696,184 @@ let
     cmE = joinpath(@__DIR__, "..", "COMPATIBILITY.md")
     isfile(cmE) && (c = read(cmE, String); (occursin("runtests_j24_names_digits.jl", c) && occursin("runtests_j24_names_digits_ls17.jl", c) && occursin("fails one assertion", c)) || push!(bad, "COMPATIBILITY.md: the old j24 test that fails one assertion by design and its 17-digit copy are not named"))
     let q = joinpath(HTML, "news.html"); (isfile(q) && occursin("2026-12-19", read(q, String))) || push!(bad, "news.html: the entry of 2026-12-19 is missing"); end
+end
+
+# 20 Dec 2026 (merge p100): the files of lanes jl-p100-a (reruns of 20 Dec 2026 on local commit 5fedd0e, R1 for confint ::delta, stale entries) and jl-p100-ruled (owner rulings B1, B2a, B2b, Q10 of 20 Dec 2026),
+# and this merge's own removal of the stale noise entry rma/MV_long_two. Every file is pinned by sha256. Checked: each wire file holds exactly its closed list (rules as ruled); every cited evidence file exists and
+# is not ignored by .gitignore; every R1 entry's ratio table shows 20 seeds, a ratio of at least 1 and FOUND; every removed case has one row "fail then match" in its table and the result files named in the table's
+# sha256 lines still have that sha256; the B1 file names exactly its two older cases and is never printed as a set-aside; the build's wire-set-check.tsv shows no judged pair with an entry that its record does not list
+# as unmatched. A missing or unreadable file is one problem line, never a traceback.
+let
+    PINS_P = ("setaside_wire_p100_removals.json" => "61ee1f8f56848e9fcbe28713fe7bbf3184351542c49d64af5e28a698a8d2f2e5",
+              "noise_wire_p100_removals.json" => "f7d9c81c62a239054f8256a5a0cd0b8841c052f67a9e88de8fcd8eef43ad3582",
+              "noise_wire_jm_p100_removals.json" => "c6853f5acbc16d54a35dc0acf0b6c76e64f35b4f81b0f5c9cb7942a1690d1c30",
+              "setaside_wire_p100_confint.json" => "29a9df99e6b228983f5369c105936d22a2d8d7804939bbb7ad9017ed60097359",
+              "setaside_wire_ruled_b2_20dec.json" => "3b35c0c18ef7c6788a4749a3569e0d1eb36414b67cf26fb3b102c9157dc9fd1d",
+              "setaside_wire_ruled_cmel_summaryglmm_20dec.json" => "4bbbbf1c126f06428a414b3e1701331b5398f34adc4296d8de54a4cc9544fbbb",
+              "setaside_wire_ruled_q10_20dec.json" => "c3f1eb3c13b131eb3900ac15b632a4c567c6e9eae99d5f6d2aa179fd7517d407",
+              "comparison_identical_inputs_ruled_b1_20dec.json" => "6bfed08f790b23f104a69a3a728f8a5bc938d0cf2a35eb4858a4e485610072da",
+              "records/setaside-evidence-p100/removals/evidence-removed-cases.tsv" => "2894f830eddb10a8ae8f51407c449d6b9766c436c36ca9e07f8779a2d417fe87",
+              "records/setaside-evidence-p100/removals-jm/evidence-mv-long-two.tsv" => "b5fb1288773006b49bf9f50c8ae50978bf88423ded83143e269b313595ddb96f",
+              "records/setaside-evidence-p100/confint-delta/r1-ratio-table.tsv" => "cd1eb5949b51f6af9900761531f049664e53e018fe22c429a361ed13f7a1fbbd",
+              "records/setaside-evidence-ruled-p100/q10-robust-cr3/r1-ratio-table.tsv" => "6690ece53375e029bc9a388bbe454509206f157177050ccb169a8588d8824afb",
+              "records/p100/print-token/evidence-print-token-p100-fresh.jl" => "a82510892e9a14a9c405d1fa761053f575a44cfeb6dd0d9b2c006fc2e49578db",
+              "evidence_fresh/evidence-jl-sel-identical-inputs-ruled-20dec-fresh.jl" => "9eb89f2879e5b9e3112c0230c9268afb6105fccad56ebb291f6ea6ce18872204",
+              "records/ruled-p100/b1-sel-identical-inputs/evidence-jl-sel-identical-inputs-ruled-20dec-fresh.jl" => "9eb89f2879e5b9e3112c0230c9268afb6105fccad56ebb291f6ea6ce18872204",
+              "records/ruled-p100/b1-sel-identical-inputs/record-sel-identical-inputs.json" => "b88947cd1a0fe1a210646a87491abdd546fd5aafc37aa92f5792518934f32379",
+              "setaside_wire_jm_p100_removals.json" => "f884fb6efe821b163ea3294c8e3ffc30f77bdae80d93e0715ff679f6c071aac9",
+              "records/setaside-evidence-p100/removals-jm/evidence-stale-zero-unmatched.tsv" => "97f0b9a1ec58368f140d06441d510911a92263eede2f85a9bd36680852fd8731",
+              "setaside_evidence_paths_p100.json" => "9c65cfe77a2df27833f7e656425255280b709785a2c0071eb82d3c557e0ef6b2",
+              "records/p100/paths-off/paths-off-lost.tsv" => "a18b3ba7b0c1629baf48825f4cc934c1eb4e3561cf356265bb3fdb25aa38dafb",
+              "records/p100/paths-off/paths_off_compare.py" => "e39b80ebbf0add4b2879c5d96d46fd77cfc3ed56d28064cf8825b19caf4c2c7c",
+              "records/p100/paths-off/run_off.sh" => "97ad71b105995182d22172e81b2bf2038bd47ce061473077229d7cdeaa0e403a",
+              "records/evidence-14dec/jl-glmm-14dec/cmel3/analyse-cmel-elements-script.txt" => "a1f0496dab6078934222ab66aba59b74fc7b168bed7a3f3bfe7d0694f2ad9add",
+              "records/evidence-14dec/jl-glmm-14dec/cmel3/julia-elements-v6.json" => "bce117ce8611792c5ab61c25238c3f6b7de6c9acf4886ef0901f7e7b557e11a5",
+              "records/evidence-p100/cmel/README.txt" => "2ccfea7034af95499f75c37127a8c1cd74ec3e6beae2569dbc9b2a40dbc4e481",
+              "records/evidence-p100/cmel/cmel-tables.txt" => "3202920ecbf28986216e49967fdc759a2c8c43eadd322b627da02a95b4b41397",
+              "records/evidence-p100/cmel/julia-cmel.jl" => "678e916ba17027154761da0a33d551183578be9f4b09fc72ee67f7323f3fdb6a",
+              "records/evidence-p100/cmel/julia-cmel.tsv" => "cdad1ab547e4c359506fd686676266edef5f12d0d81c842b7c175e0f3a13f8df",
+              "records/evidence-p100/cmel/table-script.txt" => "d5ab2ce52a2e45cc3120a7b6f6ea9703162a7b4e66a68ade605e0da492d8f69d",
+              "records/setaside-evidence-ruled-p100/q10-robust-cr3/README.txt" => "5aec2a74be5a2c48eb38e37b1c5cabb76316cb0e76e8a6ca34e7166d49c38fda",
+              "records/setaside-evidence-ruled-p100/q10-robust-cr3/make_r1_table_script.txt" => "69a4c5b7dadc0a992ad32ada4dcf8279f4660c4e694bff9c79d756a16b447e5b",
+              "records/setaside-evidence-ruled-p100/q10-robust-cr3/julia-cr3-seed0.jl" => "33bf4d20088c09dd10e3cb6bf233d9e4642319365367b4011495abb5b890186f",
+              "records/p100/paths-off/off-sel/fits/results-jl-fits.json" => "4a72d3dbb64ccc17cb82636ffe01de18b2b15e111217c8c493edda0c8ed999c2",
+              "records/p100/paths-off/off-sel/listcoerc/results-jl-w2-listrma-coercion-thin.json" => "1ce08c51b45aa84ee4b5211ffef721d1e2aed91fc121d3b85b31ad9e9825d5f2",
+              "records/p100/paths-off/off-sel/mathelp/results-jl-matrix-helpers.json" => "2a6cb0c6aef2d9cb9bfa9bb8a422b9a1bb390b69ad58473d0738f261dcc4fffe",
+              "records/p100/paths-off/off-sel/objects/results-jl-w2-summary-sel-matreg-objects.json" => "68bd28589201d892cde5af303028ae2d925bc1d96bb117e8204e4a7b3ef60112",
+              "records/p100/paths-off/off-sel/rc4/results-jl-w2-result-classes.json" => "3ba8bea1e514734cac70c4c0d59cd8d616d33f937313a8f5eb2865881bb1a61e",
+              "records/p100/paths-off/off-sel/reporter/results-jl-w2-text-formula-utils-r2.json" => "c939e09fa8049a972b2de8ffec33b5df72327c9956eb7b99a181cc01acbdda72",
+              "records/p100/paths-off/off-ls/fits/results-jl-fits.json" => "434385d1b33e32ccb91ccadb88bc5ced0a6ce1afd69f7ce9f5e39c7ec80668cd",
+              "records/p100/paths-off/off-ls/listcoerc/results-jl-w2-listrma-coercion-thin.json" => "40b0f3092c05c5d4f1659f5364eed0459b83004f20e91c27b5d2d57f6c87aaca",
+              "records/p100/paths-off/off-ls/mathelp/results-jl-matrix-helpers.json" => "2ae280f10f269e9da4b7c23da58c2dd4afc7304a7f1eb70dd7581ee1a4ad5fe7",
+              "records/p100/paths-off/off-ls/objects/results-jl-w2-summary-sel-matreg-objects.json" => "c78bcedcade196faee4ad13c23ae5cc58cdb20ba5dbec44bfa70e0069ef0cf4e",
+              "records/p100/paths-off/off-ls/rc4/results-jl-w2-result-classes.json" => "fa015766036ff952620a058f97989702ece2518f3a735c6f5b4cb932581e6e9d",
+              "records/p100/paths-off/off-ls/reporter/results-jl-w2-text-formula-utils-r2.json" => "7d027c22ede44d8cd2915e4209fb47e082c16343f2950566b2d1d81d06f74938",
+              "records/p100/rerun/fit-prints/evidence-jl-fit-prints-sel-fresh-r3-fix1.jl" => "3e62eab8feb9670a34749ba2a173235c504bd3c38f65722c58bfe3e60e151110",
+              "records/p100/rerun/fit-prints/results-jl-fit-prints-sel.json" => "b81e3c4dda540b81d64f92f2f57610ce992ddb6c3adcbede55138f24bbe05823",
+              "records/p100/rerun/fits/aggregate.json" => "481c452c0c1b10416716a05feb3195472ac8b9842891871b14d2a800850173c6",
+              "records/p100/rerun/fits/evidence-jl-fits-fresh.jl" => "6749ad4d234b9d09b565979244ed75c65dcb84064680a66e66bad9e7e02422c8",
+              "records/p100/rerun/fits/results-jl-fits.json" => "dd67e2558806386fd120ace2beaa86d8edb03245dedb1df0c4ed9bbb49018ae0",
+              "records/p100/rerun/l2-objects/evidence-jl-l3-objects-16dec-fresh.jl" => "8f1bb0ab43c79ed3d9bc3fe578f67b213581abbd3abce8b028cf5492858003a5",
+              "records/p100/rerun/l2-objects/results-jl-w2-summary-sel-matreg-objects.json" => "155806f36216c94c11da386209c197f3c2d3c38bfeeaaa671a49158cf0b795f1",
+              "records/p100/rerun/list-coercion/evidence-jl-w2-listrma-coercion-thin-r3-j21-fresh.jl" => "c0c1c5940e034f3759598d926fea2b1890dc2c036a06f641a64420d27a39f200",
+              "records/p100/rerun/list-coercion/results-jl-w2-listrma-coercion-thin.json" => "9498d1b7d74c03049e0f115237e84c9a6cfc2227a8f99a180d5460a6ca2b24fa",
+              "records/p100/rerun/matrix-helpers/evidence-jl-matrix-helpers-fresh-r3-fix1.jl" => "80cdad97755be91260cf5dedf32cde10848e280284941b9ad22a547555ef81c0",
+              "records/p100/rerun/matrix-helpers/results-jl-matrix-helpers.json" => "7ddbf13972cfd00fda97fe5f6b2fa9f1c4ba76ed2611f22090d8af6d5a613b3b",
+              "records/p100/rerun/result-classes/evidence-jl-w2-result-classes-r4-j18-fresh.jl" => "144780bd9e1ddfc7f6b5ed203a6ddc1c1f5ebd9323df989ad34c6b687d5c0dd2",
+              "records/p100/rerun/result-classes/results-jl-w2-result-classes.json" => "6bae0d08e2b330858914244b4e02ec9e51d7762a8d18e2c6f5fbce03bcbc4d18",
+              "records/p100/rerun/text-formula-utils/evidence-jl-w2-text-formula-utils-r4-12dec-fresh.jl" => "eead237489320aaba02cfd88551848d8611d8f83d7f43fc2649531bd8a7dfb7a",
+              "records/p100/rerun/text-formula-utils/results-jl-w2-text-formula-utils-r2.json" => "559edb6b55fd90c80b75e83525a98ab3b4cfd90b24541b2636e4d261576f4243")
+    okp = Dict{String,Bool}()
+    for (f, hh) in PINS_P
+        q = joinpath(PIN_ROOT, f)
+        okp[f] = isfile(q) ? (bytes2hex(SHA.sha256(read(q))) == hh || (push!(bad, "pinned file $f changed"); false)) : (push!(bad, "$f is missing"); false)
+    end
+    readj(f) = try JSON.parsefile(joinpath(PIN_ROOT, f)) catch err; push!(bad, "$f cannot be read: $(first(split(sprint(showerror, err), '\n')))"); nothing end
+    function evok(f, ev)
+        p = joinpath(PIN_ROOT, string(ev))
+        isfile(p) || (push!(bad, "$f: evidence file $ev is missing"); return)
+        isdir(joinpath(@__DIR__, "..", ".git")) && success(`git -C $(@__DIR__) check-ignore -q $(joinpath(@__DIR__, string(ev)))`) && push!(bad, "$f cites $ev, which .gitignore ignores (a fresh clone would not have it)")
+    end
+    # removals
+    for (rf, want) in (("setaside_wire_p100_removals.json", 17), ("noise_wire_p100_removals.json", 3), ("setaside_wire_jm_p100_removals.json", 5), ("noise_wire_jm_p100_removals.json", 2))
+        get(okp, rf, false) || continue
+        (J = readj(rf)) === nothing && continue
+        try
+            n = 0
+            for (name, w) in J["removals"]
+                isempty(strip(string(get(w, "reason", "")))) && push!(bad, "$rf: the entry for $name has no reason")
+                rows = Set{Tuple{String,String,String}}()
+                for ev in w["evidence"]
+                    evok(rf, ev); endswith(string(ev), ".tsv") && isfile(joinpath(PIN_ROOT, string(ev))) || continue
+                    tab = joinpath(PIN_ROOT, string(ev)); base = occursin("removals-jm", string(ev)) ? joinpath(PIN_ROOT, "records", "p100", "rerun") : joinpath(PIN_ROOT, "records", "p100", "rerun")
+                    for line in eachline(tab)
+                        m = match(r"^# sha256 ([0-9a-f]{64}) (\S+)$", line)
+                        if m !== nothing
+                            q = joinpath(base, m[2]); (isfile(q) && bytes2hex(SHA.sha256(read(q))) == m[1]) || push!(bad, "$rf: the result file $(m[2]) named in $(basename(tab)) is missing or does not have its sha256")
+                            continue
+                        end
+                        (startswith(line, "#") || startswith(line, "name\t") || isempty(line)) && continue
+                        g = split(line, '\t'); length(g) >= 7 && g[4] == "fail" && g[6] == "match" && push!(rows, (g[1], g[2], g[3]))
+                    end
+                end
+                for (rid, cs) in w["cases"], c in cs
+                    n += 1
+                    (name, rid, string(c)) in rows || push!(bad, "$rf: no row 'fail then match' for $name / $rid / $c")
+                end
+            end
+            n == want || push!(bad, "$rf: $n removals, $want expected")
+        catch err
+            push!(bad, "$rf is not in the expected form: $(first(split(sprint(showerror, err), '\n')))")
+        end
+    end
+    # additions (closed lists)
+    for (af, want, rules) in (("setaside_wire_p100_confint.json", [("confint", "argsweep_confint_fresh", "confint.rma.uni.selmodel::delta")], ("R1",)),
+                              ("setaside_wire_ruled_b2_20dec.json", [("Rma", "Rma_fresh", "rma/GL_niel_cmel"), ("Rma", "Rma_fresh", "rma/GL_tzero_cmel"), ("SummaryGlmm", "SummaryGlmm_fresh", "summary/GL_niel_cmel"), ("SummaryGlmm", "SummaryGlmm_fresh", "summary/GL_tzero_cmel")], ("R2",)),
+                              ("setaside_wire_ruled_cmel_summaryglmm_20dec.json", [("SummaryGlmm", "glmm_methods_fresh", "G_CM.EL/predict"), ("SummaryGlmm", "glmm_methods_fresh", "G_CM.EL/print"), ("SummaryGlmm", "glmm_methods_fresh", "G_CM.EL/summary"), ("SummaryGlmm", "glmm_methods_fresh", "G_CM.EL/vcov")], ("R2", "R4")),
+                              ("setaside_wire_ruled_q10_20dec.json", [("robust", "robust_fresh", "M_assmod/CS/vcov=CR3")], ("R1",)))
+        get(okp, af, false) || continue
+        (J = readj(af)) === nothing && continue
+        try
+            ents = [(name, rid, x) for (name, w) in J["additions"] for (rid, xs) in w["cases"] for x in xs]
+            (sort([(nn, r, strip(string(x["case"]))) for (nn, r, x) in ents]) == sort(want) && all(e -> string(e[3]["rule"]) in rules, ents)) || push!(bad, "$af does not hold exactly its expected entries under rule(s) $(join(rules, ", "))")
+            for (name, rid, x) in ents
+                for ev in x["evidence"]; evok(af, ev); end
+                x["rule"] == "R1" || continue
+                n = 0
+                for t in [string(e) for e in x["evidence"] if endswith(string(e), "r1-ratio-table.tsv")], line in (isfile(joinpath(PIN_ROOT, t)) ? eachline(joinpath(PIN_ROOT, t)) : String[])
+                    g = split(line, '\t'); (length(g) >= 13 && g[1] == name && g[2] == rid && g[3] == strip(string(x["case"]))) || continue
+                    n += 1
+                    (length(split(g[12], ';')) == 20 && something(tryparse(Float64, g[9]), 0.0) >= 1.0 && startswith(g[13], "FOUND")) || push!(bad, "$af: the ratio table does not show R1 for $(x["case"]), element $(g[4])")
+                end
+                n > 0 || push!(bad, "$af: the ratio table has no row for $name / $rid / $(x["case"])")
+            end
+        catch err
+            push!(bad, "$af is not in the expected form: $(first(split(sprint(showerror, err), '\n')))")
+        end
+    end
+    # B1: a new comparison, never a set-aside
+    bf = "comparison_identical_inputs_ruled_b1_20dec.json"
+    if get(okp, bf, false) && (J = readj(bf)) !== nothing
+        try
+            sort([(sort(String.(r["names"])), r["record"], r["case"]) for r in J["replacements"]]) == sort([(["RmaUniSelmodel", "selmodel"], "selmodel_fresh", "S_negexppow/confint"), (["profile"], "profile_fits_fresh", "S_halfnorm/profile")]) || push!(bad, "$bf does not hold exactly its two older cases")
+            for r in J["replacements"], ev in r["evidence"]; evok(bf, ev); end
+            any(r -> haskey(r, "rule"), J["replacements"]) && push!(bad, "$bf: an entry carries a set-aside rule")
+        catch err
+            push!(bad, "$bf is not in the expected form: $(first(split(sprint(showerror, err), '\n')))")
+        end
+    end
+    for f in files
+        h = read(f, String)
+        (occursin("S_negexppow/confint", h) || occursin("S_halfnorm/profile", h)) && occursin(r"(S_negexppow/confint|S_halfnorm/profile)[^<]{0,200}set aside"i, h) && push!(bad, "$(relpath(f, HTML)): a B1 case is described as set aside")
+    end
+    # the set comparison of the build
+    wf = joinpath(BUILDDIR, "wire-set-check.tsv")
+    if !isfile(wf)
+        push!(bad, "wire-set-check.tsv is missing from the build folder (gen.jl of merge p100 writes it)")
+    else
+        for line in Iterators.drop(eachline(wf), 1)
+            g = split(line, '\t'); length(g) >= 7 || continue
+            g[7] == "judged" && !isempty(g[6]) && push!(bad, "wire-set-check.tsv: $(g[1]) / $(g[2]) has wired case(s) $(g[6]) that the record does not list as unmatched")
+            g[7] == "judged" && something(tryparse(Int, g[3]), -1) >= 0 && parse(Int, g[4]) > parse(Int, g[3]) && push!(bad, "wire-set-check.tsv: $(g[1]) / $(g[2]) has more wire entries than unmatched cases")
+        end
+    end
+    # the Mac-only notice of the selection-model path (merge p100): on exactly the pages of SEL names and on verification.html, one paragraph, with its headline, the libRlapack condition and the switch
+    wantsel = Set(["Rma", "RmaUniSelmodel", "SummarySelmodel", "as_data_frame", "as_data_frame_list_confint", "profile", "se", "se_rma", "selmodel"])
+    pagesofP = Dict{String,String}()
+    for line in eachline(joinpath(BUILDDIR, "exports.tsv")); n, q = split(line, '\t'); pagesofP[joinpath(HTML, q)] = n; end
+    hassel = Set{String}(); nsel = 0
+    for f in files
+        h = read(f, String)
+        occursin("id=\"sel-rorder-notice\"", h) || continue
+        push!(hassel, f)
+        ms = collect(eachmatch(r"<p class=\"note\" id=\"sel-rorder-notice\">(.*?)</p>"s, h))
+        length(ms) == 1 || (push!(bad, "$(relpath(f, HTML)): the notice sel-rorder-notice is not exactly one paragraph"); continue)
+        t = replace(ms[1].captures[1], r"<[^>]*>" => ""); nsel += 1
+        (occursin("Platform.", t) && occursin("Measured on macOS arm64.", t) && occursin("libRlapack", t) && occursin("METAFOR_SEL_VECLIB=0 opts out", t)) || push!(bad, "$(relpath(f, HTML)): the notice sel-rorder-notice lost its headline (Measured on macOS arm64.), its libRlapack condition or its switch")
+    end
+    wantfilesP = Set([[f for (f, n) in pagesofP if n in wantsel]; joinpath(HTML, "verification.html")])
+    hassel == wantfilesP || push!(bad, "sel-rorder notice on the wrong pages: extra $(sort([relpath(f, HTML) for f in setdiff(hassel, wantfilesP)])), missing $(sort([relpath(f, HTML) for f in setdiff(wantfilesP, hassel)]))")
+    nsel == length(wantfilesP) || push!(bad, "only $nsel sel-rorder notices found on the pages (expected $(length(wantfilesP)))")
 end
 
 if isempty(bad)

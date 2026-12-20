@@ -1,0 +1,5 @@
+# 20 Dec 2026, lane jl-merge-p100: the noise entry rma/MV_long_two of Rma / Rma_fresh is stale. old = the failing row of the 14 Dec evidence table (records/evidence-14dec/jl-rmauni-14dec/objects/head/evidence-Rma-head.tsv, the table the noise entry cites); new = records/p100/rerun/l2-objects/results-jl-w2-summary-sel-matreg-objects.json (rerun of 20 Dec 2026 on local commit 5fedd0e).
+# The case already matched in the published run of 17 Dec 2026 (julia-rmals-s3-16dec/lanes/objects, pass True, largest relative gap 2.3e-15), so since merge E this entry has filled the place of an unwired failing case (rma/S_ex14_hn) in the count of gen.jl (found by lane jl-p100-ruled).
+# sha256 155806f36216c94c11da386209c197f3c2d3c38bfeeaaa671a49158cf0b795f1 l2-objects/results-jl-w2-summary-sel-matreg-objects.json
+name	record	case	old_outcome	old_first_difference	new_outcome	new_max_rel_gap	old_wire	result_file
+Rma	Rma_fresh	rma/MV_long_two	fail	rma numbers (kind B) sigma2[1]: got 0.01729366808309693, R 0.017295018294159914	match	2.3e-15	noise:noise_wire.json	l2-objects/results-jl-w2-summary-sel-matreg-objects.json

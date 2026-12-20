@@ -95,13 +95,32 @@ const FRESH_SOURCES = [("jl-escalc-j24/evidence-jl-escalc-fresh.jl", "jl-escalc-
                        ("jl-docs-wire-j26-11dec/evidence-jl-j25fixes-fresh-r4-j26.jl", "jl-j25fixes-r4-j26"),
                        ("jl-l3-j25-16dec-s3/evidence-jl-l3-j25-16dec-fresh-s3.jl", "jl-l3-j25-16dec"),   # merge E (19 Dec 2026): the record of the rerun of 17 Dec 2026 (local commit 402c0dd), read through the view; before: ../../docs-wire-jl-16dec-l3b/records/evidence-jl-l3-j25-16dec-fresh.jl   # 16 Dec 2026 (lane L3): rerun on macOS arm64 with the default R-order path (no environment variable), new record copy, replaces the record(s) of the lane above
                        ("jl-notcovered-r3-j25/evidence-jl-notcovered-fresh.jl", "jl-notcovered-r3-j25"),   # 11 Dec 2026: robust(rma.mv) methods, unnamed coefficients, emmeans specs, coef(summary) of rma.ls / rma.mh / rma.peto (post-fix rerun; the first record of this comparison on the site)                                                  # argument sweep (round 13 rerun), rewritten to one record per Julia name (argsweep_records below)
-                       ("jl-port-records-19dec/evidence-jl-anova-more-models-19dec-fresh.jl", "jl-port-records-19dec")]   # 19 Dec 2026: anova with more than two models (30 live-R cases); the record file is the tracked copy in evidence_fresh/ (made in docs-port/records/port-records-19dec/anova-more-models)
+                       ("jl-port-records-19dec/evidence-jl-anova-more-models-19dec-fresh.jl", "jl-port-records-19dec"),   # 19 Dec 2026: anova with more than two models (30 live-R cases); the record file is the tracked copy in evidence_fresh/ (made in docs-port/records/port-records-19dec/anova-more-models)
+                       ("jl-p100-ruled-20dec/evidence-jl-sel-identical-inputs-ruled-20dec-fresh.jl", "jl-p100-ruled-20dec")]   # 20 Dec 2026 (owner ruling B1): the comparison with identical inputs on both sides for S_negexppow/confint and S_halfnorm/profile; the record file is the tracked copy in evidence_fresh/ (made in docs-port/records/ruled-p100/b1-sel-identical-inputs)
 # Round 9 (6 Dec 2026): the six lanes ending in -r2 above are post-fix reruns (the Julia code was changed after the first comparison, with the failing cases in view; R was not rerun).
 # Each SUPERSEDES the record of the same comparison from 5 Dec 2026 at the same place in this list; the first record is no longer read. _R9_BASE gives the 5 Dec lane
 # name that the round 6 and round 7 tables below (renames, wording rules, notes) are keyed by.
 # the id of a record that two files both use: (lane, id) => the new id of the later file's record
 # lanes left out of this build (METAFOR_FRESH_SKIP="jl-fits,jl-plots,jl-fits-club"): only for the before/after label counts of integrate_fresh.sh
 const FRESH_SKIP = Set(String.(split(get(ENV, "METAFOR_FRESH_SKIP", ""), ','; keepempty = false)))
+# 20 Dec 2026 (merge p100): the records of the six lanes rerun by lane jl-p100-a on local commit 5fedd0e (jl-merge-g2-20dec) on macOS arm64 with the default paths are read from their tracked
+# copies under docs-port/records/p100 (pinned in check.jl) instead of the lane's own file; the stored R results, runners and comparison scripts of those lanes are unchanged. The copy must hold
+# exactly the ids of the lane's file (the build STOPS otherwise); the drops below then apply to it as to the lane's own records. For the fit-printing lane only rtext_fresh is read from its copy
+# (records/p100/print-token: the same record with the tolerance of its comparison script written as a token, 44 of 44 as before); the lane's other records stay as they were (owner question jg2 Q9
+# on repointing the fit-printing, last-names and residual records is not ruled).
+const P100_COPIES = Dict("jl-w2-result-classes-r4-j24" => ("rerun/result-classes/evidence-jl-w2-result-classes-r4-j18-fresh.jl", nothing),
+                         "jl-matrix-helpers-r2-r3-fix1-j24" => ("rerun/matrix-helpers/evidence-jl-matrix-helpers-fresh-r3-fix1.jl", nothing),
+                         "jl-text-formula-utils-r4-12dec" => ("rerun/text-formula-utils/evidence-jl-w2-text-formula-utils-r4-12dec-fresh.jl", nothing),
+                         "jl-l2-objects-16dec" => ("rerun/l2-objects/evidence-jl-l3-objects-16dec-fresh.jl", nothing),
+                         "jl-w2-listrma-coercion-thin-r3-j24" => ("rerun/list-coercion/evidence-jl-w2-listrma-coercion-thin-r3-j21-fresh.jl", nothing),
+                         "jl-fits-j24" => ("rerun/fits/evidence-jl-fits-fresh.jl", nothing),
+                         "jl-fit-prints-sel-r2-r3-fix1-j24" => ("print-token/evidence-print-token-p100-fresh.jl", ["rtext_fresh"]))
+const P100_SRC = ". The figures of this record come from a rerun of the Julia side on 20 December 2026 at Julia commit 5fedd0e on macOS arm64 with the default paths (a copy of the record is kept with the site's records)"
+const P100_BASIS = " BASIS OF THE 20 DECEMBER RERUN: every figure was measured on macOS arm64, where rma.ls fits, continuous selection models, rma.mv and the glmer() fits of rma_glmm follow R's order of arithmetic by default. On other systems, or where vecLib or R's own libRlapack is not found, the earlier arithmetic is used and the comparison with R behind this record was not run there."
+# 20 Dec 2026 (merge p100, owner ruling B1): the record of the new comparison with identical inputs (selmodel_identical_inputs_fresh) says that the two older cases are shown as replaced by it.
+# In the rerun of 20 Dec 2026 both older cases match R (records/p100/rerun/fits), so nothing is replaced; the sentence is reworded here, in the text the generator reads (the record file is not edited).
+const B1_OLD = "the two older cases are shown as replaced by this comparison, not set aside."
+const B1_NEW = "the two older cases were to be shown as replaced by this comparison (not set aside); in the rerun of the older comparison on 20 December 2026 (Julia commit 5fedd0e, macOS arm64, default paths, inputs and R results of that comparison unchanged) both older cases match R as well, so nothing is replaced and this comparison is shown as further evidence."
 const FRESH_RENAME = Dict(("jl-fits", "robust_fresh") => "robust_fits_fresh", ("jl-fits", "profile_fresh") => "profile_fits_fresh",
                           # round 7 (5 Dec 2026): jl-model-utils (earlier in FRESH_SOURCES) already uses these four ids; the later, all-class record gets a new id (figures not touched)
                           ("jl-update-simulate-allclasses", "update_fresh") => "update_allclasses_fresh",
@@ -1082,6 +1101,11 @@ function _load_fresh()
             src *= ". The figures of this record come from a rerun of the Julia side on 16 December 2026 at Julia commit $(L2_COMMIT) on macOS arm64 (folder $(occursin("julia-merge-c-16dec", realpath(srcfile)) ? "julia-merge-c-16dec/rerun" : "julia-l2-build-16dec"))"
             note *= L2_BASIS
         end
+        # 20 Dec 2026 (merge p100): a record read from its copy under records/p100 states its rerun in its source field; where a wording rule of its lane replaced that field, the sentence is added
+        if occursin(joinpath("records", "p100"), srcfile)
+            occursin("20 December 2026", src) || (src *= P100_SRC)
+            occursin("BASIS OF TH", note) && occursin("20 December", note) || occursin("METAFOR_SEL_VECLIB", note) || (note *= P100_BASIS)
+        end
         # 19 Dec 2026 (merge E): a record file of the five lanes rerun on the merged tree (planning/w5/julia-merge-e-19dec/lanes) keeps the text of its lane, figures from the rerun; one factual sentence and the basis of the measurement are added
         if id == "argsweep_rma_glmm_fresh" && isfile(joinpath(@__DIR__, "records", "evidence-20dec", "argsweep-glmm", "evidence-jl-argsweep-fresh-r4-12dec.jl"))
             src *= ". The figures of this record come from a rerun of the Julia side on 20 December 2026 at Julia commit bc7f90fe on macOS arm64 with the default paths and 1 BLAS thread (record copy in docs-port/records/evidence-20dec/argsweep-glmm)"
@@ -1098,6 +1122,26 @@ function _load_fresh()
         m = Module(:FreshRecords)
         Base.include(m, p)
         evs = [Ev(e.id, e.title, e.names, e.loose, e.rcases, e.julia, e.gaps, e.source, e.note) for e in Base.invokelatest(getproperty, m, :EVIDENCE_FRESH)]
+        srcof = Dict{String,String}()     # 20 Dec 2026 (merge p100): record id => the tracked copy it was read from (records/p100)
+        if haskey(P100_COPIES, lane)
+            rel, only = P100_COPIES[lane]; pc = joinpath(@__DIR__, "records", "p100", rel)
+            isfile(pc) || error("record copy $(rel) of lane $(lane) (records/p100) not found")
+            mp = Module(:FreshRecordsP100); Base.include(mp, pc)
+            cp = [Ev(e.id, e.title, e.names, e.loose, e.rcases, e.julia, e.gaps, e.source, e.note) for e in Base.invokelatest(getproperty, mp, :EVIDENCE_FRESH)]
+            if only === nothing
+                sort([e.id for e in cp]) == sort([e.id for e in evs]) || error("record copy $(rel): its ids are not those of the lane's file $(p)")
+                evs = cp
+            else
+                (sort([e.id for e in cp]) == sort(only) && all(i -> any(e -> e.id == i, evs), only)) || error("record copy $(rel): exactly the records $(only) of the lane expected")
+                evs = [(k = findfirst(c -> c.id == e.id, cp); k === nothing ? e : cp[k]) for e in evs]
+            end
+            for e in cp; srcof[e.id] = pc; end
+            push!(FRESH_LOG, "lane $(lane): $(only === nothing ? "every record" : join(only, ", ")) read from the record copy records/p100/$(rel) (rerun of 20 Dec 2026)")
+        end
+        if lane == "jl-p100-ruled-20dec"
+            (length(evs) == 1 && evs[1].id == "selmodel_identical_inputs_fresh" && occursin(B1_OLD, evs[1].note)) || error("record of ruling B1: one record selmodel_identical_inputs_fresh with the recorded sentence expected")
+            e = evs[1]; evs = [Ev(e.id, e.title, e.names, e.loose, e.rcases, e.julia, e.gaps, e.source, replace(e.note, B1_OLD => B1_NEW))]
+        end
         if lane in ("jl-argsweep-r4", "jl-argsweep-r4-j18", "jl-argsweep-r4-j21", "jl-argsweep-r4-j23", "jl-argsweep-regtest-r2-j26", "jl-predict-print-r2-12dec", "jl-selmodel-fmtt-r3-13dec")     # round 11 (r2), round 12 (r3), round 13 (r4): one record per Julia name, made from the comparison's own tables of rows and causes
             mrg = lane == "jl-selmodel-fmtt-r3-13dec" ? "$lane/merged" : lane     # the later 12 Dec run (folder jl-selmodel-fmtt-r3-13dec) holds the rows of the whole sweep in merged/ (12 Dec rows, the 27 rows of fmtt and plot.rma.uni.selmodel replaced by this run)
             rf = _fresh_path("$mrg/rows-jl-argsweep.tsv"); cf = _fresh_path("$mrg/classification.tsv")
@@ -1148,7 +1192,7 @@ function _load_fresh()
         lane == "jl-w2-result-classes-r4-j24" && (evs = [e for e in evs if !(e.id in ("RegtestResult_fresh_r4",))])     # 13 Dec 2026: replaced by jl-regtestresult-postfix-13dec
         lane == "jl-fits-j24" && (evs = [e for e in evs if !(e.id in ("permutest_fresh", "rma_mv_fits_fresh"))])     # 13 Dec 2026: replaced by jl-fits-postfix-13dec
         lane == "jl-w2-result-classes-r4-j24" && (evs = [e for e in evs if !(e.id in ("TrimfillRma_fresh_r4",))])     # 13 Dec 2026: replaced by jl-trimfill-postfix-13dec
-        for e in evs; add!(e, lane, p); end
+        for e in evs; add!(e, lane, get(srcof, e.id, p)); end
     end
     c = "jl-fits-club" in FRESH_SKIP ? nothing : club_record("jl-fits-club-j24")
     c === nothing || add!(c, "jl-fits-club-j24", joinpath(W5, "jl-fits-club-j24", "run-club.log"))
