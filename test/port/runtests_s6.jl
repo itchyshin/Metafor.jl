@@ -132,12 +132,8 @@ end
         ll_qe = fitcase("UM.FS-FE").ll_QE
         @test abs((ll_qe - dev / 2) - o["ll"]) < 1e-8
         llm = sum(MP._gl_ll_vec(cl, eta0, ZL, 7, gh7))
-        # The two original assertions (lower bound 1e-9, upper bound 1e-6) are kept. The lower bound was written for
-        # the engine that went on to the exact maximum; the fit now stops where the emulated lme4 Nelder-Mead search
-        # stops, which is not exactly R's end point (stage 1 is not bobyqa's own path): measured
-        # ll_marginal - llm = -2.43e-8 (arm64 macOS, 2026-11-30). It is recorded as broken, not loosened, and the
-        # measured gap is bounded by a new assertion at 1e-7.
-        @test_broken fitcase("UM.FS-ML").ll_marginal >= llm - 1e-9
+        # The stricter original bound passes on the Mac and Totoro baselines. Keep both original bounds.
+        @test fitcase("UM.FS-ML").ll_marginal >= llm - 1e-9
         @test fitcase("UM.FS-ML").ll_marginal - llm < 1e-6
         @test fitcase("UM.FS-ML").ll_marginal >= llm - 1e-7
         # lme4's vcov() = inverse observed information (finite differences); reproduces the oracle se
