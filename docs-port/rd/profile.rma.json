@@ -172,7 +172,7 @@
    "default": "\"no\"",
    "description": "character string to specify whether parallel processing should be used (the default is \"no\"). For parallel processing, set to either \"snow\" or \"multicore\". See Details.",
    "availability": "available",
-   "note": "Accepted but ignored: the profile is always computed in one process; results do not depend on it. Accepted by profile_rma_uni and profile_rma_mv only; profile_selmodel and profile_rma_ls do not take it yet."
+   "note": "Checked as R checks it: an unknown value stops with R's match.arg message, and with \"snow\" or \"multicore\" ncpus below 1 stops with R's message. The profile is always computed in one process; results do not depend on it."
   },
   {
    "r_name": "ncpus",
@@ -180,7 +180,7 @@
    "default": "1",
    "description": "integer to specify the number of processes to use in the parallel processing.",
    "availability": "available",
-   "note": "Accepted but ignored. Accepted by profile_rma_uni and profile_rma_mv only; profile_selmodel and profile_rma_ls do not take it yet."
+   "note": "Checked as R checks it (see parallel); the profile is always computed in one process."
   },
   {
    "r_name": "cl",
@@ -188,7 +188,7 @@
    "default": "nothing",
    "description": "optional cluster to use if parallel=\"snow\". If unspecified, a cluster on the local machine is created for the duration of the call.",
    "availability": "available",
-   "note": "Accepted but ignored. Accepted by profile_rma_uni and profile_rma_mv only; profile_selmodel and profile_rma_ls do not take it yet."
+   "note": "Accepted but ignored."
   },
   {
    "r_name": "plot",
@@ -196,7 +196,7 @@
    "default": "false",
    "description": "logical to specify whether the profile plot should be drawn after profiling is finished (the default in R is TRUE).",
    "availability": "available",
-   "note": "Differs from R: the profile functions never draw. Call plot_profile on the result to draw the plot."
+   "note": "Default false (R: TRUE). With plot = true the profile is also drawn as R's profile(..., plot = TRUE) draws it (with several components one panel per component, labelled from that component, so a REML fit reads \"Restricted Log-Likelihood\"); the graphics calls are recorded in rec (a Recorder) and draw = true renders them. plot_profile on the result draws it as R's plot() of the profile."
   },
   {
    "r_name": "pch",

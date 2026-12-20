@@ -304,8 +304,10 @@ end
 R: `profile(x)` for an `rma.mv` fit (`profile.rma.mv`); `plot = true` draws as R does (see `profile`). By default the model is refitted from the
 stored design; `refit` may supply the refitting function.
 """
-profile(x::RmaMv; refit=nothing, kwargs...) =
-    _profile_and_plot(k -> profile_rma_mv(x; refit=refit === nothing ? _cmv_default_refit(x) : refit, k...), kwargs)
+function profile(x::RmaMv; refit=nothing, kwargs...)
+    fitkw = _profile_fitkw(kwargs)
+    _profile_done(profile_rma_mv(x; refit=refit === nothing ? _cmv_default_refit(x) : refit, fitkw...), kwargs)
+end
 
 """
     rstudent(x::RmaMv; cluster, reestimate=true, digits, na_action="na.omit")

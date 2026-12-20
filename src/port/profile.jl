@@ -292,19 +292,30 @@ the graphics calls are recorded in `rec` (a `Recorder`), and `draw = true` (with
 """
 function profile end
 # the result is a ProfileRma (R class "profile.rma"; show_r.jl), which displays as R's print.profile.rma()
-profile(x::RmaUni; kwargs...) = _profile_and_plot(k -> ProfileLikelihood.profile_rma_uni(x; k...), kwargs)
-profile(x::RmaLs; kwargs...) = _profile_and_plot(k -> profile_rma_ls(x; k...), kwargs)
-profile(x::RmaUniSelmodel; kwargs...) = _profile_and_plot(k -> profile_selmodel(x; k...), kwargs)
+# The keywords are passed on in a variable made from the method's own splat (`fitkw`), so the reference page lists the keywords of
+# the profile_* function each method calls (docs-port/livesig.jl follows such a variable).
+function profile(x::RmaUni; kwargs...)
+    fitkw = _profile_fitkw(kwargs)
+    _profile_done(ProfileLikelihood.profile_rma_uni(x; fitkw...), kwargs)
+end
+function profile(x::RmaLs; kwargs...)
+    fitkw = _profile_fitkw(kwargs)
+    _profile_done(profile_rma_ls(x; fitkw...), kwargs)
+end
+function profile(x::RmaUniSelmodel; kwargs...)
+    fitkw = _profile_fitkw(kwargs)
+    _profile_done(profile_selmodel(x; fitkw...), kwargs)
+end
 
 # R: `profile(x, ..., plot = TRUE, ...)` draws the profile; the `...` that R passes on to plot.profile.rma() are these
 # keywords (with `rec` / `draw` / `file` of the port's plot functions). They are not passed to the profile computation.
 const _PROFILE_PLOT_KW = (:pch, :xlab, :ylab, :main, :refline, :cline, :rec, :draw, :file)
-function _profile_and_plot(f, kwargs)
-    doplot = get(kwargs, :plot, false) === true
-    fk = Dict{Symbol,Any}(k => v for (k, v) in kwargs if !(k in _PROFILE_PLOT_KW) && k != :plot)
-    pk = Dict{Symbol,Any}(k => v for (k, v) in kwargs if k in _PROFILE_PLOT_KW)
-    p = _as_profile(f(fk))
-    doplot && _profile_plot!(p, pk)
+# the keywords of the profile computation: all but `plot` and the plot keywords
+_profile_fitkw(kwargs) = Dict{Symbol,Any}(k => v for (k, v) in kwargs if !(k in _PROFILE_PLOT_KW) && k != :plot)
+# the result as a ProfileRma, drawn when `plot = true`
+function _profile_done(res, kwargs)
+    p = _as_profile(res)
+    get(kwargs, :plot, false) === true && _profile_plot!(p, Dict{Symbol,Any}(k => v for (k, v) in kwargs if k in _PROFILE_PLOT_KW))
     p
 end
 # The drawing of profile(plot = TRUE), as R makes it. One component: plot(sav, ...), i.e. plot_profile(p). Several
