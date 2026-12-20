@@ -1344,7 +1344,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     if !tau2fix && !fe && !skiphet
         # (R quirk, reproduced): R has already put back the unscaled X (X <- Xsave) here, so the tau^2 = 0
         # fit uses the original moderators with starting values on the rescaled-X scale.
-        ctx0 = merge(ctx, (X=X,))
+        ctx0 = merge(ctx, (X=X, XR=Matrix{Float64}(X)))
         try
             # (R evaluates this fit with try() but without suppressWarnings(): solnp's warnings show)
             opt0 = sel_optimize(par -> llfun(par, ctx0, true, false, 0.0, beta_arg, delta_arg), par0; warn=true)
