@@ -1516,7 +1516,7 @@ let
             (occursin("Platform.", t) && occursin("Measured on macOS arm64.", t) && occursin("libRlapack", t) && occursin(switch, t)) || push!(bad, "$(relpath(f, HTML)): the notice $id lost its headline (Measured on macOS arm64.), its libRlapack condition or its switch")
         end
     end
-    nnotice == 28 || push!(bad, "only $nnotice Mac-only notices found on the pages (expected 28)")
+    nnotice == 30 || push!(bad, "$nnotice Mac-only notices found on the pages (expected 30)")   # merge F: 28 of merge E plus the FitStats and PredictRma pages (port-records)
     # (b) strings that must appear on no page at all (branch and folder names of the porting work, tools, local paths)
     FORBID17 = r"jl-merge-|jl-jp-|jl-jf-|jl-r7-|jl-l2|m2/local-snapshot|codex/|docs-l1c|pkgdown-sites|gh-pages|claude|codex|subagent|anthropic|/private/tmp|scratchpad|/Users/|metafor-work|totoro|dropbox|NOT FOR PUBLISH"i
     nforb = 0
