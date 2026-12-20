@@ -3,9 +3,7 @@
 # addpoly step, against live R 5.3-4 (oracle_l4/make_addpoly_glmm_mv.R, trace harness of the argument sweep). Compared: the sequence of calls,
 # text labels exactly, numbers kind B (|port - R| <= 1e-8 + 1e-6 |R|; the tolerance of the sweep), polygon length, first and last 5 values and the
 # sum of x and y.
-# The rma.glmm cases are @test_broken, not loosened: the fitted estimate itself differs from R's (UM.FS end point 3e-5, the L2 question, glmm in
-# lme4 arithmetic; CM.EL, the open ruling G2), which moves the polygon and the label; addpoly takes the fit's numbers as they are. They turn into an
-# error here (Unexpected Pass) when the fits agree.
+# Both UM.FS traces now agree with the oracle. The CM.EL fit still differs from R's and moves the polygon and label.
 # Run: OPENBLAS_NUM_THREADS=1 julia --project=. test/port/runtests_l4_addpoly_glmm_mv.jl   (JSON from another environment on JULIA_LOAD_PATH)
 using Test, Logging, JSON
 include(joinpath(@__DIR__, "..", "..", "src", "Metafor.jl"))
@@ -22,7 +20,7 @@ mv = quiet(() -> MP.rma_mv(Float64.(k0.yi), Float64.(k0.vi); random="~ 1 | distr
 gl = quiet(() -> MP.rma_glmm(; measure="OR", ai=b.tpos, bi=b.tneg, ci=b.cpos, di=b.cneg))
 glc = quiet(() -> MP.rma_glmm(; measure="OR", ai=b.tpos, bi=b.tneg, ci=b.cpos, di=b.cneg, model="CM.EL"))
 const FITS = Dict("mv" => mv, "gl" => gl, "glc" => glc)
-const BROKEN = Set(["glmm_UMFS_row-1", "glmm_UMFS_level90", "glmm_CMEL_row-1"])
+const BROKEN = Set(["glmm_CMEL_row-1"])
 function compare(calls, ocalls)
     length(calls) == length(ocalls) || return false
     for (c, oc) in zip(calls, ocalls)
