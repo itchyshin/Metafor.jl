@@ -21,7 +21,9 @@
 
 module RNmath
 
-const _LIBM = Sys.isapple() ? "libSystem.B.dylib" : "libm"
+# "libm" alone is not loadable on glibc Linux (libm.so there is a linker script, "invalid ELF header"), so name the
+# runtime library itself, as r_rng.jl, transf.jl and nlminb_drmnf.jl do.  macOS is unchanged.
+const _LIBM = Sys.isapple() ? "libSystem.B.dylib" : Sys.islinux() ? "libm.so.6" : Sys.iswindows() ? "ucrtbase" : "libm"
 const _fma_on = Sys.isapple() && Sys.ARCH === :aarch64
 
 _exp(x::Float64) = ccall((:exp, _LIBM), Float64, (Float64,), x)
