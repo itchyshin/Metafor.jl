@@ -1,0 +1,28 @@
+{
+ "_note": "20 Dec 2026 (lane jl-p100-ruled): owner ruling Q10 of 20 Dec 2026 (answered Yes in chat; planning/w5/STATE-17dec.md, section OWNER RULINGS): M_assmod/CS/vcov=CR3 of robust_fresh set aside as R unstable (R1). Closed list: exactly this one entry, rule R1 only. The R1 table r1-ratio-table.tsv has the 14-column layout of the 20 Dec R1 files (20 seeds, move/gap Inf because R stops at seed 0 and returns at some seeds, verdict FOUND), so the R1 table check of gen.jl passes as written. NOT READ BY gen.jl at jl-merge-g2-20dec: the integrator must add it to the reader (lane notes).",
+ "additions": {
+  "robust": {
+   "cases": {
+    "robust_fresh": [
+     {
+      "case": "M_assmod/CS/vcov=CR3",
+      "rule": "R1",
+      "evidence": [
+       "records/setaside-evidence-ruled-p100/q10-robust-cr3/README.md",
+       "records/setaside-evidence-ruled-p100/q10-robust-cr3/r1-ratio-table.tsv",
+       "records/setaside-evidence-ruled-p100/q10-robust-cr3/r-cr3-jitter.R",
+       "records/setaside-evidence-ruled-p100/q10-robust-cr3/out/R-cr3-jitter.tsv",
+       "records/setaside-evidence-ruled-p100/q10-robust-cr3/port-cr3-seed0.jl",
+       "records/setaside-evidence-ruled-p100/q10-robust-cr3/out/J-cr3-seed0.txt",
+       "records/setaside-evidence-ruled-p100/q10-robust-cr3/make_r1_table.py",
+       "records/setaside-evidence-ruled-p100/q10-robust-cr3/jb-16dec/R-cr3-jitter-16dec.tsv",
+       "records/setaside-evidence-ruled-p100/q10-robust-cr3/jb-16dec/J-cr3-seed0-16dec.txt",
+       "records/setaside-evidence-ruled-p100/q10-robust-cr3/jb-16dec/B2-julia-cr3-16dec.jl"
+      ],
+      "note": "robust(rma.mv(yi, V, mods = ~ deltype, random = ~ 1 | study/esid, data = dat.assink2016), cluster = study, clubSandwich = TRUE, vcov = \"CR3\"), V from vcalc(vi, rho = 0.6). CR3 inverts, for every cluster, the matrix I - H_jj; on this model one of them is numerically singular (R's smallest reciprocal condition number 1.25e-16 at the stored inputs, below machine epsilon 2.2e-16). R stops there ('Could not obtain the cluster-robust variance-covariance matrix'); the port returns a result (se 0.17352, 0.15241, 0.18339). Live R, 20 Dec 2026 (byte-identical to the run of 16 Dec 2026): with every non-integer input of the call (yi, vi, rho and the two sigma2 values) changed by a random relative 1e-12, R stops at 11 of seeds 1 to 20 and returns at 9 (seeds 2, 4, 11, 13, 14, 16, 18, 19, 20), with standard errors from 0.061 to 1.70 that come from the singular matrix. So R's own outcome is not stable under this change, and neither its error nor its returned values are a reference. Owner ruling of 20 Dec 2026 (Q10): set aside as R unstable (rule R1, read as stop against return under the 20-seed jitter)."
+     }
+    ]
+   }
+  }
+ }
+}

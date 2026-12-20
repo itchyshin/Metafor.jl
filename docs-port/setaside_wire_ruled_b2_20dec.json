@@ -1,0 +1,99 @@
+{
+ "_note": "20 Dec 2026 (lane jl-p100-ruled): set-aside entries under the owner rulings B2a and B2b of 20 Dec 2026 (answered Yes in chat; planning/w5/STATE-17dec.md, section OWNER RULINGS): GL_tzero_cmel accepted under R2 with the exact QE.Wld as reference; GL_niel_cmel accepted under R2 with R's own code with tight integration at R's own end point as reference. Closed list: exactly the four (name, record, case) entries below, rule R2 only. Evidence: lane J3 (records/evidence-p100/cmel, ref j3-cmel-20dec df6cd0ca). No other wire file is edited. NOT READ BY gen.jl at jl-merge-g2-20dec: the integrator must add it to the reader with a closed-list check (lane notes).",
+ "additions": {
+  "Rma": {
+   "cases": {
+    "Rma_fresh": [
+     {
+      "case": "rma/GL_tzero_cmel",
+      "rule": "R2",
+      "evidence": [
+       "records/evidence-p100/cmel/README.md",
+       "records/evidence-p100/cmel/cmel-tables.md",
+       "records/evidence-p100/cmel/exact-tzero-qe.jl",
+       "records/evidence-p100/cmel/exact-tzero-qe.tsv",
+       "records/evidence-p100/cmel/r-xqe.R",
+       "records/evidence-p100/cmel/r-endpoints.R",
+       "records/evidence-p100/cmel/r-endpoints.rds",
+       "records/evidence-p100/cmel/r-spread.R",
+       "records/evidence-p100/cmel/r-spread.json",
+       "records/evidence-p100/cmel/cmel-niel-tzero-r-settings.json",
+       "records/evidence-p100/cmel/port-cmel.jl",
+       "records/evidence-p100/cmel/port-cmel.tsv",
+       "records/evidence-p100/cmel/table.py"
+      ],
+      "note": "rma.glmm CM.EL fit (measure OR, model CM.EL, default control; drop00 removes one all-zero study) of the GL_tzero data, read through rma(). The Wald-type heterogeneity statistic QE.Wld is what differs: R's default numDeriv Hessian (r = 16) gives 0.11759, and R's own other settings disagree with it and with each other (r = 4: 0.16316; r = 6: 0.11863600; r = 8: 0.11863628; pracma 0.11858; calculus 0.11904). Reference: the exact value of the statistic, computed in 256-bit arithmetic from the closed form (the saturated fit is a sum of independent Fisher noncentral hypergeometric likelihoods, so its information is diagonal with exact entries; two of the five studies have an infinite conditional estimate and their terms go to 0): QE.Wld = 0.11863610410520509, QEp.Wld = 0.99830873372004. The port gives 0.11863611039 (relative gap 5.3e-8) and its p-value is 1.8e-10 from the exact one, both within the record's tolerance (1e-8 + 1e-6 |value|); every other element of the port is within that tolerance of R with an accurate Hessian (r = 6). Owner ruling of 20 Dec 2026 (B2a): R's default value is R's fault and is not copied; the exact value is the reference (rule R2, read for a default numerical setting that R's own other settings contradict, as in the CM.EL ruling of 16 Dec 2026). No tolerance was changed."
+     },
+     {
+      "case": "rma/GL_niel_cmel",
+      "rule": "R2",
+      "evidence": [
+       "records/evidence-p100/cmel/README.md",
+       "records/evidence-p100/cmel/cmel-tables.md",
+       "records/evidence-p100/cmel/r-niel-recipe.R",
+       "records/evidence-p100/cmel/r-niel-tight-at-R-endpoint.csv",
+       "records/evidence-p100/cmel/r-niel-intctrl.R",
+       "records/evidence-p100/cmel/r-niel-intctrl.json",
+       "records/evidence-p100/cmel/r-endpoints.R",
+       "records/evidence-p100/cmel/r-endpoints.rds",
+       "records/evidence-p100/cmel/r-spread.R",
+       "records/evidence-p100/cmel/r-spread.json",
+       "records/evidence-p100/cmel/cmel-niel-tzero-r-settings.json",
+       "records/evidence-p100/cmel/port-cmel.jl",
+       "records/evidence-p100/cmel/port-cmel.tsv",
+       "records/evidence-p100/cmel/table.py"
+      ],
+      "note": "rma.glmm CM.EL fit (measure OR, model CM.EL, default control) of the GL_niel data, read through rma(). The port's end point equals R's (beta to 1.3e-11, tau2 to 1.0e-10). What differs are the standard errors and everything derived from them (se, z, p, confidence limits, vb, QM, se.tau2 and the tau2 limits; the heterogeneity statistic QE.Wld differs from R's default by 1.4e-4 relative): R takes them from a numerical Hessian of a likelihood whose study terms R integrates with integrate(rel.tol = 1.2e-4). With R's default Hessian (r = 16) the se is 0.3509144; with R's accurate Hessians (r = 6, 8, pracma, calculus) 0.35104086, still on the loosely integrated likelihood. Reference: R's own code (the .dnchg likelihood and numDeriv::hessian of metafor 5.3-4) at R's own end point with tight integration (rel.tol = 1e-12): se 0.351040495841 (r = 6). The port gives 0.351040495870, and every Hessian-derived element of the port is within the record's tolerance (1e-8 + 1e-6 |value|) of that reference (largest gap 3.2e-9 relative with r = 6, 6.7e-8 with r = 8); QE.Wld: port 11.8663083, R with tight integration (front door, rel.tol 1e-12, r = 6) 11.8663089 (4.8e-8 relative). R's front door with control = list(intCtrl = list(rel.tol = 1e-10 or 1e-12)) also gives se 0.3510403. Owner ruling of 20 Dec 2026 (B2b): accept the port under rule R2 (R's loose default integration inside its numerical Hessian is not copied), with R's own code with tight integration at R's own end point as the reference. No tolerance was widened. Rule R4 (spread of R's own optimiser settings) was measured and does not cover this case (the upper tau2 limit lies outside R's spread), so it is not used."
+     }
+    ]
+   }
+  },
+  "SummaryGlmm": {
+   "cases": {
+    "SummaryGlmm_fresh": [
+     {
+      "case": "summary/GL_tzero_cmel",
+      "rule": "R2",
+      "evidence": [
+       "records/evidence-p100/cmel/README.md",
+       "records/evidence-p100/cmel/cmel-tables.md",
+       "records/evidence-p100/cmel/exact-tzero-qe.jl",
+       "records/evidence-p100/cmel/exact-tzero-qe.tsv",
+       "records/evidence-p100/cmel/r-xqe.R",
+       "records/evidence-p100/cmel/r-endpoints.R",
+       "records/evidence-p100/cmel/r-endpoints.rds",
+       "records/evidence-p100/cmel/r-spread.R",
+       "records/evidence-p100/cmel/r-spread.json",
+       "records/evidence-p100/cmel/cmel-niel-tzero-r-settings.json",
+       "records/evidence-p100/cmel/port-cmel.jl",
+       "records/evidence-p100/cmel/port-cmel.tsv",
+       "records/evidence-p100/cmel/table.py"
+      ],
+      "note": "rma.glmm CM.EL fit (measure OR, model CM.EL, default control; drop00 removes one all-zero study) of the GL_tzero data, read through summary(). The Wald-type heterogeneity statistic QE.Wld is what differs: R's default numDeriv Hessian (r = 16) gives 0.11759, and R's own other settings disagree with it and with each other (r = 4: 0.16316; r = 6: 0.11863600; r = 8: 0.11863628; pracma 0.11858; calculus 0.11904). Reference: the exact value of the statistic, computed in 256-bit arithmetic from the closed form (the saturated fit is a sum of independent Fisher noncentral hypergeometric likelihoods, so its information is diagonal with exact entries; two of the five studies have an infinite conditional estimate and their terms go to 0): QE.Wld = 0.11863610410520509, QEp.Wld = 0.99830873372004. The port gives 0.11863611039 (relative gap 5.3e-8) and its p-value is 1.8e-10 from the exact one, both within the record's tolerance (1e-8 + 1e-6 |value|); every other element of the port is within that tolerance of R with an accurate Hessian (r = 6). Owner ruling of 20 Dec 2026 (B2a): R's default value is R's fault and is not copied; the exact value is the reference (rule R2, read for a default numerical setting that R's own other settings contradict, as in the CM.EL ruling of 16 Dec 2026). No tolerance was changed."
+     },
+     {
+      "case": "summary/GL_niel_cmel",
+      "rule": "R2",
+      "evidence": [
+       "records/evidence-p100/cmel/README.md",
+       "records/evidence-p100/cmel/cmel-tables.md",
+       "records/evidence-p100/cmel/r-niel-recipe.R",
+       "records/evidence-p100/cmel/r-niel-tight-at-R-endpoint.csv",
+       "records/evidence-p100/cmel/r-niel-intctrl.R",
+       "records/evidence-p100/cmel/r-niel-intctrl.json",
+       "records/evidence-p100/cmel/r-endpoints.R",
+       "records/evidence-p100/cmel/r-endpoints.rds",
+       "records/evidence-p100/cmel/r-spread.R",
+       "records/evidence-p100/cmel/r-spread.json",
+       "records/evidence-p100/cmel/cmel-niel-tzero-r-settings.json",
+       "records/evidence-p100/cmel/port-cmel.jl",
+       "records/evidence-p100/cmel/port-cmel.tsv",
+       "records/evidence-p100/cmel/table.py"
+      ],
+      "note": "rma.glmm CM.EL fit (measure OR, model CM.EL, default control) of the GL_niel data, read through summary(). The port's end point equals R's (beta to 1.3e-11, tau2 to 1.0e-10). What differs are the standard errors and everything derived from them (se, z, p, confidence limits, vb, QM, se.tau2 and the tau2 limits; the heterogeneity statistic QE.Wld differs from R's default by 1.4e-4 relative): R takes them from a numerical Hessian of a likelihood whose study terms R integrates with integrate(rel.tol = 1.2e-4). With R's default Hessian (r = 16) the se is 0.3509144; with R's accurate Hessians (r = 6, 8, pracma, calculus) 0.35104086, still on the loosely integrated likelihood. Reference: R's own code (the .dnchg likelihood and numDeriv::hessian of metafor 5.3-4) at R's own end point with tight integration (rel.tol = 1e-12): se 0.351040495841 (r = 6). The port gives 0.351040495870, and every Hessian-derived element of the port is within the record's tolerance (1e-8 + 1e-6 |value|) of that reference (largest gap 3.2e-9 relative with r = 6, 6.7e-8 with r = 8); QE.Wld: port 11.8663083, R with tight integration (front door, rel.tol 1e-12, r = 6) 11.8663089 (4.8e-8 relative). R's front door with control = list(intCtrl = list(rel.tol = 1e-10 or 1e-12)) also gives se 0.3510403. Owner ruling of 20 Dec 2026 (B2b): accept the port under rule R2 (R's loose default integration inside its numerical Hessian is not copied), with R's own code with tight integration at R's own end point as the reference. No tolerance was widened. Rule R4 (spread of R's own optimiser settings) was measured and does not cover this case (the upper tau2 limit lies outside R's spread), so it is not used."
+     }
+    ]
+   }
+  }
+ }
+}
