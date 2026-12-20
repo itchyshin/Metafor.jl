@@ -1,0 +1,223 @@
+{
+ "cases": {
+  "A/ML/m0-m1-m2": {
+   "group": "A",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "A/ML/m0-m2-m1": {
+   "group": "A",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "A/ML/m1-m0-m2": {
+   "group": "A",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "A/ML/m1-m2-m0": {
+   "group": "A",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "A/ML/m2-m0-m1": {
+   "group": "A",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "A/ML/m2-m1-m0": {
+   "group": "A",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "B/DL/m0-m1-m2": {
+   "group": "B",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "B/FE/m0-m1-m2": {
+   "group": "B",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "B/REML-refit/m2-m1-m0": {
+   "group": "B",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "B/REML/m0-m1-m2": {
+   "group": "B",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "B/Wald/m0-m1-m2": {
+   "group": "B",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "B/mixed/ML-ML-REML": {
+   "group": "B",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "C/ML/four": {
+   "group": "C",
+   "issue": "",
+   "models": 4,
+   "pass": true,
+   "r_error": false
+  },
+  "C/REML-refit/four": {
+   "group": "C",
+   "issue": "",
+   "models": 4,
+   "pass": true,
+   "r_error": false
+  },
+  "D/ML/eight": {
+   "group": "D",
+   "issue": "",
+   "models": 8,
+   "pass": true,
+   "r_error": true
+  },
+  "D/ML/five": {
+   "group": "D",
+   "issue": "",
+   "models": 5,
+   "pass": true,
+   "r_error": true
+  },
+  "D/ML/six": {
+   "group": "D",
+   "issue": "",
+   "models": 6,
+   "pass": true,
+   "r_error": true
+  },
+  "E/ls/eight": {
+   "group": "E",
+   "issue": "",
+   "models": 8,
+   "pass": true,
+   "r_error": true
+  },
+  "E/ls/five": {
+   "group": "E",
+   "issue": "",
+   "models": 5,
+   "pass": true,
+   "r_error": false
+  },
+  "E/ls/seven": {
+   "group": "E",
+   "issue": "",
+   "models": 7,
+   "pass": true,
+   "r_error": false
+  },
+  "E/ls/six": {
+   "group": "E",
+   "issue": "",
+   "models": 6,
+   "pass": true,
+   "r_error": false
+  },
+  "E/ls/three": {
+   "group": "E",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "E/mv/v0-v1-v2": {
+   "group": "E",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "E/mv/v2-v1-v0": {
+   "group": "E",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "F/uni-uni-mv": {
+   "group": "F",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "G/named-btt": {
+   "group": "G",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "H/ML/nine": {
+   "group": "H",
+   "issue": "",
+   "models": 9,
+   "pass": true,
+   "r_error": true
+  },
+  "I/same-two": {
+   "group": "I",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": true
+  },
+  "J/print/ML/m0-m1-m2": {
+   "group": "J",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  },
+  "J/print/REML-refit/m2-m1-m0": {
+   "group": "J",
+   "issue": "",
+   "models": 3,
+   "pass": true,
+   "r_error": false
+  }
+ },
+ "meta": {
+  "arch": "aarch64",
+  "atol": 1.0e-10,
+  "julia": "1.13.4",
+  "largest_relative_gap": 3.4875744041496425e-11,
+  "oracle": "oracle-anova-more-models.json",
+  "os": "Darwin",
+  "rtol": 1.0e-8
+ }
+}

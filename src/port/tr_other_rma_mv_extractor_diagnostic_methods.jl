@@ -389,6 +389,7 @@ function _tr_refit_ml(f::RmaMv)
 end
 
 function anova(object::RmaMv, object2::RmaMv; refit::Bool=false, df=nothing, test=nothing, digits=nothing, kwargs...)
+    digits = _anova_digits_model(digits); _anova2_rchecks(object; kwargs...)
     tst = test === nothing ? "LRT" : _matcharg(test, ["LRT", "Wald"])
     dg = _rdigits_arg(digits, object)
     mf, mr = object, object2

@@ -1005,9 +1005,12 @@ end
 """
     anova(x::Rma; btt, X, att, Z, rhs, adjust, digits, fixed, test, L, abbrev) -> AnovaWald
     anova(x1, x2; refit=false, df, test="LRT") -> AnovaLRT
+    anova(x1, x2, more...; refit=false, df, test="LRT") -> AnovaLRT
 
 Wald-type test of the coefficients `btt` (and, for location-scale models, of the scale coefficients `att`), of linear contrasts of
 the location (`X`) or scale coefficients (`Z`), or a likelihood ratio test of two nested models (R: `anova.rma`).
+
+- `more`: after two models, further models (or other values) given by position. As in R they are matched, in this order, to `btt`, `X`, `att`, `Z`, `rhs`, `adjust`, `digits` and `refit`. With two models R does not use `btt`, `X` and `rhs`, so `anova(m1, m2, m3)` is the comparison of `m1` and `m2`; a fifth or sixth model stops unless the first model is a location-scale model, and a model in the place of `adjust` or `digits` stops, with R's messages.
 """
 # a 'list' in R: a vector whose elements are themselves vectors (of coefficient numbers or names); R's list(2, 3:4)
 # is written [2, 3:4] (or [[2], 3:4])
@@ -1149,8 +1152,68 @@ function anova(x::Rma; btt=nothing, X=nothing, att=nothing, Z=nothing, rhs=nothi
                      ex(:hyp => hyp, :k => x.k, :p => x.p, :test => x.test, :ddf => ddf, :QMdf_na => qmdf_na))
 end
 
+# R: a fit given as 'digits' is a list whose elements se, test, pval, ... are matched by name into the digits vector (.get.digits); the
+# check `res["pval"] <= 1` then stops unless the fit has exactly one coefficient p-value. Where R goes on, it carries a broken digits
+# list; that is not copied: the digits stored with the first model are used.
+function _anova_digits_model(digits)
+    digits isa Rma || return digits
+    length(digits.pval) == 1 || throw(ErrorException("'list' object cannot be coerced to type 'double'"))
+    nothing
+end
+
+# R (anova.rma), before the two models are looked at: 'digits' is resolved, then 'att' and 'Z' are refused unless the first model is
+# a location-scale model, then 'adjust' must be a p.adjust method.
+function _anova2_rchecks(object; att=nothing, Z=nothing, adjust=nothing, kwargs...)
+    att !== nothing && !(object isa RmaLs) && throw(ArgumentError("Can only specify 'att' for location-scale models."))
+    Z !== nothing && !(object isa RmaLs) && throw(ArgumentError("Can only specify 'Z' for location-scale models."))
+    (adjust === nothing || adjust isa Bool || adjust isa AbstractString) || throw(ArgumentError("Unknown 'adjust' method specified (see 'help(p.adjust)' for options)."))
+    _adjmethod(adjust)
+    nothing
+end
+
+# R: anova.rma(object, object2, btt, X, att, Z, rhs, adjust, digits, refit = FALSE, ...). More than two models (or any other values)
+# given by position are matched, in this order, to the formal arguments after 'object2' that are not given by name; what is left
+# over goes to '...' and is disregarded with R's warning. With two models R does not use btt, X and rhs, so
+# anova(m1, m2, m3) is the comparison of m1 and m2; att and Z stop unless m1 is a location-scale model; a model that lands on
+# adjust or digits stops; a model that lands on refit stops only where R evaluates `if (refit)`.
+const _ANOVA_FORMALS = (:btt, :X, :att, :Z, :rhs, :adjust, :digits, :refit)
+struct _RefitProbe <: Logging.AbstractLogger; inner::Logging.AbstractLogger; hit::Base.RefValue{Bool}; end
+Logging.min_enabled_level(l::_RefitProbe) = min(Logging.Warn, Logging.min_enabled_level(l.inner))
+Logging.shouldlog(l::_RefitProbe, a...) = true
+function Logging.handle_message(l::_RefitProbe, level, msg, _module, group, id, file, line; kw...)
+    (level == Logging.Warn && startswith(string(msg), "REML comparisons not meaningful")) && (l.hit[] = true; return nothing)
+    (level >= Logging.min_enabled_level(l.inner) && Logging.shouldlog(l.inner, level, _module, group, id)) &&
+        Logging.handle_message(l.inner, level, msg, _module, group, id, file, line; kw...)
+    nothing
+end
+function anova(object::Rma, object2, more, rest...; kwargs...)
+    kw = Dict{Symbol,Any}(kwargs)
+    free = Symbol[f for f in _ANOVA_FORMALS if !haskey(kw, f)]
+    pos = (more, rest...)
+    for i in 1:min(length(pos), length(free)); kw[free[i]] = pos[i]; end
+    nextra = length(pos) - min(length(pos), length(free))
+    # R: .chkclass(object) comes first; the two-model methods raise R's text for these classes
+    (_ismhp(object) || object isa RmaGlmm) && return anova(object, object2)
+    haskey(kw, :digits) && (kw[:digits] = _anova_digits_model(kw[:digits]))
+    nextra == 1 && @warn "Extra argument ('') disregarded."
+    nextra > 1 && @warn "Extra arguments ('') disregarded."
+    _anova2_rchecks(object; kw...)
+    object2 isa Rma || throw(ArgumentError("Argument 'object2' must be an object of class \"rma\"."))
+    rf = get(kw, :refit, false)
+    (rf isa Real && !(rf isa Bool) && !isnan(rf)) && (rf = kw[:refit] = rf != 0)      # R: if (1) is TRUE
+    if !(rf isa Bool)                      # R evaluates `if (refit)` only for an LRT of REML fits with different fixed effects
+        kw[:refit] = false
+        probe = _RefitProbe(Logging.current_logger(), Ref(false))
+        res = with_logger(() -> anova(object, object2; kw...), probe)
+        probe.hit[] && throw(ErrorException(rf isa Rma ? "the condition has length > 1" : "argument is not interpretable as logical"))
+        return res
+    end
+    return anova(object, object2; kw...)
+end
+
 function anova(object::Rma, object2::Rma; refit::Bool=false, df=nothing, test=nothing, digits=nothing, kwargs...)
     _ismhp(object) && throw(ArgumentError("Method not applicable to objects of class \"$(object isa RmaMh ? "rma.mh" : "rma.peto")\"."))
+    digits = _anova_digits_model(digits); _anova2_rchecks(object; kwargs...)
     (_ismhp(object2)) && throw(ArgumentError("Function not applicable to objects of class \"rma.mh\" or \"rma.peto\"."))
     typeof(object) === typeof(object2) || throw(ArgumentError("Class of 'object' must be the same as class of 'object2'."))
     tst = test === nothing ? "LRT" : _matcharg(test, ["LRT", "Wald"])
