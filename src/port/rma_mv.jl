@@ -1181,6 +1181,14 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
             gs = "GDIAG"
         end
         gstruct[ti] = gs
+        if !(_isSP(gs) || _isGEN(gs)) && occursin(r"[+*]", t.lhs)
+            # R: 'a+b' and 'a*b' name two inner variables; a plain structure takes one
+            both = unique(String(v) for v in split(t.lhs, r"[+*]") if !(v in ("0", "1")))
+            if length(both) > 1 && all(_mv_isvar, both)
+                foreach(v -> _mv_getvar(data, v), vcat(both, t.outer[1]))
+                throw(ArgumentError("Only a single inner variable allowed for an '~ inner | outer' term when 'struct=\"$gs\"'."))
+            end
+        end
         outer = _mv_getvar(data, t.outer[1])
         length(outer) == k_all || throw(ArgumentError("Length of the variables specified via the 'random' argument does not match the length of the data."))
         tau2a = ti == 1 ? tau2 : gamma2
