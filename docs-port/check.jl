@@ -191,6 +191,12 @@ let h = read(joinpath(HTML, "index.html"), String)
     end
     ks = [parse(Int, x.captures[1]) for x in eachmatch(r"<strong>(\d+)</strong> (?:Measured|Partly matches R|Matches R, tolerance not recorded|Translation test against R|Recorded comparison, counts not reconciled|Group result only; this function itself not verified|Group member, not itemised|Not verified|No R counterpart)", h)]
     (length(ks) == 9 && sum(ks) == nexp) || push!(bad, "home: label counts $ks do not add up to $nexp")
+    if length(ks) == 9   # the headline sentence, on every page that states it, agrees with the label counts
+        want = "$(ks[1]) of $(nexp - ks[9]) comparable names are Measured, plus $(ks[9]) Julia helpers with no R counterpart. Set-asides apply and are listed on each function's page."
+        for rel in ("index.html", "verification.html", joinpath("reference", "index.html"))
+            occursin(want, read(joinpath(HTML, rel), String)) || push!(bad, "$rel: headline sentence missing or different: $want")
+        end
+    end
 end
 # every "N of M" in the prose of Limitations must use numbers that occur on the Verification page
 let v = replace(read(joinpath(HTML, "verification.html"), String) * read(joinpath(HTML, "three-way.html"), String), r"<[^>]+>" => " "), l = replace(read(joinpath(HTML, "limitations.html"), String), r"<[^>]+>" => " ")

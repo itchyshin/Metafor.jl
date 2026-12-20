@@ -2671,6 +2671,11 @@ function rel_units(s)
 end
 
 kind_counts_html() = join(["<strong>$(count(==(k), values(KIND)))</strong> $(esc(STATUS_LABEL[k]))" for k in (:measured, :recorded, :gaps, :trtest, :unrec, :scope, :loose, :none, :norc)], "; ")
+# the headline sentence: Measured of the names that have an R counterpart, the No R counterpart names apart (check.jl pins it)
+function headline_html()
+    nh = count(==(:norc), values(KIND))
+    "$(count(==(:measured), values(KIND))) of $(length(KIND) - nh) comparable names are Measured, plus $(nh) Julia helpers with no R counterpart. Set-asides apply and are listed on each function's page."
+end
 # every tolerance recorded in the rows, computed from the same tol_tokens as the Tolerance column (so the two always agree)
 function tolerance_list()
     items = ["<a href=\"#$(esc(ev.id))\"><strong>$(esc(ev.title))</strong></a> ($(esc(join(tol_tokens(ev), "; "))))" for ev in EVIDENCE if has_tolerance(ev)]
@@ -3438,6 +3443,7 @@ function main()
     println(io, "<h1>Reference</h1>")
     println(io, "<p class=\"small r-link-line\">R's own documentation: <a href=\"https://wviechtb.github.io/metafor/reference/index.html\">every R function, one page each</a> (Wolfgang Viechtbauer's site).</p>")
     println(io, "<p>Every function and result type in the package ($(length(exports)) in all: $(nfun) functions and $(ntype) types, of which $(count(e -> e.name in DATA_TYPES, exports)) are data types listed last), grouped as in R's metafor documentation. Click a name to see how to call it. Each name is listed once, in the section of its main R topic; a section near the end holds names that have no R counterpart, and the last section, Data types, holds the building blocks that hold your data.</p>")
+    println(io, "<p class=\"headline-count\">", headline_html(), "</p>")
     println(io, "<details id=\"label-key\" open><summary>Key to the Status labels</summary>", label_key_html(), "<p class=\"small\">A function gets the label of the group it was tested in, or a more cautious one. The Status column uses one rule on every page; the full rule is on the <a href=\"../verification.html#how-to-read\">Verification</a> page.</p></details>")
     println(io, "<p>The section counts below can differ from those on the <a href=\"../compared-with-r.html\">Compared with R</a> page because the two pages count different things: this page counts Julia names, once each, in the section of their main R topic; that page has one entry per R function, and methods for one result type, such as <code>forest.rma</code>, are separate entries.</p>")
     toc = String[]
@@ -3484,6 +3490,7 @@ function main()
     println(io, ls_rorder_notice_html())
     println(io, sel_rorder_notice_html())
     println(io, "<p>Each row of the large table below is one group of functions that were tested together: how many R cases were run, how many matched, and what did not match. Every one of the $(length(exports)) names in the package then gets one label from its group's figures, by one rule. The small table here counts the names per label.</p>")
+    println(io, "<p class=\"headline-count\">", headline_html(), "</p>")
     println(io, label_key_html(counts = true))
     println(io, "<p class=\"small\">A name that belongs to a compared group is not thereby shown to agree with R; read its label. The three folded parts below give the detail.</p>")
     println(io, "<details id=\"why-different-numbers\"><summary>Why this page and \"How closely we match R\" show different numbers</summary><p>The two pages count different things. \"How closely we match R\" counts the 279 names that R metafor exports, one row each, and marks a name Done when an independent reviewer ran it against R 5.3-4 and found that it agreed (268 of 279). This page counts the $(length(exports)) named items that metafor for Julia exports (functions, result types and data types), and gives each the weakest label that the stored test reports allow. Most of those reports date from 27 November and record results for whole groups of functions, with a case count, a tolerance and a pass count; $(nfresh) groups (covering $(nfreshnames) names) were measured again against R 5.3-4 on 3 and 4 December, with a case count, a tolerance and the unmatched cases listed for each group. A name can therefore be Done on \"How closely we match R\" and still read \"Partly matches R\" or \"Not verified\" here: the reviewer's check is not written into these reports, or the counts in the report do not add up$(unrec_eg). \"Not verified\" here means that no stored report covers the name; it does not mean the name was not checked, and it does not mean it is wrong. Several labels (Recorded comparison, counts not reconciled; Group result only; Group member, not itemised) say how much of a group's record reaches a single name, not that the name disagrees with R. Where the two pages differ, \"How closely we match R\" was reviewed name by name on 2 December, while this page records group-level test reports (dated 27 November, and 3 and 4 December for the groups measured again).</p></details>")
@@ -3917,7 +3924,7 @@ function home!(exports, nfun, ntype, ndoc, nmeas, nloose, nnv)
 <h2>What is in this build</h2>
 <ul>
 <li>$(length(exports)) named items you can call in all: $(nfun) functions and $(ntype) types. The $(ntype) types are $(ntype - count(e -> e.name in DATA_TYPES, exports)) result types (what the functions return) and $(count(e -> e.name in DATA_TYPES, exports)) data types (the containers that hold your data table and its columns, listed last in the Reference). $(ndoc) have built-in help text and $(length(exports) - ndoc) do not yet.</li>
-<li>Compared with R: $(kind_counts_html()). Belonging to a compared group is not the same as agreeing with R; each name's label comes from one rule and is the same on every page (see the <a href="reference/index.html#label-key">key on the Reference index</a>). Names marked Not verified have no comparison with R on record.</li>
+<li>Compared with R: $(headline_html()) Names per label: $(kind_counts_html()). Belonging to a compared group is not the same as agreeing with R; each name's label comes from one rule and is the same on every page (see the <a href="reference/index.html#label-key">key on the Reference index</a>). Names marked Not verified have no comparison with R on record.</li>
 <li>These counts differ from <a href="match-r.html">How closely we match R</a> because they count different things; see "Why this page and How closely we match R show different numbers" on <a href="verification.html#why-different-numbers">Verification</a>.</li>
 <li>Whether datasets are shipped is not decided yet (the default data folder of read_metadat is not part of the repository). Examples load data the way a user would and show results only.</li>
 </ul>
