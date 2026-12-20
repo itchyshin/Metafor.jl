@@ -170,7 +170,7 @@ function confint_rma_mv(x::RmaMv; refit, parm=nothing, level=nothing, fixed::Boo
         vc_lb = NaN; vc_ub = NaN; lb_conv = false; ub_conv = false
         con["vc.min"] > vc && throw(ConfintMvError("Lower bound of interval to be searched must be <= estimated value of component."))
         con["vc.max"] < vc && throw(ConfintMvError("Upper bound of interval to be searched must be >= estimated value of component."))
-        objective = quantile(Chisq(1), 1 - alp)
+        objective = RNmath.qchisq(1 - Float64(alp), 1.0)       # R: qchisq(1 - level, df = 1), its last bits included
         spat = (comp == "rho" && s1 in _CMV_SPAT_PHY) || (comp == "phi" && s2 in _CMV_SPAT_PHY)
         f(v) = _cmv_profile(v, x, refit, comp, pos, objective, verbose)
         tryf(v) = try
@@ -267,11 +267,18 @@ The refit closure that `confint(x)` and `profile(x)` use when the caller gives n
 """
 function _cmv_default_refit(x::RmaMv)
     wrapfit = _tr_as_refit(x)
+    # R (.profile.rma.mv): the refit also passes x$R, x$Rscale, x$dist, x$vccon and x$control, read from the recorded call
+    c = rcall(x)
+    ex = _rd_fit_extras(x)
+    if c !== nothing
+        c[:vccon] === nothing || (ex = merge(ex, (vccon=c[:vccon],)))
+        c[:control] === nothing || (ex = merge(ex, (control=c[:control],)))
+    end
     return function (; sigma2=nothing, tau2=nothing, rho=nothing, gamma2=nothing, phi=nothing)
         rma_mv(x.yi, x.V; mods=x.X, intercept=false, random=wrapfit.random, struct_=x.struct_, data=wrapfit.data, W=x.W,
                method=x.method, test=x.test, dfs=x.dfs, level=x.level, sparse=x.sparse,
                sigma2=x.withS ? sigma2 : nothing, tau2=x.withG ? tau2 : nothing, rho=x.withG ? rho : nothing,
-               gamma2=x.withH ? gamma2 : nothing, phi=x.withH ? phi : nothing)
+               gamma2=x.withH ? gamma2 : nothing, phi=x.withH ? phi : nothing, Rscale=x.Rscale, ex...)
     end
 end
 

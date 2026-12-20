@@ -39,6 +39,9 @@ _tr_rows(fr, idx) = (intrcpt=fr.intrcpt[idx], se=fr.se[idx], pi_lb=fr.pi_lb[idx]
 
 _tr_lbl(v) = v isa Real && !(v isa Bool) && isinteger(v) ? string(Int(v)) : string(v)
 
+# R: sqrt() of a negative prediction variance (G not positive definite) is NaN with a warning, not an error
+_tr_sqrtna(v) = v < 0 ? NaN : sqrt(v)
+
 # sort keys for R's order(): numbers numerically, otherwise as strings
 function _tr_sortcodes(v)
     if all(z -> z isa Real, v)
@@ -78,7 +81,7 @@ function _tr_gh_term(f::RmaMv, ctx, ti, ei, W, I, Hmat, crit_z, alpha)
     vpred = G - (GW * (I - Hmat) * G)
     crit = crit_z
     f.test in _TR_TTESTS && (crit = -quantile(TDist(_tr_ddf_re(f.dfs, f.k, f.p, outer)), alpha / 2))
-    se = sqrt.(diag(vpred))
+    se = _tr_sqrtna.(diag(vpred))
     if sp
         ids = string.(f.ids[f.not_na]); w = maximum(length.(ids))
         rn = [lpad(ids[i], w) * " | " * ol[i] for i in eachindex(ol)]
@@ -145,7 +148,7 @@ function _tr_ranef(f::RmaMv, wrapfit; level=nothing, digits=nothing, transf=noth
             vpred = D - (DZtW * (I - Hmat) * Z * D)
             cj = crit
             f.test in _TR_TTESTS && (cj = -quantile(TDist(_tr_ddf_re(f.dfs, f.k, f.p, f.s_codes[j])), alpha / 2))
-            se = sqrt.(diag(vpred))
+            se = _tr_sqrtna.(diag(vpred))
             fr = _tr_frame(pred, se, pred .- cj .* se, pred .+ cj .* se, lev)
             vj = vpred
             if na == :exclude || na == :pass
