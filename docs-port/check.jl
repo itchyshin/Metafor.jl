@@ -1647,6 +1647,32 @@ let
             push!(bad, "$rfile is not in the expected form: $(first(split(sprint(showerror, err), '\n')))")
         end
     end
+    # 20 Dec 2026 (lane jl-n-perm): the R1 entry of permutest.rma.ls::att, measured afresh on the current port values. Pinned files; exactly one entry, rule R1; every element row has 20 seeds and a ratio of at least 1.
+    let nf = "setaside_wire_r1_n_20dec.json"
+        okn = true
+        for (f, h) in ("setaside_wire_r1_n_20dec.json" => "b9e64202f9ace08d4ae7d32bf1c910760b62fdf259761b2f0036574cb5dbf9c9", "records/setaside-evidence-20dec/r1-n/r1-ratio-table.tsv" => "07acbbf5f5218408f04926d2dac668943e881c352f3ee551aae2e3fa3c063bb0", "records/setaside-evidence-20dec/r1-n/r1-permutest-ls-att.R" => "bfe6c526b3bd24908fae36a7f291e5145656b958546a44238aef475144dc8534", "records/setaside-evidence-20dec/r1-n/r1-permutest-ls-att-R.json" => "429e6aa5f4b8ca6e57824b7195c5c3bab394323856f26dad9fc27a301e65aa8d", "records/setaside-evidence-20dec/r1-n/make_r1_table.py" => "9a299a3e1215d08f4dce6c2961f4250a340d8a8e4d79c3a318ec946e2de275c9", "records/setaside-evidence-20dec/r1-n/port-att-bc7f90fe.txt" => "3fe4d731fa8166eadae434e62dcaac7c54402a39d5b3743f004a6022a8256cbf")
+            q = joinpath(PIN_ROOT, f)
+            isfile(q) ? (bytes2hex(SHA.sha256(read(q))) == h || (push!(bad, "pinned file $f changed"); okn = false)) : (push!(bad, "$f is missing"); okn = false)
+        end
+        if okn && (J = readj(nf)) !== nothing
+            try
+                ents = [(name, rid, x) for (name, w) in J["additions"] for (rid, xs) in w["cases"] for x in xs]
+                (length(ents) == 1 && (ents[1][1], ents[1][2], strip(string(ents[1][3]["case"])), ents[1][3]["rule"]) == ("permutest", "argsweep_permutest_fresh", "permutest.rma.ls::att", "R1")) || push!(bad, "$nf does not hold exactly the one entry permutest / argsweep_permutest_fresh / permutest.rma.ls::att under rule R1")
+                for (name, rid, x) in ents
+                    for ev in x["evidence"]; evok(nf, string(ev)); end
+                    n = 0
+                    for t in [string(e) for e in x["evidence"] if endswith(string(e), "r1-ratio-table.tsv")], line in (isfile(joinpath(PIN_ROOT, t)) ? eachline(joinpath(PIN_ROOT, t)) : String[])
+                        g = split(line, '\t'); (length(g) >= 13 && g[1] == name && g[2] == rid && g[3] == strip(string(x["case"]))) || continue
+                        n += 1
+                        (length(split(g[12], ';')) == 20 && something(tryparse(Float64, g[9]), 0.0) >= 1.0 && startswith(g[13], "FOUND")) || push!(bad, "$nf: the ratio table does not show R1 for $(x["case"]), element $(g[4])")
+                    end
+                    n > 0 || push!(bad, "$nf: the ratio table has no row for $name / $rid / $(x["case"])")
+                end
+            catch err
+                push!(bad, "$nf is not in the expected form: $(first(split(sprint(showerror, err), '\n')))")
+            end
+        end
+    end
     # the Mac-only notice of the rma.ls path
     wantls = Set(["PermutestRmaUni", "Rma", "RmaLs", "SummaryRma", "SummaryRmaX", "anova", "anova_list", "as_data_frame", "as_data_frame_anova", "as_data_frame_list_anova", "as_data_frame_list_confint", "as_data_frame_vif", "coef", "confint", "fitstats", "permutest", "permutest_ls", "plot_profile", "predict", "profile", "profile_rma_ls", "se", "se_rma", "update", "update_rma", "vcov", "vcov_mat"])
     pagesofE = Dict{String,String}()
