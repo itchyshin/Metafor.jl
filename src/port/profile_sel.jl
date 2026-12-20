@@ -128,10 +128,10 @@ Adapted from the R help page for `profile.rma` (metafor 5.3-4, pinned commit 003
 """
 function profile_selmodel(f::RmaUniSelmodel; tau2=nothing, delta=nothing, xlim=nothing, ylim=nothing, steps=20,
                           lltol=1e-3, exp::Bool=false, progbar::Bool=false, plot::Bool=false, parallel="no", ncpus=1, cl=nothing)
-    parallel in ("no", "snow", "multicore") || throw(ArgumentError("'arg' should be one of “no”, “snow”, “multicore”"))
     f.betaspec && throw(ProfileError("Cannot profile when one or more beta values were fixed."))
     (f.decreasing || f.type == "stepcon") && throw(ProfileError("Method not currently implemented for this type of model."))
     st, stepseq = steps_arg(steps)
+    Metafor.InfluenceFamily._chk_par_mv(parallel, ncpus, cl)   # R: match.arg(parallel), the ncpus switches and "Argument 'ncpus' must be >= 1." (after the steps checks, as in R); the fits run serially
     (stepseq && xlim === nothing) && (xlim = [minimum(st), maximum(st)])
     fe = f.method in FE
     if tau2 === nothing && delta === nothing

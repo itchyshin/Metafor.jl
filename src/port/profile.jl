@@ -4,7 +4,7 @@
 # (pinned commit 0031b3e: profile.rma.uni.r, profile.rma.mv.r, misc.func.hidden.profile.r).
 # Original R code Copyright (C) Wolfgang Viechtbauer; the original is GPL (>= 2); this file is distributed with the package under GPL-2.0-only.
 # Results are Dict{String,Any} keyed by R's names. No plotting (plot.profile.rma belongs to the plot functions);
-# parallel / progbar / ncpus / cl are accepted and ignored. The Julia RmaMv keeps no 'random' / 'data', so
+# parallel / ncpus are checked as R checks them (match.arg, the ncpus switches, ncpus >= 1); the fits run serially; progbar / cl are accepted and ignored. The Julia RmaMv keeps no 'random' / 'data', so
 # profile_rma_mv needs `refit(; sigma2, tau2, rho, gamma2, phi)` that refits the model with those arguments.
 # Include inside Metafor (`include("profile.jl")`) or after it in Main; both resolve `..Metafor`.
 
@@ -89,10 +89,10 @@ R's `profile.rma.uni(x, xlim, ylim, steps, lltol, plot=FALSE, sqrt=, exp=)`. Key
 """
 function profile_rma_uni(x::RmaUni; xlim=nothing, ylim=nothing, steps=20, lltol=1e-3, progbar=true, parallel="no",
                          ncpus=1, cl=nothing, plot=false, sqrt::Bool=false, exp::Bool=false)
-    parallel in ("no", "snow", "multicore") || throw(ArgumentError("'arg' should be one of “no”, “snow”, “multicore”"))
     wl = String[]
     x.method in ("FE", "EE", "CE") && throw(ProfileError("Cannot profile tau^2 parameter for equal/fixed-effects models."))
     st, stepseq = _steps(steps)
+    Metafor.InfluenceFamily._chk_par_mv(parallel, ncpus, cl)   # R: match.arg(parallel), the ncpus switches and "Argument 'ncpus' must be >= 1." (after the steps checks, as in R); the fits run serially
     tau2 = float(first(x.tau2))
     if stepseq && xlim === nothing
         xlim = [minimum(st), maximum(st)]
@@ -172,6 +172,7 @@ function profile_rma_mv(x::RmaMv; refit, sigma2=nothing, tau2=nothing, rho=nothi
                         xlim=nothing, ylim=nothing, steps=20, lltol=1e-3, progbar=true, parallel="no", ncpus=1,
                         cl=nothing, plot=false, exp::Bool=false)
     st, stepseq = _steps(steps)
+    Metafor.InfluenceFamily._chk_par_mv(parallel, ncpus, cl)   # R: match.arg(parallel), the ncpus switches and "Argument 'ncpus' must be >= 1." (after the steps checks, as in R); the fits run serially
     given = [(nm, v) for (nm, v) in zip(COMPS, (sigma2, tau2, rho, gamma2, phi)) if v !== nothing]
     on = Dict("sigma2" => x.withS, "tau2" => x.withG, "rho" => x.withG, "gamma2" => x.withH, "phi" => x.withH)
     if isempty(given)
