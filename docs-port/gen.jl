@@ -2211,6 +2211,11 @@ let
         n == want || error("$fn: $n removals read, $want expected (closed list)")
     end
 end
+# 20 Dec 2026 (merge p100): a noise summary is printed for the first time once its name is Measured (Rma: "Metafor.jl a26e4d0"); the site check wants a Julia commit marked "local commit".
+# noise_wire.json is pinned, so the printed summary is reworded here.
+for (_, w) in NOISE_WIRE
+    w isa AbstractDict && haskey(w, "summary") && (w["summary"] = replace(string(w["summary"]), r"Metafor\.jl ([0-9a-f]{7})\b" => s"local commit \1"))
+end
 # 16 Dec 2026 (merge C, owner decision of 16 Dec 2026): setaside_wire_removals_glmm_16dec.json drops pinned set-aside entries whose case matches R in the rerun of its record (rma_glmm lane L2); the wire is never edited.
 # The build STOPS if a removal names a case that is not in the wire at that point, if an entry has no reason or no evidence file, if the record is not a fresh record, or if, after the removals, the entries left for
 # a name and record (set-aside and R noise, distinct case ids) are not exactly as many as the record's unmatched cases (so a case that still fails can not be dropped by mistake).

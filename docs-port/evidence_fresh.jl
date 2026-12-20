@@ -115,7 +115,7 @@ const P100_COPIES = Dict("jl-w2-result-classes-r4-j24" => ("rerun/result-classes
                          "jl-w2-listrma-coercion-thin-r3-j24" => ("rerun/list-coercion/evidence-jl-w2-listrma-coercion-thin-r3-j21-fresh.jl", nothing),
                          "jl-fits-j24" => ("rerun/fits/evidence-jl-fits-fresh.jl", nothing),
                          "jl-fit-prints-sel-r2-r3-fix1-j24" => ("print-token/evidence-print-token-p100-fresh.jl", ["rtext_fresh"]))
-const P100_SRC = ". The figures of this record come from a rerun of the Julia side on 20 December 2026 at Julia commit 5fedd0e on macOS arm64 with the default paths (a copy of the record is kept with the site's records)"
+const P100_SRC = ". The figures of this record come from a rerun of the Julia side on 20 December 2026 on local commit 5fedd0e on macOS arm64 with the default paths (a copy of the record is kept with the site's records)"
 const P100_BASIS = " BASIS OF THE 20 DECEMBER RERUN: every figure was measured on macOS arm64, where rma.ls fits, continuous selection models, rma.mv and the glmer() fits of rma_glmm follow R's order of arithmetic by default. On other systems, or where vecLib or R's own libRlapack is not found, the earlier arithmetic is used and the comparison with R behind this record was not run there."
 # 20 Dec 2026 (merge p100, owner ruling B1): the record of the new comparison with identical inputs (selmodel_identical_inputs_fresh) says that the two older cases are shown as replaced by it.
 # In the rerun of 20 Dec 2026 both older cases match R (records/p100/rerun/fits), so nothing is replaced; the sentence is reworded here, in the text the generator reads (the record file is not edited).
@@ -1105,6 +1105,10 @@ function _load_fresh()
         if occursin(joinpath("records", "p100"), srcfile)
             occursin("20 December 2026", src) || (src *= P100_SRC)
             occursin("BASIS OF TH", note) && occursin("20 December", note) || occursin("METAFOR_SEL_VECLIB", note) || (note *= P100_BASIS)
+            # the site check rejects branch names and a commit sha not marked "local commit"; the record copies are pinned, so the text is changed here
+            _p100w(x) = replace(x, " (jl-merge-g2-20dec)" => "", "at Julia commit 5fedd0e" => "on local commit 5fedd0e")
+            src = _p100w(src); note = _p100w(note)
+            e = Ev(e.id, e.title, e.names, e.loose, e.rcases, _p100w(e.julia), _p100w(e.gaps), e.source, e.note)
         end
         # 19 Dec 2026 (merge E): a record file of the five lanes rerun on the merged tree (planning/w5/julia-merge-e-19dec/lanes) keeps the text of its lane, figures from the rerun; one factual sentence and the basis of the measurement are added
         if id == "argsweep_rma_glmm_fresh" && isfile(joinpath(@__DIR__, "records", "evidence-20dec", "argsweep-glmm", "evidence-jl-argsweep-fresh-r4-12dec.jl"))
