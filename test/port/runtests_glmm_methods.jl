@@ -233,7 +233,8 @@ function run_method(c)
         elseif fn in ("nobs.rma", "df.residual.rma")
             return Float64(val) == rvec(want)[1] ? MRes(id, fn, :match, "") : MRes(id, fn, :unmatched, "got $val want $(rvec(want)[1])")
         else
-            g = val isa AbstractArray ? vec(Float64.(val)) : [Float64(val)]
+            numbers = val isa MP.NamedVec ? val.values : val
+            g = numbers isa AbstractArray ? vec(Float64.(numbers)) : [Float64(numbers)]
             okk, mx, _ = gapstats(g, rvec(want); rtol, atol)
             return okk ? MRes(id, fn, :match, "") : MRes(id, fn, :unmatched, "gap $(round(mx; sigdigits=3))")
         end
