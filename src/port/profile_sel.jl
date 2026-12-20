@@ -157,7 +157,7 @@ function profile_selmodel(f::RmaUniSelmodel; tau2=nothing, delta=nothing, xlim=n
     (tau2 !== nothing && (tau2[1] > 1 || tau2[1] <= 0)) && throw(ProfileError("No such 'tau2' component in the model."))
     (delta !== nothing && (delta[1] > f.deltas || delta[1] <= 0)) && throw(ProfileError("No such 'delta' component in the model."))
     (delta !== nothing && f.delta_fix[Int(delta[1])]) && throw(ProfileError("Specified 'delta' component was fixed."))
-    z = quantile(Normal(), 0.995)
+    z = Metafor._selr_qnorm(0.995, quantile(Normal(), 0.995))
     if tau2 !== nothing
         comp = "tau2"; pos = 0; vc = f.tau2
     else

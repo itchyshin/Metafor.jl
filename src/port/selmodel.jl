@@ -174,12 +174,17 @@ function _sel_optim_numgrad(fn, p, ndeps)
 end
 
 """
-    _sel_optim_bfgs(fn, par; maxit=100, reltol=sqrt(eps()), abstol=-Inf, ndeps=1e-3)
+    _sel_optim_bfgs(fn, par; maxit=100, reltol=sqrt(eps()), abstol=-Inf, ndeps=1e-3, fused=false)
 
 R's `optim(par, fn, method = "BFGS")` with numerical gradient (vmmin from R's src/appl/optim.c).
 Returns `(par, value, counts, convergence)` as a NamedTuple (`convergence` 1 = maxit reached).
+`fused = true` evaluates the sums of vmmin() as the compiled routine of R 4.6.0 on macOS arm64 does (clang contracts
+`a * b + c` inside one C expression into a fused multiply-add; read from the disassembly of libR.dylib): the search
+direction, its projection on the gradient, the trial point, the acceptance bound, D1, D2 and the update of B. In the
+first inner sum of D2 the compiled loop adds the first 8 * floor(i / 8) rounded products one by one (a vector multiply)
+and fuses the rest. Used by selmodel() when its R-order path is on (sel_rorder.jl).
 """
-function _sel_optim_bfgs(fn, par; maxit::Int=100, reltol=sqrt(eps(Float64)), abstol=-Inf, ndeps=1e-3)
+function _sel_optim_bfgs(fn, par; maxit::Int=100, reltol=sqrt(eps(Float64)), abstol=-Inf, ndeps=1e-3, fused::Bool=false)
     stepredn = 0.2; acctol = 1e-4; reltest = 10.0
     b = float.(collect(par)); n = length(b)
     f = fn(b)
@@ -201,10 +206,17 @@ function _sel_optim_bfgs(fn, par; maxit::Int=100, reltol=sqrt(eps(Float64)), abs
         gradproj = 0.0
         for i in 1:n
             s = 0.0
-            for j in 1:i; s -= B[i, j] * g[j]; end
-            for j in i+1:n; s -= B[j, i] * g[j]; end
-            t[i] = s
-            gradproj += s * g[i]
+            if fused
+                for j in 1:i; s = fma(-B[i, j], g[j], s); end
+                for j in i+1:n; s = fma(-B[j, i], g[j], s); end
+                t[i] = s
+                gradproj = fma(s, g[i], gradproj)
+            else
+                for j in 1:i; s -= B[i, j] * g[j]; end
+                for j in i+1:n; s -= B[j, i] * g[j]; end
+                t[i] = s
+                gradproj += s * g[i]
+            end
         end
         if gradproj < 0.0
             steplength = 1.0
@@ -213,14 +225,14 @@ function _sel_optim_bfgs(fn, par; maxit::Int=100, reltol=sqrt(eps(Float64)), abs
                 count = 0
                 bn = zeros(n)
                 for i in 1:n
-                    bn[i] = X[i] + steplength * t[i]
+                    bn[i] = fused ? fma(steplength, t[i], X[i]) : X[i] + steplength * t[i]
                     reltest + X[i] == reltest + bn[i] && (count += 1)
                 end
                 b = bn
                 if count < n
                     f = fn(b)
                     funcount += 1
-                    accpoint = isfinite(f) && (f <= Fmin + gradproj * steplength * acctol)
+                    accpoint = isfinite(f) && (f <= (fused ? fma(gradproj * steplength, acctol, Fmin) : Fmin + gradproj * steplength * acctol))
                     accpoint || (steplength *= stepredn)
                 end
                 (count == n || accpoint) && break
@@ -239,20 +251,37 @@ function _sel_optim_bfgs(fn, par; maxit::Int=100, reltol=sqrt(eps(Float64)), abs
                 for i in 1:n
                     t[i] = steplength * t[i]
                     c[i] = g[i] - c[i]
-                    D1 += t[i] * c[i]
+                    D1 = fused ? fma(t[i], c[i], D1) : D1 + t[i] * c[i]
                 end
                 if D1 > 0
                     D2 = 0.0
                     for i in 1:n
                         s = 0.0
-                        for j in 1:i; s += B[i, j] * c[j]; end
-                        for j in i+1:n; s += B[j, i] * c[j]; end
-                        Xv[i] = s
-                        D2 += s * c[i]
+                        if fused
+                            nv = 8 * (i ÷ 8)
+                            for j in 1:nv; s += B[i, j] * c[j]; end
+                            for j in nv+1:i; s = fma(B[i, j], c[j], s); end
+                            for j in i+1:n; s = fma(B[j, i], c[j], s); end
+                            Xv[i] = s
+                            D2 = fma(s, c[i], D2)
+                        else
+                            for j in 1:i; s += B[i, j] * c[j]; end
+                            for j in i+1:n; s += B[j, i] * c[j]; end
+                            Xv[i] = s
+                            D2 += s * c[i]
+                        end
                     end
                     D2 = 1.0 + D2 / D1
-                    for i in 1:n, j in 1:i
-                        B[i, j] += (D2 * t[i] * t[j] - Xv[i] * t[j] - t[i] * Xv[j]) / D1
+                    if fused
+                        for i in 1:n, j in 1:i
+                            u = fma(D2 * t[i], t[j], -(Xv[i] * t[j]))
+                            u = fma(-t[i], Xv[j], u)
+                            B[i, j] += u / D1
+                        end
+                    else
+                        for i in 1:n, j in 1:i
+                            B[i, j] += (D2 * t[i] * t[j] - Xv[i] * t[j] - t[i] * Xv[j]) / D1
+                        end
                     end
                 else
                     ilast = gradcount
@@ -511,7 +540,7 @@ function _sel_optim_dispatch(method, fn, par; kw...)
         return (par=r.par, value=r.value, counts=r.counts, convergence=r.convergence, message=r.message)
     end
     method == "Brent" && error("method = \"Brent\" is only available for one-dimensional optimization")
-    _sel_optim_bfgs(fn, par; (k => v for (k, v) in kw if k in (:maxit, :reltol, :abstol, :ndeps))...)
+    _sel_optim_bfgs(fn, par; (k => v for (k, v) in kw if k in (:maxit, :reltol, :abstol, :ndeps, :fused))...)
 end
 
 # ---------------------------------------------------------------- helpers (R: misc.func.hidden.selmodel.r)
@@ -861,6 +890,11 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     end
 
     meth = x.method
+    # R-order path (sel_rorder.jl): used for the continuous selection functions with the default optimizer (optim, BFGS) when the
+    # input model was fitted with R's default settings (no user weights, no fixed tau^2, default threshold and iteration limit),
+    # so that the start of the fit can be R's. Every other fit takes the portable path unchanged.
+    rstart_ok = _selr_on() && !(type_ in ("stepfun", "stepcon", "trunc", "truncest")) && _selr_default_fit(x) &&
+                !any(kv -> startswith("optimizer", first(kv)) || startswith("optmethod", first(kv)), con_in)
     if !(meth in ("FE", "EE", "CE", "ML"))
         x = try
             with_logger(NullLogger()) do
@@ -874,6 +908,18 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
             error("Could not refit input model using method='ML'.")
         end
         meth = "ML"
+    end
+    # beta and tau^2 of the start fit as R's rma.uni() computes them (to the last bit on macOS arm64).
+    # The start is the object's own beta and tau^2, as in R; R's rounding replaces them only when they are that fit (a profile or
+    # confint refit passes the selection model's estimates in an object with method "ML", and those stay the start).
+    rstart = nothing
+    ron = rstart_ok           # this fit runs in R's arithmetic
+    if ron
+        rstart = _selr_start_fit(collect(Float64, x.yi), collect(Float64, x.vi), Matrix{Float64}(x.X), meth)
+        if rstart !== nothing
+            near(a, b) = abs(a - b) <= 1e-12 + 1e-8 * abs(b)
+            (length(rstart[1]) == length(x.beta) && all(near.(vec(x.beta), rstart[1])) && near(x.tau2, rstart[2])) || (rstart = nothing)
+        end
     end
     fe = meth in ("FE", "EE", "CE")
     tau2_arg = tau2 === nothing ? (fe ? 0.0 : (x.tau2_fix ? float(x.tau2) : NaN)) : float(tau2)
@@ -895,7 +941,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
         preci = ones(k)
     end
     if pval === nothing
-        pvals = _selmodel_pval(yi, vi, alternative)
+        pvals = ron ? [_selr_pval(yi[i], sqrt(vi[i]), alternative) for i in eachindex(yi)] : _selmodel_pval(yi, vi, alternative)
     else      # R: the length is checked against x$k.all, then .getsubset(pvals, x$subset) and pvals[x$not.na]
         # (a `missing` value is R's NA, as NaN is)
         pvals = Float64[ismissing(v) ? NaN : Float64(v) for v in (pval isa Union{Number,Missing} ? [pval] : pval)]
@@ -1020,7 +1066,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
         # R: optim() warns about control names it does not know; the main fit runs under suppressWarnings, the
         # tau^2 = 0 fit (warn = true here) does not
         warn && !use_nlminb && !isempty(unknown_optnames) && @warn "unknown names in control: $(join(unknown_optnames, ", "))"
-        use_nlminb || return _sel_optim_dispatch(con["optmethod"], fn, par; optkw...)
+        use_nlminb || return _sel_optim_dispatch(con["optmethod"], fn, par; optkw..., fused=ron)
         # R: nlminb() warns about control names it does not know (the main fit runs under suppressWarnings, the tau^2 = 0
         # fit does not); the text is R's, singular or plural by the number of control elements
         if warn && !isempty(optraw)
@@ -1065,13 +1111,13 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
             isd[j] || (X[:, j] = (X[:, j] .- mean(X[:, j])) ./ std(X[:, j]))
         end
     end
-    beta_init = con["beta_init"] === nothing ? copy(x.beta) : collect(Float64, con["beta_init"] isa Number ? [con["beta_init"]] : con["beta_init"])
+    beta_init = con["beta_init"] === nothing ? (rstart === nothing ? copy(x.beta) : copy(rstart[1])) : collect(Float64, con["beta_init"] isa Number ? [con["beta_init"]] : con["beta_init"])
     length(beta_init) == p || throw(ArgumentError("Length of the 'beta.init' argument ($(length(beta_init))) does not match the actual number of parameters ($p)."))
     mX === nothing || (beta_init = mX \ beta_init)
     tau2_max = float(con["tau2_max"])
     x.tau2 >= tau2_max && throw(ArgumentError("Value of 'tau2.max' must be > tau^2 value."))
     if con["tau2_init"] === nothing
-        tau2_init = log(x.tau2 + 1e-3)
+        tau2_init = ron ? _selr_log((rstart === nothing ? x.tau2 : rstart[2]) + 1e-3) : log(x.tau2 + 1e-3)
     else
         t2i = collect(Float64, con["tau2_init"] isa Number ? [con["tau2_init"]] : con["tau2_init"])      # R's checks
         length(t2i) == 1 || throw(ArgumentError("Argument 'tau2.init' should specify a single value."))
@@ -1169,8 +1215,23 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     end
     ctx = (; yi, vi, X, preci, subset=subset_v, p, pvals, deltas, mapfun, delta_min, delta_max, decreasing, tau2_max,
            steps=steps_v, pgrp, alternative, pval_min, type=type_, wi=_wi_factory(type_), rel_tol=float(intctrl["rel_tol"]),
-           subdivisions=Int(intctrl["subdivisions"]))
-    llfun = td[:ll] == :cont ? _sel_ll_cont : td[:ll] == :stepfun ? _sel_ll_stepfun : _sel_ll_trunc
+           subdivisions=Int(intctrl["subdivisions"]), XR=Matrix{Float64}(X), wiR=_selr_wi_factory(type_, true),
+           wiRv=_selr_wi_factory(type_, false))
+    # .selmodel.ll.cont in R's arithmetic when the R-order path is on (sel_rorder.jl); the step-function and truncation
+    # likelihoods keep the portable arithmetic
+    llfun0 = td[:ll] == :cont ? (ron ? _selr_ll_cont : _sel_ll_cont) : td[:ll] == :stepfun ? _sel_ll_stepfun : _sel_ll_trunc
+    # test hook: every evaluation (parameters, value; `nothing` for an error) goes to _SEL_TRACE[] when it is set
+    llfun = _SEL_TRACE[] === nothing ? llfun0 : function (par, a...; dofit=false)
+        dofit && return llfun0(par, a...; dofit=true)
+        v = try
+            llfun0(par, a...)
+        catch e
+            _SEL_TRACE[](collect(Float64, par), nothing)
+            rethrow(e)
+        end
+        _SEL_TRACE[](collect(Float64, par), v)
+        v
+    end
 
     par0 = [beta_init; tau2_init; delta_init_t]
     opt = try
@@ -1216,10 +1277,14 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
             @warn "Error when trying to compute the Hessian."; nothing
         end
         if Hh !== nothing
-            iH = try
-                ch = cholesky(Hermitian(Hh)); inv(ch)
-            catch
-                nothing
+            iH = if ron
+                _selr_chol2inv(Hh)                       # R: chol2inv(chol(H[hest, hest])) by libRlapack
+            else
+                try
+                    ch = cholesky(Hermitian(Hh)); inv(ch)
+                catch
+                    nothing
+                end
             end
             if iH === nothing || !all(isfinite, iH)
                 @warn "Error when trying to invert the Hessian."

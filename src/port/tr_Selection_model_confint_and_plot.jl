@@ -193,7 +193,7 @@ function confint_selmodel(f::RmaUniSelmodel; parm=nothing, level=nothing, fixed:
         vc_lb = NaN; vc_ub = NaN; lb_conv = false; ub_conv = false
         con["vc.min"] > vc && throw(SelmodelCIError("Lower bound of interval to be searched must be <= estimated value of component."))
         con["vc.max"] < vc && throw(SelmodelCIError("Upper bound of interval to be searched must be >= estimated value of component."))
-        objective = Distributions.quantile(Distributions.Chisq(1), 1 - lev)
+        objective = Metafor._selr_qchisq(1 - lev, 1.0, Distributions.quantile(Distributions.Chisq(1), 1 - lev))
         obj = Metafor.ProfileLikelihoodSel.selobj(f)
         g(v) = _selci_profile_ci(v, f, obj, comp, pos, objective)
         tol = float(con["tol"]); maxit = Int(con["maxiter"])
