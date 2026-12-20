@@ -1914,9 +1914,9 @@ end
 function _tau2_index(x::RmaMv, lv, kn=nothing)
     lv = lv isa AbstractVector || lv isa Tuple ? collect(lv) : [lv]
     idx = [l isa Integer ? Int(l) : findfirst(==(string(l)), x.g_levels_f) for l in lv]
-    any(isnothing, idx) && throw(ArgumentError("Non-existing levels specified via 'tau2_levels' argument."))
-    any(i -> i < 1 || i > x.g_nlevels_f[1], idx) && throw(ArgumentError("Non-existing tau^2 values specified via 'tau2_levels' argument."))
+    any(isnothing, idx) && throw(ArgumentError("Non-existing levels specified via 'tau2.levels' argument."))
+    any(i -> i < 1 || i > x.g_nlevels_f[1], idx) && throw(ArgumentError("Non-existing tau^2 values specified via 'tau2.levels' argument."))
     kn !== nothing && length(idx) == 1 && (idx = fill(idx[1], kn))
-    kn !== nothing && length(idx) != kn && throw(ArgumentError("Length of the 'tau2_levels' argument does not match the number of predicted values ($kn)."))
+    kn !== nothing && length(idx) != kn && throw(ArgumentError("Length of the 'tau2.levels' argument ($(length(idx))) does not match the number of predicted values ($kn)."))
     return idx
 end

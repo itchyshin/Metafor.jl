@@ -162,15 +162,15 @@ function _rd_levels_idx(lv, table, nlev, k_new, what, wh)
     lv = collect(lv)
     if all(z -> z isa Real && !(z isa Bool), lv)
         lv = Int.(round.(lv))
-        (any(<(1), lv) || any(>(nlev), lv)) && throw(ArgumentError("Non-existing $(what == "tau2" ? "tau^2" : "gamma^2") values specified via '$(what)_levels' argument."))
+        (any(<(1), lv) || any(>(nlev), lv)) && throw(ArgumentError("Non-existing $(what == "tau2" ? "tau^2" : "gamma^2") values specified via '$(what).levels' argument."))
         idx = lv
     else
         idx = _rd_pmatch(lv, table)
-        any(isnothing, idx) && throw(ArgumentError("Non-existing levels specified via '$(what)_levels' argument."))
+        any(isnothing, idx) && throw(ArgumentError("Non-existing levels specified via '$(what).levels' argument."))
         idx = Int.(idx)
     end
     length(idx) == 1 && (idx = fill(idx[1], k_new))
-    length(idx) == k_new || throw(ArgumentError("Length of the '$(what)_levels' argument ($(length(idx))) does not match the number of predicted values ($k_new)."))
+    length(idx) == k_new || throw(ArgumentError("Length of the '$(what).levels' argument ($(length(idx))) does not match the number of predicted values ($k_new)."))
     return idx
 end
 
@@ -219,9 +219,9 @@ function _rd_predict_core(x::RmaMv; newmods=nothing, intercept=nothing, tau2_lev
                     gl = x.gamma2s == 1 ? fill(1, k_new) : repeat(hlev; outer=x.tau2s)
                 end
                 ((tl !== nothing && gl === nothing) || (tl === nothing && gl !== nothing)) &&
-                    throw(ArgumentError("Either specify both of 'tau2_levels' and 'gamma2_levels' or neither."))
+                    throw(ArgumentError("Either specify both of 'tau2.levels' and 'gamma2.levels' or neither."))
                 if tl !== nothing && gl !== nothing
-                    length(tl) == length(gl) || throw(ArgumentError("Length of 'tau2_levels' and 'gamma2_levels' are not the same."))
+                    length(tl) == length(gl) || throw(ArgumentError("Length of 'tau2.levels' and 'gamma2.levels' are not the same."))
                     k_new = length(tl); X_new = ones(k_new, 1)
                 end
             else
