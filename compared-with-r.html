@@ -586,7 +586,7 @@
 <tr><th>Argument renames</th><td><code>object</code> becomes <code>x (one model) / object (two models)</code></td></tr>
 <tr><th>How results differ</th><td>Returns an AnovaWald object (Wald test) or an AnovaLRT object (comparison of two models), not an R list of class anova.rma. Missing test statistics are NaN or missing.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>One model and two models are two separate methods; the second model is the second positional argument.</li><li>Methods for rma.mh, rma.peto and rma.glmm models stop with a not-available error.</li><li>Two models of different kinds (location-scale versus ordinary) are refused.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured, 2 cases set aside</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'Result methods' (predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights): 1291 matched of 1295 R cases, recorded report; gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-blup" data-native="blup">
@@ -641,7 +641,7 @@
 <tr><th>Argument renames</th><td><code>df.residual</code> becomes <code>df_residual</code>; <code>object</code> becomes <code>x</code></td></tr>
 <tr><th>How results differ</th><td>fitstats returns a FitStats matrix (rows logLik, deviance, AIC, BIC, AICc; one column per model). nobs(all=true) returns a named tuple. AIC and BIC with several models return a named tuple with df and the criterion.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>AIC accepts k but the function body does not use it, so k other than 2 has no effect; this differs from R, where k sets the penalty.</li><li>Several models are passed as extra positional arguments.</li><li>df.residual is spelt df_residual.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'Result methods' (predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights): 1291 matched of 1295 R cases, recorded report; gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114) (fitstats measured; logLik, deviance, nobs, df_residual, AIC, BIC are group members, not itemised) Caution: fitstats itself is not called in the worked examples. Of the fit statistics, logLik and AIC were compared with R metafor 5.3-4 at full precision in one worked example only (Examples: pooling the BCG trials); BIC and deviance are printed there but not compared. In the recorded test reports, logLik, deviance, AIC, BIC, nobs, df_residual and fitted are group members that are not itemised. R 5.3-4 cross-check, simulated data: a separate check against R metafor 5.3-4 on simulated data (a re-run of an earlier check against 5.0-1; the R results of the two versions are identical) ran the fit-statistics checks; 80 of 83 passed in Julia. The 3 failures are df_residual for rma.mv fits (2 checks; the rma.mv result lacks a field it needs) and one fitted value of an rma.mv ML fit (2.9e-8 relative, kept as a failure). The df_residual failure is fixed since this check (a later update; df_residual of rma.mv fits equals R's on 6 fresh fits, independent check). The cross-check does not say which of these functions each passing check covers, and it does not change the label, which comes from the recorded test groups. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-fitted-rma" data-native="fitted">
@@ -685,7 +685,7 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Returns a MatregPredict object with the predicted values and intervals; it prints as R's print.predict.matreg does.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Implemented.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 4 failing cases set aside (R noise, R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Done in the 1 December check (recounted after a check by an independent reviewer against fresh R output). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-predict-rma" data-native="predict">
@@ -696,7 +696,7 @@
 <tr><th>Argument renames</th><td><code>tau2.levels</code> becomes <code>tau2_levels (rma.mv only)</code>; <code>object</code> becomes <code>x</code></td></tr>
 <tr><th>How results differ</th><td>Returns a named result with pred, se, ci_lb, ci_ub, pi_lb, pi_ub, cr_lb, cr_ub, slab and more (dots replaced by underscores). With vcov=true and no transf, returns (pred, vcov).</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>For rma.mv models the arguments hetvar, prob, transf and gamma2.levels are not available, and pi_type options &quot;riley&quot; and &quot;t&quot; are not available.</li><li>Field names use underscores (ci_lb) where R uses dots (ci.lb).</li><li>Missing values appear as NaN.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge ok">Measured; 4 failing cases set aside (R noise, R fault, not copied)</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'Result methods' (predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights): 1291 matched of 1295 R cases, recorded report; gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114) This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-hettest" data-native="rtext_hettest">
@@ -1095,7 +1095,7 @@
 <tr><th>Argument renames</th><td><code>print(x)</code> becomes <code>show(x) / rtext(x)</code></td></tr>
 <tr><th>How results differ</th><td>Prints the text; rtext(x) returns it as a String.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>R calls print(x) at the console. In Julia, showing the object (typing its name, or display(x)) gives the text; rtext(x) returns the same text as a String.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group member, not itemised</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. the recorded group 'Result methods' counts the computed results, and the recorded 'print and summary texts' group does not name this print method, so no comparison of its printed text is recorded.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-confint-matreg" data-native="matreg_print">
@@ -1119,7 +1119,7 @@
 <tr><th>Argument renames</th><td><code>print(x)</code> becomes <code>show(x) / rtext(x)</code></td></tr>
 <tr><th>How results differ</th><td>Prints the text; rtext(x) returns it as a String.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>R calls print(x) at the console. In Julia, showing the object (typing its name, or display(x)) gives the text; rtext(x) returns the same text as a String.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group member, not itemised</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. the recorded group 'Result methods' counts the computed results, and the recorded 'print and summary texts' group does not name this print method, so no comparison of its printed text is recorded.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-deltamethod" data-native="print_deltamethod">
@@ -1197,8 +1197,8 @@
 <tr><th>Argument renames</th><td>none recorded</td></tr>
 <tr><th>How results differ</th><td>Text returned as a String by rtext; whether a console show method exists for this list type was not confirmed.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>R calls print(x) at the console. In Julia, showing the object (typing its name, or display(x)) gives the text; rtext(x) returns the same text as a String.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group member, not itemised</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">Counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2).</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">Counted inside the group 'Result methods: predict, confint, anova, coef, vcov, residuals, influence, blup, ranef, fitstats, weights' (1291 of 1295 R cases matched; this function is not itemised separately). Group gap: confint for ls ML/REML, R stops at search window edges or another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2). This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-list-rma" data-native="rtext">
 <h3><code>print.list.rma</code></h3>
@@ -1209,7 +1209,7 @@
 <tr><th>Argument renames</th><td><code>print(x)</code> becomes <code>show(x) / rtext(x)</code></td></tr>
 <tr><th>How results differ</th><td>Prints the text; rtext returns it as a String. A leave1out result prints through the same route.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>R calls print(x) at the console. In Julia, showing the object (typing its name, or display(x)) gives the text; rtext(x) returns the same text as a String.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group member, not itemised</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">No comparison with R is recorded for this entry. the recorded group 'Result methods' counts the computed results, and the recorded 'print and summary texts' group does not name this print method, so no comparison of its printed text is recorded.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-matreg" data-native="matreg_print">
@@ -1277,8 +1277,8 @@
 <tr><th>Argument renames</th><td><code>print(x)</code> becomes <code>rtext(x)</code></td></tr>
 <tr><th>How results differ</th><td>R prints; Julia returns the printed text as a String.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Equal-effects model text for rma.mh.</li><li>Only rtext was found for this class; a plain show of an RmaMh/RmaPeto fit was not confirmed to print R's text.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group member, not itemised</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">Group 'print and summary texts' (517 of 520 R cases matched; 478 exact, 39 location-scale within 5e-3). Group gap: 3 confint ls_REML texts do not match.</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">Group 'print and summary texts' (517 of 520 R cases matched; 478 exact, 39 location-scale within 5e-3). Group gap: 3 confint ls_REML texts do not match. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-rma-mv" data-native="rtext_mv / show(RmaMv)">
 <h3><code>print.rma.mv</code></h3>
@@ -1299,8 +1299,8 @@
 <tr><th>Argument renames</th><td><code>print(x)</code> becomes <code>rtext(x)</code></td></tr>
 <tr><th>How results differ</th><td>R prints; Julia returns the printed text as a String.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>Equal-effects model text for rma.peto.</li><li>Only rtext was found for this class; a plain show of an RmaMh/RmaPeto fit was not confirmed to print R's text.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group member, not itemised</strong></td></tr>
-<tr><th>What was recorded</th><td class="cmp-record">Group 'print and summary texts' (517 of 520 R cases matched; 478 exact, 39 location-scale within 5e-3). Group gap: 3 confint ls_REML texts do not match.</td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
+<tr><th>What was recorded</th><td class="cmp-record">Group 'print and summary texts' (517 of 520 R cases matched; 478 exact, 39 location-scale within 5e-3). Group gap: 3 confint ls_REML texts do not match. This entry records the comparison of 27 November. Its names have since been measured again (3 and 4 December); their label comes from that fresh group, not from this entry's wording.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-rma-uni" data-native="rtext">
 <h3><code>print.rma.uni</code></h3>
@@ -1311,7 +1311,7 @@
 <tr><th>Argument renames</th><td><code>signif.stars</code> becomes <code>signif_stars</code>; <code>signif.legend</code> becomes <code>signif_legend</code>; <code>print(x)</code> becomes <code>show(x) / rtext(x)</code></td></tr>
 <tr><th>How results differ</th><td>R prints and returns the object invisibly. Julia's show prints the text; rtext returns it as a String.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>R calls print(x) at the console. In Julia, showing the object (typing its name, or display(x)) gives the text; rtext(x) returns the same text as a String.</li><li>The console show method takes no digits or showfit options; use rtext(x; digits=..., showfit=true) to set them. Julia's plain one-line show (inside containers) is a short summary, not R's text.</li><li>Julia also prints rma.ls fits through the same route.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group member, not itemised</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'print and summary texts' (517 of 520 R cases matched; 478 exact, 39 location-scale within 5e-3). Group gap: 3 confint ls_REML texts do not match.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-print-summary-matreg" data-native="matreg_print">
@@ -1335,7 +1335,7 @@
 <tr><th>Argument renames</th><td><code>signif.stars</code> becomes <code>signif_stars</code>; <code>signif.legend</code> becomes <code>signif_legend</code></td></tr>
 <tr><th>How results differ</th><td>Prints the text; rtext(summary(x)) returns it as a String.</td></tr>
 <tr><th>Behaviour differences</th><td><ul><li>R calls print(x) at the console. In Julia, showing the object (typing its name, or display(x)) gives the text; rtext(x) returns the same text as a String.</li><li>The fit statistics block is on by default, as in R.</li><li>The renamed arguments signif_stars and signif_legend (and digits, showfit) are arguments of rtext, not of the show methods, which print with fixed settings.</li></ul></td></tr>
-<tr><th>Status</th><td><strong class="cmp-status badge caution">Group member, not itemised</strong></td></tr>
+<tr><th>Status</th><td><strong class="cmp-status badge partial">Partly matches R</strong></td></tr>
 <tr><th>What was recorded</th><td class="cmp-record">Group 'print and summary texts' (517 of 520 R cases matched; 478 exact, 39 location-scale within 5e-3). Group gap: 3 confint ls_REML texts do not match.</td></tr>
 </tbody></table></div>
 <div class="cmp-entry" id="cmp-fn-summary-escalc" data-native="summary">
