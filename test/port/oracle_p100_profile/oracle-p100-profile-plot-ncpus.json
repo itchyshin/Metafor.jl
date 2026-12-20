@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "metafor": "5.3.4",
+    "R": "R version 4.6.0 (2026-04-24)"
+  },
+  "checks": {
+    "uni/mc0": "Argument 'ncpus' must be >= 1.",
+    "uni/mchalf": "Argument 'ncpus' must be >= 1.",
+    "uni/snow0": "ok",
+    "uni/no0": "ok",
+    "uni/mcpartial0": "Argument 'ncpus' must be >= 1.",
+    "uni/bad": "'arg' should be one of “no”, “snow”, “multicore”",
+    "uni/snowneg": "ok",
+    "uni/mcneg": "Argument 'ncpus' must be >= 1.",
+    "mv/mc0": "Argument 'ncpus' must be >= 1.",
+    "mv/mchalf": "Argument 'ncpus' must be >= 1.",
+    "mv/snow0": "ok",
+    "mv/no0": "ok",
+    "mv/mcpartial0": "Argument 'ncpus' must be >= 1.",
+    "mv/bad": "'arg' should be one of “no”, “snow”, “multicore”",
+    "mv/snowneg": "ok",
+    "mv/mcneg": "Argument 'ncpus' must be >= 1.",
+    "ls/mc0": "Argument 'ncpus' must be >= 1.",
+    "ls/mchalf": "Argument 'ncpus' must be >= 1.",
+    "ls/snow0": "ok",
+    "ls/no0": "ok",
+    "ls/mcpartial0": "Argument 'ncpus' must be >= 1.",
+    "ls/bad": "'arg' should be one of “no”, “snow”, “multicore”",
+    "ls/snowneg": "ok",
+    "ls/mcneg": "Argument 'ncpus' must be >= 1.",
+    "sel/mc0": "Argument 'ncpus' must be >= 1.",
+    "sel/mchalf": "Argument 'ncpus' must be >= 1.",
+    "sel/snow0": "ok",
+    "sel/no0": "ok",
+    "sel/mcpartial0": "Argument 'ncpus' must be >= 1.",
+    "sel/bad": "'arg' should be one of “no”, “snow”, “multicore”",
+    "sel/snowneg": "ok",
+    "sel/mcneg": "Argument 'ncpus' must be >= 1."
+  },
+  "plots": {
+    "uni": [
+      {
+        "x": [0.11969531281663803, 0.31324332598089494, 0.45029229594957193, 0.78088927908250583, 1.1114862622154398],
+        "y": [-13.975107263857794, -12.202371415493653, -12.422476731322323, -13.504736585269242, -14.591328901969208],
+        "ylab": "Restricted Log-Likelihood"
+      }
+    ],
+    "mv": [
+      {
+        "x": [0.016265486068903535, 0.065061944275614139, 0.097592916413421202, 0.17892034675793889, 0.26024777710245656],
+        "y": [-10.979911789815187, -7.9587240337109684, -8.2224498513299196, -9.4590357874841153, -10.604552099664931],
+        "ylab": "Restricted Log-Likelihood"
+      },
+      {
+        "x": [0.0081841292578027913, 0.032736517031211165, 0.049104775546816748, 0.090025421835830705, 0.13094606812484466],
+        "y": [-14.335565289333076, -7.9587240337109684, -8.6959746397729365, -12.58166845570056, -16.527757206767252],
+        "ylab": "Restricted Log-Likelihood"
+      }
+    ],
+    "ls": [
+      {
+        "x": [-7.2608616054432567, -3.1893446373569416, -1.1535861533137837, 0.8821723307293734, 4.9536892988156893],
+        "y": [-15.231211692212032, -12.549196183685392, -12.202366569329996, -12.627264323015176, -16.105902712550701],
+        "ylab": "Restricted Log-Likelihood"
+      },
+      {
+        "x": [-0.18099542362665361, -0.060477414735295512, -0.00021841028961647313, 0.060040594156062582, 0.18055860304742066],
+        "y": [-16.472520125814412, -12.616746690462552, -12.202366569329996, -12.588031391298593, -15.944739892580339],
+        "ylab": "Restricted Log-Likelihood"
+      }
+    ],
+    "sel": [
+      {
+        "x": [0, 0.21844367146823429, 0.25799431855457639, 0.43688734293646858, 0.65533101440470287],
+        "y": [-70.2221231801649, -12.675400950703951, -12.634649027078282, -13.009939747296148, -13.893301350895602],
+        "ylab": "Log-Likelihood"
+      },
+      {
+        "x": [0, 0.3988460907893267, 1.5064137374624458, 3.0128274749248916, 4.5192412123873371],
+        "y": [-12.665076348695457, -12.634649027078282, -12.888029745893473, -14.135025607307423, -16.517222296986873],
+        "ylab": "Log-Likelihood"
+      }
+    ]
+  }
+}
