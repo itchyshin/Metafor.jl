@@ -1700,7 +1700,7 @@ let
     nls == length(wantfilesE) || push!(bad, "only $nls ls-rorder notices found on the pages (expected $(length(wantfilesE)))")
     # COMPATIBILITY.md and News name what this merge changes by design
     cmE = joinpath(@__DIR__, "..", "COMPATIBILITY.md")
-    isfile(cmE) && (c = read(cmE, String); (occursin("runtests_j24_names_digits.jl", c) && occursin("runtests_j24_names_digits_ls17.jl", c) && occursin("fails one assertion", c)) || push!(bad, "COMPATIBILITY.md: the old j24 test that fails one assertion by design and its 17-digit copy are not named"))
+    isfile(cmE) && (c = read(cmE, String); (occursin("runtests_j24_names_digits.jl", c) && occursin("runtests_j24_names_digits_ls17.jl", c) && occursin("prints as -9.24", c)) || push!(bad, "COMPATIBILITY.md: the j24 test whose stored 15-digit inputs print the scale limit as -9.24 and its 17-digit copy are not named"))
     let q = joinpath(HTML, "news.html"); (isfile(q) && occursin("2026-12-19", read(q, String))) || push!(bad, "news.html: the entry of 2026-12-19 is missing"); end
 end
 
