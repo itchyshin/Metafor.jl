@@ -5,7 +5,7 @@
 # evaluation of every fit in R's call order, and for the fitted object. Off that platform only the switch logic and the
 # unchanged portable path are tested.
 # Oracle: oracle_sel_rorder/ (make_sel_rorder.R, R 4.6.0 arm64, session.txt).
-using Test, Logging
+using Test, Logging, Printf
 using Metafor
 const MS = Metafor
 const SDIR = joinpath(@__DIR__, "oracle_sel_rorder")
@@ -246,6 +246,31 @@ if Sys.isapple() && Sys.ARCH === :aarch64 && MS.MvROrder.available()
                 p = squiet(() -> c[2] == "tau2" ? MS.profile_selmodel(f; tau2=true, steps=5) : MS.profile_selmodel(f; delta=parse(Int, c[2][6:end]), steps=5))
                 @test sbits(collect(Float64, p[c[2] == "tau2" ? "tau2" : "delta"]), shx.(split(c[3], ',')))
                 @test sbits(collect(Float64, p["ll"]), shx.(split(c[4], ',')))
+            end
+        finally
+            MS.sel_rorder!(was)
+        end
+    end
+
+    @testset "stepcon uses the same SOLNP path when named explicitly" begin
+        yh, vh, _ = sdata("hack")
+        # W4's stored inputs are serialized at 15 significant digits.
+        stored(values) = [parse(Float64, @sprintf("%.15g", v)) for v in values]
+        base = MS.rma(stored(yh), stored(vh); method="ML", control=(threshold=1e-12, maxiter=1000))
+        args = (type="stepcon", steps=[0.025, 0.5, 1.0])
+        values(f) = [f.beta; f.tau2; f.delta; f.ll; f.LRT_tau2; f.LRTp_tau2]
+        was = MS.SelROrder.ON[]
+        try
+            for on in (true, false)
+                MS.sel_rorder!(on)
+                implicit = squiet(() -> MS.selmodel(base; args...))
+                explicit = squiet(() -> MS.selmodel(base; args..., control=(optimizer="solnp",)))
+                @test sbits(values(implicit), values(explicit))
+                if on
+                    # Pinned R 4.6.0, metafor 5.3-4 and Rsolnp 2.0.1 on these stored inputs.
+                    @test explicit.LRT_tau2 === 1.8003097551148386
+                    @test explicit.LRTp_tau2 > 0.05
+                end
             end
         finally
             MS.sel_rorder!(was)

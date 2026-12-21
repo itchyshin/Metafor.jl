@@ -895,8 +895,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     meth = x.method
     # The R-order path supports continuous models and stepcon with their default
     # optimizers when the base fit uses supported weighting and variance controls.
-    rstart_ok = _selr_on() && !(type_ in ("stepfun", "trunc", "truncest")) && _selr_supported_start(x) &&
-                !any(kv -> startswith("optimizer", first(kv)) || startswith("optmethod", first(kv)), con_in)
+    rstart_ok = _selr_on() && !(type_ in ("stepfun", "trunc", "truncest")) && _selr_supported_start(x)
     if !(meth in ("FE", "EE", "CE", "ML"))
         x = try
             with_logger(NullLogger()) do
@@ -910,20 +909,6 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
             error("Could not refit input model using method='ML'.")
         end
         meth = "ML"
-    end
-    # beta and tau^2 of the start fit as R's rma.uni() computes them (to the last bit on macOS arm64).
-    # The start is the object's own beta and tau^2, as in R; R's rounding replaces them only when they are that fit (a profile or
-    # confint refit passes the selection model's estimates in an object with method "ML", and those stay the start).
-    rstart = nothing
-    ron = rstart_ok           # this fit runs in R's arithmetic
-    if ron
-        start_control = _fullcontrol(x)
-        rstart = _selr_start_fit(collect(Float64, x.yi), collect(Float64, x.vi), Matrix{Float64}(x.X), meth;
-                                 threshold=start_control[:threshold], maxiter=start_control[:maxiter])
-        if rstart !== nothing
-            near(a, b) = abs(a - b) <= 1e-12 + 1e-8 * abs(b)
-            (length(rstart[1]) == length(x.beta) && all(near.(vec(x.beta), rstart[1])) && near(x.tau2, rstart[2])) || (rstart = nothing)
-        end
     end
     fe = meth in ("FE", "EE", "CE")
     tau2_arg = tau2 === nothing ? (fe ? 0.0 : (x.tau2_fix ? float(x.tau2) : NaN)) : float(tau2)
@@ -944,9 +929,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     else
         preci = ones(k)
     end
-    if pval === nothing
-        pvals = ron ? [_selr_pval(yi[i], sqrt(vi[i]), alternative) for i in eachindex(yi)] : _selmodel_pval(yi, vi, alternative)
-    else      # R: the length is checked against x$k.all, then .getsubset(pvals, x$subset) and pvals[x$not.na]
+    if pval !== nothing      # R: the length is checked against x$k.all, then .getsubset(pvals, x$subset) and pvals[x$not.na]
         # (a `missing` value is R's NA, as NaN is)
         pvals = Float64[ismissing(v) ? NaN : Float64(v) for v in (pval isa Union{Number,Missing} ? [pval] : pval)]
         length(pvals) == x.k_all || throw(ArgumentError("Length of the 'pval' argument ($(length(pvals))) does not correspond to the size of the original dataset ($(x.k_all))."))
@@ -1009,11 +992,13 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     end
     con["optimizer"] == "alabama" && (con["optimizer"] = "constrOptim.nl")
     # R: type = "stepcon" uses solnp by default; other optimizers than the constrained ones are reset (with a warning)
+    stepcon_reset = false
     if type_ == "stepcon"
         if con["optimizer"] == "optim" && con["optmethod"] == "BFGS"
             con["optimizer"] = "solnp"
         elseif !(con["optimizer"] in ("solnp", "nloptr", "constrOptim.nl", "auglag"))
             con["optimizer"] = "solnp"
+            stepcon_reset = true
             @warn "Can only use optimizers 'solnp', 'nloptr', 'constrOptim.nl', or 'auglag' when type='stepcon' (resetting to 'solnp')."
         end
     end
@@ -1025,6 +1010,30 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
         throw(NotImplementedInPort("Only the optimizers optim (method 'BFGS', 'Nelder-Mead', 'CG', 'L-BFGS-B' or 'Brent'), nlminb and solnp are available."))
     use_nlminb = con["optimizer"] == "nlminb"
     use_solnp = con["optimizer"] == "solnp"
+    # Explicitly choosing SOLNP is equivalent to the default for stepcon.
+    # Requests that require an optimizer reset keep their portable path.
+    default_optimizer = if type_ == "stepcon"
+        use_solnp && !stepcon_reset
+    else
+        !any(kv -> startswith("optimizer", first(kv)) || startswith("optmethod", first(kv)), con_in)
+    end
+    ron = rstart_ok && default_optimizer
+    # beta and tau^2 of the start fit as R's rma.uni() computes them (to the last bit on macOS arm64).
+    # The start is the object's own beta and tau^2, as in R; R's rounding replaces them only when they are that fit (a profile or
+    # confint refit passes the selection model's estimates in an object with method "ML", and those stay the start).
+    rstart = nothing
+    if ron
+        start_control = _fullcontrol(x)
+        rstart = _selr_start_fit(collect(Float64, x.yi), collect(Float64, x.vi), Matrix{Float64}(x.X), meth;
+                                 threshold=start_control[:threshold], maxiter=start_control[:maxiter])
+        if rstart !== nothing
+            near(a, b) = abs(a - b) <= 1e-12 + 1e-8 * abs(b)
+            (length(rstart[1]) == length(x.beta) && all(near.(vec(x.beta), rstart[1])) && near(x.tau2, rstart[2])) || (rstart = nothing)
+        end
+    end
+    if pval === nothing
+        pvals = ron ? [_selr_pval(yi[i], sqrt(vi[i]), alternative) for i in eachindex(yi)] : _selmodel_pval(yi, vi, alternative)
+    end
     optname = use_solnp ? "Rsolnp::solnp" : con["optimizer"]       # R's name in the convergence message
     use_solnp && !any(k -> startswith(lowercase(k), "trace"), keys(optraw)) && (optraw["trace"] = false)   # R: .chkopt()
     optim_null = false
