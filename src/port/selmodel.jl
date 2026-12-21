@@ -10,7 +10,7 @@
 # The log-likelihood is evaluated with the same formulas, the same quadrature (and thus the same
 # integration error) as R, and the optimiser follows R's iterates (R's finite-difference gradient with
 # ndeps = 1e-3, reltol = sqrt(eps), maxit = 100). type = "stepcon" and optimizer = "solnp" use the translation of
-# Rsolnp::solnp() in solnp.jl (JLFIX15). Not translated: the nloptr/alabama optimizers for type = "stepcon",
+# Rsolnp::solnp() in solnp.jl (JLFIX15). The nloptr option uses the NLopt COBYLA translation. Not translated: alabama,
 # optimisers other than optim/BFGS, `verbose` plots, parallel evaluation, the pracma/calculus Hessians,
 # `prec = "ninv"/"sqrtninv"` (RmaUni keeps no sample sizes).
 
@@ -20,6 +20,7 @@ using Distributions: Normal, logpdf, ccdf, cdf, quantile, Chisq
 using Distributions.SpecialFunctions: erfc
 
 include("quadpack_qagi.jl")
+include("nlopt_cobyla.jl")
 
 """
     RmaUniSelmodel
@@ -688,7 +689,7 @@ function _sel_ll_cont(par, c, dt, tt, tau2_arg, beta_arg, delta_arg; dofit=false
     -llval
 end
 
-function _sel_ll_stepfun(par, c, dt, tt, tau2_arg, beta_arg, delta_arg; dofit=false, r_order=false)
+function _sel_ll_stepfun(par, c, dt, tt, tau2_arg, beta_arg, delta_arg; dofit=false, r_order=false, r_upper_tail=false)
     unpack = r_order ? _selr_unpack : _sel_unpack
     beta, tau2, delta = unpack(par, c, dt, tt, tau2_arg, beta_arg, delta_arg)
     yi, vi, subset, k, steps, alt = c.yi, c.vi, c.subset, length(c.yi), c.steps, c.alternative
@@ -705,8 +706,17 @@ function _sel_ll_stepfun(par, c, dt, tt, tau2_arg, beta_arg, delta_arg; dofit=fa
         lo(q) = r_order ? _selr_pnorm((q - m) / sd, true) : cdf(nm, q)
         up(q) = r_order ? _selr_pnorm((q - m) / sd, false) : ccdf(nm, q)
         quant(s) = r_order ? sv * _selr_qnorm(s, quantile(Normal(), s)) : quantile(n0, s)
+        function quant_upper(s)
+            # The R qnorm upper tail forms the complement before evaluating its
+            # central rational approximation. Negating the lower quantile can
+            # differ by a bit and change the COBYLA trajectory.
+            r_upper_tail || return -quant(s)
+            p = 0.5 - s + 0.5
+            q = p - 0.5
+            return abs(q) <= 0.425 || q < 0 ? quant(p) : -quant(s)
+        end
         if alt == "greater"
-            qg(s) = -quant(s)                         # qnorm(s, 0, sv, lower.tail = FALSE)
+            qg(s) = quant_upper(s)
             a = up(qg(steps[1]))
             for j in 2:N
                 a += j < N ? delta[j] / pr * (up(qg(steps[j])) - up(qg(steps[j - 1]))) : delta[j] / pr * lo(qg(steps[j - 1]))
@@ -717,7 +727,7 @@ function _sel_ll_stepfun(par, c, dt, tt, tau2_arg, beta_arg, delta_arg; dofit=fa
                 a += j < N ? delta[j] / pr * (lo(quant(steps[j])) - lo(quant(steps[j - 1]))) : delta[j] / pr * up(quant(steps[j - 1]))
             end
         else
-            qu(s) = -quant(s / 2); ql(s) = quant(s / 2)
+            qu(s) = quant_upper(s / 2); ql(s) = quant(s / 2)
             a = up(qu(steps[1])) + lo(ql(steps[1]))
             for j in 2:N
                 a += j < N ? delta[j] / pr * ((up(qu(steps[j])) - up(qu(steps[j - 1]))) + (lo(ql(steps[j])) - lo(ql(steps[j - 1])))) :
@@ -845,8 +855,9 @@ Translation of R's `selmodel.rma.uni()`. `type` is one of `"beta"`, `"halfnorm"`
 `"power"`, `"negexppow"`, `"halfnorm1"`, `"negexp1"`, `"logistic1"`, `"power1"`, `"halfnorm2"`,
 `"negexp2"`, `"logistic2"`, `"power2"`, `"stepfun"`, `"stepcon"`, `"trunc"`, `"truncest"` (R's
 `grep()` on the list). `"stepcon"` (a step function with delta1 >= delta2 >= ...) is fitted, as in R, with
-Rsolnp's `solnp()` (translated in solnp.jl); `control=(optimizer="solnp",)` uses it for the other types too. The
-optimizers nloptr, constrOptim.nl and auglag are not available. A model not fitted with ML/FE is first refitted with ML, as R does. `control` takes R's names
+Rsolnp's `solnp()` (translated in solnp.jl); `control=(optimizer="solnp",)` uses it for the other types too.
+The nloptr option for stepcon uses COBYLA. Optimizers constrOptim.nl and auglag are not available. A model
+not fitted with ML/FE is first refitted with ML, as R does. `control` takes R's names
 (`delta_init`, `beta_init`, `tau2_init`, `delta_min`, `delta_max`, `tau2_max`, `tau2tol`, `deltatol`,
 `pval_min`, `hes_beta_fix`, `hes_tau2_fix`, `hes_delta_fix`, `htransf`, `hessianCtrl`, `scaleX`, `intCtrl`
 and the `optim` options `maxit`, `reltol`, `abstol`, `ndeps`). `subset` (a logical vector or row numbers) and `pval` take
@@ -893,8 +904,8 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     end
 
     meth = x.method
-    # The R-order path supports continuous models and stepcon with their default
-    # optimizers when the base fit uses supported weighting and variance controls.
+    # The R-order path supports continuous models and the translated stepcon optimizers
+    # when the base fit uses supported weighting and variance controls.
     rstart_ok = _selr_on() && !(type_ in ("stepfun", "trunc", "truncest")) && _selr_supported_start(x)
     if !(meth in ("FE", "EE", "CE", "ML"))
         x = try
@@ -1011,18 +1022,21 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
         con["optimizer"] = "optim"
         @warn "Cannot use 'constrOptim.nl' optimizer to fit this model (resetting to 'optim')."
     end
-    ((con["optimizer"] == "optim" && con["optmethod"] in ("BFGS", "Nelder-Mead", "CG", "L-BFGS-B", "Brent")) || con["optimizer"] in ("nlminb", "solnp")) ||
+    use_nloptr = con["optimizer"] == "nloptr"
+    use_nloptr && (type_ != "stepcon" || get(optraw, "algorithm", "NLOPT_LN_COBYLA") != "NLOPT_LN_COBYLA") &&
+        throw(NotImplementedInPort("selmodel(optimizer='nloptr') supports NLOPT_LN_COBYLA for type='stepcon'."))
+    (use_nloptr || (con["optimizer"] == "optim" && con["optmethod"] in ("BFGS", "Nelder-Mead", "CG", "L-BFGS-B", "Brent")) || con["optimizer"] in ("nlminb", "solnp")) ||
         throw(NotImplementedInPort("Only the optimizers optim (method 'BFGS', 'Nelder-Mead', 'CG', 'L-BFGS-B' or 'Brent'), nlminb and solnp are available."))
     use_nlminb = con["optimizer"] == "nlminb"
     use_solnp = con["optimizer"] == "solnp"
     # Explicitly choosing SOLNP is equivalent to the default for stepcon.
     # Requests that require an optimizer reset keep their portable path.
-    default_optimizer = if type_ == "stepcon"
-        use_solnp && !stepcon_reset
+    r_order_optimizer = if type_ == "stepcon"
+        use_nloptr || (use_solnp && !stepcon_reset)
     else
         !any(kv -> startswith("optimizer", first(kv)) || startswith("optmethod", first(kv)), con_in)
     end
-    ron = rstart_ok && default_optimizer
+    ron = rstart_ok && r_order_optimizer
     # beta and tau^2 of the start fit as R's rma.uni() computes them (to the last bit on macOS arm64).
     # The start is the object's own beta and tau^2, as in R; R's rounding replaces them only when they are that fit (a profile or
     # confint refit passes the selection model's estimates in an object with method "ML", and those stay the start).
@@ -1039,17 +1053,17 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     if pval === nothing
         pvals = ron ? [_selr_pval(yi[i], sqrt(vi[i]), alternative) for i in eachindex(yi)] : _selmodel_pval(yi, vi, alternative)
     end
-    optname = use_solnp ? "Rsolnp::solnp" : con["optimizer"]       # R's name in the convergence message
+    optname = use_nloptr ? "nloptr::nloptr" : use_solnp ? "Rsolnp::solnp" : con["optimizer"]       # R's name in the convergence message
     use_solnp && !any(k -> startswith(lowercase(k), "trace"), keys(optraw)) && (optraw["trace"] = false)   # R: .chkopt()
     optim_null = false
     unknown_optnames = String[]
     for kn in optorder
-        (use_nlminb || use_solnp) && break
+        (use_nlminb || use_solnp || use_nloptr) && break
         kn in ("trace", "fnscale", "parscale", "ndeps", "maxit", "abstol", "reltol", "alpha", "beta", "gamma", "REPORT",
                "warn_1d_NelderMead", "type", "lmm", "factr", "pgtol", "tmax", "temp") || push!(unknown_optnames, kn)
     end
     for (kn, v) in optraw
-        (use_nlminb || use_solnp) && continue      # nlminb() / solnp() match the names themselves
+        (use_nlminb || use_solnp || use_nloptr) && continue      # nlminb() / solnp() match the names themselves
         # R: optim() stops for control 'trace' or 'maxit' set to NULL (here `nothing`); selmodel() then gives its own
         # optimization error
         if v === nothing && kn in ("trace", "maxit")
@@ -1080,6 +1094,25 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
                                 ineqLB=(ineqfun === nothing ? nothing : zeros(nineq)),
                                 ineqUB=(ineqfun === nothing ? nothing : ones(nineq)), control=optraw, warn=warn, r_order=ron)
             return (par=r.pars, value=r.values[end], counts=(r.nfuneval, nothing), convergence=r.convergence)
+        end
+        if use_nloptr
+            # The selection likelihood uses the full transformed parameter vector.
+            # COBYLA expects nonpositive inequalities, the reverse of SOLNP's.
+            start = collect(Float64, par)
+            fn(start)
+            isnan(fn(start)) && throw(ArgumentError("objective in x0 returns NA"))
+            inequality = ineqfun === nothing ? (_ -> Float64[]) : (z -> -ineqfun(z))
+            absolute = get(optraw, "xtol_abs", zeros(length(start)))
+            absolute isa Number && (absolute = fill(Float64(absolute), length(start)))
+            tolerance = get(optraw, "tol_constraints_ineq", fill(1e-8, nineq))
+            tolerance isa Number && (tolerance = fill(Float64(tolerance), nineq))
+            r = NativeCobyla.minimize(fn, start; inequality=inequality, constraint_tolerance=tolerance,
+                maxeval=Int(get(optraw, "maxeval", 100)), xtol_rel=get(optraw, "xtol_rel", 1e-4),
+                xtol_abs=absolute, ftol_rel=get(optraw, "ftol_rel", 1e-8),
+                ftol_abs=get(optraw, "ftol_abs", 0.0), stopval=get(optraw, "stopval", -Inf),
+                maxtime=get(optraw, "maxtime", 0.0), initial_steps=get(optraw, "initial_step", nothing))
+            return (par=r.solution, value=r.objective, counts=(r.evaluations, nothing),
+                    convergence=1 <= r.status <= 4 ? 0 : r.status, status=r.status)
         end
         # R: optim() warns about control names it does not know; the main fit runs under suppressWarnings, the
         # tau^2 = 0 fit (warn = true here) does not
@@ -1238,7 +1271,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     llfun0 = if td[:ll] == :cont
         ron ? _selr_ll_cont : _sel_ll_cont
     elseif td[:ll] == :stepfun && ron
-        (par, args...; dofit=false) -> _sel_ll_stepfun(par, args...; dofit, r_order=true)
+        (par, args...; dofit=false) -> _sel_ll_stepfun(par, args...; dofit, r_order=true, r_upper_tail=use_nloptr)
     else
         td[:ll] == :stepfun ? _sel_ll_stepfun : _sel_ll_trunc
     end
@@ -1268,7 +1301,10 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
         error("Error during the optimization. Use verbose=TRUE and see\n       help(selmodel) for more details on the optimization routines.")
     end
     retopt && return opt
-    opt.convergence != 0 && error("Optimizer ($optname) did not achieve convergence (convergence = $(opt.convergence)).")
+    if opt.convergence != 0
+        reason = use_nloptr ? "status = $(opt.status)" : "convergence = $(opt.convergence)"
+        error("Optimizer ($optname) did not achieve convergence ($reason).")
+    end
     par_hat = opt.par
     tau2_transf = par_hat[p + 1]
     delta_transf = par_hat[p + 2:p + 1 + deltas]
