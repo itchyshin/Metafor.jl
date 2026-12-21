@@ -11,18 +11,35 @@
 # Non-Linear Programming, PhD thesis, Stanford University. The algorithm is an augmented Lagrangian method whose
 # subproblems are solved by a quasi-Newton (BFGS) step with a three-point line search.
 #
-# Differences of arithmetic only: R's qr.solve() (LINPACK dqrdc2 with tol = 1e-7) is replaced by a Householder QR
-# least-squares solve with the same rank test; R's chol() and solve() by LAPACK's (Julia's) Cholesky and triangular
-# inverse. On a full-rank system these give the same solution up to rounding. Trace output (control trace = 1) prints
+# The R-order path uses R's matrix product sequence, LINPACK QR, and reference LAPACK Cholesky and solve.
+# The portable path uses Julia's QR, Cholesky and triangular inverse. Trace output (control trace = 1) prints
 # the outer iterations (fixed formats, not R's format()); the messages of .subnpmsg() are not printed. The warnings of .safefunx() ("... detected in function call") are raised only with `warn = true` (metafor
 # calls solnp() inside suppressWarnings() for the main fit, but not for the LRT fit of tau^2 = 0).
 
 module SolnpPort
 
 using LinearAlgebra, Printf
+using ..MvROrder
 
 const EPS = 2.220446049250313e-16
 _vnorm(x) = sqrt(sum(abs2, x))
+_r_vnorm(x) = sqrt(parentmodule(@__MODULE__)._selr_sum(v * v for v in x))
+
+_col(x::AbstractVector) = reshape(x, :, 1)
+_col(x::AbstractMatrix) = x
+_rmm(a, b::AbstractMatrix) = MvROrder.mm(_col(a), b)
+_rmm(a, b::AbstractVector) = vec(MvROrder.mm(_col(a), _col(b)))
+
+function _r_qrsolve(A::AbstractMatrix, b)
+    rows, cols = size(A)
+    (rows >= cols && all(isfinite, A) && all(isfinite, b)) || throw(SolnpSingular())
+    port = parentmodule(@__MODULE__)
+    qr = port._selr_amat(A)
+    aux, pivot, rank = port._selr_dqrdc2!(qr)
+    rank == cols || throw(SolnpSingular())
+    any(iszero, diag(qr)) && throw(SolnpSingular())
+    return vec(port._selr_qrcoef(qr, aux, pivot, rank, Matrix(_col(b))))
+end
 
 struct SolnpSingular <: Exception end
 
@@ -68,12 +85,13 @@ end
 
 """
     solnp(pars, fun; eqfun=nothing, eqB=nothing, ineqfun=nothing, ineqLB=nothing, ineqUB=nothing, LB=nothing, UB=nothing,
-          control=Dict(), warn=false) -> (pars, convergence, values, lagrange, hessian, ineqx0, nfuneval, outer_iter)
+          control=Dict(), warn=false, r_order=false) -> (pars, convergence, values, lagrange, hessian, ineqx0, nfuneval, outer_iter)
 
 Rsolnp::solnp(). `control` keys as R's (rho, outer.iter, inner.iter, delta, tol, trace).
 """
 function solnp(pars::Vector{Float64}, fun; eqfun=nothing, eqB=nothing, ineqfun=nothing, ineqLB=nothing, ineqUB=nothing,
-               LB=nothing, UB=nothing, control=Dict{String,Any}(), warn::Bool=false)
+               LB=nothing, UB=nothing, control=Dict{String,Any}(), warn::Bool=false, r_order::Bool=false)
+    vnorm = r_order ? _r_vnorm : _vnorm
     ind = zeros(11)
     np = length(pars); ind[1] = np
     # .checkpars
@@ -150,7 +168,7 @@ function solnp(pars::Vector{Float64}, fun; eqfun=nothing, eqB=nothing, ineqfun=n
             all(>(0), testmin) && (ineqx0 = copy(c_))
             constraint[neq+1:tc] = c_ .- ineqx0
         end
-        tt[2] = _vnorm(constraint)
+        tt[2] = vnorm(constraint)
         max(tt[2] - 10 * tol, nineq) <= 0 && (rho = 0.0)
     else
         lambda = [0.0]
@@ -167,7 +185,7 @@ function solnp(pars::Vector{Float64}, fun; eqfun=nothing, eqB=nothing, ineqfun=n
         vscale = ind[7] == 1 ? [ob[1]; fill(maximum(abs.(ob[2:neq+1])), neq)] : [1.0]
         vscale = ind[11] == 0 ? [vscale; p] : [vscale; ones(length(p))]
         vscale = [min(max(abs(x), tol), 1 / tol) for x in vscale]
-        res = _subnp(p, lambda, ob, hessv, mu, vscale, sctrl, env)
+        res = _subnp(p, lambda, ob, hessv, mu, vscale, sctrl, env, r_order)
         env.errors == 1 && (maxit = iter)
         p = res.p; lambda = res.y; hessv = res.hessv; mu = res.lambda
         temp = p[nineq+1:nineq+np]
@@ -186,7 +204,7 @@ function solnp(pars::Vector{Float64}, fun; eqfun=nothing, eqB=nothing, ineqfun=n
                 minimum(tempv) > 0 && (p[1:nineq] = c_)
                 constraint[neq+1:tc] = c_ .- p[1:nineq]
             end
-            tt[3] = _vnorm(constraint)
+            tt[3] = vnorm(constraint)
             if tt[3] < 10 * tol
                 rho = 0.0
                 mu = min(mu, tol)
@@ -199,17 +217,21 @@ function solnp(pars::Vector{Float64}, fun; eqfun=nothing, eqB=nothing, ineqfun=n
             end
             tt[2] = tt[3]
         end
-        _vnorm([tt[1], tt[2]]) <= tol && (maxit = iter)
+        vnorm([tt[1], tt[2]]) <= tol && (maxit = iter)
         push!(jh, j)
     end
     ind[4] == 1 && (ineqx0 = p[1:nineq])
     p = p[nineq+1:nineq+np]
-    convergence = env.errors == 1 ? 2 : _vnorm([tt[1], tt[2]]) <= tol ? 0 : 1
+    convergence = env.errors == 1 ? 2 : vnorm([tt[1], tt[2]]) <= tol ? 0 : 1
     return (pars=p, convergence=convergence, values=jh, lagrange=lambda, hessian=hessv, ineqx0=ineqx0,
             nfuneval=env.nfn, outer_iter=iter, vscale=vscale)
 end
 
-function _subnp(pars, yy, ob, hessv, lambda, vscale, ctrl, env)
+function _subnp(pars, yy, ob, hessv, lambda, vscale, ctrl, env, r_order)
+    matmul = r_order ? _rmm : (*)
+    vnorm = r_order ? _r_vnorm : _vnorm
+    inner(a, b) = r_order ? only(_rmm(a', b)) : dot(a, b)
+    qrsolve = r_order ? _r_qrsolve : _qrsolve
     rho, maxit, delta, tol = ctrl
     ind = env.ind
     neq = Int(ind[8]); nineq = Int(ind[5]); np = Int(ind[1])
@@ -230,7 +252,7 @@ function _subnp(pars, yy, ob, hessv, lambda, vscale, ctrl, env)
     yy = copy(yy)
     nc > 0 && (yy = vscale[2:nc+1] .* yy ./ vscale[1])
     vs = vscale[neq+2:nc+np+1]
-    hessv = hessv .* (vs * vs') ./ vscale[1]
+    hessv = hessv .* (matmul(vs, vs')) ./ vscale[1]
     j = ob[1]
     if ind[4] == 1
         a = ind[7] == 0 ? hcat(-Matrix{Float64}(I, nineq, nineq), zeros(nineq, np)) :
@@ -253,7 +275,7 @@ function _subnp(pars, yy, ob, hessv, lambda, vscale, ctrl, env)
     end
     function bail(pp)
         y_ = 0.0
-        hv = vscale[1] .* hessv ./ (vs * vs')
+        hv = vscale[1] .* hessv ./ (matmul(vs, vs'))
         env.errors = 1
         return (p=pp .* vs, y=nc > 0 ? zeros(nc) : [0.0], hessv=hv, lambda=lambda)
     end
@@ -269,13 +291,15 @@ function _subnp(pars, yy, ob, hessv, lambda, vscale, ctrl, env)
         if ind[4] == 1
             constraint[neq+1:neq+nineq] = constraint[neq+1:neq+nineq] .- p0[1:nineq]
         end
-        b = a * p0 .- constraint
+        b = matmul(a, p0) .- constraint
         ch = -1
         alp[1] = tol - maximum(abs.(constraint))
         if alp[1] <= 0
             ch = 1
             if ind[11] == 0
-                p0 = p0 .- a' * ((a * a') \ constraint)
+                system = matmul(a, a')
+                solution = r_order ? vec(MvROrder.solve(system, _col(constraint))) : system \ constraint
+                p0 = p0 .- matmul(a', solution)
                 alp[1] = 1
             end
         end
@@ -295,12 +319,12 @@ function _subnp(pars, yy, ob, hessv, lambda, vscale, ctrl, env)
                     dx[mm+1:npic] .= max(maximum([dx[1:mm]; 100.0]), -Inf)
                 end
                 y = try
-                    _qrsolve(Matrix((a * Diagonal(dx))'), dx .* cx)
+                    qrsolve(Matrix(matmul(a, Diagonal(dx))'), dx .* cx)
                 catch e
                     e isa SolnpSingular || rethrow()
                     return bail(p0[1:length(vs)])
                 end
-                v = dx .* (dx .* (cx .- a' * y))
+                v = dx .* (dx .* (cx .- matmul(a', y)))
                 if v[npic+1] > 0
                     z = p0[npic+1] / v[npic+1]
                     for i in 1:mm
@@ -323,7 +347,7 @@ function _subnp(pars, yy, ob, hessv, lambda, vscale, ctrl, env)
                 end
             end
             a = a[:, 1:npic]
-            b = a * p0[1:npic]
+            b = matmul(a, p0[1:npic])
         end
     end
     p = p0[1:npic]
@@ -334,8 +358,8 @@ function _subnp(pars, yy, ob, hessv, lambda, vscale, ctrl, env)
     j = ob[1]
     ind[4] == 1 && (ob[neq+2:nc+1] = ob[neq+2:nc+1] .- p[1:nineq])
     if nc > 0
-        ob[2:nc+1] = ob[2:nc+1] .- a * p .+ b
-        j = ob[1] - dot(yy, ob[2:nc+1]) + rho * _vnorm(ob[2:nc+1])^2
+        ob[2:nc+1] = ob[2:nc+1] .- matmul(a, p) .+ b
+        j = ob[1] - inner(yy, ob[2:nc+1]) + rho * vnorm(ob[2:nc+1])^2
     end
     minit = 0
     yg = zeros(npic); sx = zeros(npic)
@@ -350,8 +374,8 @@ function _subnp(pars, yy, ob, hessv, lambda, vscale, ctrl, env)
                 obm = fullob(p)
                 ind[4] == 1 && (obm[neq+2:nc+1] = obm[neq+2:nc+1] .- p[1:nineq])
                 if nc > 0
-                    obm[2:nc+1] = obm[2:nc+1] .- a * p .+ b
-                    obmv = obm[1] - dot(yy, obm[2:nc+1]) + rho * _vnorm(obm[2:nc+1])^2
+                    obm[2:nc+1] = obm[2:nc+1] .- matmul(a, p) .+ b
+                    obmv = obm[1] - inner(yy, obm[2:nc+1]) + rho * vnorm(obm[2:nc+1])^2
                 else
                     obmv = obm[1]
                 end
@@ -363,11 +387,11 @@ function _subnp(pars, yy, ob, hessv, lambda, vscale, ctrl, env)
         if minit > 1
             yg = g .- yg
             sx = p .- sx
-            sc1 = dot(sx, hessv * sx)
-            sc2 = dot(sx, yg)
+            sc1 = r_order ? only(_rmm(_rmm(sx', hessv), sx)) : dot(sx, hessv * sx)
+            sc2 = inner(sx, yg)
             if sc1 * sc2 > 0
-                sx = hessv * sx
-                hessv = hessv .- (sx * sx') ./ sc1 .+ (yg * yg') ./ sc2
+                sx = matmul(hessv, sx)
+                hessv = hessv .- matmul(sx, sx') ./ sc1 .+ matmul(yg, yg') ./ sc2
             end
         end
         dx = fill(0.01, npic)
@@ -384,26 +408,31 @@ function _subnp(pars, yy, ob, hessv, lambda, vscale, ctrl, env)
         p0 = p
         while go <= 0
             M = hessv .+ lambda .* Matrix(Diagonal(dx .* dx))
-            C = cholesky(Symmetric(M, :U); check=false)
-            issuccess(C) || return bail(p)
             cz = try
-                inv(UpperTriangular(C.U))
+                if r_order
+                    C = MvROrder.chol(M)
+                    MvROrder.solve(C, Matrix{Float64}(I, size(C)...))
+                else
+                    C = cholesky(Symmetric(M, :U); check=false)
+                    issuccess(C) || return bail(p)
+                    inv(UpperTriangular(C.U))
+                end
             catch
                 return bail(p)
             end
             all(isfinite, cz) || return bail(p)
             czm = Matrix(cz)
-            ygc = czm' * g
+            ygc = matmul(czm', g)
             if nc == 0
-                u = -czm * ygc
+                u = -matmul(czm, ygc)
             else
                 y = try
-                    _qrsolve(czm' * a', ygc)
+                    qrsolve(matmul(czm', a'), ygc)
                 catch e
                     e isa SolnpSingular || rethrow()
                     return bail(p)
                 end
-                u = -czm * (ygc .- (czm' * a') * y)
+                u = -matmul(czm, ygc .- matmul(matmul(czm', a'), y))
             end
             p0 = u[1:npic] .+ p
             if ind[11] == 0
@@ -422,8 +451,8 @@ function _subnp(pars, yy, ob, hessv, lambda, vscale, ctrl, env)
         sob[3] = ob3[1]
         ind[4] == 1 && (ob3[neq+2:nc+1] = ob3[neq+2:nc+1] .- ptt[1:nineq, 3])
         if nc > 0
-            ob3[2:nc+1] = ob3[2:nc+1] .- a * ptt[:, 3] .+ b
-            sob[3] = ob3[1] - dot(yy, ob3[2:nc+1]) + rho * _vnorm(ob3[2:nc+1])^2
+            ob3[2:nc+1] = ob3[2:nc+1] .- matmul(a, ptt[:, 3]) .+ b
+            sob[3] = ob3[1] - inner(yy, ob3[2:nc+1]) + rho * vnorm(ob3[2:nc+1])^2
         end
         go = 1.0
         while go > tol
@@ -433,8 +462,8 @@ function _subnp(pars, yy, ob, hessv, lambda, vscale, ctrl, env)
             sob[2] = ob2[1]
             ind[4] == 1 && (ob2[neq+2:nc+1] = ob2[neq+2:nc+1] .- ptt[1:nineq, 2])
             if nc > 0
-                ob2[2:nc+1] = ob2[2:nc+1] .- a * ptt[:, 2] .+ b
-                sob[2] = ob2[1] - dot(yy, ob2[2:nc+1]) + rho * _vnorm(ob2[2:nc+1])^2
+                ob2[2:nc+1] = ob2[2:nc+1] .- matmul(a, ptt[:, 2]) .+ b
+                sob[2] = ob2[1] - inner(yy, ob2[2:nc+1]) + rho * vnorm(ob2[2:nc+1])^2
             end
             obm = maximum(sob)
             if obm < j
@@ -477,7 +506,7 @@ function _subnp(pars, yy, ob, hessv, lambda, vscale, ctrl, env)
     end
     p = p .* vs
     nc > 0 && (y = vscale[1] .* y ./ vscale[2:nc+1])
-    hessv = vscale[1] .* hessv ./ (vs * vs')
+    hessv = vscale[1] .* hessv ./ (matmul(vs, vs'))
     return (p=p, y=y, hessv=hessv, lambda=lambda)
 end
 

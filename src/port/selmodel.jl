@@ -688,10 +688,13 @@ function _sel_ll_cont(par, c, dt, tt, tau2_arg, beta_arg, delta_arg; dofit=false
     -llval
 end
 
-function _sel_ll_stepfun(par, c, dt, tt, tau2_arg, beta_arg, delta_arg; dofit=false)
-    beta, tau2, delta = _sel_unpack(par, c, dt, tt, tau2_arg, beta_arg, delta_arg)
+function _sel_ll_stepfun(par, c, dt, tt, tau2_arg, beta_arg, delta_arg; dofit=false, r_order=false)
+    unpack = r_order ? _selr_unpack : _sel_unpack
+    beta, tau2, delta = unpack(par, c, dt, tt, tau2_arg, beta_arg, delta_arg)
     yi, vi, subset, k, steps, alt = c.yi, c.vi, c.subset, length(c.yi), c.steps, c.alternative
-    yhat = c.X * beta
+    yhat = r_order ? vec(MvROrder.mm(c.XR, reshape(beta, :, 1))) : c.X * beta
+    log_density = r_order ? _selr_dnorm_log : _dnorm_log
+    log_value = r_order ? _selr_log : log
     sei = sqrt.(vi .+ tau2)
     N = length(steps)
     Ai = fill(NaN, k)
@@ -699,26 +702,26 @@ function _sel_ll_stepfun(par, c, dt, tt, tau2_arg, beta_arg, delta_arg; dofit=fa
         subset[i] || continue
         sv = sqrt(vi[i]); m = yhat[i]; sd = sei[i]; pr = c.preci[i]
         nm = Normal(m, sd); n0 = Normal(0.0, sv)
+        lo(q) = r_order ? _selr_pnorm((q - m) / sd, true) : cdf(nm, q)
+        up(q) = r_order ? _selr_pnorm((q - m) / sd, false) : ccdf(nm, q)
+        quant(s) = r_order ? sv * _selr_qnorm(s, quantile(Normal(), s)) : quantile(n0, s)
         if alt == "greater"
-            qg(s) = -quantile(n0, s)                 # qnorm(s, 0, sv, lower.tail = FALSE)
-            up(s) = ccdf(nm, qg(s))
-            a = up(steps[1])
+            qg(s) = -quant(s)                         # qnorm(s, 0, sv, lower.tail = FALSE)
+            a = up(qg(steps[1]))
             for j in 2:N
-                a += j < N ? delta[j] / pr * (up(steps[j]) - up(steps[j - 1])) : delta[j] / pr * cdf(nm, qg(steps[j - 1]))
+                a += j < N ? delta[j] / pr * (up(qg(steps[j])) - up(qg(steps[j - 1]))) : delta[j] / pr * lo(qg(steps[j - 1]))
             end
         elseif alt == "less"
-            qlo(s) = quantile(n0, s)
-            lo(s) = cdf(nm, qlo(s))
-            a = lo(steps[1])
+            a = lo(quant(steps[1]))
             for j in 2:N
-                a += j < N ? delta[j] / pr * (lo(steps[j]) - lo(steps[j - 1])) : delta[j] / pr * ccdf(nm, qlo(steps[j - 1]))
+                a += j < N ? delta[j] / pr * (lo(quant(steps[j])) - lo(quant(steps[j - 1]))) : delta[j] / pr * up(quant(steps[j - 1]))
             end
         else
-            qu(s) = -quantile(n0, s / 2); ql(s) = quantile(n0, s / 2)
-            a = ccdf(nm, qu(steps[1])) + cdf(nm, ql(steps[1]))
+            qu(s) = -quant(s / 2); ql(s) = quant(s / 2)
+            a = up(qu(steps[1])) + lo(ql(steps[1]))
             for j in 2:N
-                a += j < N ? delta[j] / pr * ((ccdf(nm, qu(steps[j])) - ccdf(nm, qu(steps[j - 1]))) + (cdf(nm, ql(steps[j])) - cdf(nm, ql(steps[j - 1])))) :
-                             delta[j] / pr * (cdf(nm, qu(steps[j - 1])) - cdf(nm, ql(steps[j - 1])))
+                a += j < N ? delta[j] / pr * ((up(qu(steps[j])) - up(qu(steps[j - 1]))) + (lo(ql(steps[j])) - lo(ql(steps[j - 1])))) :
+                             delta[j] / pr * (lo(qu(steps[j - 1])) - lo(ql(steps[j - 1])))
             end
         end
         Ai[i] = a
@@ -726,9 +729,9 @@ function _sel_ll_stepfun(par, c, dt, tt, tau2_arg, beta_arg, delta_arg; dofit=fa
     ll0 = 0.0; ll1 = 0.0
     for i in 1:k
         if subset[i]
-            ll1 += log(delta[c.pgrp[i]] / c.preci[i]) + _dnorm_log(yi[i], yhat[i], sei[i]) - log(Ai[i])
+            ll1 += log_value(delta[c.pgrp[i]] / c.preci[i]) + log_density(yi[i], yhat[i], sei[i]) - log_value(Ai[i])
         else
-            ll0 += _dnorm_log(yi[i], yhat[i], sei[i])
+            ll0 += log_density(yi[i], yhat[i], sei[i])
         end
     end
     llval = ll0 + ll1
@@ -890,9 +893,9 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     end
 
     meth = x.method
-    # R-order path (sel_rorder.jl): used for the continuous selection functions with the default optimizer (optim, BFGS) when the
-    # input model uses weighting and variance controls supported by the R-order start fit.
-    rstart_ok = _selr_on() && !(type_ in ("stepfun", "stepcon", "trunc", "truncest")) && _selr_supported_start(x) &&
+    # The R-order path supports continuous models and stepcon with their default
+    # optimizers when the base fit uses supported weighting and variance controls.
+    rstart_ok = _selr_on() && !(type_ in ("stepfun", "trunc", "truncest")) && _selr_supported_start(x) &&
                 !any(kv -> startswith("optimizer", first(kv)) || startswith("optmethod", first(kv)), con_in)
     if !(meth in ("FE", "EE", "CE", "ML"))
         x = try
@@ -1061,7 +1064,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
         if use_solnp
             r = SolnpPort.solnp(collect(Float64, par), fn; ineqfun=ineqfun,
                                 ineqLB=(ineqfun === nothing ? nothing : zeros(nineq)),
-                                ineqUB=(ineqfun === nothing ? nothing : ones(nineq)), control=optraw, warn=warn)
+                                ineqUB=(ineqfun === nothing ? nothing : ones(nineq)), control=optraw, warn=warn, r_order=ron)
             return (par=r.pars, value=r.values[end], counts=(r.nfuneval, nothing), convergence=r.convergence)
         end
         # R: optim() warns about control names it does not know; the main fit runs under suppressWarnings, the
@@ -1218,9 +1221,13 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
            steps=steps_v, pgrp, alternative, pval_min, type=type_, wi=_wi_factory(type_), rel_tol=float(intctrl["rel_tol"]),
            subdivisions=Int(intctrl["subdivisions"]), XR=Matrix{Float64}(X), wiR=_selr_wi_factory(type_, true),
            wiRv=_selr_wi_factory(type_, false))
-    # .selmodel.ll.cont in R's arithmetic when the R-order path is on (sel_rorder.jl); the step-function and truncation
-    # likelihoods keep the portable arithmetic
-    llfun0 = td[:ll] == :cont ? (ron ? _selr_ll_cont : _sel_ll_cont) : td[:ll] == :stepfun ? _sel_ll_stepfun : _sel_ll_trunc
+    llfun0 = if td[:ll] == :cont
+        ron ? _selr_ll_cont : _sel_ll_cont
+    elseif td[:ll] == :stepfun && ron
+        (par, args...; dofit=false) -> _sel_ll_stepfun(par, args...; dofit, r_order=true)
+    else
+        td[:ll] == :stepfun ? _sel_ll_stepfun : _sel_ll_trunc
+    end
     # test hook: every evaluation (parameters, value; `nothing` for an error) goes to _SEL_TRACE[] when it is set
     llfun = _SEL_TRACE[] === nothing ? llfun0 : function (par, a...; dofit=false)
         dofit && return llfun0(par, a...; dofit=true)
@@ -1237,7 +1244,8 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     par0 = [beta_init; tau2_init; delta_init_t]
     opt = try
         if type_ == "stepcon"
-            ineq = par -> (d_ = _sel_unpack(par, ctx, true, true, tau2_arg, beta_arg, delta_arg)[3]; -diff(d_))
+            unpack = ron ? _selr_unpack : _sel_unpack
+            ineq = par -> (d_ = unpack(par, ctx, true, true, tau2_arg, beta_arg, delta_arg)[3]; -diff(d_))
             sel_optimize(par -> llfun(par, ctx, true, true, tau2_arg, beta_arg, delta_arg), par0; ineqfun=ineq, nineq=deltas - 1)
         else
             sel_optimize(par -> llfun(par, ctx, true, true, tau2_arg, beta_arg, delta_arg), par0)
