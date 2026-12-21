@@ -165,11 +165,21 @@ end
             @test id == "g5" ? (length(t3) == length(r3) && count(t3 .!= r3) <= 1) : sametext(t3, r3)
         end
     end
-    # g4 (SPEXP, one outer level): R's nlminb stops ("convergence = 1"); here nlminb ends with code 7/8, the fallback
-    # optimizer does not converge either, and the message lacks R's "(convergence = 1)" (COMPATIBILITY.md: nlminb 7/8)
+    # On arm64 macOS with R-order arithmetic, pinned R fits the exact stored input arrays.
     @test !O["pr"]["g4"]["ok"]
     r4 = try quiet(() -> rma_mv("yi", "vi"; random="~ablat + year|grp", struct_="SPEXP", data=bc)) catch e; e end
-    @test r4 isa ErrorException && startswith(r4.msg, "Optimizer (nlminb) did not achieve convergence")
+    if Sys.isapple() && Sys.ARCH == :aarch64 && MP.MvROrder.ON[]
+        g4 = JSON.parsefile(joinpath(@__DIR__, "oracle_jlfix14_g4", "reference.json"))
+        @test r4 isa MP.RmaMv
+        if r4 isa MP.RmaMv
+            for (value, key) in ((r4.tau2, "tau2"), (r4.rho, "rho"), (r4.beta, "beta"),
+                                 (r4.se, "se"), (logLik(r4), "logLik"))
+                @test same(fnum(value), fl(g4[key]); rtol=1e-6)
+            end
+        end
+    else
+        @test r4 isa ErrorException && startswith(r4.msg, "Optimizer (nlminb) did not achieve convergence")
+    end
 end
 
 # ---------------------------------------------------------------------------------------------------------------
