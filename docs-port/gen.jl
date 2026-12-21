@@ -1676,7 +1676,7 @@ end
 # plain words and decides nothing; the rule is RULE_STEPS / NAME_STEPS (rule_html), shown in full on the Verification and Compared with R pages.
 # `counts` adds the number of names that carry each label (the same counts as kind_counts_html).
 const LABEL_KEY = [
-    (:measured, "Every recorded R case matched within a recorded tolerance or is listed as a set-aside under the verification rules."),
+    (:measured, "Every recorded R case matched within a recorded tolerance, and no gap is listed."),
     (:recorded, "Every recorded case matched, but no tolerance is recorded, so how closely is not known."),
     (:gaps, "At least one recorded case did not match, or a gap, a failed test or a missing feature is listed. The function's page says how many cases matched."),
     (:trtest, "A test file compared the function with stored R 5.3-4 output. The label is shown with its counts (N of M assertions passed)."),
