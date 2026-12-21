@@ -1334,7 +1334,7 @@ function trstlp(n, m, a, b, rho, dx, ifull, iact, z__, zdota, vmultc, sdirn, dxn
     i__1 = n[]
     i__ = 1
     while truth((i__ <= i__1))
-        if truth((((d__1 = dx[i__]); fabs(d__1)) >= (rho[] * 1e-6)))
+        if truth((((d__1 = dx[i__]); fabs(d__1)) >= (rho[] * Float64(1f-6))))
             d__2 = dx[i__]
             dd -= (d__2 * d__2)
         end
@@ -1347,7 +1347,7 @@ function trstlp(n, m, a, b, rho, dx, ifull, iact, z__, zdota, vmultc, sdirn, dxn
         @goto L490
     end
     temp = sqrt((ss * dd))
-    if truth((fabs(sd) >= (temp * 1e-6)))
+    if truth((fabs(sd) >= (temp * Float64(1f-6))))
         temp = sqrt(((ss * dd) + (sd * sd)))
     end
     stpful = (dd / (temp + sd))
@@ -1443,8 +1443,8 @@ function trstlp(n, m, a, b, rho, dx, ifull, iact, z__, zdota, vmultc, sdirn, dxn
                 sumabs += fabs(temp)
                 i__ += 1
             end
-            acca = (sumabs + (fabs(sum) * .1))
-            accb = (sumabs + (fabs(sum) * .2))
+            acca = (sumabs + (fabs(sum) * Float64(0.1f0)))
+            accb = (sumabs + (fabs(sum) * Float64(0.2f0)))
             if truth((truth((sumabs >= acca)) || truth((acca >= accb))))
                 sum = 0.
             end
