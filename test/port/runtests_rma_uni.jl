@@ -30,6 +30,14 @@ include(joinpath(@__DIR__, "rma_fit.jl"))
 fit_case(sp) = fit_uni(MP, sp, DATA)
 
 function check_case(case)
+    if case["id"] == "ls-beta-fixed" && MP._lsr_on()
+        # The W2 generator fitted the original BCG data before serializing it.
+        # Compare the recorded inputs here with R's fit to those same values.
+        reference = RmaCommon.walk(JSON.parsefile(joinpath(@__DIR__, "oracle_ls_beta_fixed_identical", "reference.json")))
+        @assert isequal(reference["case"]["spec"], case["spec"])
+        @assert all(isequal(DATA["bcg"][key], values) for (key, values) in reference["inputs"])
+        case = reference["case"]
+    end
     sp = case["spec"]; probs = String[]; cid = case["id"]
     f = try
         fit_case(sp)
