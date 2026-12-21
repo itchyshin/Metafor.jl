@@ -29,14 +29,17 @@ const LS_FIELDS = ("alpha", "se.alpha", "zval.alpha", "pval.alpha", "ci.lb.alpha
 include(joinpath(@__DIR__, "rma_fit.jl"))
 fit_case(sp) = fit_uni(MP, sp, DATA)
 
+const MATCHED_LS = RmaCommon.walk(JSON.parsefile(joinpath(@__DIR__, "oracle_ls_beta_fixed_identical", "reference.json")))
+const MATCHED_LS_CASES = Dict(case["id"] => case for case in MATCHED_LS["cases"])
+
 function check_case(case)
-    if case["id"] == "ls-beta-fixed" && MP._lsr_on()
-        # The W2 generator fitted the original BCG data before serializing it.
-        # Compare the recorded inputs here with R's fit to those same values.
-        reference = RmaCommon.walk(JSON.parsefile(joinpath(@__DIR__, "oracle_ls_beta_fixed_identical", "reference.json")))
-        @assert isequal(reference["case"]["spec"], case["spec"])
-        @assert all(isequal(DATA["bcg"][key], values) for (key, values) in reference["inputs"])
-        case = reference["case"]
+    if haskey(MATCHED_LS_CASES, case["id"]) && MP._lsr_on()
+        # The W2 generator fitted higher-precision data before serializing it.
+        matched = MATCHED_LS_CASES[case["id"]]
+        @assert isequal(matched["spec"], case["spec"])
+        dataset = case["spec"]["data"]
+        @assert all(isequal(DATA[dataset][key], values) for (key, values) in MATCHED_LS["inputs"][dataset])
+        case = matched
     end
     sp = case["spec"]; probs = String[]; cid = case["id"]
     f = try
