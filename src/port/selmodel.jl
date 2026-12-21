@@ -1103,7 +1103,9 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
             isnan(fn(start)) && throw(ArgumentError("objective in x0 returns NA"))
             inequality = ineqfun === nothing ? (_ -> Float64[]) : (z -> -ineqfun(z))
             absolute = get(optraw, "xtol_abs", zeros(length(start)))
-            absolute isa Number && (absolute = fill(Float64(absolute), length(start)))
+            if absolute isa Number || length(absolute) == 1
+                absolute = fill(Float64(absolute isa Number ? absolute : only(absolute)), length(start))
+            end
             tolerance = get(optraw, "tol_constraints_ineq", fill(1e-8, nineq))
             tolerance isa Number && (tolerance = [Float64(tolerance)])
             length(tolerance) == nineq || throw(DimensionMismatch("tol_constraints_ineq must have one value per inequality"))

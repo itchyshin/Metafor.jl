@@ -36,3 +36,11 @@ end
                  control=(optimizer="nloptr", tol_constraints_ineq=0.001))
     end
 end
+
+
+@testset "nloptr accepts a one-element absolute tolerance" begin
+    fit = rma([0.1, 0.3, -0.2, 0.6, 0.8, -0.7], fill(0.2, 6); method="FE")
+    model(tol) = selmodel(fit; type="stepcon", steps=[0.2], retopt=true,
+                         control=(optimizer="nloptr", xtol_abs=tol))
+    @test model(0.1) == model([0.1])
+end
