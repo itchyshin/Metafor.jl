@@ -267,11 +267,11 @@ if Sys.isapple() && Sys.ARCH === :aarch64 && MS.MvROrder.available()
             @test f1.se[1] === O[("bcg_logistic", "se")][1]
             # the portable path still agrees with R at the lane tolerance where the likelihood is not flat
             @test abs(h0.se[1] - O[("hack_halfnorm", "se")][1]) <= 1e-6 * O[("hack_halfnorm", "se")][1]
-            # with the switch on, a fit outside the path's conditions (a step function, another optimizer, an input model fitted
-            # with its own control settings) is the portable fit, unchanged
+            # Unconstrained step functions, nondefault optimizers and custom scoring
+            # step adjustments use the same portable fit with the switch on or off.
             yh, vh, _ = sdata("hack")
             for (kwm, kws) in (((method="ML",), (type="stepfun", steps=[0.025, 1.0])), ((method="ML",), (type="halfnorm", control=Dict("optimizer" => "nlminb"))),
-                               ((method="ML", control=Dict("threshold" => 1e-12)), (type="halfnorm",)))
+                               ((method="ML", control=Dict("stepadj" => 0.5)), (type="halfnorm",)))
                 MS.sel_rorder!(false); a0 = squiet(() -> MS.selmodel(MS.rma(yh, vh; kwm...); kws...))
                 MS.sel_rorder!(true); a1 = squiet(() -> MS.selmodel(MS.rma(yh, vh; kwm...); kws...))
                 @test sbits(vcat(a0.beta, a0.tau2, a0.delta, a0.se, a0.se_delta, a0.ll), vcat(a1.beta, a1.tau2, a1.delta, a1.se, a1.se_delta, a1.ll))
