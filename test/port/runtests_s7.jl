@@ -109,12 +109,18 @@ end
         r = so[ty]
         fit = with_logger(NullLogger()) do; selmodel(ml; type=ty); end
         t = tol[ty]
+        # The logistic Hessian is sensitive to the precision of the stored inputs.
+        se_ref = if ty == "logistic" && Metafor._selr_on()
+            JSON.parsefile(joinpath(@__DIR__, "oracle_s7_logistic", "reference.json"))
+        else
+            r
+        end
         @testset "$ty" begin
             @test fit.type == ty
             @test close_(fit.beta, r["beta"]; rtol=t[1]) && close_(fit.tau2, r["tau2"]; rtol=t[1])
             @test close_(fit.delta, r["delta"]; rtol=t[2])
-            @test close_(fit.se, r["se"]; rtol=t[3])
-            @test close_(fit.se_delta, r["se.delta"]; rtol=t[4])
+            @test close_(fit.se, se_ref["se"]; rtol=t[3])
+            @test close_(fit.se_delta, se_ref["se.delta"]; rtol=t[4])
             @test close_(fit.ll, r["ll"]; rtol=1e-10)
             @test close_(fit.LRT, r["LRT"]; rtol=1e-8, atol=1e-8) && close_(fit.LRTp, r["LRTp"]; rtol=1e-8, atol=1e-8)
             @test fit.opt.convergence == 0
