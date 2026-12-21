@@ -1099,7 +1099,6 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
             # The selection likelihood uses the full transformed parameter vector.
             # COBYLA expects nonpositive inequalities, the reverse of SOLNP's.
             start = collect(Float64, par)
-            fn(start)
             isnan(fn(start)) && throw(ArgumentError("objective in x0 returns NA"))
             inequality = ineqfun === nothing ? (_ -> Float64[]) : (z -> -ineqfun(z))
             absolute = get(optraw, "xtol_abs", zeros(length(start)))
