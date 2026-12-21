@@ -25,7 +25,28 @@ function _r_dnorm(x::Float64, mu::Float64, sigma::Float64)
     return 0.398942280401432677939946059934 / sigma * (exp(-0.5 * x1 * x1) * exp((-0.5 * x2 - x1) * x2))
 end
 
-_ls_mapf(u, lb, ub) = (isinf(lb) || isinf(ub)) ? u : lb + (ub - lb) / (1 + exp(-u))
+_ls_mapf(u, lb, ub, exponential=exp) = (isinf(lb) || isinf(ub)) ? u : lb + (ub - lb) / (1 + exponential(-u))
+
+function _ll_rma_ls_randhet_ro(yi, vi, X, Z, beta, alpha, omega2, tau2_min, tau2_max)
+    tau2 = MvROrder.lexp.(vec(MvROrder.mm(Matrix{Float64}(Z), _lsr_col(alpha))))
+    if any(isnan, tau2) || any(<(tau2_min), tau2) || any(>(tau2_max), tau2) || any(<(0), tau2)
+        return Inf
+    end
+    beta_col = _lsr_col(beta)
+    alpha_col = _lsr_col(alpha)
+    sdo = sqrt(omega2)
+    loglik = 0.0
+    for i in eachindex(yi)
+        mu = only(MvROrder.mm(Matrix{Float64}(X[i:i, :]), beta_col))
+        za = only(MvROrder.mm(Matrix{Float64}(Z[i:i, :]), alpha_col))
+        integrand(h) = _selr_dnorm(yi[i], mu, sqrt(vi[i] + _selr_rexp(za + h))) *
+                       _selr_dnorm(h, 0.0, sdo)
+        value = _qagi(integrand; fused=true)[1]
+        isfinite(value) && value >= 0 || return Inf
+        loglik += MvROrder.llog(value)
+    end
+    return -loglik
+end
 
 # R: .ll.rma.ls(): -1 x the (restricted) log-likelihood of a location-scale model, all branches (log / identity link,
 # optbeta, randhet). `alpha_arg`, `beta_arg` hold NaN for an estimated coefficient; `omega2_arg` is NaN when omega^2 is
@@ -37,9 +58,10 @@ function _ll_rma_ls_r(par, yi, vi, X, Z, reml::Bool, alpha_arg, beta_arg, omega2
     k = length(yi); p = size(X, 2)
     par = collect(Float64, par)
     omega2 = 0.0
+    exponential = r_order ? MvROrder.lexp : exp
     if randhet
         omega2 = par[end]
-        omega2_transf && (omega2 = exp(omega2))
+        omega2_transf && (omega2 = exponential(omega2))
         isnan(omega2_arg) || (omega2 = omega2_arg)
         omega2 < eps(Float64) * 10 && (omega2 = 0.0)
         par = par[1:(end - 1)]
@@ -51,9 +73,15 @@ function _ll_rma_ls_r(par, yi, vi, X, Z, reml::Bool, alpha_arg, beta_arg, omega2
     else
         alpha = par
     end
-    alpha_transf && (alpha = [_ls_mapf(alpha[j], amin[j], amax[j]) for j in eachindex(alpha)])
+    alpha_transf && (alpha = [_ls_mapf(alpha[j], amin[j], amax[j], exponential) for j in eachindex(alpha)])
     alpha = [isnan(alpha_arg[j]) ? alpha[j] : alpha_arg[j] for j in eachindex(alpha)]
-    r_order && return _ll_rma_ls_ro(alpha, yi, vi, X, Z, reml, REMLf, tau2_min, tau2_max; beta)
+    if r_order
+        isnan(omega2) && return Inf
+        if randhet && omega2 > sqrt(eps(Float64))
+            return _ll_rma_ls_randhet_ro(yi, vi, X, Z, beta, alpha, omega2, tau2_min, tau2_max)
+        end
+        return _ll_rma_ls_ro(alpha, yi, vi, X, Z, reml, REMLf, tau2_min, tau2_max; beta)
+    end
     tau2 = link == "log" ? exp.(Z * alpha) : Z * alpha
     llval = -Inf
     llcomp = false
@@ -206,7 +234,9 @@ function _rma_ls_fit_general(yi, vi, X, Zm_, Zopt, mZ, afix, amin, amax, unbound
                              optbeta, randhet, beta_user, omega2_user, p, q, k, xnames, znames, skiphes, _alpha_at, alpha_level)
     _alpha_at === nothing || throw(NotImplementedInPort("'_alpha_at' is not available with link='identity' or optbeta=TRUE."))
     reml = method == "REML"
-    r_order = _lsr_on() && optbeta && !randhet && link == "log" && k > p
+    r_order = _lsr_on() && optbeta && link == "log" && k > p
+    logarithm = r_order ? MvROrder.llog : log
+    exponential = r_order ? MvROrder.lexp : exp
     # R: checks on the 'beta' argument (optbeta only) and the 'omega2' argument
     beta_arg = fill(NaN, p)
     if optbeta && beta_user !== nothing
@@ -279,19 +309,19 @@ function _rma_ls_fit_general(yi, vi, X, Zm_, Zopt, mZ, afix, amin, amax, unbound
             any(isnan, beta_init) && throw(ArgumentError("No missing values allowed in 'beta.init'."))
         end
     end
-    omega2_init = log(0.1)
+    omega2_init = logarithm(0.1)
     if con[:omega2_init] !== nothing
         oi = con[:omega2_init]
         oi isa Number || length(oi) == 1 || throw(ArgumentError("Argument 'omega2.init' should specify a single value."))
         oi = oi isa Number ? float(oi) : float(oi[1])
         isnan(oi) && throw(ArgumentError("No missing value allowed in 'omega2.init'."))
         oi <= 0 && throw(ArgumentError("Value of 'omega2.init' must be > 0."))
-        omega2_init = log(oi)
+        omega2_init = logarithm(oi)
     end
     (link == "identity" && (any(!=(-Inf), amin) || any(!=(Inf), amax))) &&
         throw(ArgumentError("Cannot use constraints on scale coefficients when using an identity link."))
     a0 = min.(max.(a0, amin), amax)
-    mapinv(a, lb, ub) = (isinf(lb) || isinf(ub)) ? a : log((a - lb) / (ub - a))
+    mapinv(a, lb, ub) = (isinf(lb) || isinf(ub)) ? a : logarithm((a - lb) / (ub - a))
     a0u = mapinv.(a0, amin, amax)
     obj(par) = _ll_rma_ls_r(par, yi, vi, X, Zopt, reml, afix, beta_arg, omega2_arg, con[:REMLf], link, amin, amax,
                             true, true, con[:tau2_min], con[:tau2_max], optbeta, randhet; r_order)
@@ -350,14 +380,14 @@ function _rma_ls_fit_general(yi, vi, X, Zm_, Zopt, mZ, afix, amin, amax, unbound
     pos_beta = optbeta ? (1:p) : (1:0)
     pos_alpha = optbeta ? ((p + 1):(p + q)) : (1:q)
     pos_omega2 = randhet ? [p + q + 1] : Int[]
-    opar[pos_alpha] = _ls_mapf.(opar[pos_alpha], amin, amax)
+    opar[pos_alpha] = _ls_mapf.(opar[pos_alpha], amin, amax, Ref(exponential))
     opar[pos_beta] = [isnan(beta_arg[j]) ? opar[pos_beta][j] : beta_arg[j] for j in 1:length(pos_beta)]
     opar[pos_alpha] = [isnan(afix[j]) ? opar[pos_alpha][j] : afix[j] for j in 1:q]
     beta = opar[pos_beta]
     alpha = opar[pos_alpha]
     if randhet
-        lnomega2 = isnan(omega2_arg) ? opar[pos_omega2[1]] : log(omega2_arg)
-        omega2 = isnan(omega2_arg) ? exp(lnomega2) : omega2_arg
+        lnomega2 = isnan(omega2_arg) ? opar[pos_omega2[1]] : logarithm(omega2_arg)
+        omega2 = isnan(omega2_arg) ? exponential(lnomega2) : omega2_arg
     else
         lnomega2 = NaN; omega2 = NaN
     end
@@ -400,8 +430,8 @@ function _rma_ls_fit_general(yi, vi, X, Zm_, Zopt, mZ, afix, amin, amax, unbound
         crit = _qnorm_upper(alpha_level / 2)
         if htransf
             se_omega2 = sqrt(vo) * omega2
-            ci_lb_omega2 = exp(lnomega2 - crit * sqrt(vo))
-            ci_ub_omega2 = exp(lnomega2 + crit * sqrt(vo))
+            ci_lb_omega2 = exponential(lnomega2 - crit * sqrt(vo))
+            ci_ub_omega2 = exponential(lnomega2 + crit * sqrt(vo))
         else
             se_omega2 = sqrt(vo)
             ci_lb_omega2 = omega2 - crit * se_omega2

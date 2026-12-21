@@ -27,13 +27,13 @@ const NUM_FIELDS = ("beta", "se", "zval", "pval", "ci.lb", "ci.ub", "vb", "tau2"
 const LS_FIELDS = ("alpha", "se.alpha", "zval.alpha", "pval.alpha", "ci.lb.alpha", "ci.ub.alpha", "QS", "QSp", "va")
 
 include(joinpath(@__DIR__, "rma_fit.jl"))
-fit_case(sp) = fit_uni(MP, sp, DATA)
+fit_case(sp, data=DATA) = fit_uni(MP, sp, data)
 
 const MATCHED_LS = RmaCommon.walk(JSON.parsefile(joinpath(@__DIR__, "oracle_ls_beta_fixed_identical", "reference.json")))
 const MATCHED_LS_CASES = Dict(case["id"] => case for case in MATCHED_LS["cases"])
 
-function check_case(case)
-    if haskey(MATCHED_LS_CASES, case["id"]) && MP._lsr_on()
+function check_case(case; data=DATA)
+    if data === DATA && haskey(MATCHED_LS_CASES, case["id"]) && MP._lsr_on()
         # The W2 generator fitted higher-precision data before serializing it.
         matched = MATCHED_LS_CASES[case["id"]]
         @assert isequal(matched["spec"], case["spec"])
@@ -43,11 +43,17 @@ function check_case(case)
     end
     sp = case["spec"]; probs = String[]; cid = case["id"]
     f = try
-        fit_case(sp)
+        fit_case(sp, data)
     catch e
         e isa MP.NotImplementedInPort && return haskey(case, "error") ?
             ["R raised $(first(case["error"], 60)) but port: NotImplementedInPort: $(first(e.msg, 90))"] : ["NotImplementedInPort: $(first(e.msg, 120))"]
-        haskey(case, "error") && return String[]
+        if haskey(case, "error")
+            if cid == "ls-randhet" && MP._lsr_on()
+                message = sprint(showerror, e)
+                return message == case["error"] ? String[] : ["R raised $(case["error"]); Julia raised $message"]
+            end
+            return String[]
+        end
         return ["port raised $(typeof(e)): $(first(first(split(sprint(showerror, e), '\n')), 200))"]
     end
     haskey(case, "error") && return ["R raised $(repr(first(case["error"], 100))) but the port returned a fit"]
@@ -137,4 +143,9 @@ cases = [c for c in O["cases"] if occursin(pat, c["id"])]
 nf = report("rma", cases, check_case)
 @testset "rma" begin
     @test nf == 0
+    if MP._lsr_on() && occursin(pat, "ls-randhet")
+        ref = MATCHED_LS["full_randhet"]
+        full_data = merge(DATA, Dict("bcg" => ref["inputs"]))
+        @test isempty(check_case(ref["case"]; data=full_data))
+    end
 end

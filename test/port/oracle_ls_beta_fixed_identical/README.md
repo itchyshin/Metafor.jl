@@ -1,6 +1,8 @@
 # Matched-input location-scale references
 
-The W2 archive stores rounded inputs alongside R results from full-precision data. The three separate references cover `ls-beta-fixed`, `ls-norm`, and `ls-optimizer-optim`. Each replay gives R the same recorded values that Julia reads.
+The W2 archive stores rounded inputs alongside R results from full-precision data. The separate references cover `ls-beta-fixed`, `ls-optbeta`, `ls-norm`, `ls-optimizer-optim`, and `ls-randhet`. Each replay gives R the same recorded values that Julia reads.
+
+For `ls-randhet`, pinned R reports convergence code 1 on the stored BCG data and returns a fit on the full-precision data. The reference records both outcomes.
 
 The runner uses these references when Julia's R-order location-scale arithmetic is active. It checks the fit specification and input columns before using the original comparator and bounds.
 

@@ -23,8 +23,8 @@
 #
 # Switch: default on macOS arm64 (see LsROrder.resolve_default), ENV METAFOR_LS_VECLIB=0/1, or `Metafor.ls_rorder!(on)`. Independent of
 # METAFOR_MV_VECLIB. When off nothing in this file is called and rma.ls runs in the arithmetic of the portable path, unchanged.
-# Reach: log-link rma.ls fits, including optbeta with residual degrees of freedom. The identity link and randhet
-# (rma_ls_extras.jl) keep the portable arithmetic. Translated from R 4.6.0 (src/appl/dqrdc2.f, dqrsl.f, src/library/base/R/qr.R, scale.R)
+# Reach: log-link rma.ls fits, including optbeta and randhet with residual degrees of freedom. The identity link
+# (rma_ls_extras.jl) keeps the portable arithmetic. Translated from R 4.6.0 (src/appl/dqrdc2.f, dqrsl.f, src/library/base/R/qr.R, scale.R)
 # and metafor 5.3-4 (R/misc.func.hidden.rma.ls.r, R/rma.uni.r); Copyright R Core Team, Wolfgang Viechtbauer (GPL-2 or later).
 
 module LsROrder
