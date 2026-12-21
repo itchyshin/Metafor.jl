@@ -9,7 +9,7 @@
 #   rma.mh / rma.peto have no X element; R's `res\$X` partially matches X.f (k.f rows, studies with missing values
 #   included), and model.matrix() with na.action "na.omit" returns object\$X, i.e. X.f too; the port keeps the k fitted rows.
 #   update(<rma.glmm fit without mods>, ~ ablat): R's update.formula(NULL, f) stops with "formula expected" (metafor handles a
-#   missing mods formula for rma.uni / rma.mv but not for rma.glmm); the port stops with its own message.
+#   missing mods formula for rma.uni / rma.mv but not for rma.glmm); the port uses the same message.
 # Not part of test/runtests.jl. Run: JULIA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 julia --project=. test/port/runtests_j31_updfam.jl
 using Test, Logging
 push!(LOAD_PATH, @__DIR__)
@@ -61,8 +61,8 @@ const AINA = Union{Missing,Int}[i == 2 ? missing : TPOS[i] for i in 1:13]
     @test collect(size(MP.model_matrix_rma(mh; na_action="na.exclude"))) == O2["mh_mm_exclude_dim"]  # na.exclude: X.f on both sides
 end
 
-@testset "j31 updfam: update(rma.glmm fit without mods, formula) stops (R's message is an R fault, not copied)" begin
+@testset "j31 updfam: update(rma.glmm fit without mods, formula) uses the R error" begin
     gl = quiet(() -> MP.fit_call(MP.rma_glmm; ai=TPOS, bi=TNEG, ci=CPOS, di=CNEG, measure="OR", model="UM.FS", method="ML"))
     @test O2["glmm_update_formula_error"] == "formula expected"
-    @test errmsg(() -> MP.update_rma(gl, "~ ablat")) == "'old' must be a formula"
+    @test errmsg(() -> MP.update_rma(gl, "~ ablat")) == O2["glmm_update_formula_error"]
 end
