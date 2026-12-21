@@ -891,9 +891,8 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
 
     meth = x.method
     # R-order path (sel_rorder.jl): used for the continuous selection functions with the default optimizer (optim, BFGS) when the
-    # input model was fitted with R's default settings (no user weights, no fixed tau^2, default threshold and iteration limit),
-    # so that the start of the fit can be R's. Every other fit takes the portable path unchanged.
-    rstart_ok = _selr_on() && !(type_ in ("stepfun", "stepcon", "trunc", "truncest")) && _selr_default_fit(x) &&
+    # input model uses weighting and variance controls supported by the R-order start fit.
+    rstart_ok = _selr_on() && !(type_ in ("stepfun", "stepcon", "trunc", "truncest")) && _selr_supported_start(x) &&
                 !any(kv -> startswith("optimizer", first(kv)) || startswith("optmethod", first(kv)), con_in)
     if !(meth in ("FE", "EE", "CE", "ML"))
         x = try
@@ -915,7 +914,9 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     rstart = nothing
     ron = rstart_ok           # this fit runs in R's arithmetic
     if ron
-        rstart = _selr_start_fit(collect(Float64, x.yi), collect(Float64, x.vi), Matrix{Float64}(x.X), meth)
+        start_control = _fullcontrol(x)
+        rstart = _selr_start_fit(collect(Float64, x.yi), collect(Float64, x.vi), Matrix{Float64}(x.X), meth;
+                                 threshold=start_control[:threshold], maxiter=start_control[:maxiter])
         if rstart !== nothing
             near(a, b) = abs(a - b) <= 1e-12 + 1e-8 * abs(b)
             (length(rstart[1]) == length(x.beta) && all(near.(vec(x.beta), rstart[1])) && near(x.tau2, rstart[2])) || (rstart = nothing)

@@ -107,10 +107,13 @@ _selr_on() = SelROrder.ON[]
 # (used by test/port/runtests_sel_rorder.jl to compare the evaluation sequence with R's; `nothing` otherwise).
 const _SEL_TRACE = Ref{Any}(nothing)
 
-# the input model was fitted with the settings of R's default rma.uni() call that `_selr_start_fit` reproduces
-function _selr_default_fit(x)
+# The R-order start fit supports the default weighting and variance controls, with
+# configurable Fisher-scoring threshold and iteration limit.
+function _selr_supported_start(x)
     con = getfield(x, :control)
-    x.weights === nothing && x.weighted && !x.tau2_fix && get(con, :threshold, NaN) == 1e-5 && get(con, :maxiter, -1) == 100 &&
+    threshold = get(con, :threshold, NaN)
+    maxiter = get(con, :maxiter, -1)
+    x.weights === nothing && x.weighted && !x.tau2_fix && isfinite(threshold) && threshold > 0 && maxiter > 0 &&
         get(con, :tau2_init, 0) === nothing && get(con, :stepadj, NaN) == 1.0 && get(con, :tau2_min, NaN) == 0.0 &&
         get(con, :tau2_max, NaN) == 100.0 && get(con, :ll0check, false) === true
 end
@@ -540,14 +543,15 @@ function _selr_beta(X::Matrix{Float64}, wi::Vector{Float64}, y::Vector{Float64})
 end
 
 """
-    _selr_start_fit(yi, vi, X, method) -> (beta, tau2) or nothing
+    _selr_start_fit(yi, vi, X, method; threshold=1e-5, maxiter=100) -> (beta, tau2) or nothing
 
 beta and tau^2 of R's `rma.uni(yi, vi, mods = X, intercept = FALSE, method = method)` for `method` "ML" (Fisher scoring
-from the HE start, default control: threshold 1e-5, maxiter 100, stepadj 1, tau2.min 0, ll0check) or "FE" / "EE" / "CE"
+from the HE start with stepadj 1, tau2.min 0 and ll0check) or "FE" / "EE" / "CE"
 (tau^2 = 0), in R's order of operations. `nothing` when the scoring does not converge or a step cannot be evaluated (the
 caller then keeps the portable fit).
 """
-function _selr_start_fit(yi::Vector{Float64}, vi::Vector{Float64}, X::Matrix{Float64}, method::AbstractString)
+function _selr_start_fit(yi::Vector{Float64}, vi::Vector{Float64}, X::Matrix{Float64}, method::AbstractString;
+                         threshold=1e-5, maxiter=100)
     k, p = size(X)
     try
         method in ("FE", "EE", "CE") && return (_selr_beta(X, 1 ./ vi, yi), 0.0)
@@ -563,8 +567,8 @@ function _selr_start_fit(yi::Vector{Float64}, vi::Vector{Float64}, X::Matrix{Flo
         trPV = _selr_sum(PV[i, i] for i in 1:k)
         tau2 = (RSS - trPV) / (k - p)
         tau2 = max(0.0, tau2, 0.0)
-        change = 1e-5 + 1; iter = 0
-        while change > 1e-5
+        change = threshold + 1; iter = 0
+        while change > threshold
             iter += 1
             old2 = tau2
             wi = 1 ./ (vi .+ tau2)
@@ -581,7 +585,7 @@ function _selr_start_fit(yi::Vector{Float64}, vi::Vector{Float64}, X::Matrix{Flo
             end
             tau2 = tau2 + adj
             change = abs(old2 - tau2)
-            iter > 100 && return nothing
+            iter > maxiter && return nothing
         end
         if all(>(0), vi)                                         # ll0check
             w0 = 1 ./ vi
@@ -594,7 +598,7 @@ function _selr_start_fit(yi::Vector{Float64}, vi::Vector{Float64}, X::Matrix{Flo
             r1 = ymci .- vec(MvROrder.mm(X, _selr_col(b1)))
             RSS1 = _selr_sum(w1[i] * (r1[i] * r1[i]) for i in 1:k)
             ll = -1 / 2 * k * _selr_log(2 * pi) - 1 / 2 * _selr_sum(_selr_log(v + tau2) for v in vi) - 1 / 2 * RSS1
-            (ll0 - ll > eps(Float64)^0.25 && tau2 > 1e-5) && (tau2 = 0.0)
+            (ll0 - ll > eps(Float64)^0.25 && tau2 > threshold) && (tau2 = 0.0)
         end
         tau2 = max(0.0, tau2)
         return (_selr_beta(X, 1 ./ (vi .+ tau2), yi), tau2)
