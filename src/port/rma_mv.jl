@@ -992,7 +992,7 @@ UN/GEN) and R's starting values. `control` may set `optimizer` ("nlminb" default
 The default `nlminb` is R's own algorithm (the PORT library's routine DRMNF, with the optimizer controls such as `rel_tol`,
 `iter_max`, `eval_max`), and Nelder-Mead, BFGS, CG and L-BFGS-B are translated from R's `optim()` algorithms.
 The `nloptr` route translates NLopt 2.10.1 BOBYQA and accepts NLopt statuses 1 through 4. The options
-`xtol_rel`, `xtol_abs`, `ftol_rel`, `ftol_abs`, `maxeval`, and `stopval` control the solver.
+`xtol_rel`, `xtol_abs`, `ftol_rel`, `ftol_abs`, `maxeval`, `maxtime`, and `stopval` control the solver.
 The optimizers hjk, nmk, mads, lbfgsb3c, BBoptim, Rcgmin and Rvmmin report R's missing-package error.
 The remaining stand-ins use BFGS plus Newton polishing (see `PROVENANCE-rma-mv.md`). When `nlminb` reports singular or false
 convergence (code 7 or 8), R may stop with an error; here the fit is retried with the BFGS plus Newton optimizer and

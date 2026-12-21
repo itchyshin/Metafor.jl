@@ -77,9 +77,8 @@ verifier report PYGAP4-VERIFY (and for clubSandwich from the header of our own s
   * BiasedUrn 2.0.12 (Agner Fog; licence GPL-3, read from DESCRIPTION). NOT a translation as far as the Julia source shows:
     src/port/glmm_cmel.jl evaluates the noncentral hypergeometric mass function with its own exact log-sum-exp routine, and
     no BiasedUrn code is followed. UNRESOLVED only in the sense that nobody has compared it line by line with BiasedUrn.
-  * alabama (Ravi Varadhan; licence GPL (>= 2), as reported, not read). NOT translated in Julia: selmodel.jl states that the
-    alabama and nloptr optimizers are not translated, and maps optimizer = "alabama" to constrOptim.nl. selmodel's
-    constrOptim code (src/port/rma_ls_extras.jl) translates R's own stats::constrOptim (GPL >= 2).
+  * alabama (Ravi Varadhan; licence GPL (>= 2), as reported, not read). The Julia selection model does not translate
+    alabama. It maps optimizer = "alabama" to constrOptim.nl. This mapping does not call R's alabama package.
 
 OPEN QUESTION (owner and adviser): GPL-3 translations (calculus, clubSandwich, and pracma if it is a translation) sit inside
 a package that is labelled GPL-2.0-only. GPL-3 code cannot be combined with GPL-2.0-only code in one distributed work. This
@@ -113,7 +112,10 @@ installed in Rlib-5.3-4; the licence is then the one our own file header states.
     deriv12, vcov). Its Nelder-Mead is a translation of lme4's optimizer.cpp, which is based on nldrmd.c and stop.c of NLopt
     2.2.4 (Steven G. Johnson; Copyright (C) 2007-2011 Massachusetts Institute of Technology; MIT licence per our header, not
     read). The MIT notice (permission notice and warranty disclaimer) is NOT reproduced here or in the file: UNRESOLVED.
-    The installed nloptr (LGPL >= 3) is not translated.
+  * NLopt 2.10.1 (M. J. D. Powell, Jean-Sebastien Roy, S. G. Johnson and the NLopt contributors). For selection models,
+    src/port/nlopt_cobyla.jl translates the upstream COBYLA kernel. For multivariate models, src/port/nlopt_bobyqa.jl
+    translates upstream BOBYQA, including its stopping and scaling routines. These files carry the applicable upstream
+    notices. The R nloptr package is used to verify interoperability and is not a runtime dependency.
   * minqa 1.2.8 (Douglas Bates, Katharine M. Mullen, John C. Nash, Ravi Varadhan; GPL-2) and M. J. D. Powell's BOBYQA
     Fortran (January 2009; placed in the public domain by Powell, as stated in the file header): src/port/bobyqa.jl
     translates minqa::bobyqa (BOBYQA, BOBYQB, PRELIM, TRSBOX, ALTMOV, UPDATE, and minqa's R wrapper and C++ glue).

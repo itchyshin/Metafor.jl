@@ -28,3 +28,11 @@ end
     limited = Metafor.NativeCobyla.minimize(objective, [0.25, 0.25]; kwargs..., maxeval=5)
     @test (limited.status, limited.evaluations) == (5, 5)
 end
+
+@testset "nloptr validates the inequality tolerance width" begin
+    fit = rma([0.1, 0.3, -0.2, 0.6, 0.8, -0.7], fill(0.2, 6); method="FE")
+    @test_throws ErrorException("Error during the optimization. Use verbose=TRUE and see\n       help(selmodel) for more details on the optimization routines.") begin
+        selmodel(fit; type="stepcon", steps=[0.2, 0.5],
+                 control=(optimizer="nloptr", tol_constraints_ineq=0.001))
+    end
+end

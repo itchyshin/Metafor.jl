@@ -58,6 +58,8 @@ mutable struct Stopping
     xtol_abs::Union{Nothing,Vector{Float64}}
     maxeval::Int
     nevals::Int
+    maxtime::Float64
+    started::UInt64
 end
 
 # C ternary semantics for NaN and ties.
@@ -66,7 +68,7 @@ _max2(a, b) = a >= b ? a : b
 _sqrt(x) = x < 0 ? NaN : sqrt(x)
 nlopt_isinf(x) = isinf(x)
 nlopt_stop_forced(::Stopping) = false
-nlopt_stop_time(::Stopping) = false
+nlopt_stop_time(s::Stopping) = s.maxtime > 0 && (time_ns() - s.started) / 1e9 >= s.maxtime
 nlopt_stop_evals(s) = s.maxeval > 0 && s.nevals >= s.maxeval
 
 function nlopt_stop_ftol(s, f, oldf)
@@ -2646,7 +2648,7 @@ end
 
 function nlopt_bobyqa(x0, fun; lb=fill(-Inf, length(x0)), ub=fill(Inf, length(x0)),
                       xtol_rel=0.0, ftol_rel=0.0, ftol_abs=0.0, xtol_abs=nothing,
-                      maxeval=0, stopval=-Inf, dx=nothing)
+                      maxeval=0, stopval=-Inf, maxtime=0.0, dx=nothing)
     x = collect(Float64, x0)
     n = length(x)
     length(lb) == n == length(ub) || throw(DimensionMismatch("bounds and start must have the same length"))
@@ -2655,7 +2657,7 @@ function nlopt_bobyqa(x0, fun; lb=fill(-Inf, length(x0)), ub=fill(Inf, length(x0
         return (; status=INVALID_ARGS, solution=x, objective=Inf, iterations=0)
     end
     stop = Stopping(stopval, ftol_rel, ftol_abs, xtol_rel,
-                    xtol_abs === nothing ? nothing : collect(Float64, xtol_abs), maxeval, 0)
+                    xtol_abs === nothing ? nothing : collect(Float64, xtol_abs), maxeval, 0, maxtime, time_ns())
     start_step = dx === nothing ? _default_initial_step(x, lb, ub) : collect(Float64, dx)
     length(start_step) == n || throw(DimensionMismatch("dx and start must have the same length"))
     status, objective = _bobyqa!(x, 2 * n + 1, lb, ub, start_step, stop, fun)
@@ -2664,13 +2666,16 @@ end
 
 function nloptr_bobyqa(x0, fun; lb=fill(-Inf, length(x0)), ub=fill(Inf, length(x0)),
                        xtol_rel=1e-4, ftol_rel=0.0, ftol_abs=0.0, xtol_abs=zeros(length(x0)),
-                       maxeval=100, stopval=-Inf)
+                       maxeval=100, stopval=-Inf, maxtime=0.0)
     fun(copy(x0))
     any(isnan, x0) && throw(ArgumentError("x0 contains NA"))
     any(x0 .< lb) && throw(ArgumentError("at least one element in x0 < lb"))
     any(x0 .> ub) && throw(ArgumentError("at least one element in x0 > ub"))
     isnan(fun(copy(x0))) && throw(ArgumentError("objective in x0 returns NA"))
-    return nlopt_bobyqa(x0, fun; lb, ub, xtol_rel, ftol_rel, ftol_abs, xtol_abs, maxeval, stopval)
+    if xtol_abs isa Number || (xtol_abs !== nothing && length(xtol_abs) == 1)
+        xtol_abs = fill(Float64(xtol_abs isa Number ? xtol_abs : only(xtol_abs)), length(x0))
+    end
+    return nlopt_bobyqa(x0, fun; lb, ub, xtol_rel, ftol_rel, ftol_abs, xtol_abs, maxeval, stopval, maxtime)
 end
 
 end

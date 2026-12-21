@@ -497,7 +497,8 @@ function _mv_optimize(optimizer, optmethod, negll_full, negll, par0, fidx, optco
             NloptBobyqa.nloptr_bobyqa(par0, negll_full;
                                      xtol_rel=oc(:xtol_rel, 1e-4), ftol_rel=oc(:ftol_rel, 1e-8),
                                      ftol_abs=oc(:ftol_abs, 0.0), xtol_abs=oc(:xtol_abs, zeros(length(par0))),
-                                     maxeval=oc(:maxeval, 100), stopval=oc(:stopval, -Inf))
+                                     maxeval=oc(:maxeval, 100), stopval=oc(:stopval, -Inf),
+                                     maxtime=oc(:maxtime, 0.0))
         catch err
             err isa Union{ArgumentError,DimensionMismatch,DomainError} || rethrow()
             throw(ErrorException("Error during the optimization. Use verbose=TRUE and see\n       help(rma.mv) for more details on the optimization routines."))

@@ -1105,12 +1105,13 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
             absolute = get(optraw, "xtol_abs", zeros(length(start)))
             absolute isa Number && (absolute = fill(Float64(absolute), length(start)))
             tolerance = get(optraw, "tol_constraints_ineq", fill(1e-8, nineq))
-            tolerance isa Number && (tolerance = fill(Float64(tolerance), nineq))
+            tolerance isa Number && (tolerance = [Float64(tolerance)])
+            length(tolerance) == nineq || throw(DimensionMismatch("tol_constraints_ineq must have one value per inequality"))
             r = NativeCobyla.minimize(fn, start; inequality=inequality, constraint_tolerance=tolerance,
                 maxeval=Int(get(optraw, "maxeval", 100)), xtol_rel=get(optraw, "xtol_rel", 1e-4),
                 xtol_abs=absolute, ftol_rel=get(optraw, "ftol_rel", 1e-8),
                 ftol_abs=get(optraw, "ftol_abs", 0.0), stopval=get(optraw, "stopval", -Inf),
-                maxtime=get(optraw, "maxtime", 0.0), initial_steps=get(optraw, "initial_step", nothing))
+                maxtime=get(optraw, "maxtime", 0.0))
             return (par=r.solution, value=r.objective, counts=(r.evaluations, nothing),
                     convergence=1 <= r.status <= 4 ? 0 : r.status, status=r.status)
         end
