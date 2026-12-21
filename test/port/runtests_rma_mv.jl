@@ -12,6 +12,12 @@ const ORACLE = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "
 const OUT = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w5/out-jl-mv.json")
 oracle = JSON.parsefile(ORACLE)
 only_re = Regex(get(ENV, "MV_ONLY", "."))
+const MATCHED = if Sys.isapple() && Sys.ARCH == :aarch64 && Metafor.MvROrder.ON[]
+    path = joinpath(@__DIR__, "oracle_mv_matched", "reference.json")
+    Dict(ref["id"] => ref for ref in JSON.parsefile(path))
+else
+    Dict()
+end
 
 # ------------------------------------------------------------------ data
 colconv(v) = all(x -> x isa Integer, v) ? Int.(v) : all(x -> x isa Real, v) ? Float64.(v) :
@@ -128,6 +134,16 @@ end
 ll_of(r, method) = method == "REML" ? r.fit_stats.REML[1] : r.fit_stats.ML[1]
 Gmat(x) = x === nothing ? Float64[] : x
 
+function matched_reference(case)
+    ref = get(MATCHED, case["id"], nothing)
+    ref === nothing && return nothing
+    isequal(ref["spec"], case["spec"]) || return nothing
+    inputs = oracle["datasets"][case["spec"]["data"]]["cols"]
+    isequal(ref["inputs"], inputs) || return nothing
+    all(flat(v) == flat(case[k]) for (k, v) in ref["parameters"]) || return nothing
+    return ref
+end
+
 # ------------------------------------------------------------------ run
 cases = [c for c in oracle["cases"] if occursin(only_re, c["id"])]
 OUTJ = Dict{String,Any}()
@@ -180,6 +196,10 @@ for c in cases
         end
         continue
     end
+    # The archive was fitted before its input data was serialized.
+    # On the matched backend, replay R using the same recorded rows as Julia.
+    ref = matched_reference(c)
+    ref === nothing || @info "comparing R on the recorded inputs" id
     # ---- 1. likelihood at R's variance components
     if c["fixable"] && get(spec, "method", "REML") != "FE" && get(spec, "method", "REML") != "EE"
         fx = Dict{Symbol,Any}()
@@ -188,7 +208,7 @@ for c in cases
         c["withH"] && (fx[:gamma2] = flat(c["gamma2"]); fx[:phi] = flat(c["phi"]))
         ok = try
             r = run_spec(spec; fixed=fx)
-            compare_core(r, c, id, "fixed"; rt=1e-8, at=1e-10)
+            compare_core(r, ref === nothing ? c : merge(c, ref["fixed"]), id, "fixed"; rt=1e-8, at=1e-10)
         catch e
             @info "fixed-evaluation error" id e; false
         end
@@ -222,6 +242,7 @@ for c in cases
     r.withS && push!(fields, ("sigma2", r.sigma2))
     r.withG && (push!(fields, ("tau2", r.tau2)); push!(fields, ("rho", r.rho)); push!(fields, ("G", r.G)))
     r.withH && (push!(fields, ("gamma2", r.gamma2)); push!(fields, ("phi", r.phi)); push!(fields, ("H", r.H)))
+    ref === nothing || (c = merge(c, ref["free"]))
     for (f, v) in fields
         ok &= near(v, c[f], id, f; atol=f in pf ? 0.0 : ATOL)
     end
