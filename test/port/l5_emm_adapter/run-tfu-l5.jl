@@ -6,6 +6,10 @@
 # Run: OPENBLAS_NUM_THREADS=1 JULIA_NUM_THREADS=4 ~/.juliaup/bin/julia --project=env-scratch run-jl-w2-text-formula-utils.jl
 # ORACLE=<file> OUT=<file> change input / output. SMOKE=1: harness smoke test (prints only exceptions and where they were thrown, no pass / fail).
 # SELFTEST=1: the port is not called; the decoded R value is compared with the R value (tests the decode and compare code only).
+# This subprocess starts with the package project and needs the test-only JSON dependency.
+let test_project = dirname(@__DIR__)
+    test_project in LOAD_PATH || push!(LOAD_PATH, test_project)
+end
 using Logging, JSON, LinearAlgebra
 include(get(ENV, "PORT_SRC", "/Users/z3437171/metafor-work/Metafor.jl-m2/src/Metafor.jl"))   # L5: port source given by PORT_SRC
 const MP = Metafor
