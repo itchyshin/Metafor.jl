@@ -940,10 +940,15 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
 
     stepsspec = false
     steps_v = [NaN]
-    if steps !== nothing && !(steps isa Number && isnan(steps))
-        stepsspec = true
-        steps_v = sort(unique(collect(Float64, steps isa Number ? [steps] : steps)))
-        any(isnan, steps_v) && throw(ArgumentError("No missing values allowed in 'steps' argument."))
+    if steps !== nothing
+        steps_raw = steps isa Union{Number,Missing} ? [steps] : steps
+        # R treats a single NA or NaN cutoff as unspecified.
+        cutoffs = Float64[ismissing(s) ? NaN : s for s in steps_raw]
+        stepsspec = !(length(cutoffs) == 1 && isnan(only(cutoffs)))
+    end
+    if stepsspec
+        any(isnan, cutoffs) && throw(ArgumentError("No missing values allowed in 'steps' argument."))
+        steps_v = sort(unique(cutoffs))
         type_ != "trunc" && any(s -> s < 0 || s > 1, steps_v) && throw(ArgumentError("Value(s) specified for 'steps' argument must be between 0 and 1."))
         if !(type_ in ("trunc", "beta"))
             steps_v[1] == 0 && throw(ArgumentError("Lowest 'steps' value must be > 0."))

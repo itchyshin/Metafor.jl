@@ -10,6 +10,25 @@ using Metafor
 const MS = Metafor
 const SDIR = joinpath(@__DIR__, "oracle_sel_rorder")
 
+# R 4.6.0, metafor b4168dd (5.3-6): steps=NA_real_ and steps=NaN both give
+# the omitted cutoff (0) and logLik -4.4012960893803506. Vectors containing
+# additional cutoffs and a missing value raise the error below.
+@testset "selmodel singleton missing cutoff" begin
+    x = MS.rma([0.1, 0.3, -0.2, 0.6, 0.8, -0.7], fill(0.2, 6); method="FE")
+    kwargs = (type="negexp", delta=1.0, skiphes=true)
+    fit = MS.selmodel(x; kwargs...)
+    @test fit.steps == [0.0]
+    for steps in (missing, NaN, [missing], [NaN])
+        selected = MS.selmodel(x; kwargs..., steps)
+        @test selected.steps == fit.steps
+        @test selected.ll == fit.ll
+    end
+    error = ArgumentError("No missing values allowed in 'steps' argument.")
+    for steps in ([0.05, missing], [0.05, NaN], [missing, missing])
+        @test_throws error MS.selmodel(x; kwargs..., steps)
+    end
+end
+
 shx(z) = (z = strip(z); z == "NA" ? NaN : parse(Float64, z))
 squiet(f) = with_logger(f, NullLogger())
 sbits(a, b) = a === b || (isnan(a) && isnan(b))            # bitwise, NaN equal to NaN
