@@ -100,6 +100,17 @@ fnum(x) = Float64[x isa Missing ? NaN : Float64(x) for x in (x isa AbstractArray
         "rh5"  => () -> rma("yi", "vi"; data=db, mods="~wic", scale="~ 1", randhet=true),
         "rh7"  => () -> rma("yi", "vi"; data=db, scale="~ meta", randhet=true, omega2=0.5),
         "rh8"  => () -> rma("yi", "vi"; data=db, scale="~ meta", randhet=true, test="t"))
+    if MP._lsr_on()
+        # This archive recorded a fit from full-precision BCG data.
+        ref = JSON.parsefile(joinpath(@__DIR__, "oracle_ls_beta_fixed_identical", "reference.json"))
+        stored = ref["inputs"]["bcg"]
+        @test all(getproperty(dat, Symbol(key)) == fl(values) for (key, values) in stored)
+        matched = only(filter(case -> case["id"] == "ls-randhet", ref["cases"]))
+        @test errmsg(calls["rh2"]) == matched["error"]
+        full = ref["full_randhet"]["inputs"]
+        full_data = (yi=fl(full["yi"]), vi=fl(full["vi"]), ablat=fl(full["ablat"]))
+        calls["rh2"] = () -> rma("yi", "vi"; data=full_data, scale="~ ablat", randhet=true)
+    end
     # ob3: an ML fit on a flat ridge of the likelihood (R: alpha 99.25, se 485.6): compared at 1e-5.
     # Hessian-derived values (standard errors, va, QS, QM, omega^2 se / CI) at 2e-3: R itself moves them by up to about
     # 1e-3 relative (JLFIX12.md: R refitted from starting values shifted by 1e-12)
