@@ -307,7 +307,12 @@ if Sys.isapple() && Sys.ARCH === :aarch64 && MS.MvROrder.available()
             # the logistic model on the BCG data (se of beta and delta): off, the portable path is 1.3e-5 and 1.5e-5 away from R
             # (R's own se moves that much when a start value changes in the last bit); on, it is R's number
             r0 = abs(f0.se[1] - O[("bcg_logistic", "se")][1]) / O[("bcg_logistic", "se")][1]
-            @test 1e-6 < r0 < 1e-4
+            # which path ran is checked directly, not through the size of the gap: Julia 1.10 puts the portable path
+            # 2.4e-7 away from R, 1.13 puts it 1.3e-5 away, and both are the portable path
+            MS.sel_rorder!(false); @test !MS._selr_on()
+            MS.sel_rorder!(true); @test MS._selr_on()
+            @test r0 < 1e-4
+            @test f0.se[1] !== f1.se[1]
             @test f1.se[1] === O[("bcg_logistic", "se")][1]
             # the portable path still agrees with R at the lane tolerance where the likelihood is not flat
             @test abs(h0.se[1] - O[("hack_halfnorm", "se")][1]) <= 1e-6 * O[("hack_halfnorm", "se")][1]
