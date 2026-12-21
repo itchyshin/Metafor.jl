@@ -73,7 +73,14 @@ end
     @test ts[2:3] == ["logLik  deviance       AIC       BIC      AICc", "-8.09     16.17     24.17     25.77     30.84"]
     @test "QE(df = 11) = 30.73, p-val < .01" in ts
     @test "intrcpt      0.25  0.25   1.00  0.32  -0.24   0.74" in ts
-    @test "intrcpt     -2.54  3.42  -0.74  0.46  -9.25   4.16" in ts
+    # Pinned R 5.3-4 refit with the stored yi and vi above gives -9.24.
+    # The historical row was generated from R's full-precision escalc values.
+    expected_scale = if MP.LsROrder.ON[]
+        "intrcpt     -2.54  3.42  -0.74  0.46  -9.24   4.16"
+    else
+        "intrcpt     -2.54  3.42  -0.74  0.46  -9.25   4.16"
+    end
+    @test expected_scale in ts
 end
 
 @testset "J24 U5, U9 predict.rma.ls with prob" begin
