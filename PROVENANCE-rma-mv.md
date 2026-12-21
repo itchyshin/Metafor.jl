@@ -10,7 +10,8 @@ Target: R metafor 5.3-4 `rma.mv`. Oracle: `oracle-w5-mv.json` (112 cases, never 
 
 ## Optimizers
 - Reproduced by algorithm (R's own routine): nlminb (since 2026-11-30, the PORT routine DRMNF in `src/port/nlminb_drmnf.jl`; see the last section), optim Nelder-Mead, BFGS, CG.
-- Reproduced only by optimum (a stand-in algorithm reaches the same optimum): nlm, optim L-BFGS-B, uobyqa, newuoa, bobyqa, nloptr, subplex, ucminf. These are not translated.
+- The `nloptr` route uses the native Julia translation of NLopt 2.10.1 BOBYQA in `src/port/nlopt_bobyqa.jl`. It passes the full transformed parameter vector, including fixed model components, and preserves NLopt termination statuses.
+- Other stand-ins use BFGS plus Newton polishing. The historical cases include nlm, uobyqa, newuoa, minqa BOBYQA, subplex and ucminf.
 - Skipped, R package missing in the oracle run (7): kon-opt-hjk, kon-opt-nmk, kon-opt-mads, kon-opt-lbfgsb3c, kon-opt-BBoptim, kon-opt-Rcgmin, kon-opt-Rvmmin.
 
 ## Tolerance overrides (history: 91 entries in 24 cases until 2026-11-30; now 20 entries in 4 cases, see the last section)
@@ -20,7 +21,7 @@ Default is rtol 1e-6, atol 1e-8. Each override sits next to its measured gap (ov
 - sp-SPGAU: R stops at a worse optimum (ll 0.5643 versus 0.6248 here, rho 0.13 versus 0.675). Gaps up to 0.1 in ll and tau2. This package's value is the better likelihood; the check at R's estimates passes.
 - two-UN-HCS: the fixed check has QM gap 3.6e-7 (above 1e-8), and the full fit raises "Optimizer (nlminb) did not achieve convergence". Open.
 - berkey-UN-nlminb-rel6 (optimizer group): R's loose rel.tol stop; ll gap 7e-7, rho gap 1.2e-4 (limit 1e-4). This package is at the true optimum.
-- kon-opt-nloptr: R stops short; ll gap 1.2e-5 (limit 1e-6), Julia ll higher.
+- The former `kon-opt-nloptr` gap came from the BFGS stand-in. The native BOBYQA route matches the stored endpoint under the existing comparator.
 - kon-opt-ucminf: R errors (convergence = 4), this package returns a fit.
 - R errors matched by an error: 3 (including sp-SPLIN).
 

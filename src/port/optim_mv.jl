@@ -9,6 +9,8 @@
 # by BFGS with a fourth-order central finite-difference gradient, followed by Newton polishing (the
 # stand-in below); see PROVENANCE.md (S3).
 
+include("nlopt_bobyqa.jl")
+
 """
     _fd_grad(f, x; h0=1e-4) -> Vector
 
@@ -486,8 +488,28 @@ function _mv_optimize(optimizer, optmethod, negll_full, negll, par0, fidx, optco
         x, fx, fail = _optim_run(negll_full, par0, optmethod, optcontrol)
         return (par=x, converged=fail == 0, value=fx, optimizer=optimizer, optmethod=optmethod, mapped=false, algorithm="optim-$optmethod", gradnorm=NaN, convergence=fail)
     end
+    if optimizer == "nloptr"
+        algorithm = oc(:algorithm, "NLOPT_LN_BOBYQA")
+        algorithm == "NLOPT_LN_BOBYQA" ||
+            throw(NotImplementedInPort("nloptr algorithm '$algorithm' is not implemented (only NLOPT_LN_BOBYQA)."))
+        # Match R's nloptr controls and keep fixed components in the full vector.
+        r = try
+            NloptBobyqa.nloptr_bobyqa(par0, negll_full;
+                                     xtol_rel=oc(:xtol_rel, 1e-4), ftol_rel=oc(:ftol_rel, 1e-8),
+                                     ftol_abs=oc(:ftol_abs, 0.0), xtol_abs=oc(:xtol_abs, zeros(length(par0))),
+                                     maxeval=oc(:maxeval, 100), stopval=oc(:stopval, -Inf))
+        catch err
+            err isa Union{ArgumentError,DimensionMismatch,DomainError} || rethrow()
+            throw(ErrorException("Error during the optimization. Use verbose=TRUE and see\n       help(rma.mv) for more details on the optimization routines."))
+        end
+        1 <= r.status <= 4 ||
+            throw(ErrorException("Optimizer (nloptr::nloptr) did not achieve convergence (status = $(r.status))."))
+        return (par=r.solution, converged=true, value=r.objective, optimizer=optimizer, optmethod=optmethod,
+                mapped=false, algorithm="nloptr NLOPT_LN_BOBYQA", gradnorm=NaN, convergence=r.status,
+                iterations=r.iterations)
+    end
     _chk_optimizer_pkgs(optimizer)
-    optimizer in ("optim", "nlminb", "nlm", "uobyqa", "newuoa", "bobyqa", "nloptr", "subplex", "ucminf") ||
+    optimizer in ("optim", "nlminb", "nlm", "uobyqa", "newuoa", "bobyqa", "subplex", "ucminf") ||
         throw(NotImplementedInPort("Optimizer '$optimizer' needs a package that is not available (as in R: dfoptim, lbfgsb3c, BB, optimx) or is not implemented."))
     optimizer == "optim" && optmethod in ("SANN", "Brent") && throw(NotImplementedInPort("optim method '$optmethod' is not implemented."))
     # every other optimizer is replaced by a BFGS + Newton stand-in: say so when the user asked for one by name, and

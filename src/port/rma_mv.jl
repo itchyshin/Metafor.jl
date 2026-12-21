@@ -990,9 +990,11 @@ The objective is R's, with R's parametrisation (log variances, atanh correlation
 UN/GEN) and R's starting values. `control` may set `optimizer` ("nlminb" default, "optim" with `optmethod`
 "Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "nlm", "uobyqa", "newuoa", "bobyqa", "nloptr", "subplex", "ucminf").
 The default `nlminb` is R's own algorithm (the PORT library's routine DRMNF, with the optimizer controls such as `rel_tol`,
-`iter_max`, `eval_max`), and Nelder-Mead, BFGS, CG and L-BFGS-B are R's own `optim()` algorithms; hjk, nmk, mads, lbfgsb3c,
-BBoptim, Rcgmin and Rvmmin stop with R's "Please install the '...' package" error (those packages are not installed on the machine
-that made the oracles); every other optimizer is replaced by BFGS plus Newton polishing, which differs from R (see `PROVENANCE-rma-mv.md`). When `nlminb` reports singular or false
+`iter_max`, `eval_max`), and Nelder-Mead, BFGS, CG and L-BFGS-B are translated from R's `optim()` algorithms.
+The `nloptr` route translates NLopt 2.10.1 BOBYQA and accepts NLopt statuses 1 through 4. The options
+`xtol_rel`, `xtol_abs`, `ftol_rel`, `ftol_abs`, `maxeval`, and `stopval` control the solver.
+The optimizers hjk, nmk, mads, lbfgsb3c, BBoptim, Rcgmin and Rvmmin report R's missing-package error.
+The remaining stand-ins use BFGS plus Newton polishing (see `PROVENANCE-rma-mv.md`). When `nlminb` reports singular or false
 convergence (code 7 or 8), R may stop with an error; here the fit is retried with the BFGS plus Newton optimizer and
 a warning is given. The fits where R stops and the fits where the warning appears are close but not identical
 (see `COMPATIBILITY.md`).
