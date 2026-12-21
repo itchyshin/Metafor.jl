@@ -1458,7 +1458,8 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
         if chol
             G0 = _con_vcov_UN(vi_, ri_)
             Ucho = try
-                cholesky(Symmetric(G0)).U
+                # Keep the optimizer's Cholesky starting vector on the R-order backend.
+                MvROrder.ON[] ? MvROrder.chol(G0) : cholesky(Symmetric(G0)).U
             catch
                 throw(ErrorException("Cannot take Choleski decomposition of initial '$lab' matrix."))
             end
