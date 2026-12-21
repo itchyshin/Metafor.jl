@@ -33,7 +33,7 @@ _ls_mapf(u, lb, ub) = (isinf(lb) || isinf(ub)) ? u : lb + (ub - lb) / (1 + exp(-
 # dnorm(yi, Xi beta, sqrt(vi + exp(Zi alpha + h))) * dnorm(h, 0, sqrt(omega2)) over h.
 function _ll_rma_ls_r(par, yi, vi, X, Z, reml::Bool, alpha_arg, beta_arg, omega2_arg::Float64, REMLf::Bool,
                       link::String, amin, amax, alpha_transf::Bool, omega2_transf::Bool, tau2_min, tau2_max,
-                      optbeta::Bool, randhet::Bool)
+                      optbeta::Bool, randhet::Bool; r_order::Bool=false)
     k = length(yi); p = size(X, 2)
     par = collect(Float64, par)
     omega2 = 0.0
@@ -53,6 +53,7 @@ function _ll_rma_ls_r(par, yi, vi, X, Z, reml::Bool, alpha_arg, beta_arg, omega2
     end
     alpha_transf && (alpha = [_ls_mapf(alpha[j], amin[j], amax[j]) for j in eachindex(alpha)])
     alpha = [isnan(alpha_arg[j]) ? alpha[j] : alpha_arg[j] for j in eachindex(alpha)]
+    r_order && return _ll_rma_ls_ro(alpha, yi, vi, X, Z, reml, REMLf, tau2_min, tau2_max; beta)
     tau2 = link == "log" ? exp.(Z * alpha) : Z * alpha
     llval = -Inf
     llcomp = false
@@ -205,6 +206,7 @@ function _rma_ls_fit_general(yi, vi, X, Zm_, Zopt, mZ, afix, amin, amax, unbound
                              optbeta, randhet, beta_user, omega2_user, p, q, k, xnames, znames, skiphes, _alpha_at, alpha_level)
     _alpha_at === nothing || throw(NotImplementedInPort("'_alpha_at' is not available with link='identity' or optbeta=TRUE."))
     reml = method == "REML"
+    r_order = _lsr_on() && optbeta && !randhet && link == "log" && k > p
     # R: checks on the 'beta' argument (optbeta only) and the 'omega2' argument
     beta_arg = fill(NaN, p)
     if optbeta && beta_user !== nothing
@@ -233,7 +235,12 @@ function _rma_ls_fit_general(yi, vi, X, Zm_, Zopt, mZ, afix, amin, amax, unbound
     hefit() = with_logger(NullLogger()) do
         rma_uni(yi, vi; mods=X, intercept=false, method="HE", skipr2=true)
     end
-    if alpha_init === nothing
+    if r_order && (alpha_init === nothing || con[:beta_init] === nothing)
+        r, se, _, beta0 = _lsr_he_rstandard(yi, vi, Matrix{Float64}(X))
+    end
+    if alpha_init === nothing && r_order
+        a0 = _lsr_alpha_init(r, se, Matrix{Float64}(Zopt))
+    elseif alpha_init === nothing
         fit0 = hefit()
         rs = invoke(rstandard, Tuple{Rma}, fit0)
         if link == "log"
@@ -257,14 +264,14 @@ function _rma_ls_fit_general(yi, vi, X, Zm_, Zopt, mZ, afix, amin, amax, unbound
         end
         link == "identity" && any(<(0), Zopt * a0) &&
             throw(ArgumentError("Starting values for the scale parameters lead to one or more negative tau^2 values."))
-        optbeta && (fit0 = hefit())
+        optbeta && !r_order && (fit0 = hefit())
     end
     length(a0) == q || throw(ArgumentError("Length of the 'alpha.init' argument ($(length(a0))) does not match the actual number of parameters ($q)."))
     any(isnan, a0) && throw(ArgumentError("No missing values allowed in 'alpha.init'."))
     beta_init = Float64[]
     if optbeta
         if con[:beta_init] === nothing
-            beta_init = copy(fit0.beta)
+            beta_init = r_order ? beta0 : copy(fit0.beta)
         else
             bi = con[:beta_init]
             beta_init = Float64.(collect(bi isa Number ? [bi] : bi))
@@ -287,7 +294,7 @@ function _rma_ls_fit_general(yi, vi, X, Zm_, Zopt, mZ, afix, amin, amax, unbound
     mapinv(a, lb, ub) = (isinf(lb) || isinf(ub)) ? a : log((a - lb) / (ub - a))
     a0u = mapinv.(a0, amin, amax)
     obj(par) = _ll_rma_ls_r(par, yi, vi, X, Zopt, reml, afix, beta_arg, omega2_arg, con[:REMLf], link, amin, amax,
-                            true, true, con[:tau2_min], con[:tau2_max], optbeta, randhet)
+                            true, true, con[:tau2_min], con[:tau2_max], optbeta, randhet; r_order)
     par0 = vcat(beta_init, a0u, randhet ? [omega2_init] : Float64[])
     optimizer = String(con[:optimizer])
     local opar, oval
@@ -302,7 +309,11 @@ function _rma_ls_fit_general(yi, vi, X, Zm_, Zopt, mZ, afix, amin, amax, unbound
         else
             optimizer == "nlminb" ||
                 throw(NotImplementedInPort("Optimizer '$optimizer' is not available with optbeta=TRUE; use the default 'nlminb' or 'optim' with method Nelder-Mead, BFGS, CG or L-BFGS-B."))
-            res = _nlminb_fit(obj, par0, optcontrol; help="rma")
+            res = if r_order
+                _lsr_with_nlminb(() -> _nlminb_fit(obj, par0, optcontrol; help="rma"))
+            else
+                _nlminb_fit(obj, par0, optcontrol; help="rma")
+            end
             opar = collect(Float64, res.par); oval = res.objective
         end
     elseif optimizer == "solnp"
@@ -365,7 +376,7 @@ function _rma_ls_fit_general(yi, vi, X, Zm_, Zopt, mZ, afix, amin, amax, unbound
             throw(NotImplementedInPort("hesspack='$(con[:hesspack])' is not available with link='identity' or optbeta=TRUE."))
         hc = con[:hessianCtrl]
         hfun(par) = _ll_rma_ls_r(par, yi, vi, X, Zopt, reml, alpha_hes, beta_hes, randhet ? omega2_hes : NaN,
-                                 con[:REMLf], link, amin, amax, false, htransf, con[:tau2_min], con[:tau2_max], optbeta, randhet)
+                                 con[:REMLf], link, amin, amax, false, htransf, con[:tau2_min], con[:tau2_max], optbeta, randhet; r_order)
         idx = findall(hest)
         expand(u) = (x = copy(hesspars); x[idx] = u; x)
         # R: method.args = con$hessianCtrl (r = 8 unless given), numderiv.jl
@@ -373,7 +384,7 @@ function _rma_ls_fit_general(yi, vi, X, Zm_, Zopt, mZ, afix, amin, amax, unbound
         Hfull = fill(NaN, npar, npar)
         Hfull[idx, idx] = Hs
         H = Hfull[pos_alpha, pos_alpha]
-        iH = _chol2inv(Hs)
+        iH = r_order ? _lsr_chol2inv(Hs) : _chol2inv(Hs)
         if iH === nothing || any(!isfinite, iH)
             @warn "Error when trying to invert the Hessian."
         else

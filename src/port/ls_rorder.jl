@@ -23,7 +23,7 @@
 #
 # Switch: default on macOS arm64 (see LsROrder.resolve_default), ENV METAFOR_LS_VECLIB=0/1, or `Metafor.ls_rorder!(on)`. Independent of
 # METAFOR_MV_VECLIB. When off nothing in this file is called and rma.ls runs in the arithmetic of the portable path, unchanged.
-# Reach: the default rma.ls fit only (link = "log", optbeta = FALSE, hence no randhet); the identity link, optbeta and randhet
+# Reach: log-link rma.ls fits, including optbeta with residual degrees of freedom. The identity link and randhet
 # (rma_ls_extras.jl) keep the portable arithmetic. Translated from R 4.6.0 (src/appl/dqrdc2.f, dqrsl.f, src/library/base/R/qr.R, scale.R)
 # and metafor 5.3-4 (R/misc.func.hidden.rma.ls.r, R/rma.uni.r); Copyright R Core Team, Wolfgang Viechtbauer (GPL-2 or later).
 
@@ -233,8 +233,8 @@ end
 _lsr_col(v) = reshape(Float64.(v), :, 1)
 _lsr_sq(x) = x * x
 
-# R: .ll.rma.ls (log link, optbeta = FALSE, no randhet): -1 x log-likelihood in R's operation order
-function _ll_rma_ls_ro(alpha, yi, vi, X, Z, reml, REMLf, tau2_min, tau2_max)
+# R: .ll.rma.ls (log link, no randhet). With optbeta, use the supplied beta at each evaluation.
+function _ll_rma_ls_ro(alpha, yi, vi, X, Z, reml, REMLf, tau2_min, tau2_max; beta=nothing)
     k, p = size(X)
     za = vec(MvROrder.mm(Matrix{Float64}(Z), _lsr_col(alpha)))
     tau2 = MvROrder.lexp.(za)
@@ -246,14 +246,18 @@ function _ll_rma_ls_ro(alpha, yi, vi, X, Z, reml, REMLf, tau2_min, tau2_max)
     for i in 1:k
         W[i, i] = wi[i]
     end
-    stXWX = try
-        _lsr_invcalc(X, wi)
-    catch
-        return Inf
-    end
     Xm = Matrix{Float64}(X)
-    beta = MvROrder.mm(MvROrder.mm(stXWX, MvROrder.crossprod(Xm, W)), _lsr_col(yi))
-    Xb = vec(MvROrder.mm(Xm, beta))
+    beta_col = if beta === nothing
+        stXWX = try
+            _lsr_invcalc(X, wi)
+        catch
+            return Inf
+        end
+        MvROrder.mm(MvROrder.mm(stXWX, MvROrder.crossprod(Xm, W)), _lsr_col(yi))
+    else
+        _lsr_col(beta)
+    end
+    Xb = vec(MvROrder.mm(Xm, beta_col))
     RSS = _lsr_sum(wi .* _lsr_sq.(yi .- Xb))
     slog = _lsr_sum(MvROrder.llog.(vi .+ tau2))
     l2pi = MvROrder.llog(2 * pi)
@@ -302,12 +306,16 @@ function _lsr_he_rstandard(yi, vi, X::Matrix{Float64})
     ei = [abs(e) < 100 * eps(Float64) ? 0.0 : e for e in ei]
     ve = MvROrder.mm(ImH, MvROrder.tcrossprod(M, ImH))
     sei = sqrt.([ve[i, i] for i in 1:k])
-    return ei, sei, tau2
+    return ei, sei, tau2, vec(beta)
 end
 
 # R: rma.uni(log(r^2), 4/r^2 * se^2, mods = Zopt, intercept = FALSE, method = "FE"), coef()
 function _lsr_alpha_init(yi, vi, X::Matrix{Float64}, Zopt::Matrix{Float64})
-    r, se, _ = _lsr_he_rstandard(yi, vi, X)
+    r, se = _lsr_he_rstandard(yi, vi, X)
+    return _lsr_alpha_init(r, se, Zopt)
+end
+
+function _lsr_alpha_init(r, se, Zopt::Matrix{Float64})
     y2 = MvROrder.llog.(_lsr_sq.(r))
     v2 = [4 / _lsr_sq(r[i]) * _lsr_sq(se[i]) for i in eachindex(r)]
     k = length(y2)
