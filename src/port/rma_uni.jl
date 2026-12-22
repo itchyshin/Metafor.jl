@@ -2190,24 +2190,24 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
 
         mt = max(tau2e, 0.0)
         if meth == "HS"
-            se_tau2 = sqrt(1 / sum(wi)^2 * (2 * kp + 4 * mt * _tr(P) + 2 * mt^2 * sum(P .* P)))
+            se_tau2 = _sqrt1w(1 / sum(wi)^2 * (2 * kp + 4 * mt * _tr(P) + 2 * mt^2 * sum(P .* P)))
         elseif meth == "HSk"
-            se_tau2 = k / kp * sqrt(1 / sum(wi)^2 * (2 * kp + 4 * mt * _tr(P) + 2 * mt^2 * sum(P .* P)))
+            se_tau2 = k / kp * _sqrt1w(1 / sum(wi)^2 * (2 * kp + 4 * mt * _tr(P) + 2 * mt^2 * sum(P .* P)))
         elseif meth in ("HE", "CO", "VC")
-            se_tau2 = sqrt(1 / kp^2 * (2 * sum(PV .* PV') + 4 * mt * trPV + 2 * mt^2 * kp))
+            se_tau2 = _sqrt1w(1 / kp^2 * (2 * sum(PV .* PV') + 4 * mt * trPV + 2 * mt^2 * kp))
         elseif meth == "DL"
-            se_tau2 = sqrt(1 / trP^2 * (2 * kp + 4 * mt * trP + 2 * mt^2 * sum(P .* P)))
+            se_tau2 = _sqrt1w(1 / trP^2 * (2 * kp + 4 * mt * trP + 2 * mt^2 * sum(P .* P)))
         elseif meth in ("GENQ", "GENQM")
-            se_tau2 = sqrt(1 / trP^2 * (2 * sum(PV .* PV') + 4 * mt * sum(PV .* P) + 2 * mt^2 * sum(P .* P)))
+            se_tau2 = _sqrt1w(1 / trP^2 * (2 * sum(PV .* PV') + 4 * mt * sum(PV .* P) + 2 * mt^2 * sum(P .* P)))
         elseif meth == "SJ"
-            se_tau2 = sqrt(tau2_0^2 / kp^2 * (2 * sum(PV .* PV') + 4 * mt * sum(PV .* P) + 2 * mt^2 * sum(P .* P)))
+            se_tau2 = _sqrt1w(tau2_0^2 / kp^2 * (2 * sum(PV .* PV') + 4 * mt * sum(PV .* P) + 2 * mt^2 * sum(P .* P)))
         elseif meth == "ML"
-            se_tau2 = sqrt(2 / sum(wi .^ 2))
+            se_tau2 = _sqrt1w(2 / sum(wi .^ 2))
         elseif meth == "REML"
-            se_tau2 = sqrt(2 / sum(P .* P))
+            se_tau2 = _sqrt1w(2 / sum(P .* P))
         elseif meth in ("EB", "PM", "MP", "PMM", "DLIT", "SJIT")
             wi = 1 ./ (vi .+ tau2e)
-            se_tau2 = sqrt(2 * k^2 / kp / sum(wi)^2)
+            se_tau2 = _sqrt1w(2 * k^2 / kp / sum(wi)^2)
         end
         tau2v = tau2e
     end
