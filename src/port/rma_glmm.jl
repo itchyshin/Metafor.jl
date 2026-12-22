@@ -173,6 +173,34 @@ _gl_getvec(v, data, name="data") = v === nothing ? nothing :
 
 _gl_na(x) = (x isa Number && isnan(x)) ? missing : x
 
+# R: vt <- (k.yi - p) / .tr(P). With as many studies with a finite yi as coefficients this is 0 / tr(P), and tr(P) is
+# zero up to rounding: R returns NaN (I^2 and H^2 are NA) when the trace of its P is exactly zero, and 0 (I^2 = 100,
+# H^2 = Inf) when it is a rounding residue. Which one it is rests on the last bit of R's own arithmetic, so P is formed
+# as R forms it (.invcalc() and R's matrix products) where that arithmetic is available (macOS arm64, ls_rorder.jl).
+# Elsewhere the result is 0, as it was before 22 December 2026: it equals R's in 68 of 90 seeded tables and in the
+# one-study fits of test/port/runtests_rma_glmm.jl, where 0 / tr(P) of the portable arithmetic gave NaN against R's 0.
+function _gl_vt_sat(Xyi, wi, P)
+    _lsr_on() || return 0.0
+    trP = tr(P)
+    begin
+        try
+            k = length(wi)
+            X = Matrix{Float64}(Xyi)
+            W = zeros(k, k)
+            for i in 1:k
+                W[i, i] = wi[i]
+            end
+            PR = W .- MvROrder.mm(MvROrder.mm(MvROrder.mm(W, X), _lsr_invcalc(X, Vector{Float64}(wi))), MvROrder.crossprod(X, W))
+            trP = 0.0
+            for i in 1:k
+                trP += PR[i, i]
+            end
+        catch
+        end
+    end
+    return 0 / trP
+end
+
 # R: chol() of the Hessian failed: stop when it has NAs, otherwise warn and use qr.solve() (which stops when the
 # matrix is singular at qr()'s tolerance 1e-7)
 function _gl_qr_inv(h, what)
@@ -391,9 +419,13 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
     for kk in keys_tab
         esargs[kk] = _esc_na(tab[kk])
     end
-    dat = with_logger(NullLogger()) do
+    esc_log = _CollectLogger(Tuple{Logging.LogLevel,String}[])
+    dat = with_logger(esc_log) do
         escalc(measure; esargs...)
     end
+    # R: this warning of escalc() reaches the caller of rma.glmm() (add = 0 with a zero cell)
+    any(r -> startswith(r[2], "Some 'yi' and/or 'vi' values equal to +-Inf"), esc_log.recs) &&
+        @warn "Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs."
     yi = Float64[ismissing(v) ? NaN : v for v in dat.yi]
     vi = Float64[ismissing(v) ? NaN : v for v in dat.vi]
     ni_v = if two_by_two
@@ -498,6 +530,8 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
         @warn "Redundant predictors dropped from the model."
         X = X[:, .!al]; X_f = X_f[:, .!al]; names = names[.!al]
     end
+    # R: lm(yi ~ 0 + X.yi) stops when no study has a finite yi (add = 0 and no study with events in every cell)
+    k_yi == 0 && throw(ErrorException("0 (non-NA) cases"))
     alyi = _redundant(Xyi)
     any(alyi) && (Xyi = Xyi[:, .!alyi])
     is_int = [_is_intercept(X[:, j]) for j in 1:size(X, 2)]
@@ -510,6 +544,8 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
         int_incl = false
     end
     p = size(X, 2)
+    # R: eigen() of the 0 x 0 cross-product stops when every predictor was dropped
+    p == 0 && throw(ErrorException("0 x 0 matrix"))
     is_intyi = [_is_intercept(Xyi[:, j]) for j in 1:size(Xyi, 2)]
     any(is_intyi) && (Xyi = hcat(ones(k_yi), Xyi[:, .!is_intyi]))
     int_only = p == 1 && _is_intercept(X[:, 1])
@@ -623,9 +659,14 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
     lme4 = package == "lme4"
     l4ctrl = lme4 ? _l4_ctrl(_glmm_sublist(cpairs, "glmerCtrl")) : _L4Ctrl()
     # a glmer() fit: its warnings are passed on; any error is R's try-error (`nothing`)
+    # lme4 2.0-1 passes the lower bounds of all parameters of a glmer() fit to its convergence check, so its test
+    # "more coefficients than bounds" is never met and the check of the fixed-effect block of the Hessian is not made:
+    # R gives the message about the whole Hessian only. The lme4 emulation still makes that check; its message is
+    # not passed on.
+    l4fe(w) = startswith(w, "fixed-effect Hessian is numerically singular") || occursin("degenerate fixed-effect Hessian", w)
     l4try(f) = try
         r = f()
-        foreach(w -> (@warn w), r.warnings)
+        foreach(w -> (l4fe(w) || @warn w), r.warnings)
         r
     catch e
         e isa NotImplementedInPort && rethrow()
@@ -797,6 +838,12 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
             # values gains nothing and moves knife-edge fits (dat with two studies: R's nlminb stops with convergence = 1), so the
             # lme4-order path (glmm_lme4_exact.jl) is not used here.
             cmel_start = measure == "OR" && model == "CM.EL"
+            # lme4's check.response.not.const: glmer() stops with "Response is constant" when all studies have the same
+            # response (the proportion x/n, 0 for n = 0, of a binomial fit; the count of a Poisson fit), and rma.glmm()
+            # then stops. Without it the fit runs to a boundary or returns the FE fit.
+            let yresp = famc === :binom ? [n1v[i] == 0 ? 0.0 : x1[i] / n1v[i] for i in eachindex(x1)] : x1
+                all(==(yresp[1]), yresp) && cannot("ML")
+            end
             ml_res = l4try(() -> cmel_start ? GlmmROrder.without(() -> _l4_cond_ml(famc, linkc, X, x1, n1v, off1, k, p, nAGQ, l4ctrl)) :
                                               _l4_cond_ml(famc, linkc, X, x1, n1v, off1, k, p, nAGQ, l4ctrl))
             ml_res === nothing && cannot("ML")
@@ -889,7 +936,7 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
     W = Diagonal(wi)
     stXWX = inv(Xyi' * W * Xyi)
     P = W - W * Xyi * stXWX * Xyi' * W
-    vt = i2def == "1" ? (k_yi - p == 0 ? 0.0 : (k_yi - p) / tr(P)) : 1 / mean(wi)
+    vt = i2def == "1" ? (k_yi - p == 0 ? _gl_vt_sat(Xyi, wi, P) : (k_yi - p) / tr(P)) : 1 / mean(wi)
     I2 = 100 * tau2 / (vt + tau2)
     H2 = tau2 / vt + 1
 
@@ -1159,6 +1206,15 @@ function _glmm_fit_cmel(tab, X, fe, qe, QEconv, ml_res, ml_exact, k, p, method, 
             bq = rq.par[1:(end - 1)]; nllq = rq.objective; okq = rq.convergence == 0; qconv = rq.convergence
         else
             bq, nllq, _, _, okq = _glmm_fit_fe(st, XQE, b0; maxit=100)
+            if !okq
+                # Newton's method fails when the Hessian is singular: a study whose table has one possible value given
+                # its margins (all events in both groups, kept by drop00 = FALSE) leaves its coefficient, or a sum of
+                # coefficients, without any effect on the likelihood. R fits this model with nlminb(), which leaves a
+                # flat coefficient where it is and ends with code 0; the same optimiser (nlminb_drmnf.jl) is used then.
+                rq = rnlminb(vcat(b0, 0.0), par -> _glmm_nll_fe(st, XQE, par[1:(end - 1)]))
+                qconv = rq.convergence
+                rq.convergence == 0 && ((bq, nllq, okq) = (rq.par[1:(end - 1)], rq.objective, true))
+            end
         end
         if !okq
             @warn "Cannot fit saturated model. Optimizer ($(_glmm_optimizer_label(optimizer))) did not achieve convergence (convergence = $qconv)."

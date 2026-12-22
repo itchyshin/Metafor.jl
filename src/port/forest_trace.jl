@@ -1552,7 +1552,8 @@ function addpoly_rma(x::Union{RmaUni,RmaMh,RmaPeto,RmaMv,RmaGlmm}; row=-2, level
     if predstyle !== nothing
         addpred = true
     end
-    lvl = level === nothing ? x.level : _level(level)
+    # R passes `level` as given (default x$level) to predict() and to addpoly.default(); each converts it once
+    lvl = level === nothing ? x.level : level
     ptype_kw = predtype !== nothing ? (; predtype=lowercase(String(predtype))) : pi_type !== nothing ? (; predtype=lowercase(String(pi_type))) : (;)
     local beta, cil, ciu, pil, piu
     pse = nothing; pdist = "norm"

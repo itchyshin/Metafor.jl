@@ -99,7 +99,8 @@ Translation of R's `labbe.rma()` for intercept-only `RmaUni` fits with `measure`
 for IRR / IRD) and the `add` / `to` values they were fitted with, which are used as in R. `RmaUni` fits do not keep R's
 `outdat.f`; the tables are read again from the recorded call of the fit (the `ai`, `bi`, `ci`, `di` or `x1i`, `x2i`, `t1i`,
 `t2i` arguments, also as column names of `data`, with `subset`, `add` and `to`), or are passed as
-`tables=(ai=, bi=, ci=, di=)` or `tables=(x1i=, x2i=, t1i=, t2i=)`; `add` / `to` default to 1/2 and "only0".
+`tables=(ai=, bi=, ci=, di=)` or `tables=(x1i=, x2i=, t1i=, t2i=)`; `add` / `to` default to 1/2 and "only0"
+(`add` to 0 for the measures "AS" and "IRSD" of an `RmaUni` fit, as R's fit stores it).
 Returns R's data frame as columns `x`, `y`, `cex`, `pch`, `col`, `bg`, `ids`, `slab` plus `trace` and `fig`.
 As in R, `pi=true` raises the error `'x' and 'y' lengths differ` for an `RmaMh` fit and for an `RmaUni` fit with method
 `"FE"`, `"EE"` or `"CE"` (R's `predict()` returns no prediction interval for these fits), and an `RmaPeto` fit raises the `measure` error because its measure is `"PETO"`.
@@ -123,7 +124,8 @@ function labbe(x::Union{RmaUni,RmaMh,RmaPeto}; tables=nothing, xlim=nothing, yli
         add === nothing && (add = add_c)
         to === nothing && (to = to_c)
     end
-    add === nothing && (add = 1 / 2)
+    # R (rma.uni): without an 'add' in the call the fit stores add = 0 for these measures ("AS" and "IRSD" among those of labbe)
+    add === nothing && (add = (x isa RmaUni && measure in ("AS", "IRSD")) ? 0 : 1 / 2)
     to === nothing && (to = "only0")
     tables === nothing && throw(ArgumentError("No information in object to compute the arm-level outcomes."))   # R's text
     length(add) == 2 && (add = add[1])

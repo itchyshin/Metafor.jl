@@ -206,22 +206,16 @@ function _print_mhp(io::IO, x; digits=nothing, showfit::Bool=false)
         _print_vector(io, ["estimate", "ci.lb", "ci.ub"], [_rfmtx(exp(beta), d.est), _rfmtx(exp(x.ci_lb), d.ci), _rfmtx(exp(x.ci_ub), d.ci)])
         if ismh && x.measure == "OR"
             println(io)
-            MH = _isna(x.MH) ? nothing : _rfmtx(x.MH, d.test)
-            TA = _isna(x.TA) ? nothing : _rfmtx(x.TA, d.test)
-            width = (MH === nothing && TA === nothing) ? 1 : maximum(length, filter(!isnothing, [MH, TA]))
+            # R 5.3-4 (print.rma.mh) tests is.na() on the formatted strings, which are never NA, so its "test value not
+            # computable for these data" branch is not reached here: a missing value is printed as NA
+            MH = _isna(x.MH) ? "NA" : _rfmtx(x.MH, d.test)
+            TA = _isna(x.TA) ? "NA" : _rfmtx(x.TA, d.test)
+            width = max(length(MH), length(TA))
             print(io, "Cochran-Mantel-Haenszel Test:    ")
-            if MH === nothing
-                println(io, "test value not computable for these data")
-            else
-                println(io, "CMH = ", lpad(MH, width), ", df = 1,", repeat(" ", length(string(x.k_pos)) - 1), " p-val ",
-                        _rfmtp2(x.MHp, d.pval; equal=true, sep=true, add0=true))
-            end
+            println(io, "CMH = ", lpad(MH, width), ", df = 1,", repeat(" ", length(string(x.k_pos)) - 1), " p-val ",
+                    _rfmtp2(x.MHp, d.pval; equal=true, sep=true, add0=true))
             print(io, "Tarone's Test for Heterogeneity: ")
-            if TA === nothing
-                print(io, "test value not computable for these data")
-            else
-                print(io, "X^2 = ", lpad(TA, width), ", df = ", x.k_pos - 1, ", p-val ", _rfmtp2(x.TAp, d.pval; equal=true, sep=true, add0=true))
-            end
+            print(io, "X^2 = ", lpad(TA, width), ", df = ", x.k_pos - 1, ", p-val ", _rfmtp2(x.TAp, d.pval; equal=true, sep=true, add0=true))
             println(io)
         end
         if ismh && x.measure == "IRR"

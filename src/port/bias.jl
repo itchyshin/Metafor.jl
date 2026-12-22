@@ -1338,7 +1338,7 @@ function hc(object; transf=nothing, targs=nothing, control=nothing, digits=nothi
     k = length(yi)
     k == 1 && error("Stopped because k = 1.")
     x.allvipos || error("Cannot use method when one or more sampling variances are non-positive.")
-    level = x.level
+    level = _diag_level(x.level)     # R (hc.rma.uni): .level(x$level), on the stored value
     con = Dict{String,Any}("tol" => _DIAG_EPS^0.25, "maxiter" => 1000)
     if control !== nothing
         for (kk, vv) in pairs(control)

@@ -84,16 +84,22 @@ end
 """
     plot_usr(xlim, ylim; xaxs="r", yaxs="r") -> [x1, x2, y1, y2]
 
-R's `par("usr")` after `plot.window()`: the limits extended by 4 percent unless the axis style is "i".
+R's `par("usr")` after `plot.window()`: the limits extended by 4 percent unless the axis style is "i"; limits that are
+equal, or equal to within 16 units in the last place, are widened first, as R does for every axis style.
 """
 function plot_usr(xlim, ylim; xaxs::AbstractString="r", yaxs::AbstractString="r")
     ext(l, s) = begin
         lo, hi = float(l[1]), float(l[2])
+        # R (GScale in graphics.c), for every axis style: a range of zero, or one below 16 units in the last place of the
+        # larger limit, is widened (to -1, 1 at zero; by 40 percent of the value for equal limits; else by 1 percent)
+        t = max(abs(hi), abs(lo))
+        if t == 0
+            lo = -1.0; hi = 1.0
+        elseif abs(hi - lo) < t * 16 * eps(Float64)
+            t *= (lo == hi) ? 0.4 : 1e-2
+            lo -= t; hi += t
+        end
         if s == "r"
-            if lo == hi
-                d = lo == 0 ? 1.0 : 0.4 * abs(lo)
-                lo -= d; hi += d
-            end
             d = hi - lo
             lo -= 0.04 * d; hi += 0.04 * d
         end

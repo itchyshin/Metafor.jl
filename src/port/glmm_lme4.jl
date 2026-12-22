@@ -145,6 +145,23 @@ end
 
 # ---------------------------------------------------------------- PIRLS (lme4 src/external.cpp)
 
+# The factor RX of the downdated V'V when its Cholesky factorisation in double precision fails. With a cell without
+# events the search of glmer() visits points where a mean is at lme4's lower bound (2.2e-16) and V'V - RZX'RZX is
+# positive definite by about one unit of rounding of its diagonal; a pivot is then zero or negative by rounding only,
+# and lme4's error "Downdated VtV is not positive definite" would end a fit that R completes (22 December 2026:
+# R gave that error in none of 2676 fits, lme4 2.0-1 on macOS arm64 and lme4 2.0-6 on x86-64 Linux; this file gave
+# it in 1 of 892 on macOS arm64, table d26-t4, measure IRR, model UM.RS, and in none on x86-64 Linux). The matrix
+# is formed and factored again from the same V and RZX in 256-bit arithmetic; `nothing` when it is not positive
+# definite there either (lme4's error then stands). Not in lme4; no fit whose factorisation succeeds in double
+# precision is touched.
+function _l4_rx_wide(V::AbstractMatrix{Float64}, RZX::AbstractMatrix{Float64})
+    Vb = BigFloat.(V); Rb = BigFloat.(RZX)
+    F = cholesky(Hermitian(Vb' * Vb - Rb' * Rb); check=false)
+    issuccess(F) || return nothing
+    RX = Matrix{Float64}(F.U)
+    return all(isfinite, RX) ? RX : nothing
+end
+
 # one working iteration; returns the penalised deviance at the updated mean
 function _l4_wrkiter!(m::_L4Model, uonly::Bool)
     N = length(m.y); p = size(m.X, 2)
@@ -165,8 +182,13 @@ function _l4_wrkiter!(m::_L4Model, uonly::Bool)
         m.RZX = F.L \ (M' * V)
         D = V' * V - m.RZX' * m.RZX
         G = all(isfinite, D) ? cholesky(Symmetric(D); check=false) : nothing
-        (G === nothing || !issuccess(G)) && throw(ErrorException("Downdated VtV is not positive definite"))
-        m.RX = Matrix(G.U)
+        if G !== nothing && issuccess(G)
+            m.RX = Matrix(G.U)
+        else
+            RX = G === nothing ? nothing : _l4_rx_wide(V, m.RZX)
+            RX === nothing && throw(ErrorException("Downdated VtV is not positive definite"))
+            m.RX = RX
+        end
     end
     wtres = [sw[i] * ((m.eta[i] - m.offset[i]) + (m.y[i] - m.mu[i]) / me[i]) for i in 1:N]
     Utr = M' * wtres
@@ -606,15 +628,44 @@ end
 # "degenerate Hessian" and the fallback to RX. Which one R takes is R's draw of that noise.
 #   lme4-order path (glmm_lme4_exact.jl): the deviance is R's bit for bit, so the Hessian and the branch are R's.
 #     Nothing is done there.
-#   default path (this file): the draw cannot be reproduced. A Hessian with such an entry is not used for vcov and
-#     RX is returned (the branch R takes when its draw is negative). This is NOT in lme4. `_l4_flat_hess` only
-#     reports; H itself, and the convergence messages computed from it, are left as lme4 would have them.
+#   default path (this file): the draw cannot be reproduced. This is NOT in lme4:
+#     1. An entry is suspect when its second difference is below 64 ulp of the deviance (`_l4_flat_hess(H, fx)`).
+#        The deviance of glmer() is not smooth at that scale: PIRLS stops at a relative change of 1e-7 and starts
+#        from the conditional modes of the previous evaluation, and second differences of pure noise of 60 ulp and
+#        more were measured (22 December 2026).
+#     2. A suspect entry is resolved when the same second difference taken with a step 16 times wider, divided by
+#        256, is at least 4 ulp of the deviance (`_l4_flat_hess(H, fx, fun, x)`). A real curvature grows with the
+#        square of the step, so this is the second difference that lme4's own step would show without the noise;
+#        4 ulp is what an error of one ulp in each of the three deviance values (weights 1, 2, 1) can add up to.
+#        Measured on 22 December 2026 against the rule of 21 December: the result changed in 29 of 1338 fits on
+#        x86-64 Linux (measures OR, IRR, RR) and in 24 of 892 on macOS arm64 (OR, IRR), and every one of them
+#        moved closer to R on macOS arm64 and to R on x86-64 Linux alike.
+#     3. A Hessian with a suspect entry that is not resolved is not used for vcov and RX is returned (the branch R
+#        takes when its draw is negative). Otherwise lme4's own logic runs on H as it is.
+#     H itself, and the convergence messages computed from it, are left as lme4 would have them.
 # Until 21 December 2026 a different rule ran on both paths (a negative noise entry was made positive when a wider
-# step showed positive curvature). It made the Hessian usable where R had fallen back to RX, and QE.Wld of
-# model = "UM.RS" then differed from R by up to five orders of magnitude (COMPATIBILITY.md).
+# step showed positive curvature at any step up to 1). It made the Hessian usable where R had fallen back to RX, and
+# QE.Wld of model = "UM.RS" then differed from R by up to five orders of magnitude (COMPATIBILITY.md). From 21 to
+# 22 December every suspect entry sent vcov to RX; the standard error of model = "UM.FS" then differed from R by up
+# to 1 percent on tables where the entry was a real curvature of 8 to 64 ulp.
 function _l4_flat_hess(H::Matrix{Float64}, fx::Float64; delta=1e-4)
     noise = 64 * eps(Float64) * abs(fx)
     return any(j -> abs(H[j, j]) * delta^2 < noise, axes(H, 1))
+end
+
+function _l4_flat_hess(H::Matrix{Float64}, fx::Float64, fun, x::Vector{Float64}; delta=1e-4)
+    noise = 64 * eps(Float64) * abs(fx)
+    f0 = NaN
+    for j in axes(H, 1)
+        abs(H[j, j]) * delta^2 < noise || continue
+        isnan(f0) && (f0 = fun(x))
+        h = 16 * delta
+        xa = copy(x); xa[j] += h
+        xs = copy(x); xs[j] -= h
+        d2 = fun(xa) - 2 * f0 + fun(xs)
+        d2 / 256 >= 4 * eps(Float64) * abs(f0) || return true
+    end
+    return false
 end
 
 # The rule used until 21 December 2026 (see above). No fit calls it any more; it is kept because the unit test of
@@ -756,7 +807,10 @@ function _l4_glmer(m::_L4Model; nAGQ::Int=1, start=nothing, calc_derivs::Bool=tr
     g = nothing; H = nothing; flat = false
     if calc_derivs && !singular
         g, H = _l4_deriv12(fn, par)
-        flat = _l4_flat_hess(H, fval)
+        if _l4_flat_hess(H, fval)                      # the wider steps run on a copy: they must not move the state of m
+            mc = deepcopy(m)
+            flat = _l4_flat_hess(H, fval, x -> _l4_devn(mc, x), par)
+        end
     end
     fn(par)
     # check.boundary

@@ -134,6 +134,23 @@ end
 SummarySelmodel(x::RmaUniSelmodel) = SummarySelmodel(x, nothing)
 Base.summary(x::RmaUniSelmodel; digits=nothing) = SummarySelmodel(x, digits)
 
+"""
+    coef(s::SummarySelmodel; type=nothing)
+
+R: `coef(summary(x))` of a selmodel fit: the tables `beta` (model coefficients) and `delta` (selection parameters, rows
+`delta` or `delta.1`, `delta.2`, ...) with the columns estimate, se, zval, pval, ci.lb, ci.ub; `type = "beta"` or
+`"delta"` returns that table alone.
+"""
+function coef(s::SummarySelmodel; type=nothing, kwargs...)
+    x = getfield(s, :x)
+    tb = _coef_table(x.coefnames, x.beta, x.se, x.zval, x.pval, x.ci_lb, x.ci_ub, x.test, x.ddf)
+    type == "beta" && return tb
+    rn = length(x.delta) == 1 ? ["delta"] : ["delta.$i" for i in eachindex(x.delta)]
+    td = _coef_table(rn, x.delta, x.se_delta, x.zval_delta, x.pval_delta, x.ci_lb_delta, x.ci_ub_delta, "z", missing)
+    type == "delta" && return td
+    return (beta=tb, delta=td)
+end
+
 for T in (:SummaryRmaMv, :SummarySelmodel)
     @eval begin
         Base.getproperty(s::$T, n::Symbol) = n === :x ? getfield(s, :x) : getproperty(getfield(s, :x), n)

@@ -1,0 +1,5 @@
+# R 4.6.0, metafor 5.3-4, lme4 2.0-1, macOS arm64: the warnings, in order and without repeats, of
+# rma.glmm(measure="OR", ai=c(9,20,4,6,4,12), bi=c(57,0,29,51,29,37), ci=c(21,31,13,34,25,15), di=c(24,0,23,45,34,31), model="UM.FS", drop00=FALSE)
+unable to evaluate scaled gradient
+ Hessian is numerically singular: parameters are not uniquely determined
+variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX

@@ -1352,6 +1352,8 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
     else
         int_incl = false
     end
+    # R: eigen() of the 0 x 0 cross-product stops when every predictor was dropped (the BLAS call of the port aborted the process)
+    size(X, 2) == 0 && throw(ErrorException("0 x 0 matrix"))
     _chkpd(X' * X; tol=evtol) || throw(ErrorException("Model matrix not of full rank. Cannot fit model."))
     p = size(X, 2)
     xn = String.(xn); all(isempty, xn) || (xn = _make_unique(xn))   # R: a model matrix without column names (no intercept) is left unnamed
@@ -1918,7 +1920,7 @@ rows. Not translated: `hetvar`, `prob`, `transf`, `gamma2_levels`, `pi_type = "r
 function _predict_rma_mv_core(x::RmaMv; newmods=nothing, intercept=nothing, tau2_levels=nothing, level=nothing,
                  adjust::Bool=false, pi_type::AbstractString="default")
     pi_type in ("default", "simple") || throw(NotImplementedInPort("pi_type='$pi_type' is not implemented here; use predict()."))
-    alpha = level === nothing ? x.level : _level(level)
+    alpha = _level(level === nothing ? x.level : level)     # R (predict.rma): .level() on the stored value as well
     x.int_only && newmods !== nothing && throw(ArgumentError("Cannot specify new moderator values for models without moderators."))
     int_spec = intercept !== nothing
     intercept === nothing && (intercept = x.intercept)
