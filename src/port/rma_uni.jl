@@ -202,8 +202,14 @@ function _f_tokenize(s::AbstractString)
                 j = nextind(s, j)
             end
             push!(toks, String(s[i:prevind(s, j)])); i = j
+        elseif c == '<' && i < n && s[nextind(s, i)] == '-'
+            throw(NotImplementedInPort("The assignment '<-' in a formula is not supported."))        # R reads x<-2 as an assignment
+        elseif c in "<>=!" && i < n && s[nextind(s, i)] == '=' && c != '='
+            push!(toks, string(c, '=')); i += 2
         elseif c == '=' && i < n && s[nextind(s, i)] == '='
-            throw(NotImplementedInPort("The operator '==' in a formula is not supported."))
+            push!(toks, "=="); i += 2
+        elseif c in "<>!"
+            push!(toks, string(c)); i = nextind(s, i)
         elseif c == '%'                              # R: %in% (nesting); any other %op% is a function of the user's
             startswith(SubString(s, i), "%in%") || throw(NotImplementedInPort("Formula character '%' is not supported."))
             push!(toks, "%in%"); i += 4
@@ -225,7 +231,8 @@ function _f_tokenize(s::AbstractString)
 end
 
 # R: binary operators from the loosest: comparisons (1), + - (2), * / (3), %in% (4), : (5), ^ (6); a sign binds tighter than `:`
-const _F_PREC = Dict("+" => 2, "-" => 2, "*" => 3, "/" => 3, "%in%" => 4, ":" => 5, "^" => 6)
+const _F_CMP = ("<", ">", "<=", ">=", "==", "!=")
+const _F_PREC = Dict("<" => 1, ">" => 1, "<=" => 1, ">=" => 1, "==" => 1, "!=" => 1, "+" => 2, "-" => 2, "*" => 3, "/" => 3, "%in%" => 4, ":" => 5, "^" => 6)
 
 mutable struct _FParser
     t::Vector{Any}
@@ -242,9 +249,11 @@ function _f_atom(p::_FParser)
         _fpeek(p) == ")" || throw(ArgumentError("Invalid formula: missing ')'."))
         p.i += 1
         return (:paren, e)
+    elseif t == "!"                                        # R: `!` is looser than every other operator here, !x > 2 is !(x > 2)
+        return (:un, t, _f_expr(p, 0))
     elseif t == "-" || t == "+"
         return (:un, t, _f_expr(p, 5))                  # R: ^ binds more tightly than a unary sign, -z^2 is -(z^2)
-    elseif t isa String && !(t in ("+", "-", "*", "/", "^", ":", "%in%", ")", ",", "=", "~"))
+    elseif t isa String && !(t in ("+", "-", "*", "/", "^", ":", "%in%", ")", ",", "=", "~", "<", ">", "<=", ">=", "==", "!="))
         if _fpeek(p) == "("
             p.i += 1
             args = Any[]
@@ -276,6 +285,8 @@ function _f_expr(p::_FParser, minprec::Int)
         (op isa String && haskey(_F_PREC, op)) || break
         pr = _F_PREC[op]
         pr > minprec || break
+        # R: the comparisons do not chain, x < 2 < 3 is a syntax error
+        op in _F_CMP && lhs isa Tuple && lhs[1] === :bin && lhs[2] in _F_CMP && throw(ArgumentError("Invalid formula."))
         p.i += 1
         rhs = _f_expr(p, op == "^" ? pr - 1 : pr)      # ^ is right-associative
         lhs = (:bin, op, lhs, rhs)
@@ -301,7 +312,7 @@ function _f_deparse(n)
         return n[2] * "(" * join((_f_deparse(a) for a in n[3]), ", ") * ")"
     else
         op = n[2]
-        sp = op in ("+", "-", "*", "%in%") ? " " : ""
+        sp = op in ("+", "-", "*", "%in%", "<", ">", "<=", ">=", "==", "!=") ? " " : ""
         return _f_deparse(n[3]) * sp * op * sp * _f_deparse(n[4])
     end
 end
@@ -317,6 +328,7 @@ function _f_terms(n)
         return _f_terms(n[2])
     elseif n isa Tuple && n[1] === :un                 # R: `~ -1 + x` removes the intercept, `~ -x` removes a term
         n[2] == "+" && return _f_terms(n[3])
+        n[2] == "!" && return Vector{Any}[Any[n]], nothing        # a variable of its own, which _f_var refuses
         _f_unparen(n[3]) isa Float64 && return Vector{Any}[], !_f_const01(_f_unparen(n[3]))
         return Vector{Any}[], nothing
     elseif n isa Tuple && n[1] === :bin && n[2] == "+"
@@ -438,6 +450,59 @@ function _f_offset_check(n, data, k)
     return nothing
 end
 
+# R: a logical vector from a comparison or `!` (NA stays NA); TRUE/FALSE are the logical constants
+_f_islglnode(n) = (n = _f_unparen(n); n isa Tuple && ((n[1] === :bin && n[2] in _F_CMP) || (n[1] === :un && n[2] == "!")))
+_f_lgl2num(v) = Float64[ismissing(x) ? NaN : x ? 1.0 : 0.0 for x in v]
+# an operand of a comparison: (:num, Float64 with NaN for NA) | (:lgl, Bool or missing) | (:str, String or missing)
+function _f_operand(n, data, k)
+    n = _f_unparen(n)
+    if n isa String
+        n in ("TRUE", "FALSE") && return :lgl, Union{Missing,Bool}[n == "TRUE" for _ in 1:k]
+        if _f_hascol(data, n)
+            col = _f_rawcol(n, data)
+            _f_islgl(col) && return :lgl, Union{Missing,Bool}[ismissing(x) ? missing : x for x in col]
+            all(x -> ismissing(x) || x isa Real, col) && return :num, _numcol(col)
+            lv = _f_levels(col)
+            (lv !== nothing || all(x -> ismissing(x) || x isa AbstractString, col)) &&
+                return :str, Union{Missing,String}[_f_isna(x) ? missing : string(x) for x in col]
+            throw(NotImplementedInPort("Variable '$n' cannot be used in a comparison in a formula."))
+        end
+        return :num, _f_eval(n, data, k)
+    elseif n isa Tuple && n[1] === :str
+        return :str, Union{Missing,String}[n[2] for _ in 1:k]
+    elseif _f_islglnode(n)
+        return :lgl, _f_lglvec(n, data, k)
+    end
+    return :num, _f_eval(n, data, k)
+end
+function _f_lglvec(n, data, k)
+    n = _f_unparen(n)
+    if n[1] === :un                                         # `!`
+        kd, v = _f_operand(n[3], data, k)
+        kd === :str && throw(ErrorException("invalid argument type"))
+        kd === :num && return Union{Missing,Bool}[isnan(x) ? missing : x == 0 for x in v]
+        return Union{Missing,Bool}[ismissing(x) ? missing : !x for x in v]
+    end
+    op = n[2]
+    ka, va = _f_operand(n[3], data, k); kb, vb = _f_operand(n[4], data, k)
+    if ka === :str || kb === :str
+        # character comparison with an ordering depends on the locale, and a number against text is compared as text
+        (ka === :str && kb === :str && op in ("==", "!=")) ||
+            throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: only == and != compare text, and only with text."))
+        return Union{Missing,Bool}[(ismissing(x) || ismissing(y)) ? missing : (op == "==" ? x == y : x != y) for (x, y) in zip(va, vb)]
+    end
+    num(kd, v) = kd === :lgl ? Float64[ismissing(x) ? NaN : x ? 1.0 : 0.0 for x in v] : v
+    a = num(ka, va); b = num(kb, vb)
+    length(a) == length(b) || throw(ErrorException("variable lengths differ (found for '$(_f_deparse(n[4]))')"))
+    f = op == "<" ? (<) : op == ">" ? (>) : op == "<=" ? (<=) : op == ">=" ? (>=) : op == "==" ? (==) : (!=)
+    return Union{Missing,Bool}[(isnan(x) || isnan(y)) ? missing : f(x, y) for (x, y) in zip(a, b)]
+end
+# is there a column of this name in the data
+function _f_hascol(data, v)
+    data === nothing && return false
+    return try; data[Symbol(v)]; true; catch; false; end
+end
+
 # numeric evaluation of an expression tree (columns of `data`); NA = NaN
 function _f_eval(n, data, k)
     if n isa Float64
@@ -449,6 +514,7 @@ function _f_eval(n, data, k)
     elseif n[1] === :paren
         return _f_eval(n[2], data, k)
     elseif n[1] === :un
+        n[2] == "!" && return _f_lgl2num(_f_lglvec(n, data, k))
         v = _f_eval(n[3], data, k); return n[2] == "-" ? -v : v
     elseif n[1] === :call
         f = n[2]
@@ -478,6 +544,8 @@ function _f_eval(n, data, k)
                   "cos" => cos, "tanh" => tanh, "floor" => floor, "ceiling" => ceil, "round" => round)[f]
         # R: NaN outside the domain, where Julia throws (sin(Inf) is NaN); round() is half to even, as in Julia
         return Float64[(x < 0 && f in ("log", "sqrt", "log10", "log2")) || (f == "log1p" && x < -1) || (f in ("sin", "cos") && isinf(x)) ? NaN : fn(x) for x in _f_eval(n[3][1], data, k)]
+    elseif n[2] in _F_CMP
+        return _f_lgl2num(_f_lglvec(n, data, k))
     else
         a = _f_eval(n[3], data, k); b = _f_eval(n[4], data, k); op = n[2]
         return op == "+" ? a .+ b : op == "-" ? a .- b : op == "*" ? a .* b : op == "/" ? a ./ b :
@@ -580,8 +648,8 @@ function _f_var(n, data, k; full=false)
     elseif n isa Tuple && n[1] === :call && n[2] in ("factor", "as.factor")
         isempty(n[3]) && throw(ArgumentError("$(n[2])() needs a variable."))
         a = n[3][1]
-        a isa String || throw(NotImplementedInPort("factor() of an expression is not supported."))
-        col = _f_rawcol(a, data)
+        (a isa String || _f_islglnode(a)) || throw(NotImplementedInPort("factor() of an expression is not supported."))
+        col = a isa String ? _f_rawcol(a, data) : _f_lglvec(a, data, k)
         n[2] == "as.factor" && length(n[3]) > 1 && throw(ArgumentError("unused argument ($(_f_deparse(n[3][2]))) in '$(_f_deparse(n))'"))
         # R: factor() drops the unused levels of a factor, as.factor() keeps them
         return _f_factor(col, _f_deparse(n), full; asnum=true, drop=(n[2] == "factor"), _f_factor_opts(n)...)
@@ -635,6 +703,9 @@ function _f_var(n, data, k; full=false)
         isI = n isa Tuple && n[1] === :call && n[2] == "I"
         isI && length(n[3]) != 1 && throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: I() takes one expression."))
         inner = isI ? n[3][1] : n
+        if isI && _f_islglnode(inner)                                       # R: I(x > 2) is a logical, a factor with the levels FALSE and TRUE
+            return _f_factor(_f_lglvec(inner, data, k), _f_deparse(n), full; lgl=true)
+        end
         if isI && inner isa String && _f_islgl(_f_rawcol(inner, data))     # R: I(<logical>) stays a logical
             return _f_factor(_f_rawcol(inner, data), _f_deparse(n), full; lgl=true)
         end
