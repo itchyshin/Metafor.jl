@@ -193,9 +193,13 @@ function _f_tokenize(s::AbstractString)
         c = s[i]
         if isspace(c)
             i = nextind(s, i)
+        elseif c == '0' && i < n && s[nextind(s, i)] in "xX" && (m = match(r"^0[xX](?:[0-9a-fA-F]+\.?[0-9a-fA-F]*|\.[0-9a-fA-F]+)(?:[pP][+-]?\d+)?L?", SubString(s, i))) !== nothing
+            # R: a hexadecimal constant, 0x2 or 0x1p3; a trailing L marks an integer
+            txt = rstrip(m.match, 'L'); occursin(r"[pP]", txt) || (txt *= "p0")
+            push!(toks, parse(Float64, txt)); i += length(m.match)
         elseif isdigit(c) || (c == '.' && i < n && isdigit(s[nextind(s, i)]))
-            m = match(r"^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?", SubString(s, i))
-            push!(toks, parse(Float64, m.match)); i += length(m.match)
+            m = match(r"^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?L?", SubString(s, i))      # R: 2L is the integer 2
+            push!(toks, parse(Float64, rstrip(m.match, 'L'))); i += length(m.match)
         elseif isletter(c) || c == '.' || c == '_'
             j = i
             while j <= n && (isletter(s[j]) || isdigit(s[j]) || s[j] in "._")
@@ -329,8 +333,10 @@ function _f_terms(n)
     elseif n isa Tuple && n[1] === :un                 # R: `~ -1 + x` removes the intercept, `~ -x` removes a term
         n[2] == "+" && return _f_terms(n[3])
         n[2] == "!" && return Vector{Any}[Any[n]], nothing        # a variable of its own, which _f_var refuses
-        _f_unparen(n[3]) isa Float64 && return Vector{Any}[], !_f_const01(_f_unparen(n[3]))
-        return Vector{Any}[], nothing
+        # R: a minus deletes whatever follows from nothing (it has no terms, `--x` has none either), the operand is still
+        # checked (`-(g)^x` stops), and the intercept marker of the operand flips: `-1` no intercept, `-(-1)` and `-0` one
+        _, iu = _f_terms(n[3])
+        return Vector{Any}[], (iu === nothing ? nothing : !iu)
     elseif n isa Tuple && n[1] === :bin && n[2] == "+"
         tl, il = _f_terms(n[3]); tr, ir = _f_terms(n[4])
         return _f_uniq(vcat(tl, tr)), (ir !== nothing ? ir : il)
@@ -341,11 +347,7 @@ function _f_terms(n)
         end
         tr, ir = _f_terms(n[4])
         keys_r = Set(_f_tkey.(tr))
-        return [t for t in tl if !(_f_tkey(t) in keys_r)], (ir === true ? false : il)      # `- (z + 1)` also removes the intercept
-    elseif n isa Tuple && n[1] === :bin && n[2] in ("*", "/") &&
-           (_f_unparen(n[3]) == 0 || _f_unparen(n[4]) == 0 || _f_unparen(n[3]) == 1)
-        # R has rules of its own here (`~ x*0` is x without an intercept, `~ 1*x` is the intercept alone)
-        throw(NotImplementedInPort("Formula term '$(_f_deparse(n))' is not supported: the number $(_f_deparse(_f_unparen(n[3]) isa Float64 ? _f_unparen(n[3]) : _f_unparen(n[4]))) as an operand of '$(n[2])'."))
+        return [t for t in tl if !(_f_tkey(t) in keys_r)], (ir !== nothing ? !ir : il)      # R: the marker of the right operand flips, `- (z + 1)` removes the intercept, `- (z - 1)` puts it back
     # R: an intercept removed or put back inside an operand (`~ z*(x - 1)`, `~ (z - 1)/x`) holds for the whole formula
     elseif n isa Tuple && n[1] === :bin && n[2] == "*"
         tl, il = _f_terms(n[3]); tr, ir = _f_terms(n[4])
