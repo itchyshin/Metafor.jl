@@ -362,6 +362,7 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
     # R: predict.rma drops the PI/CR when transf is a targs function; predict.rma.ls keeps them (it only drops them for FE/EE/CE and scale predictions)
     dropPI = fe || !pred_mui || (tf_on && _istargsfun(transf) && !ls)
     ex_ = Dict{Symbol,Any}()
+    (fe || !pred_mui) && (ex_[:nopi] = true)      # R: pi.lb and pi.ub are removed together with cr.lb and cr.ub (FE/EE/CE fits, scale predictions)
     if !dropPI
         ex_[:cr_lb] = sel(pi_lb); ex_[:cr_ub] = sel(pi_ub)
     end
