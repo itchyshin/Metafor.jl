@@ -56,9 +56,3 @@ between Julia versions, and the cause inside Julia 1.10 was not isolated.
   the port on Linux does not (0.04, one extra permutation value above the observed one). The Mac with the switches
   off passes. The cause is not found, so this is not marked: it is a port fault off the Mac.
 - rma_glmm (1 failure): belongs to another task and was not touched.
-
-## Evidence
-
-`/Users/z3437171/local-scratch/remeasure-21dec-evidence/perfect22/jl-linux`: `r/plat1..4.R` with the Linux and Mac
-outputs, `logs113/`, `logs110/` (before), `mac-off/` (Mac with switches off), and the result tables of the runs
-after the change.
