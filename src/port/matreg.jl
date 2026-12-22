@@ -35,6 +35,9 @@ function _mr_pmatch(name, names)
 end
 
 function _mr_chol2inv(M)
+    # R: chol() of a matrix with a missing value in its upper triangle fails (LAPACK dpotrf of R reports the NaN pivot;
+    # OpenBLAS returns a NaN factor and reports success)
+    any(isnan(M[i, j]) for j in axes(M, 2) for i in 1:j) && throw(PosDefException(1))
     F = cholesky(Symmetric(Matrix{Float64}(M)); check=false)
     issuccess(F) || throw(PosDefException(1))
     return Matrix(inv(F))
