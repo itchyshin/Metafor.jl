@@ -1,6 +1,6 @@
 # Generator of the oracle files of runtests_gaps22_formula.jl (metafor 5.3-4, R 4.6.0, macOS arm64; simulated data only).
 # Run from the repository root:  ORACLE_DIR=test/port/oracle_gaps22 ITEM=item1 Rscript test/port/oracle_gaps22/make_gaps22.R
-# Reads <ITEM>_cases.tsv (id, data variant, formula, newmods) and writes <ITEM>_R.tsv: status, k, p, coefficient names,
+# Reads <ITEM>_cases.tsv (id, data variant, formula, newmods, optional na.action for predict()) and writes <ITEM>_R.tsv: status, k, p, coefficient names,
 # beta, se, logLik and the predictions as hexadecimal doubles, then the error message or the first warning.
 suppressMessages(library(metafor))
 d0 <- read.csv(file.path(Sys.getenv("ORACLE_DIR", "."), "data.csv"), stringsAsFactors=FALSE)
@@ -30,13 +30,15 @@ item <- Sys.getenv("ITEM")
 cs <- readLines(file.path(Sys.getenv("ORACLE_DIR", "."), paste0(item, "_cases.tsv")))
 out <- character()
 for (ln in cs) {
-  f <- strsplit(ln, "\t", fixed=TRUE)[[1]]; if (length(f) < 4) f <- c(f, rep("", 4-length(f)))
+  f <- strsplit(ln, "\t", fixed=TRUE)[[1]]; if (length(f) < 5) f <- c(f, rep("", 5-length(f)))
   id <- f[1]; var <- f[2]; fm <- f[3]; sp <- f[4]
+  options(na.action="na.omit")        # an error inside rma() leaves na.action at "na.pass" for the cases that follow
   d <- mkdata(var); w <- character()
   res <- tryCatch(withCallingHandlers({
     fit <- rma(yi, vi, mods=as.formula(fm), data=d, method="REML")
     r <- list(status="ok", k=fit$k, p=fit$p, names=paste(rownames(fit$beta), collapse="|"), beta=hx(as.vector(fit$beta)), se=hx(fit$se), ll=hx(as.numeric(logLik(fit))), pred="", msg="")
     if (nzchar(sp)) {
+      if (nzchar(f[5])) options(na.action=f[5])      # 5th column: na.action under which predict() runs
       pr <- tryCatch(withCallingHandlers({ q <- predict(fit, newmods=mknew(sp)); hx(c(rbind(q$pred, q$se, q$ci.lb, q$ci.ub, q$pi.lb, q$pi.ub))) },
                        warning=function(e) {w <<- c(w, conditionMessage(e)); invokeRestart("muffleWarning")}),
                      error=function(e) paste0("ERR:", gsub("[\t\n]", " ", conditionMessage(e))))

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # Formulas and newmods of rma() against live R (metafor 5.3-4, R 4.6.0, macOS arm64; simulated data only).
-# Each oracle_gaps22/<item>_cases.tsv lists cases (id, data variant, formula, newmods for predict()); <item>_R.tsv holds what
+# Each oracle_gaps22/<item>_cases.tsv lists cases (id, data variant, formula, newmods for predict(), na.action for predict()); <item>_R.tsv holds what
 # R returned for them (generator: oracle_gaps22/make_gaps22.R; numbers as hexadecimal doubles).
 # Rule: where R stops the port stops with R's message; where R returns a fit the port returns the same number of studies,
 # the same coefficient names, the same warning and estimates equal to 1e-10 (relative); the same for predict().
@@ -63,8 +63,8 @@ const D = read_data()
         end
         @testset "$item" begin
             for c in cases
-                while length(c) < 4; push!(c, ""); end
-                id, var, fm, sp = c
+                while length(c) < 5; push!(c, ""); end
+                id, var, fm, sp, na = c
                 var == "std" || error("data variant '$var' is not available in this test")
                 R = oracle[id]
                 rstatus, rk, rnames, rbeta, rse, rll, rpred, rmsg = R[2], R[3], R[5], R[6], R[7], R[8], R[9], R[10]
@@ -94,9 +94,9 @@ const D = read_data()
                             @test (isempty(ws) ? "" : ws[1]) == rw
                             if !isempty(sp)
                                 if startswith(rpred, "ERR:")
-                                    @test_throws Exception Metafor.predict(fit; newmods=newmods_of(sp))
+                                    @test_throws Exception Metafor.predict(fit; newmods=newmods_of(sp), na_action=isempty(na) ? "na.omit" : na)
                                 else
-                                    q = Metafor.predict(fit; newmods=newmods_of(sp))
+                                    q = Metafor.predict(fit; newmods=newmods_of(sp), na_action=isempty(na) ? "na.omit" : na)
                                     pv = vec(permutedims(hcat(q.pred, q.se, q.ci_lb, q.ci_ub, q.pi_lb, q.pi_ub)))
                                     @test close_to(Float64.(pv), nums(rpred))
                                 end
