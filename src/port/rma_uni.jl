@@ -1014,7 +1014,10 @@ function _formula_matrix(f::AbstractString, data)
     # R: an expression without a variable, `I(1)` or `log(2)`, has length 1. Next to a variable of the data model.frame()
     # stops; alone it gives a model matrix of one row, which the fitter then refuses.
     anodes = _f_atomnodes!(Any[], tree)
-    len1 = Bool[_f_novar(a, data) for a in anodes]
+    # R (measured, 5.3-4): a model with no term but an intercept does not check its variables at all (`~ -tanh(1)`,
+    # `~ 1 + -droplevels(b):tanh(0)` give the intercept-only fit); with a term, or without the intercept, every variable is checked.
+    every = !isempty(terms) || !intercept
+    len1 = every ? Bool[_f_novar(a, data) for a in anodes] : Bool[]
     if any(len1)
         all(len1) || throw(ErrorException("variable lengths differ (found for '$(_f_deparse(anodes[findfirst(!=(len1[1]), len1)]))')"))
         k = 1
@@ -1023,14 +1026,11 @@ function _formula_matrix(f::AbstractString, data)
     # R (model.frame, model.matrix): every variable of the formula is checked, also one of a removed term, so a
     # factor with fewer than two levels stops the call
     used = Set(_f_deparse(a) for t in terms for a in t)
-    for a in _f_atomnodes!(Any[], tree)
+    for a in anodes
         _f_deparse(a) in used && continue
         _f_isoffset(a) && (_f_offset_check(a, data, k); continue)       # R: the offset is evaluated, and an error in it stops
-        try
-            _f_var(a, data, k)
-        catch e
-            e isa ErrorException && startswith(e.msg, "contrasts can be applied") && rethrow()
-        end
+        every || continue
+        _f_var(a, data, k)                                              # an error in a variable of a deleted term stops, as in R
     end
     isfac = Dict{String,Bool}()
     for t in terms, a in t
