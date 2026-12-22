@@ -26,7 +26,7 @@ Default is rtol 1e-6, atol 1e-8. Each override sits next to its measured gap (ov
 - R errors matched by an error: 3 (including sp-SPLIN).
 
 ## NOT covered
-optbeta, vccon, subset, phylogenetic structures, sparse as a real sparse algorithm (accepted, dense used), print/summary text comparison (not done).
+Updated 22 December 2026: `optbeta`, `vccon` and `subset` are implemented now. The phylogenetic structures (`struct` PHYBM, PHYPL, PHYPD) stop with "Unknown 'struct' specified.", as in R 5.3-4, where they are not available to users either; phylogenetic models use a correlation matrix (argument `R`). As listed in the first version: sparse as a real sparse algorithm (accepted, dense used), print/summary text comparison (not done).
 
 ## Gap closure round (2026-11-28)
 - sp-SPGAU: closed. R stops at a genuine local mode (rho 0.1323, ll 0.564276); the higher mode (rho 0.675, ll 0.624824) is not reached by nlminb. The spatial restart from other ranges now runs only when the first fit sits on the flat plateau (objective unchanged when the range shrinks by e^-5). Reproduces R for sp-SPGAU, SPEXP, SPEXP-2groups. Heuristic, not R's path.
