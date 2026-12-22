@@ -77,7 +77,10 @@ outputs as hexadecimal doubles):
   last place away at level 0.95) the upper confidence bound above was not found at all (NaN and a warning). An existing
   test (`runtests_j28_selconfint_digits.jl`) caught that.
 - The output files with R hidden and with R installed are identical byte for byte in all four sets (47 tables, 48
-  tables, 25 selection models, 12 `rma.glmm` fits with a moderator). No fit is farther from R without R than it was.
+  tables, 25 selection models, 12 `rma.glmm` fits with a moderator). No fit of these sets is farther from R without R
+  than it was. One `rma_mv` fit outside them is; see "What is left".
+- Existing test files with R hidden (macOS arm64, 54 files that touch these paths): 6767 tests pass, 35 are skipped and 1
+  fails, the `nearpd` case below.
 - Not R's to the bit on either side, and unchanged: QE.Wld of UM.FS (largest gap 2.9e-5; its p-value 4.8e-4) and the
   other p-values (largest gap 5.5e-15). Their cause is outside these routines.
 - Before, on the 48 tables without R, QE.Wld of UM.RS was off by up to a factor of two and tau2 by up to 19 percent.
@@ -96,8 +99,16 @@ kept because it is R's code by construction, and because `eigen()` still needs i
 | DSYEVR (`eigen()` of a symmetric matrix) | `Matrix::nearPD()` inside `rma_mv` (`_nearpd_r`) | the DSYEVR of the LAPACK that Julia ships, with the same arguments: the same algorithm, not R's bits |
 
 DSYEVR was not translated: it reaches DSYTRD, DORMTR, DSTERF and DSTEMR with its DLARR* family, several thousand lines.
-It is the only routine left. `nearPD()` runs only when `rma_mv` is called with `control = (nearpd = true,)`; the size of
-the difference without R was not measured.
+It is the only routine left. `nearPD()` runs only when `rma_mv` is called with `control = (nearpd = true,)`.
+Apple's own `dsyevr_` is no substitute: on 9,900 symmetric matrices of order 2 to 12 it returned R's eigenvalues and
+vectors to the bit for 2,051, and the LAPACK that Julia ships for 912.
+
+**Known cost.** The one recorded fit with `nearpd` (`sim_nearpd` of `test/port/oracle_mv_rorder`) is R's to the bit with R
+installed. Without R its worst value (an element of `vb`) is 5.8e9 units in the last place from R, about 6e-7 relative.
+Before this change, without R, the worst value of that fit (`tau2`) was 1.4e9 units away, about 1.5e-7. So this one
+fit is farther from R without R than it was, and `test/port/runtests_mv_rorder.jl` fails on that case on a Mac without R
+(34 pass, 1 fail; before, the file skipped its bitwise part there). The other 21 recorded `rma_mv` fits of that file are
+R's to the bit without R.
 
 ## Not checked
 
