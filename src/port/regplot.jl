@@ -152,12 +152,12 @@ function regplot(x::Union{RmaUni,RmaLs,_PlotFitView}; mod=nothing, pred=true, ci
     if pred_obj !== nothing
         xs = collect(Float64, xvals)
         ci_lb = pred_obj.ci_lb; ci_ub = pred_obj.ci_ub
-        if all(isnan, pred_obj.pi_lb) || any(isnan, pred_obj.pi_lb)
+        if all(isnan, _pi_lb(pred_obj)) || any(isnan, _pi_lb(pred_obj))
             pi_lb = ci_lb; pi_ub = ci_ub
             pi && @warn "Object passed to 'pred' argument does not contain prediction interval information."
             pi = false
         else
-            pi_lb = pred_obj.pi_lb; pi_ub = pred_obj.pi_ub
+            pi_lb = _pi_lb(pred_obj); pi_ub = _pi_ub(pred_obj)
         end
         predv = pred_obj.pred
         if label isa AbstractString && label in ("ciout", "piout")
@@ -186,26 +186,26 @@ function regplot(x::Union{RmaUni,RmaLs,_PlotFitView}; mod=nothing, pred=true, ci
         x.int_incl && (Xnew = Xnew[:, 2:end])
         pr = predict(x; newmods=Xnew, level=lvl)
         predv = pr.pred; ci_lb = pr.ci_lb; ci_ub = pr.ci_ub
-        if any(isnan, pr.pi_lb)
+        if any(isnan, _pi_lb(pr))
             pi_lb = ci_lb; pi_ub = ci_ub
             pi && @warn "Cannot draw prediction interval for the given model."
             pi = false
         else
-            pi_lb = pr.pi_lb; pi_ub = pr.pi_ub
+            pi_lb = _pi_lb(pr); pi_ub = _pi_ub(pr)
         end
         Xnew = repeat(reshape(cm, 1, :), k, 1)
         Xnew[:, mod_pos] = xi
         x.int_incl && (Xnew = Xnew[:, 2:end])
         pr = predict(x; newmods=Xnew, level=lvl)
         yi_pred = pr.pred; yi_ci_lb = pr.ci_lb; yi_ci_ub = pr.ci_ub
-        if any(isnan, pr.pi_lb)
+        if any(isnan, _pi_lb(pr))
             yi_pi_lb = yi_ci_lb; yi_pi_ub = yi_ci_ub
             if label isa AbstractString && label == "piout"
                 @warn "Cannot label points based on the prediction interval for the given model."
                 label = nothing
             end
         else
-            yi_pi_lb = pr.pi_lb; yi_pi_ub = pr.pi_ub
+            yi_pi_lb = _pi_lb(pr); yi_pi_ub = _pi_ub(pr)
         end
     end
 

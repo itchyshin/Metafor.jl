@@ -5,7 +5,7 @@
 # The port carries R's NA payload and does the same. Each line of escalc_na_nan22_r.tsv: measure, case, arguments, R's yi and vi
 # (NA, NaN, Inf or a hexadecimal double). The pattern of NA / NaN / finite entries must be R's for every measure; the values are compared
 # exactly except for the measures whose last bit depends on the platform's libm (asin, qnorm, gamma functions, the tetrachoric
-# root), where they are compared to 1e-12.
+# root), where they are compared to 1e-12; off macOS arm64, where R's values come from, that holds for every measure (log() differs in the last bit).
 using Test, Logging
 using Metafor
 
@@ -31,7 +31,7 @@ _rval(s) = s in ("NA", "NaN") ? NaN : s == "Inf" ? Inf : s == "-Inf" ? -Inf : pa
         @test _etok.(e.vi) == _rtok.(rvv)
         for (a, s) in ((e.yi, ryv), (e.vi, rvv)), i in eachindex(s)
             (s[i] in ("NA", "NaN", "Inf", "-Inf")) && continue
-            if m in _LIBM
+            if m in _LIBM || !(Sys.isapple() && Sys.ARCH === :aarch64)
                 @test isapprox(a[i], _rval(s[i]); rtol=1e-12)
             else
                 @test a[i] == _rval(s[i])

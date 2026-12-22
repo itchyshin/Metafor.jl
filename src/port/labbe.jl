@@ -224,7 +224,7 @@ function labbe(x::Union{RmaUni,RmaMh,RmaPeto}; tables=nothing, xlim=nothing, yli
             # R: predict() of an rma.uni fit with method FE / EE / CE has no pi.lb / pi.ub (NULL), so polygon() fails
             pi && x.method in ("FE", "EE", "CE") && throw(ArgumentError("'x' and 'y' lengths differ"))
             pr = predict(x)
-            c_lb, c_ub, p_lb, p_ub = pr.ci_lb[1], pr.ci_ub[1], pr.pi_lb[1], pr.pi_ub[1]
+            c_lb, c_ub, p_lb, p_ub = pr.ci_lb[1], pr.ci_ub[1], _pi_lb(pr)[1], _pi_ub(pr)[1]
         else
             # R: predict() of an rma.mh / rma.peto fit has no pi.lb / pi.ub (NULL), so the polygon call fails
             pi && throw(ArgumentError("'x' and 'y' lengths differ"))

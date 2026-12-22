@@ -15,5 +15,10 @@ end
     fit = rma_uni([0x1.08p+0, -0x1.7cp+0, -0x1p-1], [0x1.27p-2, 0x1.2cp-3, 0x1.5cp-3]; mods="~poly(x1, 2)", data=(x1=x,), method="FE")
     # R: model.matrix(rma.uni(..., mods = ~ poly(x1, 2))); the bits of the last three columns
     R = [0x1.a9b64dd0f190fp-6, -0x1.7081ce8f44508p-1, 0x1.63341c20bcc3fp-1, -0x1.a1d5a2e5085ecp-1, 0x1.8acacbcb39ca6p-2, 0x1.b8e079fed6f2bp-2]
-    @test vec(fit.X[:, 2:3]) == R
+    # bit for bit on macOS arm64, where R's values come from; elsewhere the BLAS and libm differ in the last bit
+    if XF_ARM64_MAC
+        @test vec(fit.X[:, 2:3]) == R
+    else
+        @test isapprox(vec(fit.X[:, 2:3]), R; rtol=1e-14)
+    end
 end

@@ -493,7 +493,7 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
         pr = predict(x; level=lvl, na_action="na.pass", ptype_kw...)
         pred = collect(Float64, pr.pred)
         if addpred_true
-            pred_ci_lb = collect(Float64, pr.pi_lb); pred_ci_ub = collect(Float64, pr.pi_ub)
+            pred_ci_lb = collect(Float64, _pi_lb(pr)); pred_ci_ub = collect(Float64, _pi_ub(pr))
         else
             pred_ci_lb = collect(Float64, pr.ci_lb); pred_ci_ub = collect(Float64, pr.ci_ub)
         end
@@ -741,7 +741,7 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
             pr = predict(x; level=lvl, ptype_kw...)
             pr_raw = pr
             beta = pr.pred[1]; beta_ci_lb = pr.ci_lb[1]; beta_ci_ub = pr.ci_ub[1]
-            beta_pi_lb = pr.pi_lb === nothing ? NaN : pr.pi_lb[1]; beta_pi_ub = pr.pi_ub === nothing ? NaN : pr.pi_ub[1]
+            beta_pi_lb = _pi_lb(pr) === nothing ? NaN : _pi_lb(pr)[1]; beta_pi_ub = _pi_ub(pr) === nothing ? NaN : _pi_ub(pr)[1]
         else
             beta = x.beta; beta_ci_lb = x.ci_lb; beta_ci_ub = x.ci_ub; beta_pi_lb = NaN; beta_pi_ub = NaN
         end
@@ -1563,7 +1563,7 @@ function addpoly_rma(x::Union{RmaUni,RmaMh,RmaPeto,RmaMv,RmaGlmm}; row=-2, level
         length(pr.ci_lb) > 1 && throw(ErrorException("Length of ('ci.lb','ci.ub') does not match the length of 'x'."))
         beta = pr.pred[1]; cil = pr.ci_lb[1]; ciu = pr.ci_ub[1]
         if addpred
-            pil = pr.pi_lb[1]; piu = pr.pi_ub[1]
+            pil = _pi_lb(pr)[1]; piu = _pi_ub(pr)[1]
             pdist = pr.pi_dist
             pse = pr.pi_se[1]
         else
@@ -1588,7 +1588,7 @@ function _plot_predict_pilevel(p, ex, fallback)
     l = get(ex, :level, nothing)
     l !== nothing && return _level(l)
     (getfield(p, :transf) || get(ex, :pi_se, nothing) === nothing) && return fallback
-    se = ex.pi_se[1]; pred = p.pred[1]; lb = p.pi_lb[1]
+    se = ex.pi_se[1]; pred = p.pred[1]; lb = _pi_lb(p)[1]
     (isfinite(se) && se > 0 && isfinite(lb)) || return fallback
     crit = (pred - lb) / se
     dist = get(ex, :pi_dist, "norm")
@@ -1616,7 +1616,7 @@ function addpoly_predict(p; rows=-2, annotate=nothing, addpred=false, predstyle=
     pred = collect(Float64, p.pred)
     pse = nothing; pdist = "norm"; pddf = Inf; pilevel = nothing
     if addpred
-        pi_lb = collect(Float64, p.pi_lb); pi_ub = collect(Float64, p.pi_ub)
+        pi_lb = collect(Float64, _pi_lb(p)); pi_ub = collect(Float64, _pi_ub(p))
         # R: the 'level', 'dist', 'ddf' and 'se' attributes of pi.lb
         pdist = get(ex, :pi_dist, "norm")
         pdist == "t" && haskey(ex, :pi_ddf) && (pddf = collect(Float64, ex.pi_ddf))

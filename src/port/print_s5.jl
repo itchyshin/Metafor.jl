@@ -411,6 +411,11 @@ const _LIST_PUBLIC = (PredictRma=(:pred, :se, :ci_lb, :ci_ub, :pi_lb, :pi_ub, :s
                       Leave1outRma=(:estimate, :se, :zval, :pval, :ci_lb, :ci_ub, :Q, :Qp, :tau2, :I2, :H2, :slab))
 # R drops pi.lb / pi.ub (and cr.lb, cr.ub, pi.se, the level elements) from the predict() result of an rma.mv fit with
 # struct GEN or GDIAG; the struct keeps the vectors, the flag `nopi` in the side table hides them
+# the stored bounds, for the package's own functions (plots, reporter): FE / EE / CE fits hide them from the user, as R does
+_pi_lb(p::PredictRma) = getfield(p, :pi_lb)
+_pi_ub(p::PredictRma) = getfield(p, :pi_ub)
+_pi_lb(p) = p.pi_lb
+_pi_ub(p) = p.pi_ub
 _pred_nopi(x::PredictRma) = get(get(_PRED_EXTRA, getfield(x, :pred), (;)), :nopi, false) === true
 function _nt(x::ListRma)
     ks = [k for k in getproperty(_LIST_PUBLIC, nameof(typeof(x))) if getfield(x, k) !== nothing &&

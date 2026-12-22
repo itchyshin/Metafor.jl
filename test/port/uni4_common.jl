@@ -128,8 +128,11 @@ function uni4_same(r, j; rtol=1e-9)
     end
 end
 
+include("xfail_off_arm64_mac.jl")
+
+# `xf`: the values ("case|name") that are strict expected failures off macOS arm64 (measured on x86-64 Linux, 22 December 2026)
 "Test one case: every value R returned (or R's error message / warnings) against the port's."
-function uni4_check(id; rtol=1e-9)
+function uni4_check(id; rtol=1e-9, xf=String[])
     cs = uni4_cases([id]); O = uni4_oracle(); Rr = Dict(k => v for (k, v) in O if k == id || startswith(k, id * "#"))
     J = uni4_run(cs)
     for (k, r) in Rr
@@ -148,7 +151,7 @@ function uni4_check(id; rtol=1e-9)
         haskey(j, "__error__") && (println(stderr, k, ": ", j["__error__"]); continue)
         for (n, v) in r
             n == "__warnings__" && (@test sort(v) == sort(get(j, n, String[])); continue)
-            @test uni4_same(v, get(j, n, nothing); rtol=rtol)
+            xf_test(xf, k * "|" * n, uni4_same(v, get(j, n, nothing); rtol=rtol))
         end
     end
     J

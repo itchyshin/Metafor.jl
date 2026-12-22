@@ -369,7 +369,7 @@ function _reporter_rmd(x::RmaUni, objpath::String, format::String, digits, fores
     results *= ", \$I^2 = $(fx(x.I2, digits.het))\$%). "
     if model == "RE" && x.tau2 > 0
         pr = predict(x)
-        pilb = pr.pi_lb[1]; piub = pr.pi_ub[1]
+        pilb = _pi_lb(pr)[1]; piub = _pi_ub(pr)[1]
         results *= "A $(_rep_num(level))% prediction interval for the true outcomes is given by \$$(fx(pilb, digits.ci))\$ to \$$(fx(piub, digits.ci))\$. "
         beta1 > 0 && pilb < 0 && (results *= "Hence, although the average outcome is estimated to be positive, in some studies the true outcome may in fact be negative.")
         beta1 < 0 && piub > 0 && (results *= "Hence, although the average outcome is estimated to be negative, in some studies the true outcome may in fact be positive.")

@@ -165,7 +165,7 @@ function labbe(x::RmaGlmm; xlim=nothing, ylim=nothing, lim=nothing, xlab=nothing
     if ci || pi
         pr = predict(x)
         ci_lb_v = pr.ci_lb[1] .+ 1 .* x_vals; ci_ub_v = pr.ci_ub[1] .+ 1 .* x_vals
-        pi_lb_v = pr.pi_lb[1] .+ 1 .* x_vals; pi_ub_v = pr.pi_ub[1] .+ 1 .* x_vals
+        pi_lb_v = _pi_lb(pr)[1] .+ 1 .* x_vals; pi_ub_v = _pi_ub(pr)[1] .+ 1 .* x_vals
     end
 
     if transf isa Function
