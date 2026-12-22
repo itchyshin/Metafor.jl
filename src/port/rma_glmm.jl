@@ -848,9 +848,18 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
             QE_Wld = QE_Wld_direct
         elseif !isempty(b2)
             QE_Wld = try
-                L = cholesky(Symmetric(vb2)).L
-                tmp = L \ b2
-                dot(tmp, tmp)
+                if GlmmROrder.ON[]
+                    # R: c(t(b2.QE) %*% chol2inv(chol(vb2.QE)) %*% b2.QE), with R's own LAPACK and matrix product. With a
+                    # cell without events vb2.QE is singular to rounding (reciprocal condition number near 1e-16), and
+                    # the Cholesky factor of another LAPACK then moves the statistic in the third digit.
+                    bm = reshape(Vector{Float64}(b2), :, 1)
+                    iV = MvROrder.chol2inv(MvROrder.chol(Matrix{Float64}(vb2)))
+                    MvROrder.mm(MvROrder.mm(Matrix{Float64}(transpose(bm)), iV), bm)[1, 1]
+                else
+                    L = cholesky(Symmetric(vb2)).L
+                    tmp = L \ b2
+                    dot(tmp, tmp)
+                end
             catch
                 @warn "Cannot invert the Hessian for the saturated model."
                 NaN
