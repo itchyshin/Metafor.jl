@@ -96,8 +96,9 @@ ls_rorder!(on::Bool) = LsROrder.set!(on, MvROrder.available)
 _lsr_on() = LsROrder.ON[]
 # nlminb with vecLib's ddot / dnrm2 for the duration of f when the path is on (independent of the rma_mv switch); plain f() otherwise
 _lsr_with_nlminb(f) = _lsr_on() ? MvROrder.with_nlminb_hook_forced(f) : f()
-_lsr_ddot(a, b) = MvROrder.ddot(length(a), a, b)
-_lsr_dnrm2(x) = MvROrder.dnrm2(length(x), x)
+# vecLib's ddot / dnrm2 where they exist (macOS arm64), else Julia's own (R's own BLAS differs there in the last bit anyway)
+_lsr_ddot(a, b) = MvROrder.available() ? MvROrder.ddot(length(a), a, b) : dot(a, b)
+_lsr_dnrm2(x) = MvROrder.available() ? MvROrder.dnrm2(length(x), x) : norm(x)
 
 # R's sum(): sequential in long double = double on arm64
 function _lsr_sum(v)

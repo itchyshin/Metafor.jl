@@ -139,6 +139,8 @@ function _invcalc(X::AbstractMatrix, w::AbstractVector)
     sWX = sqrt.(w) .* X
     # R: qr.solve(sWX, diag(k)) -> qr.default() stops on a non-finite entry (e.g. tau2 = NaN after yi = Inf)
     all(isfinite, sWX) || throw(ErrorException("NA/NaN/Inf in foreign function call (arg 1)"))
+    # R: qr.solve() stops when the LINPACK rank (dqrdc2, tol 1e-7) of sqrt(W) X is below min(dim)
+    _lsr_dqrdc2!(Matrix{Float64}(sWX))[3] == min(size(sWX)...) || throw(ErrorException("singular matrix 'a' in solve"))
     R = qr(sWX).R
     Ri = inv(UpperTriangular(R))
     return Matrix(Ri * Ri')
