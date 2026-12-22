@@ -423,6 +423,12 @@ function _f_eval(n, data, k)
     end
 end
 
+# an expression made of numbers and functions only, without a variable
+const _F_FUNS = ("log", "exp", "sqrt", "abs", "log10", "log2")
+_f_novar(n) = n isa Float64 ||
+    (n isa Tuple && (n[1] === :paren ? _f_novar(n[2]) : n[1] === :un ? _f_novar(n[3]) : n[1] === :bin ? _f_novar(n[3]) && _f_novar(n[4]) :
+                     n[1] === :call ? (n[2] == "I" || n[2] in _F_FUNS) && !isempty(n[3]) && all(_f_novar, n[3]) : false))
+
 _f_pow(a, b) = a < 0 && !isinteger(b) ? NaN : a^b        # R: (-8)^0.5 is NaN
 
 # the column `v` of `data`, as it is
@@ -706,6 +712,14 @@ function _formula_matrix(f::AbstractString, data)
     terms = [sort(t; by=a -> findfirst(==(_f_deparse(a)), vorder)) for t in terms]
     sort!(terms; by=length, alg=MergeSort)
     k = length(_first_col(data))
+    # R: an expression without a variable, `I(1)` or `log(2)`, has length 1. Next to a variable of the data model.frame()
+    # stops; alone it gives a model matrix of one row, which the fitter then refuses.
+    anodes = _f_atomnodes!(Any[], tree)
+    len1 = Bool[_f_novar(a) for a in anodes]
+    if any(len1)
+        all(len1) || throw(ErrorException("variable lengths differ (found for '$(_f_deparse(anodes[findfirst(!=(len1[1]), len1)]))')"))
+        k = 1
+    end
     cols = Vector{Vector{Float64}}(); names = String[]
     # R (model.frame, model.matrix): every variable of the formula is checked, also one of a removed term, so a
     # factor with fewer than two levels stops the call

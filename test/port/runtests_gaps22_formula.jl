@@ -108,3 +108,18 @@ const D = read_data()
         end
     end
 end
+
+# a term without a variable in the other fitters (oracle_gaps22/make_gaps22_other.R)
+@testset "gaps22: I(1) in rma_mv, scale and rma_glmm" begin
+    msg(f) = try; with_logger(f, NullLogger()); "no error"; catch e; replace(sprint(showerror, e), r"^\w+Error: " => ""); end
+    d = merge(D, (id=collect(1:24),))
+    @test msg(() -> Metafor.rma_mv(d.yi, d.vi; mods="~I(1)", random="~ 1 | id", data=d)) ==
+          "Number of rows in the model matrix (1) does not match the length of the outcome vector (24)."
+    @test msg(() -> Metafor.rma_mv(d.yi, d.vi; mods="~z+I(1)", random="~ 1 | id", data=d)) == "variable lengths differ (found for 'I(1)')"
+    @test msg(() -> Metafor.rma(d.yi, d.vi; scale="~I(1)", data=d)) ==
+          "Number of rows in the model matrix specified via the 'scale' argument (1) does not match the length of the outcome vector (24)."
+    @test msg(() -> Metafor.rma(d.yi, d.vi; scale="~z+I(1)", data=d)) == "variable lengths differ (found for 'I(1)')"
+    t = (ai=[4, 6, 3, 9, 5, 7], bi=[96, 94, 97, 91, 95, 93], ci=[8, 9, 7, 12, 10, 11], di=[92, 91, 93, 88, 90, 89])
+    @test msg(() -> Metafor.rma_glmm(; measure="OR", t..., mods="~I(1)", model="UM.FS", method="EE", data=t)) ==
+          "Number of rows in the model matrix (1) does not match the length of the the outcome vector (6)."
+end
