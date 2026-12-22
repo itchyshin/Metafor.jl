@@ -223,6 +223,53 @@ _mv_expand1(x, n) = (x === missing || x === nothing) ? fill(NaN, n) :
 # lower-triangle (column-major) positions of an n x n matrix
 _lowtri(n) = [(i, j) for j in 1:n for i in (j + 1):n]
 
+# base::all.equal.numeric(target, current, tolerance = tol) as TRUE / FALSE: only the elements that differ are counted,
+# the mean difference is relative to their mean absolute value (absolute where that mean is not above the tolerance)
+function _mv_all_equal(t::AbstractVector{Float64}, c::AbstractVector{Float64}, tol::Float64)
+    out = isnan.(t)
+    out == isnan.(c) || return false
+    out = out .| (t .== c)
+    all(out) && return true
+    tt = t[.!out]; cc = c[.!out]
+    N = length(tt)
+    scale = 0.0; xy = 0.0                    # R: sum(abs(target)/N), sum(abs(target - current)/N), added in order
+    for i in 1:N
+        scale += abs(tt[i]) / N
+        xy += abs(tt[i] - cc[i]) / N
+    end
+    (isfinite(scale) && scale > tol) && (xy = xy / scale)
+    return !(isnan(xy) || xy > tol)
+end
+
+# base::isSymmetric.matrix(M): rows 1, 2, n - 1 and n against their columns at 8 * tol, then the whole matrix at
+# tol = 100 * .Machine$double.eps
+function _mv_issymmetric(M::AbstractMatrix{Float64})
+    n = size(M, 1)
+    tol = 100 * eps()
+    if n > 1
+        for i in unique((1, 2, n - 1, n))
+            _mv_all_equal(M[i, :], M[:, i], 8 * tol) || return false
+        end
+    end
+    return _mv_all_equal(vec(M), vec(permutedims(M)), tol)
+end
+
+# an error of R inside the objective function (.ll.rma.mv): the optimizer call is wrapped in try(), so rma.mv() stops with
+# "Error during the optimization."
+struct _MvObjectiveError <: Exception
+    msg::String
+end
+Base.showerror(io::IO, e::_MvObjectiveError) = print(io, e.msg)
+const _MV_FILTER_NA = "error in evaluating the argument 'x' in selecting a method for function 'toeplitz': missing values in 'filter'"
+
+# R: solve.default(a, b) stops ("system is computationally singular") when the reciprocal condition number of a (LAPACK
+# dgecon, 1-norm, on the factors of dgesv) is below .Machine$double.eps, and when a pivot is exactly zero
+function _mv_solve_singular(A::AbstractMatrix{Float64})
+    F = lu(Matrix{Float64}(A); check=false)
+    issuccess(F) || return true
+    return LinearAlgebra.LAPACK.gecon!('1', copy(F.factors), opnorm(A, 1)) < eps(Float64)
+end
+
 const _SPSTRUCTS = ("SPEXP", "SPGAU", "SPLIN", "SPRAT", "SPSPH")
 const _GENSTRUCTS = ("GEN", "GDIAG")
 const _PLAINSTRUCTS = ("CS", "HCS", "UN", "AR", "HAR", "CAR", "ID", "DIAG")
@@ -402,7 +449,7 @@ function _dist_matrix(spec, innerM_k, first_labels, st)
     end
     any(isnan, M) && throw(ArgumentError("No missing values allowed in matrices specified via 'dist'."))
     size(M, 1) == size(M, 2) || throw(ArgumentError("Distance matrices specified via 'dist' must be square matrices."))
-    maximum(abs.(M .- M')) <= 100 * eps() * max(1.0, maximum(abs.(M))) || throw(ArgumentError("Distance matrices specified via 'dist' must be symmetric matrices."))
+    _mv_issymmetric(M) || throw(ArgumentError("Distance matrices specified via 'dist' must be symmetric matrices."))
     length(unique(labs)) == length(labs) || throw(ArgumentError("Distance matrices specified via 'dist' must have unique dimension names."))
     all(l -> l in labs, first_labels) || throw(ArgumentError("There are levels in the inner variable for which there are no matching rows/columns in the corresponding 'dist' matrix."))
     idx = [findfirst(==(l), labs) for l in first_labels]
@@ -573,6 +620,8 @@ function _con_E(v, r, T::_Term; vctransf::Bool=true, vccov::Bool=false, cholesky
             v = [E0[i, i] for i in 1:nn]
             r = _mv_cov2cor_lower(E0, nn)   # cov2cor
             for i in eachindex(v); isnan(T.tau2_arg[i]) || (v[i] = T.tau2_arg[i]); end
+            # R: r[!is.na(r.arg)] <- r.arg[!is.na(r.arg)] extends an empty r (one inner level, rho fixed)
+            (isempty(r) && length(T.rho_arg) == 1 && !isnan(T.rho_arg[1])) && (r = [NaN])
             for i in eachindex(r); isnan(T.rho_arg[i]) || (r[i] = T.rho_arg[i]); end
         end
         E = Matrix(_con_vcov_UN(v, r; vccov=vccov))
@@ -587,6 +636,8 @@ function _con_E(v, r, T::_Term; vctransf::Bool=true, vccov::Bool=false, cholesky
     elseif st in ("ID", "DIAG")
         E = Matrix(Diagonal(st == "ID" ? fill(v[1], n) : v))
     elseif st == "AR"
+        # R: ARMAacf(ar = r, lag.max = n - 1) calls filter(, r, "recursive") for n > 2, which stops on a missing coefficient
+        (n > 2 && isnan(r[1])) && throw(_MvObjectiveError(_MV_FILTER_NA))
         if MvROrder.ON[]
             # R: toeplitz(ARMAacf(ar = r, lag.max = n - 1)), then diag(sqrt(v)) %*% E %*% diag(sqrt(v)) (a diagonal factor adds only zeros)
             ac = MvROrder.armaacf1(r[1], n)
@@ -599,6 +650,7 @@ function _con_E(v, r, T::_Term; vctransf::Bool=true, vccov::Bool=false, cholesky
         end
         for i in 1:n; E[i, i] = v[1]; end
     elseif st == "HAR"
+        (n > 2 && isnan(r[1])) && throw(_MvObjectiveError(_MV_FILTER_NA))
         if MvROrder.ON[]
             ac = MvROrder.armaacf1(r[1], n)
             E = [(sqrt(v[i]) * ac[abs(i - j) + 1]) * sqrt(v[j]) for i in 1:n, j in 1:n]
@@ -621,11 +673,11 @@ function _con_E(v, r, T::_Term; vctransf::Bool=true, vccov::Bool=false, cholesky
     elseif st == "SPGAU"
         E = v[1] .* MvROrder.mexp.(-T.Dmat .^ 2 ./ r[1]^2) .* _z2z2t(T)
     elseif st == "SPLIN"
-        E = v[1] .* ((1 .- T.Dmat ./ r[1]) .* (T.Dmat .< r[1])) .* _z2z2t(T)
+        E = v[1] .* ((1 .- T.Dmat ./ r[1]) .* Float64.(T.Dmat .< r[1])) .* _z2z2t(T)
     elseif st == "SPRAT"
         E = v[1] .* (1 .- (T.Dmat ./ r[1]) .^ 2 ./ (1 .+ (T.Dmat ./ r[1]) .^ 2)) .* _z2z2t(T)
     elseif st == "SPSPH"
-        E = v[1] .* ((1 .- 3 / 2 .* T.Dmat ./ r[1] .+ 1 / 2 .* (MvROrder.ON[] ? MvROrder.mpow.(T.Dmat ./ r[1], 3.0) : (T.Dmat ./ r[1]) .^ 3)) .* (T.Dmat .< r[1])) .* _z2z2t(T)
+        E = v[1] .* ((1 .- 3 / 2 .* T.Dmat ./ r[1] .+ 1 / 2 .* (MvROrder.ON[] ? MvROrder.mpow.(T.Dmat ./ r[1], 3.0) : (T.Dmat ./ r[1]) .^ 3)) .* Float64.(T.Dmat .< r[1])) .* _z2z2t(T)
     elseif st == "SPSPH"
         E = v[1] .* ((1 .- 3 / 2 .* T.Dmat ./ r[1] .+ 1 / 2 .* (T.Dmat ./ r[1]) .^ 3) .* (T.Dmat .< r[1])) .* T.Z2Z2t
     else
@@ -916,8 +968,7 @@ function _mv_process_R(R, s_names, s_levels_lab, s_levels_f_lab, Rscale)
             labs[j] = s_levels_f_lab[j]
         end
         size(M, 1) == size(M, 2) || throw(ArgumentError("Elements of 'R' must be square matrices."))
-        maximum(abs.(filter(!isnan, M .- M'))) <= 100 * eps() * max(1.0, maximum(abs.(filter(!isnan, M)))) ||
-            throw(ArgumentError("Elements of 'R' must be symmetric matrices."))
+        _mv_issymmetric(M) || throw(ArgumentError("Elements of 'R' must be symmetric matrices."))
         Rl[j] = (M .+ M') ./ 2
     end
     Rfix = Bool[Rl[j] !== nothing for j in 1:n]
@@ -1117,10 +1168,7 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
         (size(M0, 1) == 1 || size(M0, 2) == 1) ? Matrix(Diagonal(vec(M0))) : M0
     end
     size(Vm, 1) == size(Vm, 2) || throw(ArgumentError("'V' must be a square matrix."))
-    if !V0 && !all(isnan, Vm)
-        tolsym = 100 * eps() * max(1.0, maximum(abs.(filter(!isnan, Vm))))
-        maximum(abs.(filter(!isnan, Vm .- Vm'))) <= tolsym || throw(ArgumentError("'V' must be a symmetric matrix."))
-    end
+    (V0 || _mv_issymmetric(Vm)) || throw(ArgumentError("'V' must be a symmetric matrix."))
     size(Vm, 1) == k_all || throw(ArgumentError("Length of 'yi' ($k_all) and the length/dimensions of 'V' ($(size(Vm, 1))) are not the same."))
 
     # ----- W
@@ -1133,13 +1181,18 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
             Am = Float64[ismissing(x) ? NaN : float(x) for x in W]
         end
         size(Am, 1) == size(Am, 2) || throw(ArgumentError("'W' must be a square matrix."))
-        maximum(abs.(filter(!isnan, Am .- Am'))) <= 100 * eps() * max(1.0, maximum(abs.(filter(!isnan, Am)))) ||
-            throw(ArgumentError("'W' must be a symmetric matrix."))
+        _mv_issymmetric(Am) || throw(ArgumentError("'W' must be a symmetric matrix."))
         size(Am, 1) == k_all || throw(ArgumentError("Length of 'yi' ($k_all) and length/dimensions of 'W' ($(size(Am, 1))) are not the same."))
     end
 
     # ----- moderators
-    modsM, modnames, mods_formula, _ = _design(mods, data, k_all)
+    modsM, modnames, mods_formula, _ = try
+        _design(mods, data, k_all)
+    catch e
+        # R: a formula without any term (mods = ~ 0) gives a k x 0 model matrix; an intercept is then coerced in (below)
+        (e isa ArgumentError && e.msg == "Empty model matrix.") || rethrow()
+        (zeros(k_all, 0), String[], true, nothing)
+    end
     if modsM !== nothing && size(modsM, 1) != k_all
         throw(ArgumentError("Number of rows in the model matrix ($(size(modsM, 1))) does not match the length of the outcome vector ($k_all)."))
     end
@@ -1270,7 +1323,7 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
         @warn "Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model."
         intercept = true
     end
-    if modsK !== nothing && size(modsK, 2) == 0
+    if modsK !== nothing && size(modsK, 2) == 0      # R: !is.null(mods) && ncol(mods) == 0
         @warn "Cannot fit model with an empty model matrix. Coerced an intercept into the model."
         intercept = true
     end
@@ -1281,11 +1334,16 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
     else
         X = modsK; Xf = modsM; xn = collect(modnames)
     end
+    # R: tmp <- try(lm(yi ~ 0 + X)); lm() stops on an infinite value in the outcomes or in the model matrix
+    (any(isinf, yi) || any(isinf, X)) && throw(ErrorException("Error in check for redundant predictors."))
     coef_na = _redundant(X)
     if any(coef_na)
         @warn "Redundant predictors dropped from the model."
         X = X[:, .!coef_na]; Xf = Xf[:, .!coef_na]; xn = xn[.!coef_na]
     end
+    # R: eigen(crossprod(X)) of a model matrix without columns stops with "0 x 0 matrix"
+    # (the products of an empty matrix must not reach the BLAS: vecLib's dsyrk ends the process for a 0 x 0 result)
+    size(X, 2) == 0 && throw(ErrorException("0 x 0 matrix"))
     is_int = [_is_intercept(X[:, j]) for j in 1:size(X, 2)]
     if any(is_int)
         int_incl = true
@@ -1385,6 +1443,8 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
             catch e
                 e isa R.RLinAlgError ? nothing : rethrow()
             end
+            # R: solve() also stops when crossprod(sX) is computationally singular; QE then stays NA
+            (bFE !== nothing && _mv_solve_singular(R.crossprod(sX))) && (bFE = nothing)
             if bFE !== nothing
                 total = max(0.001 * (sig_s + tau_s + gam_s),
                             _r_var(vec(Ycol) .- vec(R.mm(X, bFE))) - 1 / _r_mean(Float64[1 / Vk[i, i] for i in 1:k]))
@@ -1430,9 +1490,14 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
         end
     else
         sX = U * X; sY = U * Y
-        beta_FE = (sX' * sX) \ (sX' * sY)
-        total = max(0.001 * (sig_s + tau_s + gam_s), _r_var(Float64.(vec(Y .- X * beta_FE))) - 1 / _r_mean(Float64[1 / Vk[i, i] for i in 1:k]))
-        QE = sum(abs2, sY .- sX * beta_FE)
+        if _mv_solve_singular(Matrix{Float64}(sX' * sX))
+            # R: beta.FE <- try(solve(crossprod(sX), crossprod(sX, sY))) fails ("computationally singular"): QE stays NA
+            total = _r_var(Float64.(vec(Y)))
+        else
+            beta_FE = (sX' * sX) \ (sX' * sY)
+            total = max(0.001 * (sig_s + tau_s + gam_s), _r_var(Float64.(vec(Y .- X * beta_FE))) - 1 / _r_mean(Float64[1 / Vk[i, i] for i in 1:k]))
+            QE = sum(abs2, sY .- sX * beta_FE)
+        end
     end
     init_each = total / (sig_s + tau_s + gam_s)
     sigma2_init = fill(init_each, sig_s); tau2_init = fill(init_each, tau_s); gamma2_init = fill(init_each, gam_s)
@@ -1536,9 +1601,24 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
             v = reml ? -r.llREML : -r.llML
             return isnan(v) ? Inf : v
         end
-        negll(z) = (pr = copy(par0); pr[fidx] = z; negll_full(pr))
-        res = _mv_optimize(optimizer, optmethod, negll_full, negll, par0, fidx, optcontrol;
-                           explicit=haskey(uc, :optimizer), verbose=_verbose_level(get(uc, :verbose, verbose)) > 0)
+        # the objective on the free subset is used by the stand-in optimizer only. After nlminb it is this package's own
+        # retry (R has none), so an error of R's objective function counts there as a point without a value
+        function negll(z)
+            pr = copy(par0); pr[fidx] = z
+            try
+                return negll_full(pr)
+            catch e
+                (e isa _MvObjectiveError && optimizer == "nlminb") || rethrow()
+                return Inf
+            end
+        end
+        res = try
+            _mv_optimize(optimizer, optmethod, negll_full, negll, par0, fidx, optcontrol;
+                         explicit=haskey(uc, :optimizer), verbose=_verbose_level(get(uc, :verbose, verbose)) > 0)
+        catch e
+            e isa _MvObjectiveError || rethrow()
+            throw(ErrorException("Error during the optimization. Use verbose=TRUE and see\n       help(rma.mv) for more details on the optimization routines."))
+        end
         # spatial range parameters make the likelihood multimodal: also start from other ranges, keep the best
         if res.mapped && ((withG && _isSP(gstruct[1])) || (withH && _isSP(gstruct[2])))
             rpos = Int[]
@@ -1655,7 +1735,9 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
     catch
         NaN
     end
-    se = sqrt.([vb[i, i] for i in 1:p])
+    dvb = [vb[i, i] for i in 1:p]
+    any(<(0), dvb) && @warn "NaNs produced"          # R: se <- sqrt(diag(vb))
+    se = [d < 0 ? NaN : sqrt(d) for d in dvb]
     zval = beta ./ se
     if test in ("knha", "adhoc", "t")
         QM = QM / m

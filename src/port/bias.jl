@@ -105,6 +105,13 @@ end
 _diag_wmean(x, w) = sum(x .* w) / sum(w)
 _diag_rmax(a, b) = (isnan(a) || isnan(b)) ? NaN : max(a, b)
 _diag_fit(yi, vi; kw...) = _diag_quiet(() -> rma_uni(yi, vi; kw...))
+# the same where R calls rma.uni() without suppressWarnings(): the warnings of the refit reach the caller (regtest, fsn)
+_diag_fit_loud(yi, vi; kw...) = rma_uni(yi, vi; kw...)
+# R: sqrt() of a numeric vector: NaN for a negative element and one warning "NaNs produced" per call
+function _diag_rsqrt(v::AbstractVector)
+    any(x -> x < 0, v) && @warn "NaNs produced"
+    return Float64[x < 0 ? NaN : sqrt(x) for x in v]
+end
 
 function _diag_match(v, choices)
     m = filter(c -> c == v, choices)
@@ -241,7 +248,9 @@ function trimfill(x; side=nothing, estimator="L0", maxiter=100, ilim=nothing, ve
     ctl = x.user_control
     refit(y, v, w; extra...) = _diag_fit(y, v; weights=w, method=x.method, weighted=x.weighted, control=ctl, extra..., dots...)
     if side === nothing
-        res = refit(yi, vi, wi; mods=sqrt.(vi))
+        res = refit(yi, vi, wi; mods=_diag_rsqrt(vi))
+        # R: if (res$beta[2] < 0) with a dropped (redundant) or NaN slope
+        (length(res.beta) < 2 || isnan(res.beta[2])) && error("missing value where TRUE/FALSE needed")
         side = res.beta[2] < 0 ? "right" : "left"
     else
         side = _diag_match(side, ["left", "right"])
@@ -260,6 +269,8 @@ function trimfill(x; side=nothing, estimator="L0", maxiter=100, ilim=nothing, ve
         k0_sav = k0
         it += 1
         it > maxiter && error("Trim and fill algorithm did not converge.")
+        # R: seq_len(k - k0) with k0 = Inf (no study on the side that is trimmed)
+        (isfinite(k0) && k - k0 >= 0) || error("argument must be coercible to non-negative integer")
         n_t = Int(k - k0)
         res = refit(yi[1:n_t], vi[1:n_t], wi === nothing ? nothing : wi[1:n_t])
         beta = Float64(res.beta[1])
@@ -269,6 +280,7 @@ function trimfill(x; side=nothing, estimator="L0", maxiter=100, ilim=nothing, ve
         yrs = sign.(yi_c) .* rk
         if estimator == "R0"
             neg = yrs[yrs .< 0]
+            isempty(neg) && @warn "no non-missing arguments to max; returning -Inf"
             k0 = (k - (isempty(neg) ? -Inf : maximum(-1 .* neg))) - 1
             se_k0 = sqrt(2 * max(0, k0) + 2)
         end
@@ -276,14 +288,18 @@ function trimfill(x; side=nothing, estimator="L0", maxiter=100, ilim=nothing, ve
             Sr = sum(yrs[yrs .> 0])
             k0 = (4 * Sr - k * (k + 1)) / (2 * k - 1)
             varSr = 1 / 24 * (k * (k + 1) * (2 * k + 1) + 10 * k0^3 + 27 * k0^2 + 17 * k0 - 18 * k * k0^2 - 18 * k * k0 + 6 * k^2 * k0)
+            varSr < 0 && @warn "NaNs produced"
             se_k0 = varSr < 0 ? NaN : 4 * sqrt(varSr) / (2 * k - 1)
         end
         if estimator == "Q0"
             Sr = sum(yrs[yrs .> 0])
             d1 = 2 * k^2 - 4 * Sr + 1 / 4
+            d1 < 0 && @warn "NaNs produced"
             k0 = d1 < 0 ? NaN : k - 1 / 2 - sqrt(d1)
             varSr = 1 / 24 * (k * (k + 1) * (2 * k + 1) + 10 * k0^3 + 27 * k0^2 + 17 * k0 - 18 * k * k0^2 - 18 * k * k0 + 6 * k^2 * k0)
             d2 = (k - 1 / 2)^2 - k0 * (2 * k - k0 - 1)
+            varSr < 0 && @warn "NaNs produced"
+            d2 < 0 && @warn "NaNs produced"
             se_k0 = (varSr < 0 || d2 < 0) ? NaN : 2 * sqrt(varSr) / sqrt(d2)
         end
         k0 = _diag_rmax(0.0, Float64(round(k0)))
@@ -452,15 +468,17 @@ function regtest(x; vi=nothing, sei=nothing, ni=nothing, subset=nothing, data=no
         tst = test === nothing ? "z" : test
         weights = nothing; weighted = true; tau2fix = nothing; ctl = Dict{Symbol,Any}()
     end
-    predictor == "sei" && (X = hcat(X, sqrt.(vi_)); push!(xcn, "sei"))
+    predictor == "sei" && (X = hcat(X, _diag_rsqrt(vi_)); push!(xcn, "sei"))
     predictor == "vi" && (X = hcat(X, vi_); push!(xcn, "vi"))
     if predictor in ("ni", "ninv", "sqrtni", "sqrtninv")
         ni_ === nothing && error("No sample size information available to use this predictor.")
-        f = Dict("ni" => identity, "ninv" => v -> 1 ./ v, "sqrtni" => v -> sqrt.(v), "sqrtninv" => v -> 1 ./ sqrt.(v))[predictor]
+        f = Dict("ni" => identity, "ninv" => v -> 1 ./ v, "sqrtni" => v -> _diag_rsqrt(v), "sqrtninv" => v -> 1 ./ _diag_rsqrt(v))[predictor]
         X = hcat(X, f(ni_))
         push!(xcn, predictor == "ninv" ? "ninv" : "ni")   # R: cbind(X, ninv = ), cbind(X, ni = ) for the other three
     end
-    redundant = _redundant(X)
+    # R: tmp <- lm(yi ~ 0 + X) leaves out the rows with a missing value (a NaN from the square root of a negative number)
+    xok = .!vec(any(isnan, X; dims=2))
+    redundant = _redundant(all(xok) ? X : X[xok, :])
     any(redundant) && error("Model matrix no longer of full rank after addition of predictor. Cannot fit model.")
     local zval, pval, ddf, fit_beta, fit_se, fit_tau2, est, ci_lb, ci_ub, fitobj
     if model == "rma"
@@ -471,16 +489,21 @@ function regtest(x; vi=nothing, sei=nothing, ni=nothing, subset=nothing, data=no
         # R: x$yi keeps its "slab" attribute (so fit$slab are the study labels, slab.null FALSE) unless studies were removed
         # for NAs (then the attribute is lost and the labels are 1..k, slab.null TRUE)
         fslab = (x isa RmaUni && length(_slabs(x)) == length(x.yi)) ? copy(getfield(x, :slab)) : nothing   # R: the slab attribute of x$yi, integer ids included
-        fit = _diag_fit(yi, vi_; weights=weights, mods=Xnamed, intercept=false, method=meth, weighted=weighted, test=tst, level=lev,
+        fit = _diag_fit_loud(yi, vi_; weights=weights, mods=Xnamed, intercept=false, method=meth, weighted=weighted, test=tst, level=lev,
                       tau2=tau2fix, control=ctl, slab=fslab)
         zval = fit.zval[p + 1]; pval = fit.pval[p + 1]; ddf = fit.dfs
         fit_beta = fit.beta; fit_se = fit.se; fit_tau2 = _diag_tau2(fit)
         fitobj = fit
     else
         w = 1 ./ vi_
-        (all(isfinite, w) && all(isfinite, X) && all(isfinite, yi)) || error("NA/NaN/Inf in 'x'")   # R: lm(yi ~ 0 + X, weights = 1/vi)
+        Xl = X; yl = yi
+        if !all(xok)        # R: lm() leaves out the rows with a missing value in X before it looks at the weights
+            Xl = X[xok, :]; yl = yi[xok]; w = w[xok]
+        end
+        any(v -> v < 0, w) && error("missing or negative weights not allowed")
+        (all(isfinite, w) && all(isfinite, Xl) && all(isfinite, yl)) || error("NA/NaN/Inf in 'x'")   # R: lm(yi ~ 0 + X, weights = 1/vi)
         # R: fit <- lm(yi ~ 0 + X, weights = 1/vi); tmp <- summary(fit): the "lm" object of lm.wfit() (_diag_lm_wfit)
-        fitobj = _diag_lm_wfit(X, yi, w, xcn)
+        fitobj = _diag_lm_wfit(Xl, yl, w, xcn)
         b, se = _diag_summary_lm_coef(fitobj)            # coef(tmp)[, 1:2], in the order of qr$pivot
         df = fitobj.df_residual
         t = b ./ se
@@ -752,9 +775,14 @@ function ranktest(x; vi=nothing, sei=nothing, subset=nothing, data=nothing, exac
     wi = 1 ./ vi_
     theta = _diag_wmean(yi, wi)
     vb = 1 / sum(wi)
-    yis = (yi .- theta) ./ sqrt.(vi_ .- vb)
-    tau, pval = _kendall_test(yis, vi_; exact=exact)
-    isnan(pval) && ((tau, pval) = _kendall_test(yis, vi_; exact=false))
+    yis = (yi .- theta) ./ _diag_rsqrt(vi_ .- vb)
+    vik = vi_
+    if any(isnan, yis)        # R: cor.test() uses the complete pairs
+        okk = .!isnan.(yis)
+        yis = yis[okk]; vik = vi_[okk]
+    end
+    tau, pval = _kendall_test(yis, vik; exact=exact)
+    isnan(pval) && ((tau, pval) = _kendall_test(yis, vik; exact=false))
     out = Dict{String,Any}("tau" => tau, "pval" => pval)
     xdig = _diag_resdigits(x, digits)
     xdig === nothing || (out["digits"] = xdig)
@@ -1025,7 +1053,7 @@ function fsn(x; vi=nothing, sei=nothing, subset=nothing, data=nothing, type=noth
         wgt = is_model ? x.weighted : true
         weighted !== nothing && (wgt = weighted === true)
         tmp = try
-            _diag_fit(yi, vi; method=method, tau2=tau2fix, test=tst, weighted=wgt)
+            _diag_fit_loud(yi, vi; method=method, tau2=tau2fix, test=tst, weighted=wgt)
         catch
             error("Could not fit random-effects model (use verbose=TRUE for more info).")
         end
@@ -1083,10 +1111,12 @@ end
 
 # ---------------------------------------------------------------------------------------------- tes
 function _tes_pow(theta, H0, sei, crit, alt)
-    mu = (theta - H0) / sei
-    alt == "two.sided" && return ccdf(Normal(mu, 1), crit) + cdf(Normal(mu, 1), -crit)
-    alt == "greater" && return ccdf(Normal(mu, 1), crit)
-    return cdf(Normal(mu, 1), crit)
+    mu = (theta - H0) / sei        # R: pnorm(crit, mean = mu, sd = 1, lower.tail = ) is pnorm5((crit - mu) / 1, ...)
+    (isfinite(mu) && isfinite(crit)) || return (alt == "two.sided" ? ccdf(Normal(mu, 1), crit) + cdf(Normal(mu, 1), -crit) :
+                                                alt == "greater" ? ccdf(Normal(mu, 1), crit) : cdf(Normal(mu, 1), crit))
+    alt == "two.sided" && return RNmath._pnorm(Float64(crit - mu), false, false) + RNmath._pnorm(Float64(-crit - mu), true, false)
+    alt == "greater" && return RNmath._pnorm(Float64(crit - mu), false, false)
+    return RNmath._pnorm(Float64(crit - mu), true, false)
 end
 function _poisbin(pw)
     pr = [1.0]
@@ -1158,7 +1188,10 @@ function tes(x; vi=nothing, sei=nothing, subset=nothing, data=nothing, H0=0, alt
     length(yi) != length(vi_) && error("Length of 'yi' and 'vi' (or 'sei') are not the same.")
     (alpha <= 0 || alpha >= 1) && error("Value of 'alpha' needs to be > 0 and < 1.")
     (tes_alpha <= 0 || tes_alpha >= 1) && error("Value of 'tes.alpha' needs to be > 0 and < 1.")
-    crit = alternative == "two.sided" ? -quantile(_N01, alpha / 2) : alternative == "greater" ? -quantile(_N01, alpha) : quantile(_N01, alpha)
+    # R: qnorm(alpha/2, lower.tail=FALSE), qnorm(alpha, lower.tail=FALSE), qnorm(alpha, lower.tail=TRUE) (R's own algorithm:
+    # the search for theta.lim compares a power of exactly alpha with tes.alpha)
+    crit = alternative == "two.sided" ? RNmath._qnorm(Float64(alpha / 2), false, false) : alternative == "greater" ? RNmath._qnorm(Float64(alpha), false, false) :
+           RNmath._qnorm(Float64(alpha), true, false)
     length(H0) != 1 && error("Argument 'H0' must specify a single value.")
     H0 = Float64(H0 isa Number ? H0 : H0[1])
     k_f = length(yi)
@@ -1183,7 +1216,7 @@ function tes(x; vi=nothing, sei=nothing, subset=nothing, data=nothing, H0=0, alt
     end
     k = length(yi)
     k == 0 && error("Stopped because k = 0.")
-    sei_ = sqrt.(vi_)
+    sei_ = _diag_rsqrt(vi_)
     zi = (yi .- H0) ./ sei_
     notau = tau2 === nothing || tau2 <= tau2_lb
     wi = notau ? 1 ./ vi_ : 1 ./ (vi_ .+ tau2)
@@ -1208,6 +1241,8 @@ function tes(x; vi=nothing, sei=nothing, subset=nothing, data=nothing, H0=0, alt
     end
     sig = alternative == "two.sided" ? abs.(zi) .>= crit : alternative == "greater" ? zi .>= crit : zi .<= crit
     E = sum(pw); O = sum(sig)
+    # R: O <- sum(sig) is NA when a test statistic is missing (a negative sampling variance), and O:k or 0:O then stops
+    (any(isnan, zi) && tes_alternative != "two.sided") && error("NA/NaN argument")
     js = tes_alternative == "two.sided" ? (0:k) : tes_alternative == "greater" ? (O:k) : (0:O)
     if test === nothing
         tot = sum(binomial(BigInt(k), BigInt(j)) for j in js)

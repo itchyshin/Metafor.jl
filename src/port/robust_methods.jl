@@ -61,9 +61,11 @@ function _match_arg(arg, choices)
     throw(RobustError("'arg' should be one of " * join(["“" * c * "”" for c in choices], ", ")))
 end
 
-_pt2(t, df) = (isnan(t) || isnan(df)) ? NaN : (isinf(df) ? 2 * ccdf(Normal(), abs(t)) : 2 * ccdf(TDist(df), abs(t)))
-_qt(p, df) = isnan(df) ? NaN : (isinf(df) ? quantile(Normal(), p) : quantile(TDist(df), p))
-_qt_up(p, df) = isnan(df) ? NaN : (isinf(df) ? cquantile(Normal(), p) : cquantile(TDist(df), p))
+# R: pt() and qt() return NaN (with the warning "NaNs produced", see _cs_dfwarn) for df <= 0
+_pt2(t, df) = (isnan(t) || isnan(df) || df <= 0) ? NaN : (isinf(df) ? 2 * ccdf(Normal(), abs(t)) : 2 * ccdf(TDist(df), abs(t)))
+_qt(p, df) = (isnan(df) || df <= 0) ? NaN : (isinf(df) ? quantile(Normal(), p) : quantile(TDist(df), p))
+_qt_up(p, df) = (isnan(df) || df <= 0) ? NaN : (isinf(df) ? cquantile(Normal(), p) : cquantile(TDist(df), p))
+_cs_dfwarn(df) = (any(d -> !isnan(d) && d <= 0, df) && @warn "NaNs produced"; nothing)
 function _pf_up(F, d1, d2)
     (isnan(F) || isnan(d1) || isnan(d2)) && return NaN
     isinf(d2) && return ccdf(Chisq(d1), F * d1)
@@ -514,11 +516,11 @@ function robust_fit(F::AbstractDict, cluster; adjust=true, clubSandwich::Bool=fa
         if ct == "z"
             coef["df_z"] = fill(Inf, p); coef["p_z"] = _pt2.(tstat, Inf)
         elseif ct == "naive-t"
-            coef["df_t"] = fill(J - 1.0, p); coef["p_t"] = _pt2.(tstat, J - 1.0)
+            coef["df_t"] = fill(J - 1.0, p); _cs_dfwarn(J - 1.0); coef["p_t"] = _pt2.(tstat, J - 1.0)
         elseif ct == "naive-tp"
-            coef["df_tp"] = fill(float(J - p), p); coef["p_tp"] = _pt2.(tstat, float(J - p))
+            coef["df_tp"] = fill(float(J - p), p); _cs_dfwarn(float(J - p)); coef["p_tp"] = _pt2.(tstat, float(J - p))
         elseif ct == "Satterthwaite"
-            coef["df_Satt"] = _satterthwaite(P); coef["p_Satt"] = _pt2.(tstat, coef["df_Satt"])
+            coef["df_Satt"] = _satterthwaite(P); _cs_dfwarn(coef["df_Satt"]); coef["p_Satt"] = _pt2.(tstat, coef["df_Satt"])
         else
             sp = [_saddlepoint_pval(tstat[i], P[:, :, i]) for i in 1:p]
             coef["saddlepoint"] = [s for (s, _) in sp]; coef["p_saddle"] = [pv for (_, pv) in sp]
@@ -526,6 +528,7 @@ function robust_fit(F::AbstractDict, cluster; adjust=true, clubSandwich::Bool=fa
         clevel = 1 - level
         dfc = cft == "Satterthwaite" ? _satterthwaite(P) :
               fill(Dict("z" => Inf, "naive-t" => J - 1.0, "naive-tp" => float(J - p))[cft], p)
+        _cs_dfwarn(dfc)
         crit = _qt.(1 - (1 - clevel) / 2, dfc)
         conf = Dict{String,Any}("beta" => copy(beta), "SE" => SE, "df" => dfc, "CI_L" => beta .- SE .* crit,
                                 "CI_U" => beta .+ SE .* crit)

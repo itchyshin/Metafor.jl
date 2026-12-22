@@ -142,8 +142,10 @@ function _nanmean_pred(v::AbstractVector, pred)
     s = 0; n = 0
     for e in v
         isnan(e) && continue
+        pe = pred(e)
+        ismissing(pe) && continue       # R: a comparison with NA is NA and mean(, na.rm=TRUE) drops it
         n += 1
-        pred(e) && (s += 1)
+        pe && (s += 1)
     end
     n == 0 ? NaN : s / n
 end

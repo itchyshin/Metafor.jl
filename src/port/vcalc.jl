@@ -64,6 +64,9 @@ function _vc_nearpd_corr(x::AbstractMatrix; eig_tol=1e-6, conv_tol=1e-7, posd_to
     return Matrix(Symmetric(X, :U))      # R: the result is a dpoMatrix (x = as.vector(X)); as.matrix() mirrors the upper triangle
 end
 
+# R's x^y for real numbers: a negative base with a non-integer exponent gives NaN (Julia's ^ throws a DomainError)
+_vc_rpow(x::Real, y::Real) = (x < 0 && isfinite(y) && y != trunc(y)) ? NaN : float(x)^y
+
 """
     vcalc(vi, cluster; subgroup, obs, type, time1, time2, grp1, grp2, w1, w2, data, rho, phi,
           rvars, checkpd=true) -> Matrix{Float64}
@@ -229,7 +232,7 @@ function _vcalc(vi, cluster; subgroup=nothing, obs=nothing, type=nothing, time1=
         all(t -> haskey(idx_type, t), unique(types)) || throw(ErrorException("There are 'type' values with no corresponding row/column in the correlation matrix."))
 
         # R's  ifelse(g1[ci]==g1[cj], ifelse(t1[ci]==t1[cj], 1, phi^abs(t1[ci]-t1[cj])), 0)
-        tf(ga, gb, ta, tb) = ga == gb ? (ta == tb ? 1.0 : phi^abs(ta - tb)) : 0.0
+        tf(ga, gb, ta, tb) = ga == gb ? (ta == tb ? 1.0 : _vc_rpow(phi, abs(ta - tb))) : 0.0
         R = zeros(k, k)
         for cl in ucluster
             cl_i = findall(==(cl), cluster)

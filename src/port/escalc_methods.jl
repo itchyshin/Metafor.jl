@@ -1111,7 +1111,8 @@ function aggregate(x0::Union{EscalcFrame,Escalc}; cluster=nothing, time=nothing,
     k = nrow(x)
     Vs = _getx(V, x, "V"); cl = _getx(cluster, x, "cluster"); tm = _getx(time, x, "time")
     ob = _getx(obs, x, "obs"); sub = _getx(subset, x, "subset")
-    any(ismissing, cl) && _fail("No missing values allowed in 'cluster' variable.")
+    # R: anyNA(cluster) (NaN counts as missing)
+    any(c -> ismissing(c) || (c isa AbstractFloat && isnan(c)), cl) && _fail("No missing values allowed in 'cluster' variable.")
     length(cl) != k && _fail("Length of the variable specified via 'cluster' ($(length(cl))) does not match the length of the data ($k).")
     cl = Any[a for a in cl]
     ucl = unique(cl); n = length(ucl)
@@ -1181,8 +1182,20 @@ function aggregate(x0::Union{EscalcFrame,Escalc}; cluster=nothing, time=nothing,
         for a in 1:k
             R[a, a] = 1.0
         end
-        s = sqrt.(vi)
-        Vm = s .* R .* s'
+        if any(isnan, R) || any(v -> isnan(v) || v < 0, vi)
+            # R: S <- diag(sqrt(vi)); V <- S %*% R %*% S. A matrix product spreads a NaN (0 * NaN is NaN) over whole rows
+            # and columns, and sqrt() of a negative variance is NaN with the warning "NaNs produced"
+            any(v -> v < 0, vi) && @warn "NaNs produced"
+            S = zeros(k, k)
+            for a in 1:k
+                S[a, a] = vi[a] < 0 ? NaN : sqrt(vi[a])
+            end
+            SR = [sum(S[a, c] * R[c, b] for c in 1:k) for a in 1:k, b in 1:k]
+            Vm = [sum(SR[a, c] * S[c, b] for c in 1:k) for a in 1:k, b in 1:k]
+        else
+            s = sqrt.(vi)
+            Vm = s .* R .* s'
+        end
     else
         if Vs isa Real || (Vs isa AbstractVector && !(Vs isa AbstractMatrix))
             Vv = length(Vs) == 1 ? fill(Vs[1], k) : collect(Vs)
@@ -1228,7 +1241,8 @@ function aggregate(x0::Union{EscalcFrame,Escalc}; cluster=nothing, time=nothing,
         for u in ucl
             ix = findall(c -> isequal(c, u), cl)
             Vi = Vm[ix, ix]
-            if !any(isnan, Vi) && any(eigvals(Symmetric(Vi)) .<= eps())
+            # R: eigen(Vi, symmetric=TRUE, only.values=TRUE) reads the lower triangle (LAPACK dsyevr, uplo = "L")
+            if !any(isnan, Vi) && any(eigvals(Symmetric(Vi, :L)) .<= eps())
                 allpd = false
                 @warn "'V' appears to be not positive definite in cluster $(_lab(u))."
             end
@@ -1305,14 +1319,34 @@ function aggregate(x0::Union{EscalcFrame,Escalc}; cluster=nothing, time=nothing,
 end
 
 _lab(u) = u isa Real ? _rnum(u) : string(u)
-_issym(V) = begin
-    all(isnan, V) && return true
-    d = 0.0; s = 0.0
-    for i in axes(V, 1), j in axes(V, 2)
-        (isnan(V[i, j]) || isnan(V[j, i])) && continue
-        d += abs(V[i, j] - V[j, i]); s += abs(V[i, j])
+# base::all.equal.numeric(target, current, tolerance = tol) as TRUE / FALSE: only the elements that differ are counted,
+# the mean difference is relative to their mean absolute value (absolute where that mean is not above the tolerance)
+function _allequal(t::AbstractVector{Float64}, c::AbstractVector{Float64}, tol::Float64)
+    out = isnan.(t)
+    out == isnan.(c) || return false
+    out = out .| (t .== c)
+    all(out) && return true
+    tt = t[.!out]; cc = c[.!out]
+    N = length(tt)
+    scale = 0.0; xy = 0.0                    # R: sum(abs(target)/N), sum(abs(target - current)/N), added in order
+    for i in 1:N
+        scale += abs(tt[i]) / N
+        xy += abs(tt[i] - cc[i]) / N
     end
-    s == 0 ? d == 0 : d / s < 100 * eps()
+    (isfinite(scale) && scale > tol) && (xy = xy / scale)
+    return !(isnan(xy) || xy > tol)
+end
+# base::isSymmetric.matrix(V): rows 1, 2, n - 1 and n against their columns at 8 * tol, then the whole matrix at
+# tol = 100 * .Machine$double.eps
+_issym(V) = begin
+    n = size(V, 1)
+    tol = 100 * eps()
+    if n > 1
+        for i in unique((1, 2, n - 1, n))
+            _allequal(Float64.(V[i, :]), Float64.(V[:, i]), 8 * tol) || return false
+        end
+    end
+    return _allequal(Float64.(vec(V)), Float64.(vec(permutedims(V))), tol)
 end
 I_(k) = [a == b ? 1.0 : 0.0 for a in 1:k, b in 1:k]
 
