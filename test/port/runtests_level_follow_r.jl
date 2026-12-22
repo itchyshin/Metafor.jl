@@ -31,6 +31,17 @@ lv_fl!(o, x::Union{Nothing,Missing}) = push!(o, NaN)
 lv_fl!(o, x::Real) = push!(o, Float64(x))
 lv_fl!(o, v::Union{AbstractArray,Tuple}) = (for z in v; lv_fl!(o, z); end; o)
 lv_same(a, b, tol) = (isnan(a) && isnan(b)) || a == b || (isfinite(a) && isfinite(b) && abs(a - b) <= tol * max(abs(a), abs(b)))
+# Location-scale, rma_mv and rma_glmm fits are iterative. Where R's order of arithmetic is used (macOS with Apple
+# silicon) they equal R to 1e-10 like the rest. Elsewhere the optimiser ends a little away from R's point and the
+# intervals move with it: with the three switches off the largest gaps of this file are 3.1e-5 (location-scale),
+# 2.4e-8 (rma_mv) and 1.4e-6 (rma_glmm), the same cases that differ on Linux x86-64. The tolerance there is 1e-4, 1e-6
+# and 1e-5. The level fault is far larger: level = 10 gave the interval of level 90.
+function lv_iter_tol(tag)
+    startswith(tag, "ls.") && return Metafor.LsROrder.ON[] ? 1e-10 : 1e-4
+    (startswith(tag, "mv.") || startswith(tag, "arg.mv.")) && return Metafor.MvROrder.ON[] ? 1e-10 : 1e-6
+    startswith(tag, "glmm.") && return Metafor.GlmmROrder.ON[] ? 1e-10 : 1e-5
+    1e-10
+end
 # true when the port's values (or its error, where R stops too) agree with R's line for this tag
 function lv_ok(tag, f)
     ref = LV_REF[tag]
@@ -42,7 +53,7 @@ function lv_ok(tag, f)
     startswith(ref, "ERROR") && return got === nothing
     got === nothing && return false
     want = lv_num.(split(ref))
-    tol = startswith(tag, "sel.") ? 1e-7 : 1e-10
+    tol = startswith(tag, "sel.") ? 1e-7 : lv_iter_tol(tag)
     length(got) == length(want) && all(lv_same(a, b, tol) for (a, b) in zip(got, want))
 end
 
