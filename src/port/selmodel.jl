@@ -915,7 +915,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     meth = x.method
     # The R-order path supports continuous models and the translated stepcon optimizers
     # when the base fit uses supported weighting and variance controls.
-    rstart_ok = _selr_on() && !(type_ in ("stepfun",)) && _selr_supported_start(x)
+    rstart_ok = _selr_on() && !(type_ == "stepfun" && decreasing) && _selr_supported_start(x)
     if !(meth in ("FE", "EE", "CE", "ML"))
         x = try
             with_logger(NullLogger()) do
