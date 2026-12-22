@@ -544,6 +544,8 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
         int_incl = false
     end
     p = size(X, 2)
+    # R: eigen() of the 0 x 0 cross-product stops when every predictor was dropped
+    p == 0 && throw(ErrorException("0 x 0 matrix"))
     is_intyi = [_is_intercept(Xyi[:, j]) for j in 1:size(Xyi, 2)]
     any(is_intyi) && (Xyi = hcat(ones(k_yi), Xyi[:, .!is_intyi]))
     int_only = p == 1 && _is_intercept(X[:, 1])
