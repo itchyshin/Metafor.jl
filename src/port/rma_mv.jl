@@ -1817,7 +1817,7 @@ rows. Not translated: `hetvar`, `prob`, `transf`, `gamma2_levels`, `pi_type = "r
 function _predict_rma_mv_core(x::RmaMv; newmods=nothing, intercept=nothing, tau2_levels=nothing, level=nothing,
                  adjust::Bool=false, pi_type::AbstractString="default")
     pi_type in ("default", "simple") || throw(NotImplementedInPort("pi_type='$pi_type' is not implemented here; use predict()."))
-    alpha = level === nothing ? x.level : _level(level)
+    alpha = _level(level === nothing ? x.level : level)     # R (predict.rma): .level() on the stored value as well
     x.int_only && newmods !== nothing && throw(ArgumentError("Cannot specify new moderator values for models without moderators."))
     int_spec = intercept !== nothing
     intercept === nothing && (intercept = x.intercept)

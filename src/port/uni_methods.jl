@@ -183,7 +183,7 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
         hetvar = nothing
     end
     adjust isa Bool || throw(ArgumentError("Argument 'adjust' must be a logical."))
-    alpha = level === nothing ? x.level : _level(level)
+    alpha = _level(level === nothing ? x.level : level)     # R: .level() on the stored value as well
     transf === false && (transf = nothing)
     (targs === nothing && _istargsfun(transf) && !ls) && (targs = (tau2=x.tau2,))
     (targs === nothing && _istargsfun(transf) && ls) && (targs = nothing)
@@ -461,7 +461,7 @@ function confint(x::Rma; level=nothing, fixed::Bool=false, random::Bool=true, co
         return _confint_ls(x; level=level, fixed=fixed, random=random, control=control, type=type, transf=transf, targs=targs,
                            digits=digits, verbose=verbose, alpha=alpha, xlim=xlim, kwargs...)
     elseif _ismhp(x)
-        alp = level === nothing ? x.level : _level(level)
+        alp = _level(level === nothing ? x.level : level)     # R: .level() on the stored value as well
         crit = _qnorm_upper(alp / 2)
         beta = _betav(x)
         lb = beta .- crit .* x.se; ub = beta .+ crit .* x.se
@@ -495,7 +495,7 @@ function _confint_uni(x::RmaUni; level=nothing, fixed::Bool=false, random::Bool=
         type = lowercase(String(type))
         type in ("qp", "genq", "pl", "ht", "wald", "wald.log", "wald.sqrt") || throw(ArgumentError("Unknown 'type' specified."))
     end
-    alpha = level === nothing ? x.level : _level(level)
+    alpha = _level(level === nothing ? x.level : level)     # R: .level() on the stored value as well
     k, p = x.k, x.p
     res_random = nothing; res_fixed = nothing
     ci_null = false; lb_sign = ""; ub_sign = ""; con_tau2_min = NaN
@@ -670,7 +670,7 @@ end
 # R: confint.rma.ls(): profile-likelihood CIs for the scale coefficients (refit with one alpha fixed), Wald CIs for beta
 function _confint_ls(x::RmaLs; level=nothing, fixed::Bool=false, random::Bool=true, control=nothing, type=nothing, transf=nothing,
                      targs=nothing, digits=nothing, verbose=false, alpha=nothing, xlim=nothing, kwargs...)
-    alp = level === nothing ? x.level : _level(level)
+    alp = _level(level === nothing ? x.level : level)     # R: .level() on the stored value as well
     crit = _qnorm_upper(alp / 2)
     # R (confint.rma.ls): the 'xlim' check, then the stop for optbeta fits, before anything else is computed
     (xlim !== nothing && length(xlim) != 2) && throw(ArgumentError("Argument 'xlim' should be a vector of length 2."))
@@ -1840,7 +1840,7 @@ function _blup_core(x, level, na_action, ranef_, transf, digits, targs=nothing)
     (x isa RmaMh || x isa RmaPeto || (x isa RmaMv && !ranef_)) && throw(ArgumentError(_r_nomethod_msg(x, ranef_ ? "ranef" : "blup")))
     na = _naact(na_action)
     digits === nothing && (digits = _fit_digits(x))          # R: digits default x$digits
-    alpha = level === nothing ? x.level : _level(level)
+    alpha = _level(level === nothing ? x.level : level)     # R: .level() on the stored value as well
     crit = _crit(x, alpha, x.dfs isa Missing ? 0 : x.dfs)
     (x.weights !== nothing || !x.weighted) && throw(ArgumentError("Extraction of random effects not available for models with non-standard weights."))
     tf = x.tau2_f isa Number ? fill(x.tau2_f, x.k_f) : x.tau2_f
