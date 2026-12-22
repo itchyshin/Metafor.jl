@@ -277,6 +277,9 @@ quiet(f) = with_logger(f, NullLogger())
         @test r.err === nothing
         @test "NaNs produced" in r.warn
         r.err === nothing && @test isapprox(r.val.tau, -0x1.5555555555556p-2; rtol=1e-15) && r.val.pval === 0.75
+        r = e22(() -> tes(y; vi=v))
+        @test r.err == "NA/NaN argument"
+        @test r.warn == ["NaNs produced"]
     end
 
     @testset "regtest: the warnings of the model refitted inside reach the user" begin

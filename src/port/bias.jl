@@ -1241,6 +1241,8 @@ function tes(x; vi=nothing, sei=nothing, subset=nothing, data=nothing, H0=0, alt
     end
     sig = alternative == "two.sided" ? abs.(zi) .>= crit : alternative == "greater" ? zi .>= crit : zi .<= crit
     E = sum(pw); O = sum(sig)
+    # R: O <- sum(sig) is NA when a test statistic is missing (a negative sampling variance), and O:k or 0:O then stops
+    (any(isnan, zi) && tes_alternative != "two.sided") && error("NA/NaN argument")
     js = tes_alternative == "two.sided" ? (0:k) : tes_alternative == "greater" ? (O:k) : (0:O)
     if test === nothing
         tot = sum(binomial(BigInt(k), BigInt(j)) for j in js)
