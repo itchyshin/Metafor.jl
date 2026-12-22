@@ -83,7 +83,15 @@ forms <- c("~ 0", "~ 1", "~ -1", "~ 0 + 1", "~ 1 - 1", "~ x + x", "~ x - x", "~ 
            "~ x:0", "~ 0*x", "~ 1*x", "~ x/1", "~ 1/x", "~ z + x:0", "~ z + x*0", "~ z*(x - 1)", "~ z:(x - 1)", "~ z:(x + 0)", "~ (z + 1):x",
            "~ (z + 0)*x", "~ (z - 1)/x", "~ (z + x - 1)^2", "~ s*(b - 1)", "~ (s - 1):x", "~ (s + 0)/x", "~ x - (z - 1)", "~ x + z - (z + 1)",
            "~ 0 + x*1", "~ (x + s - 1)^2", "~ -1 + s*x", "~ s*x + 0", "~ (0 + s)*x", "~ I(-x^2)", "~ I(-x*z)", "~ I(-(x^2))", "~ I(2^-x)",
-           "~ I(-x:z)", "~ I(x^2^0.5)", "~ I(-2^2 + x)", "~ x - (z + 0)", "~ x + z - (1 + z)", "~ 0 + x + z - (z + 1)", "~ I(z - 1 - 1)", "~ I(z/2/2)", "~ I(z - (1 - 1))", "~ I(z^2 * -1)")
+           "~ I(-x:z)", "~ I(x^2^0.5)",
+           # spellings that R deparses into its own form for the column names
+           "~ I(x + 100000)", "~ I(x+1e5)", "~ I(x*1e-3)", "~ I(x + 1e-5)", "~ I(x + 123456.7)", "~ factor(n,levels=c(3,2,1))",
+           "~ factor(s, levels = c('mid', 'lo', 'hi'))", "~ I( x ^ 2 )", "~ x:z + I(x*z)", "~ poly(z,2)", "~ poly(z,degree=2,raw=TRUE)",
+           "~ I(z/2)", "~ I((z))", "~ I(z*(x+1))", "~ I(z-x-1)", "~ I(z-(x-1))", "~ I(z/(x*2))", "~ I(-(z))", "~ I(+z)", "~ I(2*z)", "~ I(.5*z)",
+           "~ I(5e-1*z)", "~ I(z^2^2)", "~ I((z^2)^2)", "~ I(z^(1/2))", "~ log(z+1)", "~ exp(-(x^2)/2)", "~ factor(n , levels = c( 3 , 2 , 1 ))",
+           "~ I(x + 1e15)", "~ I(x + 1e-15)", "~ I(x + 0.1234567890123456)", "~ I(x * 1000000)", "~ I(x + 2.50)", "~ I(x + 1E2)", "~ I(z %/% 2)",
+           "~ factor(n,levels=3:1)", "~ factor(n, levels = c(1e0, 2, 3))", "~ factor(m, levels = c(1e1, 20))", "~ factor(n,labels=c('a','b','c'))",
+           "~x", "~x+s", "~ x+s -1", "~0+s", "~ s*x-1", "~ I(-2^2 + x)", "~ x - (z + 0)", "~ x + z - (1 + z)", "~ 0 + x + z - (z + 1)", "~ I(z - 1 - 1)", "~ I(z/2/2)", "~ I(z - (1 - 1))", "~ I(z^2 * -1)")
 for (tpl in T1) for (v in c(pool, bad)) forms <- c(forms, sub(tpl, v))
 light <- c(num, cat2, "factor(n)", "factor(n, levels = c(3, 2, 1))", "I(x^2)", "factor(n, ordered = TRUE)", "factor(m)", "log(z)",
            "d", "i", "factor(i)", "w", "e", "factor(n, levels = c(1, 2))", "I(b)", "b", "a")

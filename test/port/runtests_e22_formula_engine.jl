@@ -51,7 +51,7 @@ function compare(c, M, nms)
     f = c["formula"]
     # orthogonal polynomials (poly(), the contrasts of an ordered factor) come from a QR decomposition: 1e-10
     tol = (occursin("poly(", f) && !occursin("raw = TRUE", f)) || any(n -> occursin(r"\.[LQC](:|$)|\^\d+(:|$)", n), rn) ? Inf :
-          occursin(r"log|exp|\^-?\d*\.\d|\d\^[a-z]|\^-", f) ? 4.0 : 0.0
+          occursin(r"log|exp|\^-?\d*\.\d|\d\^[a-z]|\^-|\^\(", f) ? 4.0 : 0.0
     for i in axes(R, 1)
         rna = any(isnan, R[i, :]); jna = any(isnan, M[i, :])
         rna == jna || return "row $i: missing in $(rna ? "R" : "Julia") only"

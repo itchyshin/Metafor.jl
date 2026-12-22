@@ -282,7 +282,7 @@ end
 # R-style deparse of the parse tree
 function _f_deparse(n)
     if n isa Float64
-        return isinteger(n) && abs(n) < 1e15 ? string(Int(n)) : string(n)
+        return _hrnum(n)                                # R: 15 significant digits, 100000 is written 1e+05
     elseif n isa String
         return n
     elseif n[1] === :str
