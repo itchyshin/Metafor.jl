@@ -68,6 +68,23 @@ function _dm_weights(d::Int, acc::Int=4)
     return offs, (MvROrder.ON[] ? vec(MvROrder.solve(m, reshape(k, :, 1))) : m \ k)
 end
 
+# R's x %*% y: R's own loop (matprod) when x or y holds an Inf or NaN, DGEMM/DGEMV otherwise. That loop is compiled with
+# fused multiply-add on macOS arm64 (checked against live R: every element of a product with one Inf row, the finite rows
+# included, is the fma sum), so the finite rows of a block with an Inf row are not those of the plain loop of MvROrder.
+function _dm_matprod(x::AbstractMatrix{Float64}, y::AbstractMatrix{Float64})
+    (isempty(x) || isempty(y) || (all(isfinite, x) && all(isfinite, y))) && return MvROrder.mm(x, y)
+    n, k = size(x); m = size(y, 2)
+    z = Matrix{Float64}(undef, n, m)
+    for i in 1:n, j in 1:m
+        s = 0.0
+        for kk in 1:k
+            s = fma(x[i, kk], y[kk, j], s)
+        end
+        z[i, j] = s
+    end
+    return z
+end
+
 # calculus::einstein(F.i, C.1, C.2, ...) in R's order of operations (MvROrder: macOS arm64): the function values are an
 # array with the function's elements first, one dimension per stencil, then (`rest`) the coordinates or pairs; each
 # stencil in turn is moved last and summed with R's `x %*% y`, all rows in one call, so that the rounding is R's.
@@ -76,7 +93,7 @@ function _dm_einstein(F::Array{Float64}, weights)
         nd = ndims(F)
         dims = size(F)
         G = permutedims(F, (1, 3:nd..., 2))
-        z = MvROrder.mm(reshape(G, :, dims[2]), reshape(c, :, 1))
+        z = _dm_matprod(reshape(G, :, dims[2]), reshape(c, :, 1))
         F = reshape(z, (dims[1], dims[3:nd]...))
     end
     return F
@@ -226,8 +243,10 @@ function _dm_hessian(f, x0::Vector{Float64}, q::Int; acc::Int=4, stepsize=nothin
 end
 
 # R: x %*% y and sum(diag(x)), in R's order where R's libraries are in use
-_dm_mm(x, y) = MvROrder.ON[] ? MvROrder.mm(x, y) : x * y
+_dm_mm(x, y) = MvROrder.ON[] ? _dm_matprod(x, y) : x * y
 _dm_mm(x, y, z...) = _dm_mm(_dm_mm(x, y), z...)
+# R: crossprod(x, y) (DGEMV 'T' with x as the matrix; not t(x) %*% y, which has y as the matrix)
+_dm_crossprod(x, y) = MvROrder.ON[] ? MvROrder.crossprod(x, y) : permutedims(x) * y
 _dm_tr(x) = foldl(+, diag(x))
 
 # ---------------------------------------------------------------- coefficients of a model
@@ -252,6 +271,10 @@ function _dm_model(x)
     cf isa NamedVec && (cf = cf.values)
     return Float64.(collect(cf)), vc
 end
+
+_dm_islogical(v) = v isa Bool || (v isa AbstractVector && !isempty(v) && all(e -> e isa Bool, v)) ||
+                   (v isa NamedVec && !isempty(v.values) && all(e -> e isa Bool, v.values)) ||
+                   (v isa NamedTuple && !isempty(v) && all(e -> e isa Bool, values(v)))
 
 function _dm_atomic(v)
     v isa Bool && return [Float64(v)], nothing
@@ -332,9 +355,18 @@ function deltamethod(x, vcov=nothing; fun=nothing, order=1, level=nothing, H0=0,
     (at === nothing && !_dm_ischar(r0)) && throw(ArgumentError("Specified function does not return an atomic vector."))
     # R: a character 'x' is an atomic vector, so it gets this far; calculus::derivative() then stops on it
     (_dm_ischar(x) || at === nothing) && throw(ArgumentError("Error when computing the gradient."))
+    # R: a function that returns logical values passes the atomic check, then calculus::derivative() stops on it
+    _dm_islogical(r0) && throw(ArgumentError("Error when computing the gradient."))
     coef_transf, tnames = at
     q = length(coef_transf)
-    f = v -> _dm_atomic(call(v))[1]
+    # R: sqrt(-1) and the like give NaN (with a warning); Julia throws a DomainError. For a function with one value the
+    # whole of R's result is that NaN, so it is used; with several values R's other elements stay finite, which is not
+    # known here, so the error stands.
+    f = v -> try
+        _dm_atomic(call(v))[1]
+    catch e
+        (e isa DomainError && q == 1) ? [NaN] : rethrow()
+    end
 
     grad = try
         _dm_gradient(f, coef0, q)
@@ -388,12 +420,12 @@ function deltamethod(x, vcov=nothing; fun=nothing, order=1, level=nothing, H0=0,
         for a in 1:q, b in a:q
             ga = grad[a:a, :]; gb = grad[b:b, :]
             Ha = Hessian[a, :, :]; Hb = Hessian[b, :, :]
-            Ta = reshape(Third[a, :, :, :], 1, :); Tb = reshape(Third[b, :, :, :], :, 1)
+            Ta = reshape(Third[a, :, :, :], :, 1); Tb = reshape(Third[b, :, :, :], :, 1)
             ua = u[a:a, :]; ub = u[b:b, :]
             term11 = _dm_mm(ga, V, permutedims(gb))[1]
             term22 = 1 / 2 * _dm_tr(_dm_mm(Ha, V, Hb, V))
             term13 = 1 / 2 * (_dm_mm(ga, V, permutedims(ub))[1] + _dm_mm(gb, V, permutedims(ua))[1])
-            term33 = _dm_mm(Ta, _dm_mm(K3, Tb))[1] / 6 + _dm_mm(ua, V, permutedims(ub))[1] / 4
+            term33 = _dm_crossprod(Ta, _dm_mm(K3, Tb))[1] / 6 + _dm_mm(ua, V, permutedims(ub))[1] / 4
             Vt[a, b] = term11 + term22 + term13 + term33
             Vt[b, a] = Vt[a, b]
         end
