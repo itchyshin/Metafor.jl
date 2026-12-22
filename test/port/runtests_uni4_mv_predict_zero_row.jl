@@ -30,4 +30,10 @@ using Metafor
     end
     @test pz.pred ≈ [0.0] atol=1e-12
     @test pz.ci_ub[1] ≈ 1.959963984540054 * pz.se[1] atol=1e-12
+    # the same rule in the older prediction routine of rma_mv.jl
+    MP = isdefined(Metafor, :MetaforPort) ? Metafor.MetaforPort : Metafor
+    pc = with_logger(NullLogger()) do
+        MP._predict_rma_mv_core(fit; newmods=[0.0 0.0])
+    end
+    @test all(isinf, pc.ddf)
 end

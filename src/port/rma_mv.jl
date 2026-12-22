@@ -1971,7 +1971,7 @@ function _predict_rma_mv_core(x::RmaMv; newmods=nothing, intercept=nothing, tau2
         ddf = fill(NaN, k_new)
         for j in 1:k_new
             bn0 = X_new[j, :] .!= 0
-            ddf[j] = minimum(x.ddf[bn0])
+            ddf[j] = any(bn0) ? minimum(x.ddf[bn0]) : (@warn("no non-missing arguments to min; returning Inf"); Inf)   # R: min() of nothing
         end
     end
     ddf = [isnan(d) ? float(x.k - x.p) : d for d in ddf]
@@ -1979,7 +1979,7 @@ function _predict_rma_mv_core(x::RmaMv; newmods=nothing, intercept=nothing, tau2
     vpred = [X_new[i, :]' * x.vb * X_new[i, :] for i in 1:k_new]
     ca = alpha / (adjust ? 2 * k_new : 2)
     if x.test in ("knha", "adhoc", "t")
-        crit = [d > 0 ? _qt_upper(ca, d) : NaN for d in ddf]
+        crit = [d > 0 ? (isinf(d) ? _qnorm_upper(ca) : _qt_upper(ca, d)) : NaN for d in ddf]   # qt(, df = Inf) is qnorm()
     else
         crit = fill(_qnorm_upper(ca), k_new)
     end
