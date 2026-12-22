@@ -652,9 +652,14 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
     lme4 = package == "lme4"
     l4ctrl = lme4 ? _l4_ctrl(_glmm_sublist(cpairs, "glmerCtrl")) : _L4Ctrl()
     # a glmer() fit: its warnings are passed on; any error is R's try-error (`nothing`)
+    # lme4 2.0-1 passes the lower bounds of all parameters of a glmer() fit to its convergence check, so its test
+    # "more coefficients than bounds" is never met and the check of the fixed-effect block of the Hessian is not made:
+    # R gives the message about the whole Hessian only. The lme4 emulation still makes that check; its message is
+    # not passed on.
+    l4fe(w) = startswith(w, "fixed-effect Hessian is numerically singular") || occursin("degenerate fixed-effect Hessian", w)
     l4try(f) = try
         r = f()
-        foreach(w -> (@warn w), r.warnings)
+        foreach(w -> (l4fe(w) || @warn w), r.warnings)
         r
     catch e
         e isa NotImplementedInPort && rethrow()
