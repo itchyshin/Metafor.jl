@@ -403,6 +403,31 @@ function _f_uniq(ts)
     return out
 end
 
+# R: offset(object) is the identity function; its argument may be named `object` (partial names too). In a formula a term
+# that contains an offset is dropped from the model matrix, but the offset is still evaluated.
+_f_isoffset(a) = a isa Tuple && a[1] === :call && a[2] == "offset"
+function _f_offset_arg(n)
+    args = n[3]
+    isempty(args) && throw(ErrorException("argument \"object\" is missing, with no default"))
+    length(args) > 1 && throw(ErrorException("unused argument ($(_f_deparse(args[2])))"))
+    a = args[1]
+    if a isa Tuple && a[1] === :named
+        (a[2] isa String && !isempty(a[2]) && startswith("object", a[2])) || throw(ErrorException("unused argument ($(_f_deparse(a)))"))
+        a = a[3]
+    end
+    return a
+end
+# evaluates the argument of offset() as R's model.frame() would, and stops where R stops
+function _f_offset_check(n, data, k)
+    a = _f_unparen(_f_offset_arg(n))
+    if a isa Tuple && (a[1] === :bin || a[1] === :un)
+        _f_eval(a, data, k)
+    else
+        _f_var(a, data, k)
+    end
+    return nothing
+end
+
 # numeric evaluation of an expression tree (columns of `data`); NA = NaN
 function _f_eval(n, data, k)
     if n isa Float64
@@ -418,6 +443,7 @@ function _f_eval(n, data, k)
     elseif n[1] === :call
         f = n[2]
         f == "I" && length(n[3]) == 1 && !(n[3][1] isa Tuple && n[3][1][1] === :named) && return _f_eval(n[3][1], data, k)     # I() inside an expression
+        f == "offset" && return _f_eval(_f_offset_arg(n), data, k)                                                     # offset() inside an expression
         f in _F_FUNS || throw(NotImplementedInPort("Function '$f' in a formula is not supported."))
         if f == "log"                                   # log(x, base = exp(1))
             xa, ba = _f_log_args(n[3])
@@ -453,7 +479,7 @@ end
 const _F_FUNS = ("log", "exp", "sqrt", "abs", "log10", "log2", "log1p", "sin", "cos", "tanh", "floor", "ceiling", "round")
 _f_novar(n) = n isa Float64 ||
     (n isa Tuple && (n[1] === :paren ? _f_novar(n[2]) : n[1] === :un ? _f_novar(n[3]) : n[1] === :bin ? _f_novar(n[3]) && _f_novar(n[4]) :
-                     n[1] === :call ? (n[2] == "I" || n[2] in _F_FUNS) && !isempty(n[3]) && all(_f_novar, n[3]) : false))
+                     n[1] === :call ? (n[2] == "I" || n[2] == "offset" || n[2] in _F_FUNS) && !isempty(n[3]) && all(_f_novar, n[3]) : false))
 
 # R: log(x, base) is log(x)/log(base), computed by log10() or log2() for the bases 10 and 2; NaN stays NaN
 _f_rlog(x) = isnan(x) ? NaN : x > 0 ? log(x) : x == 0 ? -Inf : NaN
@@ -772,6 +798,7 @@ function _formula_matrix(f::AbstractString, data)
     tree = _f_expr(p, 0)
     p.i > length(toks) || throw(ArgumentError("Invalid formula."))
     terms, ic = _f_terms(tree)
+    terms = [t for t in terms if !any(_f_isoffset, t)]          # R: a term with an offset is not in the model matrix
     intercept = ic === nothing ? true : ic
     # the sign of an explicit 0 / -1 is handled in _f_terms; a bare "+ 0" gives ic == false
     # R orders the variables of an interaction by their first appearance in the formula (`~ x + f:x` names the
@@ -795,6 +822,7 @@ function _formula_matrix(f::AbstractString, data)
     used = Set(_f_deparse(a) for t in terms for a in t)
     for a in _f_atomnodes!(Any[], tree)
         _f_deparse(a) in used && continue
+        _f_isoffset(a) && (_f_offset_check(a, data, k); continue)       # R: the offset is evaluated, and an error in it stops
         try
             _f_var(a, data, k)
         catch e
