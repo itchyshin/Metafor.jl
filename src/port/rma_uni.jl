@@ -418,7 +418,7 @@ function _f_eval(n, data, k)
     elseif n[1] === :call
         f = n[2]
         f == "I" && length(n[3]) == 1 && !(n[3][1] isa Tuple && n[3][1][1] === :named) && return _f_eval(n[3][1], data, k)     # I() inside an expression
-        f in ("log", "exp", "sqrt", "abs", "log10", "log2") || throw(NotImplementedInPort("Function '$f' in a formula is not supported."))
+        f in _F_FUNS || throw(NotImplementedInPort("Function '$f' in a formula is not supported."))
         if f == "log"                                   # log(x, base = exp(1))
             xa, ba = _f_log_args(n[3])
             xv = _f_eval(xa, data, k)
@@ -427,11 +427,21 @@ function _f_eval(n, data, k)
             length(bv) == length(xv) || throw(ErrorException("variable lengths differ (found for '$(_f_deparse(ba))')"))
             return Float64[_f_logbase(x, b) for (x, b) in zip(xv, bv)]
         end
+        if f == "round"                                 # R: round(x, digits = 0)
+            isempty(n[3]) && throw(ErrorException("argument \"x\" is missing, with no default"))
+            if length(n[3]) > 2
+                un = [_f_deparse(a) for a in n[3][3:end]]
+                throw(ErrorException("unused argument$(length(un) > 1 ? "s" : "") ($(join(un, ", ")))"))
+            end
+            length(n[3]) == 2 && throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: in a formula round() takes one argument."))
+        end
         length(n[3]) == 1 || throw(ErrorException("$(length(n[3])) arguments passed to '$f' which requires 1"))
         (length(n[3]) == 1 && !(n[3][1] isa Tuple && n[3][1][1] === :named)) ||
             throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: in a formula $f() takes one argument."))
-        fn = Dict("log" => log, "exp" => exp, "sqrt" => sqrt, "abs" => abs, "log10" => log10, "log2" => log2)[f]
-        return Float64[x < 0 && f in ("log", "sqrt", "log10", "log2") ? NaN : fn(x) for x in _f_eval(n[3][1], data, k)]
+        fn = Dict("log" => log, "exp" => exp, "sqrt" => sqrt, "abs" => abs, "log10" => log10, "log2" => log2, "log1p" => log1p, "sin" => sin,
+                  "cos" => cos, "tanh" => tanh, "floor" => floor, "ceiling" => ceil, "round" => round)[f]
+        # R: NaN outside the domain, where Julia throws (sin(Inf) is NaN); round() is half to even, as in Julia
+        return Float64[(x < 0 && f in ("log", "sqrt", "log10", "log2")) || (f == "log1p" && x < -1) || (f in ("sin", "cos") && isinf(x)) ? NaN : fn(x) for x in _f_eval(n[3][1], data, k)]
     else
         a = _f_eval(n[3], data, k); b = _f_eval(n[4], data, k); op = n[2]
         return op == "+" ? a .+ b : op == "-" ? a .- b : op == "*" ? a .* b : op == "/" ? a ./ b :
@@ -440,7 +450,7 @@ function _f_eval(n, data, k)
 end
 
 # an expression made of numbers and functions only, without a variable
-const _F_FUNS = ("log", "exp", "sqrt", "abs", "log10", "log2")
+const _F_FUNS = ("log", "exp", "sqrt", "abs", "log10", "log2", "log1p", "sin", "cos", "tanh", "floor", "ceiling", "round")
 _f_novar(n) = n isa Float64 ||
     (n isa Tuple && (n[1] === :paren ? _f_novar(n[2]) : n[1] === :un ? _f_novar(n[3]) : n[1] === :bin ? _f_novar(n[3]) && _f_novar(n[4]) :
                      n[1] === :call ? (n[2] == "I" || n[2] in _F_FUNS) && !isempty(n[3]) && all(_f_novar, n[3]) : false))
