@@ -90,7 +90,8 @@ end
 function _nearpd(x::AbstractMatrix; keepDiag::Bool=false, eig_tol=1e-6, conv_tol=1e-7, posd_tol=1e-8, maxit::Int=100)
     x = Matrix{Float64}(x)
     n = size(x, 2)
-    MvROrder.ON[] && return _nearpd_r(x; keepDiag=keepDiag, eig_tol=eig_tol, conv_tol=conv_tol, posd_tol=posd_tol, maxit=maxit)
+    # R's DSYEVR is needed for R's bits; without R's library (PURE) the arithmetic is the one used before the R-order paths
+    MvROrder.ON[] && !MvROrder.PURE[] && return _nearpd_r(x; keepDiag=keepDiag, eig_tol=eig_tol, conv_tol=conv_tol, posd_tol=posd_tol, maxit=maxit)
     # R: ensureSymmetry = !isSymmetric(x) (tolerance 100 * .Machine$double.eps), then symmpart(x)
     issym = all(abs(x[i, j] - x[j, i]) <= 100 * eps(Float64) * max(1.0, abs(x[i, j])) for i in 1:n, j in 1:n)
     issym || (x = (x .+ x') ./ 2)

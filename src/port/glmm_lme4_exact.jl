@@ -14,7 +14,8 @@
 #   * the family's aic() through R 4.6.0's dbinom() / dpois() (nmath: stirlerr, bd0, ebd0, log1pmx; dbinom.c, dpois.c);
 #   * exp, log, log1p from the system libm that R calls (Julia's own can differ in the last bit);
 #   * lme4::GHrule() as stored in lme4 (table recorded from R);
-#   * solve() of the finite-difference Hessian (vcov.merMod) by R's own libRlapack (DGESV).
+#   * solve() of the finite-difference Hessian (vcov.merMod) by R's own libRlapack (DGESV), or by the Julia translation of
+#     that routine when R is not installed (rlapack_pure.jl; the same bits).
 # Specification: the operation order was taken from the disassembly of lme4.so and the Eigen 3.4.0 headers by the
 # Python port of this package (metafor._lme4_exact, metafor._nmath_gamma, metafor.r_sample); this file is a translation
 # of that specification. Copyright of the translated algorithms: lme4 authors (GPL >= 2), R Core Team (nmath, GPL >= 2),

@@ -1008,7 +1008,22 @@ variance components equal; `control` may set `nearpd` (Matrix::nearPD); `restart
 the previous fit. All as in R.
 Not implemented (an error is raised): phylogenetic structures, `interaction()` and other calls in a `random` formula.
 """
-function rma_mv(yi=nothing, V=nothing; data=nothing, W=nothing, test=nothing, tdist=nothing, digits=nothing, kwargs...)
+function rma_mv(yi=nothing, V=nothing; kwargs...)
+    # control nearpd needs R's eigen routine (DSYEVR), which has no Julia translation: without R's library such a fit
+    # runs on the arithmetic used before the R-order paths (the DSYEVR of Julia's LAPACK would be farther from R's bits)
+    ctl = get(kwargs, :control, nothing)
+    if MvROrder.ON[] && MvROrder.PURE[] && ctl !== nothing && get(_ctrl_dict(ctl), :nearpd, false) == true
+        MvROrder.ON[] = false; MvROrder._setnl(false)
+        try
+            return _rma_mv_outer(yi, V; kwargs...)
+        finally
+            MvROrder.ON[] = true; MvROrder._setnl(true)
+        end
+    end
+    return _rma_mv_outer(yi, V; kwargs...)
+end
+
+function _rma_mv_outer(yi=nothing, V=nothing; data=nothing, W=nothing, test=nothing, tdist=nothing, digits=nothing, kwargs...)
     yi0, V0, W0, test0 = yi, V, W, test
     test === nothing && (test = "z")
     yi, V, kw, cols = _fit_resolve(yi, V, data, kwargs; colargs=(:slab, :subset), modargs=(:mods,))
