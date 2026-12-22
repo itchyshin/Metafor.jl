@@ -345,9 +345,15 @@ function _f_terms(n)
         allv = Any[]
         for t in tl; allv = _f_merge(allv, t); end
         return _f_uniq(vcat(tl, [_f_merge(allv, b) for b in tr])), (ir !== nothing ? ir : il)
-    elseif n isa Tuple && n[1] === :bin && n[2] == "^" && n[3] isa Tuple && n[3][1] === :paren && n[4] isa Float64
+    elseif n isa Tuple && n[1] === :bin && n[2] == "^"
+        # R: the power of terms must be a number of at least 2 (cut to a whole number): `x^2` is x, `(x + z)^2` is x*z, `x^1` stops
+        (n[4] isa Float64 && n[4] >= 2) || throw(ErrorException("invalid power in formula"))
         tl, il = _f_terms(n[3]); out = tl
-        for _ in 2:Int(n[4]); out = _f_uniq(vcat(out, [_f_merge(a, b) for a in out for b in tl])); end
+        for _ in 2:Int(trunc(min(n[4], 1e6)))
+            new = _f_uniq(vcat(out, [_f_merge(a, b) for a in out for b in tl]))
+            length(new) == length(out) && break
+            out = new
+        end
         return out, il
     else
         return Vector{Any}[Any[n]], nothing
