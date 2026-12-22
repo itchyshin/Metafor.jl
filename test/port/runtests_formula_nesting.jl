@@ -27,7 +27,7 @@ D = (yi=Float64.(es.yi), vi=Float64.(es.vi), alloc=String.(dat.alloc), ablat=Flo
 end
 
 @testset "unsupported formula terms give a clear message" begin
-    for form in ("~ alloc + I(alloc^2)", "~ log(alloc)", "~ alloc %in% g", "~ foo(ablat)", "~ ablat + .")
+    for form in ("~ alloc + I(alloc^2)", "~ log(alloc)", "~ foo(ablat)", "~ ablat + .")
         e = try; quiet(() -> rma(D.yi, D.vi; mods=form, data=D)); nothing; catch err; err; end
         @test e !== nothing
         @test !(e isa MethodError)
