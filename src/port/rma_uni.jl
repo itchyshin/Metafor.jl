@@ -204,6 +204,9 @@ function _f_tokenize(s::AbstractString)
             push!(toks, String(s[i:prevind(s, j)])); i = j
         elseif c == '=' && i < n && s[nextind(s, i)] == '='
             throw(NotImplementedInPort("The operator '==' in a formula is not supported."))
+        elseif c == '%'                              # R: %in% (nesting); any other %op% is a function of the user's
+            startswith(SubString(s, i), "%in%") || throw(NotImplementedInPort("Formula character '%' is not supported."))
+            push!(toks, "%in%"); i += 4
         elseif c in "+-*/^:(),=~"
             push!(toks, string(c)); i = nextind(s, i)
         elseif c == '"' || c == '\''                 # a string constant, e.g. in factor(x, levels = c("b", "a"))
@@ -221,7 +224,8 @@ function _f_tokenize(s::AbstractString)
     return toks
 end
 
-const _F_PREC = Dict("+" => 1, "-" => 1, "*" => 2, "/" => 2, ":" => 3, "^" => 4)
+# R: binary operators from the loosest: comparisons (1), + - (2), * / (3), %in% (4), : (5), ^ (6); a sign binds tighter than `:`
+const _F_PREC = Dict("+" => 2, "-" => 2, "*" => 3, "/" => 3, "%in%" => 4, ":" => 5, "^" => 6)
 
 mutable struct _FParser
     t::Vector{Any}
@@ -239,8 +243,8 @@ function _f_atom(p::_FParser)
         p.i += 1
         return (:paren, e)
     elseif t == "-" || t == "+"
-        return (:un, t, _f_expr(p, 3))                  # R: ^ binds more tightly than a unary sign, -z^2 is -(z^2)
-    elseif t isa String && !(t in ("+", "-", "*", "/", "^", ":", ")", ",", "=", "~"))
+        return (:un, t, _f_expr(p, 5))                  # R: ^ binds more tightly than a unary sign, -z^2 is -(z^2)
+    elseif t isa String && !(t in ("+", "-", "*", "/", "^", ":", "%in%", ")", ",", "=", "~"))
         if _fpeek(p) == "("
             p.i += 1
             args = Any[]
@@ -297,7 +301,7 @@ function _f_deparse(n)
         return n[2] * "(" * join((_f_deparse(a) for a in n[3]), ", ") * ")"
     else
         op = n[2]
-        sp = op in ("+", "-", "*") ? " " : ""
+        sp = op in ("+", "-", "*", "%in%") ? " " : ""
         return _f_deparse(n[3]) * sp * op * sp * _f_deparse(n[4])
     end
 end
@@ -338,6 +342,12 @@ function _f_terms(n)
     elseif n isa Tuple && n[1] === :bin && n[2] == ":"
         tl, il = _f_terms(n[3]); tr, ir = _f_terms(n[4])
         return _f_uniq([_f_merge(a, b) for a in tl for b in tr]), (ir !== nothing ? ir : il)
+    elseif n isa Tuple && n[1] === :bin && n[2] == "%in%"
+        # R (InTerms): every term on the left is joined with all the variables of the right together, `x %in% (a + b)` is x:a:b
+        tl, il = _f_terms(n[3]); tr, ir = _f_terms(n[4])
+        allr = Any[]
+        for t in tr; allr = _f_merge(allr, t); end
+        return _f_uniq([_f_merge(a, allr) for a in tl]), (ir !== nothing ? ir : il)
     elseif n isa Tuple && n[1] === :bin && n[2] == "/"
         # nesting: a/b = a + a:b, where the second term crosses every variable of `a` with each term of `b`
         tl, il = _f_terms(n[3]); tr, ir = _f_terms(n[4])
