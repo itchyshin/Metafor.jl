@@ -27,7 +27,7 @@
 
 module GlmmROrder
 
-const ON = Ref(false)
+const ON = parentmodule(@__MODULE__).MvROrder.TaskSwitch(:metafor_glmm_rorder)
 const WHY = Ref("")
 const _LIBM = "libSystem.B.dylib"
 
@@ -72,16 +72,8 @@ function set!(on::Bool, mvload::Function)
     return on
 end
 
-# runs f with the path off (restored afterwards); used where a glmer() fit only seeds a computation that is not in R's arithmetic
-function without(f)
-    old = ON[]
-    ON[] = false
-    try
-        return f()
-    finally
-        ON[] = old
-    end
-end
+# runs f with the path off, for this task only; used where a glmer() fit only seeds a computation that is not in R's arithmetic
+without(f) = parentmodule(@__MODULE__).MvROrder.with_switch(f, ON, false)
 
 lexp(x::Float64) = ccall((:exp, _LIBM), Float64, (Float64,), x)
 llog(x::Float64) = ccall((:log, _LIBM), Float64, (Float64,), x)

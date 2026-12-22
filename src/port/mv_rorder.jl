@@ -27,7 +27,27 @@ import LinearAlgebra
 
 const _ACCEL = "/System/Library/Frameworks/Accelerate.framework/Accelerate"
 
-const ON = Ref(false)
+# A switch with one value for the process and, inside `with_switch`, another value for the running task only. A fit that needs
+# another setting must not change it for fits that run at the same time in other tasks.
+struct TaskSwitch
+    default::Base.RefValue{Bool}
+    key::Symbol                      # key in task_local_storage
+    active::Threads.Atomic{Int}      # number of `with_switch` calls now running in any task; 0: skip the task lookup
+end
+TaskSwitch(key::Symbol) = TaskSwitch(Ref(false), key, Threads.Atomic{Int}(0))
+Base.getindex(s::TaskSwitch) = s.active[] == 0 ? s.default[] : get(task_local_storage(), s.key, s.default[])::Bool
+Base.setindex!(s::TaskSwitch, v::Bool) = (s.default[] = v)
+"""with_switch(f, s, v): run f() with switch s at v for this task (not for tasks that f starts); the process value stays as it is."""
+function with_switch(f, s::TaskSwitch, v::Bool)
+    Threads.atomic_add!(s.active, 1)
+    try
+        return task_local_storage(f, s.key, v)
+    finally
+        Threads.atomic_sub!(s.active, 1)
+    end
+end
+
+const ON = TaskSwitch(:metafor_mv_rorder)
 const _P = Dict{Symbol,Ptr{Cvoid}}()      # symbol -> address
 const _LOADED = Ref(false)
 const WHY = Ref("")                         # why the R-order path is unavailable (empty when it is available)
@@ -130,45 +150,20 @@ available() = _load()
 function set!(on::Bool)
     if on && !_load()
         ON[] = false
-        _setnl(false)
         @warn "rma_mv stays in its default arithmetic: $(WHY[])"
         return false
     end
     ON[] = on
-    _setnl(on)
     return on
 end
 
-# nlminb's two BLAS kernels (NlminbDrmnf is included after this module; it reads these references)
-const NL_ON = Ref(false)
-const NL_DDOT = Ref{Any}(nothing)
-const NL_DNRM2 = Ref{Any}(nothing)
-function _setnl(on::Bool)
-    NL_DDOT[] = on ? ddot : nothing
-    NL_DNRM2[] = on ? dnrm2 : nothing
-    NL_ON[] = false          # the kernels are used only inside `with_nlminb_hook` (rma_mv fits); rma.glmm, rma.ls, selmodel keep the default
-end
-# runs f with nlminb's ddot/dnrm2 routed to vecLib when the switch is on; restored afterwards
-function with_nlminb_hook(f)
-    old = NL_ON[]
-    NL_ON[] = ON[]
-    try
-        return f()
-    finally
-        NL_ON[] = old
-    end
-end
-
+# nlminb's two BLAS kernels (NlminbDrmnf is included after this module; it reads NL_ON): the kernels are used only inside
+# `with_nlminb_hook` (rma_mv fits); rma.glmm, rma.ls, selmodel keep the default
+const NL_ON = TaskSwitch(:metafor_mv_nlminb_hook)
+# runs f with nlminb's ddot/dnrm2 routed to vecLib when the switch is on, for this task only
+with_nlminb_hook(f) = with_switch(f, NL_ON, ON[])
 # the same, independent of MvROrder.ON[] (rma.ls fits, whose own switch is LsROrder.ON): vecLib's ddot / dnrm2 inside nlminb for the duration of f only
-function with_nlminb_hook_forced(f)
-    od, on_, oldon = NL_DDOT[], NL_DNRM2[], NL_ON[]
-    NL_DDOT[] = ddot; NL_DNRM2[] = dnrm2; NL_ON[] = true
-    try
-        return f()
-    finally
-        NL_DDOT[] = od; NL_DNRM2[] = on_; NL_ON[] = oldon
-    end
-end
+with_nlminb_hook_forced(f) = with_switch(f, NL_ON, true)
 
 # Default resolution (owner ruling of 16 Dec 2026): ON by default only on macOS arm64 when vecLib and R's libRlapack are found, OFF everywhere else;
 # METAFOR_MV_VECLIB=0 opts out, =1 forces it on (a one-line @info, no error, when it cannot be honored); any other value (or unset) means the default.
@@ -192,7 +187,6 @@ function __init__()
         (false, ev == "1" ? "METAFOR_MV_VECLIB=1 cannot be honored, rma_mv stays in its default arithmetic: $(WHY[])" : "")
     end
     ON[] = on
-    _setnl(on)
     isempty(msg) || @info msg
 end
 

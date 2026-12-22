@@ -1064,12 +1064,7 @@ function rma_mv(yi=nothing, V=nothing; kwargs...)
     # runs on the arithmetic used before the R-order paths (the DSYEVR of Julia's LAPACK would be farther from R's bits)
     ctl = get(kwargs, :control, nothing)
     if MvROrder.ON[] && MvROrder.PURE[] && ctl !== nothing && get(_ctrl_dict(ctl), :nearpd, false) == true
-        MvROrder.ON[] = false; MvROrder._setnl(false)
-        try
-            return _rma_mv_outer(yi, V; kwargs...)
-        finally
-            MvROrder.ON[] = true; MvROrder._setnl(true)
-        end
+        return MvROrder.with_switch(() -> _rma_mv_outer(yi, V; kwargs...), MvROrder.ON, false)
     end
     return _rma_mv_outer(yi, V; kwargs...)
 end
