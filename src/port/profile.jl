@@ -11,6 +11,7 @@
 module ProfileLikelihood
 
 using LinearAlgebra, Distributions
+using Logging: with_logger, NullLogger
 using ..Metafor
 using ..Metafor: RmaUni, RmaMv, rma_uni, confint, logLik
 
@@ -70,8 +71,11 @@ end
 function _uni_one(val, x::RmaUni)
     p = length(x.beta)
     try
-        r = rma_uni(x.yi, x.vi; weights=x.weights, mods=x.X, intercept=false, method=x.method, weighted=x.weighted,
+        # R: try(suppressWarnings(rma.uni(...))): the warnings of a refit are not given
+        r = with_logger(NullLogger()) do
+            rma_uni(x.yi, x.vi; weights=x.weights, mods=x.X, intercept=false, method=x.method, weighted=x.weighted,
                     test=x.test, level=x.level, tau2=val, skipr2=true)
+        end
         na(v) = v === missing ? NaN : float(first(v))        # R: I^2 and H^2 are NA with a zero sampling variance
         return (ll=logLik(r), beta=copy(r.beta), ci_lb=copy(r.ci_lb), ci_ub=copy(r.ci_ub), I2=na(r.I2), H2=na(r.H2))
     catch e
@@ -100,7 +104,7 @@ function profile_rma_uni(x::RmaUni; xlim=nothing, ylim=nothing, steps=20, lltol=
     if xlim === nothing
         vc_lb = NaN; vc_ub = NaN
         try
-            ci = confint(x)
+            ci = with_logger(NullLogger()) do; confint(x); end      # R: try(suppressWarnings(confint(x)))
             rnd = ci.random
             vc_lb = isnan(rnd[1, 2]) ? NaN : min(tau2, rnd[1, 2])
             vc_ub = isnan(rnd[1, 3]) ? NaN : max(0.1, tau2, rnd[1, 3])
@@ -251,7 +255,8 @@ function profile_rma_mv(x::RmaMv; refit, sigma2=nothing, tau2=nothing, rho=nothi
             kw[Symbol(nm)] = a
         end
         try
-            r = Metafor._mv_with_strict_nlminb(() -> refit(; kw...))   # R: a refit that nlminb gives up on is NA (no stand-in retry)
+            # R: try(suppressWarnings(rma.mv(...))); a refit that nlminb gives up on is NA (no stand-in retry)
+            r = with_logger(NullLogger()) do; Metafor._mv_with_strict_nlminb(() -> refit(; kw...)); end
             (ll=logLik(r), beta=copy(r.beta), ci_lb=copy(r.ci_lb), ci_ub=copy(r.ci_ub))
         catch e
             e isa InterruptException && rethrow()
