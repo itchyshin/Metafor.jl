@@ -36,6 +36,17 @@ const MP = Metafor
     @test size(f.values) == (2, 2) && f.values[1, 1] == "1.00"
 end
 
+@testset "jl110: row or column names of another type are a MethodError" begin
+    # not a constructor that calls itself until the stack overflows
+    d = [1.0 2.0; 3.0 4.0]
+    r = Base.ReshapedArray([1.0, 2.0, 3.0, 4.0], (2, 2), ())
+    for x in (d, r)
+        @test_throws MethodError MP.HMatrix(x, split("a b"), nothing)
+        @test_throws MethodError MP.HMatrix(x, nothing, Any["a", "b"])
+        @test_throws MethodError MP.HMatrix(x; rownames=split("a b"))
+    end
+end
+
 @testset "jl110: run_all.jl reports the counts of a passing suite" begin
     root = normpath(joinpath(@__DIR__, "..", ".."))
     out = tempname() * ".md"

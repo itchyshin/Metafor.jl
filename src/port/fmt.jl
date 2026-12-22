@@ -127,7 +127,8 @@ end
 HMatrix(data::AbstractMatrix; rownames=nothing, colnames=nothing) = HMatrix(data, rownames, colnames)
 # a matrix of another type is stored as a Matrix: in Julia 1.10 `reshape` of a Vector{Union{Missing,Float64}}
 # gives a Base.ReshapedArray, not a Matrix (from 1.11 on it gives a Matrix)
-HMatrix(data::AbstractMatrix, rownames, colnames) = HMatrix(Matrix(data), rownames, colnames)
+HMatrix(data::AbstractMatrix, rownames::Union{Nothing,Vector{String}}, colnames::Union{Nothing,Vector{String}}) =
+    HMatrix(Matrix(data), rownames, colnames)
 
 """
     FmtChar(values, names, rownames, colnames, noquote, right=false)
