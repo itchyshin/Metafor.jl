@@ -2143,7 +2143,9 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
                 end
                 adj = adj * con[:stepadj]
                 isnan(adj) && (adj = 0.0)
-                while tau2e + adj < con[:tau2_min]
+                # R halves adj until tau2 + adj reaches tau2.min, and then discards it when tau2 is fixed; with k = p the EB step
+                # is -Inf (RSS <= 0 over 0) and halving -Inf never ends, so the step is skipped for a fixed tau2
+                while !tau2_fix && tau2e + adj < con[:tau2_min]
                     adj /= 2
                 end
                 tau2e = tau2_fix ? tau2_arg : tau2e + adj

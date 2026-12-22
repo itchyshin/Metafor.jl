@@ -136,7 +136,12 @@ function uni4_check(id; rtol=1e-9)
         j = J[k]
         if haskey(r, "__error__")
             @test haskey(j, "__error__")
-            haskey(j, "__error__") && @test occursin(first(split(r["__error__"], "\n")), j["__error__"])
+            # the text up to R's own typo in "do not the match dimensions" (the port says "do not match the dimensions")
+            haskey(j, "__error__") && @test occursin(first(split(first(split(r["__error__"], "\n")), " do not")), j["__error__"])
+            continue
+        end
+        if haskey(r, "__nofit__")
+            @test haskey(j, "__nofit__")
             continue
         end
         @test !haskey(j, "__error__")
