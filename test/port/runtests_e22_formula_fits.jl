@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # The fitters that take a formula against metafor 5.3-4 (oracle_e22/formula_fits.json; generator
 # oracle_e22/make_formula_fits.R; simulated data only): rma(), rma.mv(), rma.glmm(), the scale formula of a
-# location-scale model, predict() with newmods, update() and emmprep(), for formulas with a logical in an interaction,
+# location-scale model, predict() with newmods, update(), vif() with sim and emmprep(), for formulas with a logical in an interaction,
 # factor() with levels / labels / exclude / ordered, factor() of a number with a missing value, a factor with one level
 # and an empty model matrix.
 # Rule: where R stops the port stops; where R returns a fit the port returns the same number of studies, the same
@@ -40,7 +40,7 @@ function fit(c, d)
     kind == "glmm" && return MP.rma_glmm(; measure="OR", ai=d.ai, bi=d.bi, ci=d.ci, di=d.di, mods=f, data=d, model="UM.FS", method="EE")
     kind == "scale" && return MP.rma(d.yi, d.vi; mods="~ xc", scale=f, data=d)
     kind == "update" && return MP.update(MP.rma(d.yi, d.vi; mods="~ xc", data=d), f)
-    return MP.rma(d.yi, d.vi; mods=f, data=d)             # predict, emmprep
+    return MP.rma(d.yi, d.vi; mods=f, data=d)             # predict, emmprep, vifsim
 end
 
 rel(a, b, rt) = length(a) == length(b) && all(i -> (isnan(a[i]) && isnan(b[i])) || isapprox(a[i], b[i]; rtol=rt, atol=1e-12), eachindex(a))
@@ -67,6 +67,10 @@ function check(c, x)
         p = MP.predict(x; newmods=nm)
         rel(Float64.(p.pred), hexv(c["pred"]), 1e-8) || return "pred $(p.pred) vs R $(hexv(c["pred"]))"
         rel(Float64.(p.se), hexv(c["pred_se"]), 1e-7) || return "pred se differs"
+    elseif kind == "vifsim"
+        v = MP.vif(x; sim=10, seed=3)
+        pr = Float64.(v isa AbstractDict ? v["prop"] : v.prop)
+        pr == hexv(c["prop"]) || return "vif(sim) prop $(pr) vs R $(hexv(c["prop"]))"
     elseif kind == "emmprep"
         e = try
             MP.emmprep(x)

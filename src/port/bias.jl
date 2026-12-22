@@ -1986,10 +1986,12 @@ end
 # R's get_all_vars(formula, data): the variables a formula uses, in order of appearance (function names are skipped)
 function _diag_formula_vars(f::AbstractString)
     s = replace(String(f), r"^[^~]*~" => "")
+    s = replace(s, r"\"[^\"]*\"|'[^']*'" => "")          # string constants, as in factor(x, levels = c("b", "a"))
     vars = String[]
     for m in eachmatch(r"[A-Za-z_.][A-Za-z0-9_.]*", s)
         tail = SubString(s, m.offset + ncodeunits(m.match))
-        (occursin(r"^\s*\(", tail) || m.match in ("TRUE", "FALSE", "T", "F", "raw")) && continue
+        # not a variable: a function name, the name of an argument (levels = ...), a constant
+        (occursin(r"^\s*(\(|=(?!=))", tail) || m.match in ("TRUE", "FALSE", "T", "F", "raw", "NA", "NULL")) && continue
         m.match in vars || push!(vars, m.match)
     end
     return vars

@@ -55,6 +55,9 @@ if (requireNamespace("emmeans", quietly = TRUE)) {
          if (is.character(e)) list(emm_ok = FALSE, emm_error = e) else
             list(emm_ok = TRUE, emm_nrow = nrow(e@linfct), emm_ncol = ncol(e@linfct), linfct = I(hex(c(e@linfct))), gridnames = I(setdiff(names(e@grid), ".wgt."))) }))
 }
+# vif() with sim: the variables of the formula are permuted one at a time
+for (f in c("~ b + xc", "~ factor(time, levels = c(3, 2, 1)) + xc", "~ b:xc + g", "~ factor(g, levels = c(\"w\", \"u\", \"v\")) + b"))
+   add(paste("vifsim", f), "vifsim", f, rec(rma(yi, vi, mods = as.formula(f), data = dat), function(x) list(prop = I(hex(vif(x, sim = 10, seed = 3)$prop)))))
 cols <- lapply(names(dat), function(nm) { v <- dat[[nm]]
    list(name = nm, type = if (is.logical(v)) "lgl" else if (is.character(v)) "chr" else if (is.integer(v)) "int" else "num",
         values = I(if (is.double(v)) hex(v) else v)) })
