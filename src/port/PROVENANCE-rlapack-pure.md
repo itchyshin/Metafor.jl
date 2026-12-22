@@ -98,19 +98,18 @@ kept because it is R's code by construction, and because `eigen()` still needs i
 
 | routine | used by | without R |
 |---|---|---|
-| DSYEVR (`eigen()` of a symmetric matrix) | `Matrix::nearPD()` inside `rma_mv` (`_nearpd_r`) | the DSYEVR of the LAPACK that Julia ships, with the same arguments: the same algorithm, not R's bits |
+| DSYEVR (`eigen()` of a symmetric matrix) | `Matrix::nearPD()` inside `rma_mv` (`_nearpd_r`) | not R's bits: a fit with `nearpd` runs wholly on Julia's own linear algebra (see below) |
 
 DSYEVR was not translated: it reaches DSYTRD, DORMTR, DSTERF and DSTEMR with its DLARR* family, several thousand lines.
 It is the only routine left. `nearPD()` runs only when `rma_mv` is called with `control = (nearpd = true,)`.
 Apple's own `dsyevr_` is no substitute: on 9,900 symmetric matrices of order 2 to 12 it returned R's eigenvalues and
 vectors to the bit for 2,051, and the LAPACK that Julia ships for 912.
 
-**Known cost.** The one recorded fit with `nearpd` (`sim_nearpd` of `test/port/oracle_mv_rorder`) is R's to the bit with R
-installed. Without R its worst value (an element of `vb`) is 5.8e9 units in the last place from R, about 6e-7 relative.
-Before this change, without R, the worst value of that fit (`tau2`) was 1.4e9 units away, about 1.5e-7. So this one
-fit is farther from R without R than it was, and `test/port/runtests_mv_rorder.jl` fails on that case on a Mac without R
-(34 pass, 1 fail; before, the file skipped its bitwise part there). The other 21 recorded `rma_mv` fits of that file are
-R's to the bit without R.
+**`nearpd` without R.** The one recorded fit with `nearpd` (`sim_nearpd` of `test/port/oracle_mv_rorder`) is R's to the
+bit with R installed. Without R, a fit with `nearpd` runs on the arithmetic used before this change (Julia's own linear
+algebra for the whole fit), because `eigen()` alone from another library moved that fit farther from R. It is therefore
+neither closer to R nor farther than before, and it is not R's to the bit. `test/port/runtests_mv_rorder.jl` therefore
+fails on that one case on a Mac without R (34 pass, 1 fail). The other 21 recorded `rma_mv` fits of that file are R's to the bit without R.
 
 ## Not checked
 

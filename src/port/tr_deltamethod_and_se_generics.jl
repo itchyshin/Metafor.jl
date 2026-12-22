@@ -68,9 +68,76 @@ function _dm_weights(d::Int, acc::Int=4)
     return offs, (MvROrder.ON[] ? vec(MvROrder.solve(m, reshape(k, :, 1))) : m \ k)
 end
 
+# calculus::einstein(F.i, C.1, C.2, ...) in R's order of operations (MvROrder: macOS arm64): the function values are an
+# array with the function's elements first, one dimension per stencil, then (`rest`) the coordinates or pairs; each
+# stencil in turn is moved last and summed with R's `x %*% y`, all rows in one call, so that the rounding is R's.
+function _dm_einstein(F::Array{Float64}, weights)
+    for c in weights
+        nd = ndims(F)
+        dims = size(F)
+        G = permutedims(F, (1, 3:nd..., 2))
+        z = MvROrder.mm(reshape(G, :, dims[2]), reshape(c, :, 1))
+        F = reshape(z, (dims[1], dims[3:nd]...))
+    end
+    return F
+end
+
+_dm_scale(d::Int, h::Float64) = factorial(d) / MvROrder.rpow(h, Float64(d))
+
+# derivative of order `d` in each coordinate separately (D.num with one order), q by p
+function _dm_each_r(f, x0::Vector{Float64}, q::Int, d::Int, h::Vector{Float64}, acc::Int=4)
+    p = length(x0)
+    offs, c = _dm_weights(d, acc)
+    F = zeros(q, length(offs), p)
+    for j in 1:p, (b, o) in enumerate(offs)
+        x = copy(x0); x[j] = x[j] + o * h[j]
+        F[:, b, j] = f(x)
+    end
+    G = _dm_einstein(F, (c,))
+    for j in 1:p
+        G[:, j] = _dm_scale(d, h[j]) .* G[:, j]
+    end
+    return G
+end
+
+# mixed second derivatives of all pairs of coordinates (D.num with cross = TRUE), q by number of pairs
+function _dm_cross_r(f, x0::Vector{Float64}, q::Int, h::Vector{Float64}, acc::Int=4)
+    p = length(x0)
+    offs, c = _dm_weights(1, acc)
+    n = length(offs)
+    pairs = [(wi, wj) for wj in 1:(p - 1) for wi in (wj + 1):p]
+    F = zeros(q, n, n, length(pairs))
+    for (k, (wi, wj)) in enumerate(pairs), b in 1:n, a in 1:n
+        x = copy(x0)
+        x[wi] = x[wi] + offs[a] * h[wi]; x[wj] = x[wj] + offs[b] * h[wj]
+        F[:, a, b, k] = f(x) ./ (h[wi] * h[wj])
+    end
+    return pairs, _dm_einstein(F, (c, c))
+end
+
+# one derivative of orders `d`, one per coordinate (D.num with a vector of orders)
+function _dm_mixed_r(f, x0::Vector{Float64}, d::Vector{Int}, acc::Int=4)
+    h = _dm_steps(x0, sum(d))
+    w = findall(>(0), d)
+    stencils = [_dm_weights(d[j], acc) for j in w]
+    dims = Tuple(length(st[1]) for st in stencils)
+    F = nothing
+    for I in CartesianIndices(dims)
+        x = copy(x0)
+        for (t, j) in enumerate(w)
+            x[j] = x[j] + stencils[t][1][I[t]] * h[j]
+        end
+        v = f(x)
+        F === nothing && (F = zeros(length(v), dims...))
+        F[:, I] = v
+    end
+    return foldl(*, [_dm_scale(d[j], h[j]) for j in eachindex(d)]) .* _dm_einstein(F, [st[2] for st in stencils])
+end
+
 # D.num(): derivative of orders `d` (one per coordinate) at x0; `cross`: the mixed (1, 1) derivative of coordinates
 # (wi, wj) with the function values divided by h_wi * h_wj before the sum, as calculus does for its Hessian
 function _dm_dnum(f, x0::Vector{Float64}, d::Vector{Int}; acc::Int=4, pair=nothing)
+    (MvROrder.ON[] && pair === nothing) && return _dm_mixed_r(f, x0, d, acc)
     h = _dm_steps(x0, sum(d))
     w = findall(>(0), d)
     isempty(w) && (w = [1])
@@ -99,6 +166,7 @@ function _dm_dnum(f, x0::Vector{Float64}, d::Vector{Int}; acc::Int=4, pair=nothi
 end
 
 function _dm_gradient(f, x0::Vector{Float64}, q::Int)
+    MvROrder.ON[] && return _dm_each_r(f, x0, q, 1, _dm_steps(x0, 1))
     p = length(x0)
     g = zeros(q, p)
     for j in 1:p
@@ -120,6 +188,19 @@ function _dm_hessian(f, x0::Vector{Float64}, q::Int; acc::Int=4, stepsize=nothin
     H = zeros(q, p, p)
     # calculus: a given `stepsize` is used for every coordinate; otherwise eps^(1/3) scaled as in _dm_steps
     hd = stepsize === nothing ? _dm_steps(x0, 2) : fill(Float64(stepsize), p)
+    if MvROrder.ON[]
+        ii = _dm_each_r(f, x0, q, 2, hd, acc)
+        for j in 1:p
+            H[:, j, j] = ii[:, j]
+        end
+        if p > 1
+            pairs, ij = _dm_cross_r(f, x0, q, hd, acc)
+            for (k, (wi, wj)) in enumerate(pairs)
+                H[:, wi, wj] = ij[:, k]; H[:, wj, wi] = ij[:, k]
+            end
+        end
+        return H
+    end
     offs, c = _dm_weights(2, acc)
     for j in 1:p
         total = nothing
@@ -143,6 +224,11 @@ function _dm_hessian(f, x0::Vector{Float64}, q::Int; acc::Int=4, stepsize=nothin
     end
     return H
 end
+
+# R: x %*% y and sum(diag(x)), in R's order where R's libraries are in use
+_dm_mm(x, y) = MvROrder.ON[] ? MvROrder.mm(x, y) : x * y
+_dm_mm(x, y, z...) = _dm_mm(_dm_mm(x, y), z...)
+_dm_tr(x) = foldl(+, diag(x))
 
 # ---------------------------------------------------------------- coefficients of a model
 
@@ -283,12 +369,12 @@ function deltamethod(x, vcov=nothing; fun=nothing, order=1, level=nothing, H0=0,
 
     local Vt
     if order == 1 || order == 2
-        Vt = grad * V * grad'
+        Vt = _dm_mm(grad, V, permutedims(grad))
     end
     if order == 2
         for a in 1:q, b in a:q
             Ha = Hessian[a, :, :]; Hb = Hessian[b, :, :]
-            val = Vt[a, b] + 1 / 2 * tr(Ha * V * Hb * V)
+            val = Vt[a, b] + 1 / 2 * _dm_tr(_dm_mm(Ha, V, Hb, V))
             Vt[a, b] = val; Vt[b, a] = val
         end
     end
@@ -296,17 +382,18 @@ function deltamethod(x, vcov=nothing; fun=nothing, order=1, level=nothing, H0=0,
         Vt = fill(NaN, q, q)
         u = fill(NaN, q, p)
         for a in 1:q, k in 1:p
-            u[a, k] = sum(Third[a, :, :, k] .* V)
+            u[a, k] = foldl(+, Third[a, :, :, k] .* V)
         end
         K3 = kron(V, kron(V, V))
         for a in 1:q, b in a:q
             ga = grad[a:a, :]; gb = grad[b:b, :]
             Ha = Hessian[a, :, :]; Hb = Hessian[b, :, :]
-            Ta = vec(Third[a, :, :, :]); Tb = vec(Third[b, :, :, :])
-            term11 = (ga * V * gb')[1]
-            term22 = 1 / 2 * tr(Ha * V * Hb * V)
-            term13 = 1 / 2 * ((ga * V * u[b, :])[1] + (gb * V * u[a, :])[1])
-            term33 = (Ta' * K3 * Tb) / 6 + (u[a, :]' * V * u[b, :]) / 4
+            Ta = reshape(Third[a, :, :, :], 1, :); Tb = reshape(Third[b, :, :, :], :, 1)
+            ua = u[a:a, :]; ub = u[b:b, :]
+            term11 = _dm_mm(ga, V, permutedims(gb))[1]
+            term22 = 1 / 2 * _dm_tr(_dm_mm(Ha, V, Hb, V))
+            term13 = 1 / 2 * (_dm_mm(ga, V, permutedims(ub))[1] + _dm_mm(gb, V, permutedims(ua))[1])
+            term33 = _dm_mm(Ta, _dm_mm(K3, Tb))[1] / 6 + _dm_mm(ua, V, permutedims(ub))[1] / 4
             Vt[a, b] = term11 + term22 + term13 + term33
             Vt[b, a] = Vt[a, b]
         end

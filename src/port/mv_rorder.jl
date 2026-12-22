@@ -16,7 +16,7 @@
 # translations of rlapack_pure.jl, which make the same vecLib BLAS calls as R's library and return the same bits (measured,
 # see PROVENANCE-rlapack-pure.md), so the R-order paths of rma_mv, rma.ls, selmodel and rma_glmm are on by default on every
 # Apple-silicon Mac. When the library is found it is the one called, as before. Only eigen() (DSYEVR, used by nearPD) has
-# no translation: without R it is the DSYEVR of Julia's own LAPACK, same arguments, not R's bits. `lapack_source()` says
+# no translation: without R a rma_mv fit with `nearpd` runs on Julia's own linear algebra throughout. `lapack_source()` says
 # which is in use. Test hook: ENV METAFOR_RLAPACK_HIDE=1 (read when the package loads) or `MvROrder.HIDE[] = true` makes the
 # search for R's library fail; `MvROrder.use_pure!(on)` switches between the two in a running session.
 
