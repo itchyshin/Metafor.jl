@@ -1430,7 +1430,7 @@ function _es_r2(c::_EsCtx, measure)
     if measure in ("R2F", "ZR2F")
         yi = copy(r2i)
         all(v -> !ismissing(v) && v == "LS", vt) || _fail("For this outcome measure, 'vtype' must be 'LS'.")
-        R2s = collect(range(0.0001, 0.9999, length=10^5))
+        R2s = _plot_seq(0.0001, 0.9999, 10^5)      # R: seq(0.0001, 0.9999, length=10^5); range() differs in the last bit of half the points
         dR = R2s[2] - R2s[1]
         for i in 1:k
             (isnan(ni[i]) || isnan(mi[i]) || isnan(r2i[i])) && continue      # R: vi stays NA for a row with a missing input

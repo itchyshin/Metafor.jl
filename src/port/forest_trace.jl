@@ -1024,8 +1024,8 @@ function _plot_density(xin::AbstractVector{<:Real})
         end
         dens[j + 1] = max(0.0, s)
     end
-    xords = collect(range(lo_, up; length=n))
-    xo = collect(range(from, to; length=n))
+    xords = _plot_seq_int(lo_, up, n)      # R: seq.int(lo, up, length.out = n)
+    xo = _plot_seq_int(from, to, n)
     yo = Vector{Float64}(undef, n)
     for i in 1:n
         t = (xo[i] - lo_) / xdelta

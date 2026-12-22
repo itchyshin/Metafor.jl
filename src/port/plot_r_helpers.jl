@@ -202,7 +202,7 @@ function r_density(x0::AbstractVector; adjust=1.0, na_rm::Bool=false, n_user::In
     lo = from - 4 * bw
     up = to + 4 * bw
     y = _plot_bindist(x, w, lo, up, n) .* totMass
-    kords = _plot_seq(0.0, ((2n - 1) / (n - 1)) * (up - lo), 2n)
+    kords = _plot_seq_int(0.0, ((2n - 1) / (n - 1)) * (up - lo), 2n)      # R: seq.int()
     for j in (n+2):(2n)
         kords[j] = -kords[2n - j + 2]
     end
@@ -212,8 +212,8 @@ function r_density(x0::AbstractVector; adjust=1.0, na_rm::Bool=false, n_user::In
     prod = fy .* conj.(fk)
     inv = _plot_fft(prod; inverse=true)
     kd = [max(0.0, real(inv[i]) / length(y)) for i in 1:n]
-    xords = _plot_seq(lo, up, n)
-    xo = _plot_seq(from, to, n_user)
+    xords = _plot_seq_int(lo, up, n)
+    xo = _plot_seq_int(from, to, n_user)
     (x=xo, y=_plot_approx(xords, kd, xo), bw=bw)
 end
 
@@ -278,6 +278,18 @@ _plot_rgb255(r, g, b) = "#" * _plot_hex2(trunc(Int, r)) * _plot_hex2(trunc(Int, 
 # expression (arm64, where the instruction is in the base set), a rounded product and a sum elsewhere (x86-64 builds)
 const _PLOT_FUSED = Sys.ARCH === :aarch64
 @inline _plot_fma(a::Float64, b::Float64, c::Float64) = _PLOT_FUSED ? fma(a, b, c) : a * b + c
+
+# R: seq.int(from, to, length.out = n) for doubles, as density.default() calls it. The C code (do_seq) computes
+# from + i * by, which is one fused multiply-add on arm64, so it differs there from seq.default (`_plot_seq`).
+function _plot_seq_int(from::Float64, to::Float64, n::Integer)
+    out = _plot_seq(from, to, n)
+    (n > 2 && from != to) || return out
+    by = (to - from) / (n - 1)
+    for i in 1:n-2
+        out[i+1] = _plot_fma(Float64(i), by, from)
+    end
+    out
+end
 
 # R: colorRamp(colors)(x) (rgb space, linear), x in [0,1]; returns 0..255 values
 function _plot_colorramp(colors::Vector{String})

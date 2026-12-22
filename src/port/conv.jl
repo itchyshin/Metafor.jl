@@ -623,9 +623,9 @@ function conv_2x2(; ori=nothing, ri=nothing, x2i=nothing, ni=nothing, n1i=nothin
                 end
             else
                 obs = [sensv[i], specv[i], ppvv[i], npvv[i]]
-                si = collect(range(max(0, sensv[i] - 0.005), min(1, sensv[i] + 0.005); length=21))
-                pi_ = collect(range(max(0, specv[i] - 0.005), min(1, specv[i] + 0.005); length=21))
-                vi_ = collect(range(max(0, ppvv[i] - 0.005), min(1, ppvv[i] + 0.005); length=21))
+                si = _plot_seq(max(0, sensv[i] - 0.005), min(1, sensv[i] + 0.005), 21)      # R: seq(..., length = 21)
+                pi_ = _plot_seq(max(0, specv[i] - 0.005), min(1, specv[i] + 0.005), 21)
+                vi_ = _plot_seq(max(0, ppvv[i] - 0.005), min(1, ppvv[i] + 0.005), 21)
                 loss = fill(NaN, 21, 21, 21)
                 for i1 in 1:21, i2 in 1:21, i3 in 1:21
                     loss[i1, i2, i3] = _funconv2x2diag([si[i1], pi_[i2], vi_[i3]], obs, niv[i])
