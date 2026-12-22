@@ -1,0 +1,11 @@
+# The messages R gives for a term without a variable (I(1)) in the other fitters, as used in runtests_gaps22_formula.jl.
+# Run from the repository root:  Rscript test/port/oracle_gaps22/make_gaps22_other.R   (metafor 5.3-4, R 4.6.0, macOS arm64)
+suppressMessages(library(metafor))
+d <- read.csv("test/port/oracle_gaps22/data.csv", stringsAsFactors=FALSE); d$id <- seq_len(nrow(d))
+e <- function(expr) tryCatch({force(expr); "OK"}, error=function(e) paste("ERR:", conditionMessage(e)))
+ai <- c(4,6,3,9,5,7); bi <- c(96,94,97,91,95,93); ci <- c(8,9,7,12,10,11); di <- c(92,91,93,88,90,89)
+cat("mv I(1):", e(rma.mv(yi, vi, mods=~I(1), random=~1|id, data=d)), "\n")
+cat("mv z+I(1):", e(rma.mv(yi, vi, mods=~z+I(1), random=~1|id, data=d)), "\n")
+cat("scale I(1):", e(rma(yi, vi, scale=~I(1), data=d)), "\n")
+cat("scale z+I(1):", e(rma(yi, vi, scale=~z+I(1), data=d)), "\n")
+cat("glmm I(1):", e(rma.glmm(measure="OR", ai=ai, bi=bi, ci=ci, di=di, mods=~I(1), model="UM.FS", method="EE")), "\n")

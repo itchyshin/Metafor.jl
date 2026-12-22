@@ -1,0 +1,44 @@
+G401	ok	21	2	intrcpt|log(x, 2)	0x1.7559e10b9fe61p-3,-0x1.2a4d139184161p-7	0x1.1067aa1eb8f99p-3,0x1.57f4c43816276p-4	-0x1.8faa67d7e1a39p+3		 W:3 studies with NAs omitted from model fitting.
+G402	ok	21	2	intrcpt|log(x, base = 2)	0x1.7559e10b9fe61p-3,-0x1.2a4d139184161p-7	0x1.1067aa1eb8f99p-3,0x1.57f4c43816276p-4	-0x1.8faa67d7e1a39p+3		 W:3 studies with NAs omitted from model fitting.
+G403	ok	21	2	intrcpt|log(base = 2, x)	0x1.7559e10b9fe61p-3,-0x1.2a4d139184161p-7	0x1.1067aa1eb8f99p-3,0x1.57f4c43816276p-4	-0x1.8faa67d7e1a39p+3		 W:3 studies with NAs omitted from model fitting.
+G404	ok	21	2	intrcpt|log(x = x, 2)	0x1.7559e10b9fe61p-3,-0x1.2a4d139184161p-7	0x1.1067aa1eb8f99p-3,0x1.57f4c43816276p-4	-0x1.8faa67d7e1a39p+3		 W:3 studies with NAs omitted from model fitting.
+G405	ok	21	2	intrcpt|log(x, b = 2)	0x1.7559e10b9fe61p-3,-0x1.2a4d139184161p-7	0x1.1067aa1eb8f99p-3,0x1.57f4c43816276p-4	-0x1.8faa67d7e1a39p+3		 W:3 studies with NAs omitted from model fitting.
+G406	ok	21	2	intrcpt|log(x, exp(1))	0x1.7559e10b9fe6p-3,-0x1.ae5b845f15747p-7	0x1.1067aa1eb8f96p-3,0x1.f0394a1f30a6ep-4	-0x1.8faa67d7e1a38p+3		 W:3 studies with NAs omitted from model fitting.
+G409	ok	21	1	intrcpt	0x1.62ad25bbc01dfp-3	0x1.9926d329183a7p-4	-0x1.918f508430cb8p+3		 W:3 studies with NAs omitted from model fitting.
+G412	ok	21	2	intrcpt|log(x, 10)	0x1.7559e10b9fe67p-3,-0x1.ef77a57d775abp-6	0x1.1067aa1eb8f9ap-3,0x1.1da63d5d1059bp-2	-0x1.8faa67d7e1a38p+3		 W:3 studies with NAs omitted from model fitting.
+G413	ok	21	2	intrcpt|log(x, 3)	0x1.7559e10b9fe61p-3,-0x1.d8cbc85347b27p-7	0x1.1067aa1eb8f99p-3,0x1.10942a9e5473dp-3	-0x1.8faa67d7e1a39p+3		 W:3 studies with NAs omitted from model fitting.
+G414	err								unused argument (3)
+G415	err								unused argument (y = 2)
+G416	err								formal argument "base" matched by multiple actual arguments
+G417	err								2 arguments passed to 'log10' which requires 1
+G418	err								argument "x" is missing, with no default
+G419	err								argument "x" is missing, with no default
+G420	ok	20	3	intrcpt|log(x, 2)|z	0x1.4f2ccda8f7512p-3,-0x1.1046c630ec444p-6,0x1.27a425421b1bap-5	0x1.11c526c86d20ep-3,0x1.5ab8ce00fdae6p-4,0x1.4b939a10c9192p-4	-0x1.654ce79ef6eebp+3		 W:4 studies with NAs omitted from model fitting.
+G421	ok	21	2	intrcpt|I(log(x, 2))	0x1.7559e10b9fe61p-3,-0x1.2a4d139184161p-7	0x1.1067aa1eb8f99p-3,0x1.57f4c43816276p-4	-0x1.8faa67d7e1a39p+3		 W:3 studies with NAs omitted from model fitting.
+G422	ok	20	2	intrcpt|log(x, 2):z	0x1.33018e3380486p-3,0x1.51101d598e922p-6	0x1.a614b58947d12p-4,0x1.9e207092934fdp-5	-0x1.689459edc8d74p+3		 W:4 studies with NAs omitted from model fitting.
+G424	ok	24	2	intrcpt|log(w, 2)	0x1.083992f6462afp-3,0x1.c061b784bc228p-5	0x1.07ca7ab313e6dp-3,0x1.9c0666c186644p-4	-0x1.c16600ea859dep+3		
+G426	ok	21	2	intrcpt|log(x, 2.5)	0x1.7559e10b9fe63p-3,-0x1.8a5523d7e6862p-7	0x1.1067aa1eb8f99p-3,0x1.c6af6d0415183p-4	-0x1.8faa67d7e1a38p+3		 W:3 studies with NAs omitted from model fitting.
+G427	ok	21	2	intrcpt|log(x, 10)	0x1.7559e10b9fe67p-3,-0x1.ef77a57d775abp-6	0x1.1067aa1eb8f9ap-3,0x1.1da63d5d1059bp-2	-0x1.8faa67d7e1a38p+3		 W:3 studies with NAs omitted from model fitting.
+G428	ok	21	2	intrcpt|log(x, 10)	0x1.7559e10b9fe67p-3,-0x1.ef77a57d775abp-6	0x1.1067aa1eb8f9ap-3,0x1.1da63d5d1059bp-2	-0x1.8faa67d7e1a38p+3		 W:3 studies with NAs omitted from model fitting.
+G429	ok	21	2	intrcpt|log(x, base = 10)	0x1.7559e10b9fe67p-3,-0x1.ef77a57d775abp-6	0x1.1067aa1eb8f9ap-3,0x1.1da63d5d1059bp-2	-0x1.8faa67d7e1a38p+3		 W:3 studies with NAs omitted from model fitting.
+G431	ok	21	2	intrcpt|log(x, base = 2)	0x1.7559e10b9fe61p-3,-0x1.2a4d139184161p-7	0x1.1067aa1eb8f99p-3,0x1.57f4c43816276p-4	-0x1.8faa67d7e1a39p+3		 W:3 studies with NAs omitted from model fitting.
+G432	ok	21	2	intrcpt|log(abs(x), 2)	0x1.7559e10b9fe61p-3,-0x1.2a4d139184161p-7	0x1.1067aa1eb8f99p-3,0x1.57f4c43816276p-4	-0x1.8faa67d7e1a39p+3		 W:3 studies with NAs omitted from model fitting.
+G433	ok	21	2	intrcpt|log(x, sqrt(4))	0x1.7559e10b9fe61p-3,-0x1.2a4d139184161p-7	0x1.1067aa1eb8f99p-3,0x1.57f4c43816276p-4	-0x1.8faa67d7e1a39p+3		 W:3 studies with NAs omitted from model fitting.
+G434	ok	21	2	intrcpt|log(x, (2))	0x1.7559e10b9fe61p-3,-0x1.2a4d139184161p-7	0x1.1067aa1eb8f99p-3,0x1.57f4c43816276p-4	-0x1.8faa67d7e1a39p+3		 W:3 studies with NAs omitted from model fitting.
+G435	ok	21	2	intrcpt|log(x, I(2))	0x1.7559e10b9fe61p-3,-0x1.2a4d139184161p-7	0x1.1067aa1eb8f99p-3,0x1.57f4c43816276p-4	-0x1.8faa67d7e1a39p+3		 W:3 studies with NAs omitted from model fitting.
+G436	ok	21	2	intrcpt|log(x, 2)	0x1.7559e10b9fe61p-3,-0x1.2a4d139184161p-7	0x1.1067aa1eb8f99p-3,0x1.57f4c43816276p-4	-0x1.8faa67d7e1a39p+3		 W:3 studies with NAs omitted from model fitting.
+G437	ok	21	2	intrcpt|log(b = 2, x)	0x1.7559e10b9fe61p-3,-0x1.2a4d139184161p-7	0x1.1067aa1eb8f99p-3,0x1.57f4c43816276p-4	-0x1.8faa67d7e1a39p+3		 W:3 studies with NAs omitted from model fitting.
+G438	ok	21	2	intrcpt|log(x = x, base = 2)	0x1.7559e10b9fe61p-3,-0x1.2a4d139184161p-7	0x1.1067aa1eb8f99p-3,0x1.57f4c43816276p-4	-0x1.8faa67d7e1a39p+3		 W:3 studies with NAs omitted from model fitting.
+G439	ok	21	2	intrcpt|log(base = 2, x = x)	0x1.7559e10b9fe61p-3,-0x1.2a4d139184161p-7	0x1.1067aa1eb8f99p-3,0x1.57f4c43816276p-4	-0x1.8faa67d7e1a39p+3		 W:3 studies with NAs omitted from model fitting.
+G440	ok	21	2	intrcpt|log(x, ba = 2)	0x1.7559e10b9fe61p-3,-0x1.2a4d139184161p-7	0x1.1067aa1eb8f99p-3,0x1.57f4c43816276p-4	-0x1.8faa67d7e1a39p+3		 W:3 studies with NAs omitted from model fitting.
+G443	ok	24	2	intrcpt|log(w, base = exp(1))	0x1.083992f6462aep-3,0x1.4370646a3b9c2p-4	0x1.07ca7ab313e6cp-3,0x1.2936955360091p-3	-0x1.c16600ea859ddp+3		
+G445	ok	23	2	intrcpt|log(z + 9, 2)	-0x1.fce52310062d9p-1,0x1.7524796b888fap-2	0x1.7c82327f33205p+0,0x1.e019f41de5461p-2	-0x1.9da1cceb7a0efp+3		 W:1 study with NAs omitted from model fitting.
+G446	ok	24	2	intrcpt|I(log(w, 0.5))	0x1.083992f6462b1p-3,-0x1.c061b784bc215p-5	0x1.07ca7ab313e6ep-3,0x1.9c0666c186643p-4	-0x1.c16600ea859dep+3		
+G447	ok	24	2	intrcpt|log(w, 100)	0x1.083992f6462adp-3,0x1.745f7974e38a7p-2	0x1.07ca7ab313e6dp-3,0x1.562dea8f13de3p-1	-0x1.c16600ea859ddp+3		
+G448	ok	24	2	intrcpt|log(w, 0.001)	0x1.083992f6462bp-3,-0x1.17479b17aaa7ep-1	0x1.07ca7ab313e6dp-3,0x1.00a26feb4ee69p+0	-0x1.c16600ea859dep+3		
+G449	ok	24	2	intrcpt|log(t + 3, 2)	0x1.722b1c0bb59b4p-3,-0x1.ad92da08b373dp-9	0x1.a1f2b70f7bb65p-3,0x1.0b6ea847bbc8fp-3	-0x1.cbfe7a3d8979ap+3		
+G450	err								Number of rows in the model matrix (1) does not match the length of the outcome vector (24).
+G451	err								variable lengths differ (found for 'x')
+G452	ok	24	3	intrcpt|log(w, 2)|log(w, 2):log(w, 3)	0x1.18bd151796f0dp-3,0x1.14d5b6a013ddep-4,-0x1.3f329c330fa93p-6	0x1.32ad29a0368e7p-3,0x1.09f217d53a4b2p-3,0x1.17da0241782a9p-3	-0x1.b901c5efbcf9dp+3		 W:Redundant predictors dropped from the model.
+G453	ok	24	1	log(w, base = 2)	0x1.f78acf9eb6b6p-4	0x1.26d501e61dd28p-4	-0x1.d812ada1fc396p+3		
+G454	ok	24	1	log(w, 10)	0x1.a22eca0e7f368p-2	0x1.e9b49881b5483p-3	-0x1.d812ada1fc399p+3		

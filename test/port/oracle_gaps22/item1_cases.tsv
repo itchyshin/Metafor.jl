@@ -1,0 +1,40 @@
+G101	std	~0:x	
+G102	std	~x:0	
+G103	std	~x:1	
+G104	std	~1:x	
+G105	std	~1:0	
+G106	std	~0:1	
+G107	std	~0:0	
+G108	std	~1:1	
+G109	std	~0:x+z	
+G110	std	~z+0:x	
+G111	std	~1:x+z	
+G112	std	~z+x:0	
+G113	std	~z+x:1	
+G114	std	~0:x*z	
+G115	std	~z*0:x	
+G116	std	~ 0:x - 1	
+G117	std	~ 1:x - 1	
+G118	std	~ x + 1:z	
+G119	std	~ z + 0:x + 1	
+G120	std	~ (0:x)	
+G121	std	~ 0:x:z	
+G122	std	~ 1:x:z	
+G123	std	~ 0:cat	
+G124	std	~ 1:cat	
+G125	std	~ cat:0	
+G126	std	~ x:(1)	
+G127	std	~(z-z)*x	
+G128	std	~(z-z)/x	
+G129	std	~x*(z-z)	
+G130	std	~x/(z-z)	
+G131	std	~(0:x)*z	
+G132	std	~(0:x)/z	
+G133	std	~z*(0:x)	
+G134	std	~z/(0:x)	
+G135	std	~(1:x)*z	
+G136	std	~(1:x)/z	
+G137	std	~(x:0)*z	
+G138	std	~(0:x+x)*z	
+G139	std	~((z-z)*x)*w	
+G140	std	~ w + (z-z)*x	
