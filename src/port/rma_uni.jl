@@ -575,6 +575,8 @@ function _f_var(n, data, k; full=false)
         n[2] == "as.factor" && length(n[3]) > 1 && throw(ArgumentError("unused argument ($(_f_deparse(n[3][2]))) in '$(_f_deparse(n))'"))
         # R: factor() drops the unused levels of a factor, as.factor() keeps them
         return _f_factor(col, _f_deparse(n), full; asnum=true, drop=(n[2] == "factor"), _f_factor_opts(n)...)
+    elseif n isa Tuple && n[1] === :call && n[2] in ("relevel", "droplevels")
+        return _f_factor(_f_facnode(n, data, k), _f_deparse(n), full; drop=false)
     elseif n isa Tuple && n[1] === :call && n[2] == "poly"
         x = _f_eval(n[3][1], data, k)
         # R: poly(x, 2), poly(x, degree = 2), poly(x) (degree 1); the named form may stand anywhere after x
@@ -628,6 +630,92 @@ function _f_var(n, data, k; full=false)
         end
         return [_f_eval(inner, data, k)], [_f_deparse(n)], false
     end
+end
+
+# the factor that an expression stands for (a factor column, factor(), as.factor(), relevel(), droplevels()), as a column
+# with its levels and its "ordered" class; `fn` names the calling function for R's error
+function _f_facnode(n, data, k; fn="relevel")
+    n = _f_unparen(n)
+    if n isa String
+        col = _f_rawcol(n, data)
+        lv = _f_levels(col)
+        if lv === nothing
+            nz = [x for x in col if !_f_isna(x)]
+            cls = all(x -> x isa Bool, nz) ? "logical" : all(x -> x isa Real, nz) ? "numeric" : "character"
+            fn == "relevel" && throw(ErrorException("'relevel' only for (unordered) factors"))
+            throw(ErrorException("no applicable method for 'droplevels' applied to an object of class \"$cls\""))
+        end
+        return _LevelCol(Union{Missing,String}[_f_isna(x) ? missing : string(x) for x in col], String[l for l in lv[1]], lv[2])
+    elseif n isa Tuple && n[1] === :call && n[2] in ("factor", "as.factor")
+        isempty(n[3]) && throw(ArgumentError("$(n[2])() needs a variable."))
+        a = n[3][1]
+        label = _f_deparse(n)
+        cs, ns, _ = _f_var(n, data, k; full=true)          # the full set of dummies carries the levels and the membership
+        lv = String[nm[length(label)+1:end] for nm in ns]
+        vals = Union{Missing,String}[]
+        for i in 1:k
+            j = findfirst(c -> c[i] == 1.0, cs)
+            push!(vals, j === nothing ? missing : lv[j])
+        end
+        ord = false
+        if a isa String
+            opt = _f_factor_opts(n).ordered
+            decl = _f_levels(_f_rawcol(a, data))
+            ord = opt !== nothing ? opt : (decl !== nothing && decl[2])
+        end
+        return _LevelCol(vals, lv, ord)
+    elseif n isa Tuple && n[1] === :call && n[2] in ("relevel", "droplevels")
+        return _f_relevel_node(n, data, k)
+    end
+    throw(NotImplementedInPort("'$(_f_deparse(n))' as the argument of $fn() is not supported in a formula."))
+end
+# relevel(x, ref) and droplevels(x) of a factor, as R does
+function _f_relevel_node(n, data, k)
+    args = n[3]
+    if n[2] == "droplevels"
+        (length(args) == 1 && !(args[1] isa Tuple && args[1][1] === :named && args[1][2] != "x")) ||
+            throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: in a formula droplevels() takes the factor only."))
+        x = args[1] isa Tuple && args[1][1] === :named ? args[1][3] : args[1]
+        f = _f_facnode(x, data, k; fn="droplevels")
+        present = Set(skipmissing(f.vals))
+        return _LevelCol(f.vals, String[l for l in f.levels if l in present], f.ordered)
+    end
+    # relevel(x, ref): matched by name (the name `ref` may be shortened), then by position
+    slot = Any[nothing, nothing]; rest = Any[]
+    for a in args
+        if a isa Tuple && a[1] === :named
+            j = a[2] == "x" ? 1 : (a[2] isa String && !isempty(a[2]) && startswith("ref", a[2])) ? 2 : 0
+            j == 0 && throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: relevel() takes x and ref."))
+            slot[j] === nothing || throw(ErrorException("formal argument \"$(j == 1 ? "x" : "ref")\" matched by multiple actual arguments"))
+            slot[j] = a[3]
+        else
+            push!(rest, a)
+        end
+    end
+    for j in 1:2
+        slot[j] === nothing && !isempty(rest) && (slot[j] = popfirst!(rest))
+    end
+    isempty(rest) || throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: relevel() takes x and ref."))
+    slot[1] === nothing && throw(ErrorException("argument \"x\" is missing, with no default"))
+    f = _f_facnode(slot[1], data, k; fn="relevel")
+    f.ordered && throw(ErrorException("'relevel' only for unordered factors"))
+    slot[2] === nothing && throw(ErrorException("argument \"ref\" is missing, with no default"))
+    r = _f_lit(slot[2])
+    length(r) == 1 || throw(ErrorException("'ref' must be of length one"))
+    r = r[1]
+    nl = length(f.levels)
+    if r isa AbstractString
+        ref = findfirst(==(r), f.levels)
+        ref === nothing && throw(ErrorException("'ref' must be an existing level"))
+    elseif ismissing(r)
+        throw(ErrorException("'ref' must be an existing level"))
+    elseif r isa Real && !(r isa Bool) && isinteger(r)
+        ref = Int(r)
+        (ref < 1 || ref > nl) && throw(ErrorException("ref = $ref must be in 1L:$nl"))
+    else
+        throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: 'ref' must be a level or a whole number."))
+    end
+    return _LevelCol(f.vals, String[f.levels[ref]; f.levels[[i for i in 1:nl if i != ref]]], false)
 end
 
 # a factor with declared levels and R's "ordered" class (used for the reference grid of emmprep())
