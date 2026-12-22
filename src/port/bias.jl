@@ -237,7 +237,16 @@ rnorm!(r::RRng, n, mean, sd) = [mean[i] + sd[i] * norm_rand!(r) for i in 1:n]
 R: trimfill.rma.uni(). The returned Dict holds R's added elements ("k0", "se.k0", "side", "k0.est", "k.all", "p.k0",
 "fill", "ids", "slab") plus "fit" (the RmaUni refitted with the imputed data, or `x` when k0 = 0).
 """
-function trimfill(x; side=nothing, estimator="L0", maxiter=100, ilim=nothing, verbose=false, dots...)
+function trimfill(x; kw...)
+    old = _INVCALC_RORDER[]
+    _INVCALC_RORDER[] = true
+    try
+        return _trimfill_body(x; kw...)
+    finally
+        _INVCALC_RORDER[] = old
+    end
+end
+function _trimfill_body(x; side=nothing, estimator="L0", maxiter=100, ilim=nothing, verbose=false, dots...)
     _diag_nomethod(x, "trimfill")
     _diag_chkclass(x; must="rma.uni", notav=["robust.rma", "rma.ls", "rma.gen", "rma.uni.selmodel"])
     x.int_only || error("Trim-and-fill method only applicable to models without moderators.")

@@ -132,14 +132,17 @@ end
 
 `solve(t(X) %*% diag(w) %*% X)` via the QR decomposition of `sqrt(W) X` (metafor's `.invcalc()`).
 """
+# Set by trimfill(): its refits rank centred values that tie in R (a pooled mean exact to the last bit), see runtests_trimfill_ro22.jl.
+# Other fits keep the portable arithmetic, whose other products are not in R's order either (a partial change moves their last bits).
+const _INVCALC_RORDER = Ref(false)
 function _invcalc(X::AbstractMatrix, w::AbstractVector)
     sWX = sqrt.(w) .* X
     # R: qr.solve(sWX, diag(k)) -> qr.default() stops on a non-finite entry (e.g. tau2 = NaN after yi = Inf)
     all(isfinite, sWX) || throw(ErrorException("NA/NaN/Inf in foreign function call (arg 1)"))
-    # On macOS arm64 (LsROrder on) the inverse is formed as R forms it, by LINPACK dqrdc2 / dqrsl in R's order of operations
+    # While _INVCALC_RORDER is set (trimfill) on macOS arm64 (LsROrder on) the inverse is formed as R forms it, by LINPACK dqrdc2 / dqrsl in R's order of operations
     # (ls_rorder.jl), so that the last bit of tau^2 and of the pooled mean, which decides the ranks and signs of residuals that are
     # exactly 0 or tie in trimfill, ranktest and the like, is R's. A matrix R rejects as singular keeps the portable path below.
-    if LsROrder.ON[] && all(isfinite, w) && eltype(X) <: Real
+    if LsROrder.ON[] && _INVCALC_RORDER[] && all(isfinite, w) && eltype(X) <: Real
         try
             return _lsr_invcalc(Matrix{Float64}(X), Vector{Float64}(w))
         catch e

@@ -23,6 +23,6 @@ using Metafor
     r = run(a[1], vi, a[2], "R0");  @test r[1] == 0; @test r[2] ≈ -0x1.b0c1958fc158ep-2 rtol=1e-14
     @test run(a[1], vi, a[2], "Q0") == "missing value where TRUE/FALSE needed"
     r = run(b[1], vi, b[2], "L0");  @test r[1] == 2; on_mac && @test r[2] == -0x1.67fffffffffffp+0
-    r = run(b[1], vi, b[2], "R0");  @test r[1] == 0; on_mac && @test r[2] == -0x1.a97e817e817e9p-1
+    r = run(b[1], vi, b[2], "R0");  @test r[1] == 0; @test r[2] ≈ -0x1.a97e817e817e9p-1 rtol=1e-14   # k0 = 0: the fit is rma()'s own
     @test run(b[1], vi, b[2], "Q0") == "missing value where TRUE/FALSE needed"
 end
