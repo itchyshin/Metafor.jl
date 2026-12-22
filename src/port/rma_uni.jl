@@ -1782,6 +1782,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
     znames = _dotnames(znames)
     if isls
         Zm === nothing && throw(ArgumentError("Empty scale model."))
+        size(Zm, 2) == 0 && throw(ErrorException("0 x 0 matrix"))         # R: a scale model without columns (`~ 0`, `~ -1`, `~ x:0`) stops
         size(Zm, 1) == k_all || throw(ArgumentError("Number of rows in the model matrix specified via the 'scale' argument ($(size(Zm, 1))) does not match the length of the outcome vector ($k_all)."))
     end
     if slab !== nothing
