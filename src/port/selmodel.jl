@@ -779,12 +779,7 @@ const _SEL_TYPES = ("beta", "halfnorm", "negexp", "logistic", "power", "negexppo
 # R's seq(from, to, length.out = n) for doubles (seq.default of R 4.6): c(from, from + (1:(n-2)) * ((to - from)/(n-1)), to).
 # Julia's range() computes the inner points in twice precision and differs from R in the last bit (for from = 1,
 # to = 0.5 at n = 4, 7, 8, 10 to 15), and it throws for n = 1 where R returns `from`.
-function _r_seq_len(from::Float64, to::Float64, n::Int)
-    n <= 2 && return [from, to][1:n]
-    from == to && return fill(from, n)
-    by = (to - from) / (n - 1)
-    return [from; [from + i * by for i in 1:(n - 2)]; to]
-end
+_r_seq_len(from::Float64, to::Float64, n::Int) = _plot_seq(from, to, n)      # the shared helper of plot_trace.jl
 
 function _sel_typedef(type, steps, stepsspec, decreasing, yi, alternative)
     d = Dict{Symbol,Any}(:fun_t => nothing, :delta_max_check => true, :defmap => false)
@@ -1036,7 +1031,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     use_nloptr && (type_ != "stepcon" || get(optraw, "algorithm", "NLOPT_LN_COBYLA") != "NLOPT_LN_COBYLA") &&
         throw(NotImplementedInPort("selmodel(optimizer='nloptr') supports NLOPT_LN_COBYLA for type='stepcon'."))
     (use_nloptr || (con["optimizer"] == "optim" && con["optmethod"] in ("BFGS", "Nelder-Mead", "CG", "L-BFGS-B", "Brent")) || con["optimizer"] in ("nlminb", "solnp")) ||
-        throw(NotImplementedInPort("Only the optimizers optim (method 'BFGS', 'Nelder-Mead', 'CG', 'L-BFGS-B' or 'Brent'), nlminb and solnp are available."))
+        throw(NotImplementedInPort("Only the optimizers optim (method 'BFGS', 'Nelder-Mead', 'CG', 'L-BFGS-B' or 'Brent'), nlminb, solnp and nloptr (type 'stepcon' with algorithm 'NLOPT_LN_COBYLA') are available."))
     use_nlminb = con["optimizer"] == "nlminb"
     use_solnp = con["optimizer"] == "solnp"
     # Explicitly choosing SOLNP is equivalent to the default for stepcon.
