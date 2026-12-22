@@ -621,7 +621,9 @@ function _es_addto!(c::_EsCtx, cells::Vector{Vector{Float64}}, zerocells::Vector
     return cells
 end
 
-_es_rtoz(x) = 1/2 * _log((1 + x) / (1 - x))
+# R: transf.rtoz(xi) is atanh() of xi limited to [-1, 1], with the C library's atanh (it was 1/2 * log((1 + x) / (1 - x)),
+# which differs from R in the last bit for about a quarter of the values; test/port/runtests_escalc_r2f_r.jl)
+_es_rtoz(x) = isnan(x) ? x : _catanh(clamp(Float64(x), -1.0, 1.0))
 
 # R's `ti * sqrt(1/n1i + 1/n2i)` (and, with one group, `ti * sqrt(1/ni)`): sqrt() is evaluated on the whole vector
 # (warning "NaNs produced" if negative) even when `ti` is absent
@@ -1385,7 +1387,16 @@ function _es_dnbeta(x, a, b, ncp)
     end
     return exp(p_k + log(sm))
 end
+# R: df(x, df1, df2, ncp) is nmath's dnf() also for ncp = 0. R's dnbeta() and R's sum() add in C's `long double`.
+# On arm64 macOS a long double is a double, and there the port uses translations of R's routines in doubles
+# (RNmath._dnf, rmath_nmath.jl: dnbeta, dbeta, dbinom_raw, lbeta, dpois_raw) and adds in R's order: equal to R bit for
+# bit (test/port/runtests_escalc_r2f_r.jl). On x86 a long double has 64 bits of significand, so R there adds more
+# exactly than doubles can: R 4.6.1 on x86-64 Linux is 4.2e-11 from R on arm64 macOS in the R2F variance. Off arm64
+# macOS the port keeps its earlier computation (Distributions' densities, sums in pairs), which is 1.3e-12 from R on
+# x86-64 Linux; the translation in doubles would be 4.2e-11 from it. R's long double arithmetic is not reproduced.
+const _ES_R_LDOUBLE_IS_DOUBLE = Sys.isapple() && Sys.ARCH === :aarch64
 function _es_dnf(x, df1, df2, ncp)
+    _ES_R_LDOUBLE_IS_DOUBLE && return RNmath._dnf(Float64(x), Float64(df1), Float64(df2), Float64(ncp))
     x < 0 && return 0.0
     if ncp == 0
         return pdf(FDist(df1, df2), x)
@@ -1432,16 +1443,34 @@ function _es_r2(c::_EsCtx, measure)
         all(v -> !ismissing(v) && v == "LS", vt) || _fail("For this outcome measure, 'vtype' must be 'LS'.")
         R2s = _plot_seq(0.0001, 0.9999, 10^5)      # R: seq(0.0001, 0.9999, length=10^5); range() differs in the last bit of half the points
         dR = R2s[2] - R2s[1]
+        nR = length(R2s)
         for i in 1:k
             (isnan(ni[i]) || isnan(mi[i]) || isnan(r2i[i])) && continue      # R: vi stays NA for a row with a missing input
             Fval = (ni[i] - mi[i] - 1) / mi[i] * r2i[i] / (1 - r2i[i])
-            den = Vector{Float64}(undef, length(R2s))
+            den = Vector{Float64}(undef, nR)
             for (j, R2) in enumerate(R2s)
                 ncp = (mi[i] + ni[i] - mi[i]) * R2 / (1 - R2)
                 den[j] = _es_dnf(Fval, mi[i], ni[i] - mi[i] - 1, ncp)
             end
-            den ./= sum(diff(R2s) .* (den[2:end] .+ den[1:end-1])) / 2
-            vi[i] = sum(dR .* R2s.^2 .* den) - sum(dR .* R2s .* den)^2
+            if !_ES_R_LDOUBLE_IS_DOUBLE       # R's sums run in extended precision here: the earlier computation
+                den ./= sum(diff(R2s) .* (den[2:end] .+ den[1:end-1])) / 2
+                vi[i] = sum(dR .* R2s.^2 .* den) - sum(dR .* R2s .* den)^2
+                continue
+            end
+            # R's sum() adds from the first element on (Julia's sum() adds in pairs, which rounds differently); vi is the
+            # difference of two moments, so the order of the additions shows in its last four digits
+            tz = 0.0
+            for j in 1:(nR - 1)
+                tz += (R2s[j + 1] - R2s[j]) * (den[j + 1] + den[j])      # R: .trapezoid(R2s, denFval)
+            end
+            tz /= 2
+            m1 = 0.0; m2 = 0.0
+            for j in 1:nR
+                dj = den[j] / tz
+                m2 += dR * (R2s[j] * R2s[j]) * dj
+                m1 += dR * R2s[j] * dj
+            end
+            vi[i] = m2 - m1 * m1
         end
     end
     if measure == "ZR2F"
