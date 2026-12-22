@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# selmodel() in R's arithmetic on macOS arm64 (default ON there when vecLib and R's libRlapack are found, OFF elsewhere;
+# selmodel() in R's arithmetic on macOS arm64 (default ON there when vecLib is found, OFF elsewhere; R's LAPACK routines are those of libRlapack when R is installed and their Julia translations otherwise, see mv_rorder.jl;
 # METAFOR_SEL_VECLIB=0 opts out, =1 forces; `Metafor.sel_rorder!(on)`).
 #
 # R's optim(method = "BFGS") with a finite-difference gradient takes a different path when one objective value or one
@@ -121,7 +121,8 @@ end
 # qnorm() and qchisq() of R itself: nmath's routines in libR.dylib, the library that R's libRlapack (opened by MvROrder) already
 # links, so no new library enters the process. Used for the two constants of profile() and confint() of a selection model
 # (qnorm(0.995) of the grid limits, qchisq(level, 1) of the likelihood-ratio bound); Distributions' values differ from R's in the
-# last bits (qchisq(0.95, 1): 4 ulps), and a bound of a flat profile moves by 1e-12 with them. `nothing` when libR is not found.
+# last bits (qchisq(0.95, 1): 4 ulps), and a bound of a flat profile moves by 1e-12 with them. `nothing` when libR is not found (no R on this machine: qnorm is then
+# the Julia translation below, the same bits; qchisq has no translation and is then that of Distributions).
 # nmath reads R's constants R_PosInf, R_NegInf, R_NaN and R_NaReal, which R sets when it starts (arithmetic.c: InitArithmetic) and
 # which are zero in a libR that was only loaded; they are set here to R's values when they are still zero. A value that is not
 # within 1e-10 (relative) of Distributions' is not used.
@@ -150,10 +151,13 @@ function _selr_nmath()
     _SELR_NMATH[]
 end
 # upper = false: the lower-tail quantile at p. Outside 0 < p < 1 (where nmath may raise an R warning) the caller's value is kept.
+# Without libR (no R on this machine) qnorm is the Julia translation of nmath's qnorm5 (rnmath_qnorm_pure.jl), the same bits.
+include("rnmath_qnorm_pure.jl")
 function _selr_qnorm(p::Float64, fallback::Float64)
-    nm = _selr_on() && 0 < p < 1 ? _selr_nmath() : nothing
-    nm === nothing && return fallback
-    v = ccall(nm[1], Float64, (Float64, Float64, Float64, Cint, Cint), p, 0.0, 1.0, 1, 0)
+    (_selr_on() && 0 < p < 1) || return fallback
+    nm = _selr_nmath()
+    v = nm === nothing ? _selr_qnorm_pure(p) : ccall(nm[1], Float64, (Float64, Float64, Float64, Cint, Cint), p, 0.0, 1.0, 1, 0)
+    v === nothing && return fallback
     abs(v - fallback) <= 1e-10 * abs(fallback) ? v : fallback
 end
 function _selr_qchisq(p::Float64, df::Float64, fallback::Float64)
