@@ -1586,7 +1586,17 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
             v = reml ? -r.llREML : -r.llML
             return isnan(v) ? Inf : v
         end
-        negll(z) = (pr = copy(par0); pr[fidx] = z; negll_full(pr))
+        # the objective on the free subset is used by the stand-in optimizer only. After nlminb it is this package's own
+        # retry (R has none), so an error of R's objective function counts there as a point without a value
+        function negll(z)
+            pr = copy(par0); pr[fidx] = z
+            try
+                return negll_full(pr)
+            catch e
+                (e isa _MvObjectiveError && optimizer == "nlminb") || rethrow()
+                return Inf
+            end
+        end
         res = try
             _mv_optimize(optimizer, optmethod, negll_full, negll, par0, fidx, optcontrol;
                          explicit=haskey(uc, :optimizer), verbose=_verbose_level(get(uc, :verbose, verbose)) > 0)
