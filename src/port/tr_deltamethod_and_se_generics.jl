@@ -37,30 +37,9 @@ end
 _dm_ischar(x) = x isa AbstractString || (x isa AbstractVector && eltype(x) <: AbstractString)
 _dm_isvector(x) = x isa Real || (x isa AbstractVector && eltype(x) <: Real) || _dm_ischar(x)   # R: .is.vector()
 
-# R: isTRUE(all.equal.numeric(target, current, tolerance = tol))
-function _dm_allequal(t, c, tol)
-    t = vec(Float64.(t)); c = vec(Float64.(c))
-    any(isnan.(t) .!= isnan.(c)) && return false
-    keep = .!(isnan.(t) .| isnan.(c))
-    t = t[keep]; c = c[keep]
-    isempty(t) && return true
-    xy = sum(abs.(t .- c)) / length(t)
-    xn = sum(abs.(t)) / length(t)
-    (isfinite(xn) && xn > tol) && (xy /= xn)
-    xy <= tol
-end
-
-# R: isSymmetric.matrix() (tol = 100 * eps, pre-test of rows 1, 2, n-1, n with tol1 = 8 * tol)
-function _dm_issymmetric(m::AbstractMatrix)
-    n = size(m, 1)
-    tol = 100 * eps(Float64)
-    if n > 1
-        for i in unique([1, 2, n - 1, n])
-            _dm_allequal(m[i, :], m[:, i], 8 * tol) || return false
-        end
-    end
-    _dm_allequal(m, permutedims(m), tol)
-end
+# R: isSymmetric.matrix() (tol = 100 * eps, pre-test of rows 1, 2, n-1, n with tol1 = 8 * tol); all.equal() counts only
+# the elements that differ (_mv_issymmetric, rma_mv.jl)
+_dm_issymmetric(m::AbstractMatrix) = _mv_issymmetric(Matrix{Float64}(m))
 
 # ---------------------------------------------------------------- calculus::derivative / calculus::hessian (JLFIX12)
 # Translated from the R package calculus 1.1.0 (D.num, hessian; Emanuele Guidotti, GPL-3), as metafor's deltamethod()
@@ -83,7 +62,10 @@ function _dm_weights(d::Int, acc::Int=4)
     offs = collect(-imax:imax); n = length(offs)
     m = [_dm_pow(Float64(offs[b]), Float64(a - 1)) for a in 1:n, b in 1:n]
     k = zeros(n); k[d + 1] = 1.0
-    return offs, m \ k
+    # R: solve(m, k) (LAPACK dgesv). The weight of the central point of an odd derivative is a rounding residue (about
+    # 1e-16, not 0), and its sign decides whether a function that is infinite at the coefficients gives Inf or NaN. Where
+    # R's own libraries are in use (MvROrder: macOS arm64) the system is solved by them.
+    return offs, (MvROrder.ON[] ? vec(MvROrder.solve(m, reshape(k, :, 1))) : m \ k)
 end
 
 # D.num(): derivative of orders `d` (one per coordinate) at x0; `cross`: the mixed (1, 1) derivative of coordinates
@@ -331,7 +313,9 @@ function deltamethod(x, vcov=nothing; fun=nothing, order=1, level=nothing, H0=0,
     end
 
     crit = quantile(Normal(), 1 - lvl / 2)      # R: qnorm(level/2, lower.tail = FALSE)
-    se_t = sqrt.(diag(Vt))
+    dVt = diag(Vt)
+    any(<(0), dVt) && @warn "NaNs produced"          # R: se.transf <- sqrt(diag(vcov.transf))
+    se_t = [v < 0 ? NaN : sqrt(v) for v in dVt]
     zval = (coef_transf .- H0v) ./ se_t
     pval = 2 .* ccdf.(Normal(), abs.(zval))
     rn = tnames === nothing ? [string(i) for i in 1:q] : tnames
