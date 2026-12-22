@@ -177,9 +177,12 @@ _gl_na(x) = (x isa Number && isnan(x)) ? missing : x
 # zero up to rounding: R returns NaN (I^2 and H^2 are NA) when the trace of its P is exactly zero, and 0 (I^2 = 100,
 # H^2 = Inf) when it is a rounding residue. Which one it is rests on the last bit of R's own arithmetic, so P is formed
 # as R forms it (.invcalc() and R's matrix products) where that arithmetic is available (macOS arm64, ls_rorder.jl).
+# Elsewhere the result is 0, as it was before 22 December 2026: it equals R's in 68 of 90 seeded tables and in the
+# one-study fits of test/port/runtests_rma_glmm.jl, where 0 / tr(P) of the portable arithmetic gave NaN against R's 0.
 function _gl_vt_sat(Xyi, wi, P)
+    _lsr_on() || return 0.0
     trP = tr(P)
-    if _lsr_on()
+    begin
         try
             k = length(wi)
             X = Matrix{Float64}(Xyi)
