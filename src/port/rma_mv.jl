@@ -1255,6 +1255,10 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
         @warn "Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model."
         intercept = true
     end
+    if modsK !== nothing && size(modsK, 2) == 0
+        @warn "Cannot fit model with an empty model matrix. Coerced an intercept into the model."
+        intercept = true
+    end
     if intercept
         X = modsK === nothing ? ones(k, 1) : hcat(ones(k), modsK)
         Xf = modsM === nothing ? ones(k_all, 1) : hcat(ones(k_all), modsM)

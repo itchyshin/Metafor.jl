@@ -168,6 +168,8 @@ end
 
 function _emm_refgrid(formula::String, cols, coefnames; at=nothing, cov_reduce=true, cov_keep=2)
     occursin(r"(^|[^\w.])poly\s*\(", formula) && throw(NotImplementedInPort("emmprep(): formulas with poly() are not supported."))
+    occursin(r"(^|[^\w.])(as\.)?factor\s*\([^()]*,", formula) &&
+        throw(NotImplementedInPort("emmprep(): factor() with further arguments (levels, labels, exclude, ordered) in the model formula is not supported."))
     vars = _emm_vars(formula, cols)
     dat = Pair{String,Vector{Any}}[v => _emm_col(cols[Symbol(v)]) for v in vars]
     # the model frame: rows with a missing value in a variable of the formula are dropped (R: na.omit)
