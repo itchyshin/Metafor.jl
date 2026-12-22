@@ -339,7 +339,8 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
         any(pred .< 0) && @warn "Negative predicted 'tau2' values constrained to 0."
         pred = max.(pred, 0.0); ci_lb = [v < 0 ? 0.0 : v for v in ci_lb]; ci_ub = [v < 0 ? 0.0 : v for v in ci_ub]
     end
-    fromfit = pred_mui ? (newmods === nothing && !x.int_only) : (newscale === nothing)
+    # R: predict.rma.ls has no int.only shortcut: without newmods it predicts the k.f rows of the fit, and drops the rows with an NA
+    fromfit = pred_mui ? (newmods === nothing && (ls || !x.int_only)) : (newscale === nothing)
     slab = fromfit ? _slabs(x) : string.(1:k_new)
     # R: x$slab (whole numbers 1..k when no labels were given) or seq_len(k.new); rnames and "" are text
     slab_int = fromfit ? (hasproperty(x, :slab_null) && x.slab_null === true) : true
