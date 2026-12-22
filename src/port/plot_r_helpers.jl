@@ -22,17 +22,56 @@ function _plot_quantile7(x::AbstractVector, p::Real)
     (1 - h) * qs + h * s[hi]
 end
 
+# The significand of C's `long double`, in which R's cov.c adds: 53 bits on arm64 macOS (a double), 64 on x86 (x87
+# extended), 113 otherwise (arm64 Linux). Measured against R on arm64 macOS and on x86-64 Linux only.
+const _R_LDOUBLE_BITS = Sys.isapple() && Sys.ARCH === :aarch64 ? 53 : Sys.ARCH in (:x86_64, :i686) ? 64 : 113
+# R: sd(x), that is sqrt(var(x)) with cov.c: the mean in long double, refined by a second pass and stored as a
+# double; then the deviations, their products and the sum in long double. With 53 bits this is `_r_sd`
+# (rma_glmm.jl); otherwise the long double additions are done with BigFloat at that precision, which rounds each
+# operation as the hardware does.
+function _plot_r_sd(x::Vector{Float64})
+    _R_LDOUBLE_BITS == 53 && return _r_sd(x)
+    n = length(x)
+    v = setprecision(BigFloat, _R_LDOUBLE_BITS) do
+        s = BigFloat(0)
+        for z in x
+            s += z
+        end
+        tmp = s / n
+        if isfinite(Float64(tmp))
+            s = BigFloat(0)
+            for z in x
+                s += z - tmp
+            end
+            tmp = tmp + s / n
+        end
+        xm = BigFloat(Float64(tmp))      # stored as a double, used as a long double
+        s = BigFloat(0)
+        for z in x
+            d = z - xm
+            s += d * d
+        end
+        Float64(s / (n - 1))
+    end
+    return sqrt(v)
+end
+
 # R: bw.nrd0(x)
+# sd() is R's loop (cov.c: a mean refined by a second pass, then the squared deviations added in order; `_plot_r_sd`)
+# and the power is the C library's pow(), as R's `^`: Julia's std() adds in pairs and Julia's `^` is its
+# own routine, and each differs from R in the last bit for part of the samples (test/port/runtests_density_bw_r.jl).
 function _plot_bw_nrd0(x::AbstractVector)
     length(x) < 2 && throw(ErrorException("need at least 2 data points"))
-    hi = std(x)
-    lo = min(hi, (_plot_quantile7(x, 0.75) - _plot_quantile7(x, 0.25)) / 1.34)
+    xf = collect(Float64, x)
+    hi = _plot_r_sd(xf)
+    lo = min(hi, (_plot_quantile7(xf, 0.75) - _plot_quantile7(xf, 0.25)) / 1.34)
     if lo == 0
         lo = hi
-        lo == 0 && (lo = abs(x[1]))
+        lo == 0 && (lo = abs(xf[1]))
         lo == 0 && (lo = 1.0)
     end
-    0.9 * lo * length(x)^(-0.2)
+    n = Float64(length(xf))
+    0.9 * lo * (_clibm_ok() ? ccall((:pow, _CLIBM), Float64, (Float64, Float64), n, -0.2) : n^(-0.2))
 end
 
 # ----------------------------------------------------------------------------- hist.default
