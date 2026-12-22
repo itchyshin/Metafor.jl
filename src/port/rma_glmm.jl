@@ -527,6 +527,8 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
         @warn "Redundant predictors dropped from the model."
         X = X[:, .!al]; X_f = X_f[:, .!al]; names = names[.!al]
     end
+    # R: lm(yi ~ 0 + X.yi) stops when no study has a finite yi (add = 0 and no study with events in every cell)
+    k_yi == 0 && throw(ErrorException("0 (non-NA) cases"))
     alyi = _redundant(Xyi)
     any(alyi) && (Xyi = Xyi[:, .!alyi])
     is_int = [_is_intercept(X[:, j]) for j in 1:size(X, 2)]
