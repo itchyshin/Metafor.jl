@@ -1283,7 +1283,9 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     llfun0 = if td[:ll] == :cont
         ron ? _selr_ll_cont : _sel_ll_cont
     elseif td[:ll] == :stepfun && ron
-        (par, args...; dofit=false) -> _sel_ll_stepfun(par, args...; dofit, r_order=true, r_upper_tail=use_nloptr)
+        # R's upper-tail qnorm for every optimizer on this path (until 21 December 2026 only for nloptr: default stepcon
+        # fits with cutoffs such as 0.2, 0.3 or 0.7 were then 1e-5 to 2e-4 from R)
+        (par, args...; dofit=false) -> _sel_ll_stepfun(par, args...; dofit, r_order=true, r_upper_tail=true)
     else
         td[:ll] == :stepfun ? _sel_ll_stepfun : _sel_ll_trunc
     end

@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# selmodel(type = "stepcon") with the default optimizer (Rsolnp) and cutoffs whose upper-tail quantile R takes through
+# the complement (0.2, 0.3, 0.7): on the R-order path the objective used R's upper-tail qnorm only for
+# optimizer = "nloptr", so these fits were 1e-5 to 2e-4 from R. Case f (four deltas) also rests on the default start
+# values following R's seq() (runtests_sel_default_start.jl).
+# Reference: R 4.6.0, metafor 5.3-4, Rsolnp 2.0.1, macOS arm64; dat.bcg, escalc(measure = "RR"), rma(yi, vi),
+# selmodel(x, type = "stepcon", steps = ..., skiphes = TRUE). Inputs and results were written by R with sprintf("%a")
+# (adv22/fix-julia/st.R of the evidence folder of 21 December 2026), so both sides have the same doubles.
+# The comparison is bitwise and runs only where the R-order path is on (macOS arm64 with R's libraries).
+using Test, Logging
+using Metafor
+const MST = Metafor
+
+const ST_yi = [-0x1.c753d0ae4c808p-1, -0x1.95dc07f22126ep+0, -0x1.591b5264901cep+0, -0x1.71097fb0a6c16p+0, -0x1.bd897351d6dp-3, -0x1.927dbdf7ef90ep-1, -0x1.9ef32f9c7fe5p+0, 0x1.87a770cc428p-7, -0x1.e0af0525fb76p-2, -0x1.5f1073fa74852p+0, -0x1.5b80e1754ap-2, 0x1.c89d85c13579p-2, -0x1.1babf656cafp-6]
+const ST_vi = [0x1.4d6617b71249bp-2, 0x1.8e808c06979efp-3, 0x1.a956384c3ef28p-2, 0x1.47d828272c27ap-6, 0x1.a38383d61d71p-5, 0x1.c4910d6d4198p-8, 0x1.c8bd444622e02p-3, 0x1.03a045864ea99p-8, 0x1.ce4f1e0a16686p-5, 0x1.2b1c0bc5d77c6p-4, 0x1.96b9328a1639cp-7, 0x1.10a49b2c20826p-1, 0x1.24793661fee5cp-4]
+const ST_RMA = [-0x1.6dd72f18530a5p-1, 0x1.40c2dbc31ce35p-2]   # R's rma(): beta, tau2
+# (name, steps, beta, tau2, delta, logLik) of R
+const ST_CASES = [
+    ("g", [0.2], [-0x1.6c22555a8f126p-1], 0x1.1ebfad3490dd8p-2, [0x1p+0, 0x1.fffffe4b9fd19p-1], -0x1.95484e4844b56p+3),  # -0.71119944315390593 0.28002806313835782 1 0.99999994919918145 -12.665076390408711
+    ("e", [0.3, 0.7], [-0x1.8bf3cc3ada615p-1], 0x1.02debfff420d9p-2, [0x1p+0, 0x1.fffff7c4b78aap-1, 0x1.49e1f06f4ce2bp-1], -0x1.9237b1d95b368p+3),  # -0.77334440439625729 0.25280284877272902 1 0.9999997546799666 0.6443019042839685 -12.56929867222216
+    ("f", [0.01, 0.05, 0.5], [-0x1.818993b303a16p-1], 0x1.04e40b0697551p-2, [0x1p+0, 0x1.fffffc1e804cep-1, 0x1.fffff9fba1c1ap-1, 0x1.60fe97448e8a3p-1], -0x1.939d882fbafb9p+3),  # -0.75300275383216575 0.25477616527299057 1 0.99999988434151432 0.99999982067754734 0.68944237434267952 -12.612979977820816
+    ("k", [0.2, 0.7], [-0x1.8bf3d30e330a9p-1], 0x1.02deb2c934bf1p-2, [0x1p+0, 0x1.fffffc3b3328p-1, 0x1.49e1917882984p-1], -0x1.9237b1f6662eep+3),  # -0.77334460781414294 0.25280265191139423 1 0.99999988768247761 0.64429907413550369 -12.569298726318689
+    ("a", [0.05], [-0x1.6c223dce7cad1p-1], 0x1.1ebfc91118d37p-2, [0x1p+0, 0x1.fffffbc123a34p-1], -0x1.95484e4d7441dp+3),  # -0.71119874139398054 0.28002847830630934 1 0.99999987347275132 -12.665076400067898
+]
+
+@testset "stepcon, default optimizer: R's upper-tail quantile on the R-order path" begin
+    x = with_logger(() -> MST.rma(ST_yi, ST_vi), NullLogger())
+    @test isapprox(x.beta[1], ST_RMA[1]; rtol=1e-12)
+    @test isapprox(x.tau2, ST_RMA[2]; rtol=1e-10)
+    if MST._selr_on()
+        @testset "steps = $(c[2])" for c in ST_CASES
+            s = with_logger(() -> MST.selmodel(x; type="stepcon", steps=c[2], skiphes=true), NullLogger())
+            @test vec(s.beta) == c[3]
+            @test s.tau2 == c[4]
+            @test vec(s.delta) == c[5]
+            @test s.ll == c[6]
+        end
+    else
+        @info "selmodel R-order path is off here: the bitwise stepcon cases are skipped"
+        @test_skip false
+    end
+end
