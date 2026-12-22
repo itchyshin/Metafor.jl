@@ -1822,9 +1822,16 @@ function _format_btt(btt)
 end
 
 _diag_det(A) = isempty(A) ? 1.0 : det(A)
+# R 4.6 stats::cov2cor(V): Is = sqrt(1/D) where D = diag(V) > 0 and NaN elsewhere; r <- Is * V * rep(Is, each = p); the diagonal is
+# then set to 1 (so a variance of 0 gives 1 on the diagonal and NaN off it, not NaN everywhere)
 function _diag_cov2cor(V)
-    d = sqrt.(diag(V))
-    return V ./ (d * d')
+    D = diag(V)
+    Is = [(!isnan(d) && d > 0) ? sqrt(1 / d) : NaN for d in D]
+    r = (Is .* V) .* transpose(Is)
+    for i in 1:size(r, 1)
+        r[i, i] = 1.0
+    end
+    return r
 end
 
 # R: .set.btt (1-based); same rules as the Python/R version
