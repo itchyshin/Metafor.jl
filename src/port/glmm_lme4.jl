@@ -606,15 +606,44 @@ end
 # "degenerate Hessian" and the fallback to RX. Which one R takes is R's draw of that noise.
 #   lme4-order path (glmm_lme4_exact.jl): the deviance is R's bit for bit, so the Hessian and the branch are R's.
 #     Nothing is done there.
-#   default path (this file): the draw cannot be reproduced. A Hessian with such an entry is not used for vcov and
-#     RX is returned (the branch R takes when its draw is negative). This is NOT in lme4. `_l4_flat_hess` only
-#     reports; H itself, and the convergence messages computed from it, are left as lme4 would have them.
+#   default path (this file): the draw cannot be reproduced. This is NOT in lme4:
+#     1. An entry is suspect when its second difference is below 64 ulp of the deviance (`_l4_flat_hess(H, fx)`).
+#        The deviance of glmer() is not smooth at that scale: PIRLS stops at a relative change of 1e-7 and starts
+#        from the conditional modes of the previous evaluation, and second differences of pure noise of 60 ulp and
+#        more were measured (22 December 2026).
+#     2. A suspect entry is resolved when the same second difference taken with a step 16 times wider, divided by
+#        256, is at least 4 ulp of the deviance (`_l4_flat_hess(H, fx, fun, x)`). A real curvature grows with the
+#        square of the step, so this is the second difference that lme4's own step would show without the noise;
+#        4 ulp is what an error of one ulp in each of the three deviance values (weights 1, 2, 1) can add up to.
+#        Measured on 22 December 2026 against the rule of 21 December: the result changed in 29 of 1338 fits on
+#        x86-64 Linux (measures OR, IRR, RR) and in 24 of 892 on macOS arm64 (OR, IRR), and every one of them
+#        moved closer to R on macOS arm64 and to R on x86-64 Linux alike.
+#     3. A Hessian with a suspect entry that is not resolved is not used for vcov and RX is returned (the branch R
+#        takes when its draw is negative). Otherwise lme4's own logic runs on H as it is.
+#     H itself, and the convergence messages computed from it, are left as lme4 would have them.
 # Until 21 December 2026 a different rule ran on both paths (a negative noise entry was made positive when a wider
-# step showed positive curvature). It made the Hessian usable where R had fallen back to RX, and QE.Wld of
-# model = "UM.RS" then differed from R by up to five orders of magnitude (COMPATIBILITY.md).
+# step showed positive curvature at any step up to 1). It made the Hessian usable where R had fallen back to RX, and
+# QE.Wld of model = "UM.RS" then differed from R by up to five orders of magnitude (COMPATIBILITY.md). From 21 to
+# 22 December every suspect entry sent vcov to RX; the standard error of model = "UM.FS" then differed from R by up
+# to 1 percent on tables where the entry was a real curvature of 8 to 64 ulp.
 function _l4_flat_hess(H::Matrix{Float64}, fx::Float64; delta=1e-4)
     noise = 64 * eps(Float64) * abs(fx)
     return any(j -> abs(H[j, j]) * delta^2 < noise, axes(H, 1))
+end
+
+function _l4_flat_hess(H::Matrix{Float64}, fx::Float64, fun, x::Vector{Float64}; delta=1e-4)
+    noise = 64 * eps(Float64) * abs(fx)
+    f0 = NaN
+    for j in axes(H, 1)
+        abs(H[j, j]) * delta^2 < noise || continue
+        isnan(f0) && (f0 = fun(x))
+        h = 16 * delta
+        xa = copy(x); xa[j] += h
+        xs = copy(x); xs[j] -= h
+        d2 = fun(xa) - 2 * f0 + fun(xs)
+        d2 / 256 >= 4 * eps(Float64) * abs(f0) || return true
+    end
+    return false
 end
 
 # The rule used until 21 December 2026 (see above). No fit calls it any more; it is kept because the unit test of
@@ -756,7 +785,10 @@ function _l4_glmer(m::_L4Model; nAGQ::Int=1, start=nothing, calc_derivs::Bool=tr
     g = nothing; H = nothing; flat = false
     if calc_derivs && !singular
         g, H = _l4_deriv12(fn, par)
-        flat = _l4_flat_hess(H, fval)
+        if _l4_flat_hess(H, fval)                      # the wider steps run on a copy: they must not move the state of m
+            mc = deepcopy(m)
+            flat = _l4_flat_hess(H, fval, x -> _l4_devn(mc, x), par)
+        end
     end
     fn(par)
     # check.boundary
