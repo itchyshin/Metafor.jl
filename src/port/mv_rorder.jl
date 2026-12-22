@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
-# rma_mv() in R's arithmetic on macOS arm64 (default ON there when the libraries are found, OFF elsewhere; METAFOR_MV_VECLIB=0 opts out, =1 forces).
+# rma_mv() in R's arithmetic on macOS arm64 (default ON there when vecLib is found, OFF elsewhere; METAFOR_MV_VECLIB=0 opts out, =1 forces).
 #
 # The oracle's R 4.6.0 runs rma.mv() on Apple's vecLib BLAS (libRblas.dylib is a symlink to libRblas.vecLib.dylib)
 # and on R's own bundled reference LAPACK (libRlapack.dylib, which calls that BLAS). This module calls exactly those
@@ -11,10 +11,19 @@
 #   %*%         -> DGEMV or DGEMM (R's matprod rule), crossprod -> DGEMM('T','N') / DSYRK('U','T'), tcrossprod -> DSYRK('U','N')
 # and, inside nlminb (PORT), DD7TPR = ddot_ and DV2NRM = dnrm2_ of vecLib.
 # Switch: default on macOS arm64 (see resolve_default), ENV METAFOR_MV_VECLIB=0/1, or `Metafor.MvROrder.set!(on)`. When off nothing here is called.
+#
+# Without an installed R (22 Dec 2026): when libRlapack.dylib is not found, DPOTRF, DPOTRI, DGETRF and DGESV are the Julia
+# translations of rlapack_pure.jl, which make the same vecLib BLAS calls as R's library and return the same bits (measured,
+# see PROVENANCE-rlapack-pure.md), so the R-order paths of rma_mv, rma.ls, selmodel and rma_glmm are on by default on every
+# Apple-silicon Mac. When the library is found it is the one called, as before. Only eigen() (DSYEVR, used by nearPD) has
+# no translation: without R it is the DSYEVR of Julia's own LAPACK, same arguments, not R's bits. `lapack_source()` says
+# which is in use. Test hook: ENV METAFOR_RLAPACK_HIDE=1 (read when the package loads) or `MvROrder.HIDE[] = true` makes the
+# search for R's library fail; `MvROrder.use_pure!(on)` switches between the two in a running session.
 
 module MvROrder
 
 using Base.Libc.Libdl: dlopen, dlsym
+import LinearAlgebra
 
 const _ACCEL = "/System/Library/Frameworks/Accelerate.framework/Accelerate"
 
@@ -22,10 +31,15 @@ const ON = Ref(false)
 const _P = Dict{Symbol,Ptr{Cvoid}}()      # symbol -> address
 const _LOADED = Ref(false)
 const WHY = Ref("")                         # why the R-order path is unavailable (empty when it is available)
+const PURE = Ref(false)                     # true: the LAPACK routines are the Julia translations (rlapack_pure.jl), not R's libRlapack
+const HIDE = Ref(false)                     # test hook: true makes _find_rlapack() fail, as on a Mac without R
+const _RLAPACK = Ref("")                    # path of the libRlapack.dylib in use (empty when none)
+const WHY_PURE = Ref("")                    # why R's library is not in use (empty when it is)
 
 # libRlapack.dylib of the R whose results are to be matched: ENV METAFOR_RLAPACK (file or lib directory), $R_HOME/lib,
 # R.framework/Resources/lib, then the newest R.framework/Versions/*/Resources/lib
 function _find_rlapack()
+    (HIDE[] || get(ENV, "METAFOR_RLAPACK_HIDE", "") == "1") && return ""
     cands = String[]
     e = get(ENV, "METAFOR_RLAPACK", "")
     if !isempty(e)
@@ -52,33 +66,62 @@ function _load()
         WHY[] = "the R-order path (METAFOR_MV_VECLIB) needs macOS on arm64 (Apple vecLib and R's libRlapack)"
         return false
     end
-    rl = _find_rlapack()
-    if isempty(rl)
-        WHY[] = "R's libRlapack.dylib was not found (set R_HOME or METAFOR_RLAPACK)"
-        return false
-    end
     ha = dlopen(_ACCEL; throw_error=false)
-    hl = dlopen(rl; throw_error=false)
-    if ha === nothing || hl === nothing
-        WHY[] = ha === nothing ? "Accelerate (vecLib) could not be opened" : "could not open $rl"
+    if ha === nothing
+        WHY[] = "Accelerate (vecLib) could not be opened"
         return false
     end
-    for s in (:dgemm_, :dgemv_, :dsyrk_, :ddot_, :dnrm2_)
+    # dtrsm, dtrmm, dtrmv, dscal and idamax are reached only through the Julia LAPACK routines (rlapack_pure.jl)
+    for s in (:dgemm_, :dgemv_, :dsyrk_, :ddot_, :dnrm2_, :dtrsm_, :dtrmm_, :dtrmv_, :dscal_, :idamax_)
         p = dlsym(ha, s; throw_error=false)
         if p === nothing
             WHY[] = "symbol $s not found in Accelerate"; return false
         end
         _P[s] = p
     end
+    PURE[] = !_load_rlapack()            # no R on this machine: the Julia translations of R's LAPACK routines
+    WHY[] = ""
+    _LOADED[] = true
+end
+
+# R's libRlapack.dylib: true when it was found and its routines are in _P; false (with the reason in WHY_PURE) otherwise
+function _load_rlapack()
+    rl = _find_rlapack()
+    if isempty(rl)
+        WHY_PURE[] = "R's libRlapack.dylib was not found (set R_HOME or METAFOR_RLAPACK)"
+        return false
+    end
+    hl = dlopen(rl; throw_error=false)
+    if hl === nothing
+        WHY_PURE[] = "could not open $rl"
+        return false
+    end
+    q = Dict{Symbol,Ptr{Cvoid}}()
     for s in (:dpotrf_, :dpotri_, :dgetrf_, :dgesv_, :dsyevr_)
         p = dlsym(hl, s; throw_error=false)
         if p === nothing
-            WHY[] = "symbol $s not found in $rl"; return false
+            WHY_PURE[] = "symbol $s not found in $rl"; return false
         end
-        _P[s] = p
+        q[s] = p
     end
-    WHY[] = ""
-    _LOADED[] = true
+    merge!(_P, q)
+    _RLAPACK[] = rl
+    WHY_PURE[] = ""
+    return true
+end
+
+"""use_pure!(on) -> Bool: use the Julia translations of R's LAPACK routines (true) or R's libRlapack.dylib (false). Returns the
+state reached: it stays true when R's library cannot be loaded. For tests and measurements; the default is set when the package loads."""
+function use_pure!(on::Bool)
+    _load() || return PURE[]
+    PURE[] = on ? true : !_load_rlapack()
+    return PURE[]
+end
+
+"""lapack_source() -> String: where chol(), chol2inv(), determinant() and solve() of the R-order paths come from."""
+function lapack_source()
+    _load() || return "none: $(WHY[])"
+    PURE[] ? "Julia translation of R's reference LAPACK on vecLib ($(WHY_PURE[]))" : _RLAPACK[]
 end
 
 available() = _load()
@@ -183,7 +226,9 @@ mlog(x) = ON[] ? llog(Float64(x)) : log(x)
 mtanh(x) = ON[] ? ltanh(Float64(x)) : tanh(x)
 matanh(x) = ON[] ? latanh(Float64(x)) : atanh(x)
 
-# ---- LAPACK of R
+# ---- LAPACK of R: libRlapack.dylib, or its Julia translation when R is not installed (PURE[])
+include("rlapack_pure.jl")
+
 function chol(A::AbstractMatrix{Float64})
     n = size(A, 1)
     size(A, 2) == n || throw(RLinAlgError("'a' must be a square matrix"))
@@ -192,8 +237,12 @@ function chol(A::AbstractMatrix{Float64})
         b[i, j] = i <= j ? A[i, j] : 0.0
     end
     info = Ref{Cint}(0)
-    ccall(_P[:dpotrf_], Cvoid, (Ref{UInt8}, Ref{Cint}, Ptr{Float64}, Ref{Cint}, Ref{Cint}),
-          UInt8('U'), Cint(n), b, Cint(n), info)
+    if PURE[]
+        info[] = GC.@preserve b _pl_dpotrf(n, pointer(b), max(1, n))
+    else
+        ccall(_P[:dpotrf_], Cvoid, (Ref{UInt8}, Ref{Cint}, Ptr{Float64}, Ref{Cint}, Ref{Cint}),
+              UInt8('U'), Cint(n), b, Cint(n), info)
+    end
     info[] == 0 || throw(RLinAlgError("the leading minor of order $(info[]) is not positive"))
     return b
 end
@@ -205,8 +254,12 @@ function chol2inv(R::AbstractMatrix{Float64})
         b[i, j] = i <= j ? R[i, j] : 0.0
     end
     info = Ref{Cint}(0)
-    ccall(_P[:dpotri_], Cvoid, (Ref{UInt8}, Ref{Cint}, Ptr{Float64}, Ref{Cint}, Ref{Cint}),
-          UInt8('U'), Cint(n), b, Cint(n), info)
+    if PURE[]
+        info[] = GC.@preserve b _pl_dpotri(n, pointer(b), max(1, n))
+    else
+        ccall(_P[:dpotri_], Cvoid, (Ref{UInt8}, Ref{Cint}, Ptr{Float64}, Ref{Cint}, Ref{Cint}),
+              UInt8('U'), Cint(n), b, Cint(n), info)
+    end
     info[] == 0 || throw(RLinAlgError("element ($(info[]), $(info[])) is zero, so the inverse cannot be computed"))
     for j in 1:n, i in (j + 1):n
         b[i, j] = b[j, i]
@@ -220,8 +273,12 @@ function detmod(A::AbstractMatrix{Float64})
     a = Matrix{Float64}(A)
     ipiv = Vector{Cint}(undef, n)
     info = Ref{Cint}(0)
-    ccall(_P[:dgetrf_], Cvoid, (Ref{Cint}, Ref{Cint}, Ptr{Float64}, Ref{Cint}, Ptr{Cint}, Ref{Cint}),
-          Cint(n), Cint(n), a, Cint(n), ipiv, info)
+    if PURE[]
+        info[] = GC.@preserve a ipiv _pl_dgetrf(n, n, pointer(a), max(1, n), pointer(ipiv))
+    else
+        ccall(_P[:dgetrf_], Cvoid, (Ref{Cint}, Ref{Cint}, Ptr{Float64}, Ref{Cint}, Ptr{Cint}, Ref{Cint}),
+              Cint(n), Cint(n), a, Cint(n), ipiv, info)
+    end
     info[] > 0 && return -Inf
     s = 0.0
     for i in 1:n
@@ -237,8 +294,12 @@ function solve(A::AbstractMatrix{Float64}, B::AbstractMatrix{Float64})
     a = Matrix{Float64}(A); b = Matrix{Float64}(B)
     ipiv = Vector{Cint}(undef, n)
     info = Ref{Cint}(0)
-    ccall(_P[:dgesv_], Cvoid, (Ref{Cint}, Ref{Cint}, Ptr{Float64}, Ref{Cint}, Ptr{Cint}, Ptr{Float64}, Ref{Cint}, Ref{Cint}),
-          Cint(n), Cint(size(b, 2)), a, Cint(n), ipiv, b, Cint(n), info)
+    if PURE[]
+        info[] = GC.@preserve a b ipiv _pl_dgesv(n, size(b, 2), pointer(a), max(1, n), pointer(ipiv), pointer(b), max(1, n))
+    else
+        ccall(_P[:dgesv_], Cvoid, (Ref{Cint}, Ref{Cint}, Ptr{Float64}, Ref{Cint}, Ptr{Cint}, Ptr{Float64}, Ref{Cint}, Ref{Cint}),
+              Cint(n), Cint(size(b, 2)), a, Cint(n), ipiv, b, Cint(n), info)
+    end
     info[] == 0 || throw(RLinAlgError("Lapack routine dgesv: system is exactly singular: U[$(info[]),$(info[])] = 0"))
     return b
 end
@@ -357,9 +418,15 @@ function armaacf1(r::Float64, n::Int)
 end
 
 # eigen(A, symmetric = TRUE) of R (La_rs: DSYEVR('V', 'A', 'L'), values decreasing)
+# DSYEVR has no Julia translation. Without R's library it is the DSYEVR of the LAPACK Julia ships (OpenBLAS), with the same
+# arguments: the same algorithm, not R's bits.
 function symeig(A::AbstractMatrix{Float64})
     n = size(A, 1)
     a = Matrix{Float64}(A)
+    if PURE[]
+        w, zz = LinearAlgebra.LAPACK.syevr!('V', 'A', 'L', a, 0.0, 0.0, 0, 0, 0.0)
+        return reverse(w), zz[:, end:-1:1]
+    end
     vals = Vector{Float64}(undef, n); z = Matrix{Float64}(undef, n, n)
     isuppz = Vector{Cint}(undef, 2n); m = Ref{Cint}(0); info = Ref{Cint}(0)
     work = Vector{Float64}(undef, 1); iwork = Vector{Cint}(undef, 1)

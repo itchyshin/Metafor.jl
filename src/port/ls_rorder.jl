@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
 # rma.ls (location-scale models of rma_uni, log link, beta from the weighted fit) in R's order of arithmetic on macOS arm64
-# (default ON there when vecLib and R's libRlapack are found, OFF elsewhere; METAFOR_LS_VECLIB=0 opts out, =1 forces).
+# (default ON there when vecLib is found, OFF elsewhere; METAFOR_LS_VECLIB=0 opts out, =1 forces; R's LAPACK routines are those of libRlapack when R is installed and their Julia translations otherwise, see mv_rorder.jl).
 #
 # R's nlminb() takes a different step when one objective value differs by one unit in the last place, and the likelihood of a
 # location-scale model is often flat, so a port that evaluates .ll.rma.ls() in another order of operations can stop at another point
