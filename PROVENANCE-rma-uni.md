@@ -13,6 +13,11 @@ Original R code Copyright (C) Wolfgang Viechtbauer, GPL-2.0-or-later.
   interaction degree and R's term labels (`I(2 * ablat)`, `poly(ablat, 2)1`).
   A power of a term (`x^2`) is the term, as in R; a term without a variable (`I(1)`) has length 1 and stops as in R; `0:x` is the
   empty model, as in R (tests: `test/port/runtests_gaps22_formula.jl`, values from live R in `test/port/oracle_gaps22`).
+  Formula functions: `offset()` (a term with an offset leaves the model matrix, the offset is still evaluated), `relevel(x, ref)` and
+  `droplevels(x)` of a factor, the `%in%` operator, the comparisons `< > <= >= == !=` and `!` inside `I()` and `factor()` (logical
+  columns, coded as R codes them; `==` and `!=` also between text and text), `as.numeric()`, `as.integer()`, and `pi` (a data column
+  named `pi` wins). Anything else stays a clean refusal (tests: `test/port/runtests_fn22_formula.jl`, values from live R in
+  `test/port/oracle_fn22`).
 * Raw 2x2 / mean-SD / other inputs (`ai, bi, ci, di, m1i, ...`, `measure`, `add`, `to`, `drop00`, `vtype`, `correct`, ...):
   passed to `escalc()` (subset applied before, as in R, so `to="if0all"` sees the subset).
 * `method="GENQM"` through `_farebrother()`, a Ruben (1962) series with beta = min(lambda), the algorithm of
