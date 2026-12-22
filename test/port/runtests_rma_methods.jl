@@ -56,7 +56,11 @@ end
 
 pat = isempty(ARGS) ? "" : ARGS[1]
 calls = [c for c in O["calls"] if occursin(pat, c["id"])]
-nf = report("methods", calls, check_call; show=parse(Int, get(ENV, "RMA_SHOW", "300")))
+include(joinpath(@__DIR__, "xfail_off_arm64_mac.jl"))   # strict expected failures off macOS arm64 (XFAIL-OFF-ARM64-MAC-22dec.md)
+# anova-Za-ls-all (QSp of a location-scale fit, 1.6e-8 from R): fails with Julia 1.10 on x86-64 Linux only.
+const XF_METHODS_LS = xf_list(String[], ["anova-Za-ls-all"])
+xf_bad = String[]
+nf = report("methods", calls, c -> (p = check_call(c); isempty(p) || push!(xf_bad, String(c["id"])); p); show=parse(Int, get(ENV, "RMA_SHOW", "300")))
 @testset "methods" begin
-    @test nf == 0
+    @test nf - (length(xf_bad) - length(xf_split(intersect(XF_METHODS_LS, [String(c["id"]) for c in calls]), xf_bad))) == 0
 end

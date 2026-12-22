@@ -16,6 +16,10 @@ using .Metafor
 const MP = Metafor
 const ORC = joinpath(@__DIR__, "oracle_x_plot_permutest_ls_digits")
 quiet(f) = with_logger(f, NullLogger())
+include(joinpath(@__DIR__, "xfail_off_arm64_mac.jl"))   # strict expected failures off macOS arm64 (XFAIL-OFF-ARM64-MAC-22dec.md)
+# Bit-for-bit equality with R holds on macOS arm64 only: R 4.6.1 on x86-64 Linux gives other permutation values for the same
+# call (1e-11 relative in zval.perm, 1e-8 in zval.alpha.perm), and the port reaches R's bits only on the R-order path of rma.ls.
+const XF_BITS = xf_list(["zb-17", "za-17", "all-17", "zb-15", "za-15", "all-15"])
 rd(name) = parse.(Float64, readlines(joinpath(ORC, name)))
 
 # BCG, log risk ratios of the first six trials (escalc("RR")), as R holds them (17 significant digits) and as the sweep's data file holds them (15)
@@ -38,12 +42,12 @@ densx(tr) = [Float64.(c.args["x"]) for c in tr if c.fn == "density"]
     # R: plot(pmL6, alpha=2): the panels of the location intercept and of the scale coefficient of ablat
     dA = densx(quiet(() -> MP.plot_permutest(pm; draw=false, alpha=2)).trace)
     @test length(dA) == 2
-    @test dA[1] == zb
-    @test dA[2] == za
+    xf_test(XF_BITS, "zb-$dg", dA[1] == zb)
+    xf_test(XF_BITS, "za-$dg", dA[2] == za)
     # R: plot(pmL6, QS=TRUE): the same two panels plus the omnibus QS panel
     dQ = densx(quiet(() -> MP.plot_permutest(pm; draw=false, QS=true)).trace)
     @test length(dQ) == 3
-    @test count(==(zb), dQ) == 1 && count(==(za), dQ) == 1 && count(==(qs), dQ) == 1
+    xf_test(XF_BITS, "all-$dg", count(==(zb), dQ) == 1 && count(==(za), dQ) == 1 && count(==(qs), dQ) == 1)
 end
 
 @testset "the two inputs differ where the sweep row differs" begin

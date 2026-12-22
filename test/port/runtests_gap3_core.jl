@@ -21,6 +21,7 @@ using JSON
 using DataFrames: DataFrame
 isdefined(Main, :Metafor) || include(joinpath(@__DIR__, "..", "..", "src", "Metafor.jl"))
 using .Metafor
+include(joinpath(@__DIR__, "xfail_off_arm64_mac.jl"))   # strict expected failures off macOS arm64 (XFAIL-OFF-ARM64-MAC-22dec.md)
 const G3 = Metafor
 
 const G3O = JSON.parsefile(joinpath(@__DIR__, "oracle_gap3_core", "gap3_core.json"))
@@ -167,7 +168,8 @@ end
     # with one digit, "<.1"; that is not copied)
     vl = g3q(() -> vif(fls; table=true))
     @test g3norm(G3.rtext_vif(vl["beta"])) == g3norm(VT["ls_beta"])
-    @test g3norm(G3.rtext_vif(vl["alpha"])) == g3norm(VT["ls_alpha"])
+    # printed scale part of a location-scale fit: differs from R with Julia 1.10 on x86-64 Linux only (xfail_off_arm64_mac.jl)
+    xf_test(xf_list(String[], ["vif-ls-alpha"]), "vif-ls-alpha", g3norm(G3.rtext_vif(vl["alpha"])) == g3norm(VT["ls_alpha"]))
     lsall = g3txt(vl)
     @test occursin("Location Coefficients:", lsall) && occursin("Scale Coefficients:", lsall) && occursin("0.0044", lsall)
 end

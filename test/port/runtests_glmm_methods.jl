@@ -249,6 +249,9 @@ const METHODS_MUST_MATCH = let f = joinpath(@__DIR__, "glmm_methods_must_match.t
     isfile(f) ? Set(String.(filter(!isempty, strip.(readlines(f))))) : Set{String}()
 end
 
+include(joinpath(@__DIR__, "xfail_off_arm64_mac.jl"))   # strict expected failures off macOS arm64 (XFAIL-OFF-ARM64-MAC-22dec.md)
+const XF_GLMM_METHODS = xf_list(["coef-summary.UM.FS.ML"])
+
 function main_methods()
     cases = [c for c in O["cases"] if c["fn"] != "rma.glmm" && c["fn"] != "setup"]
     !isempty(FILTER) && (cases = [c for c in cases if any(f -> occursin(f, c["id"]), FILTER)])
@@ -282,7 +285,10 @@ function main_methods()
             r.status === :notrun && continue
             ok = r.status in (:match, :lastdigit, :err_ok)
             @testset "$(r.id)" begin
-                if ok || r.id in METHODS_MUST_MATCH
+                if !XF_ARM64_MAC && r.id in XF_GLMM_METHODS
+                    # R's glmer() fit of UM.FS on dat.bcg moves by 2.5e-5 in beta between arm64 macOS and x86-64 Linux
+                    @test_broken r.status in (:match, :lastdigit, :err_ok)
+                elseif ok || r.id in METHODS_MUST_MATCH
                     @test r.status in (:match, :lastdigit, :err_ok)
                 else
                     @test_broken r.status in (:match, :lastdigit, :err_ok)
