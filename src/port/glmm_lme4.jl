@@ -601,12 +601,24 @@ function _l4_deriv12(fun, x::Vector{Float64}; delta=1e-4)
 end
 
 # A diagonal entry of the finite-difference Hessian whose second difference is below the rounding error of the
-# deviance (a fixed effect that has run off to -Inf: both cells of a double-zero study) is rounding noise of either
-# sign. Its sign decides between two branches of lme4 (vcov from this Hessian with the warning "large eigenvalue
-# ratio", or "degenerate Hessian" and the fallback to RX), and no bitwise copy of R's deviance exists to reproduce
-# R's draw. Rule used here: if such an entry is negative although a second difference with a step wide enough to
-# be resolved is positive (the curvature really is positive), its sign is taken as positive. This is NOT in lme4.
-# Measured on dat.bcg with a double-zero study (drop00 = FALSE): R 9.06e-6, here -1.10e-5 before the rule.
+# deviance (a fixed effect that has run off to -Inf: a cell without events) is rounding noise of either sign. Its
+# sign decides between two branches of lme4: vcov from this Hessian (warning "large eigenvalue ratio"), or
+# "degenerate Hessian" and the fallback to RX. Which one R takes is R's draw of that noise.
+#   lme4-order path (glmm_lme4_exact.jl): the deviance is R's bit for bit, so the Hessian and the branch are R's.
+#     Nothing is done there.
+#   default path (this file): the draw cannot be reproduced. A Hessian with such an entry is not used for vcov and
+#     RX is returned (the branch R takes when its draw is negative). This is NOT in lme4. `_l4_flat_hess` only
+#     reports; H itself, and the convergence messages computed from it, are left as lme4 would have them.
+# Until 21 December 2026 a different rule ran on both paths (a negative noise entry was made positive when a wider
+# step showed positive curvature). It made the Hessian usable where R had fallen back to RX, and QE.Wld of
+# model = "UM.RS" then differed from R by up to five orders of magnitude (COMPATIBILITY.md).
+function _l4_flat_hess(H::Matrix{Float64}, fx::Float64; delta=1e-4)
+    noise = 64 * eps(Float64) * abs(fx)
+    return any(j -> abs(H[j, j]) * delta^2 < noise, axes(H, 1))
+end
+
+# The rule used until 21 December 2026 (see above). No fit calls it any more; it is kept because the unit test of
+# test/port/runtests_rma_glmm.jl still exercises it.
 function _l4_flat_diag!(H::Matrix{Float64}, fun, x::Vector{Float64}; delta=1e-4)
     fx = fun(x)
     noise = 64 * eps(Float64) * abs(fx)
@@ -741,10 +753,10 @@ function _l4_glmer(m::_L4Model; nAGQ::Int=1, start=nothing, calc_derivs::Bool=tr
         code = 0
     end
     singular = minimum(par .- lower) < 1e-4
-    g = nothing; H = nothing
+    g = nothing; H = nothing; flat = false
     if calc_derivs && !singular
         g, H = _l4_deriv12(fn, par)
-        _l4_flat_diag!(H, fn, par)
+        flat = _l4_flat_hess(H, fval)
     end
     fn(par)
     # check.boundary
@@ -774,7 +786,7 @@ function _l4_glmer(m::_L4Model; nAGQ::Int=1, start=nothing, calc_derivs::Bool=tr
         catch
             fill(NaN, p, p)
         end
-        bad = any(isnan, Vh) || minimum(eigvals(Symmetric(Vh))) <= 0
+        bad = flat || any(isnan, Vh) || minimum(eigvals(Symmetric(Vh))) <= 0   # flat: see _l4_flat_hess
         if bad
             push!(warns, "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX")
         else

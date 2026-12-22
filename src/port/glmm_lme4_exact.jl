@@ -1241,8 +1241,7 @@ function _l4x_glmer(fam::Symbol, link::Symbol, x, n, X, Z, lamfn, theta0, lower,
     singular = minimum(par .- lower2) < 1e-4
     g = nothing; H = nothing
     if calc_derivs && !singular
-        g, H = _l4_deriv12(fn, par)
-        _l4_flat_diag!(H, fn, par)
+        g, H = _l4_deriv12(fn, par)                    # R's own Hessian (the deviance is R's bit for bit): no rule for flat entries
     end
     fn(par)                                            # optwrap(): fn(opt$par)
     par_b = copy(par); changed = false
