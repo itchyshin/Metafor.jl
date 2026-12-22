@@ -24,7 +24,8 @@ Base.showerror(io::IO, e::NotImplementedInPort) = print(io, "NotImplementedInPor
 # R: a chi-square with df = 0 is a point mass at 0 (pgamma/qgamma with shape 0); Distributions.jl's Chisq(0) throws
 _pchisq_upper(q, df) = df == 0 ? (isnan(q) ? NaN : (q <= 0 ? 1.0 : 0.0)) : ccdf(Chisq(df), q)
 _qchisq_r(p, df) = df == 0 ? (isnan(p) ? NaN : 0.0) : quantile(Chisq(df), p)
-_pf_upper(q, df1, df2) = ccdf(FDist(df1, df2), q)
+# R: pf() with a non-positive df gives NaN and the warning "NaNs produced" (none when q itself is NaN)
+_pf_upper(q, df1, df2) = (df1 > 0 && df2 > 0) ? ccdf(FDist(df1, df2), q) : (isnan(q) || @warn("NaNs produced"); NaN)
 _pt_two_sided(z, df) = 2 * ccdf(TDist(df), abs(z))
 _qt_upper(a, df) = -quantile(TDist(df), a)          # qt(a, df, lower.tail = FALSE) for a <= 0.5
 _qnorm_upper(a) = -quantile(Normal(), a)            # qnorm(a, lower.tail = FALSE) for a <= 0.5
