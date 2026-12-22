@@ -776,6 +776,16 @@ end
 const _SEL_TYPES = ("beta", "halfnorm", "negexp", "logistic", "power", "negexppow", "halfnorm1", "negexp1", "logistic1",
                     "power1", "halfnorm2", "negexp2", "logistic2", "power2", "stepfun", "stepcon", "trunc", "truncest")
 
+# R's seq(from, to, length.out = n) for doubles (seq.default of R 4.6): c(from, from + (1:(n-2)) * ((to - from)/(n-1)), to).
+# Julia's range() computes the inner points in twice precision and differs from R in the last bit (for from = 1,
+# to = 0.5 at n = 4, 7, 8, 10 to 15), and it throws for n = 1 where R returns `from`.
+function _r_seq_len(from::Float64, to::Float64, n::Int)
+    n <= 2 && return [from, to][1:n]
+    from == to && return fill(from, n)
+    by = (to - from) / (n - 1)
+    return [from; [from + i * by for i in 1:(n - 2)]; to]
+end
+
 function _sel_typedef(type, steps, stepsspec, decreasing, yi, alternative)
     d = Dict{Symbol,Any}(:fun_t => nothing, :delta_max_check => true, :defmap => false)
     if type == "beta"
@@ -814,7 +824,7 @@ function _sel_typedef(type, steps, stepsspec, decreasing, yi, alternative)
                            :dmax => ones(nd), :delta_max_check => false, :defmap => true))
         else
             merge!(d, Dict(:deltas => nd, :tf => fill("exp", nd), :inv => fill("log", nd), :lb => zeros(nd),
-                           :ub => fill(Inf, nd), :init => collect(range(1, 0.8; length=nd)), :dmin => zeros(nd),
+                           :ub => fill(Inf, nd), :init => _r_seq_len(1.0, 0.8, nd), :dmin => zeros(nd),
                            :dmax => fill(100.0, nd)))
         end
         merge!(d, Dict(:H0 => ones(nd), :LRT => fill(true, nd), :pval_min => 0.0, :ll => :stepfun))
@@ -822,7 +832,7 @@ function _sel_typedef(type, steps, stepsspec, decreasing, yi, alternative)
         stepsspec || throw(ArgumentError("Must specify the 'steps' argument for this type of selection model."))
         nd = length(steps)
         merge!(d, Dict(:deltas => nd, :tf => fill("plogis", nd), :inv => fill("qlogis", nd), :lb => zeros(nd),
-                       :ub => ones(nd), :init => collect(range(1, 0.5; length=nd)), :dmin => zeros(nd), :dmax => ones(nd),
+                       :ub => ones(nd), :init => _r_seq_len(1.0, 0.5, nd), :dmin => zeros(nd), :dmax => ones(nd),
                        :delta_max_check => false, :H0 => ones(nd), :LRT => fill(true, nd), :pval_min => 0.0,
                        :ll => :stepfun))
     elseif type == "trunc"
