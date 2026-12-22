@@ -1188,6 +1188,15 @@ function _glmm_fit_cmel(tab, X, fe, qe, QEconv, ml_res, ml_exact, k, p, method, 
             bq = rq.par[1:(end - 1)]; nllq = rq.objective; okq = rq.convergence == 0; qconv = rq.convergence
         else
             bq, nllq, _, _, okq = _glmm_fit_fe(st, XQE, b0; maxit=100)
+            if !okq
+                # Newton's method fails when the Hessian is singular: a study whose table has one possible value given
+                # its margins (all events in both groups, kept by drop00 = FALSE) leaves its coefficient, or a sum of
+                # coefficients, without any effect on the likelihood. R fits this model with nlminb(), which leaves a
+                # flat coefficient where it is and ends with code 0; the same optimiser (nlminb_drmnf.jl) is used then.
+                rq = rnlminb(vcat(b0, 0.0), par -> _glmm_nll_fe(st, XQE, par[1:(end - 1)]))
+                qconv = rq.convergence
+                rq.convergence == 0 && ((bq, nllq, okq) = (rq.par[1:(end - 1)], rq.objective, true))
+            end
         end
         if !okq
             @warn "Cannot fit saturated model. Optimizer ($(_glmm_optimizer_label(optimizer))) did not achieve convergence (convergence = $qconv)."
