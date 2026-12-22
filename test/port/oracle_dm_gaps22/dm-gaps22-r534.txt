@@ -1,0 +1,28 @@
+pole2d o1	OK NaN 0x1.3988e14083c18p-1 | NaN NaN NaN 0x1.7fffffffdcedap-2
+infvalue o1	OK NaN 0x1.3988e14084244p-1 | NaN NaN NaN 0x1.7fffffffdddf8p-2
+infvalue3 o1	OK NaN 0x1.6fa6ea161d41ap-1 0x1.c48c60022084p-1 | NaN NaN NaN NaN 0x1.07ffffffe94e4p-1 0x1.3400000013e41p-1 NaN 0x1.3400000013e41p-1 0x1.900000005493bp-1
+bool o1	ERR Error when computing the gradient.
+boolvec o1	ERR Error when computing the gradient.
+booldep o1	ERR Error when computing the gradient.
+sqrt0 o1	OK NaN | NaN
+sqrt1e-12 o1	OK NaN | NaN
+pole2d o2	OK NaN 0x1.3988e14083c18p-1 | NaN NaN NaN 0x1.7fffffffdcedap-2
+infvalue o2	OK NaN 0x1.3988e14084244p-1 | NaN NaN NaN 0x1.7fffffffdddf8p-2
+infvalue3 o2	OK NaN 0x1.a62f4ea32673ep-1 0x1.c48c60022084p-1 | NaN NaN NaN NaN 0x1.5c1fffffed6bp-1 0x1.3400000025af8p-1 NaN 0x1.3400000025af8p-1 0x1.900000005493bp-1
+bool o2	ERR Error when computing the gradient.
+boolvec o2	ERR Error when computing the gradient.
+booldep o2	ERR Error when computing the gradient.
+sqrt0 o2	OK NaN | NaN
+sqrt1e-12 o2	OK NaN | NaN
+pole2d o3	OK NaN 0x1.3988e1407fca7p-1 | NaN NaN NaN 0x1.7fffffffd3373p-2
+infvalue o3	OK NaN 0x1.3988e1407ca2ap-1 | NaN NaN NaN 0x1.7fffffffcb7c8p-2
+infvalue3 o3	OK NaN 0x1.a62f4ea2fa63cp-1 0x1.c48c600188c0bp-1 | NaN NaN NaN NaN 0x1.5c1fffffa4c04p-1 0x1.33ffffff7b786p-1 NaN 0x1.33ffffff7b786p-1 0x1.8fffffff484b9p-1
+bool o3	ERR Error when computing the gradient.
+boolvec o3	ERR Error when computing the gradient.
+booldep o3	ERR Error when computing the gradient.
+sqrt0 o3	OK NaN | NaN
+sqrt1e-12 o3	OK NaN | NaN
+grid p2 o3	OK 0x1.6f106414afefap+0 0x1.5147055bb375ap-2 0x1.978920b120023p-2 | 0x1.0727fffffd139p+1 -0x1.ecd6c91d70683p-4 0x1.01a5fe2c24ce9p-1 -0x1.ecd6c91d70683p-4 0x1.bc5c0fcf6775fp-4 -0x1.3e8a8f2858a6cp-9 0x1.01a5fe2c24ce9p-1 -0x1.3e8a8f2858a6cp-9 0x1.4462a7b39ac4p-3
+grid p3 o3	OK 0x1.68375c742fa36p+1 0x1.4ebab6b01aa0fp-3 0x1.18ea319ba86ddp-1 | 0x1.fadbbfffa14bcp+2 -0x1.a2507acabfa5ap-3 0x1.46f9af0244117p+0 -0x1.a2507acabfa5ap-3 0x1.b5abbce17fc19p-6 -0x1.89d02d12be0b9p-7 0x1.46f9af0244117p+0 -0x1.89d02d12be0b9p-7 0x1.344122c33a9d1p-2
+grid p4 o3	OK 0x1.9e5fed77630e2p+1 0x1.048ddca12f80ep-1 0x1.1976a47f2878cp-1 | 0x1.4f5d34001fa1cp+3 0x1.6555e0600dc9p-3 0x1.77ca249fef19fp+0 0x1.6555e0600dc9p-3 0x1.093076c430319p-2 0x1.4e9a6f890c687p-5 0x1.77ca249fef19fp+0 0x1.4e9a6f890c687p-5 0x1.3575ac1b35c59p-2
+grid p5 o3	OK 0x1.15c7bcd2c81d8p+2 0x1.61092cb25fb51p-1 0x1.19b0a9e82bcc5p-1 | 0x1.2d69da7740094p+4 0x1.947a4cb42c73dp-2 0x1.12a63b0733248p+1 0x1.947a4cb42c73dp-2 0x1.e6da4d981849ep-2 0x1.2df678b9d79acp-5 0x1.12a63b0733248p+1 0x1.2df678b9d79acp-5 0x1.35f54ee9c0272p-2
