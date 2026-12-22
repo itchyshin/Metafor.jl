@@ -50,3 +50,23 @@ const ST_CASES = [
         @test_skip false
     end
 end
+
+# The pinned case mol3 itself, with R's own doubles as inputs (dat.molloy2014, escalc(measure = "ZCOR"),
+# rma(method = "ML"), selmodel(type = "stepcon", steps = c(0.05, 0.3, 1)) with the Hessian; adv22/fix-julia/mol3.R).
+# The oracle of runtests_jlfix15.jl stores yi and vi with 15 significant digits, so that test fits slightly different
+# data than R did. On R's doubles the fit with R's upper-tail quantile for every optimizer (commit 6402f0d4) equals R
+# bit for bit in all nine values below; without it (the code as it is) the standard error is 7.6e-4 from R's.
+# Values: beta, se, tau2, delta (3), se.delta (2), logLik.
+const MOL3_yi = [0x1.838942099e266p-3, 0x1.4eb99685573c2p-3, 0x1.6a973b5e9a628p-2, 0x1.539b4cb6ce55dp-2, 0x1.1b82309eff2dfp-2, 0x0p+0, 0x1.6a209d5d9bf2bp-3, 0x1.99f11cd5f7091p-5, 0x1.107eb8e2da1e4p-2, 0x1.47b0e059d0597p-7, -0x1.71a3e3b7f08fep-4, 0x1.8dbec8f93440ep-2, 0x0p+0, 0x1.35891deb9a3b2p-3, 0x1.f54c21463c16cp-3, 0x1.47dadcbbdba84p-5]
+const MOL3_vi = [0x1.3521cfb2b78c1p-7, 0x1.5f66434292dfcp-10, 0x1.3b13b13b13b14p-6, 0x1.3b13b13b13b14p-7, 0x1.dae6076b981dbp-7, 0x1.0842108421084p-6, 0x1.7f405fd017f4p-8, 0x1.95cbb0be377aep-9, 0x1.29e4129e4129ep-6, 0x1.5555555555555p-10, 0x1.3521cfb2b78c1p-6, 0x1.745d1745d1746p-7, 0x1.21fb78121fb78p-7, 0x1.eae807aba01ebp-10, 0x1.a6d01a6d01a6dp-8, 0x1.0842108421084p-6]
+const MOL3_R = [0x1.9759702cc9a24p-4, 0x1.4a703e8ece728p-3, 0x1.be4dbbee99343p-8, 0x1p+0, 0x1.3f54d81b223b5p-2, 0x1.3f54d7ddc0eebp-2, 0x1.8db6c248defccp+1, 0x1.b9b0da7343812p-1, 0x1.5afd5a95397d3p+3]
+
+@testset "mol3 on R's doubles (R-order path)" begin
+    x = with_logger(() -> MST.rma(MOL3_yi, MOL3_vi; method="ML"), NullLogger())
+    s = with_logger(() -> MST.selmodel(x; type="stepcon", steps=[0.05, 0.3, 1.0]), NullLogger())
+    v = vcat(vec(s.beta), vec(s.se), s.tau2, vec(s.delta), collect(s.se_delta)[2:3], s.ll)
+    @test isapprox(v, MOL3_R; rtol=1e-2)
+    if MST._selr_on()
+        @test_broken v == MOL3_R
+    end
+end
