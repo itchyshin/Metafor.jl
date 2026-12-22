@@ -103,7 +103,8 @@ const DEFAULT_ON = MPR.MvROrder.ON[]      # the state the package resolved at lo
                     u > mx && (mx = u; worst = nm)
                 end
                 push!(tab, "$id\t$(on ? "on" : "off")\t$mx\t$worst")
-                on && id in exact && @test mx == 0
+                # nearPD needs R's own eigen routine: exact only when R's library is in use
+                on && id in exact && !(id == "sim_nearpd" && MPR.MvROrder.PURE[]) && @test mx == 0
             end
         end
         # influence refits (re-estimating) of the two-level model, on the R-order path

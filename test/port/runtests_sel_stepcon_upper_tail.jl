@@ -42,7 +42,7 @@ const ST_CASES = [
             else
                 @test isapprox(vec(s.beta), c[3]; rtol=1e-3) && isapprox(s.tau2, c[4]; rtol=1e-3)
                 @test isapprox(vec(s.delta), c[5]; rtol=1e-3) && isapprox(s.ll, c[6]; rtol=1e-6)
-                @test_broken vec(s.beta) == c[3] && s.tau2 == c[4] && vec(s.delta) == c[5] && s.ll == c[6]
+                @test vec(s.beta) == c[3] && s.tau2 == c[4] && vec(s.delta) == c[5] && s.ll == c[6]
             end
         end
     else
@@ -67,6 +67,6 @@ const MOL3_R = [0x1.9759702cc9a24p-4, 0x1.4a703e8ece728p-3, 0x1.be4dbbee99343p-8
     v = vcat(vec(s.beta), vec(s.se), s.tau2, vec(s.delta), collect(s.se_delta)[2:3], s.ll)
     @test isapprox(v, MOL3_R; rtol=1e-2)
     if MST._selr_on()
-        @test_broken v == MOL3_R
+        @test v == MOL3_R
     end
 end
