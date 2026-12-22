@@ -254,6 +254,10 @@ method). Vectors may be given directly or as column names (Symbol / String) of `
 """
 rma_mh(; kwargs...) = _record_mhpeto_call!(_rma_mh_fit(; kwargs...), rma_mh, (; kwargs...))   # R: x$call
 
+# R: sqrt() of a negative number is NaN with the warning "NaNs produced". The variance of the RR and RD estimates is a
+# difference of sums and can round to a tiny negative number (every study with all events in both groups).
+_mh_sqrt(v) = v < 0 ? (@warn "NaNs produced"; NaN) : sqrt(v)
+
 function _rma_mh_fit(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing,
                 x1i=nothing, x2i=nothing, t1i=nothing, t2i=nothing,
                 measure::AbstractString="OR", data=nothing, slab=nothing, subset=nothing,
@@ -408,14 +412,14 @@ function _rma_mh_fit(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothi
         R = sum(ai .* (n2 ./ Ni)); S = sum(ci .* (n1 ./ Ni))
         if !(sum(ai) == 0 || sum(ci) == 0)
             beta = log(R / S)
-            se = sqrt(sum((n1 ./ Ni) .* (n2 ./ Ni) .* (ai .+ ci) .- (ai ./ Ni) .* ci) / (R * S))
+            se = _mh_sqrt(sum((n1 ./ Ni) .* (n2 ./ Ni) .* (ai .+ ci) .- (ai ./ Ni) .* ci) / (R * S))
             zval = beta / se; pval = _pnorm_two_sided(zval)
             ci_lb = beta - zc * se; ci_ub = beta + zc * se
         end
     elseif measure == "RD"
         ai, bi, ci, di = ai_, bi_, ci_, di_
         beta = sum(ai .* (n2 ./ Ni) .- ci .* (n1 ./ Ni)) / sum(n1 .* (n2 ./ Ni))
-        se = sqrt((beta * sum(ci .* (n1 ./ Ni) .^ 2 .- ai .* (n2 ./ Ni) .^ 2 .+ (n1 ./ Ni) .* (n2 ./ Ni) .* (n2 .- n1) ./ 2) +
+        se = _mh_sqrt((beta * sum(ci .* (n1 ./ Ni) .^ 2 .- ai .* (n2 ./ Ni) .^ 2 .+ (n1 ./ Ni) .* (n2 ./ Ni) .* (n2 .- n1) ./ 2) +
                    sum(ai .* (n2 .- ci) ./ Ni .+ ci .* (n1 .- ai) ./ Ni) / 2) / sum(n1 .* (n2 ./ Ni))^2)
         zval = beta / se; pval = _pnorm_two_sided(zval)
         ci_lb = beta - zc * se; ci_ub = beta + zc * se
