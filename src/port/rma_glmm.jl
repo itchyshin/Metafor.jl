@@ -600,6 +600,7 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
 
     ll_FE = NaN; ll_QE = NaN; QEconv = false
     b2 = Float64[]; vb2 = zeros(0, 0)
+    qe_glmer = false                       # the saturated model is a glmer() fit (lme4 emulation)
     beta = Float64[]; vb = zeros(0, 0); tau2 = 0.0
     sigma2 = missing; rho = missing
     se_tau2 = missing; ci_lb_tau2 = missing; ci_ub_tau2 = missing
@@ -704,7 +705,7 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
                 if qe === nothing
                     @warn "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details)."
                 else
-                    ll_QE = qe.ll; b2 = qe.b2; vb2 = qe.vb2; QEconv = true
+                    ll_QE = qe.ll; b2 = qe.b2; vb2 = qe.vb2; QEconv = true; qe_glmer = true
                 end
             end
             if fe_method
@@ -848,10 +849,12 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
             QE_Wld = QE_Wld_direct
         elseif !isempty(b2)
             QE_Wld = try
-                if GlmmROrder.ON[]
-                    # R: c(t(b2.QE) %*% chol2inv(chol(vb2.QE)) %*% b2.QE), with R's own LAPACK and matrix product. With a
-                    # cell without events vb2.QE is singular to rounding (reciprocal condition number near 1e-16), and
-                    # the Cholesky factor of another LAPACK then moves the statistic in the third digit.
+                if GlmmROrder.ON[] && qe_glmer
+                    # R: c(t(b2.QE) %*% chol2inv(chol(vb2.QE)) %*% b2.QE), with R's own LAPACK and matrix product, for the
+                    # glmer() fit of model = "UM.RS", whose vcov is R's bit for bit on this path. With a cell without
+                    # events vb2.QE is singular to rounding (reciprocal condition number near 1e-16), and the Cholesky
+                    # factor of another LAPACK then moves the statistic in the third digit. The saturated models of the
+                    # other model types are glm() fits whose vcov is not R's to the bit; they keep the solve below.
                     bm = reshape(Vector{Float64}(b2), :, 1)
                     iV = MvROrder.chol2inv(MvROrder.chol(Matrix{Float64}(vb2)))
                     MvROrder.mm(MvROrder.mm(Matrix{Float64}(transpose(bm)), iV), bm)[1, 1]
