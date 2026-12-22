@@ -165,6 +165,9 @@ const LOOSE = Dict("bcgmod" => 5e-2, "hack2s" => 5e-2, "bcgless" => 1e-3, "mcd4"
             @test isfinite(r.ll)
             continue
         end
+        # mol3 is stored with 15 significant digits. In R's arithmetic the fit follows the data to the last bit, so it is compared
+        # with R bit for bit on R's own doubles instead (runtests_sel_stepcon_upper_tail.jl).
+        id == "mol3" && MP._selr_on() && continue
         tol = get(LOOSE, id, 1e-5)
         ok = same(r.delta, fl(c["delta"]); rtol=tol, atol=1e-7) && same(r.beta, fl(c["beta"]); rtol=tol, atol=1e-7) &&
              same(r.se, fl(c["se"]); rtol=tol) && same([r.tau2], fl(c["tau2"]); rtol=tol, atol=1e-7) &&
