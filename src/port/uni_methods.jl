@@ -520,8 +520,8 @@ function _confint_uni(x::RmaUni; level=nothing, fixed::Bool=false, random::Bool=
         tau2_lb = NaN; tau2_ub = NaN; lb_conv = false; ub_conv = false
         if type == "qp"
             x.allvipos || throw(ArgumentError("Cannot compute CI for tau^2 when there are non-positive sampling variances in the data."))
-            crit_u = quantile(Chisq(k - p), 1 - alpha / 2)   # qchisq(alpha/2, k-p, lower.tail = FALSE)
-            crit_l = quantile(Chisq(k - p), alpha / 2)
+            crit_u = _qchisq_r(1 - alpha / 2, k - p)   # qchisq(alpha/2, k-p, lower.tail = FALSE)
+            crit_l = _qchisq_r(alpha / 2, k - p)
             Y = x.yi
             QEf(t) = _QE_func(t, Y, x.vi, x.X, k)
             QE_max = QEf(con[:tau2_max])

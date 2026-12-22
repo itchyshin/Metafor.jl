@@ -2099,7 +2099,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
         end
         if meth in ("PM", "MP", "PMM")
             allvipos || throw(ArgumentError("$meth estimator cannot be used when there are non-positive sampling variances in the data."))
-            target = meth == "PMM" ? quantile(Chisq(kp), 0.5) : float(kp)
+            target = meth == "PMM" ? _qchisq_r(0.5, kp) : float(kp)
             if !tau2_fix
                 qe_min = _QE_func(con[:tau2_min], Ymc, vi, X, k)
                 isnan(qe_min) && throw(ErrorException("missing value where TRUE/FALSE needed"))   # R: if (NA < crit)
