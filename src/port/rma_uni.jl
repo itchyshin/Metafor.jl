@@ -715,20 +715,7 @@ function _f_var(n, data, k; full=false)
             return [x .^ j for j in 1:deg], cn, false
         end
         any(isnan, x) && throw(ErrorException("missing values are not allowed in 'poly'"))      # R stops (orthogonal polynomials)
-        xc = x .- mean(x)
-        B = hcat([xc .^ j for j in 0:deg]...)
-        Q = Matrix{Float64}(undef, k, deg + 1)
-        for j in 1:deg+1
-            v = copy(B[:, j])
-            for l in 1:j-1
-                v .-= dot(Q[:, l], v) .* Q[:, l]
-            end
-            for l in 1:j-1                           # second pass for numerical safety
-                v .-= dot(Q[:, l], v) .* Q[:, l]
-            end
-            Q[:, j] = v ./ norm(v)
-        end
-        return [Q[:, j+1] for j in 1:deg], cn, false
+        return _r_poly_orth(Float64.(x), deg), cn, false
     else
         # I(expr) or a function call such as log(x)
         if n isa Tuple && (n[1] === :bin || n[1] === :un)
@@ -749,6 +736,50 @@ end
 
 # the factor that an expression stands for (a factor column, factor(), as.factor(), relevel(), droplevels()), as a column
 # with its levels and its "ordered" class; `fn` names the calling function for R's error
+# R's stats::poly(x, degree) (orthogonal polynomials) in R's order of arithmetic: outer(x - mean(x), 0:degree, "^"), LINPACK qr()
+# (dqrdc2), qr.qy(QR, diag(diag(QR$qr))) (dqrsl job 10000), then each column divided by the root of its sum of squares.
+# R stops when degree >= the number of unique points or when the rank of the powers is below degree.
+function _r_poly_orth(x::Vector{Float64}, deg::Int)
+    deg < 1 && throw(ErrorException("'degree' must be at least 1"))
+    deg >= length(unique(x)) && throw(ErrorException("'degree' must be less than number of unique points"))
+    n = length(x)
+    xc = x .- _r_mean(x)
+    X = Matrix{Float64}(undef, n, deg + 1)
+    for j in 0:deg, i in 1:n
+        X[i, j + 1] = j == 0 ? 1.0 : j == 2 ? xc[i] * xc[i] : xc[i]^Float64(j)      # R_POW: y == 2 is x * x, else pow()
+    end
+    q = _lsr_amat(X)
+    qraux, _, rank = _lsr_dqrdc2!(q)
+    rank < deg && throw(ErrorException("'degree' must be less than number of unique points"))
+    z = zeros(n, deg + 1)
+    for j in 1:deg + 1
+        z[j, j] = q[j, j]
+    end
+    Z = _lsr_amat(z)
+    ju = min(rank, n - 1)
+    for c in 1:deg + 1
+        qy = view(Z, :, c)
+        for j in ju:-1:1
+            qraux[j] == 0 && continue
+            temp = q[j, j]; q[j, j] = qraux[j]
+            t = -_lsr_ddot(view(q, j:n, j), view(qy, j:n)) / q[j, j]
+            for i in j:n
+                qy[i] = fma(t, q[i, j], qy[i])
+            end
+            q[j, j] = temp
+        end
+    end
+    cols = Vector{Vector{Float64}}()
+    for c in 2:deg + 1
+        ss = 0.0
+        for i in 1:n
+            ss += Z[i, c] * Z[i, c]
+        end
+        push!(cols, Z[:, c] ./ sqrt(ss))
+    end
+    return cols
+end
+
 function _f_facnode(n, data, k; fn="relevel")
     n = _f_unparen(n)
     if n isa String
@@ -2102,7 +2133,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
         end
         if meth in ("PM", "MP", "PMM")
             allvipos || throw(ArgumentError("$meth estimator cannot be used when there are non-positive sampling variances in the data."))
-            target = meth == "PMM" ? quantile(Chisq(kp), 0.5) : float(kp)
+            target = meth == "PMM" ? _qchisq_r(0.5, kp) : float(kp)
             if !tau2_fix
                 qe_min = _QE_func(con[:tau2_min], Ymc, vi, X, k)
                 isnan(qe_min) && throw(ErrorException("missing value where TRUE/FALSE needed"))   # R: if (NA < crit)
@@ -2146,7 +2177,9 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
                 end
                 adj = adj * con[:stepadj]
                 isnan(adj) && (adj = 0.0)
-                while tau2e + adj < con[:tau2_min]
+                # R halves adj until tau2 + adj reaches tau2.min, and then discards it when tau2 is fixed; with k = p the EB step
+                # is -Inf (RSS <= 0 over 0) and halving -Inf never ends, so the step is skipped for a fixed tau2
+                while !tau2_fix && tau2e + adj < con[:tau2_min]
                     adj /= 2
                 end
                 tau2e = tau2_fix ? tau2_arg : tau2e + adj
@@ -2193,24 +2226,24 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
 
         mt = max(tau2e, 0.0)
         if meth == "HS"
-            se_tau2 = sqrt(1 / sum(wi)^2 * (2 * kp + 4 * mt * _tr(P) + 2 * mt^2 * sum(P .* P)))
+            se_tau2 = _sqrt1w(1 / sum(wi)^2 * (2 * kp + 4 * mt * _tr(P) + 2 * mt^2 * sum(P .* P)))
         elseif meth == "HSk"
-            se_tau2 = k / kp * sqrt(1 / sum(wi)^2 * (2 * kp + 4 * mt * _tr(P) + 2 * mt^2 * sum(P .* P)))
+            se_tau2 = k / kp * _sqrt1w(1 / sum(wi)^2 * (2 * kp + 4 * mt * _tr(P) + 2 * mt^2 * sum(P .* P)))
         elseif meth in ("HE", "CO", "VC")
-            se_tau2 = sqrt(1 / kp^2 * (2 * sum(PV .* PV') + 4 * mt * trPV + 2 * mt^2 * kp))
+            se_tau2 = _sqrt1w(1 / kp^2 * (2 * sum(PV .* PV') + 4 * mt * trPV + 2 * mt^2 * kp))
         elseif meth == "DL"
-            se_tau2 = sqrt(1 / trP^2 * (2 * kp + 4 * mt * trP + 2 * mt^2 * sum(P .* P)))
+            se_tau2 = _sqrt1w(1 / trP^2 * (2 * kp + 4 * mt * trP + 2 * mt^2 * sum(P .* P)))
         elseif meth in ("GENQ", "GENQM")
-            se_tau2 = sqrt(1 / trP^2 * (2 * sum(PV .* PV') + 4 * mt * sum(PV .* P) + 2 * mt^2 * sum(P .* P)))
+            se_tau2 = _sqrt1w(1 / trP^2 * (2 * sum(PV .* PV') + 4 * mt * sum(PV .* P) + 2 * mt^2 * sum(P .* P)))
         elseif meth == "SJ"
-            se_tau2 = sqrt(tau2_0^2 / kp^2 * (2 * sum(PV .* PV') + 4 * mt * sum(PV .* P) + 2 * mt^2 * sum(P .* P)))
+            se_tau2 = _sqrt1w(tau2_0^2 / kp^2 * (2 * sum(PV .* PV') + 4 * mt * sum(PV .* P) + 2 * mt^2 * sum(P .* P)))
         elseif meth == "ML"
-            se_tau2 = sqrt(2 / sum(wi .^ 2))
+            se_tau2 = _sqrt1w(2 / sum(wi .^ 2))
         elseif meth == "REML"
-            se_tau2 = sqrt(2 / sum(P .* P))
+            se_tau2 = _sqrt1w(2 / sum(P .* P))
         elseif meth in ("EB", "PM", "MP", "PMM", "DLIT", "SJIT")
             wi = 1 ./ (vi .+ tau2e)
-            se_tau2 = sqrt(2 * k^2 / kp / sum(wi)^2)
+            se_tau2 = _sqrt1w(2 * k^2 / kp / sum(wi)^2)
         end
         tau2v = tau2e
     end

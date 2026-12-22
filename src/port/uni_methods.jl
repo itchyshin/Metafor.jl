@@ -339,7 +339,8 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
         any(pred .< 0) && @warn "Negative predicted 'tau2' values constrained to 0."
         pred = max.(pred, 0.0); ci_lb = [v < 0 ? 0.0 : v for v in ci_lb]; ci_ub = [v < 0 ? 0.0 : v for v in ci_ub]
     end
-    fromfit = pred_mui ? (newmods === nothing && !x.int_only) : (newscale === nothing)
+    # R: predict.rma.ls has no int.only shortcut: without newmods it predicts the k.f rows of the fit, and drops the rows with an NA
+    fromfit = pred_mui ? (newmods === nothing && (ls || !x.int_only)) : (newscale === nothing)
     slab = fromfit ? _slabs(x) : string.(1:k_new)
     # R: x$slab (whole numbers 1..k when no labels were given) or seq_len(k.new); rnames and "" are text
     slab_int = fromfit ? (hasproperty(x, :slab_null) && x.slab_null === true) : true
@@ -361,6 +362,7 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
     # R: predict.rma drops the PI/CR when transf is a targs function; predict.rma.ls keeps them (it only drops them for FE/EE/CE and scale predictions)
     dropPI = fe || !pred_mui || (tf_on && _istargsfun(transf) && !ls)
     ex_ = Dict{Symbol,Any}()
+    (fe || !pred_mui) && (ex_[:nopi] = true)      # R: pi.lb and pi.ub are removed together with cr.lb and cr.ub (FE/EE/CE fits, scale predictions)
     if !dropPI
         ex_[:cr_lb] = sel(pi_lb); ex_[:cr_ub] = sel(pi_ub)
     end
@@ -520,8 +522,8 @@ function _confint_uni(x::RmaUni; level=nothing, fixed::Bool=false, random::Bool=
         tau2_lb = NaN; tau2_ub = NaN; lb_conv = false; ub_conv = false
         if type == "qp"
             x.allvipos || throw(ArgumentError("Cannot compute CI for tau^2 when there are non-positive sampling variances in the data."))
-            crit_u = quantile(Chisq(k - p), 1 - alpha / 2)   # qchisq(alpha/2, k-p, lower.tail = FALSE)
-            crit_l = quantile(Chisq(k - p), alpha / 2)
+            crit_u = _qchisq_r(1 - alpha / 2, k - p)   # qchisq(alpha/2, k-p, lower.tail = FALSE)
+            crit_l = _qchisq_r(alpha / 2, k - p)
             Y = x.yi
             QEf(t) = _QE_func(t, Y, x.vi, x.X, k)
             QE_max = QEf(con[:tau2_max])

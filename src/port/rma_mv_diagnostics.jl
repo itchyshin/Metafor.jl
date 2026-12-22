@@ -292,7 +292,9 @@ function _rd_predict_core(x::RmaMv; newmods=nothing, intercept=nothing, tau2_lev
     else
         ddf = fill(NaN, k_new)
         for j in 1:k_new
-            ddf[j] = minimum(x.ddf[X_new[j, :] .!= 0])
+            bn0 = X_new[j, :] .!= 0
+            # R: min() of nothing is Inf with the warning "no non-missing arguments to min; returning Inf" (a row of zeros)
+            ddf[j] = any(bn0) ? minimum(x.ddf[bn0]) : (@warn("no non-missing arguments to min; returning Inf"); Inf)
         end
     end
     ddf = [isnan(d) ? float(x.k - x.p) : d for d in ddf]
@@ -300,7 +302,7 @@ function _rd_predict_core(x::RmaMv; newmods=nothing, intercept=nothing, tau2_lev
     vpred = [X_new[i, :]' * x.vb * X_new[i, :] for i in 1:k_new]
     ca = alpha / (adjust ? 2 * k_new : 2)
     ttest = x.test in ("knha", "adhoc", "t")
-    crit = ttest ? [d > 0 ? _qt_upper(ca, d) : NaN for d in ddf] : fill(_qnorm_upper(ca), k_new)
+    crit = ttest ? [d > 0 ? (isinf(d) ? _qnorm_upper(ca) : _qt_upper(ca, d)) : NaN for d in ddf] : fill(_qnorm_upper(ca), k_new)   # qt(, df = Inf) is qnorm()
     pi_dist = ttest ? "t" : "norm"
     vpred = [v < 0 ? NaN : v for v in vpred]
     se = sqrt.(vpred)
@@ -314,7 +316,7 @@ function _rd_predict_core(x::RmaMv; newmods=nothing, intercept=nothing, tau2_lev
         predtype == "riley" && (pi_ddf = ddf .- x.parms .+ x.p)
         predtype == "tdf" && (pi_ddf = fill(spec_pi_ddf, k_new))
         pi_ddf = [d < 1 ? 1.0 : d for d in pi_ddf]
-        crit = [d > 0 ? _qt_upper(ca, d) : NaN for d in pi_ddf]
+        crit = [d > 0 ? (isinf(d) ? _qnorm_upper(ca) : _qt_upper(ca, d)) : NaN for d in pi_ddf]
         pi_dist = "t"
     end
     nv = if newvi === nothing
