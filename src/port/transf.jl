@@ -49,6 +49,10 @@ struct NamedVec{T}
     names::Vector{String}
     values::Vector{T}
 end
+# values of another vector type are stored as a Vector: in Julia 1.10 `vec` of a Matrix{Union{Missing,Float64}} gives
+# a Base.ReshapedArray, not a Vector (from 1.11 on it gives a Vector). `Vector(values)` is a Vector, for which the
+# struct's own constructor is the more specific method, so this one cannot call itself.
+NamedVec(names::Vector{String}, values::AbstractVector) = NamedVec(names, Vector(values))
 
 # ------------------------------------------------------------------------------------------------
 # R-like scalar numerics (NaN instead of DomainError; `missing` propagates)

@@ -47,6 +47,9 @@ have the same number (>= 3) of arms). Behaves as the plain vector `v`.
 struct MatrixColumn{T} <: AbstractVector{T}
     v::Vector{T}
 end
+# a vector of another type is stored as a Vector (Julia 1.10: `vec` of a Matrix{Union{Missing,String}} gives a
+# Base.ReshapedArray). `Vector(v)` is a Vector, which the struct's own constructor takes, so this cannot call itself.
+MatrixColumn(v::AbstractVector) = MatrixColumn(Vector(v))
 Base.size(m::MatrixColumn) = size(m.v)
 Base.getindex(m::MatrixColumn, i::Int) = m.v[i]
 Base.copy(m::MatrixColumn) = MatrixColumn(copy(m.v))
