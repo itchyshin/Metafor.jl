@@ -411,6 +411,30 @@ function _selr_ll_cont(par, c, dt, tt, tau2_arg, beta_arg, delta_arg; dofit=fals
     -llval
 end
 
+# R: .selmodel.ll.trunc in R's operation order (R's pnorm and dnorm, sum() of each part, then the two sums added)
+function _selr_ll_trunc(par, c, dt, tt, tau2_arg, beta_arg, delta_arg; dofit=false)
+    beta, tau2, delta = _selr_unpack(par, c, dt, tt, tau2_arg, beta_arg, delta_arg)
+    yi, vi, subset, k = c.yi, c.vi, c.subset, length(c.yi)
+    yhat = vec(MvROrder.mm(c.XR, reshape(Float64.(beta), :, 1)))          # c(X %*% beta)
+    st = isnan(c.steps[1]) ? delta[2] : c.steps[1]
+    greater = c.alternative == "greater"
+    ll0 = 0.0; ll1 = 0.0
+    for i in 1:k
+        sei = sqrt(vi[i] + tau2)
+        if !subset[i]
+            ll0 += _selr_dnorm_log(yi[i], yhat[i], sei)
+        else
+            a = (greater ? (yi[i] > st ? 0.0 : _selr_log(delta[1])) : (yi[i] < st ? 0.0 : _selr_log(delta[1]))) +
+                _selr_dnorm_log(yi[i], yhat[i], sei)
+            pn = _selr_pnorm((st - yhat[i]) / sei, greater)
+            ll1 += a - _selr_log(1 - (1 - delta[1]) * pn)
+        end
+    end
+    llval = ll0 + ll1
+    dofit && return (ll=llval, beta=beta, tau2=tau2, delta=delta)
+    -llval
+end
+
 # ---------------------------------------------------------------- the start fit: rma.uni() in R's order
 
 _selr_ddot(x, y) = MvROrder.ddot(length(x), x, y)

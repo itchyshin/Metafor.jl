@@ -915,7 +915,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     meth = x.method
     # The R-order path supports continuous models and the translated stepcon optimizers
     # when the base fit uses supported weighting and variance controls.
-    rstart_ok = _selr_on() && !(type_ in ("stepfun", "trunc", "truncest")) && _selr_supported_start(x)
+    rstart_ok = _selr_on() && !(type_ == "stepfun" && decreasing) && _selr_supported_start(x)
     if !(meth in ("FE", "EE", "CE", "ML"))
         x = try
             with_logger(NullLogger()) do
@@ -1289,6 +1289,8 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
            wiRv=_selr_wi_factory(type_, false))
     llfun0 = if td[:ll] == :cont
         ron ? _selr_ll_cont : _sel_ll_cont
+    elseif td[:ll] == :trunc && ron
+        _selr_ll_trunc
     elseif td[:ll] == :stepfun && ron
         # R's upper-tail qnorm for every optimizer (22 December 2026). It was on for nloptr only, because the pinned case
         # mol3 of runtests_jlfix15.jl (dat.molloy2014, steps 0.05, 0.3, 1) leaves its 1e-5 tolerance with it (se 6.5e-5).

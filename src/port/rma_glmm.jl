@@ -1141,6 +1141,14 @@ function _glmm_fit_cmel(tab, X, fe, qe, QEconv, ml_res, ml_exact, k, p, method, 
     rnlminb(start, f) = with_logger(NullLogger()) do
         NlminbDrmnf.nlminb(start, f; control=rctrl, trace_io=devnull)
     end
+    # R: the ML nlminb() call is inside try(); an error of the objective (integrate(): non-finite function value) is
+    # "Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."
+    rnlminb_ml(start, f) = try
+        rnlminb(start, f)
+    catch e
+        e isa ErrorException || rethrow()
+        throw(ErrorException("Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."))
+    end
     rdens = let ai = round.(Int, tab[:ai]), bi = round.(Int, tab[:bi]), ci = round.(Int, tab[:ci]), di = round.(Int, tab[:di])
         (i, t) -> _glmm_dnoncenhypergeom(ai[i], ai[i] + bi[i], ci[i] + di[i], ai[i] + ci[i], _cexp(_glmm_clamp_logor(t)))
     end
@@ -1149,7 +1157,9 @@ function _glmm_fit_cmel(tab, X, fe, qe, QEconv, ml_res, ml_exact, k, p, method, 
     function rnll_re(par)
         tau2_ = _cexp(par[p + 1]); sd_ = sqrt(tau2_); mu = X * par[1:p]; s_ = 0.0
         for i in 1:k
-            f = t -> (tc = _glmm_clamp_logor(t); rdens(i, tc) * _plot_dnorm_r(tc, mu[i], sd_))
+            # R: integrate() stops when the integrand is not finite ("non-finite function value"); the nlminb() call is inside try()
+            f = t -> (tc = _glmm_clamp_logor(t); v = rdens(i, tc) * _plot_dnorm_r(tc, mu[i], sd_);
+                      isfinite(v) || error("non-finite function value"); v)
             val, _, _ = _qagi(f; epsabs=int_rel, epsrel=int_rel, limit=int_sub)
             s_ += val > 0 ? _clog(val) : -Inf
         end
@@ -1252,9 +1262,10 @@ function _glmm_fit_cmel(tab, X, fe, qe, QEconv, ml_res, ml_exact, k, p, method, 
     fobj = rpath ? rnll_re : par -> _glmm_nll_re(st, X, par; rel_tol=int_rel, subdivisions=int_sub)
     ftight = par -> _glmm_nll_re(st, X, par; rel_tol=min(int_rel, 1e-9), subdivisions=max(int_sub, 200))
     local parm, parm_h, evalsm, okm
+    rml = nothing
     if rpath
         # R: nlminb(start = c(beta, log(tau2 + 0.01)), .dnchg, random = TRUE, control = optCtrl) from the glmer estimates
-        rml = rnlminb(vcat(ml_res.beta, log(ml_res.tau2 + 0.01)), fobj)
+        rml = rnlminb_ml(vcat(ml_res.beta, log(ml_res.tau2 + 0.01)), fobj)
         rml.convergence == 0 || conv_err("ML", "convergence = $(rml.convergence)")
         parm = rml.par; parm_h = parm; evalsm = 0; okm = true
     else
@@ -1263,12 +1274,17 @@ function _glmm_fit_cmel(tab, X, fe, qe, QEconv, ml_res, ml_exact, k, p, method, 
         # Hessian of that noisy objective is rounding noise, and the exact-density Hessian is not positive definite at every noisy end point, so the port keeps
         # evaluating it at the maximum of its own (tight) objective (`parm_h`, the stand-in minimiser started at the CM.AL estimates, as before).
         parm_h, _, evalsm, okm = _glmm_minimize(ftight, vcat(ml_exact.beta, log(ml_exact.tau2 + 0.01)))
-        rml = optimizer == "nlminb" ? rnlminb(vcat(ml_res.beta, log(ml_res.tau2 + 0.01)), rnll_re) : nothing
+        rml = optimizer == "nlminb" ? rnlminb_ml(vcat(ml_res.beta, log(ml_res.tau2 + 0.01)), rnll_re) : nothing
         parm = (rml !== nothing && rml.convergence == 0) ? rml.par : parm_h
     end
     maxfun_lim !== nothing && evalsm > maxfun_lim && conv_err("ML", "ierr = 1")
     (maxit_lim !== nothing && optimizer == "nlminb" && evalsm / (2 * length(parm) + 1) > maxit_lim) && conv_err("ML", "convergence = 1")
-    if !okm && optimizer == "nlminb"
+    if !okm && optimizer == "nlminb" && rml !== nothing && rml.convergence == 0
+        # the stand-in minimiser (which only serves the Hessian) stalled, but R's own call, nlminb() on R's objective from the
+        # glmer estimates, converged: its end point is the fit (R converges here too, e.g. campaign case c00297) and the
+        # Hessian is taken there.
+        parm_h = parm; okm = true
+    elseif !okm && optimizer == "nlminb"
         # the stand-in stalled: run R's own call, nlminb(start = c(beta, log(tau2 + 0.01)), .dnchg, control = optCtrl)
         # from the glmer estimates on R's objective (the PORT routine DRMNF, nlminb_drmnf.jl), with R's convergence check
         nctrl = Pair{String,Float64}[String(kc) => Float64(vc) for (kc, vc) in optCtrl if vc isa Real]
