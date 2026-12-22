@@ -826,6 +826,12 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
             # values gains nothing and moves knife-edge fits (dat with two studies: R's nlminb stops with convergence = 1), so the
             # lme4-order path (glmm_lme4_exact.jl) is not used here.
             cmel_start = measure == "OR" && model == "CM.EL"
+            # lme4's check.response.not.const: glmer() stops with "Response is constant" when all studies have the same
+            # response (the proportion x/n, 0 for n = 0, of a binomial fit; the count of a Poisson fit), and rma.glmm()
+            # then stops. Without it the fit runs to a boundary or returns the FE fit.
+            let yresp = famc === :binom ? [n1v[i] == 0 ? 0.0 : x1[i] / n1v[i] for i in eachindex(x1)] : x1
+                all(==(yresp[1]), yresp) && cannot("ML")
+            end
             ml_res = l4try(() -> cmel_start ? GlmmROrder.without(() -> _l4_cond_ml(famc, linkc, X, x1, n1v, off1, k, p, nAGQ, l4ctrl)) :
                                               _l4_cond_ml(famc, linkc, X, x1, n1v, off1, k, p, nAGQ, l4ctrl))
             ml_res === nothing && cannot("ML")
