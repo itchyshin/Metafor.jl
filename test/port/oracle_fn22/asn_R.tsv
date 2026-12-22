@@ -1,0 +1,43 @@
+asn001	ok	21	2	intrcpt|as.numeric(x)	0x1.320d312451051p-2,-0x1.8b7435134c7ap-5	0x1.ac160b79ae6ep-3,0x1.1e260434032ffp-4	-0x1.8590a89f83d07p+3		 W:3 studies with NAs omitted from model fitting.
+asn002	ok	21	2	intrcpt|as.integer(x)	0x1.2595637654f0ap-2,-0x1.89a0b4b7301ccp-5	0x1.7b78ba3471298p-3,0x1.0b59a51b00eep-4	-0x1.845ad5e770b16p+3		 W:3 studies with NAs omitted from model fitting.
+asn003	ok	23	2	intrcpt|as.integer(z)	0x1.40852e9468956p-3,0x1.2af8ca94f9e01p-7	0x1.84cfe05371c07p-4,0x1.e690b5a555fe4p-4	-0x1.a4a1413417017p+3		 W:1 study with NAs omitted from model fitting.
+asn004	ok	23	2	intrcpt|as.numeric(lg)	0x1.3a02ed1e79be3p-3,0x1.cf6354b00a757p-5	0x1.02fd26ec2dd87p-3,0x1.9b4354015f6ccp-3	-0x1.be27145728feap+3		 W:1 study with NAs omitted from model fitting.
+asn005	ok	23	2	intrcpt|as.integer(lg)	0x1.3a02ed1e79be3p-3,0x1.cf6354b00a757p-5	0x1.02fd26ec2dd87p-3,0x1.9b4354015f6ccp-3	-0x1.be27145728feap+3		 W:1 study with NAs omitted from model fitting.
+asn006	ok	23	2	intrcpt|as.numeric(cat)	0x1.582975a9b1d55p-2,-0x1.0f64309f6a79dp-4	0x1.cd3d70a3ba759p-3,0x1.549ea79c7e775p-4	-0x1.b5413861cb068p+3		 W:1 study with NAs omitted from model fitting.
+asn007	ok	24	2	intrcpt|as.numeric(n)	0x1.1c5b7152138d4p-1,-0x1.3472e5399201cp-3	0x1.a53292973b6c4p-3,0x1.3abb46c8c09a3p-4	-0x1.933f971970b45p+3		
+asn009	ok	21	2	intrcpt|as.numeric(x > 2)	0x1.c96a691769f41p-3,-0x1.5ed9cd036b92dp-4	0x1.46ba9fba8839bp-3,0x1.ab2dcd62fb4cdp-3	-0x1.8a835b09bbedep+3		 W:3 studies with NAs omitted from model fitting.
+asn010	ok	23	2	intrcpt|as.numeric(factor(cat))	0x1.0478160769b8dp-1,-0x1.088225d14d07bp-3	0x1.d9f01e2e4a38ap-3,0x1.55860e2501523p-4	-0x1.9d9cd5921ce3cp+3		 W:1 study with NAs omitted from model fitting.
+asn011	ok	23	2	intrcpt|as.integer(factor(cat))	0x1.0478160769b8dp-1,-0x1.088225d14d07bp-3	0x1.d9f01e2e4a38ap-3,0x1.55860e2501523p-4	-0x1.9d9cd5921ce3cp+3		 W:1 study with NAs omitted from model fitting.
+asn012	ok	23	2	intrcpt|I(as.integer(z) * 2)	0x1.40852e9468956p-3,0x1.2af8ca94f9e01p-8	0x1.84cfe05371c07p-4,0x1.e690b5a555fe4p-5	-0x1.a4a1413417017p+3		 W:1 study with NAs omitted from model fitting.
+asn013	err								infinite or missing values in 'x'
+asn016	err								Processing terminated since k = 0. W:NAs introduced by coercion to integer range
+asn017	ok	24	2	intrcpt|as.numeric(n)	0x1.1c5b7152138d4p-1,-0x1.3472e5399201cp-3	0x1.a53292973b6c4p-3,0x1.3abb46c8c09a3p-4	-0x1.933f971970b45p+3		
+asn018	ok	24	2	intrcpt|as.integer(n)	0x1.1c5b7152138d4p-1,-0x1.3472e5399201cp-3	0x1.a53292973b6c4p-3,0x1.3abb46c8c09a3p-4	-0x1.933f971970b45p+3		
+asn019	ok	21	3	intrcpt|as.numeric(x)|as.integer(x)	0x1.e668c6e4a5a6p-3,0x1.014e97aa7f307p-3,-0x1.530b94f7adb6p-3	0x1.1e407da74108ep-2,0x1.fee840f7c55abp-2,0x1.de82972c6c225p-2	-0x1.7d99923118174p+3		 W:3 studies with NAs omitted from model fitting.
+asn020	err								missing values are not allowed in 'poly'
+asn021	ok	21	2	intrcpt|as.numeric(I(x))	0x1.320d312451051p-2,-0x1.8b7435134c7ap-5	0x1.ac160b79ae6ep-3,0x1.1e260434032ffp-4	-0x1.8590a89f83d07p+3		 W:3 studies with NAs omitted from model fitting.
+asn022	ok	24	2	intrcpt|as.integer(n)	0x1.1c5b7152138d4p-1,-0x1.3472e5399201cp-3	0x1.a53292973b6c4p-3,0x1.3abb46c8c09a3p-4	-0x1.933f971970b45p+3		
+asn023	ok	20	2	intrcpt|as.numeric(lg):x	0x1.59cbb44e0b65dp-3,0x1.4ed7942b3b0ebp-8	0x1.0b4e4f2eba862p-3,0x1.5f14294c005cdp-4	-0x1.851a8ccef9f6dp+3		 W:4 studies with NAs omitted from model fitting.
+asn024	ok	23	2	intrcpt|as.integer(-0.5 * z)	0x1.4b18a6bfb7599p-3,0x1.5ea3a2ad6ffe3p-2	0x1.7e1fb5118ed65p-4,0x1.87edcfdd8012ep-2	-0x1.9547efee27125p+3		 W:1 study with NAs omitted from model fitting.
+asn026	ok	23	2	intrcpt|as.numeric(cat)	0x1.0478160769b8dp-1,-0x1.088225d14d07bp-3	0x1.d9f01e2e4a38ap-3,0x1.55860e2501523p-4	-0x1.9d9cd5921ce3cp+3		 W:1 study with NAs omitted from model fitting.
+asn027	ok	23	2	intrcpt|as.numeric(cat)	0x1.0478160769b8dp-1,-0x1.088225d14d07bp-3	0x1.d9f01e2e4a38ap-3,0x1.55860e2501523p-4	-0x1.9d9cd5921ce3cp+3		 W:1 study with NAs omitted from model fitting.
+asn028	ok	20	4	intrcpt|as.integer(x)|as.integer(z)|as.numeric(w)	0x1.a1407b4166883p-3,-0x1.aa446312a616bp-5,-0x1.05511d946ea1ep-5,0x1.bb114b4de0f2p-6	0x1.b754e2aae2f07p-2,0x1.5d9e38eebdd78p-4,0x1.079a9a000d52cp-3,0x1.df7ff238e2878p-4	-0x1.51848b252e585p+3		 W:4 studies with NAs omitted from model fitting.
+asn029	err								Processing terminated since k = 0. W:NAs introduced by coercion to integer range
+asn030	err								object 'nope' not found
+asn031	ok	24	2	intrcpt|as.integer(c)	-0x1.f730f58c4171dp-6,0x1.29342db56fd69p-3	0x1.13305f3189836p-3,0x1.2107ccfabbfd2p-4	-0x1.903cc0c418fc6p+3		
+asn032	ok	21	2	intrcpt|as.numeric(x)	0x1.320d312451051p-2,-0x1.8b7435134c7ap-5	0x1.ac160b79ae6ep-3,0x1.1e260434032ffp-4	-0x1.8590a89f83d07p+3		 W:3 studies with NAs omitted from model fitting.
+asn033	ok	23	2	intrcpt|as.numeric(factor(lg))	0x1.8c542fe4ee441p-4,0x1.cf6354b00a737p-5	0x1.30498a740d0a1p-2,0x1.9b4354015f6ccp-3	-0x1.be27145728fecp+3		 W:1 study with NAs omitted from model fitting.
+asn034	ok	21	4	intrcpt|as.integer(x > 2)|x|as.integer(x > 2):x	0x1.9f1db554ab92cp-3,0x1.79f85cc826c93p-1,0x1.771ac1b55b0a4p-6,-0x1.e6cecc9ff7f49p-3	0x1.785fbff24f41fp-2,0x1.cc47247ba65e2p-1,0x1.5099b8e5dd6e1p-2,0x1.92b03cd7da71cp-2	-0x1.6ef71698c5ee8p+3		 W:3 studies with NAs omitted from model fitting.
+asn100	ok	20	3	intrcpt|as.numeric(x)|z	0x1.175c120618597p-2,-0x1.8df9451e9fd6dp-5,0x1.9fa0fd9dc348ep-6	0x1.b3f5e97f2e96ap-3,0x1.25f0ac9f3b259p-4,0x1.51e5e59ab80e2p-4	-0x1.5c32fe18e1fb1p+3		 W:4 studies with NAs omitted from model fitting.
+asn101	ok	20	2	intrcpt|I(as.integer(z) + as.numeric(x))	0x1.225245840c038p-2,-0x1.b9c47a9e9ab17p-5	0x1.b40e280c03b3p-3,0x1.2a222d0a4895bp-4	-0x1.646e76f4f2b13p+3		 W:4 studies with NAs omitted from model fitting.
+asn102	ok	23	2	intrcpt|as.integer(z)	0x1.40852e9468956p-3,0x1.2af8ca94f9e01p-7	0x1.84cfe05371c07p-4,0x1.e690b5a555fe4p-4	-0x1.a4a1413417017p+3		 W:1 study with NAs omitted from model fitting.
+asn103	ok	23	2	intrcpt|as.numeric(lg)	0x1.3a02ed1e79be3p-3,0x1.cf6354b00a757p-5	0x1.02fd26ec2dd87p-3,0x1.9b4354015f6ccp-3	-0x1.be27145728feap+3		 W:1 study with NAs omitted from model fitting.
+asn104	ok	20	3	intrcpt|as.integer(cat)|x	0x1.0a68e07e3c452p-1,-0x1.630d0c3acdd08p-4,-0x1.0226941d0d8a5p-4	0x1.4df921f29eafp-2,0x1.8c4271eae5da1p-4,0x1.2758404300d1ep-4	-0x1.6a958a32e9ca5p+3		 W:4 studies with NAs omitted from model fitting.
+asn106	ok	21	4	intrcpt|as.integer(c)|x|as.integer(c):x	0x1.01ed4c77a0212p-1,-0x1.62c67e55cd3dap-3,-0x1.3318154ea469cp-3,0x1.80675d491fccp-4	0x1.79121ee02e718p-2,0x1.bf25a9c77b19cp-3,0x1.c4fdea8be3d47p-4,0x1.1bb57c5e5b342p-4	-0x1.5219412711736p+3		 W:3 studies with NAs omitted from model fitting.
+asn107	ok	21	4	intrcpt|as.numeric(n)|x|as.numeric(n):x	0x1.8a9f917fbf948p+0,-0x1.a7a01f3a11b62p-2,-0x1.4527b8c61436fp-2,0x1.416d3653a2ec2p-4	0x1.44ef96a3291aep-1,0x1.9c3c8b27d5e5fp-3,0x1.8391a380184d9p-3,0x1.05ba59fbdc312p-4	-0x1.2ba824765478cp+3		 W:3 studies with NAs omitted from model fitting.
+asn108	err								object 'nope' not found
+asn109	ok	20	3	intrcpt|as.integer(x > 2)|as.numeric(z > 0)	0x1.341b133ec4361p-3,-0x1.dc785aaa2f811p-4,0x1.efc1a5ac68daep-4	0x1.99a95f6f57148p-3,0x1.afa89efaa79bdp-3,0x1.abeef28cdfcebp-3	-0x1.5bef468c1b64ap+3		 W:4 studies with NAs omitted from model fitting.
+asn110	ok	24	2	intrcpt|sqrt(as.integer(w))	0x1.8dbe53892ab75p-4,0x1.0fe9a182dd2edp-4	0x1.a81bb9c0cd639p-3,0x1.3b00ee914006fp-3	-0x1.c4c1a001ffb1fp+3		
+asn111	ok	23	2	intrcpt|as.integer(z * 1000)	0x1.401fb068ef85ep-3,0x1.cb76e1451f5f6p-15	0x1.78021f486386ap-4,0x1.40a380d38c91p-14	-0x1.9ee6270a77b17p+3		 W:1 study with NAs omitted from model fitting.
+asn112	ok	23	1	as.numeric(z)	0x1.030d1ebf85161p-4	0x1.327450333821fp-4	-0x1.d338283cf43cp+3		 W:1 study with NAs omitted from model fitting.
+asn113	ok	24	2	intrcpt|as.integer(t)	0x1.6c588f6d7358bp-3,0x1.0a389e363372dp-6	0x1.891813dfaff57p-4,0x1.6c6f554ee20f4p-4	-0x1.cad0f7598fb8cp+3		 W:Redundant predictors dropped from the model.

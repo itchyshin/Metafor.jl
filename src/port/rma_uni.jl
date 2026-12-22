@@ -450,6 +450,35 @@ function _f_offset_check(n, data, k)
     return nothing
 end
 
+# R: as.numeric(x) and as.integer(x) of a number, a logical, a factor (its codes) or text that is a number; as.integer cuts
+# toward zero and gives NA outside the range of an integer. Any other text stays a refusal (R: NA with a warning).
+function _f_asnum(n, data, k)
+    f = n[2]
+    (length(n[3]) == 1 && !(n[3][1] isa Tuple && n[3][1][1] === :named)) ||
+        throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: in a formula $f() takes one argument."))
+    a = _f_unparen(n[3][1])
+    v = nothing
+    if a isa String && _f_hascol(data, a)
+        col = _f_rawcol(a, data)
+        if _f_islgl(col) || all(x -> ismissing(x) || x isa Real, col)
+            v = _numcol(col)
+        elseif _f_levels(col) !== nothing
+            lv = _f_levels(col)[1]
+            v = Float64[_f_isna(x) ? NaN : Float64(something(findfirst(==(string(x)), lv), 0)) for x in col]
+        elseif all(x -> ismissing(x) || x isa AbstractString, col)
+            rx = r"^\s*[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?\s*$"
+            all(x -> ismissing(x) || occursin(rx, x), col) ||
+                throw(NotImplementedInPort("$f() of the text variable '$a' is not supported: it holds values that are not plain numbers."))
+            v = Float64[ismissing(x) ? NaN : parse(Float64, strip(x)) for x in col]
+        end
+    elseif a isa Tuple && a[1] === :call && a[2] in ("factor", "as.factor", "relevel", "droplevels")
+        lc = _f_facnode(a, data, k; fn=a[2])
+        v = Float64[ismissing(x) ? NaN : Float64(findfirst(==(x), lc.levels)) for x in lc.vals]
+    end
+    v === nothing && (v = _f_eval(a, data, k))
+    f == "as.integer" && (v = Float64[(isnan(x) || abs(x) >= 2147483648) ? NaN : trunc(x) + 0.0 for x in v])
+    return v
+end
 # R: a logical vector from a comparison or `!` (NA stays NA); TRUE/FALSE are the logical constants
 _f_islglnode(n) = (n = _f_unparen(n); n isa Tuple && ((n[1] === :bin && n[2] in _F_CMP) || (n[1] === :un && n[2] == "!")))
 _f_lgl2num(v) = Float64[ismissing(x) ? NaN : x ? 1.0 : 0.0 for x in v]
@@ -520,6 +549,7 @@ function _f_eval(n, data, k)
         f = n[2]
         f == "I" && length(n[3]) == 1 && !(n[3][1] isa Tuple && n[3][1][1] === :named) && return _f_eval(n[3][1], data, k)     # I() inside an expression
         f == "offset" && return _f_eval(_f_offset_arg(n), data, k)                                                     # offset() inside an expression
+        f in ("as.numeric", "as.integer") && return _f_asnum(n, data, k)
         f in _F_FUNS || throw(NotImplementedInPort("Function '$f' in a formula is not supported."))
         if f == "log"                                   # log(x, base = exp(1))
             xa, ba = _f_log_args(n[3])
@@ -554,7 +584,7 @@ function _f_eval(n, data, k)
 end
 
 # an expression made of numbers and functions only, without a variable
-const _F_FUNS = ("log", "exp", "sqrt", "abs", "log10", "log2", "log1p", "sin", "cos", "tanh", "floor", "ceiling", "round")
+const _F_FUNS = ("log", "exp", "sqrt", "abs", "log10", "log2", "log1p", "sin", "cos", "tanh", "floor", "ceiling", "round", "as.numeric", "as.integer")
 _f_novar(n) = n isa Float64 ||
     (n isa Tuple && (n[1] === :paren ? _f_novar(n[2]) : n[1] === :un ? _f_novar(n[3]) : n[1] === :bin ? _f_novar(n[3]) && _f_novar(n[4]) :
                      n[1] === :call ? (n[2] == "I" || n[2] == "offset" || n[2] in _F_FUNS) && !isempty(n[3]) && all(_f_novar, n[3]) : false))
