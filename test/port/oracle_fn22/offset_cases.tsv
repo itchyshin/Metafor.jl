@@ -1,0 +1,48 @@
+off001	std	~ x + offset(z)	
+off002	std	~ offset(z)	
+off003	std	~ cat + offset(z)	
+off004	std	~ x + offset(x)	
+off005	std	~ x + offset(z):x	
+off006	std	~ x * offset(z)	
+off007	std	~ 0 + cat + offset(z)	
+off008	std	~ x + offset(log(w))	
+off009	std	~ x + offset(w) + offset(z)	
+off010	std	~ x + offset(nope)	
+off011	std	~ x + offset(cat)	
+off012	std	~ x + offset(lg)	
+off013	std	~ x + offset(z, w)	
+off014	std	~ x + offset()	
+off015	std	~ x + offset(z) - offset(z)	
+off016	std	~ x + I(offset(z))	
+off017	std	~ x + log(offset(w))	
+off018	std	~ x + offset(0)	
+off019	std	~ x + offset(1)	
+off020	std	~ x - offset(z)	
+off021	std	~ offset(z) + x + z	
+off022	std	~ x + offset(z) + cat	
+off023	std	~ x + offset(allna)	
+off024	allna	~ x + offset(allna)	
+off025	std	~ (x + z) * offset(w)	
+off026	std	~ x + offset(z)^2	
+off028	std	~ x + offset(c = z)	
+off029	std	~ x + offset(object = z)	
+off030	std	~ x + offset(-z)	
+off031	std	~ x + offset(z + w)	
+off032	std	~ x + offset(factor(cat))	
+off033	std	~ x + offset(poly(z, 2))	
+off034	std	~ cat * offset(z)	
+off035	std	~ x + Offset(z)	
+off036	std	~ x + offset(z)/x	
+off037	std	~ offset(z) - 1	
+off038	std	~ 0 + offset(z)	
+off039	std	~ offset(z):cat + x	
+off040	std	~ x + offset(1:3)	
+off041	std	~ x + offset(sum)	
+off042	std	~ x + (offset(z))	
+off043	std	~ 0 + offset(z) + cat	
+off044	std	~ x + offset(I(z^2))	
+off045	std	~ x + offset(pi)	
+off046	std	~ x + offset(NA)	
+off047	std	~ x + offset(NULL)	
+off048	std	~ x + offset("a")	
+off049	std	~ x + offset(one)	

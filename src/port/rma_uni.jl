@@ -193,17 +193,30 @@ function _f_tokenize(s::AbstractString)
         c = s[i]
         if isspace(c)
             i = nextind(s, i)
+        elseif c == '0' && i < n && s[nextind(s, i)] in "xX" && (m = match(r"^0[xX](?:[0-9a-fA-F]+\.?[0-9a-fA-F]*|\.[0-9a-fA-F]+)(?:[pP][+-]?\d+)?L?", SubString(s, i))) !== nothing
+            # R: a hexadecimal constant, 0x2 or 0x1p3; a trailing L marks an integer
+            txt = rstrip(m.match, 'L'); occursin(r"[pP]", txt) || (txt *= "p0")
+            push!(toks, parse(Float64, txt)); i += length(m.match)
         elseif isdigit(c) || (c == '.' && i < n && isdigit(s[nextind(s, i)]))
-            m = match(r"^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?", SubString(s, i))
-            push!(toks, parse(Float64, m.match)); i += length(m.match)
+            m = match(r"^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?L?", SubString(s, i))      # R: 2L is the integer 2
+            push!(toks, parse(Float64, rstrip(m.match, 'L'))); i += length(m.match)
         elseif isletter(c) || c == '.' || c == '_'
             j = i
             while j <= n && (isletter(s[j]) || isdigit(s[j]) || s[j] in "._")
                 j = nextind(s, j)
             end
             push!(toks, String(s[i:prevind(s, j)])); i = j
+        elseif c == '<' && i < n && s[nextind(s, i)] == '-'
+            throw(NotImplementedInPort("The assignment '<-' in a formula is not supported."))        # R reads x<-2 as an assignment
+        elseif c in "<>=!" && i < n && s[nextind(s, i)] == '=' && c != '='
+            push!(toks, string(c, '=')); i += 2
         elseif c == '=' && i < n && s[nextind(s, i)] == '='
-            throw(NotImplementedInPort("The operator '==' in a formula is not supported."))
+            push!(toks, "=="); i += 2
+        elseif c in "<>!"
+            push!(toks, string(c)); i = nextind(s, i)
+        elseif c == '%'                              # R: %in% (nesting); any other %op% is a function of the user's
+            startswith(SubString(s, i), "%in%") || throw(NotImplementedInPort("Formula character '%' is not supported."))
+            push!(toks, "%in%"); i += 4
         elseif c in "+-*/^:(),=~"
             push!(toks, string(c)); i = nextind(s, i)
         elseif c == '"' || c == '\''                 # a string constant, e.g. in factor(x, levels = c("b", "a"))
@@ -221,7 +234,9 @@ function _f_tokenize(s::AbstractString)
     return toks
 end
 
-const _F_PREC = Dict("+" => 1, "-" => 1, "*" => 2, "/" => 2, ":" => 3, "^" => 4)
+# R: binary operators from the loosest: comparisons (1), + - (2), * / (3), %in% (4), : (5), ^ (6); a sign binds tighter than `:`
+const _F_CMP = ("<", ">", "<=", ">=", "==", "!=")
+const _F_PREC = Dict("<" => 1, ">" => 1, "<=" => 1, ">=" => 1, "==" => 1, "!=" => 1, "+" => 2, "-" => 2, "*" => 3, "/" => 3, "%in%" => 4, ":" => 5, "^" => 6)
 
 mutable struct _FParser
     t::Vector{Any}
@@ -238,9 +253,11 @@ function _f_atom(p::_FParser)
         _fpeek(p) == ")" || throw(ArgumentError("Invalid formula: missing ')'."))
         p.i += 1
         return (:paren, e)
+    elseif t == "!"                                        # R: `!` is looser than every other operator here, !x > 2 is !(x > 2)
+        return (:un, t, _f_expr(p, 0))
     elseif t == "-" || t == "+"
-        return (:un, t, _f_expr(p, 3))                  # R: ^ binds more tightly than a unary sign, -z^2 is -(z^2)
-    elseif t isa String && !(t in ("+", "-", "*", "/", "^", ":", ")", ",", "=", "~"))
+        return (:un, t, _f_expr(p, 5))                  # R: ^ binds more tightly than a unary sign, -z^2 is -(z^2)
+    elseif t isa String && !(t in ("+", "-", "*", "/", "^", ":", "%in%", ")", ",", "=", "~", "<", ">", "<=", ">=", "==", "!="))
         if _fpeek(p) == "("
             p.i += 1
             args = Any[]
@@ -272,6 +289,8 @@ function _f_expr(p::_FParser, minprec::Int)
         (op isa String && haskey(_F_PREC, op)) || break
         pr = _F_PREC[op]
         pr > minprec || break
+        # R: the comparisons do not chain, x < 2 < 3 is a syntax error
+        op in _F_CMP && lhs isa Tuple && lhs[1] === :bin && lhs[2] in _F_CMP && throw(ArgumentError("Invalid formula."))
         p.i += 1
         rhs = _f_expr(p, op == "^" ? pr - 1 : pr)      # ^ is right-associative
         lhs = (:bin, op, lhs, rhs)
@@ -297,7 +316,7 @@ function _f_deparse(n)
         return n[2] * "(" * join((_f_deparse(a) for a in n[3]), ", ") * ")"
     else
         op = n[2]
-        sp = op in ("+", "-", "*") ? " " : ""
+        sp = op in ("+", "-", "*", "%in%", "<", ">", "<=", ">=", "==", "!=") ? " " : ""
         return _f_deparse(n[3]) * sp * op * sp * _f_deparse(n[4])
     end
 end
@@ -313,8 +332,11 @@ function _f_terms(n)
         return _f_terms(n[2])
     elseif n isa Tuple && n[1] === :un                 # R: `~ -1 + x` removes the intercept, `~ -x` removes a term
         n[2] == "+" && return _f_terms(n[3])
-        _f_unparen(n[3]) isa Float64 && return Vector{Any}[], !_f_const01(_f_unparen(n[3]))
-        return Vector{Any}[], nothing
+        n[2] == "!" && return Vector{Any}[Any[n]], nothing        # a variable of its own, which _f_var refuses
+        # R: a minus deletes whatever follows from nothing (it has no terms, `--x` has none either), the operand is still
+        # checked (`-(g)^x` stops), and the intercept marker of the operand flips: `-1` no intercept, `-(-1)` and `-0` one
+        _, iu = _f_terms(n[3])
+        return Vector{Any}[], (iu === nothing ? nothing : !iu)
     elseif n isa Tuple && n[1] === :bin && n[2] == "+"
         tl, il = _f_terms(n[3]); tr, ir = _f_terms(n[4])
         return _f_uniq(vcat(tl, tr)), (ir !== nothing ? ir : il)
@@ -325,11 +347,7 @@ function _f_terms(n)
         end
         tr, ir = _f_terms(n[4])
         keys_r = Set(_f_tkey.(tr))
-        return [t for t in tl if !(_f_tkey(t) in keys_r)], (ir === true ? false : il)      # `- (z + 1)` also removes the intercept
-    elseif n isa Tuple && n[1] === :bin && n[2] in ("*", "/") &&
-           (_f_unparen(n[3]) == 0 || _f_unparen(n[4]) == 0 || _f_unparen(n[3]) == 1)
-        # R has rules of its own here (`~ x*0` is x without an intercept, `~ 1*x` is the intercept alone)
-        throw(NotImplementedInPort("Formula term '$(_f_deparse(n))' is not supported: the number $(_f_deparse(_f_unparen(n[3]) isa Float64 ? _f_unparen(n[3]) : _f_unparen(n[4]))) as an operand of '$(n[2])'."))
+        return [t for t in tl if !(_f_tkey(t) in keys_r)], (ir !== nothing ? !ir : il)      # R: the marker of the right operand flips, `- (z + 1)` removes the intercept, `- (z - 1)` puts it back
     # R: an intercept removed or put back inside an operand (`~ z*(x - 1)`, `~ (z - 1)/x`) holds for the whole formula
     elseif n isa Tuple && n[1] === :bin && n[2] == "*"
         tl, il = _f_terms(n[3]); tr, ir = _f_terms(n[4])
@@ -338,6 +356,12 @@ function _f_terms(n)
     elseif n isa Tuple && n[1] === :bin && n[2] == ":"
         tl, il = _f_terms(n[3]); tr, ir = _f_terms(n[4])
         return _f_uniq([_f_merge(a, b) for a in tl for b in tr]), (ir !== nothing ? ir : il)
+    elseif n isa Tuple && n[1] === :bin && n[2] == "%in%"
+        # R (InTerms): every term on the left is joined with all the variables of the right together, `x %in% (a + b)` is x:a:b
+        tl, il = _f_terms(n[3]); tr, ir = _f_terms(n[4])
+        allr = Any[]
+        for t in tr; allr = _f_merge(allr, t); end
+        return _f_uniq([_f_merge(a, allr) for a in tl]), (ir !== nothing ? ir : il)
     elseif n isa Tuple && n[1] === :bin && n[2] == "/"
         # nesting: a/b = a + a:b, where the second term crosses every variable of `a` with each term of `b`
         tl, il = _f_terms(n[3]); tr, ir = _f_terms(n[4])
@@ -403,21 +427,132 @@ function _f_uniq(ts)
     return out
 end
 
+# R: offset(object) is the identity function; its argument may be named `object` (partial names too). In a formula a term
+# that contains an offset is dropped from the model matrix, but the offset is still evaluated.
+_f_isoffset(a) = a isa Tuple && a[1] === :call && a[2] == "offset"
+function _f_offset_arg(n)
+    args = n[3]
+    isempty(args) && throw(ErrorException("argument \"object\" is missing, with no default"))
+    length(args) > 1 && throw(ErrorException("unused argument ($(_f_deparse(args[2])))"))
+    a = args[1]
+    if a isa Tuple && a[1] === :named
+        (a[2] isa String && !isempty(a[2]) && startswith("object", a[2])) || throw(ErrorException("unused argument ($(_f_deparse(a)))"))
+        a = a[3]
+    end
+    return a
+end
+# evaluates the argument of offset() as R's model.frame() would, and stops where R stops
+function _f_offset_check(n, data, k)
+    a = _f_unparen(_f_offset_arg(n))
+    if a isa Tuple && (a[1] === :bin || a[1] === :un)
+        _f_eval(a, data, k)
+    else
+        _f_var(a, data, k)
+    end
+    return nothing
+end
+
+# R: as.numeric(x) and as.integer(x) of a number, a logical, a factor (its codes) or text that is a number; as.integer cuts
+# toward zero and gives NA outside the range of an integer. Any other text stays a refusal (R: NA with a warning).
+function _f_asnum(n, data, k)
+    f = n[2]
+    (length(n[3]) == 1 && !(n[3][1] isa Tuple && n[3][1][1] === :named)) ||
+        throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: in a formula $f() takes one argument."))
+    a = _f_unparen(n[3][1])
+    v = nothing
+    if a isa String && _f_hascol(data, a)
+        col = _f_rawcol(a, data)
+        if _f_islgl(col) || all(x -> ismissing(x) || x isa Real, col)
+            v = _numcol(col)
+        elseif _f_levels(col) !== nothing
+            lv = _f_levels(col)[1]
+            v = Float64[_f_isna(x) ? NaN : Float64(something(findfirst(==(string(x)), lv), 0)) for x in col]
+        elseif all(x -> ismissing(x) || x isa AbstractString, col)
+            rx = r"^\s*[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?\s*$"
+            all(x -> ismissing(x) || occursin(rx, x), col) ||
+                throw(NotImplementedInPort("$f() of the text variable '$a' is not supported: it holds values that are not plain numbers."))
+            v = Float64[ismissing(x) ? NaN : parse(Float64, strip(x)) for x in col]
+        end
+    elseif a isa Tuple && a[1] === :call && a[2] in ("factor", "as.factor", "relevel", "droplevels")
+        lc = _f_facnode(a, data, k; fn=a[2])
+        v = Float64[ismissing(x) ? NaN : Float64(findfirst(==(x), lc.levels)) for x in lc.vals]
+    end
+    v === nothing && (v = _f_eval(a, data, k))
+    f == "as.integer" && (v = Float64[(isnan(x) || abs(x) >= 2147483648) ? NaN : trunc(x) + 0.0 for x in v])
+    return v
+end
+# R: a logical vector from a comparison or `!` (NA stays NA); TRUE/FALSE are the logical constants
+_f_islglnode(n) = (n = _f_unparen(n); n isa Tuple && ((n[1] === :bin && n[2] in _F_CMP) || (n[1] === :un && n[2] == "!")))
+_f_lgl2num(v) = Float64[ismissing(x) ? NaN : x ? 1.0 : 0.0 for x in v]
+# an operand of a comparison: (:num, Float64 with NaN for NA) | (:lgl, Bool or missing) | (:str, String or missing)
+function _f_operand(n, data, k)
+    n = _f_unparen(n)
+    if n isa String
+        n in ("TRUE", "FALSE") && return :lgl, Union{Missing,Bool}[n == "TRUE" for _ in 1:k]
+        if _f_hascol(data, n)
+            col = _f_rawcol(n, data)
+            _f_islgl(col) && return :lgl, Union{Missing,Bool}[ismissing(x) ? missing : x for x in col]
+            all(x -> ismissing(x) || x isa Real, col) && return :num, _numcol(col)
+            lv = _f_levels(col)
+            (lv !== nothing || all(x -> ismissing(x) || x isa AbstractString, col)) &&
+                return :str, Union{Missing,String}[_f_isna(x) ? missing : string(x) for x in col]
+            throw(NotImplementedInPort("Variable '$n' cannot be used in a comparison in a formula."))
+        end
+        return :num, _f_eval(n, data, k)
+    elseif n isa Tuple && n[1] === :str
+        return :str, Union{Missing,String}[n[2] for _ in 1:k]
+    elseif _f_islglnode(n)
+        return :lgl, _f_lglvec(n, data, k)
+    end
+    return :num, _f_eval(n, data, k)
+end
+function _f_lglvec(n, data, k)
+    n = _f_unparen(n)
+    if n[1] === :un                                         # `!`
+        kd, v = _f_operand(n[3], data, k)
+        kd === :str && throw(ErrorException("invalid argument type"))
+        kd === :num && return Union{Missing,Bool}[isnan(x) ? missing : x == 0 for x in v]
+        return Union{Missing,Bool}[ismissing(x) ? missing : !x for x in v]
+    end
+    op = n[2]
+    ka, va = _f_operand(n[3], data, k); kb, vb = _f_operand(n[4], data, k)
+    if ka === :str || kb === :str
+        # character comparison with an ordering depends on the locale, and a number against text is compared as text
+        (ka === :str && kb === :str && op in ("==", "!=")) ||
+            throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: only == and != compare text, and only with text."))
+        return Union{Missing,Bool}[(ismissing(x) || ismissing(y)) ? missing : (op == "==" ? x == y : x != y) for (x, y) in zip(va, vb)]
+    end
+    num(kd, v) = kd === :lgl ? Float64[ismissing(x) ? NaN : x ? 1.0 : 0.0 for x in v] : v
+    a = num(ka, va); b = num(kb, vb)
+    length(a) == length(b) || throw(ErrorException("variable lengths differ (found for '$(_f_deparse(n[4]))')"))
+    f = op == "<" ? (<) : op == ">" ? (>) : op == "<=" ? (<=) : op == ">=" ? (>=) : op == "==" ? (==) : (!=)
+    return Union{Missing,Bool}[(isnan(x) || isnan(y)) ? missing : f(x, y) for (x, y) in zip(a, b)]
+end
+# is there a column of this name in the data
+function _f_hascol(data, v)
+    data === nothing && return false
+    return try; data[Symbol(v)]; true; catch; false; end
+end
+
 # numeric evaluation of an expression tree (columns of `data`); NA = NaN
 function _f_eval(n, data, k)
     if n isa Float64
         return fill(n, k)
     elseif n isa String
+        n == "pi" && !_f_hascol(data, "pi") && return fill(Float64(pi), k)       # R: pi, unless the data have a column named pi
         return _f_col(n, data)
     elseif n[1] === :str || n[1] === :named
         throw(NotImplementedInPort("'$(_f_deparse(n))' cannot be used as a term or inside an expression of a formula."))
     elseif n[1] === :paren
         return _f_eval(n[2], data, k)
     elseif n[1] === :un
+        n[2] == "!" && return _f_lgl2num(_f_lglvec(n, data, k))
         v = _f_eval(n[3], data, k); return n[2] == "-" ? -v : v
     elseif n[1] === :call
         f = n[2]
         f == "I" && length(n[3]) == 1 && !(n[3][1] isa Tuple && n[3][1][1] === :named) && return _f_eval(n[3][1], data, k)     # I() inside an expression
+        f == "offset" && return _f_eval(_f_offset_arg(n), data, k)                                                     # offset() inside an expression
+        f in ("as.numeric", "as.integer") && return _f_asnum(n, data, k)
         f in _F_FUNS || throw(NotImplementedInPort("Function '$f' in a formula is not supported."))
         if f == "log"                                   # log(x, base = exp(1))
             xa, ba = _f_log_args(n[3])
@@ -442,6 +577,8 @@ function _f_eval(n, data, k)
                   "cos" => cos, "tanh" => tanh, "floor" => floor, "ceiling" => ceil, "round" => round)[f]
         # R: NaN outside the domain, where Julia throws (sin(Inf) is NaN); round() is half to even, as in Julia
         return Float64[(x < 0 && f in ("log", "sqrt", "log10", "log2")) || (f == "log1p" && x < -1) || (f in ("sin", "cos") && isinf(x)) ? NaN : fn(x) for x in _f_eval(n[3][1], data, k)]
+    elseif n[2] in _F_CMP
+        return _f_lgl2num(_f_lglvec(n, data, k))
     else
         a = _f_eval(n[3], data, k); b = _f_eval(n[4], data, k); op = n[2]
         return op == "+" ? a .+ b : op == "-" ? a .- b : op == "*" ? a .* b : op == "/" ? a ./ b :
@@ -450,10 +587,11 @@ function _f_eval(n, data, k)
 end
 
 # an expression made of numbers and functions only, without a variable
-const _F_FUNS = ("log", "exp", "sqrt", "abs", "log10", "log2", "log1p", "sin", "cos", "tanh", "floor", "ceiling", "round")
-_f_novar(n) = n isa Float64 ||
-    (n isa Tuple && (n[1] === :paren ? _f_novar(n[2]) : n[1] === :un ? _f_novar(n[3]) : n[1] === :bin ? _f_novar(n[3]) && _f_novar(n[4]) :
-                     n[1] === :call ? (n[2] == "I" || n[2] in _F_FUNS) && !isempty(n[3]) && all(_f_novar, n[3]) : false))
+const _F_FUNS = ("log", "exp", "sqrt", "abs", "log10", "log2", "log1p", "sin", "cos", "tanh", "floor", "ceiling", "round", "as.numeric", "as.integer")
+# (`pi` is the constant, unless the data have a column of that name)
+_f_novar(n, data=nothing) = n isa Float64 || (n isa String && n == "pi" && !_f_hascol(data, "pi")) ||
+    (n isa Tuple && (n[1] === :paren ? _f_novar(n[2], data) : n[1] === :un ? _f_novar(n[3], data) : n[1] === :bin ? _f_novar(n[3], data) && _f_novar(n[4], data) :
+                     n[1] === :call ? (n[2] == "I" || n[2] == "offset" || n[2] in _F_FUNS) && !isempty(n[3]) && all(a -> _f_novar(a, data), n[3]) : false))
 
 # R: log(x, base) is log(x)/log(base), computed by log10() or log2() for the bases 10 and 2; NaN stays NaN
 _f_rlog(x) = isnan(x) ? NaN : x > 0 ? log(x) : x == 0 ? -Inf : NaN
@@ -544,11 +682,13 @@ function _f_var(n, data, k; full=false)
     elseif n isa Tuple && n[1] === :call && n[2] in ("factor", "as.factor")
         isempty(n[3]) && throw(ArgumentError("$(n[2])() needs a variable."))
         a = n[3][1]
-        a isa String || throw(NotImplementedInPort("factor() of an expression is not supported."))
-        col = _f_rawcol(a, data)
+        (a isa String || _f_islglnode(a)) || throw(NotImplementedInPort("factor() of an expression is not supported."))
+        col = a isa String ? _f_rawcol(a, data) : _f_lglvec(a, data, k)
         n[2] == "as.factor" && length(n[3]) > 1 && throw(ArgumentError("unused argument ($(_f_deparse(n[3][2]))) in '$(_f_deparse(n))'"))
         # R: factor() drops the unused levels of a factor, as.factor() keeps them
         return _f_factor(col, _f_deparse(n), full; asnum=true, drop=(n[2] == "factor"), _f_factor_opts(n)...)
+    elseif n isa Tuple && n[1] === :call && n[2] in ("relevel", "droplevels")
+        return _f_factor(_f_facnode(n, data, k), _f_deparse(n), full; drop=false)
     elseif n isa Tuple && n[1] === :call && n[2] == "poly"
         x = _f_eval(n[3][1], data, k)
         # R: poly(x, 2), poly(x, degree = 2), poly(x) (degree 1); the named form may stand anywhere after x
@@ -597,11 +737,100 @@ function _f_var(n, data, k; full=false)
         isI = n isa Tuple && n[1] === :call && n[2] == "I"
         isI && length(n[3]) != 1 && throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: I() takes one expression."))
         inner = isI ? n[3][1] : n
+        if isI && _f_islglnode(inner)                                       # R: I(x > 2) is a logical, a factor with the levels FALSE and TRUE
+            return _f_factor(_f_lglvec(inner, data, k), _f_deparse(n), full; lgl=true)
+        end
         if isI && inner isa String && _f_islgl(_f_rawcol(inner, data))     # R: I(<logical>) stays a logical
             return _f_factor(_f_rawcol(inner, data), _f_deparse(n), full; lgl=true)
         end
         return [_f_eval(inner, data, k)], [_f_deparse(n)], false
     end
+end
+
+# the factor that an expression stands for (a factor column, factor(), as.factor(), relevel(), droplevels()), as a column
+# with its levels and its "ordered" class; `fn` names the calling function for R's error
+function _f_facnode(n, data, k; fn="relevel")
+    n = _f_unparen(n)
+    if n isa String
+        col = _f_rawcol(n, data)
+        lv = _f_levels(col)
+        if lv === nothing
+            nz = [x for x in col if !_f_isna(x)]
+            cls = all(x -> x isa Bool, nz) ? "logical" : all(x -> x isa Real, nz) ? "numeric" : "character"
+            fn == "relevel" && throw(ErrorException("'relevel' only for (unordered) factors"))
+            throw(ErrorException("no applicable method for 'droplevels' applied to an object of class \"$cls\""))
+        end
+        return _LevelCol(Union{Missing,String}[_f_isna(x) ? missing : string(x) for x in col], String[l for l in lv[1]], lv[2])
+    elseif n isa Tuple && n[1] === :call && n[2] in ("factor", "as.factor")
+        isempty(n[3]) && throw(ArgumentError("$(n[2])() needs a variable."))
+        a = n[3][1]
+        label = _f_deparse(n)
+        cs, ns, _ = _f_var(n, data, k; full=true)          # the full set of dummies carries the levels and the membership
+        lv = String[nm[length(label)+1:end] for nm in ns]
+        vals = Union{Missing,String}[]
+        for i in 1:k
+            j = findfirst(c -> c[i] == 1.0, cs)
+            push!(vals, j === nothing ? missing : lv[j])
+        end
+        ord = false
+        if a isa String
+            opt = _f_factor_opts(n).ordered
+            decl = _f_levels(_f_rawcol(a, data))
+            ord = opt !== nothing ? opt : (decl !== nothing && decl[2])
+        end
+        return _LevelCol(vals, lv, ord)
+    elseif n isa Tuple && n[1] === :call && n[2] in ("relevel", "droplevels")
+        return _f_relevel_node(n, data, k)
+    end
+    throw(NotImplementedInPort("'$(_f_deparse(n))' as the argument of $fn() is not supported in a formula."))
+end
+# relevel(x, ref) and droplevels(x) of a factor, as R does
+function _f_relevel_node(n, data, k)
+    args = n[3]
+    if n[2] == "droplevels"
+        (length(args) == 1 && !(args[1] isa Tuple && args[1][1] === :named && args[1][2] != "x")) ||
+            throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: in a formula droplevels() takes the factor only."))
+        x = args[1] isa Tuple && args[1][1] === :named ? args[1][3] : args[1]
+        f = _f_facnode(x, data, k; fn="droplevels")
+        present = Set(skipmissing(f.vals))
+        return _LevelCol(f.vals, String[l for l in f.levels if l in present], f.ordered)
+    end
+    # relevel(x, ref): matched by name (the name `ref` may be shortened), then by position
+    slot = Any[nothing, nothing]; rest = Any[]
+    for a in args
+        if a isa Tuple && a[1] === :named
+            j = a[2] == "x" ? 1 : (a[2] isa String && !isempty(a[2]) && startswith("ref", a[2])) ? 2 : 0
+            j == 0 && throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: relevel() takes x and ref."))
+            slot[j] === nothing || throw(ErrorException("formal argument \"$(j == 1 ? "x" : "ref")\" matched by multiple actual arguments"))
+            slot[j] = a[3]
+        else
+            push!(rest, a)
+        end
+    end
+    for j in 1:2
+        slot[j] === nothing && !isempty(rest) && (slot[j] = popfirst!(rest))
+    end
+    isempty(rest) || throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: relevel() takes x and ref."))
+    slot[1] === nothing && throw(ErrorException("argument \"x\" is missing, with no default"))
+    f = _f_facnode(slot[1], data, k; fn="relevel")
+    f.ordered && throw(ErrorException("'relevel' only for unordered factors"))
+    slot[2] === nothing && throw(ErrorException("argument \"ref\" is missing, with no default"))
+    r = _f_lit(slot[2])
+    length(r) == 1 || throw(ErrorException("'ref' must be of length one"))
+    r = r[1]
+    nl = length(f.levels)
+    if r isa AbstractString
+        ref = findfirst(==(r), f.levels)
+        ref === nothing && throw(ErrorException("'ref' must be an existing level"))
+    elseif ismissing(r)
+        throw(ErrorException("'ref' must be an existing level"))
+    elseif r isa Real && !(r isa Bool) && isinteger(r)
+        ref = Int(r)
+        (ref < 1 || ref > nl) && throw(ErrorException("ref = $ref must be in 1L:$nl"))
+    else
+        throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: 'ref' must be a level or a whole number."))
+    end
+    return _LevelCol(f.vals, String[f.levels[ref]; f.levels[[i for i in 1:nl if i != ref]]], false)
 end
 
 # a factor with declared levels and R's "ordered" class (used for the reference grid of emmprep())
@@ -772,6 +1001,7 @@ function _formula_matrix(f::AbstractString, data)
     tree = _f_expr(p, 0)
     p.i > length(toks) || throw(ArgumentError("Invalid formula."))
     terms, ic = _f_terms(tree)
+    terms = [t for t in terms if !any(_f_isoffset, t)]          # R: a term with an offset is not in the model matrix
     intercept = ic === nothing ? true : ic
     # the sign of an explicit 0 / -1 is handled in _f_terms; a bare "+ 0" gives ic == false
     # R orders the variables of an interaction by their first appearance in the formula (`~ x + f:x` names the
@@ -784,7 +1014,10 @@ function _formula_matrix(f::AbstractString, data)
     # R: an expression without a variable, `I(1)` or `log(2)`, has length 1. Next to a variable of the data model.frame()
     # stops; alone it gives a model matrix of one row, which the fitter then refuses.
     anodes = _f_atomnodes!(Any[], tree)
-    len1 = Bool[_f_novar(a) for a in anodes]
+    # R (measured, 5.3-4): a model with no term but an intercept does not check its variables at all (`~ -tanh(1)`,
+    # `~ 1 + -droplevels(b):tanh(0)` give the intercept-only fit); with a term, or without the intercept, every variable is checked.
+    every = !isempty(terms) || !intercept
+    len1 = every ? Bool[_f_novar(a, data) for a in anodes] : Bool[]
     if any(len1)
         all(len1) || throw(ErrorException("variable lengths differ (found for '$(_f_deparse(anodes[findfirst(!=(len1[1]), len1)]))')"))
         k = 1
@@ -793,13 +1026,11 @@ function _formula_matrix(f::AbstractString, data)
     # R (model.frame, model.matrix): every variable of the formula is checked, also one of a removed term, so a
     # factor with fewer than two levels stops the call
     used = Set(_f_deparse(a) for t in terms for a in t)
-    for a in _f_atomnodes!(Any[], tree)
+    for a in anodes
         _f_deparse(a) in used && continue
-        try
-            _f_var(a, data, k)
-        catch e
-            e isa ErrorException && startswith(e.msg, "contrasts can be applied") && rethrow()
-        end
+        _f_isoffset(a) && (_f_offset_check(a, data, k); continue)       # R: the offset is evaluated, and an error in it stops
+        every || continue
+        _f_var(a, data, k)                                              # an error in a variable of a deleted term stops, as in R
     end
     isfac = Dict{String,Bool}()
     for t in terms, a in t
@@ -1551,6 +1782,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
     znames = _dotnames(znames)
     if isls
         Zm === nothing && throw(ArgumentError("Empty scale model."))
+        size(Zm, 2) == 0 && throw(ErrorException("0 x 0 matrix"))         # R: a scale model without columns (`~ 0`, `~ -1`, `~ x:0`) stops
         size(Zm, 1) == k_all || throw(ArgumentError("Number of rows in the model matrix specified via the 'scale' argument ($(size(Zm, 1))) does not match the length of the outcome vector ($k_all)."))
     end
     if slab !== nothing

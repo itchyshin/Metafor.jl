@@ -1,0 +1,89 @@
+cmp001	ok	21	2	intrcpt|I(x > 2)TRUE	0x1.c96a691769f41p-3,-0x1.5ed9cd036b92dp-4	0x1.46ba9fba8839bp-3,0x1.ab2dcd62fb4cdp-3	-0x1.8a835b09bbedep+3		 W:3 studies with NAs omitted from model fitting.
+cmp002	ok	21	2	intrcpt|I(x >= 3.25)TRUE	0x1.1879cf38543e6p-2,-0x1.9ca6a7fc875d5p-3	0x1.27b357d58bc67p-3,0x1.a257c02cf1567p-3	-0x1.7d38c1e3b25bep+3		 W:3 studies with NAs omitted from model fitting.
+cmp003	ok	20	3	intrcpt|I(x < 2)TRUE|z	0x1.07b276055eb88p-4,0x1.b57d4699cfd7bp-3,0x1.3e4323ec73cb7p-6	0x1.15f6e15319194p-3,0x1.c4f38c94f7e64p-3,0x1.511df8c9e449ep-4	-0x1.54ab3332c23cdp+3		 W:4 studies with NAs omitted from model fitting.
+cmp004	ok	21	2	intrcpt|I(x <= 2)TRUE	0x1.19fd8295b42a9p-3,0x1.5ed9cd036b93bp-4	0x1.1330d97299dc2p-3,0x1.ab2dcd62fb4cdp-3	-0x1.8a835b09bbeep+3		 W:3 studies with NAs omitted from model fitting.
+cmp005	ok	21	2	intrcpt|I(x == 3.25)TRUE	0x1.83b6f92845827p-3,-0x1.d56d3d14b1d5cp-4	0x1.c3009a15a9587p-4,0x1.2d015f110b3p-2	-0x1.8a15242137702p+3		 W:3 studies with NAs omitted from model fitting.
+cmp006	ok	21	2	intrcpt|I(x != 3.25)TRUE	0x1.3200b53bd92e3p-4,0x1.d56d3d14b1d55p-4	0x1.17172da9d4edep-2,0x1.2d015f110b3p-2	-0x1.8a15242137702p+3		 W:3 studies with NAs omitted from model fitting.
+cmp007	ok	21	1	intrcpt	0x1.62ad25bbc01dfp-3	0x1.9926d329183a7p-4	-0x1.918f508430cb8p+3		 W:3 studies with NAs omitted from model fitting.
+cmp008	ok	23	2	intrcpt|I(!lg)TRUE	0x1.addbc24a7c5bbp-3,-0x1.cf6354b00a763p-5	0x1.3f78b20e793aep-3,0x1.9b4354015f6cep-3	-0x1.be27145728feap+3		 W:1 study with NAs omitted from model fitting.
+cmp009	ok	23	2	intrcpt|I(lg == TRUE)TRUE	0x1.3a02ed1e79be3p-3,0x1.cf6354b00a757p-5	0x1.02fd26ec2dd87p-3,0x1.9b4354015f6ccp-3	-0x1.be27145728feap+3		 W:1 study with NAs omitted from model fitting.
+cmp010	ok	23	2	intrcpt|I(cat == "a")TRUE	0x1.2984dd166999p-3,0x1.053b502b10c85p-3	0x1.c378cda58d639p-4,0x1.e7b174f52e781p-3	-0x1.baef979face52p+3		 W:1 study with NAs omitted from model fitting.
+cmp011	ok	23	2	intrcpt|I(cat != "a")TRUE	0x1.176016a0bd307p-2,-0x1.053b502b10c7cp-3	0x1.b04e2ca923a26p-3,0x1.e7b174f52e77dp-3	-0x1.baef979face52p+3		 W:1 study with NAs omitted from model fitting.
+cmp012	ok	23	2	intrcpt|I(cat == "a")TRUE	0x1.2984dd166999p-3,0x1.053b502b10c85p-3	0x1.c378cda58d639p-4,0x1.e7b174f52e781p-3	-0x1.baef979face52p+3		 W:1 study with NAs omitted from model fitting.
+cmp013	ok	21	2	intrcpt|factor(x > 2)TRUE	0x1.c96a691769f41p-3,-0x1.5ed9cd036b92dp-4	0x1.46ba9fba8839bp-3,0x1.ab2dcd62fb4cdp-3	-0x1.8a835b09bbedep+3		 W:3 studies with NAs omitted from model fitting.
+cmp014	err								contrasts can be applied only to factors with 2 or more levels
+cmp015	ok	21	1	intrcpt	0x1.62ad25bbc01dfp-3	0x1.9926d329183a7p-4	-0x1.918f508430cb8p+3		 W:3 studies with NAs omitted from model fitting.
+cmp016	ok	20	2	intrcpt|I(x > z)TRUE	0x1.00a0717727fe8p-5,0x1.24f36c079b57fp-3	0x1.dd372dc25e2ddp-3,0x1.09d02347cd083p-2	-0x1.66aeecfedc4c7p+3		 W:4 studies with NAs omitted from model fitting.
+cmp017	ok	21	2	intrcpt|I(!x > 2)TRUE	0x1.19fd8295b42a9p-3,0x1.5ed9cd036b93bp-4	0x1.1330d97299dc2p-3,0x1.ab2dcd62fb4cdp-3	-0x1.8a835b09bbeep+3		 W:3 studies with NAs omitted from model fitting.
+cmp018	ok	20	4	intrcpt|I(x > 2)TRUE|z|I(x > 2)TRUE:z	0x1.131eece1993d6p-2,-0x1.1a83ff002b11fp-3,-0x1.53e1d4ae7ba36p-4,0x1.6caa4ff6bbc41p-3	0x1.6b979d3a6a09ap-3,0x1.de21f28982bc7p-3,0x1.14f4ad85b28b4p-3,0x1.6cabcc7018b59p-3	-0x1.4a5af7f5dcfap+3		 W:4 studies with NAs omitted from model fitting.
+cmp019	ok	20	4	intrcpt|I(x > 2)FALSE:I(z > 0)FALSE|I(x > 2)TRUE:I(z > 0)FALSE|I(x > 2)FALSE:I(z > 0)TRUE	0x1.b3c9c4cf8532ep-3,0x1.3c30599062a45p-5,-0x1.d5c68f22ec1cbp-3,-0x1.a4455cd8ce1c9p-8	0x1.b0de757671f27p-3,0x1.5375661e8248ap-2,0x1.239ca94fc6ea6p-2,0x1.3140d182795bdp-2	-0x1.511b319818274p+3		 W:4 studies with NAs omitted from model fitting.
+cmp020	ok	21	2	intrcpt|I((x > 2) + 1)	0x1.3c6ba7cc8fde5p-2,-0x1.5ed9cd036b935p-4	0x1.628515fb6c254p-2,0x1.ab2dcd62fb4cap-3	-0x1.8a835b09bbedep+3		 W:3 studies with NAs omitted from model fitting.
+cmp021	ok	21	2	intrcpt|I(x > 2 + 1)TRUE	0x1.1879cf38543e6p-2,-0x1.9ca6a7fc875d5p-3	0x1.27b357d58bc67p-3,0x1.a257c02cf1567p-3	-0x1.7d38c1e3b25bep+3		 W:3 studies with NAs omitted from model fitting.
+cmp022	ok	21	2	I(x > 2)FALSE|I(x > 2)TRUE	0x1.c96a691769f4p-3,0x1.19fd8295b42a5p-3	0x1.46ba9fba8839ap-3,0x1.1330d97299dc1p-3	-0x1.8a835b09bbedep+3		 W:3 studies with NAs omitted from model fitting.
+cmp023	ok	21	2	I(x > 2)FALSE|I(x > 2)TRUE	0x1.c96a691769f4p-3,0x1.19fd8295b42a5p-3	0x1.46ba9fba8839ap-3,0x1.1330d97299dc1p-3	-0x1.8a835b09bbedep+3		 W:3 studies with NAs omitted from model fitting.
+cmp024	err								variable lengths differ (found for 'x')
+cmp025	err								Cannot find the object/variable ('as.formula(fm)') specified for the 'mods' argument.
+cmp029	ok	23	2	intrcpt|I(lg > 0)TRUE	0x1.3a02ed1e79be3p-3,0x1.cf6354b00a757p-5	0x1.02fd26ec2dd87p-3,0x1.9b4354015f6ccp-3	-0x1.be27145728feap+3		 W:1 study with NAs omitted from model fitting.
+cmp030	ok	21	2	intrcpt|factor(x > 2, levels = c(TRUE, FALSE))FALSE	0x1.19fd8295b42a9p-3,0x1.5ed9cd036b93bp-4	0x1.1330d97299dc2p-3,0x1.ab2dcd62fb4cdp-3	-0x1.8a835b09bbeep+3		 W:3 studies with NAs omitted from model fitting.
+cmp031	ok	23	2	intrcpt|factor(!lg)TRUE	0x1.addbc24a7c5bbp-3,-0x1.cf6354b00a763p-5	0x1.3f78b20e793aep-3,0x1.9b4354015f6cep-3	-0x1.be27145728feap+3		 W:1 study with NAs omitted from model fitting.
+cmp032	ok	21	2	intrcpt|sqrt(x > 2)	0x1.c96a691769f41p-3,-0x1.5ed9cd036b92dp-4	0x1.46ba9fba8839bp-3,0x1.ab2dcd62fb4cdp-3	-0x1.8a835b09bbedep+3		 W:3 studies with NAs omitted from model fitting.
+cmp035	ok	21	2	intrcpt|I(-x > -2)TRUE	0x1.b81292438021dp-4,0x1.6b13526992177p-3	0x1.089a4affc2ae4p-3,0x1.b255ba433f822p-3	-0x1.82592ddc9ba56p+3		 W:3 studies with NAs omitted from model fitting.
+cmp036	ok	21	1	intrcpt	0x1.62ad25bbc01dfp-3	0x1.9926d329183a7p-4	-0x1.918f508430cb8p+3		 W:3 studies with NAs omitted from model fitting.
+cmp037	ok	21	2	intrcpt|I(x > 2)TRUE	0x1.c96a691769f41p-3,-0x1.5ed9cd036b92dp-4	0x1.46ba9fba8839bp-3,0x1.ab2dcd62fb4cdp-3	-0x1.8a835b09bbedep+3		 W:3 studies with NAs omitted from model fitting.
+cmp038	ok	20	2	intrcpt|I(x == z)TRUE	0x1.5796aa074b1dcp-3,-0x1.dbcb5503a58ebp-2	0x1.a6c7f5a1be328p-4,0x1.f0e9744d556abp-2	-0x1.5c0d872f6c3e6p+3		 W:4 studies with NAs omitted from model fitting.
+cmp039	ok	21	1	intrcpt	0x1.62ad25bbc01dfp-3	0x1.9926d329183a7p-4	-0x1.918f508430cb8p+3		 W:3 studies with NAs omitted from model fitting.
+cmp040	ok	23	2	intrcpt|I(lg == 1)TRUE	0x1.3a02ed1e79be3p-3,0x1.cf6354b00a757p-5	0x1.02fd26ec2dd87p-3,0x1.9b4354015f6ccp-3	-0x1.be27145728feap+3		 W:1 study with NAs omitted from model fitting.
+cmp042	ok	21	2	intrcpt|I(x > 2)TRUE	0x1.c96a691769f41p-3,-0x1.5ed9cd036b92dp-4	0x1.46ba9fba8839bp-3,0x1.ab2dcd62fb4cdp-3	-0x1.8a835b09bbedep+3		 W:3 studies with NAs omitted from model fitting.
+cmp043	ok	21	2	intrcpt|factor(x == 3.25)TRUE	0x1.83b6f92845827p-3,-0x1.d56d3d14b1d5cp-4	0x1.c3009a15a9587p-4,0x1.2d015f110b3p-2	-0x1.8a15242137702p+3		 W:3 studies with NAs omitted from model fitting.
+cmp044	err								contrasts can be applied only to factors with 2 or more levels
+cmp045	ok	21	2	intrcpt|I(!(x > 2))TRUE	0x1.19fd8295b42a9p-3,0x1.5ed9cd036b93bp-4	0x1.1330d97299dc2p-3,0x1.ab2dcd62fb4cdp-3	-0x1.8a835b09bbeep+3		 W:3 studies with NAs omitted from model fitting.
+cmp046	ok	21	1	intrcpt	0x1.62ad25bbc01dfp-3	0x1.9926d329183a7p-4	-0x1.918f508430cb8p+3		 W:3 studies with NAs omitted from model fitting.
+cmp047	ok	21	2	intrcpt|I(x > 2)TRUE	0x1.c96a691769f41p-3,-0x1.5ed9cd036b92dp-4	0x1.46ba9fba8839bp-3,0x1.ab2dcd62fb4cdp-3	-0x1.8a835b09bbedep+3		 W:3 studies with NAs omitted from model fitting.
+cmp048	ok	23	3	intrcpt|I(w > 1)TRUE|I(z < 0)TRUE	0x1.d9caba0e1e355p-3,0x1.635a3179c14fp-5,-0x1.bc6d2232f9dafp-3	0x1.9fa7e5a09e34bp-3,0x1.a464f26743eabp-3,0x1.6f36ad814377cp-3	-0x1.8f1aa8e46e41ep+3		 W:1 study with NAs omitted from model fitting.
+cmp049	ok	20	2	intrcpt|I(x * (z > 0))	0x1.0094dfb920478p-3,0x1.097a4c7285155p-6	0x1.0d77d41fc56a9p-3,0x1.011205950ef72p-4	-0x1.6a6aa10f96ca4p+3		 W:4 studies with NAs omitted from model fitting.
+cmp050	ok	20	2	intrcpt|I(x - (z > 0))	0x1.150e4d8c7f28ap-2,-0x1.eb5e2032b1da4p-5	0x1.582e00b11bf0ep-3,0x1.08120bd5a7431p-4	-0x1.5db2a5b92fe06p+3		 W:4 studies with NAs omitted from model fitting.
+cmp051	err								unused argument (z)
+cmp052	ok	20	4	intrcpt|I(!lg)TRUE|x|I(!lg)TRUE:x	0x1.2fb78c0919c2ep-3,0x1.a6875a78be60ep-2,0x1.b1c196e9677b6p-7,-0x1.0ca06f4dae699p-3	0x1.4317cfafec25p-2,0x1.fd5e90e4bb3dcp-2,0x1.1c41da26dae87p-3,0x1.67c20dfa53379p-3	-0x1.66bda3e361058p+3		 W:4 studies with NAs omitted from model fitting.
+cmp053	err								Cannot find the object/variable ('as.formula(fm)') specified for the 'mods' argument.
+cmp054	err								Cannot find the object/variable ('as.formula(fm)') specified for the 'mods' argument.
+cmp055	err								Cannot find the object/variable ('as.formula(fm)') specified for the 'mods' argument.
+cmp056	err								Number of rows in the model matrix (1) does not match the length of the outcome vector (24).
+cmp057	err								Number of rows in the model matrix (1) does not match the length of the outcome vector (24).
+cmp058	ok	21	1	intrcpt	0x1.62ad25bbc01dfp-3	0x1.9926d329183a7p-4	-0x1.918f508430cb8p+3		 W:3 studies with NAs omitted from model fitting.
+cmp059	ok	20	3	intrcpt|x|I(z > 0)TRUE	0x1.ae2e93aa42b2ep-3,-0x1.a7a2f1b374e15p-5,0x1.17a400f9463a2p-3	0x1.d97da09a8c13ap-3,0x1.18fea49218cb7p-4,0x1.a72d4e4827e2ap-3	-0x1.57654ac794cd8p+3		 W:4 studies with NAs omitted from model fitting.
+cmp060	ok	24	3	intrcpt|I(c > 1)TRUE|I(t > 0)TRUE	-0x1.69fcee2b9a33cp-3,0x1.f94ba463ced9bp-2,0x1.08017c427a931p-4	0x1.3e87b223ad473p-3,0x1.5eea49f78d5e5p-3,0x1.4bfd08034d78bp-3	-0x1.5445dbece5be6p+3		
+cmp061	err								Cannot find the object/variable ('as.formula(fm)') specified for the 'mods' argument.
+cmp063	ok	23	1	intrcpt	0x1.6b18871d64c23p-3	0x1.85eb7a5c40a16p-4	-0x1.c41647ceecbb5p+3		 W:1 study with NAs omitted from model fitting.
+cmp064	ok	23	2	intrcpt|I(!z * 2 > 1)TRUE	0x1.954741bd4a0e1p-3,-0x1.2c388807164eap-4	0x1.1fd51342ffb92p-3,0x1.81f86cb358433p-3	-0x1.a63b46f637ddcp+3		 W:1 study with NAs omitted from model fitting.
+cmp100	ok	21	3	intrcpt|I(x > 2)TRUE|I(x > 3)TRUE	0x1.c941842b095cap-3,0x1.32c7e8d28bf5dp-2,-0x1.cdb3c609f1649p-2	0x1.466120d0cc086p-3,0x1.8b332e7b9c309p-2,0x1.8573eab2dcddp-2	-0x1.6d236f81de0c4p+3		 W:3 studies with NAs omitted from model fitting.
+cmp101	ok	20	4	intrcpt|I(x < 2)TRUE|I(z > 0)TRUE|I(x < 2)TRUE:I(z > 0)TRUE	-0x1.12049f1793328p-6,0x1.107cafd18d013p-2,0x1.37fee537dc782p-3,-0x1.5c3e99ce22dc4p-4	0x1.849438a95f1bbp-3,0x1.44412f0193228p-2,0x1.1555e057dc231p-2,0x1.bf496fcdcc1e4p-2	-0x1.4b7f14b30fe9dp+3		 W:4 studies with NAs omitted from model fitting.
+cmp102	ok	24	2	intrcpt|I(w > 1 + 1)TRUE	0x1.abc6d7ca0c3c4p-4,0x1.2cba3676fb5aep-3	0x1.0f8c24a53793ap-3,0x1.83588e9c082d3p-3	-0x1.be158ee5d5efp+3		
+cmp103	ok	23	2	intrcpt|I(lg != TRUE)TRUE	0x1.addbc24a7c5bbp-3,-0x1.cf6354b00a763p-5	0x1.3f78b20e793aep-3,0x1.9b4354015f6cep-3	-0x1.be27145728feap+3		 W:1 study with NAs omitted from model fitting.
+cmp104	ok	23	2	intrcpt|I(lg == FALSE)TRUE	0x1.addbc24a7c5bbp-3,-0x1.cf6354b00a763p-5	0x1.3f78b20e793aep-3,0x1.9b4354015f6cep-3	-0x1.be27145728feap+3		 W:1 study with NAs omitted from model fitting.
+cmp105	ok	23	2	intrcpt|I(!lg == TRUE)TRUE	0x1.addbc24a7c5bbp-3,-0x1.cf6354b00a763p-5	0x1.3f78b20e793aep-3,0x1.9b4354015f6cep-3	-0x1.be27145728feap+3		 W:1 study with NAs omitted from model fitting.
+cmp106	ok	23	2	intrcpt|factor(lg == TRUE)TRUE	0x1.3a02ed1e79be3p-3,0x1.cf6354b00a757p-5	0x1.02fd26ec2dd87p-3,0x1.9b4354015f6ccp-3	-0x1.be27145728feap+3		 W:1 study with NAs omitted from model fitting.
+cmp107	ok	20	4	intrcpt|I(x >= 3)TRUE|I(z <= 0)TRUE|t	0x1.a939a6302b904p-3,-0x1.2cdb8d66ca219p-3,0x1.1080fc795a933p-7,0x1.4eb189cdc189fp-3	0x1.579364419457p-3,0x1.8ca9021e7cbc4p-3,0x1.a8f820558ea64p-3,0x1.604c5d3c55e9ep-4	-0x1.237d2e19f3f09p+3		 W:4 studies with NAs omitted from model fitting.
+cmp108	ok	21	2	intrcpt|I(x > 3)TRUE	0x1.1879cf38543e6p-2,-0x1.9ca6a7fc875d5p-3	0x1.27b357d58bc67p-3,0x1.a257c02cf1567p-3	-0x1.7d38c1e3b25bep+3		 W:3 studies with NAs omitted from model fitting.
+cmp109	ok	20	2	intrcpt|I(x > z + 1)TRUE	0x1.ae4259385477ap-3,-0x1.5dc0e34266e7dp-4	0x1.9e63890af3facp-3,0x1.e09a4a84980dep-3	-0x1.6a1216bcda6ccp+3		 W:4 studies with NAs omitted from model fitting.
+cmp110	ok	20	1	intrcpt	0x1.2c9098546a38bp-3	0x1.9c5956a77d54fp-4	-0x1.702ad0dab9a4cp+3		 W:4 studies with NAs omitted from model fitting.
+cmp111	ok	21	2	intrcpt|I(3 > x)TRUE	0x1.19fd8295b42a9p-3,0x1.5ed9cd036b93bp-4	0x1.1330d97299dc2p-3,0x1.ab2dcd62fb4cdp-3	-0x1.8a835b09bbeep+3		 W:3 studies with NAs omitted from model fitting.
+cmp112	err								Processing terminated since k = 0. W:24 studies with NAs omitted from model fitting.
+cmp113	ok	24	2	intrcpt|I(c == 0.25)TRUE	0x1.2764ec6a073d5p-2,-0x1.fa9d6a5a88658p-2	0x1.658dbcf414c15p-4,0x1.98f21b08ea2cbp-3	-0x1.76b04249d8958p+3		
+cmp114	ok	23	1	intrcpt	0x1.640559b41171ap-3	0x1.86bcd1477cdcep-4	-0x1.c48135056602cp+3		 W:1 study with NAs omitted from model fitting.
+cmp115	ok	23	2	intrcpt|I(cat != "a")TRUE	0x1.176016a0bd307p-2,-0x1.053b502b10c7cp-3	0x1.b04e2ca923a26p-3,0x1.e7b174f52e77dp-3	-0x1.baef979face52p+3		 W:1 study with NAs omitted from model fitting.
+cmp116	ok	23	1	intrcpt	0x1.640559b41171ap-3	0x1.86bcd1477cdcep-4	-0x1.c48135056602cp+3		 W:1 study with NAs omitted from model fitting.
+cmp117	ok	23	2	intrcpt|I(cat == "a")TRUE	0x1.2984dd166999p-3,0x1.053b502b10c85p-3	0x1.c378cda58d639p-4,0x1.e7b174f52e781p-3	-0x1.baef979face52p+3		 W:1 study with NAs omitted from model fitting.
+cmp118	err								Cannot find the object/variable ('as.formula(fm)') specified for the 'mods' argument.
+cmp119	err								Cannot find the object/variable ('as.formula(fm)') specified for the 'mods' argument.
+cmp120	ok	20	3	I(x > 2)FALSE|I(x > 2)TRUE|z	0x1.b323c92c30e89p-3,0x1.8ddf6a2cb8006p-4,0x1.5b324ecfda96fp-6	0x1.55467f3bb905cp-3,0x1.2a449cbabfbe8p-3,0x1.63be5fdbb4bc2p-4	-0x1.5fc29c5c62d9p+3		 W:4 studies with NAs omitted from model fitting.
+cmp121	ok	20	2	intrcpt|x	0x1.20d522567cdaep-2,-0x1.ae2dec24b96a5p-5	0x1.a7070f61d27edp-3,0x1.1b0a3fda918fap-4	-0x1.62f520229813cp+3		 W:4 studies with NAs omitted from model fitting.
+cmp122	err								Cannot find the object/variable ('as.formula(fm)') specified for the 'mods' argument.
+cmp123	err								Number of rows in the model matrix (1) does not match the length of the outcome vector (24).
+cmp124	ok	21	1	intrcpt	0x1.62ad25bbc01dfp-3	0x1.9926d329183a7p-4	-0x1.918f508430cb8p+3		 W:3 studies with NAs omitted from model fitting.
+cmp125	ok	21	2	intrcpt|I(2 * (x > 2))	0x1.c96a691769f41p-3,-0x1.5ed9cd036b92dp-5	0x1.46ba9fba8839bp-3,0x1.ab2dcd62fb4cdp-4	-0x1.8a835b09bbedcp+3		 W:3 studies with NAs omitted from model fitting.
+cmp126	ok	21	2	intrcpt|log(1 + (x > 2))	0x1.c96a691769f4p-3,-0x1.fa2bb222f5e06p-4	0x1.46ba9fba8839ap-3,0x1.3424fac21ab21p-2	-0x1.8a835b09bbedep+3		 W:3 studies with NAs omitted from model fitting.
+cmp127	ok	21	4	intrcpt|poly(w, 2)1|poly(w, 2)2|I(x > 2)TRUE	0x1.12554fa9fb44fp-3,0x1.0fe31c134af6bp-1,0x1.6fd34100045aep-5,0x1.7539b92d0c9a4p-5	0x1.94728b5740948p-3,0x1.3eda2d8c1d569p-1,0x1.0d966b2125115p-1,0x1.139b4e22fe267p-2	-0x1.6ff538f719604p+3		 W:3 studies with NAs omitted from model fitting.
+cmp128	ok	23	1	intrcpt	0x1.6b18871d64c23p-3	0x1.85eb7a5c40a16p-4	-0x1.c41647ceecbb5p+3		 W:1 study with NAs omitted from model fitting.
+cmp129	ok	23	8	intrcpt|I(t < 0)FALSE:cata|I(t < 0)TRUE:cata|I(t < 0)FALSE:catb|I(t < 0)TRUE:catb|I(t < 0)FALSE:catc|I(t < 0)TRUE:catc|I(t < 0)FALSE:catd	0x1.c904051b60d35p-4,0x1.3ccfaa8aaa347p-3,0x1.46913ced5b0b6p-3,0x1.b48a85f8d85e2p-3,0x1.05c30f3bf13ecp-2,0x1.94feac6a70e59p-2,-0x1.30a642c54c61dp-2,-0x1.e57ab67ad0893p-2	0x1.df794efa22e68p-3,0x1.85a74c92dcf3bp-2,0x1.595ae059fe13fp-2,0x1.7a4e038821507p-2,0x1.39b53ab3f7384p-2,0x1.4aa56a9ea0ff7p-2,0x1.56c9f8a41981ap-2,0x1.69ce92ef609dp-2	-0x1.20ac9968884p+3		 W:1 study with NAs omitted from model fitting.
+cmp130	ok	24	2	intrcpt|I(sum > 1)TRUE	0x1.d49ef36bac49ap-4,0x1.7afd1e273b29dp-3	0x1.c4e8eec61ef17p-4,0x1.7ae82df406e4p-3	-0x1.ba990a7650fa9p+3		
+cmp131	ok	24	2	intrcpt|I(log > 2)TRUE	0x1.43887dc98f307p-5,0x1.b44d6154c657cp-3	0x1.39bfc363d0829p-3,0x1.82900a931b5cap-3	-0x1.b3c4c3e7aec99p+3		
