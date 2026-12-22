@@ -24,6 +24,8 @@ const RTOL = 1e-10; const ATOL = 1e-12
 # R's solve() raises "computationally singular" at rcond 1.25e-16 (< eps 2.2e-16) for one cluster's I - H_jj;
 # the port computes rcond 2.9e-16 for the same, exactly singular, matrix: a rounding-level tie (see PROVENANCE)
 const KNOWN_MISMATCH = Set(["M_assmod/CS/vcov=CR3"])
+include(joinpath(@__DIR__, "xfail_off_arm64_mac.jl"))   # strict expected failures off macOS arm64 (XFAIL-OFF-ARM64-MAC-22dec.md)
+const XF_ROBUST_TIE = xf_list(["M_assmod/CS/vcov=CR3"])
 
 numz(z) = z === nothing ? NaN : (z isa AbstractString ? parse(Float64, z) : float(z))
 fv(v) = v isa AbstractVector ? Float64[numz(z) for z in v] : Float64[numz(v)]
@@ -141,7 +143,9 @@ ncore = Ref(0); ncore_fail = String[]
             e
         end
         if cid in KNOWN_MISMATCH
-            @test c["error"] !== nothing && !(got isa SubMod.RobustError)   # documented: R errors, port does not
+            # documented: R errors, port does not. Off macOS arm64 (x86-64 Linux) the port's rcond falls on R's side of the
+            # tie and the port raises R's error, so the recorded mismatch is a recorded broken test there.
+            xf_test(XF_ROBUST_TIE, cid, c["error"] !== nothing && !(got isa SubMod.RobustError))
             JLRES[cid] = nothing
             continue
         end

@@ -11,6 +11,11 @@ using .Metafor
 const ORACLE = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w5/oracle-w5-mv.json")
 const OUT = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/w5/out-jl-mv.json")
 oracle = JSON.parsefile(ORACLE)
+include(joinpath(@__DIR__, "xfail_off_arm64_mac.jl"))   # strict expected failures off macOS arm64 (XFAIL-OFF-ARM64-MAC-22dec.md)
+# two-UN-HCS: a synthetic fit with a nearly flat likelihood. R itself is not stable on it: R 4.6.1 on x86-64 Linux gives
+# QM = 5.18e6 and ll = -154.6655 where R on arm64 macOS gives the reference (QM = 1.31e6, ll = -154.8054); off macOS arm64
+# the port's nlminb stops with convergence = 1.
+const XF_MV = xf_list(["fixed two-UN-HCS", "full two-UN-HCS"])
 only_re = Regex(get(ENV, "MV_ONLY", "."))
 const MATCHED = if Sys.isapple() && Sys.ARCH == :aarch64 && Metafor.MvROrder.ON[]
     path = joinpath(@__DIR__, "oracle_mv_matched", "reference.json")
@@ -213,7 +218,7 @@ for c in cases
             @info "fixed-evaluation error" id e; false
         end
         TESTS[] += 1
-        @testset "fixed $id" begin @test ok end
+        @testset "fixed $id" begin xf_test(XF_MV, "fixed $id", ok) end
         ok ? (FIXED_PASS[] += 1) : push!(FIXED_FAIL, id)
     end
     # ---- 2. full fit
@@ -221,7 +226,7 @@ for c in cases
     if r isa Exception
         dump_out(id, nothing; err=r)
         c["group"] == "optim" ? push!(OPT_FAIL, id) : push!(FULL_FAIL, id)
-        @testset "full $id" begin @test false end
+        @testset "full $id" begin xf_test(XF_MV, "full $id", false) end
         continue
     end
     dump_out(id, r)

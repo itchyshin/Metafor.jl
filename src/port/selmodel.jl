@@ -574,6 +574,10 @@ function _rnum(v)
     s = Printf.@sprintf("%.15g", v)
     s
 end
+# the optimizer names selmodel.rma.uni() of metafor 5.3-4 accepts, in R's order (the order of the error message)
+const _SEL_R_OPTIMIZERS = ["optim", "nlminb", "uobyqa", "newuoa", "bobyqa", "nloptr", "nlm", "hjk", "nmk", "mads", "ucminf", "lbfgsb3c",
+                           "subplex", "BBoptim", "optimParallel", "solnp", "alabama", "constrOptim.nl", "auglag", "Nelder-Mead",
+                           "BFGS", "CG", "L-BFGS-B", "SANN", "Brent", "Rcgmin", "Rvmmin"]
 # R match.arg() (exact, then unique partial match)
 function _match_arg(val, choices)
     val in choices && return val
@@ -1007,6 +1011,14 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
             optraw[kn] = v          # R: every other name is a control argument of the optimizer
         end
     end
+    # R: optimizer <- match.arg(con$optimizer, c("optim", "nlminb", ...)): an unknown or ambiguous name stops here, before
+    # the reset for type = "stepcon" (it used to fit with solnp and a warning); a unique prefix is completed
+    let o = con["optimizer"]
+        (o isa AbstractString || (o isa AbstractVector && all(z -> z isa AbstractString, o))) ||
+            throw(ArgumentError("'arg' must be NULL or a character vector"))
+        o isa AbstractVector && length(o) > 1 && throw(ArgumentError("'arg' must be of length 1"))
+        con["optimizer"] = _match_arg(o isa AbstractVector ? (isempty(o) ? "" : String(o[1])) : String(o), _SEL_R_OPTIMIZERS)
+    end
     # R: optimizer = "Nelder-Mead" or "BFGS" is shorthand for optimizer = "optim" with that method
     if con["optimizer"] in ("Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent")
         con["optmethod"] = con["optimizer"]; con["optimizer"] = "optim"
@@ -1278,11 +1290,12 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     llfun0 = if td[:ll] == :cont
         ron ? _selr_ll_cont : _sel_ll_cont
     elseif td[:ll] == :stepfun && ron
-        # R's upper-tail qnorm only for nloptr. Tried for every optimizer on 21 December 2026 (commit 6402f0d4): five
-        # default stepcon fits on the BCG data then equal R bit for bit (three of them are 1e-5 to 2e-4 from R without
-        # it), but the pinned case mol3 of runtests_jlfix15.jl (dat.molloy2014, steps 0.05, 0.3, 1; delta2 = delta3)
-        # moved from inside its 1e-5 tolerance to 6.5e-5 in se, so it was taken back (runtests_sel_stepcon_upper_tail.jl).
-        (par, args...; dofit=false) -> _sel_ll_stepfun(par, args...; dofit, r_order=true, r_upper_tail=use_nloptr)
+        # R's upper-tail qnorm for every optimizer (22 December 2026). It was on for nloptr only, because the pinned case
+        # mol3 of runtests_jlfix15.jl (dat.molloy2014, steps 0.05, 0.3, 1) leaves its 1e-5 tolerance with it (se 6.5e-5).
+        # That pinned number is R's fit of its own doubles, and the test feeds the port the same data rounded to 15 digits.
+        # R run on those rounded doubles is itself 6.5e-5 from the pinned number, and with the upper tail the port equals R
+        # bit for bit on both forms of the data (test/port/runtests_sel_stepcon_fullprec.jl, oracle_stepcon_fullprec/).
+        (par, args...; dofit=false) -> _sel_ll_stepfun(par, args...; dofit, r_order=true, r_upper_tail=true)
     else
         td[:ll] == :stepfun ? _sel_ll_stepfun : _sel_ll_trunc
     end

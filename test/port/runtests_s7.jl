@@ -11,6 +11,10 @@ using .Metafor
 
 const ORACLE = (get(ENV, "METAFOR_PLANNING", normpath(joinpath(@__DIR__, "..", "..", "..", "metafor-py", "planning"))) * "/p5/oracle-s4s7.json")
 oracle = JSON.parsefile(ORACLE)
+include(joinpath(@__DIR__, "xfail_off_arm64_mac.jl"))   # strict expected failures off macOS arm64 (XFAIL-OFF-ARM64-MAC-22dec.md)
+# selmodel(type = "logistic"): the likelihood is very flat in delta. R 4.6.1 on x86-64 Linux gives se 7.9e-6 and se.delta
+# 9.7e-6 from R on arm64 macOS for the same call; the tolerance is 5e-6.
+const XF_S7 = xf_list(["logistic-se", "logistic-se.delta"])
 const YI = Float64.(oracle["yi"]); const VI = Float64.(oracle["vi"]); const ABLAT = Float64.(oracle["ablat"])
 const CTL = (threshold=1e-12, maxiter=1000)
 const RTOL = 1e-8
@@ -119,8 +123,8 @@ end
             @test fit.type == ty
             @test close_(fit.beta, r["beta"]; rtol=t[1]) && close_(fit.tau2, r["tau2"]; rtol=t[1])
             @test close_(fit.delta, r["delta"]; rtol=t[2])
-            @test close_(fit.se, se_ref["se"]; rtol=t[3])
-            @test close_(fit.se_delta, se_ref["se.delta"]; rtol=t[4])
+            xf_test(XF_S7, "$ty-se", close_(fit.se, se_ref["se"]; rtol=t[3]))
+            xf_test(XF_S7, "$ty-se.delta", close_(fit.se_delta, se_ref["se.delta"]; rtol=t[4]))
             @test close_(fit.ll, r["ll"]; rtol=1e-10)
             @test close_(fit.LRT, r["LRT"]; rtol=1e-8, atol=1e-8) && close_(fit.LRTp, r["LRTp"]; rtol=1e-8, atol=1e-8)
             @test fit.opt.convergence == 0

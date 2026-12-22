@@ -698,7 +698,12 @@ if !isempty(get(ENV, "HELPERS_VERBOSE", ""))
     end
 end
 
+include(joinpath(@__DIR__, "xfail_off_arm64_mac.jl"))   # strict expected failures off macOS arm64 (XFAIL-OFF-ARM64-MAC-22dec.md)
 @testset "helpers oracle" begin
     @test tot == 1120
-    @test isempty(failures)
+    # transf.ztor.mode with xi = 0: the density is symmetric, so optimize() ends on a rounding tie (1e-15 for 0) or on
+    # either of two mirror modes (tau2 = 1). R itself differs between arm64 macOS and x86-64 Linux in these three values.
+    unlisted = xf_split(xf_list(["transf.ztor.mode.tau2-0.01", "transf.ztor.mode.tau2-0.05", "transf.ztor.mode.tau2-1"]),
+                        [String(f[1]) for f in failures])
+    @test isempty(unlisted)
 end

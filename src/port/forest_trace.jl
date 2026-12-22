@@ -982,16 +982,7 @@ function _plot_density(xin::AbstractVector{<:Real})
     nx >= 2 || throw(ErrorException("need at least 2 points to select a bandwidth automatically"))
     totmass = nx / N
     wt = 1 / nx
-    sx = sort(x)
-    q(p) = (h = (nx - 1) * p + 1; lo = floor(Int, h); hi = min(lo + 1, nx); sx[lo] + (h - lo) * (sx[hi] - sx[lo]))
-    hi = std(x)
-    lo = min(hi, (q(0.75) - q(0.25)) / 1.34)
-    if lo == 0
-        lo = hi
-        lo == 0 && (lo = abs(x[1]))
-        lo == 0 && (lo = 1.0)
-    end
-    bw = 0.9 * lo * nx^(-0.2)
+    bw = _plot_bw_nrd0(x)      # R: bw.nrd0(x), one copy (plot_r_helpers.jl)
     n = 512
     from = minimum(x) - 3 * bw; to = maximum(x) + 3 * bw
     lo_ = from - 4 * bw; up = to + 4 * bw

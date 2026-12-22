@@ -14,6 +14,7 @@ using Test, Logging
 include(joinpath(@__DIR__, "..", "..", "src", "Metafor.jl"))
 using .Metafor
 const MP = Metafor
+include(joinpath(@__DIR__, "xfail_off_arm64_mac.jl"))   # strict expected failures off macOS arm64 (XFAIL-OFF-ARM64-MAC-22dec.md)
 quiet(f) = with_logger(f, NullLogger())
 sameA(got, want; rtol=1e-6) = length(got) == length(want) && all(abs(g - w) <= 1e-12 + rtol * abs(w) for (g, w) in zip(got, want))
 cleantxt(s) = [strip(l) for l in split(s, "\n") if !isempty(strip(l))]
@@ -80,7 +81,8 @@ end
     else
         "intrcpt     -2.54  3.42  -0.74  0.46  -9.25   4.16"
     end
-    @test expected_scale in ts
+    # the limit -9.245 sits on a rounding boundary: with Julia 1.10 on x86-64 Linux the other digit is printed (xfail_off_arm64_mac.jl)
+    xf_test(xf_list(String[], ["u4-scale"]), "u4-scale", expected_scale in ts)
 end
 
 @testset "J24 U5, U9 predict.rma.ls with prob" begin

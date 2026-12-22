@@ -94,4 +94,8 @@ CASES = Pair{String,Tuple{Function,Float64}}[
     "inf.slab2.las" => (() -> MP.plot_infl(infM; slab_style=2, las=2, logcov=false), R10),
     "inf.err.style" => (() -> MP.plot_infl(infD; slab_style=7), R10),
 ]
+include(joinpath(@__DIR__, "xfail_off_arm64_mac.jl"))   # strict expected failures off macOS arm64 (XFAIL-OFF-ARM64-MAC-22dec.md)
+# cum.tau: R's colorRamp() interpolates with one fused multiply-add on arm64 macOS; R on x86-64 Linux gives another last
+# colour channel in 7 of 184 ramps tried (#D70027 where the reference has #D70026). Recorded broken off macOS arm64.
+XF_ARM64_MAC || push!(KNOWN_BROKEN, "cum.tau")
 run_cases("cov plots2", oracle, CASES, KNOWN_BROKEN; only=Regex(get(ENV, "PLOTS_ONLY", ".")))

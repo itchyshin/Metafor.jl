@@ -330,6 +330,154 @@ function _dpois_raw(x::Float64, lambda::Float64, give_log::Bool)
                       _exp(-yl) * _exp(-yh) / (lrg ? r : sqrt(r))
 end
 
+# ---------------------------------------------------------------- bd0.c (bd0), dbinom.c (dbinom_raw), lbeta.c, dbeta.c, dnbeta.c, dnf.c
+# The density of the noncentral F distribution as R's df(x, df1, df2, ncp) computes it (22 December 2026; used by
+# escalc(measure = "R2F" / "ZR2F"), whose sampling variance integrates this density over 10^5 points).
+
+function _bd0(x::Float64, np::Float64)
+    (!isfinite(x) || !isfinite(np) || np == 0.0) && return NaN
+    if abs(x - np) < 0.1 * (x + np)
+        d = x - np
+        v = d / (x + np)
+        if d != 0.0 && v == 0.0
+            x_ = ldexp(x, -2); n_ = ldexp(np, -2)
+            v = (x_ - n_) / (x_ + n_)
+        end
+        s = ldexp(d, -1) * v
+        abs(ldexp(s, 1)) < DBL_MIN && return ldexp(s, 1)
+        ej = x * v
+        v *= v
+        for j in 1:999
+            ej *= v
+            s_ = s
+            s += ej / ((j << 1) + 1)
+            s == s_ && return ldexp(s, 1)
+        end
+    end
+    lg = isfinite(x / np) ? _log(x / np) : (_log(x) - _log(np))
+    return x > np ? _fm(x, lg - 1.0, np) : _fm(x, lg, np) - x
+end
+
+# dbinom_raw(x, n, p, q, give_log = TRUE)
+function _dbinom_raw_log(x::Float64, n::Float64, p::Float64, q::Float64)
+    p == 0 && return x == 0 ? 0.0 : -Inf
+    q == 0 && return x == n ? 0.0 : -Inf
+    if x == 0
+        n == 0 && return 0.0
+        return p > q ? n * _log(q) : n * _log1p(-p)
+    end
+    x == n && return p > q ? n * _log1p(-q) : n * _log(p)
+    (x < 0 || x > n) && return -Inf
+    if !isfinite(n)
+        isfinite(x) && return -Inf
+        n = DBL_MAX
+    end
+    lc = _stirlerr(n) - _stirlerr(x) - _stirlerr(n - x) - _bd0(x, n * p) - _bd0(n - x, n * q)
+    lf = M_LN_2PI + _log(x) + _log1p(-x / n)
+    return _fm(-0.5, lf, lc)
+end
+
+function _lbeta(a::Float64, b::Float64)
+    (isnan(a) || isnan(b)) && return a + b
+    p = min(a, b); q = max(a, b)
+    p < 0 && return NaN
+    p == 0 && return Inf
+    isfinite(q) || return -Inf
+    if p >= 10
+        corr = _lgammacor(p) + _lgammacor(q) - _lgammacor(p + q)
+        t = _fm(_log(q), -0.5, M_LN_SQRT_2PI) + corr
+        t = _fm(p - 0.5, _log(p / (p + q)), t)
+        return _fm(q, _log1p(-p / (p + q)), t)
+    elseif q >= 10
+        corr = _lgammacor(q) - _lgammacor(p + q)
+        t = _lgammafn(p) + corr + p
+        t = _fm(-p, _log(p + q), t)
+        return _fm(q - 0.5, _log1p(-p / (p + q)), t)
+    else
+        p < 1e-306 && return _lgamma(p) + (_lgamma(q) - _lgamma(p + q))
+        return _log(_gammafn(p) * (_gammafn(q) / _gammafn(p + q)))
+    end
+end
+
+# dbeta(x, a, b, log = TRUE)
+function _dbeta_log(x::Float64, a::Float64, b::Float64)
+    (isnan(x) || isnan(a) || isnan(b)) && return x + a + b
+    (a < 0 || b < 0) && return NaN
+    (x < 0 || x > 1) && return -Inf
+    if a == 0 || b == 0 || !isfinite(a) || !isfinite(b)
+        (a == 0 && b == 0) && return (x == 0 || x == 1) ? Inf : -Inf
+        (a == 0 || a / b == 0) && return x == 0 ? Inf : -Inf
+        (b == 0 || b / a == 0) && return x == 1 ? Inf : -Inf
+        return x == 0.5 ? Inf : -Inf
+    end
+    if x == 0
+        a > 1 && return -Inf
+        a < 1 && return Inf
+        return _log(b)
+    end
+    if x == 1
+        b > 1 && return -Inf
+        b < 1 && return Inf
+        return _log(a)
+    end
+    if a <= 2 || b <= 2
+        return _fm(a - 1, _log(x), (b - 1) * _log1p(-x)) - _lbeta(a, b)
+    end
+    return _log(a + b - 1) + _dbinom_raw_log(a - 1, a + b - 2, x, 1 - x)
+end
+
+# dnbeta(x, a, b, ncp, give_log = FALSE)
+function _dnbeta(x::Float64, a::Float64, b::Float64, ncp::Float64)
+    (isnan(x) || isnan(a) || isnan(b) || isnan(ncp)) && return x + a + b + ncp
+    (ncp < 0 || a <= 0 || b <= 0) && return NaN
+    (!isfinite(a) || !isfinite(b) || !isfinite(ncp)) && return NaN
+    (x < 0 || x > 1) && return 0.0
+    ncp == 0 && return _exp(_dbeta_log(x, a, b))
+    ncp2 = 0.5 * ncp
+    dx2 = ncp2 * x
+    d = (dx2 - a - 1) / 2
+    D = _fm(d, d, dx2 * (a + b)) - a
+    kMax = 0
+    if D > 0
+        D = ceil(d + sqrt(D))
+        kMax = D > 0 ? trunc(Int, D) : 0
+    end
+    term = _dbeta_log(x, a + kMax, b)
+    p_k = _dpois_raw(Float64(kMax), ncp2, true)
+    (x == 0.0 || !isfinite(term) || !isfinite(p_k)) && return _exp(p_k + term)
+    p_k += term
+    sm = term = 1.0
+    k = Float64(kMax)
+    while k > 0 && term > sm * 1e-15
+        k -= 1
+        q = (k + 1) * (k + a) / (k + a + b) / dx2
+        term *= q
+        sm += term
+    end
+    term = 1.0
+    k = Float64(kMax)
+    while true
+        q = dx2 * (k + a + b) / (k + a) / (k + 1)
+        k += 1
+        term *= q
+        sm += term
+        term > sm * 1e-15 || break
+    end
+    return _exp(p_k + _log(sm))
+end
+
+# dnf(x, df1, df2, ncp, give_log = FALSE) for finite df1 <= 1e14 and finite df2 (the cases escalc() reaches)
+function _dnf(x::Float64, df1::Float64, df2::Float64, ncp::Float64)
+    (isnan(x) || isnan(df1) || isnan(df2) || isnan(ncp)) && return x + df2 + df1 + ncp
+    (df1 <= 0.0 || df2 <= 0.0 || ncp < 0) && return NaN
+    x < 0.0 && return 0.0
+    (isfinite(ncp) && isfinite(df1) && isfinite(df2) && df1 <= 1e14) ||
+        throw(ArgumentError("RNmath.dnf: infinite ncp or df, or df1 > 1e14, is not translated"))
+    y = (df1 / df2) * x
+    z = _dnbeta(y / (1 + y), df1 / 2.0, df2 / 2.0, ncp)
+    return z * (df1 / df2) / (1 + y) / (1 + y)
+end
+
 # ---------------------------------------------------------------- dnorm.c, pnorm.c, qnorm.c
 function _dnorm(x::Float64, give_log::Bool)    # dnorm4(x, 0, 1, give_log)
     isnan(x) && return x

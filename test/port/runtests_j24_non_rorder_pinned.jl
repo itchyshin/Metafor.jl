@@ -14,6 +14,7 @@ using Test, Logging
 include(joinpath(@__DIR__, "..", "..", "src", "Metafor.jl"))
 using .Metafor
 const MP = Metafor
+include(joinpath(@__DIR__, "xfail_off_arm64_mac.jl"))   # strict expected failures off macOS arm64 (XFAIL-OFF-ARM64-MAC-22dec.md)
 quiet(f) = with_logger(f, NullLogger())
 cleantxt(s) = [strip(l) for l in split(s, "\n") if !isempty(strip(l))]
 shown(x) = cleantxt(sprint(show, MIME"text/plain"(), x))
@@ -38,5 +39,6 @@ DB = (ablat=ablat,)
     @test ts[2:3] == ["logLik  deviance       AIC       BIC      AICc", "-8.09     16.17     24.17     25.77     30.84"]
     @test "QE(df = 11) = 30.73, p-val < .01" in ts
     @test "intrcpt      0.25  0.25   1.00  0.32  -0.24   0.74" in ts
-    @test "intrcpt     -2.54  3.42  -0.74  0.46  -9.25   4.16" in ts
+    # the limit -9.245 sits on a rounding boundary: with Julia 1.10 on x86-64 Linux the other digit is printed (xfail_off_arm64_mac.jl)
+    xf_test(xf_list(String[], ["u4-scale"]), "u4-scale", "intrcpt     -2.54  3.42  -0.74  0.46  -9.25   4.16" in ts)
 end

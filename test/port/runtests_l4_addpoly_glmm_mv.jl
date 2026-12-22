@@ -21,6 +21,10 @@ gl = quiet(() -> MP.rma_glmm(; measure="OR", ai=b.tpos, bi=b.tneg, ci=b.cpos, di
 glc = quiet(() -> MP.rma_glmm(; measure="OR", ai=b.tpos, bi=b.tneg, ci=b.cpos, di=b.cneg, model="CM.EL"))
 const FITS = Dict("mv" => mv, "gl" => gl, "glc" => glc)
 const BROKEN = Set(["glmm_CMEL_row-1"])
+include(joinpath(@__DIR__, "xfail_off_arm64_mac.jl"))   # strict expected failures off macOS arm64 (XFAIL-OFF-ARM64-MAC-22dec.md)
+# The UM.FS fit of dat.bcg behind these two rows: R's glmer() result moves by 2.5e-5 in beta between arm64 macOS and x86-64
+# Linux, and the port follows R's numbers only on the lme4-order path (macOS arm64).
+const XF_L4 = xf_list(["glmm_UMFS_row-1", "glmm_UMFS_level90"])
 function compare(calls, ocalls)
     length(calls) == length(ocalls) || return false
     for (c, oc) in zip(calls, ocalls)
@@ -53,6 +57,6 @@ end
         res = quiet(() -> MP.addpoly(FITS[cs["fit"]]; rec=r, kw...))
         calls = r.calls[n0+1:end]
         ok = compare(calls, o["trace"])
-        cs["id"] in BROKEN ? (@test_broken ok) : (@testset "$(cs["id"])" begin @test ok end)
+        cs["id"] in BROKEN ? (@test_broken ok) : (@testset "$(cs["id"])" begin xf_test(XF_L4, cs["id"], ok) end)
     end
 end
