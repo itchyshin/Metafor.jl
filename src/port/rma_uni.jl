@@ -326,13 +326,14 @@ function _f_terms(n)
         tr, ir = _f_terms(n[4])
         keys_r = Set(_f_tkey.(tr))
         return [t for t in tl if !(_f_tkey(t) in keys_r)], (ir === true ? false : il)      # `- (z + 1)` also removes the intercept
-    elseif n isa Tuple && n[1] === :bin && n[2] in ("*", ":", "/") &&
-           (_f_unparen(n[3]) == 0 || _f_unparen(n[4]) == 0 || (n[2] != ":" && _f_unparen(n[3]) == 1))
+    elseif n isa Tuple && n[1] === :bin && n[2] in ("*", "/") &&
+           (_f_unparen(n[3]) == 0 || _f_unparen(n[4]) == 0 || _f_unparen(n[3]) == 1)
         # R has rules of its own here (`~ x*0` is x without an intercept, `~ 1*x` is the intercept alone)
         throw(NotImplementedInPort("Formula term '$(_f_deparse(n))' is not supported: the number $(_f_deparse(_f_unparen(n[3]) isa Float64 ? _f_unparen(n[3]) : _f_unparen(n[4]))) as an operand of '$(n[2])'."))
     # R: an intercept removed or put back inside an operand (`~ z*(x - 1)`, `~ (z - 1)/x`) holds for the whole formula
     elseif n isa Tuple && n[1] === :bin && n[2] == "*"
         tl, il = _f_terms(n[3]); tr, ir = _f_terms(n[4])
+        isempty(tl) && return tl, (ir !== nothing ? ir : il)        # R: with no term on the left `*` gives no term at all, `(z - z)*x`, `(0:x)*z`
         return _f_uniq(vcat(tl, tr, [_f_merge(a, b) for a in tl for b in tr])), (ir !== nothing ? ir : il)
     elseif n isa Tuple && n[1] === :bin && n[2] == ":"
         tl, il = _f_terms(n[3]); tr, ir = _f_terms(n[4])
@@ -340,6 +341,7 @@ function _f_terms(n)
     elseif n isa Tuple && n[1] === :bin && n[2] == "/"
         # nesting: a/b = a + a:b, where the second term crosses every variable of `a` with each term of `b`
         tl, il = _f_terms(n[3]); tr, ir = _f_terms(n[4])
+        isempty(tl) && return tl, (ir !== nothing ? ir : il)        # R: the same for `/`
         allv = Any[]
         for t in tl; allv = _f_merge(allv, t); end
         return _f_uniq(vcat(tl, [_f_merge(allv, b) for b in tr])), (ir !== nothing ? ir : il)
