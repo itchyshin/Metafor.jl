@@ -574,6 +574,10 @@ function _rnum(v)
     s = Printf.@sprintf("%.15g", v)
     s
 end
+# the optimizer names selmodel.rma.uni() of metafor 5.3-4 accepts, in R's order (the order of the error message)
+const _SEL_R_OPTIMIZERS = ["optim", "nlminb", "uobyqa", "newuoa", "bobyqa", "nloptr", "nlm", "hjk", "nmk", "mads", "ucminf", "lbfgsb3c",
+                           "subplex", "BBoptim", "optimParallel", "solnp", "alabama", "constrOptim.nl", "auglag", "Nelder-Mead",
+                           "BFGS", "CG", "L-BFGS-B", "SANN", "Brent", "Rcgmin", "Rvmmin"]
 # R match.arg() (exact, then unique partial match)
 function _match_arg(val, choices)
     val in choices && return val
@@ -1006,6 +1010,14 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
             haskey(optraw, kn) || push!(optorder, kn)
             optraw[kn] = v          # R: every other name is a control argument of the optimizer
         end
+    end
+    # R: optimizer <- match.arg(con$optimizer, c("optim", "nlminb", ...)): an unknown or ambiguous name stops here, before
+    # the reset for type = "stepcon" (it used to fit with solnp and a warning); a unique prefix is completed
+    let o = con["optimizer"]
+        (o isa AbstractString || (o isa AbstractVector && all(z -> z isa AbstractString, o))) ||
+            throw(ArgumentError("'arg' must be NULL or a character vector"))
+        o isa AbstractVector && length(o) > 1 && throw(ArgumentError("'arg' must be of length 1"))
+        con["optimizer"] = _match_arg(o isa AbstractVector ? (isempty(o) ? "" : String(o[1])) : String(o), _SEL_R_OPTIMIZERS)
     end
     # R: optimizer = "Nelder-Mead" or "BFGS" is shorthand for optimizer = "optim" with that method
     if con["optimizer"] in ("Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent")
