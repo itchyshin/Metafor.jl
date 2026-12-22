@@ -537,6 +537,7 @@ function _f_eval(n, data, k)
     if n isa Float64
         return fill(n, k)
     elseif n isa String
+        n == "pi" && !_f_hascol(data, "pi") && return fill(Float64(pi), k)       # R: pi, unless the data have a column named pi
         return _f_col(n, data)
     elseif n[1] === :str || n[1] === :named
         throw(NotImplementedInPort("'$(_f_deparse(n))' cannot be used as a term or inside an expression of a formula."))
@@ -585,9 +586,10 @@ end
 
 # an expression made of numbers and functions only, without a variable
 const _F_FUNS = ("log", "exp", "sqrt", "abs", "log10", "log2", "log1p", "sin", "cos", "tanh", "floor", "ceiling", "round", "as.numeric", "as.integer")
-_f_novar(n) = n isa Float64 ||
-    (n isa Tuple && (n[1] === :paren ? _f_novar(n[2]) : n[1] === :un ? _f_novar(n[3]) : n[1] === :bin ? _f_novar(n[3]) && _f_novar(n[4]) :
-                     n[1] === :call ? (n[2] == "I" || n[2] == "offset" || n[2] in _F_FUNS) && !isempty(n[3]) && all(_f_novar, n[3]) : false))
+# (`pi` is the constant, unless the data have a column of that name)
+_f_novar(n, data=nothing) = n isa Float64 || (n isa String && n == "pi" && !_f_hascol(data, "pi")) ||
+    (n isa Tuple && (n[1] === :paren ? _f_novar(n[2], data) : n[1] === :un ? _f_novar(n[3], data) : n[1] === :bin ? _f_novar(n[3], data) && _f_novar(n[4], data) :
+                     n[1] === :call ? (n[2] == "I" || n[2] == "offset" || n[2] in _F_FUNS) && !isempty(n[3]) && all(a -> _f_novar(a, data), n[3]) : false))
 
 # R: log(x, base) is log(x)/log(base), computed by log10() or log2() for the bases 10 and 2; NaN stays NaN
 _f_rlog(x) = isnan(x) ? NaN : x > 0 ? log(x) : x == 0 ? -Inf : NaN
@@ -1010,7 +1012,7 @@ function _formula_matrix(f::AbstractString, data)
     # R: an expression without a variable, `I(1)` or `log(2)`, has length 1. Next to a variable of the data model.frame()
     # stops; alone it gives a model matrix of one row, which the fitter then refuses.
     anodes = _f_atomnodes!(Any[], tree)
-    len1 = Bool[_f_novar(a) for a in anodes]
+    len1 = Bool[_f_novar(a, data) for a in anodes]
     if any(len1)
         all(len1) || throw(ErrorException("variable lengths differ (found for '$(_f_deparse(anodes[findfirst(!=(len1[1]), len1)]))')"))
         k = 1

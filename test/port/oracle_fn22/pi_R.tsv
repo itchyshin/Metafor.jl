@@ -1,0 +1,35 @@
+pi001	ok	21	2	intrcpt|I(pi * x)	0x1.320d312451052p-2,-0x1.f781f1496451p-7	0x1.ac160b79ae6ep-3,0x1.6c55e91781272p-6	-0x1.8590a89f83d05p+3		 W:3 studies with NAs omitted from model fitting.
+pi002	ok	21	2	intrcpt|I(pi * x)	0x1.0849e03880621p-2,-0x1.32697040710e7p-6	0x1.483f4a90d2bd3p-3,0x1.bcc4fdde775d6p-6	-0x1.8415ef6f646eap+3		 W:3 studies with NAs omitted from model fitting.
+pi003	ok	21	2	intrcpt|I(x/pi)	0x1.320d31245105p-2,-0x1.3696bb36ab853p-3	0x1.ac160b79ae6e1p-3,0x1.c17b23d15d0fcp-3	-0x1.8590a89f83d06p+3		 W:3 studies with NAs omitted from model fitting.
+pi004	err								Number of rows in the model matrix (1) does not match the length of the outcome vector (24).
+pi005	err								variable lengths differ (found for 'I(pi)')
+pi006	ok	21	2	intrcpt|log(pi * x)	0x1.94242b1897cddp-3,-0x1.ae5b845f1575fp-7	0x1.f61d75a987aeap-3,0x1.f0394a1f30a6dp-4	-0x1.8faa67d7e1a37p+3		 W:3 studies with NAs omitted from model fitting.
+pi007	ok	24	2	intrcpt|pi	0x1.8697a61af21d8p-2,-0x1.d64cdc73239dbp-4	0x1.e27ce49266fe5p-3,0x1.f0eef08f7f0f7p-4	-0x1.ba36773acacfep+3		
+pi008	err								Number of rows in the model matrix (1) does not match the length of the outcome vector (24).
+pi009	ok	21	2	intrcpt|I(x^pi)	0x1.1245f63508bc4p-2,-0x1.2b4d213dc264ep-9	0x1.18a0a196849dap-3,0x1.247fc83a0a086p-9	-0x1.7a5415916fef8p+3		 W:3 studies with NAs omitted from model fitting.
+pi010	ok	21	2	intrcpt|I(pi^2 * x)	0x1.320d312451056p-2,-0x1.408afa94941c7p-8	0x1.ac160b79ae6e3p-3,0x1.cfe2f03b14576p-8	-0x1.8590a89f83d06p+3		 W:3 studies with NAs omitted from model fitting.
+pi011	err								missing values are not allowed in 'poly'
+pi012	ok	21	2	intrcpt|I(x > pi)TRUE	0x1.1879cf38543e6p-2,-0x1.9ca6a7fc875d5p-3	0x1.27b357d58bc67p-3,0x1.a257c02cf1567p-3	-0x1.7d38c1e3b25bep+3		 W:3 studies with NAs omitted from model fitting.
+pi013	ok	21	2	intrcpt|I(x > pi)TRUE	0x1.285a39c01d089p-2,-0x1.7889aa85b8a46p-3	0x1.59421690edd38p-3,0x1.b258052a61e53p-3	-0x1.81742fd4508fdp+3		 W:3 studies with NAs omitted from model fitting.
+pi014	ok	21	2	intrcpt|I(sin(pi * x))	0x1.585aba7e6a1d2p-3,-0x1.0f5eb22747e0bp-5	0x1.b0e901fe3c05cp-4,0x1.5cbc805271aabp-3	-0x1.8d5bfdd61dc54p+3		 W:3 studies with NAs omitted from model fitting.
+pi015	ok	21	2	intrcpt|I(pi * pi * x)	0x1.320d312451056p-2,-0x1.408afa94941c7p-8	0x1.ac160b79ae6e3p-3,0x1.cfe2f03b14576p-8	-0x1.8590a89f83d06p+3		 W:3 studies with NAs omitted from model fitting.
+pi016	ok	21	2	intrcpt|I(-pi * x)	0x1.320d312451052p-2,0x1.f781f1496451p-7	0x1.ac160b79ae6ep-3,0x1.6c55e91781272p-6	-0x1.8590a89f83d05p+3		 W:3 studies with NAs omitted from model fitting.
+pi017	ok	21	2	intrcpt|factor(x > pi)TRUE	0x1.1879cf38543e6p-2,-0x1.9ca6a7fc875d5p-3	0x1.27b357d58bc67p-3,0x1.a257c02cf1567p-3	-0x1.7d38c1e3b25bep+3		 W:3 studies with NAs omitted from model fitting.
+pi018	err								object 'Pi' not found
+pi019	ok	21	2	intrcpt|I(pi * x)	0x1.320d312451052p-2,-0x1.f781f1496451p-7	0x1.ac160b79ae6ep-3,0x1.6c55e91781272p-6	-0x1.8590a89f83d05p+3		 W:3 studies with NAs omitted from model fitting.
+pi020	ok	24	2	intrcpt|log(pi)	0x1.de5a324a83cecp-3,-0x1.fe76102957c17p-4	0x1.00aa7379b2487p-3,0x1.710388c438a37p-3	-0x1.c1001c9aa30f1p+3		
+pi021	err								Number of rows in the model matrix (1) does not match the length of the outcome vector (24).
+pi022	err								variable lengths differ (found for 'log(pi)')
+pi023	err								object 'PI' not found
+pi024	ok	21	2	intrcpt|I(pi * x)	0x1.320d312451052p-2,-0x1.f781f1496451p-7	0x1.ac160b79ae6ep-3,0x1.6c55e91781272p-6	-0x1.8590a89f83d05p+3		 W:3 studies with NAs omitted from model fitting.
+pi025	ok	21	3	intrcpt|x|pi	0x1.1a2080eb53c03p-1,-0x1.94dc27a519cf8p-5,-0x1.22e6e1ca4325ap-3	0x1.3684b5eb7b3b4p-2,0x1.1a32e600f686cp-4,0x1.fc4bb21eab8dp-4	-0x1.6e17360e58d28p+3		 W:3 studies with NAs omitted from model fitting.
+pi026	ok	20	3	intrcpt|x|I(pi * z)	0x1.175c120618597p-2,-0x1.8df9451e9fd6dp-5,0x1.0898f976fc0d8p-7	0x1.b3f5e97f2e969p-3,0x1.25f0ac9f3b259p-4,0x1.ae39a2c4f1157p-6	-0x1.5c32fe18e1fafp+3		 W:4 studies with NAs omitted from model fitting.
+pi100	ok	21	2	intrcpt|I(pi * x)	0x1.320d312451052p-2,-0x1.f781f1496451p-7	0x1.ac160b79ae6ep-3,0x1.6c55e91781272p-6	-0x1.8590a89f83d05p+3		 W:3 studies with NAs omitted from model fitting.
+pi101	ok	21	3	intrcpt|I(pi * x)|pi	0x1.ac987e5b10f61p-2,-0x1.5e2ec479c75c5p-9,-0x1.1010754dbcc4ep-3	0x1.ef8da2dfe72dfp-3,0x1.0aa7107abc137p-5,0x1.33805cc3c1522p-3	-0x1.772af502ea42ap+3		 W:3 studies with NAs omitted from model fitting.
+pi102	ok	21	2	intrcpt|log(pi * x)	0x1.eb722840510dcp-3,-0x1.e8c0182744df3p-5	0x1.4bd08a2f1995fp-3,0x1.c8e3d6971a87bp-4	-0x1.88c5457ac6a02p+3		 W:3 studies with NAs omitted from model fitting.
+pi103	ok	21	2	intrcpt|I(x - pi)	0x1.2d83a711f6854p-3,-0x1.8b7435134c79bp-5	0x1.c19da81f725b3p-4,0x1.1e260434032ffp-4	-0x1.8590a89f83d06p+3		 W:3 studies with NAs omitted from model fitting.
+pi104	ok	21	2	intrcpt|I(pi - x)	0x1.2d83a711f6854p-3,0x1.8b7435134c79bp-5	0x1.c19da81f725b3p-4,0x1.1e260434032ffp-4	-0x1.8590a89f83d06p+3		 W:3 studies with NAs omitted from model fitting.
+pi105	ok	24	2	intrcpt|I(pi^2)	0x1.3c2820ef9ca54p-2,-0x1.1d62882bcb9b3p-5	0x1.42d919a22cf1ap-3,0x1.13a87c9eeedbdp-5	-0x1.b7a469ddcd654p+3		
+pi106	ok	23	2	intrcpt|exp(pi * z/10)	0x1.1dd3e39a30ee4p-5,0x1.cea2fb02ae0e2p-4	0x1.15ea4d3b868b4p-2,0x1.e0e6275a2a2efp-3	-0x1.a2c5d569b8cb6p+3		 W:1 study with NAs omitted from model fitting.
+pi107	err								invalid power in formula
+pi108	ok	20	3	intrcpt|x|I(pi + z)	0x1.5357c05f4e825p-2,-0x1.de8272b815c06p-5,-0x1.40bc13ec03b4p-6	0x1.0d60a9d1df3cap-2,0x1.291ad2c478161p-4,0x1.17876247cdd89p-4	-0x1.5c5a65f912084p+3		 W:4 studies with NAs omitted from model fitting.
