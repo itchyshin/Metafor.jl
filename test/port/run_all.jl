@@ -60,7 +60,8 @@ counts = try
     ts = @testset "suite" begin
         Base.include(Main, _SUITE)
     end
-    c = Test.get_test_counts(ts)
+    c = Test.get_test_counts(ts)    # a struct from Julia 1.11 on, a tuple (passes, fails, errors, broken, c_passes, ...) in 1.10
+    c isa Tuple ? (c[1] + c[5], c[2] + c[6], c[3] + c[7], c[4] + c[8]) :
     (c.passes + c.cumulative_passes, c.fails + c.cumulative_fails,
      c.errors + c.cumulative_errors, c.broken + c.cumulative_broken)
 catch e
