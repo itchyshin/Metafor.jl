@@ -1252,6 +1252,7 @@ function _glmm_fit_cmel(tab, X, fe, qe, QEconv, ml_res, ml_exact, k, p, method, 
     fobj = rpath ? rnll_re : par -> _glmm_nll_re(st, X, par; rel_tol=int_rel, subdivisions=int_sub)
     ftight = par -> _glmm_nll_re(st, X, par; rel_tol=min(int_rel, 1e-9), subdivisions=max(int_sub, 200))
     local parm, parm_h, evalsm, okm
+    rml = nothing
     if rpath
         # R: nlminb(start = c(beta, log(tau2 + 0.01)), .dnchg, random = TRUE, control = optCtrl) from the glmer estimates
         rml = rnlminb(vcat(ml_res.beta, log(ml_res.tau2 + 0.01)), fobj)
@@ -1268,7 +1269,12 @@ function _glmm_fit_cmel(tab, X, fe, qe, QEconv, ml_res, ml_exact, k, p, method, 
     end
     maxfun_lim !== nothing && evalsm > maxfun_lim && conv_err("ML", "ierr = 1")
     (maxit_lim !== nothing && optimizer == "nlminb" && evalsm / (2 * length(parm) + 1) > maxit_lim) && conv_err("ML", "convergence = 1")
-    if !okm && optimizer == "nlminb"
+    if !okm && optimizer == "nlminb" && rml !== nothing && rml.convergence == 0
+        # the stand-in minimiser (which only serves the Hessian) stalled, but R's own call, nlminb() on R's objective from the
+        # glmer estimates, converged: its end point is the fit (R converges here too, e.g. campaign case c00297) and the
+        # Hessian is taken there.
+        parm_h = parm; okm = true
+    elseif !okm && optimizer == "nlminb"
         # the stand-in stalled: run R's own call, nlminb(start = c(beta, log(tau2 + 0.01)), .dnchg, control = optCtrl)
         # from the glmer estimates on R's objective (the PORT routine DRMNF, nlminb_drmnf.jl), with R's convergence check
         nctrl = Pair{String,Float64}[String(kc) => Float64(vc) for (kc, vc) in optCtrl if vc isa Real]
