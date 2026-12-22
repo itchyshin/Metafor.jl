@@ -545,10 +545,13 @@ function _diag_lm_wfit(X::AbstractMatrix, y::AbstractVector, w::AbstractVector, 
     n, p = size(X)
     wts = sqrt.(w)
     x = Matrix{Float64}(X .* wts); yw = Vector{Float64}(y .* wts)
+    ro = _lsr_on()    # macOS arm64: R's BLAS is vecLib, whose dnrm2 / ddot depend on the alignment of the data (see ls_rorder.jl)
+    dnrm2 = ro ? _lsr_dnrm2 : _ref_dnrm2; ddot = ro ? _lsr_ddot : _ref_ddot
+    ro && (x = _lsr_amat(x))
     # dqrdc2: Householder QR with R's limited column pivoting
     qraux = zeros(p); work1 = zeros(p); work2 = zeros(p); jpvt = collect(1:p)
     for j in 1:p
-        qraux[j] = _ref_dnrm2(view(x, :, j)); work1[j] = qraux[j]; work2[j] = qraux[j] == 0 ? 1.0 : qraux[j]
+        qraux[j] = dnrm2(view(x, :, j)); work1[j] = qraux[j]; work2[j] = qraux[j] == 0 ? 1.0 : qraux[j]
     end
     k = p + 1
     for l in 1:min(n, p)
@@ -568,7 +571,7 @@ function _diag_lm_wfit(X::AbstractMatrix, y::AbstractVector, w::AbstractVector, 
             k -= 1
         end
         l == n && break
-        nrmxl = _ref_dnrm2(view(x, l:n, l))
+        nrmxl = dnrm2(view(x, l:n, l))
         nrmxl == 0 && continue
         x[l, l] != 0 && (nrmxl = copysign(nrmxl, x[l, l]))
         sc = 1.0 / nrmxl
@@ -577,14 +580,14 @@ function _diag_lm_wfit(X::AbstractMatrix, y::AbstractVector, w::AbstractVector, 
         end
         x[l, l] = 1.0 + x[l, l]
         for j in (l + 1):p
-            t = -_ref_ddot(view(x, l:n, l), view(x, l:n, j)) / x[l, l]
+            t = -ddot(view(x, l:n, l), view(x, l:n, j)) / x[l, l]
             for i in l:n
                 x[i, j] = fma(t, x[i, l], x[i, j])
             end
             if qraux[j] != 0
-                tt = max(1.0 - (abs(x[l, j]) / qraux[j])^2, 0.0)
+                r_ = abs(x[l, j]) / qraux[j]; tt = max(fma(-r_, r_, 1.0), 0.0)
                 if abs(tt) < 1e-6
-                    qraux[j] = _ref_dnrm2(view(x, (l + 1):n, j)); work1[j] = qraux[j]
+                    qraux[j] = dnrm2(view(x, (l + 1):n, j)); work1[j] = qraux[j]
                 else
                     qraux[j] *= sqrt(tt)
                 end
@@ -594,7 +597,7 @@ function _diag_lm_wfit(X::AbstractMatrix, y::AbstractVector, w::AbstractVector, 
     end
     k = min(k - 1, n)
     # dqrls: dqrsl(job = 1110) for the one response: qty (R's effects), b, rsd; b of the columns pivoted out is 0
-    qty = copy(yw); rsd = copy(yw); b = zeros(p)
+    qty = ro ? vec(_lsr_amat(reshape(yw, :, 1))) : copy(yw); rsd = ro ? vec(_lsr_amat(reshape(yw, :, 1))) : copy(yw); b = zeros(p)
     if k > 0
         ju = min(k, n - 1)
         if ju == 0                                          # dqrsl: n = 1
@@ -604,7 +607,7 @@ function _diag_lm_wfit(X::AbstractMatrix, y::AbstractVector, w::AbstractVector, 
             for j in 1:ju
                 qraux[j] == 0 && continue
                 temp = x[j, j]; x[j, j] = qraux[j]
-                t = -_ref_ddot(view(x, j:n, j), view(qty, j:n)) / x[j, j]
+                t = -ddot(view(x, j:n, j), view(qty, j:n)) / x[j, j]
                 for i in j:n
                     qty[i] = fma(t, x[i, j], qty[i])
                 end
@@ -623,7 +626,7 @@ function _diag_lm_wfit(X::AbstractMatrix, y::AbstractVector, w::AbstractVector, 
             for j in ju:-1:1
                 qraux[j] == 0 && continue
                 temp = x[j, j]; x[j, j] = qraux[j]
-                t = -_ref_ddot(view(x, j:n, j), view(rsd, j:n)) / x[j, j]
+                t = -ddot(view(x, j:n, j), view(rsd, j:n)) / x[j, j]
                 for i in j:n
                     rsd[i] = fma(t, x[i, j], rsd[i])
                 end
