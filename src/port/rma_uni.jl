@@ -417,7 +417,17 @@ function _f_eval(n, data, k)
         v = _f_eval(n[3], data, k); return n[2] == "-" ? -v : v
     elseif n[1] === :call
         f = n[2]
+        f == "I" && length(n[3]) == 1 && !(n[3][1] isa Tuple && n[3][1][1] === :named) && return _f_eval(n[3][1], data, k)     # I() inside an expression
         f in ("log", "exp", "sqrt", "abs", "log10", "log2") || throw(NotImplementedInPort("Function '$f' in a formula is not supported."))
+        if f == "log"                                   # log(x, base = exp(1))
+            xa, ba = _f_log_args(n[3])
+            xv = _f_eval(xa, data, k)
+            ba === nothing && return Float64[x < 0 ? NaN : log(x) for x in xv]
+            bv = _f_eval(ba, data, k)
+            length(bv) == length(xv) || throw(ErrorException("variable lengths differ (found for '$(_f_deparse(ba))')"))
+            return Float64[_f_logbase(x, b) for (x, b) in zip(xv, bv)]
+        end
+        length(n[3]) == 1 || throw(ErrorException("$(length(n[3])) arguments passed to '$f' which requires 1"))
         (length(n[3]) == 1 && !(n[3][1] isa Tuple && n[3][1][1] === :named)) ||
             throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: in a formula $f() takes one argument."))
         fn = Dict("log" => log, "exp" => exp, "sqrt" => sqrt, "abs" => abs, "log10" => log10, "log2" => log2)[f]
@@ -434,6 +444,49 @@ const _F_FUNS = ("log", "exp", "sqrt", "abs", "log10", "log2")
 _f_novar(n) = n isa Float64 ||
     (n isa Tuple && (n[1] === :paren ? _f_novar(n[2]) : n[1] === :un ? _f_novar(n[3]) : n[1] === :bin ? _f_novar(n[3]) && _f_novar(n[4]) :
                      n[1] === :call ? (n[2] == "I" || n[2] in _F_FUNS) && !isempty(n[3]) && all(_f_novar, n[3]) : false))
+
+# R: log(x, base) is log(x)/log(base), computed by log10() or log2() for the bases 10 and 2; NaN stays NaN
+_f_rlog(x) = isnan(x) ? NaN : x > 0 ? log(x) : x == 0 ? -Inf : NaN
+function _f_logbase(x, b)
+    (isnan(x) || isnan(b)) && return NaN
+    b == 10 && return x > 0 ? log10(x) : x < 0 ? NaN : -Inf
+    b == 2 && return x > 0 ? log2(x) : x < 0 ? NaN : -Inf
+    return _f_rlog(x) / _f_rlog(b)
+end
+# the arguments of log(x, base) matched as R does (exact names, then partial names, then position) -> (x, base or nothing)
+function _f_log_args(args)
+    formals = ["x", "base"]
+    slot = Any[nothing, nothing]; used = falses(length(args))
+    isnamed(a) = a isa Tuple && a[1] === :named
+    for (i, a) in enumerate(args)
+        isnamed(a) || continue
+        j = findfirst(==(a[2]), formals)
+        j === nothing && continue
+        slot[j] === nothing || throw(ErrorException("formal argument \"$(formals[j])\" matched by multiple actual arguments"))
+        slot[j] = a[3]; used[i] = true
+    end
+    exact = [slot[j] !== nothing for j in 1:2]
+    partial = falses(2)
+    for (i, a) in enumerate(args)
+        (isnamed(a) && !used[i] && a[2] isa String) || continue
+        j = findfirst(f -> startswith(f, a[2]), formals)
+        (j === nothing || exact[j]) && continue
+        partial[j] && throw(ErrorException("formal argument \"$(formals[j])\" matched by multiple actual arguments"))
+        slot[j] = a[3]; used[i] = true; partial[j] = true
+    end
+    for (i, a) in enumerate(args)
+        (isnamed(a) || used[i]) && continue
+        j = findfirst(isnothing, slot)
+        j === nothing && continue
+        slot[j] = a; used[i] = true
+    end
+    if !all(used)
+        un = [_f_deparse(a) for (i, a) in enumerate(args) if !used[i]]
+        throw(ErrorException("unused argument$(length(un) > 1 ? "s" : "") ($(join(un, ", ")))"))
+    end
+    slot[1] === nothing && throw(ErrorException("argument \"x\" is missing, with no default"))
+    return slot[1], slot[2]
+end
 
 _f_pow(a, b) = a < 0 && !isinteger(b) ? NaN : a^b        # R: (-8)^0.5 is NaN
 
