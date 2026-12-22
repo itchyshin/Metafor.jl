@@ -51,6 +51,8 @@ Reference: the routines of the installed R, called in the same process. Every ou
   Hilbert-like, rank deficient plus rounding, indefinite) and 24,512 general (random, nearly singular, exactly singular,
   entries from 1e-300 to 1e300), of every order from 1 to 40 and of orders 48, 63 to 66, 96, 100, 127 to 130, 192, 193,
   200, 257 and 300 (the blocked loops).
+  Cholesky at order 257 returns different bits depending on where the buffer sits in memory (its alignment), so for
+  that order agreement is not a property of the routine alone.
 - Each matrix was run at two memory alignments (16-byte aligned, and 8 mod 16 as in R's small-vector pool). R's library
   itself returns different bits at the two alignments for 80 of the symmetric matrices; the translation follows it in
   all of them.

@@ -64,12 +64,12 @@ include("port/fmt.jl")
 include("port/conv.jl")
 include("port/reshape.jl")       # submodule Reshape (self-contained); names re-exported below
 include("port/escalc.jl")
-include("port/mv_rorder.jl")      # rma_mv in R's arithmetic: default on for macOS arm64 when vecLib and R's libRlapack are found, off elsewhere (METAFOR_MV_VECLIB=0 opts out, =1 forces)
+include("port/mv_rorder.jl")      # rma_mv in R's arithmetic: default on for macOS arm64 when vecLib is found (R's libRlapack if present, else Julia translations of its routines), off elsewhere (METAFOR_MV_VECLIB=0 opts out, =1 forces)
 include("port/nlminb_drmnf.jl")   # R's nlminb(): PORT routine DRMNF (submodule NlminbDrmnf)
 include("port/optim_s2.jl")
 include("port/rma_uni.jl")
 include("port/rmath_nmath.jl")   # R's qgamma()/qchisq() and what they call (nmath), bit for bit on macOS arm64; used for the rma.ls scale CIs by refit
-include("port/ls_rorder.jl")      # rma.ls (log link) in R's arithmetic: default on for macOS arm64 when vecLib and R's libRlapack are found, off elsewhere (METAFOR_LS_VECLIB=0 opts out, =1 forces)
+include("port/ls_rorder.jl")      # rma.ls (log link) in R's arithmetic: default on for macOS arm64 when vecLib is found (R's libRlapack if present, else Julia translations of its routines), off elsewhere (METAFOR_LS_VECLIB=0 opts out, =1 forces)
 include("port/rma_ls_extras.jl")  # location-scale: link="identity", optbeta, randhet (JLFIX12)
 include("port/uni_methods.jl")
 include("port/rma_mh_peto.jl")
@@ -113,7 +113,7 @@ include("port/forest.jl")
 include("port/permutest.jl")
 include("port/solnp.jl")            # Rsolnp::solnp() (submodule SolnpPort), JLFIX15
 include("port/selmodel.jl")
-include("port/sel_rorder.jl")       # selmodel in R's arithmetic: default on for macOS arm64 when vecLib and R's libRlapack are found, off elsewhere (METAFOR_SEL_VECLIB=0 opts out, =1 forces)
+include("port/sel_rorder.jl")       # selmodel in R's arithmetic: default on for macOS arm64 when vecLib is found (R's libRlapack if present, else Julia translations of its routines), off elsewhere (METAFOR_SEL_VECLIB=0 opts out, =1 forces)
 include("port/optim_lbfgsb.jl")     # R optim(method="L-BFGS-B"): lbfgsb.c (submodule OptimLbfgsb), JLFIX15
 include("port/conv_blue.jl")        # conv_fivenum method blue (metaBLUE) and the hook for the add-on MetaforEstmeansd, JLFIX15
 include("port/forest_regplot_mv_selmodel.jl")  # forest/regplot for rma.mv and selmodel fits (before forest_trace.jl, regplot.jl)

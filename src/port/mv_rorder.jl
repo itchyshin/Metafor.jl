@@ -423,7 +423,7 @@ end
 function symeig(A::AbstractMatrix{Float64})
     n = size(A, 1)
     a = Matrix{Float64}(A)
-    if PURE[]
+    if !haskey(_P, :dsyevr_)             # R's routine is not loaded
         w, zz = LinearAlgebra.LAPACK.syevr!('V', 'A', 'L', a, 0.0, 0.0, 0, 0, 0.0)
         return reverse(w), zz[:, end:-1:1]
     end
