@@ -570,6 +570,13 @@ function _out3(resid, se, z, slab, nn, na, digits)
                             "digits" => _digits(digits))
 end
 
+# Warn about every argument in `kw` (call order) that influence.rma.uni does not use (R: .chkdots(ddd, c("btt", "measure",
+# "time", "code1", "code2"))); 'time', 'code1', 'code2' are R's hidden options and are not warned about.
+function _chk_dots(kw)
+    ex = [string(k) for k in keys(kw) if !(k in (:time, :code1, :code2))]
+    isempty(ex) || @warn "Extra argument" * (length(ex) > 1 ? "s " : " ") * "(" * join(["'$e'" for e in ex], ", ") * ") disregarded."
+    return nothing
+end
 """R: rstandard.rma.uni / .rma.mh / .rma.peto / .rma.mv (`cluster` for rma.mv)."""
 rstandard(x::RmaUni; kw...) = _pd(_rstandard_uni(x; kw...))
 function _rstandard_uni(x::RmaUni; type="marginal", digits=nothing, na_action="na.omit")
@@ -614,9 +621,8 @@ R: influence.rma.uni.  Returns Dict with "inf" (rstudent, dffits, cook.d, cov.r,
 inf, slab), "dfbs", "ids", "not.na", "is.infl" (logical as in R; `missing` = R's NA), "tau2", "QE", "k", "p", "m".
 """
 influence(x::RmaUni; kw...) = (r = _influence_uni(x; kw...); r isa Metafor.RResult ? r : _pd(r))
-function _influence_uni(x::RmaUni; btt=nothing, digits=nothing, measure="all", na_action="na.omit", progbar=false,
-                        parallel=_NOARG, ncpus=_NOARG, cl=_NOARG)
-    _chk_par_dots(parallel, ncpus, cl)
+function _influence_uni(x::RmaUni; btt=nothing, digits=nothing, measure="all", na_action="na.omit", progbar=false, kw...)
+    _chk_dots(kw)
     digits = _named_digits(digits, x)
     na = _na(na_action)
     x.k == 1 && throw(ArgumentError("Stopped because k = 1."))
@@ -712,12 +718,13 @@ function _influence_uni(x::RmaUni; btt=nothing, digits=nothing, measure="all", n
 end
 
 # R: rstudent / cooks.distance / dfbetas of rma.uni pass 'progbar' and '...' on to influence.rma.uni
-rstudent(x::RmaUni; digits=nothing, na_action="na.omit", progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG) =
-    influence(x; digits=digits, measure="rstudent", na_action=na_action, progbar=progbar, parallel=parallel, ncpus=ncpus, cl=cl)
-cooks_distance(x::RmaUni; btt=nothing, na_action="na.omit", progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG) =
-    influence(x; btt=btt, measure="cooks.distance", na_action=na_action, progbar=progbar, parallel=parallel, ncpus=ncpus, cl=cl)
-dfbetas(x::RmaUni; na_action="na.omit", progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG) =
-    influence(x; measure="dfbetas", na_action=na_action, progbar=progbar, parallel=parallel, ncpus=ncpus, cl=cl)
+# Any other argument (R's 'cluster', 'parallel', 'ncpus', 'cl', ...) is warned about in call order, as .chkdots() does.
+rstudent(x::RmaUni; digits=nothing, na_action="na.omit", progbar=false, kw...) =
+    influence(x; digits=digits, measure="rstudent", na_action=na_action, progbar=progbar, kw...)
+cooks_distance(x::RmaUni; btt=nothing, na_action="na.omit", progbar=false, kw...) =
+    influence(x; btt=btt, measure="cooks.distance", na_action=na_action, progbar=progbar, kw...)
+dfbetas(x::RmaUni; na_action="na.omit", progbar=false, kw...) =
+    influence(x; measure="dfbetas", na_action=na_action, progbar=progbar, kw...)
 
 # R: rstudent.rma.mh / .rma.peto(model, digits, progbar, ...). The method for plain fits lives in uni_methods.jl
 # (rstudent(::Rma)); this one takes R's extra arguments off and calls it.
