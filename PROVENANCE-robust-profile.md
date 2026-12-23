@@ -48,7 +48,9 @@ one-coefficient fit, where its product recycles; "NaNs produced" where R's sqrt(
 Tests: runtests_cs_anova_predict.jl (1233 calls, live R; rtol 1e-8, or R's own change under a 1e-12 change of yi where that is
 larger, jitter_gaps.tsv) and runtests_cs_review_23dec.jl (the review cases of metafor-py; rtol 1e-8).
 * NOT MATCHED (1 case): anova(btt=1:3) with 3 clusters and 3 coefficients. The covariance matrix is singular in exact
-  arithmetic; R's chol() just succeeds (QM 4.1e15), here it stops with R's message for a failed chol(). A rounding tie.
+  arithmetic; R's chol() just succeeds (QM 4.1e15), here it stops with R's message for a failed chol() on macOS arm64 and
+  succeeds on x86-64 Linux (QM 2.4e15). A rounding tie.
+* Off macOS arm64, 8 of the 1233 calls are strict expected failures (XF_CS in the test file): Wald tests of ill-conditioned fits.
 * Not compared for rma.mv predict() (differences that fits without clubSandwich show too): 'prob', and pi.se for
   predtype="simple" and for struct="UN" (44 calls).
 * confint(), coef() and vcov() of such a fit of rma_uni still stop with NotImplementedInPort.

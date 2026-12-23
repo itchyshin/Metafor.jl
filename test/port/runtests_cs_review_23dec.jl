@@ -9,7 +9,8 @@
 # Numbers: rtol 1e-8; warnings, error texts and printed results exact (printed results in which R shows NaN are not compared: the port has no
 # NaN / NA distinction there).
 # One case is a tie of rounding (TIE below): three clusters and btt = 1:3, so the covariance matrix of the three coefficients has rank 2 in exact
-# arithmetic. In R its chol() just succeeds (QM = 4.1e15); here it stops, with the text R gives when chol() fails. It is counted as skipped.
+# arithmetic, and rounding decides whether chol() succeeds. In R it does (QM = 4.1e15); here it stops on macOS arm64, with the text R gives when
+# chol() fails, and succeeds on x86-64 Linux (QM = 2.4e15). The comparison of the value is counted as skipped.
 using Test, Logging, LinearAlgebra, JSON
 isdefined(Main, :Metafor) || @eval using Metafor
 const MP = Main.Metafor
@@ -119,11 +120,15 @@ lines(s) = (l = rstrip.(split(s, '\n')); while !isempty(l) && isempty(l[1]); pop
             @test err == o["error"]
             continue
         end
-        if c["id"] == TIE && err !== nothing
-            @test err == "Could not obtain the cluster-robust Wald test (use verbose=TRUE for more details)."
+        if c["id"] == TIE
+            if err === nothing
+                @test res.QM > 1e14 && isequal(Float64(coalesce(res.QMp, NaN)), NaN) && ws == o["warnings"]
+            else
+                @test err == "Could not obtain the cluster-robust Wald test (use verbose=TRUE for more details)."
+            end
             ev = eigvals(Symmetric(rb.vb))
             @test abs(ev[1]) < 1e-13 * ev[end]       # singular: whether chol() succeeds is decided by rounding
-            @test_skip ws == o["warnings"]
+            @test_skip res.QM == num(o["result"]["QM"]["num"][1])
             continue
         end
         @test err === nothing

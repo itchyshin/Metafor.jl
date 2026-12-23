@@ -7,11 +7,16 @@
 # Oracle: oracle_cs_anova_predict/{cases,oracle}.tsv (make_oracle.R beside them, live R 4.6 / metafor 5.3-4 / clubSandwich 0.6.1,
 # 17 significant digits).
 # Not part of test/runtests.jl. Run: OPENBLAS_NUM_THREADS=1 julia --project=. test/port/runtests_cs_anova_predict.jl [first-case-number last-case-number]
+# Off macOS arm64 the calls in XF_CS are strict expected failures (xfail_off_arm64_mac.jl): Wald tests of ill-conditioned fits (year not
+# centred, few clusters), whose QM or QMp moves in R itself by 1e-8 to 1e-2 (relative) under a 1e-12 change of yi. On x86-64 Linux (Julia 1.13.4)
+# the port differs from the macOS R values by the same order (at most 4 times the measured change), so rounding is the likely cause; R was not run there.
 using Test, Logging
 using LinearAlgebra
 include(joinpath(@__DIR__, "..", "..", "src", "Metafor.jl"))
 using .Metafor
 const MP = Metafor
+include(joinpath(@__DIR__, "xfail_off_arm64_mac.jl"))
+const XF_CS = Set(["c0012", "c0074", "c0081", "c0523", "c0524", "c0527", "c0528", "c0574"])
 const ODIR = joinpath(@__DIR__, "oracle_cs_anova_predict")
 const RTOL = 1e-8
 const ATOL = 1e-12
@@ -305,7 +310,7 @@ problems = String[]; nchecked = Ref(0); nerr = Ref(0); nprint = Ref(0); nprintba
         end
         nchecked[] += 1
         isempty(bad) || push!(problems, "$id $m/$cl/$cfg $call $args: " * join(bad, " | "))
-        @test isempty(bad)
+        xf_test(XF_CS, id, isempty(bad))
     end
     println("cases compared: $(nchecked[]) (of which R gives an error: $(nerr[])); problems: $(length(problems)); printed text compared: $(nprint[]), different: $(length(nprintbad)); known rma.mv predict differences skipped: $(KNOWN[])")
     open(joinpath(get(ENV, "CS_REPORT_DIR", tempdir()), "cs_problems.txt"), "w") do io
