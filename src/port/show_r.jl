@@ -346,14 +346,18 @@ _rtext_of(x::RobustRma, d) = sprint(_print_robust_uni, getfield(x, :fit), x, d)
 # R: a robust.rma object inherits from the class of the fit, so coef(), vcov(), predict(), anova() and the other
 # methods of the fit work on it, with the cluster-robust var-cov matrix and t / F tests on its degrees of freedom.
 # The same here: the fit with its tests replaced by the robust ones. For clubSandwich=true the degrees of freedom
-# differ between coefficients and are not whole numbers; that case is not covered.
-function _robust_as_fit(r::RobustRma)
+# differ between coefficients and are not whole numbers; coef(), vcov(), confint() and the other methods that read the stored
+# tests do not cover that case.
+# `cs = true` (anova() and predict(): they work out the tests and degrees of freedom afresh from the clubSandwich state, see
+# robust_cs.jl) leaves the degrees of freedom of the fit missing; nothing reads them there.
+function _robust_as_fit(r::RobustRma; cs::Bool=false)
     x = getfield(r, :fit)
     x isa RmaUni || throw(ArgumentError("Method not available for this robust() result."))
     dd = r["dfs"]
-    (dd isa Real && isinteger(dd)) ||
+    cs && (dd = missing)
+    (dd isa Missing || (dd isa Real && isinteger(dd))) ||
         throw(NotImplementedInPort("Methods for robust() results with clubSandwich=TRUE (Satterthwaite degrees of freedom) are not available; the results are in the fields of the object."))
-    dfs = Int(dd)
+    dfs = dd isa Missing ? missing : Int(dd)
     fl(v) = Float64[float(z) for z in (v isa AbstractArray ? vec(v) : [v])]
     qm = r["QM"]; qmp = r["QMp"]
     ov = Dict{Symbol,Any}(:se => fl(r["se"]), :zval => fl(r["zval"]), :pval => fl(r["pval"]), :ci_lb => fl(r["ci.lb"]), :ci_ub => fl(r["ci.ub"]),
@@ -398,8 +402,9 @@ llplot(x::Union{Rma,RobustRma}, args...; kwargs...) = throw(ArgumentError("Funct
 confint(r::RobustRma; kw...) = confint(_robust_as_fit(r); kw...)
 coef(r::RobustRma; kw...) = coef(_robust_as_fit(r); kw...)
 vcov(r::RobustRma; kw...) = vcov(_robust_as_fit(r); kw...)
-predict(r::RobustRma; kw...) = predict(_robust_as_fit(r); kw...)
-anova(r::RobustRma; kw...) = _anova_setclass(anova(_robust_as_fit(r); kw...), ["robust.rma", "rma", "rma.uni"])   # R: class(x) is c("robust.rma", "rma", "rma.uni")
+# R: for robust(clubSandwich = TRUE) fits anova() and predict() work out the tests and degrees of freedom afresh (robust_cs.jl)
+predict(r::RobustRma; kw...) = (c = _cs_ctx(r); c === nothing ? predict(_robust_as_fit(r); kw...) : predict(_robust_as_fit(r; cs=true); kw..., _cs=c))
+anova(r::RobustRma; kw...) = (c = _cs_ctx(r); _anova_setclass(c === nothing ? anova(_robust_as_fit(r); kw...) : anova(_robust_as_fit(r; cs=true); kw..., _cs=c), ["robust.rma", "rma", "rma.uni"]))   # R: class(x) is c("robust.rma", "rma", "rma.uni")
 
 # R: summary(<robust.rma>) is summary.rma(), whose print adds the fit statistics to print.rma.uni()
 """

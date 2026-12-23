@@ -333,7 +333,8 @@ function anova(x::RmaMv; btt=nothing, X=nothing, rhs=nothing, adjust=nothing, di
     att === nothing || throw(ArgumentError("Can only specify 'att' for location-scale models."))
     Z === nothing || throw(ArgumentError("Can only specify 'Z' for location-scale models."))
     L === nothing || (X = L)
-    X === nothing && return invoke(anova, Tuple{Rma}, x; btt=btt, rhs=rhs, adjust=adjust, digits=digits, fixed=fixed)
+    cs = _cs_ctx(x)     # R: a robust.rma object from clubSandwich = TRUE has its tests and degrees of freedom worked out afresh (robust_cs.jl)
+    X === nothing && return invoke(anova, Tuple{Rma}, x; btt=btt, rhs=rhs, adjust=adjust, digits=digits, fixed=fixed, _cs=cs)
     dg = _rdigits_arg(digits, x)
     adj = _adjmethod(adjust)
     tt = x.test in _TR_TTESTS
@@ -346,6 +347,7 @@ function anova(x::RmaMv; btt=nothing, X=nothing, rhs=nothing, adjust=nothing, di
     # R: X %*% x$beta. With coefficients fixed by 'beta', x$p counts only the estimated ones while beta has all of them,
     # so R stops here with "non-conformable arguments" (R computes ddf just before, without an error; JLFIX14)
     size(Xm, 2) == length(x.beta) || throw(ErrorException("non-conformable arguments"))
+    cs === nothing || return _cs_anova_X(x, cs, Xm, x.beta, rhs, adj, dg, abbrev)
     ddf = if tt
         length(x.ddf) == 1 ? fill(x.ddf[1], m) : [minimum(x.ddf[Xm[j, :] .!= 0]) for j in 1:m]
     else

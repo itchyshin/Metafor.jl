@@ -433,7 +433,8 @@ function _print_anova2(io, x; digits=nothing)
             dfv = [(a isa Missing || _isna(a)) ? NaN : round(Float64(a); digits=2) for a in (ddf isa AbstractVector ? ddf : fill(ddf, x.m))]
             # R prints the column with one common number of decimals (numeric 'dfs' need not be whole)
             nd = maximum([isnan(a) || a == round(a) ? 0 : (10a == round(10a) ? 1 : 2) for a in dfv]; init=0)
-            push!(cn, "df"); push!(cols, [isnan(a) ? "NA" : (nd == 0 ? _rnum(a) : Printf.format(Printf.Format("%.$(nd)f"), a)) for a in dfv])
+            csn = get(getfield(x, :extra), :cs, false) === true   # R: the df of a cluster-robust contrast can be NaN (printed as NaN)
+            push!(cn, "df"); push!(cols, [isnan(a) ? (csn ? "NaN" : "NA") : (nd == 0 ? _rnum(a) : Printf.format(Printf.Format("%.$(nd)f"), a)) for a in dfv])
         end
         push!(cn, "pval"); push!(cols, [_rfmtp(v, d.pval) for v in x.pval])
         push!(cn, ""); push!(cols, _sym(x.pval))

@@ -35,6 +35,24 @@ Oracles: make-w4-robust.R (192 cases), make-w4-profile.R (30 cases).
   infinite end values unchanged, unlike R; this changes the iterates whenever f(lower) or f(upper) is infinite.
 * jsonlite writes Inf as null, so the oracle encodes +-Inf as the strings "Inf" / "-Inf".
 
+## anova() and predict() of robust(clubSandwich=TRUE) fits (Julia, 23 December 2026)
+Source: anova.rma.r lines 155-185 (btt) and 325-375 (X), predict.rma.r lines 365-395 (metafor 5.3-4), and linear_contrast()
+and Wald_test() of clubSandwich 0.6.1, read from the installed package. As in R, every call works out the tests, degrees of
+freedom and intervals afresh from the vcovCR object; the degrees of freedom stored by robust() are not used. Files:
+src/port/robust_cs.jl (rebuilds the clubSandwich state from the original fit, calls it), cs_contrast() and cs_wald() in
+src/port/robust_methods.jl. Fits without clubSandwich do not reach this code.
+Reproduced from R: 'rhs' with X is ignored with a warning; the printed test statistic of X uses one df per row; with weights
+other than inverse variance, linear_contrast() stops ("non-conformable arguments", seen as metafor's own message), except for a
+one-coefficient fit, where its product recycles; "NaNs produced" where R's sqrt(), pt(), qt() or pf() warn (degrees of freedom
+<= 0); vcov="CR1p" with as many clusters as coefficients gives Inf / NaN instead of stopping.
+Tests: runtests_cs_anova_predict.jl (1233 calls, live R; rtol 1e-8, or R's own change under a 1e-12 change of yi where that is
+larger, jitter_gaps.tsv) and runtests_cs_review_23dec.jl (the review cases of metafor-py; rtol 1e-8).
+* NOT MATCHED (1 case): anova(btt=1:3) with 3 clusters and 3 coefficients. The covariance matrix is singular in exact
+  arithmetic; R's chol() just succeeds (QM 4.1e15), here it stops with R's message for a failed chol(). A rounding tie.
+* Not compared for rma.mv predict() (differences that fits without clubSandwich show too): 'prob', and pi.se for
+  predtype="simple" and for struct="UN" (44 calls).
+* confint(), coef() and vcov() of such a fit of rma_uni still stop with NotImplementedInPort.
+
 ## Not translated / not covered
 print.robust.rma; sparse=TRUE meat (same values as dense, not tested); clubSandwich with R= (withR) only gives
 R's error path; profile.rma.ls, profile.rma.uni.selmodel; profile pred/blup/code1/code2/time options; plotting.

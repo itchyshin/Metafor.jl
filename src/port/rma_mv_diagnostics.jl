@@ -287,7 +287,10 @@ function _rd_predict_core(x::RmaMv; newmods=nothing, intercept=nothing, tau2_lev
     # (R stops at `Xi.new %*% x$beta`)
     size(X_new, 2) == length(x.beta) || throw(ErrorException("non-conformable arguments"))
     # confidence intervals
-    if length(x.ddf) == 1
+    cs = _cs_ctx(x)     # R: a robust.rma object from clubSandwich = TRUE: linear_contrast() per row of X.new (robust_cs.jl)
+    if cs !== nothing
+        ddf = Float64[]     # (set below)
+    elseif length(x.ddf) == 1
         ddf = fill(x.ddf[1], k_new)
     else
         ddf = fill(NaN, k_new)
@@ -297,13 +300,18 @@ function _rd_predict_core(x::RmaMv; newmods=nothing, intercept=nothing, tau2_lev
             ddf[j] = any(bn0) ? minimum(x.ddf[bn0]) : (@warn("no non-missing arguments to min; returning Inf"); Inf)
         end
     end
-    ddf = [isnan(d) ? float(x.k - x.p) : d for d in ddf]
+    cs === nothing && (ddf = [isnan(d) ? float(x.k - x.p) : d for d in ddf])
     pred = X_new * x.beta
     vpred = [X_new[i, :]' * x.vb * X_new[i, :] for i in 1:k_new]
     ca = alpha / (adjust ? 2 * k_new : 2)
     ttest = x.test in ("knha", "adhoc", "t")
     crit = ttest ? [d > 0 ? (isinf(d) ? _qnorm_upper(ca) : _qt_upper(ca, d)) : NaN for d in ddf] : fill(_qnorm_upper(ca), k_new)   # qt(, df = Inf) is qnorm()
     pi_dist = ttest ? "t" : "norm"
+    if cs !== nothing
+        pred, se_cs, ddf = _cs_predict_lc(cs, x.beta, X_new)
+        vpred = se_cs .^ 2
+        crit = _cs_crit(ca, ddf); pi_dist = "t"
+    end
     vpred = [v < 0 ? NaN : v for v in vpred]
     se = sqrt.(vpred)
     ci_lb = pred .- crit .* se; ci_ub = pred .+ crit .* se
@@ -352,5 +360,6 @@ function _rd_predict_core(x::RmaMv; newmods=nothing, intercept=nothing, tau2_lev
     t2l = (x.withG && x.tau2s > 1 && !isgen) ? (tidx === nothing ? fill(missing, k_new) : glev[tidx]) : nothing
     g2l = (x.withH && x.gamma2s > 1 && !isgen) ? (gidx === nothing ? fill(missing, k_new) : hlev[gidx]) : nothing
     return (pred=pred, se=se, ci_lb=ci_lb, ci_ub=ci_ub, pi_lb=pi_lb, pi_ub=pi_ub, pi_se=pi_se, pi_dist=pi_dist,
-            pi_ddf=pi_ddf, ddf=ddf, X=X_new, tau2_level=t2l, gamma2_level=g2l)
+            pi_ddf=pi_ddf, ddf=ddf, X=X_new, tau2_level=t2l, gamma2_level=g2l,
+            test=(cs === nothing ? x.test : _cs_test(cs)))
 end

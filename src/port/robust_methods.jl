@@ -66,8 +66,13 @@ _pt2(t, df) = (isnan(t) || isnan(df) || df <= 0) ? NaN : (isinf(df) ? 2 * ccdf(N
 _qt(p, df) = (isnan(df) || df <= 0) ? NaN : (isinf(df) ? quantile(Normal(), p) : quantile(TDist(df), p))
 _qt_up(p, df) = (isnan(df) || df <= 0) ? NaN : (isinf(df) ? cquantile(Normal(), p) : cquantile(TDist(df), p))
 _cs_dfwarn(df) = (any(d -> !isnan(d) && d <= 0, df) && @warn "NaNs produced"; nothing)
+# pt() of a missing t value gives NaN without a warning
+_cs_ptwarn(t, df) = (any(((a, d),) -> !isnan(a) && !isnan(d) && d <= 0, zip(t, df isa Number ? fill(df, length(t)) : df)) && @warn "NaNs produced"; nothing)
+# R: sqrt() of a negative number is NaN with the warning "NaNs produced" (one warning per call); a / 0 is Inf or NaN
+_cs_sqrt(v::AbstractVector) = (any(<(0), v) && @warn "NaNs produced"; [a < 0 ? NaN : sqrt(a) for a in v])
+_cs_sqrt(a::Real) = _cs_sqrt([float(a)])[1]
 function _pf_up(F, d1, d2)
-    (isnan(F) || isnan(d1) || isnan(d2)) && return NaN
+    (isnan(F) || isnan(d1) || isnan(d2) || d2 <= 0) && return NaN
     isinf(d2) && return ccdf(Chisq(d1), F * d1)
     return ccdf(FDist(d1, d2), F)
 end
@@ -184,11 +189,11 @@ function cs_state(F, cluster, type)
         IH = [Matrix(1.0I, size(x, 1), size(x, 1)) - x * Mi * xw for (x, xw) in zip(X_list, XW_list)]
         adjustments = [_solve_r(a) for a in IH]
     elseif type == "CR1"
-        adjustments = sqrt(J / (J - 1))
+        adjustments = _cs_sqrt(J / (J - 1))
     elseif type == "CR1p"
-        adjustments = sqrt(J / (J - p))
+        adjustments = _cs_sqrt(J / (J - p))
     elseif type == "CR1S"
-        adjustments = sqrt(J * (k - 1) / ((J - 1) * (k - p)))
+        adjustments = _cs_sqrt(J * (k - 1) / ((J - 1) * (k - p)))
     end
     E_list = _adjust(type, XW_list, adjustments)
     ei = Vector{Float64}(F["yi"]) .- X * Vector{Float64}(F["beta"])
@@ -362,8 +367,11 @@ function _wald_testing(C, beta, cs::CSState, test)
     Cb = C * beta
     Q = dot(Cb, inv_v * Cb)
     test == "chi-sq" && return _wres(Q / q, 1.0, q, Inf, ccdf(Chisq(q), Q))
-    test == "Naive-F" && return _wres(Q / q, 1.0, q, J - 1, _pf_up(Q / q, q, J - 1))
-    test == "Naive-Fp" && return _wres(Q / q, 1.0, q, J - p, _pf_up(Q / q, q, J - p))
+    if test in ("Naive-F", "Naive-Fp")
+        dd = test == "Naive-F" ? J - 1 : J - p
+        isnan(Q) || _cs_dfwarn(dd)     # R: pf() with df2 <= 0
+        return _wres(Q / q, 1.0, q, dd, _pf_up(Q / q, q, dd))
+    end
     JJ = size(P, 3)
     B = Array{Float64}(undef, q, q, JJ, JJ)
     for j in 1:JJ, l in 1:JJ
@@ -425,6 +433,72 @@ function _wald_testing(C, beta, cs::CSState, test)
           (10 .* b_j .^ 2 .+ 8 .* b_j .* c_j .^ 4 .+ 1000 .* b_j)
     Fs = sum(z_j .^ 2) / length(z_j)
     return _wres(Fs, 1.0, q, Inf, ccdf(Chisq(q), Fs * q))
+end
+
+# ---------------------------------------------------------------- tests recomputed from a stored clubSandwich state
+# R: anova() and predict() of a robust(..., clubSandwich = TRUE) fit call clubSandwich::linear_contrast() and Wald_test() with
+# vcov = x$vb (the stored vcovCR object), so the Satterthwaite (or other) degrees of freedom are worked out afresh for the
+# contrasts asked for. `cs` is the CSState robust_fit() built (cs_state() on the original fit, the cluster variable and x$vbest).
+
+# the G list and H array of get_GH() for the contrasts C (the rows of C replace the coefficients).
+# R: linear_contrast() multiplies the 3-index array H of an inverse-variance fit by C (array_multiply()), but for the 4-index array
+# (weights other than inverse variance: weighted = FALSE, 'weights', 'W') its array_multiply() gets a 3-d slice and stops with
+# "non-conformable arguments" (clubSandwich 0.6.1), so Satterthwaite degrees of freedom of a contrast are not available there.
+# With a single coefficient the product does run, and its first element is recycled over the clusters.
+function _cs_contrast_GH(cs::CSState, C)
+    G, H = cs_GH(cs)
+    (ndims(H) == 3 || size(H, 2) == 1) || throw(RobustError("non-conformable arguments"))
+    G = [C * g for g in G]
+    ndims(H) == 3 || return G, [C[i, 1] * H[a, 1, 1, 1] for a in 1:3, i in axes(C, 1), u in 1:1, j in axes(H, 4)]
+    Hn = Array{Float64}(undef, size(C, 1), size(H, 2), size(H, 3))
+    for j in 1:size(H, 3)
+        Hn[:, :, j] = C * H[:, :, j]
+    end
+    return G, Hn
+end
+
+"""
+    cs_contrast(cs, beta, C, test; level=0.95, p_values=true) -> Dict
+
+clubSandwich::linear_contrast(obj, vcov = <the stored vcovCR>, contrasts = C, test = test, p_values = p_values, level = level):
+"Est", "SE", "df", "CI_L", "CI_U", "p_val" (one value per row of `C`). `test` is one of "z", "naive-t", "naive-tp",
+"Satterthwaite"; R stops for "saddlepoint".
+"""
+function cs_contrast(cs::CSState, beta, C, test; level=0.95, p_values::Bool=true)
+    (level <= 0 || level >= 1) && throw(RobustError("Confidence level must be between 0 and 1."))
+    C = Matrix{Float64}(C)
+    test == "saddlepoint" && throw(RobustError("test = 'saddlepoint' is not currently supported  because saddlepoint confidence intervals do not have a closed-form solution."))
+    test = _match_arg(test, ["z", "naive-t", "naive-tp", "Satterthwaite"])
+    est = C * Vector{Float64}(beta)
+    V = C * cs.vcov * C'
+    SE = _cs_sqrt(diag(V))
+    J = cs.J; p = cs.p
+    df = if test == "Satterthwaite"
+        G, H = _cs_contrast_GH(cs, C)
+        _satterthwaite(_P_array(G, H))
+    else
+        fill(Dict("z" => Inf, "naive-t" => J - 1.0, "naive-tp" => float(J - p))[test], size(C, 1))
+    end
+    _cs_dfwarn(df)
+    crit = _qt.(1 - (1 - level) / 2, df)
+    out = Dict{String,Any}("Est" => est, "SE" => SE, "df" => df, "CI_L" => est .- SE .* crit, "CI_U" => est .+ SE .* crit)
+    if p_values
+        tstat = est ./ SE
+        _cs_ptwarn(tstat, df)
+        out["p_val"] = _pt2.(tstat, df)
+    end
+    return out
+end
+
+"""
+    cs_wald(cs, beta, C, test) -> Dict
+
+clubSandwich::Wald_test(obj, constraints = C, vcov = <the stored vcovCR>, test = test): "Fstat", "delta", "df_num",
+"df_denom", "p_val". `beta` is coef(obj), as R reads it from the object (anova() moves it by 'rhs' first).
+"""
+function cs_wald(cs::CSState, beta, C, test)
+    test = _match_arg(test, ["chi-sq", "Naive-F", "Naive-Fp", "HTA", "HTB", "HTZ", "EDF", "EDT"])
+    return _wald_testing(Matrix{Float64}(C), Vector{Float64}(beta), cs, test)
 end
 
 function _nested_ok(cluster, facs)
@@ -510,17 +584,17 @@ function robust_fit(F::AbstractDict, cluster; adjust=true, clubSandwich::Bool=fa
             throw(RobustError("Could not obtain the cluster-robust variance-covariance matrix (use verbose=TRUE for more details)."))
         end
         vb = cs.vcov; J = cs.J
-        SE = sqrt.(diag(vb)); tstat = beta ./ SE
+        SE = _cs_sqrt(diag(vb)); tstat = beta ./ SE
         P = (ct in ("Satterthwaite", "saddlepoint") || cft == "Satterthwaite") ? _P_array(cs_GH(cs)...) : nothing
         coef = Dict{String,Any}("beta" => copy(beta), "SE" => SE, "tstat" => tstat)
         if ct == "z"
             coef["df_z"] = fill(Inf, p); coef["p_z"] = _pt2.(tstat, Inf)
         elseif ct == "naive-t"
-            coef["df_t"] = fill(J - 1.0, p); _cs_dfwarn(J - 1.0); coef["p_t"] = _pt2.(tstat, J - 1.0)
+            coef["df_t"] = fill(J - 1.0, p); _cs_ptwarn(tstat, J - 1.0); coef["p_t"] = _pt2.(tstat, J - 1.0)
         elseif ct == "naive-tp"
-            coef["df_tp"] = fill(float(J - p), p); _cs_dfwarn(float(J - p)); coef["p_tp"] = _pt2.(tstat, float(J - p))
+            coef["df_tp"] = fill(float(J - p), p); _cs_ptwarn(tstat, float(J - p)); coef["p_tp"] = _pt2.(tstat, float(J - p))
         elseif ct == "Satterthwaite"
-            coef["df_Satt"] = _satterthwaite(P); _cs_dfwarn(coef["df_Satt"]); coef["p_Satt"] = _pt2.(tstat, coef["df_Satt"])
+            coef["df_Satt"] = _satterthwaite(P); _cs_ptwarn(tstat, coef["df_Satt"]); coef["p_Satt"] = _pt2.(tstat, coef["df_Satt"])
         else
             sp = [_saddlepoint_pval(tstat[i], P[:, :, i]) for i in 1:p]
             coef["saddlepoint"] = [s for (s, _) in sp]; coef["p_saddle"] = [pv for (_, pv) in sp]

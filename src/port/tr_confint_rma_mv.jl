@@ -394,7 +394,7 @@ function _predict_rma_mv_r(x::RmaMv; newmods=nothing, intercept=nothing, tau2_le
         delete!(ex_, :pi_se); ex_[:nopi] = true
     end
     (_isFE(x.method) || any(s -> s in ("GEN", "GDIAG"), x.struct_)) || (ex_[:cr_lb] = sel(pi_lb); ex_[:cr_ub] = sel(pi_ub))
-    x.test != "z" && (ex_[:ddf] = collect(core.ddf))      # R: `out$ddf <- ddf`, not subset
+    core.test != "z" && (ex_[:ddf] = collect(core.ddf))      # R: `out$ddf <- ddf`, not subset
     ex_[:pi_dist] = core.pi_dist
     core.pi_dist == "t" && (ex_[:pi_ddf] = collect(core.pi_ddf))   # R: `out$pi.ddf <- pi.ddf`, not subset
     (core.tau2_level === nothing || gen_) || (ex_[:tau2_level] = sel(core.tau2_level))
@@ -407,7 +407,7 @@ function _predict_rma_mv_r(x::RmaMv; newmods=nothing, intercept=nothing, tau2_le
         end
         haskey(ex_, :cr_lb) && (ex_[:cr_lb] = sel(pi_lb); ex_[:cr_ub] = sel(pi_ub))
     end
-    out = PredictRma(sel(pred), sel(se), sel(ci_lb), sel(ci_ub), sel(pi_lb), sel(pi_ub), sel(slab), x.method, x.test, tf_on)
+    out = PredictRma(sel(pred), sel(se), sel(ci_lb), sel(ci_ub), sel(pi_lb), sel(pi_ub), sel(slab), x.method, core.test, tf_on)
     _PRED_EXTRA[getfield(out, :pred)] = NamedTuple(ex_)
     (vcov && !tf_on) && return RmaList((pred=out, vcov=vcovpred[keep, keep]), "list")
     return out

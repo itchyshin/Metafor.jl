@@ -161,6 +161,8 @@ function robust(x::RmaMv, cl=nothing; cluster=nothing, kw...)
            pval=r["pval"], ci_lb=r["ci.lb"], ci_ub=r["ci.ub"], QM=r["QM"], QMdf=QMdf, QMp=QMp, test="t", s2w=1.0,
            robust=(n=r["n"], tcl=tcl, vbest=r["vbest"], robumethod=r["robumethod"], cluster=r["cluster"],
                    meat=r["meat"], wrapfit=r))
+    # clubSandwich = TRUE: anova() and predict() rebuild the clubSandwich state from the original fit (its vb and s2w are replaced here)
+    r["robumethod"] == "clubSandwich" && (new = merge(new, (robust=merge(new.robust, (csfit=RobustCore.fit_dict(x),)),)))
     res = RmaMv(; merge(base, new)...)
     call0 = get(_FIT_CALLS, x.beta, nothing)
     call0 === nothing || (_FIT_CALLS[res.beta] = call0)

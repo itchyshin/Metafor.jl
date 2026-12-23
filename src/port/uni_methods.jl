@@ -172,8 +172,9 @@ heterogeneity variance in it. For an `rma_mv` fit see `predict(x::RmaMv)`, which
 """
 function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adjust=false, transf=nothing, targs=nothing,
                  vcov::Bool=false, addx::Bool=false, newscale=nothing, addz::Bool=false, prob=nothing, digits=nothing,
-                 pi_type=nothing, predtype=nothing, newvi=nothing, na_action=nothing, verbose=false, kwargs...)
+                 pi_type=nothing, predtype=nothing, newvi=nothing, na_action=nothing, verbose=false, _cs=nothing, kwargs...)
     ls = x isa RmaLs
+    tst = _cs === nothing ? x.test : _cs_test(_cs)     # R: for a clubSandwich fit predict.rma sets x$test from x$coef_test
     # `na_action` stands for R's options(na.action), which predict.rma and predict.rma.ls both read ("na.omit" unless given here)
     na = _naact(na_action === nothing ? "na.omit" : na_action)
     # R: a non-numeric 'hetvar' stops; a numeric one replaces tau^2 in the prediction interval (predict.rma.ls has no
@@ -269,7 +270,12 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
         ddf = ls ? [dfs] : fill(dfs, k_new)
         pred = [dot(X_new[i, :], beta) for i in 1:k_new]
         vpred = [X_new[i, :]' * x.vb * X_new[i, :] for i in 1:k_new]
-        if x.test in ("knha", "adhoc", "t")
+        if _cs !== nothing
+            # R: robust.rma from clubSandwich = TRUE: linear_contrast() gives the predicted values, SEs and degrees of freedom (robust_cs.jl)
+            pred, se_cs, ddf = _cs_predict_lc(_cs, beta, X_new)
+            vpred = se_cs .^ 2
+            crit = _cs_crit(alpha / (adjust ? 2 * k_new : 2), ddf); pi_dist = "t"
+        elseif x.test in ("knha", "adhoc", "t")
             crit = [cl(alpha, d) for d in ddf]; pi_dist = "t"
         else
             crit = fill(_qnorm_upper(alpha / (adjust ? 2 * k_new : 2)), k_new); pi_dist = "norm"
@@ -388,13 +394,13 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
     slab_int && (ex_[:slab_int] = true)     # read by getproperty(::PredictRma, :slab) (print_s5.jl); not an R element
     ex_[:digits] = _digits9(digits, x)      # R: .get.digits(): nine values, the default is x$digits
     ex_[:pred_type] = pred_mui ? "location" : "scale"
-    x.test != "z" && (ex_[:ddf] = ddf)
+    tst != "z" && (ex_[:ddf] = ddf)
     if pred_mui
         ex_[:pi_dist] = pi_dist
         pi_dist == "t" && (ex_[:pi_ddf] = pi_ddf)
         ex_[:pi_se] = pi_se
     end
-    out = PredictRma(sel(pred), sel(se), sel(ci_lb), sel(ci_ub), sel(pi_lb), sel(pi_ub), String.(sel(slab)), x.method, x.test, tf_on)
+    out = PredictRma(sel(pred), sel(se), sel(ci_lb), sel(ci_ub), sel(pi_lb), sel(pi_ub), String.(sel(slab)), x.method, tst, tf_on)
     _PRED_EXTRA[getfield(out, :pred)] = NamedTuple(ex_)
     if vcov && !tf_on
         vc = vcovpred[not_na, not_na]
@@ -1066,13 +1072,13 @@ function _btt_names_spec(b)
 end
 
 function anova(x::Rma; btt=nothing, X=nothing, att=nothing, Z=nothing, rhs=nothing, adjust=nothing, digits=nothing,
-               refit::Bool=false, fixed::Bool=false, L=nothing, abbrev::Bool=false, test=nothing, df=nothing)
+               refit::Bool=false, fixed::Bool=false, L=nothing, abbrev::Bool=false, test=nothing, df=nothing, _cs=nothing)
     _ismhp(x) && throw(ArgumentError("Method not applicable to objects of class \"$(x isa RmaMh ? "rma.mh" : "rma.peto")\"."))
     btt = _btt_names_spec(btt); att = _btt_names_spec(att)
     # R: a list for 'btt' (or 'att') gives one Wald test per element, of class "list.anova.rma"
     if _is_spec_list(btt) || _is_spec_list(att)
         rhs === nothing || throw(ArgumentError("Cannot use 'rhs' argument when specifying a list for '$(_is_spec_list(btt) ? "btt" : "att")'."))
-        return anova_list(x; btt=btt, att=att, adjust=adjust, digits=digits, fixed=fixed)
+        return anova_list(x; btt=btt, att=att, adjust=adjust, digits=digits, fixed=fixed, _cs=_cs)
     end
     ls = x isa RmaLs
     L === nothing || (X = L)
@@ -1115,6 +1121,10 @@ function anova(x::Rma; btt=nothing, X=nothing, att=nothing, Z=nothing, rhs=nothi
         rh = rhs === nothing ? zeros(m) : _expand1(rhs, m)
         length(rh) == m || throw(ArgumentError("Length of 'rhs' ($(length(rh))) does not match the number of coefficients tested ($m)."))
         beta = copy(_betav(x)); beta[b] .-= rh
+        if _cs !== nothing
+            # R: a robust.rma object from clubSandwich = TRUE: Wald_test(constraints = constrain_zero(btt)) afresh (robust_cs.jl)
+            QM, QMdf, QMp = _cs_anova_btt(_cs, beta, b)
+        else
         QM = try _wald_form(beta[b], x.vb[b, b]) catch; NaN end
         if tt
             QM /= m; QMdf = (m, x.QMdf[2])
@@ -1122,6 +1132,7 @@ function anova(x::Rma; btt=nothing, X=nothing, att=nothing, Z=nothing, rhs=nothi
             QMp = QMdf[2] > 0 ? _pf_upper(QM, m, QMdf[2]) : (isnan(QM) || @warn("NaNs produced"); NaN)
         else
             QMdf = (m, missing); QMp = _pchisq_upper(QM, m)
+        end
         end
         adj === nothing || (QMp = _padjust([QMp], adj)[1])
         return AnovaWald(_na(QM), QMdf, _na(QMp), Float64[], Float64[], Float64[], Float64[], b, m, "Wald.btt",
@@ -1160,6 +1171,7 @@ function anova(x::Rma; btt=nothing, X=nothing, att=nothing, Z=nothing, rhs=nothi
     (x.int_incl && size(Xm, 2) == x.p - 1) && (Xm = hcat(ones(size(Xm, 1)), Xm))
     size(Xm, 2) == x.p || throw(ArgumentError("Length or number of columns of 'X' ($(size(Xm, 2))) does not match the number of $(ls ? "location" : "model") coefficients ($(x.p))."))
     m = size(Xm, 1)
+    _cs === nothing || return _cs_anova_X(x, _cs, Xm, _betav(x), rhs, adj, dg, abbrev)   # R: robust.rma from clubSandwich = TRUE (robust_cs.jl)
     ddf = if tt
         dd = x.ddf; dd isa Missing ? fill(missing, m) : fill(dd, m)
     else

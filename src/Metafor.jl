@@ -176,6 +176,7 @@ include("port/plot_rma_gosh_qq_rbase.jl")
 include("port/tr_Printing_of_permutest_gosh_profile_selmodel_objects.jl")
 include("port/tr_Selection_model_confint_and_plot.jl")
 include("port/show_r.jl")        # R-style show methods and typed results (lane Jl-A)
+include("port/robust_cs.jl")     # anova() and predict() of robust(clubSandwich = TRUE) fits: tests and degrees of freedom worked out afresh, as R does
 include("port/cumul_bridge.jl")  # cumul results accepted by plot_cumul and forest_cumul_trace
 include("port/plots_glmm.jl")    # forest, regplot and labbe for rma.glmm fits; baujat stub
 include("port/emmprep.jl")       # emmprep(): reference grid (EmmGrid) and emmeans() for rma.uni, rma.ls, rma.mv, rma.glmm fits
