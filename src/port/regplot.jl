@@ -30,8 +30,8 @@ _plot_nap(v, f, targs) = v === nothing ? nothing : _plot_apply_transf(f, v, targ
 
 Translation of R's `regplot.rma()` for `RmaUni` fits with moderators. Returns R's `regplot` data frame as columns `slab`,
 `ids`, `xi`, `yi`, `pch`, `psize`, `col`, `bg`, `label`, `order` (and `pred`), plus `offset`, `labsize`, `trace` and
-`fig`. Not translated: an object from `predict()` passed to `pred` is accepted only as a `predict` result with `xvals`;
-`rma.glmm` objects. For `rma_mv` and `selmodel` fits see the methods in forest_regplot_mv_selmodel.jl.
+`fig`. An object from `predict()` passed to `pred` needs `xvals`, as in R.
+For `rma_mv` and `selmodel` fits see the methods in forest_regplot_mv_selmodel.jl.
 """
 function regplot(x::Union{RmaUni,RmaLs,_PlotFitView}; mod=nothing, pred=true, ci=true, pi=false, shade=true, xlim=nothing, ylim=nothing, predlim=nothing,
                  olim=nothing, xlab=nothing, ylab=nothing, at=nothing, digits=nothing, transf=nothing, atransf=nothing, targs=nothing,
