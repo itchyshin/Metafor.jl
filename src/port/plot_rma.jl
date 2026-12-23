@@ -20,17 +20,20 @@ With `qqplot = true` the last panel is the normal QQ plot of [`qqnorm`](@ref) in
 to `qqnorm`; here they go in `qqnorm_kw`, e.g. `qqnorm_kw = (seed = 1234,)` for the envelope R draws after
 `set.seed(1234)`).
 
+- `na_action`: R's `options(na.action)`: `"na.exclude"` and `"na.pass"` keep a place for studies with missing values in the
+  forest plot and in the plot of the standardized residuals, `"na.fail"` stops.
 - `qqnorm_kw`: keyword arguments passed on to [`qqnorm`](@ref) when `qqplot = true` (R passes its extra arguments on to `qqnorm`).
 """
 function plot_rma(x::Union{RmaUni,RmaMh,RmaPeto}; rec=nothing, qqplot::Bool=false, forest_kw=(;), funnel_kw=(;),
-                  radial_kw=(;), qqnorm_kw=(;), draw::Bool=false, file=nothing)
+                  radial_kw=(;), qqnorm_kw=(;), na_action="na.omit", draw::Bool=false, file=nothing)
+    na = _naact(na_action)                     # R: na.act <- getOption("na.action")
     isuni = x isa RmaUni
     isuni && (x.method == "GENQ" || x.k == 0) && throw(ArgumentError("plot_rma: unsupported model"))
     r = rec === nothing ? Recorder() : rec
     pc = 0.83; mf = (2, 2)
     bgc = _grey(-0.35); colna = _grey(-0.2)
     int_only = isuni ? x.int_only : true
-    forest_trace(x; rec=r, par_cex=pc, mfrow=mf, forest_kw...)
+    forest_trace(x; rec=r, par_cex=pc, mfrow=mf, na_action=na_action, forest_kw...)
     title!(r, "Forest Plot")
     funnel_trace(x; rec=r, funnel_kw...)
     title!(r, int_only ? "Funnel Plot" : "Residual Funnel Plot")
@@ -40,7 +43,8 @@ function plot_rma(x::Union{RmaUni,RmaMh,RmaPeto}; rec=nothing, qqplot::Bool=fals
     else
         res = invoke(rstandard, Tuple{Rma}, x; na_action="na.pass")
         z = collect(Float64, res.z)
-        pred = collect(Float64, fitted(x))
+        pred = collect(Float64, fitted(x; na_action="na.pass"))
+        any(isnan, pred) && throw(ErrorException("need finite 'xlim' values"))      # R: range(pred) of a missing fitted value
         zz = filter(!isnan, z)
         plot!(r, NaN, NaN; xlim=[minimum(filter(!isnan, pred)), maximum(filter(!isnan, pred))],
               ylim=[min(minimum(zz), -2.0), max(maximum(zz), 2.0)], bty="l", xlab="Fitted Value", ylab="Standardized Residual")
@@ -59,8 +63,11 @@ function plot_rma(x::Union{RmaUni,RmaMh,RmaPeto}; rec=nothing, qqplot::Bool=fals
     ids = collect(x.ids)
     notna = .!isnan.(z)
     # R (na.action = "na.omit", the default): z <- z[not.na]; ids <- x$ids[not.na]; studies without a residual are left out
-    length(ids) == length(z) && (ids = ids[notna])
-    z = z[notna]; notna = trues(length(z))
+    # ("na.exclude" / "na.pass": all studies keep their place, those without a residual are a gap in the line)
+    if na == :omit
+        length(ids) == length(z) && (ids = ids[notna])
+        z = z[notna]; notna = trues(length(z))
+    end
     k = length(z)
     zz = filter(!isnan, z)
     kk = collect(1.0:k)
@@ -631,14 +638,15 @@ end
 
 """
     plot_cumul(x; yaxis, xlim, ylim, xlab, ylab, at, transf, atransf, targs, digits, cols, grid=true, pch=19, cex=1,
-               lwd=2, rec) -> NamedTuple
+               lwd=2, na_action="na.omit", rec) -> NamedTuple
 
 Translation of R's `plot.cumul.rma()` for the list returned by [`cumul_plot_data`](@ref). Returns R's data frame as `estim`, `yval`,
 `col`, plus `trace`.
 """
 function plot_cumul(x; yaxis=nothing, xlim=nothing, ylim=nothing, xlab=nothing, ylab=nothing, at=nothing, transf=nothing,
                     atransf=nothing, targs=nothing, digits=nothing, cols=nothing, grid=true, pch=19.0, cex=1.0, lwd=2.0,
-                    rec=nothing, at_lab=nothing, draw::Bool=false, file=nothing)
+                    rec=nothing, at_lab=nothing, na_action="na.omit", draw::Bool=false, file=nothing)
+    na = _naact(na_action)                     # R: na.act <- getOption("na.action")
     r = rec === nothing ? Recorder() : rec
     hastau2 = hasproperty(x, :tau2)
     colsv = cols === nothing ? [_grey(-0.2), _grey(-0.8)] : collect(String, cols)
@@ -665,7 +673,8 @@ function plot_cumul(x; yaxis=nothing, xlim=nothing, ylim=nothing, xlab=nothing, 
     yval = yaxis == "tau2" ? collect(Float64, x.tau2) : yaxis == "tau" ? sqrt.(collect(Float64, x.tau2)) :
            yaxis == "I2" ? collect(Float64, x.I2) : collect(Float64, x.H2)
     ok = .!(isnan.(estim) .| isnan.(yval))
-    estim = estim[ok]; yval = yval[ok]
+    na == :fail && !all(ok) && throw(ErrorException("Missing values in results."))
+    na == :omit && (estim = estim[ok]; yval = yval[ok])
     k = length(estim)
     transf_f !== nothing && (estim = _plot_sapply(transf_f, estim, targs))
     xlimv = xlim === nothing ? [minimum(filter(!isnan, estim)), maximum(filter(!isnan, estim))] : sort(collect(Float64, xlim))

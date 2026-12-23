@@ -69,7 +69,8 @@ variable). Behaves as the plain vector `data`; `attributes(col)` gives the attri
 element (`x.yi[1] = 5.0`) changes `x`. A change of length (`push!`, `deleteat!`, `filter!`, ..., also through a
 `DataFrame` that holds the column) first gives the column its own copy of the values, so `x` is not changed.
 Assigning the column to a `DataFrame` (`df.yi = x.yi`, `df[!, :yi] = x.yi`) stores a copy. `ni` and `slab` are
-reported only while the values are those the column was created with (they no longer line up after a reorder).
+reported only while the values are those the column was created with, some possibly set to `missing` (they no longer
+line up after a reorder).
 """
 mutable struct ECol{T,V<:AbstractVector{T}} <: AbstractVector{T}
     data::V
@@ -118,7 +119,7 @@ Base.size(c::ECol) = size(c.data)
 Base.getindex(c::ECol, i::Int) = c.data[i]
 Base.setindex!(c::ECol, v, i::Int) = (c.data[i] = v)
 # R drops 'ni' and 'slab' when rows are reordered or subsetted
-attributes(c::ECol) = c.orig === nothing || isequal(c.data, c.orig) ? c.attrs :
+attributes(c::ECol) = c.orig === nothing || all(((v, o),) -> ismissing(v) || isequal(v, o), zip(c.data, c.orig)) ? c.attrs :
     filter(p -> p.first != "ni" && p.first != "slab", c.attrs)
 
 # ---- column normalisation: every column is Union{Missing,Int|Float64|Bool|String} or an EFactor
@@ -471,7 +472,9 @@ _asframe(x::Escalc) = _ef(x)
 
 # R: .get.digits(digits, xdigits, dmiss = FALSE) (digits = nothing means "missing")
 _digint(v) = (v isa AbstractFloat && isfinite(v) && isinteger(v)) ? Int(v) : v    # R's digits = 2 is a double
+const _NV = parentmodule(@__MODULE__).NamedVec
 function _get_digits(d, xd)
+    xd isa _NV && (xd = NamedTuple{Tuple(Symbol.(xd.names))}(Tuple(xd.values)))      # the 'digits' attribute the conv_*() functions store
     d = _digint(d); xd = _digint(xd)
     base = xd === nothing ? _RDIGITS : xd isa Integer ? map(_ -> Int(xd), _RDIGITS) : map(_digint, xd)
     r = if d === nothing
@@ -1548,7 +1551,7 @@ function _wrap(ef::EscalcFrame, measure="GEN")
     end
     m = get(getfield(ef, :_colattrs)[jy], "measure", measure)
     m isa AbstractVector && (m = m[1])
-    keep = [j for j in eachindex(nm) if j != jy && j != jv]
+    keep = unique!(j -> nm[j], [j for j in eachindex(nm) if j != jy && j != jv])
     data = isempty(keep) ? nothing :
         NamedTuple{Tuple(Symbol(nm[j]) for j in keep)}(Tuple(cs[j] isa EFactor ? cs[j] : cs[j] for j in keep))
     Escalc(String(m), NamedTuple(), cs[jy], cs[jv], data, _esframe(ef))
@@ -1628,6 +1631,16 @@ cbind(x::Escalc, args...; kwargs...) = _wrap(cbind(_ef(x), args...; kwargs...), 
 rbind(x::Escalc, args...; deparse_level=1) = _wrap(rbind(_ef(x), args...), x.measure)     # deparse.level only names matrix arguments in R
 Base.summary(x::Escalc; kwargs...) = _wrap(summary(_ef(x); kwargs...), x.measure)
 aggregate(x::Escalc; kwargs...) = _wrap(aggregate(_ef(x); kwargs...), x.measure)
+const _PM = parentmodule(@__MODULE__)
+# a selection of columns without yi and vi, or the result of cbind(), is a plain data frame and still serves as 'data'
+_PM.es_frame(x::EscalcFrame) = _esframe(x)
+_PM.Reshape._as_frame(x::EscalcFrame) = _PM.Reshape._as_frame(_esframe(x))
+_PM._fit_data(x::EscalcFrame) = _PM._fit_data(_esframe(x))
+_PM._fit_colattrs(x::EscalcFrame, name::AbstractString) = _PM._fit_colattrs(_esframe(x), name)
+# the conv_*() functions return a HelperFrame of R's class "escalc"
+aggregate(x::_PM.HelperFrame; kwargs...) = aggregate(_PM._hf_escalc(x); kwargs...)
+cbind(x::_PM.HelperFrame, args...; kwargs...) = cbind(_PM._hf_escalc(x), args...; kwargs...)
+rbind(x::_PM.HelperFrame, args...; kwargs...) = rbind(_PM._hf_escalc(x), args...; kwargs...)
 
 Base.show(io::IO, ::MIME"text/plain", x::Escalc; kwargs...) = print_escalc(io, x; kwargs...)
 Base.show(io::IO, x::Escalc) = print_escalc(io, x)

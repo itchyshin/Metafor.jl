@@ -1197,7 +1197,7 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
         length(slab) == k_all || throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not correspond to the size of the dataset ($k_all)."))
     end
     slab_was_null = slab === nothing
-    slabv = slab === nothing ? string.(1:k_all) : string.(slab)
+    slabv = slab === nothing ? string.(1:k_all) : _slabtext.(slab)
     ids = collect(1:k_all)
 
     # ----- subset (R: after the model matrix is built from the full data, before the random-effects structures)

@@ -194,7 +194,7 @@ function funnel_default_trace(x::AbstractVector; vi=nothing, sei=nothing, ni=not
     vi_ !== nothing && length(vi_) != k && throw(ErrorException("Length of 'yi' and 'vi' (or 'sei') are not the same."))
     vi_ !== nothing && (vi_ = [v < 0 ? 0.0 : v for v in vi_])
     sei_ !== nothing && (sei_ = [v < 0 ? 0.0 : v for v in sei_])
-    slabv = slab === nothing ? String[string(i) for i in 1:k] : String[s === missing ? "NA" : string(s) for s in slab]     # R: an NA label is drawn as "NA"
+    slabv = slab === nothing ? String[string(i) for i in 1:k] : String[s === missing ? "NA" : _slabtext(s) for s in slab]     # R: an NA label is drawn as "NA"
     length(slabv) == k || throw(ArgumentError("Length of the 'slab' argument ($(length(slabv))) does not correspond to the number of outcomes ($k)."))
     nis = ni === nothing ? nothing : Float64.(collect(ni))
     pchv = _plot_cexp(pch, k); colv = _plot_cexp(col === nothing ? "black" : col, k); bgv = _plot_cexp(bg === nothing ? _grey(-0.1) : bg, k)

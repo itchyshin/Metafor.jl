@@ -835,6 +835,11 @@ forest(x::Escalc; draw::Bool=true, kwargs...) =
 
 # funnel()
 funnel(x::Union{RmaMh,RmaPeto,RmaMv,RmaGlmm,RmaLs}; draw::Bool=true, kwargs...) = funnel_trace(x; draw=draw, kwargs...)
+function funnel(x::RmaUniSelmodel; draw::Bool=true, kwargs...)
+    # R: a model with moderators needs rstandard(), which has no method for selection models
+    x.int_only || throw(ArgumentError("Method not available for objects of class \"rma.uni.selmodel\"."))
+    return funnel_trace(x; draw=draw, kwargs...)
+end
 function funnel(x::AbstractVector{<:Union{Missing,Real}}, vi=nothing; draw::Bool=true, kwargs...)
     vi, kwargs = _up_vi(vi, kwargs)
     vi === nothing && !any(k -> k == :sei, keys(kwargs)) && throw(ErrorException("Must specify the 'vi' or 'sei' argument."))
@@ -842,6 +847,9 @@ function funnel(x::AbstractVector{<:Union{Missing,Real}}, vi=nothing; draw::Bool
 end
 funnel(x::Escalc; draw::Bool=true, kwargs...) =
     funnel_default_trace(_up_vec(x.yi); vi=_up_vec(x.vi), yi_measure=x.measure, draw=draw, kwargs...)
+# a conv_*() result is an "escalc" data frame in R
+forest(x::HelperFrame; kwargs...) = forest(_hf_escalc(x); kwargs...)
+funnel(x::HelperFrame; kwargs...) = funnel(_hf_escalc(x); kwargs...)
 # R's funnel.rma() on a trim-and-fill result: the observed and the filled-in studies are drawn in two steps, the
 # filled-in ones with `pch_fill` (21); `col` and `bg` take one colour for each group (funnel_trace with `fill`)
 function funnel(x::AbstractDict{String,Any}; draw::Bool=true, pch_fill=21, kwargs...)

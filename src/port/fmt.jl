@@ -630,7 +630,19 @@ end
 # functions that append columns return a HelperFrame
 function _to_frame(data)
     nt = _fit_data(data)
-    HelperFrame(String[String(k) for k in keys(nt)], Any[v isa HFactor ? copy(v) : collect(v) for v in values(nt)])
+    f = HelperFrame(String[String(k) for k in keys(nt)], Any[v isa HFactor ? copy(v) : collect(v) for v in values(nt)])
+    # R: the 'yi' column of an escalc() result carries measure, slab and ni, which the conv.*() functions keep and use
+    for (i, nm) in enumerate(f.names)
+        a = _fit_yattr(data, nt, nm)
+        a === nothing || (f.colattrs[i] = Dict{String,Any}(a))
+    end
+    if data isa Union{Escalc,EsFrame,EscalcMethods.EscalcFrame}
+        for (k, v) in es_frame(data).attrs
+            k in ("yi.names", "vi.names") && (f.attrs[k] = v)
+        end
+        haskey(f.attrs, "yi.names") && (f.cls = ["escalc", "data.frame"])
+    end
+    return f
 end
 
 """

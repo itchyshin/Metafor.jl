@@ -390,6 +390,17 @@ for f in (:regtest, :tes, :fsn, :hettest)
     @eval $f(x::RmaUniSelmodel, args...; kwargs...) = throw(ArgumentError(_notavail_msg("rma.uni.selmodel")))
     @eval $f(x::RobustRma, args...; kwargs...) = throw(ArgumentError(_notavail_msg("robust.rma")))
 end
+# the same in the methods that refuse a selection model or a location-scale model
+for f in (:leave1out, :cumul, :influence, :dfbetas, :rstandard, :rstudent, :cooks_distance, :hatvalues, :weights, :blup, :ranef,
+          :permutest, :baujat, :radial, :qqnorm, :trimfill, :hc, :gosh, :labbe)
+    # typeof(f): cumul belongs to a submodule
+    @eval (::typeof($f))(x::RmaUniSelmodel, args...; kwargs...) = throw(ArgumentError(_notavail_msg("rma.uni.selmodel")))
+end
+for f in (:baujat, :radial, :labbe, :selmodel, :plot)
+    @eval $f(x::RmaLs, args...; kwargs...) = throw(ArgumentError(_notavail_msg("rma.ls")))
+end
+regplot(x::RmaMh, args...; kwargs...) = throw(ArgumentError(_notavail_msg("rma.mh")))
+regplot(x::RmaPeto, args...; kwargs...) = throw(ArgumentError(_notavail_msg("rma.peto")))
 tes(x::RmaGlmm, args...; kwargs...) = throw(ArgumentError(_notavail_msg("rma.glmm")))
 hettest(x::RmaGlmm, args...; kwargs...) = throw(ArgumentError(_notavail_msg("rma.glmm")))
 # R: llplot() takes a measure; given a model object it stops in .chkclass(class(measure), notap = "rma", type = "Function")

@@ -291,7 +291,9 @@ function _tr_residuals(f::RmaMv, wrapfit; type="response", na_action="na.omit")
     type = _matcharg(type, ("response", "rstandard", "rstudent", "pearson", "cholesky"))
     na = _naact(na_action)
     # R: out <- c(rstandard(object)$z) / c(rstudent(object)$z); the NA handling is that of rstandard.rma.mv /
-    # rstudent.rma.mv under the same na.action (NA rows kept under na.exclude and na.pass, error under na.fail)
+    # rstudent.rma.mv under the same na.action (NA rows kept under na.exclude and na.pass, error under na.fail); both
+    # methods refuse a robust.rma object
+    type in ("rstandard", "rstudent") && _chk_notrobust_mv(f)
     type == "rstandard" && return collect(Float64, InfluenceFamily.rstandard(f; na_action=na_action)["z"])
     type == "rstudent" && return collect(Float64, InfluenceFamily.rstudent(wrapfit === nothing ? _tr_as_refit(f) : wrapfit;
                                                                             na_action=na_action)["z"])
@@ -395,6 +397,7 @@ end
 
 function anova(object::RmaMv, object2::RmaMv; refit::Bool=false, df=nothing, test=nothing, digits=nothing, kwargs...)
     digits = _anova_digits_model(digits); _anova2_rchecks(object; kwargs...)
+    _is_robust_mv(object) == _is_robust_mv(object2) || throw(ArgumentError("Class of 'object' must be the same as class of 'object2'."))
     tst = test === nothing ? "LRT" : _matcharg(test, ["LRT", "Wald"])
     dg = _rdigits_arg(digits, object)
     mf, mr = object, object2

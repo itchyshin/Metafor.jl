@@ -317,6 +317,9 @@ zeros), as `Float64` mimic `2`.
   `transf_iarcsin`, `transf_iprobit`, `transf_iahw`, `transf_iabt`), otherwise an error as in R.
 - `predlim`: two limits on the plotted scale for the drawn density (mapped back through the inverse of `transf`).
 - `predtail`: for `"dist"`, the point at which the two tail colours switch, as a number or a string such as `"<0"`.
+- `na_action`: R's `options(na.action)`. `"na.omit"` leaves studies with missing values out of the plot, `"na.exclude"` and
+  `"na.pass"` keep a row (with its label) for them, `"na.fail"` stops. Give it here: the value a model was fitted with is not
+  used. Also taken by `forest_default_trace`, `forest_cumul_trace` and `addpoly_default`.
 - `clim`: the older name of `olim` (R reads it from `...`); when given it replaces `olim`. Also taken by
   `forest_default_trace` and `forest_cumul_trace`.
 - `fonts`: the font families of the study labels, the annotations and the `ilab` columns (one, two or three names such as
@@ -342,7 +345,8 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
                       lty=nothing, cex=nothing, cex_lab=nothing, cex_axis=nothing, top=3, rowadj=nothing,
                       textpos=nothing, annosym=nothing, xlabadj=nothing, xlabfont=1, at_lab=nothing,
                       showweights=false, preddist=nothing, predlim=nothing, predtail=nothing, predtype=nothing, pi_type=nothing,
-                      decreasing::Bool=false, order_call::Bool=false, tabfig=nothing, fonts=nothing, draw::Bool=false, file=nothing)
+                      decreasing::Bool=false, order_call::Bool=false, tabfig=nothing, fonts=nothing, na_action="na.omit", draw::Bool=false, file=nothing)
+    na = _naact(na_action)                     # R: na.act <- getOption("na.action")
     isuni = x isa Union{RmaUni,_PlotFitView}   # _PlotFitView: rma.mv and selmodel fits (forest_regplot_mv_selmodel.jl)
     r = rec === nothing ? Recorder() : rec
     fnt = _plot_fonts(fonts, 3); fnt_i0 = length(r.calls); fnt_marks = [0, 0, 0, 0]
@@ -457,7 +461,7 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
             slabv = fill("", kall); slab_null = true
         else
             length(slab) == kall || throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not correspond to the size of the original dataset ($(kall))."))
-            slabv = String[s === missing ? "NA" : string(s) for s in slab]     # R: an NA label is drawn as "NA"
+            slabv = String[s === missing ? "NA" : _slabtext(s) for s in slab]     # R: an NA label is drawn as "NA"
         end
         slabv = _rsub(slabv, x)
     end
@@ -560,9 +564,10 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
     psizev === nothing || (psizev = psizev[rv])
     coloutv = coloutv[rv]; colciv = colciv[rv]; rowsv = rowsv[rv]
     shade_type == "logical" && (shadev = shadev[rv])
-    # NAs in yi / vi / X: omit (na.omit)
+    # NAs in yi / vi / X: left out of the plot only under "na.omit"; "na.exclude" / "na.pass" keep their rows
     yiviXna = [isnan(yi[i]) || isnan(vi[i]) || any(isnan, X[i, :]) for i in 1:k]
-    if any(yiviXna)
+    any(yiviXna) && na == :fail && throw(ErrorException("Missing values in results."))
+    if any(yiviXna) && na == :omit
         nn = .!yiviXna
         yi = yi[nn]; vi = vi[nn]; X = X[nn, :]; slabv = slabv[nn]
         ilabm === nothing || (ilabm = ilabm[nn, :])
@@ -1290,7 +1295,8 @@ function addpoly_default(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=nothi
                          col=nothing, border=nothing, lty=nothing, cex=nothing, constarea::Bool=false, lcol=nothing,
                          rowadj=nothing, annosym=nothing, textpos=nothing, alim=nothing, olim=nothing,
                          pi_se=nothing, pi_dist="norm", pi_ddf=Inf, pi_level=nothing, preddist=nothing, predtail=nothing,
-                         fonts=nothing, rec=nothing, kwargs...)
+                         fonts=nothing, na_action="na.omit", rec=nothing, kwargs...)
+    na = _naact(na_action)                     # R: na.act <- getOption("na.action")
     r = rec === nothing ? Recorder() : rec
     # R: fonts <- .getfromenv("forest", "fonts") when missing; 1st font for the labels, 2nd for the annotations
     fnt = _plot_fonts(fonts === nothing ? _plot_env(:fonts, nothing) : fonts, 2); fnt_i0 = length(r.calls); fnt_marks = [0, 0, 0, 0]
@@ -1422,7 +1428,8 @@ function addpoly_default(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=nothi
         length(rowsv) == 1 && (rowsv = [rowsv[1], rowsv[1] - 1])
     end
     yivi_na = [isnan(yi[i]) || isnan(vi_[i]) for i in 1:k]
-    if any(yivi_na)
+    any(yivi_na) && na == :fail && throw(ErrorException("Missing values in results."))
+    if any(yivi_na) && na == :omit
         nn = .!yivi_na
         yi = yi[nn]; vi_ = vi_[nn]; cil = cil[nn]; ciu = ciu[nn]; pil = pil[nn]; piu = piu[nn]
         ps == "line" && (mlabv = mlabv[nn])
@@ -1555,6 +1562,8 @@ function addpoly_default(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=nothi
                              predlevel=pilevel, transf_f=transf_f, colv=colv, borderv=borderv, alimv=alim_, olim=olimv,
                              barheight=barheight, efac4=ef[4], pi_lb=pil[i], pi_ub=piu[i])
         end
+        # R: seq(ci.lb[i], yi[i], ...) stops on a missing estimate, which na.action = "na.exclude" / "na.pass" keeps
+        na != :omit && (isnan(cil[i]) || isnan(yi[i])) && throw(ErrorException("'from' must be a finite number"))
         xs, ys = _plot_diamond(cil[i], yi[i], ciu[i], rowsv[i], polheight[i], alim_)
         polygon!(r; x=xs, y=ys, col=colx[i], border=borderx[i])
         if mlabv !== nothing
@@ -1700,7 +1709,8 @@ function forest_cumul_trace(x; rec=nothing, par_cex::Real=1.0, mfrow=(1, 1), ann
                             ilab_pos=nothing, transf=nothing, atransf=nothing, targs=nothing, rows=nothing, efac=1,
                             pch=15, psize=1, col=nothing, colci=nothing, shade=nothing, colshade=nothing, lty=nothing,
                             cex=nothing, cex_lab=nothing, cex_axis=nothing, top=3, rowadj=nothing, textpos=nothing,
-                            annosym=nothing, xlabadj=nothing, xlabfont=1, at_lab=nothing, tabfig=nothing, fonts=nothing, draw::Bool=false, file=nothing)
+                            annosym=nothing, xlabadj=nothing, xlabfont=1, at_lab=nothing, tabfig=nothing, fonts=nothing, na_action="na.omit", draw::Bool=false, file=nothing)
+    na = _naact(na_action)                     # R: na.act <- getOption("na.action")
     r = rec === nothing ? Recorder() : rec
     fnt = _plot_fonts(fonts, 3); fnt_i0 = length(r.calls); fnt_marks = [0, 0, 0, 0]
     (transf isa Function && atransf isa Function) && throw(ArgumentError("Use either 'transf' or 'atransf' to specify a transformation (not both)."))
@@ -1778,7 +1788,8 @@ function forest_cumul_trace(x; rec=nothing, par_cex::Real=1.0, mfrow=(1, 1), ann
     pchv = pchv[rv]; psizev = psizev[rv]; colx = colx[rv]; colcix = colcix[rv]; rowsv = rowsv[rv]
     shade_type == "logical" && (shadev = shadev[rv])
     yivi_na = [isnan(yi[i]) || isnan(vi[i]) for i in 1:k]
-    if any(yivi_na)
+    any(yivi_na) && na == :fail && throw(ErrorException("Missing values in results."))
+    if any(yivi_na) && na == :omit
         nn = .!yivi_na
         yi = yi[nn]; vi = vi[nn]; ci_lb = ci_lb[nn]; ci_ub = ci_ub[nn]; slabv = slabv[nn]
         ilabm === nothing || (ilabm = ilabm[nn, :])

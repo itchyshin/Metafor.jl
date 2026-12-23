@@ -106,6 +106,8 @@ function _getcv(name::AbstractString, val, data; numeric::Bool=true, default=not
         i = colindex(data, nm)
         v = data.cols[i]; attrs = data.colattrs[i]
         v isa HFactor && (v = Union{Missing,String}[v[j] for j in 1:length(v)])
+    elseif val isa EscalcMethods.ECol
+        attrs = EscalcMethods.attributes(val)
     end
     v === nothing && (v = default)
     v === nothing && return (nothing, attrs)

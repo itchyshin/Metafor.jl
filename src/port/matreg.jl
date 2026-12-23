@@ -79,6 +79,9 @@ function matreg(y, x=nothing; R, n=nothing, V=nothing, cov::Bool=false, means=no
     names = nothing
     if R isa NamedTuple
         names = string.(R.names); R = R.mat
+    elseif R isa Reshape.RArray      # vec2mat(...; dimnames) gives a matrix with names (R: rownames(R), else colnames(R))
+        nm = R.dimnames[1] === nothing ? R.dimnames[2] : R.dimnames[1]
+        nm === nothing || (names = string.(nm))
     end
     R = Matrix{Float64}(R)
     (size(R, 1) == size(R, 2)) || throw(ArgumentError("Argument 'R' must be a square matrix."))

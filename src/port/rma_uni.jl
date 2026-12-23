@@ -940,6 +940,8 @@ function _contr_poly(n)
     return (Matrix(F.Q) .* sign.(diag(F.R))')[:, 2:end]
 end
 
+# R: as.character() of a study label: a whole number of a numeric column is "1948", not "1948.0"
+_slabtext(z) = z isa AbstractFloat ? _r_as_character(z) : string(z)
 # R: as.character() of a value that becomes a factor level (a whole number of an integer column as it is, a double with
 # up to 15 significant digits)
 _rnum_lv(x) = x isa Integer ? string(x) : _hrnum(x)
@@ -1341,9 +1343,10 @@ end
 function _fit_data(data)
     data === nothing && return nothing
     data isa NamedTuple && return data
-    if data isa Union{Escalc,EsFrame}
+    if data isa Union{Escalc,EsFrame,HelperFrame,Reshape.RFrame}
         f = es_frame(data)
-        return NamedTuple{Tuple(Symbol.(names(f)))}(Tuple(c.v for c in f.cols))
+        cols = unique(c -> c.name, f.cols)     # R finds the first of two columns with the same name
+        return NamedTuple{Tuple(Symbol(c.name) for c in cols)}(Tuple(c.v for c in cols))
     end
     data isa AbstractDict && return NamedTuple{Tuple(Symbol.(collect(keys(data))))}(Tuple(collect(values(data))))
     # a DataFrame or any other Tables.jl table
@@ -1367,7 +1370,7 @@ end
 
 # attributes of column `name` of an escalc() result (measure, slab, ni), or nothing
 function _fit_colattrs(data, name::AbstractString)
-    data isa Union{Escalc,EsFrame} || return nothing
+    data isa Union{Escalc,EsFrame,HelperFrame} || return nothing
     f = es_frame(data)
     i = findfirst(c -> c.name == name, f.cols)
     i === nothing && return nothing
@@ -1415,6 +1418,7 @@ end
 # Returns (yi, vi, kw, cols) where `cols` is the NamedTuple form of `data`.
 function _fit_resolve(yi, vi, data, kw; colargs=(:sei, :weights, :slab, :subset, :ni), modargs=(:mods, :scale))
     kw = Dict{Symbol,Any}(kw)
+    yi isa HelperFrame && (yi = _hf_escalc(yi))
     # R: if (inherits(yi, "escalc")) data <- yi; yi and vi are then the 'yi.names' / 'vi.names' columns
     if yi isa Escalc
         em = yi.measure
@@ -1796,6 +1800,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
 
     # ----- yi missing: compute the outcomes with escalc() from the supplied raw data (R: rma.uni(ai=, bi=, ...))
     esc_presubset = false
+    computed = yi === nothing
     if yi === nothing && vi === nothing && sei === nothing
         measure == "GEN" && throw(ArgumentError("Specify the desired outcome measure via the 'measure' argument."))
         eargs = Dict{Symbol,Any}()
@@ -1829,6 +1834,8 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
         yi = yi.yi
     end
     yi = _tovec(yi)
+    # R: .chkyisize(as.vector(yi), measure, cutoff): one warning per vector of outcomes (escalc() did this for computed ones)
+    computed || _es_chkyisize(yi, measure, get(esc_kw, :cutoff, nothing))
     k_all = esc_presubset ? k_before : length(yi)
     length(yi) == k_all || esc_presubset || throw(ArgumentError("Length of 'yi' and 'vi' (or 'sei') are not the same."))
     if vi === nothing
@@ -1866,7 +1873,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
         any(ismissing, slab) && throw(ArgumentError("NAs in study labels."))
         length(slab) == k_all || throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not correspond to the size of the dataset ($k_all)."))
     end
-    slabv = slab === nothing ? collect(1:k_all) : slab isa AbstractVector{<:Integer} ? Int[Int(z) for z in slab] : string.(slab)
+    slabv = slab === nothing ? collect(1:k_all) : slab isa AbstractVector{<:Integer} ? Int[Int(z) for z in slab] : _slabtext.(slab)
 
     # ----- subset
     ids = collect(1:k_all)

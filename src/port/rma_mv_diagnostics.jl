@@ -352,6 +352,10 @@ function _rd_predict_core(x::RmaMv; newmods=nothing, intercept=nothing, tau2_lev
         pi_se = sqrt.(vpred .+ hv .+ nv)
     end
     pi_lb = pred .- crit .* pi_se; pi_ub = pred .+ crit .* pi_se
+    # R: vpred <- 0 for predtype = "simple" and newvi <- 0 by default, so pi.se is a single value unless 'newvi', 'hetvar' or
+    # the tau2 / gamma2 levels have one value per prediction
+    predtype == "simple" && newvi === nothing && hetvar === nothing && (!x.withG || (x.tau2s == 1 && (!x.withH || x.gamma2s == 1))) &&
+        (pi_se = pi_se[1:1])
     if x.method in ("FE", "EE", "CE") || isgen
         pi_lb = fill(NaN, k_new); pi_ub = fill(NaN, k_new)
     end

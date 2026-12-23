@@ -384,7 +384,7 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
     # R: predict.rma drops the PI/CR when transf is a targs function; predict.rma.ls keeps them (it only drops them for FE/EE/CE and scale predictions)
     dropPI = fe || !pred_mui || (tf_on && _istargsfun(transf) && !ls)
     ex_ = Dict{Symbol,Any}()
-    (fe || !pred_mui) && (ex_[:nopi] = true)      # R: pi.lb and pi.ub are removed together with cr.lb and cr.ub (FE/EE/CE fits, scale predictions)
+    dropPI && (ex_[:nopi] = true)      # R: pi.lb and pi.ub are removed together with cr.lb and cr.ub (FE/EE/CE fits, scale predictions, transf_*_int / transf_*_mode)
     if !dropPI
         ex_[:cr_lb] = sel(pi_lb); ex_[:cr_ub] = sel(pi_ub)
     end
@@ -1598,7 +1598,9 @@ function vcov(x::RmaAny; type="fixed", na_action="na.omit")
         end
         return out
     else  # resid
-        _ismhp(x) && throw(ArgumentError("Extraction of var-cov matrix of the residuals not available for objects of this type."))
+        # R: hatvalues() has no method for rma.mh and rma.peto, and that for rma.uni refuses a selection model
+        _ismhp(x) && throw(ArgumentError(_r_nomethod_msg(x, "hatvalues")))
+        x isa RmaUniSelmodel && throw(ArgumentError("Method not available for objects of class \"rma.uni.selmodel\"."))
         x isa RmaGlmm && _glmm_noapplicable("hatvalues")    # R: hatvalues() has no method for rma.glmm
         # R: robust.rma objects stop; an rma.mv fit takes its own hat matrix (hatvalues.rma.mv)
         (x isa RmaMv && x.robust !== nothing) && throw(ArgumentError("Extraction of var-cov matrix of the residuals not available for objects of this type."))
@@ -1635,6 +1637,8 @@ function residuals(x::RmaAny; type="response", na_action="na.omit")
     type = _matcharg(type, ("response", "rstandard", "rstudent", "pearson", "cholesky"))
     na = _naact(na_action)
     (_ismhp(x) && type == "pearson") && (type = "rstandard")
+    # R: rstandard.rma.uni() and rstudent.rma.uni() refuse a selection model
+    x isa RmaUniSelmodel && type in ("rstandard", "rstudent") && throw(ArgumentError("Method not available for objects of class \"rma.uni.selmodel\"."))
     if type == "rstandard"
         return collect(Float64, invoke(rstandard, Tuple{Rma}, x; na_action=na_action).z)
     elseif type == "rstudent"

@@ -454,7 +454,7 @@ function _rma_glmm_entry(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=n
     else
         any(z -> ismissing(z) || (z isa Real && isnan(z)), slab_v) && throw(ArgumentError("NAs in study labels."))
         length(slab_v) != k_all && throw(ArgumentError("Length of the 'slab' argument ($(length(slab_v))) does not correspond to the size of the dataset ($(k_all))."))
-        slab_s = string.(slab_v)
+        slab_s = _slabtext.(slab_v)
     end
     if sub_idx !== nothing
         modsM === nothing || (modsM = modsM[sub_idx, :])

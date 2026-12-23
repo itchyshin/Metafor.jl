@@ -8,14 +8,14 @@
 function _plot_ids_slab(x::RmaUni, slab)
     slab === nothing && return x.ids[x.not_na], _slabs(x)[x.not_na]
     length(slab) == x.k_all || throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not correspond to the size of the original dataset ($(x.k_all))."))
-    s = string.(slab)[x.ids]
+    s = _slabtext.(slab)[x.ids]
     x.ids[x.not_na], s[x.not_na]
 end
 # rma.glmm: R uses x$not.na.yivi
 function _plot_ids_slab(x::RmaGlmm, slab)
     slab === nothing && return x.ids[x.not_na_yivi], _slabs(x)[x.not_na_yivi]
     length(slab) == x.k_all || throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not correspond to the size of the original dataset ($(x.k_all))."))
-    s = string.(slab)[x.ids]
+    s = _slabtext.(slab)[x.ids]
     x.ids[x.not_na_yivi], s[x.not_na_yivi]
 end
 function _plot_ids_slab(x::Union{RmaMh,RmaPeto}, slab)
@@ -25,7 +25,7 @@ function _plot_ids_slab(x::Union{RmaMh,RmaPeto}, slab)
         return collect(x.ids[x.not_na_yivi]), string.(_slabs(x)[x.not_na_yivi])
     slab === nothing && return ids, string.(ids)
     length(slab) == x.k_yi || throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not match the number of studies ($(x.k_yi))."))
-    ids, string.(slab)
+    ids, _slabtext.(slab)
 end
 
 _plot_apply_transf(f, v, targs) = f === nothing ? v : [targs === nothing ? f(e) : f(e, targs) for e in v]

@@ -2,7 +2,7 @@
 #
 # Plots, group A: baujat() (Baujat plot). Translated from metafor R/baujat.rma.r (5.3-4, pinned commit
 # 0031b3e), Copyright (C) Wolfgang Viechtbauer. The model is refitted leaving out each study in turn, as R does.
-# `RmaMh` / `RmaPeto` fits do not store the 2x2 tables or labels: pass them as `tables=(ai=, bi=, ci=, di=)` and `slab`
+# `tables=(ai=, bi=, ci=, di=)` (or `(x1i=, x2i=, t1i=, t2i=)` for IRR and IRD) and `slab` replace those an `RmaMh` / `RmaPeto` fit keeps
 # (and `add`, `to`, `drop00`, `correct` if they were not the defaults when the model was fitted).
 
 """
@@ -37,7 +37,7 @@ function baujat(x::Union{RmaUni,RmaMh,RmaPeto}; xlim=nothing, ylim=nothing, xlab
         tau2f = x.tau2_f
     else
         # R reads the tables from the fit (x$ai.f, ...): use the ones the fit keeps unless `tables` is given
-        tables === nothing && haskey(x.outdat_f, :ai) && (tables = x.outdat_f)
+        tables === nothing && (haskey(x.outdat_f, :ai) || haskey(x.outdat_f, :x1i)) && (tables = x.outdat_f)
         tables === nothing && throw(ArgumentError("Information needed to construct the plot is not available in the model object (pass the 2x2 tables via 'tables')."))
         not_na = collect(Bool, x.not_na)       # R: x$not.na (NA in the tables only; a double-zero study stays, with yi.f = NA)
         Xf = ones(kf, 1); yif = x.yi_f; vif = x.vi_f
@@ -59,7 +59,11 @@ function baujat(x::Union{RmaUni,RmaMh,RmaPeto}; xlim=nothing, ylim=nothing, xlab
                 elseif x isa RmaMh
                     kw = Dict{Symbol,Any}(:measure => x.measure, :correct => something(correct, true), :level => x.level)
                     add === nothing || (kw[:add] = add); to === nothing || (kw[:to] = to); drop00 === nothing || (kw[:drop00] = drop00)
-                    rma_mh(; ai=tables.ai[keep], bi=tables.bi[keep], ci=tables.ci[keep], di=tables.di[keep], kw...)
+                    if x.measure in ("IRR", "IRD")       # R: the person-time data x1i, x2i, t1i, t2i
+                        rma_mh(; x1i=tables.x1i[keep], x2i=tables.x2i[keep], t1i=tables.t1i[keep], t2i=tables.t2i[keep], kw...)
+                    else
+                        rma_mh(; ai=tables.ai[keep], bi=tables.bi[keep], ci=tables.ci[keep], di=tables.di[keep], kw...)
+                    end
                 else
                     kw = Dict{Symbol,Any}(:level => x.level)
                     add === nothing || (kw[:add] = add); to === nothing || (kw[:to] = to); drop00 === nothing || (kw[:drop00] = drop00)
@@ -112,7 +116,7 @@ function baujat(x::Union{RmaUni,RmaMh,RmaPeto}; xlim=nothing, ylim=nothing, xlab
         ids_all, slab_all = x.ids, _slabs(x)
     else        # R: x$ids and x$slab (all k.f studies, whatever their yi/vi), or the `slab` argument
         ids_all = collect(Int, x.ids)
-        slab_all = slab === nothing ? string.(_slabs(x)) : string.(slab)
+        slab_all = slab === nothing ? string.(_slabs(x)) : _slabtext.(slab)
         length(ids_all) == kf && length(slab_all) == kf ||
             throw(ArgumentError("Length of the 'slab' argument ($(length(slab_all))) does not correspond to the size of the original dataset ($kf)."))
     end

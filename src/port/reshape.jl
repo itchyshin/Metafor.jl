@@ -1408,6 +1408,7 @@ end
 _rmat_cov2cor(x) = (d = 1 ./ sqrt.(diag(x)); d .* x .* d')
 _RFUNS = Dict{String,Function}("t" => _rmat_t, "solve" => x -> inv(Matrix(x)), "mean" => _rmat_mean, "sqrt" => x -> sqrt.(x),
                                "exp" => x -> exp.(x), "log" => x -> log.(x), "abs" => x -> abs.(x), "cov2cor" => _rmat_cov2cor,
+                               "round" => (x, dig=0; digits=dig) -> (e -> ismissing(e) ? e : parentmodule(@__MODULE__)._rround(e, digits)).(x),
                                "sum" => (x, a...; kw...) -> _rmat_agg(sum, 0.0, x, a...; kw...),
                                "max" => (x, a...; kw...) -> _rmat_agg(maximum, -Inf, x, a...; kw...),
                                "min" => (x, a...; kw...) -> _rmat_agg(minimum, Inf, x, a...; kw...), "diag" => x -> diag(x))

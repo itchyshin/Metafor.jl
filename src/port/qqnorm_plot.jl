@@ -13,13 +13,14 @@ function _plot_hatmat(x::RmaUni)
     w = !x.weighted ? ones(x.k) : x.weights === nothing ? 1 ./ (collect(Float64, x.vi) .+ float(x.tau2)) : collect(Float64, x.weights)
     X * inv(Symmetric(X' * (w .* X))) * X' * Diagonal(w)
 end
+_plot_hatmat(x::RmaLs) = _hatmatrix(x)
 
 # the two envelope lines: (lb_x, lb_y, ub_x, ub_y)
 #   R: if (!is.null(ddd$seed)) set.seed(ddd$seed)
 #      dat <- matrix(rnorm(x$k*reps), nrow=x$k, ncol=reps); ei <- apply((diag(x$k) - H) %*% dat, 2, sort)
 #      lb <- apply(ei, 1, quantile, level/2); temp.lb <- qqnorm(lb, plot.it=FALSE)
 #      if (smooth) temp.lb <- supsmu(temp.lb$x, temp.lb$y, bass=bass)
-function _plot_envelope(x::RmaUni, k, level, bonferroni, reps, seed, smooth::Bool, bass)
+function _plot_envelope(x::Union{RmaUni,RmaLs}, k, level, bonferroni, reps, seed, smooth::Bool, bass)
     seed === nothing || RRngCore.set_seed(seed)
     dat = reshape(RRngCore.rnorm(k * reps), k, reps)
     ImH = Matrix(1.0I, k, k) - _plot_hatmat(x)
@@ -108,6 +109,7 @@ end
 """
     qqnorm(x::RmaUni; type=:rstandard, pch=21, col, bg, grid=false, envelope=true, level, bonferroni=false, reps=1000,
            smooth=true, bass=0, label=false, offset=0.3, pos=13, lty, seed=nothing, draw=true, file=nothing) -> NamedTuple
+    qqnorm(x::RmaLs; ...)
     qqnorm(x::RmaMh; slab, type=:rstandard, pch=21, col, bg, grid=false, label=false, offset=0.3, pos=13, ...)
     qqnorm(x::RmaPeto; ...)
 
@@ -122,7 +124,7 @@ state, as R's does. `xlim`, `ylim`, `xlab`, `ylab` and `main` are the graphics a
 R's `supsmu()`), with `bass` controlling the smoothness. `rec` adds the calls to an existing recorder (used by
 [`plot_rma`](@ref) with `qqplot = true`).
 """
-function qqnorm(y::RmaUni; type::Union{Symbol,AbstractString}=:rstandard, pch=21, col=nothing, bg=nothing, grid=false, envelope=true,
+function qqnorm(y::Union{RmaUni,RmaLs}; type::Union{Symbol,AbstractString}=:rstandard, pch=21, col=nothing, bg=nothing, grid=false, envelope=true,
                 level=nothing, bonferroni::Bool=false, reps::Int=1000, smooth::Bool=true, bass=0, label=false,
                 offset=0.3, pos::Int=13, lty=nothing, seed=nothing, xlim=nothing, ylim=nothing, xlab=nothing, ylab=nothing, main=nothing,
                 rec=nothing, draw::Bool=true, file=nothing)
@@ -137,9 +139,12 @@ function qqnorm(y::RmaUni; type::Union{Symbol,AbstractString}=:rstandard, pch=21
     gridcol = _grey(-0.2)
     grid isa AbstractString && (gridcol = grid; grid = true)
     lty === nothing ? (lty = ["solid", "dotted"]) : (lty isa AbstractVector ? (length(lty) == 1 && (lty = [lty[1], lty[1]])) : (lty = [lty, lty]))
+    # R: qqnorm.rma.uni() takes a location-scale model, rstudent.rma.uni() does not
+    y isa RmaLs && type == :rstudent && throw(ArgumentError("Method not available for objects of class \"rma.ls\"."))
     res = type == :rstandard ? invoke(rstandard, Tuple{Rma}, y) : invoke(rstudent, Tuple{Rma}, y)
     keep = .!isnan.(res.z)
     zi = res.z[keep]; slabs = _slabs(res)[keep]
+    isempty(zi) && throw(ErrorException("y is empty or has only NAs"))     # R: stats::qqnorm.default()
     draw_env = envelope === true || envelope isa AbstractString
     env = draw_env ? _plot_envelope(y, y.k, level === nothing ? y.level : level, bonferroni, reps, seed, smooth, bass) : nothing
     sav = _plot_qqnorm_body(r, zi, slabs, y.k, pch, col, bg, grid, gridcol, lty, label, offset, pos;
@@ -173,6 +178,7 @@ function qqnorm(y::Union{RmaMh,RmaPeto}; slab=nothing, type::Union{Symbol,Abstra
     grid isa AbstractString && (gridcol = grid; grid = true)
     res = _plot_resid_mhpeto(y, type, slab)
     keep = .!isnan.(res.z)
+    any(keep) || throw(ErrorException("y is empty or has only NAs"))       # R: stats::qqnorm.default()
     sav = _plot_qqnorm_body(r, res.z[keep], _slabs(res)[keep], y.k, pch, col, bg, grid, gridcol, ["solid", "solid"], label, offset, pos;
                           ex=_plot_qqnorm_ex(xlim, ylim, xlab, ylab, main))
     fig = draw ? render_trace(r.calls; file=file) : nothing

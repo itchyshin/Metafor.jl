@@ -121,7 +121,8 @@ function Base.getproperty(x::RmaUniSelmodel, s::Symbol)
     s === :R2 && return nothing
     s === :tau2_f && return getfield(x, :tau2)
     s === :M && return Matrix(Diagonal(getfield(x, :vi) .+ getfield(x, :tau2)))
-    s === :QMdf && return (getfield(x, :m), missing)
+    # the second element is the one the base fit left (k - p for test = "knha", "adhoc" or "t"): selmodel.rma.uni() resets only dfs, ddf and test
+    s === :QMdf && return (getfield(x, :m), getfield(x, :uni) === nothing ? missing : getfield(x, :uni).QMdf[2])
     uni = getfield(x, :uni)
     uni === nothing && throw(ErrorException("type RmaUniSelmodel has no field $s"))
     return getproperty(uni, s)
@@ -878,6 +879,16 @@ by default those of `x`. Returns an [`RmaUniSelmodel`](@ref) (with `ptable=true`
 function selmodel(x::RmaUni; kwargs...)
     res = _selmodel_fit(x; kwargs...)
     _record_fit_call!(res, selmodel, (x,), (; (k => v for (k, v) in kwargs if v !== nothing)...))   # R: x$call
+    return res
+end
+
+# R: a selection model inherits from "rma.uni" and is accepted: its estimates, tau^2 and log-likelihood take the place of
+# those of the fit
+function selmodel(x::RmaUniSelmodel; ni=x.ni, kwargs...)
+    obj = ProfileLikelihoodSel.selobj(x)
+    _set_fit_digits!(obj, _fit_digits(x))
+    res = _selmodel_fit(obj; ni=ni, kwargs...)
+    _record_fit_call!(res, selmodel, (x,), (; (k => v for (k, v) in kwargs if v !== nothing)...))
     return res
 end
 

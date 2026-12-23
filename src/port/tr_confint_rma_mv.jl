@@ -393,7 +393,9 @@ function _predict_rma_mv_r(x::RmaMv; newmods=nothing, intercept=nothing, tau2_le
     if gen_
         delete!(ex_, :pi_se); ex_[:nopi] = true
     end
-    (_isFE(x.method) || any(s -> s in ("GEN", "GDIAG"), x.struct_)) || (ex_[:cr_lb] = sel(pi_lb); ex_[:cr_ub] = sel(pi_ub))
+    intf_ = tf_on && _istargsfun(transf)      # R: the four bounds are removed for transf_*_int / transf_*_mode
+    intf_ && (ex_[:nopi] = true)
+    (_isFE(x.method) || gen_ || intf_) || (ex_[:cr_lb] = sel(pi_lb); ex_[:cr_ub] = sel(pi_ub))
     core.test != "z" && (ex_[:ddf] = collect(core.ddf))      # R: `out$ddf <- ddf`, not subset
     ex_[:pi_dist] = core.pi_dist
     core.pi_dist == "t" && (ex_[:pi_ddf] = collect(core.pi_ddf))   # R: `out$pi.ddf <- pi.ddf`, not subset

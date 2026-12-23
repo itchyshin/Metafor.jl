@@ -542,6 +542,7 @@ as_data_frame(x::ListAnovaRma) = as_data_frame_list_anova(x)
 as_data_frame(x::Confint; kwargs...) = as_data_frame_confint(x; kwargs...)
 as_data_frame(x::AbstractDict) = as_data_frame_vif(x)
 as_data_frame(x::PredictRma) = as_data_frame_list_rma(x)
+as_data_frame(::Nothing) = as_data_frame_list_rma(nothing)     # an empty selection, x[NULL]
 as_data_frame(x::RmaList) = getfield(x, :cls) == "list.confint.rma" ? as_data_frame_list_confint(x) : as_data_frame_list_rma(x)
 
 "R: as.matrix.list.rma()."

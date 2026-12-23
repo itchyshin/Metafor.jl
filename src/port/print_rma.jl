@@ -300,6 +300,7 @@ function _list_columns(x, d)
         names = Symbol[]; cols = Any[]
         for k in keys(nt)
             k === :slab && break
+            k in (:cr_lb, :cr_ub) && continue          # R: print.list.rma() removes cr.lb and cr.ub
             push!(names, k); push!(cols, nt[k])
         end
         slab = _slabs(nt); tf = get(nt, :transf, false) === true

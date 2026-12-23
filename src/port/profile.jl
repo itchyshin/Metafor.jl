@@ -320,6 +320,10 @@ const _PROFILE_PLOT_KW = (:pch, :xlab, :ylab, :main, :refline, :cline, :rec, :dr
 _profile_fitkw(kwargs) = Dict{Symbol,Any}(k => v for (k, v) in kwargs if !(k in _PROFILE_PLOT_KW) && k != :plot)
 # the result as a ProfileRma, drawn when `plot = true`
 function _profile_done(res, doplot, plotkw)
+    # R: warning() in every profile() method, once for each component
+    for q in get(res, "parts", (res,)), w in get(q, "warnings", ())
+        @warn w
+    end
     p = _as_profile(res)
     doplot === true && _profile_plot!(p, plotkw)
     p

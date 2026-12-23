@@ -1927,6 +1927,47 @@ function es_frame(x::Escalc)
     EsFrame(cols; attrs=Pair{String,Any}["yi.names" => ["yi"], "vi.names" => ["vi"]])
 end
 
+# R: conv.wald(), conv.2x2(), to.long(), to.wide() ... return data frames, which every function with a 'data' argument reads.
+# Here these are HelperFrame and RFrame objects; their factor columns become factor columns of the EsFrame. to_long() can return two
+# columns 'study', which R's data.frame() names 'study' and 'study.1'.
+_es_framecol(v) = v isa Union{HFactor,Reshape.RFactor} ?
+    EsFactor(v.levels, Union{Missing,String}[ismissing(c) ? missing : v.levels[c] for c in v.codes]) : _es_colv(v)
+es_frame(d::HelperFrame) =
+    EsFrame(EsCol[EsCol(n, _es_framecol(v), Pair{String,Any}[k => a[k] for k in sort!(collect(keys(a)))]) for (n, v, a) in zip(d.names, d.cols, d.colattrs)];
+            rownames=d.rownames, rn_int=d.rownames === nothing, attrs=Pair{String,Any}[k => d.attrs[k] for k in sort!(collect(keys(d.attrs)))])
+es_frame(d::Reshape.RFrame) =
+    EsFrame(EsCol[EsCol(n, _es_framecol(v)) for (n, v) in zip(Reshape._make_unique(d.names), d.columns)]; rownames=d.rownames,
+            rn_int=all(s -> occursin(r"^[0-9]+$", s), d.rownames))
+# and the reverse: to_long(), to_wide(), rcalc() and contrmat() read an escalc() or conv_*() result as their data
+_rf_col(v) = v isa EsFactor ? Reshape.RFactor(v.levels, Union{Missing,Int}[ismissing(e) ? missing : findfirst(==(e), v.levels) for e in v.vals]) : Reshape._normcol(v)
+Reshape._as_frame(d::EsFrame) = Reshape.RFrame(String[c.name for c in d.cols], Any[_rf_col(c.v) for c in d.cols], String.(d.rownames))
+Reshape._as_frame(d::Union{Escalc,HelperFrame}) = Reshape._as_frame(es_frame(d))
+# a HelperFrame of R's class "escalc" (the conv_*() results with effect sizes) as the Escalc object it stands for
+function _hf_escalc(d::HelperFrame)
+    "escalc" in d.cls || throw(ArgumentError("The data frame is not an escalc object."))
+    f = es_frame(d)
+    yn = first(d.attrs["yi.names"]); vn = first(d.attrs["vi.names"])
+    m = get(colattr(d, yn), "measure", "GEN")
+    fl(v) = Union{Missing,Float64}[ismissing(a) ? missing : Float64(a) for a in v]
+    return copy(Escalc(String(m isa AbstractVector ? first(m) : m), (;), fl(f[yn]), fl(f[vn]), nothing, f))
+end
+Base.summary(d::HelperFrame; kwargs...) = summary(_hf_escalc(d); kwargs...)
+# x$name and names(x) of R
+Base.names(d::HelperFrame) = copy(d.names)
+Base.haskey(d::HelperFrame, name::Union{Symbol,AbstractString}) = String(name) in d.names
+# x$yi keeps the attributes measure, slab and ni, as a column of an escalc() result does
+function _hf_col(d::HelperFrame, nm)
+    v = getcol(d, nm); a = colattr(d, nm)
+    return isempty(a) || !(v isa Vector) ? v : EscalcMethods.ECol(v, copy(a))
+end
+Base.getindex(d::HelperFrame, name::Union{Symbol,AbstractString}) = haskey(d, name) ? _hf_col(d, String(name)) : throw(KeyError(name))
+Base.setproperty!(d::HelperFrame, s::Symbol, v) =
+    hasfield(HelperFrame, s) ? setfield!(d, s, convert(fieldtype(HelperFrame, s), v)) : (setcol!(d, String(s), v); v)
+for T in (:HelperFrame, :(Reshape.RFrame))
+    @eval Base.getproperty(d::$T, s::Symbol) = hasfield($T, s) || !(String(s) in getfield(d, :names)) ? getfield(d, s) : d[s]
+    @eval Base.propertynames(d::$T, private::Bool=false) = Tuple(unique!(Symbol[Symbol.(getfield(d, :names)); fieldnames($T)...]))
+end
+
 _es_nrow(f::EsFrame) = size(f)[1]
 
 # `x[subset, , drop = FALSE]` on a data frame (row names kept); column attributes kept only for `escalc` objects
@@ -2280,6 +2321,7 @@ function escalc(measure=_NoMeasure(); yi=nothing, vi=nothing, sei=nothing, data=
     carried = nothing
     if has_data && append
         keep = [c for c in frame.cols if c.name != vn1 && c.name != vn2 && !(add_measure && c.name == vn[3])]
+        unique!(c -> c.name, keep)             # R finds the first of two columns with the same name
         carried = NamedTuple{Tuple(Symbol(c.name) for c in keep)}(Tuple(c.v for c in keep))
     end
     return Escalc(measure, NamedTuple(), ycol, vcol, carried, frame)

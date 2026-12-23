@@ -22,7 +22,8 @@ function forest_default_trace(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=
                               pch=15, psize=nothing, plim=(0.5, 1.5), col=nothing, colci=nothing, shade=nothing,
                               colshade=nothing, lty=nothing, cex=nothing, cex_lab=nothing, cex_axis=nothing, top=3,
                               rowadj=nothing, textpos=nothing, annosym=nothing, xlabadj=nothing, xlabfont=1, at_lab=nothing,
-                              decreasing::Bool=false, tabfig=nothing, fonts=nothing, draw::Bool=false, file=nothing)
+                              decreasing::Bool=false, tabfig=nothing, fonts=nothing, na_action="na.omit", draw::Bool=false, file=nothing)
+    na = _naact(na_action)                     # R: na.act <- getOption("na.action")
     r = rec === nothing ? Recorder() : rec
     fnt = _plot_fonts(fonts, 3); fnt_i0 = length(r.calls); fnt_marks = [0, 0, 0, 0]
     (transf isa Function && atransf isa Function) && throw(ArgumentError("Use either 'transf' or 'atransf' to specify a transformation (not both)."))
@@ -91,7 +92,7 @@ function forest_default_trace(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=
     elseif length(slab) == 1 && (slab[1] === missing || (slab[1] isa Number && isnan(slab[1])))
         slabv = fill("", k); slab_null = true
     else
-        slabv = String[s === missing ? "NA" : string(s) for s in slab]     # R: an NA label is drawn as "NA"
+        slabv = String[s === missing ? "NA" : _slabtext(s) for s in slab]     # R: an NA label is drawn as "NA"
     end
     length(slabv) == k || throw(ArgumentError("Length of the 'slab' argument ($(length(slabv))) does not correspond to the number of outcomes ($k)."))
     ilabm = nothing
@@ -146,7 +147,8 @@ function forest_default_trace(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=
     length(rowsv) == k || throw(ArgumentError("Length of the 'rows' argument ($(length(rowsv))) does not correspond to the number of outcomes ($k)."))
     reindex(collect(k:-1:1)); rowsv = rowsv[k:-1:1]
     yivi_na = [isnan(yi[i]) || isnan(vi[i]) for i in 1:k]
-    if any(yivi_na)
+    any(yivi_na) && na == :fail && throw(ErrorException("Missing values in results."))
+    if any(yivi_na) && na == :omit
         nn = .!yivi_na
         reindex(findall(nn))
         rows_new = copy(rowsv); rows_na = rowsv[yivi_na]

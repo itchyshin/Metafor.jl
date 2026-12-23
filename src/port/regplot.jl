@@ -124,7 +124,7 @@ function regplot(x::Union{RmaUni,RmaLs,_PlotFitView}; mod=nothing, pred=true, ci
     end
     col = _rsub(_plot_expand(col, k_all, "col"), x)
     bg = _rsub(_plot_expand(bg, k_all, "bg"), x)
-    slabv = slab === nothing ? copy(_slabs(x)) : (length(slab) == k_all ? _rsub(String[s === missing ? "NA" : string(s) for s in slab], x) : throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not correspond to the size of the original dataset ($k_all).")))
+    slabv = slab === nothing ? copy(_slabs(x)) : (length(slab) == k_all ? _rsub(String[s === missing ? "NA" : _slabtext(s) for s in slab], x) : throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not correspond to the size of the original dataset ($k_all).")))
 
     # label: nothing, "all"/"ciout"/"piout", or a logical vector over the original data
     if label !== nothing

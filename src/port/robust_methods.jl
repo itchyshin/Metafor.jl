@@ -204,6 +204,10 @@ function cs_state(F, cluster, type)
     if F["class"] == "rma.uni"
         XWX = F["weighted"] ? X' * (wi_raw .* X) : X' * X
         bread = _chol2inv_chol(XWX) .* k
+    elseif get(F, "robust", false)
+        # clubSandwich::bread.rma.mv() of a robust.rma object: X'WX from the model matrix and the weight matrices of the clusters,
+        # because vb is no longer the model-based var-cov matrix
+        bread = _chol2inv_chol(sum(xw * x for (xw, x) in zip(XW_list, X_list))) .* k
     elseif F["W"] === nothing
         s2w = get(F, "s2w", nothing); s2w = s2w === nothing ? 1.0 : float(s2w)
         bread = k .* Matrix{Float64}(F["vb"]) ./ s2w
@@ -743,7 +747,7 @@ function fit_dict(x::RmaMv)
     return Dict{String,Any}("class" => "rma.mv", "X" => x.X, "yi" => x.yi, "beta" => x.beta, "vb" => x.vb,
         "k" => x.k, "k.all" => kall, "p" => x.p, "m" => x.m, "btt" => x.btt, "int.only" => x.int_only,
         "level" => x.level, "not.na" => x.not_na, "subset" => _subset_mask(x.ids, kall), "digits" => nothing, "s2w" => x.s2w,
-        "M" => x.M, "W" => x.W, "withR" => x.withR, "nest_factors" => facs)
+        "M" => x.M, "W" => x.W, "withR" => x.withR, "nest_factors" => facs, "robust" => x.robust !== nothing)
 end
 
 """

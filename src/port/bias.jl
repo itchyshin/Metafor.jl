@@ -1997,7 +1997,7 @@ compatibility with R; the simulations run one after the other and give the same 
 """
 function vif(x; btt=nothing, att=nothing, table=false, reestimate=false, sim=false, seed=nothing, progbar=false, fixed=false,
              intercept=false, digits=nothing, parallel="no", ncpus=1, cl=nothing)
-    _diag_isrma(x) || error("Argument 'x' must be an object of class \"rma\".")
+    _diag_isrma(x) || x isa RmaUniSelmodel || error("Argument 'x' must be an object of class \"rma\".")
     isls = x isa RmaLs
     u = isls ? x.uni : x
     vif_loc = !u.int_only
@@ -2005,6 +2005,8 @@ function vif(x; btt=nothing, att=nothing, table=false, reestimate=false, sim=fal
     (!vif_loc && !vif_scale) && error("VIFs not applicable to intercept-only models.")
     simn = sim isa Bool ? (sim ? 1000 : 0) : Int(round(sim))
     (!(sim isa Bool) && simn <= 1) && error("Argument 'sim' must be >= 2.")
+    x isa RmaUniSelmodel && (simn >= 2 || reestimate) &&
+        throw(NotImplementedInPort("vif() of a selection model with 'sim' or 'reestimate=true' is not available."))
     simn >= 2 && !(x isa RmaUni || x isa RmaMv || x isa RmaLs) &&
         error("Cannot use 'sim' with models of this class.")
     seed === nothing || RRngCore.set_seed(seed)

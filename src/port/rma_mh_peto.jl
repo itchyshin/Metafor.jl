@@ -176,7 +176,7 @@ function _slab_setup(slab, k)
     slab isa AbstractVector || (slab = [slab])
     any(z -> ismissing(z) || (z isa Real && isnan(z)), slab) && throw(ArgumentError("NAs in study labels."))
     length(slab) == k || throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not correspond to the size of the dataset ($k)."))
-    return String[string(z) for z in slab], false
+    return String[_slabtext(z) for z in slab], false
 end
 
 function _pair(x, what, fn="rma.mh")
@@ -246,13 +246,21 @@ end
 
 """
     rma_mh(; ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, measure="OR", data, slab, subset, add=1/2, to="only0",
-           drop00=true, correct=true, level=95, verbose=false, digits) -> RmaMh
+           drop00=true, correct=true, level=95, verbose=false, digits, na_action="na.omit") -> RmaMh
 
 Mantel-Haenszel meta-analysis for `measure` in `"OR"`, `"RR"`, `"RD"` (2x2 tables) and `"IRR"`, `"IRD"` (person-time data).
 Translation of R's `rma.mh()`. `add`, `to`, `drop00` may be scalars or 2-element vectors (1st: for `escalc`, 2nd: for the MH
-method). Vectors may be given directly or as column names (Symbol / String) of `data`.
+method). Vectors may be given directly or as column names (Symbol / String) of `data`. `na_action` ("na.omit", "na.exclude",
+"na.pass", "na.fail") is R's `options(na.action)`: "na.fail" stops when a table has a missing count.
 """
 rma_mh(; kwargs...) = _record_mhpeto_call!(_rma_mh_fit(; kwargs...), rma_mh, (; kwargs...))   # R: x$call
+
+# R: na.act <- getOption("na.action"); here the 'na_action' argument (as in rma_uni, rma_mv and rma_glmm)
+function _mh_naact(na_action)
+    na = String(na_action)
+    na in ("na.omit", "na.exclude", "na.fail", "na.pass") || throw(ArgumentError("Unknown 'na.action' specified under options()."))
+    return na
+end
 
 # R: sqrt() of a negative number is NaN with the warning "NaNs produced". The variance of the RR and RD estimates is a
 # difference of sums and can round to a tiny negative number (every study with all events in both groups).
@@ -261,7 +269,8 @@ _mh_sqrt(v) = v < 0 ? (@warn "NaNs produced"; NaN) : sqrt(v)
 function _rma_mh_fit(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing,
                 x1i=nothing, x2i=nothing, t1i=nothing, t2i=nothing,
                 measure::AbstractString="OR", data=nothing, slab=nothing, subset=nothing,
-                add=1 / 2, to="only0", drop00=true, correct::Bool=true, level=95, verbose=false, digits=nothing, kwargs...)
+                add=1 / 2, to="only0", drop00=true, correct::Bool=true, level=95, verbose=false, digits=nothing, na_action="na.omit", kwargs...)
+    na_action = _mh_naact(na_action)
     # R: .chkdots(ddd, c("outlist", "onlyo1", "addyi", "addvi", "time"))
     _warn_extra([replace(string(k), "_" => ".") for k in keys(kwargs) if !(k in (:outlist, :onlyo1, :addyi, :addvi, :time))])
     slab = _slab_from_data(slab, data)
@@ -304,6 +313,7 @@ function _rma_mh_fit(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothi
         has_na = isnan.(ai_) .| isnan.(bi_) .| isnan.(ci_) .| isnan.(di_)
         not_na = .!has_na
         if any(has_na)
+            na_action == "na.fail" && throw(ArgumentError("Missing values in tables."))
             n = sum(has_na)
             ai_ = ai_[not_na]; bi_ = bi_[not_na]; ci_ = ci_[not_na]; di_ = di_[not_na]
             k = length(ai_)
@@ -313,6 +323,7 @@ function _rma_mh_fit(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothi
         yivi_na = isnan.(yi) .| isnan.(vi)
         not_na_yivi = .!yivi_na
         if any(yivi_na)
+            na_action == "na.fail" && throw(ArgumentError("Missing yi/vi values."))
             yi = yi[not_na_yivi]; vi = vi[not_na_yivi]; ni = ni[not_na_yivi]
             @warn "Some yi/vi values are NA."
         end
@@ -346,6 +357,7 @@ function _rma_mh_fit(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothi
         has_na = isnan.(x1_) .| isnan.(x2_) .| isnan.(t1_) .| isnan.(t2_)
         not_na = .!has_na
         if any(has_na)
+            na_action == "na.fail" && throw(ArgumentError("Missing values in tables."))
             n = sum(has_na)
             x1_ = x1_[not_na]; x2_ = x2_[not_na]; t1_ = t1_[not_na]; t2_ = t2_[not_na]
             k = length(x1_)
@@ -355,6 +367,7 @@ function _rma_mh_fit(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothi
         yivi_na = isnan.(yi) .| isnan.(vi)
         not_na_yivi = .!yivi_na
         if any(yivi_na)
+            na_action == "na.fail" && throw(ArgumentError("Missing yi/vi values."))
             yi = yi[not_na_yivi]; vi = vi[not_na_yivi]; ni = ni[not_na_yivi]
             @warn "Some yi/vi values are NA."
         end
@@ -466,15 +479,16 @@ end
 
 """
     rma_peto(; ai, bi, ci, di, n1i, n2i, data, slab, subset, add=1/2, to="only0", drop00=true, level=95, verbose=false,
-             digits) -> RmaPeto
+             digits, na_action="na.omit") -> RmaPeto
 
-Peto's one-step method for the odds ratio of 2x2 tables. Translation of R's `rma.peto()`.
+Peto's one-step method for the odds ratio of 2x2 tables. Translation of R's `rma.peto()`. `na_action` is as in [`rma_mh`](@ref).
 """
 rma_peto(; kwargs...) = _record_mhpeto_call!(_rma_peto_fit(; kwargs...), rma_peto, (; kwargs...))   # R: x$call
 
 function _rma_peto_fit(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing,
                   data=nothing, slab=nothing, subset=nothing,
-                  add=1 / 2, to="only0", drop00=true, level=95, verbose=false, digits=nothing, kwargs...)
+                  add=1 / 2, to="only0", drop00=true, level=95, verbose=false, digits=nothing, na_action="na.omit", kwargs...)
+    na_action = _mh_naact(na_action)
     # R: .chkdots(ddd, c("outlist", "time"))
     _warn_extra([replace(string(k), "_" => ".") for k in keys(kwargs) if !(k in (:outlist, :time))])
     slab = _slab_from_data(slab, data)
@@ -509,6 +523,7 @@ function _rma_peto_fit(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=not
     has_na = isnan.(ai_) .| isnan.(bi_) .| isnan.(ci_) .| isnan.(di_)
     not_na = .!has_na
     if any(has_na)
+        na_action == "na.fail" && throw(ArgumentError("Missing values in tables."))
         n = sum(has_na)
         ai_ = ai_[not_na]; bi_ = bi_[not_na]; ci_ = ci_[not_na]; di_ = di_[not_na]
         k = length(ai_)
@@ -518,6 +533,7 @@ function _rma_peto_fit(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=not
     yivi_na = isnan.(yi) .| isnan.(vi)
     not_na_yivi = .!yivi_na
     if any(yivi_na)
+        na_action == "na.fail" && throw(ArgumentError("Missing yi/vi values."))
         yi = yi[not_na_yivi]; vi = vi[not_na_yivi]; ni = ni[not_na_yivi]
         @warn "Some yi/vi values are NA."
     end
