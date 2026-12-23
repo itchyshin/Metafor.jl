@@ -85,10 +85,11 @@ function _cs_anova_X(x, c::CSCtx, Xm, beta, rhs, adj, dg, abbrev)
 end
 
 # R, predict.rma(): linear_contrast(x, vcov = x$vb, test = x$coef_test, contrasts = X.new, p_values = FALSE, level = 1 - level)
-# gives the predicted values, their standard errors and the degrees of freedom of each (Inf for coef_test = "z")
-function _cs_predict_lc(c::CSCtx, beta, X_new)
+# gives the predicted values, their standard errors and the degrees of freedom of each (Inf for coef_test = "z"). `alpha` is R's
+# `level` there (after .level()); linear_contrast() stops for level = 0 and level = 100.
+function _cs_predict_lc(c::CSCtx, beta, X_new, alpha)
     c.coef_test == "saddlepoint" && throw(ErrorException("Cannot use method when saddlepoint correction was used."))
-    lc = _cs_try(() -> RobustCore.cs_contrast(c.cs, beta, X_new, c.coef_test; p_values=false), _cs_msg_lc_predict)
+    lc = _cs_try(() -> RobustCore.cs_contrast(c.cs, beta, X_new, c.coef_test; p_values=false, level=1 - alpha), _cs_msg_lc_predict)
     return Vector{Float64}(lc["Est"]), Vector{Float64}(lc["SE"]), Vector{Float64}(lc["df"])
 end
 

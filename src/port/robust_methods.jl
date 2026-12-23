@@ -600,7 +600,12 @@ function robust_fit(F::AbstractDict, cluster; adjust=true, clubSandwich::Bool=fa
         elseif ct == "Satterthwaite"
             coef["df_Satt"] = _satterthwaite(P); _cs_ptwarn(tstat, coef["df_Satt"]); coef["p_Satt"] = _pt2.(tstat, coef["df_Satt"])
         else
-            sp = [_saddlepoint_pval(tstat[i], P[:, :, i]) for i in 1:p]
+            sp = try
+                [_saddlepoint_pval(tstat[i], P[:, :, i]) for i in 1:p]
+            catch e     # R: try(coef_test()); eigen() stops for infinite values (CR1p with as many clusters as coefficients)
+                e isa InterruptException && rethrow()
+                throw(RobustError("Could not obtain the cluster-robust tests (use verbose=TRUE for more details)."))
+            end
             coef["saddlepoint"] = [s for (s, _) in sp]; coef["p_saddle"] = [pv for (_, pv) in sp]
         end
         clevel = 1 - level

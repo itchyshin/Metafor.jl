@@ -308,7 +308,7 @@ function _rd_predict_core(x::RmaMv; newmods=nothing, intercept=nothing, tau2_lev
     crit = ttest ? [d > 0 ? (isinf(d) ? _qnorm_upper(ca) : _qt_upper(ca, d)) : NaN for d in ddf] : fill(_qnorm_upper(ca), k_new)   # qt(, df = Inf) is qnorm()
     pi_dist = ttest ? "t" : "norm"
     if cs !== nothing
-        pred, se_cs, ddf = _cs_predict_lc(cs, x.beta, X_new)
+        pred, se_cs, ddf = _cs_predict_lc(cs, x.beta, X_new, alpha)
         vpred = se_cs .^ 2
         crit = _cs_crit(ca, ddf); pi_dist = "t"
     end

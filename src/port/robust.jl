@@ -130,6 +130,12 @@ function robust(x::RmaUni, cl=nothing; cluster=nothing, kw...)
         k = replace(String(p), "_" => ".")
         haskey(r, k) || (r[k] = getproperty(x, p))
     end
+    # R: robust() keeps the digits of the fit and 'digits' replaces them. Done here for clubSandwich = TRUE only: print(), anova() and
+    # predict() of these fits read r["digits"] (see _as_uni()).
+    if r["robumethod"] == "clubSandwich"
+        dg = merge(_RDIGITS, something(_dig_nt(_fit_digits(x)), (;)), something(_dig_nt(get(kw, :digits, nothing)), (;)))
+        r["digits"] = RobustCore.get_digits(nothing, Dict{String,Any}(String(k) => v for (k, v) in pairs(dg)))
+    end
     haskey(r, "b") || (r["b"] = copy(x.beta))
     return RobustRma(r, x)
 end

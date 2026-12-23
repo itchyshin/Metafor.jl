@@ -447,7 +447,7 @@ function _print_robust_uni(io::IO, fit, r, digits; showfit::Bool=false)
     end
     se = Float64.(r["se"]); zval = Float64.(r["zval"]); pval = Float64.(r["pval"])
     cn = ["estimate", "se", "tval", "df", "pval", "ci.lb", "ci.ub"]
-    dd = r["ddf"]; ddf = round.(length(dd) == 1 ? fill(float(first(dd)), p) : Float64.(dd); digits=2)   # R: data.frame() recycles one value (coef_test = "saddlepoint": NA)
+    dd = r["ddf"]; ddf = round.(dd isa Number ? fill(float(dd), p) : length(dd) == 1 ? fill(float(dd[1]), p) : Float64.(dd); digits=2)   # coef_test = "saddlepoint": one NA
     cols = Vector{String}[_mv_fx(beta, d.est), _mv_fx(se, d.se), _mv_fx(zval, d.test), [_rnum(v) for v in ddf],
                           [_rfmtp(v, d.pval) for v in pval], _mv_fx(Float64.(r["ci.lb"]), d.ci), _mv_fx(Float64.(r["ci.ub"]), d.ci)]
     for j in 2:7                                                       # R: .addfootsym(res.table, 2:7, footsym[1])
