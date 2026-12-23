@@ -54,6 +54,10 @@ larger, jitter_gaps.tsv) and runtests_cs_review_23dec.jl (the review cases of me
 * Not compared for rma.mv predict() (differences that fits without clubSandwich show too): 'prob', and pi.se for
   predtype="simple" and for struct="UN" (44 calls).
 * confint(), coef() and vcov() of such a fit of rma_uni still stop with NotImplementedInPort.
+* Second review (runtests_cs_review2_23dec.jl): predict(level = 0 or 100) stops as linear_contrast() does; print(), anova() and predict()
+  of rma.uni fits use the digits of robust() or, without them, of the fit; coef_test="saddlepoint" fits of rma.uni print; its error text for
+  vcov="CR1p" with as many clusters as coefficients. Without clubSandwich, anova() and predict() of rma.uni robust fits still ignore the
+  digits given to robust() (left unchanged here).
 
 ## Not translated / not covered
 print.robust.rma; sparse=TRUE meat (same values as dense, not tested); clubSandwich with R= (withR) only gives

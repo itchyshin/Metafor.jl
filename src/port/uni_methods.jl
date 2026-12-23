@@ -272,7 +272,7 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
         vpred = [X_new[i, :]' * x.vb * X_new[i, :] for i in 1:k_new]
         if _cs !== nothing
             # R: robust.rma from clubSandwich = TRUE: linear_contrast() gives the predicted values, SEs and degrees of freedom (robust_cs.jl)
-            pred, se_cs, ddf = _cs_predict_lc(_cs, beta, X_new)
+            pred, se_cs, ddf = _cs_predict_lc(_cs, beta, X_new, alpha)
             vpred = se_cs .^ 2
             crit = _cs_crit(alpha / (adjust ? 2 * k_new : 2), ddf); pi_dist = "t"
         elseif x.test in ("knha", "adhoc", "t")

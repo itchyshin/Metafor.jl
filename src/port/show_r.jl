@@ -363,8 +363,9 @@ function _robust_as_fit(r::RobustRma; cs::Bool=false)
     ov = Dict{Symbol,Any}(:se => fl(r["se"]), :zval => fl(r["zval"]), :pval => fl(r["pval"]), :ci_lb => fl(r["ci.lb"]), :ci_ub => fl(r["ci.ub"]),
                           :vb => Matrix{Float64}(r["vb"]), :QM => (qm === nothing ? missing : float(qm)), :QMdf => (x.m, dfs),
                           :QMp => (qmp === nothing ? missing : float(qmp)), :test => "t", :dfs => dfs, :s2w => 1.0)
+    cs && (ov[:beta] = copy(x.beta))     # the digits are registered under the identity of `beta`: leave those of the fit alone
     res = RmaUni((haskey(ov, f) ? ov[f] : getfield(x, f) for f in fieldnames(RmaUni))...)
-    _set_fit_digits!(res, _fit_digits(x))
+    _set_fit_digits!(res, cs ? r["digits"] : _fit_digits(x))     # R: x$digits, which robust(digits = ) replaces
     return res
 end
 # R: robust() has methods for rma.uni and rma.mv fits only; the other classes stop
@@ -475,7 +476,7 @@ function _print_robust_uni(io::IO, fit, r, digits; showfit::Bool=false)
     end
     se = Float64.(r["se"]); zval = Float64.(r["zval"]); pval = Float64.(r["pval"])
     cn = ["estimate", "se", "tval", "df", "pval", "ci.lb", "ci.ub"]
-    dd = r["ddf"]; ddf = round.(dd isa Number ? fill(float(dd), p) : Float64.(dd); digits=2)
+    dd = r["ddf"]; ddf = round.(dd isa Number ? fill(float(dd), p) : length(dd) == 1 ? fill(float(dd[1]), p) : Float64.(dd); digits=2)   # coef_test = "saddlepoint": one NA
     cols = Vector{String}[_mv_fx(beta, d.est), _mv_fx(se, d.se), _mv_fx(zval, d.test), [_rnum(v) for v in ddf],
                           [_rfmtp(v, d.pval) for v in pval], _mv_fx(Float64.(r["ci.lb"]), d.ci), _mv_fx(Float64.(r["ci.ub"]), d.ci)]
     for j in 2:7                                                       # R: .addfootsym(res.table, 2:7, footsym[1])
