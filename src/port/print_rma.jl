@@ -479,6 +479,11 @@ function _print_confint2(io, x; digits=nothing)
         cols = [[_rfmtx(v, d.var) for v in r[:, 1]], x.lb_sign .* [_rfmtx(v, d.var) for v in r[:, 2]],
                 x.ub_sign .* [_rfmtx(v, d.var) for v in r[:, 3]]]
         _print_matrix(io, x.random_names, ["estimate", "ci.lb", "ci.ub"], cols; gap=1)
+        # R: message() (so on stderr, as an information here) when both bounds of the interval for tau^2 fall below tau2.min
+        if hasproperty(x, :tau2_min) && x.ci_null === true && !isnan(x.tau2_min)
+            @info "\nThe upper and lower CI bounds for tau^2 both fall below " * _r_as_character(round(x.tau2_min; digits=4)) *
+                  ".\nThe CIs are therefore equal to the null/empty set."
+        end
     end
     println(io)
 end

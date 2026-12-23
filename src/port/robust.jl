@@ -115,7 +115,19 @@ CR2 (or `vcov=` "CR0", "CR1", "CR1p", "CR1S", "CR3") with Satterthwaite (or `coe
 in R's `robust(res, cluster = study)`. Returns a [`RobustRma`](@ref) with R's names ("ci.lb", "QMdf", ...) that also
 answers the fields of the fit (`r.tau2`) and displays as R's print() does.
 """
-robust(x::RmaUni, cl=nothing; cluster=nothing, kw...) = RobustRma(_robust_dict_call(x, _robust_cluster(cl, cluster); kw...), x)
+function robust(x::RmaUni, cl=nothing; cluster=nothing, kw...)
+    r = _robust_dict_call(x, _robust_cluster(cl, cluster); kw...)
+    # R: the robust.rma object is the rma.uni fit with the tests replaced, so every element of the fit is an element of the
+    # result too (tau2, QE, k, yi, X, ...); the elements robust() computed keep their robust values. The fields that are the
+    # port's own (the user's control list, the coefficient names) are not elements of R's object.
+    for p in propertynames(x)
+        p in (:user_control, :coefnames) && continue
+        k = replace(String(p), "_" => ".")
+        haskey(r, k) || (r[k] = getproperty(x, p))
+    end
+    haskey(r, "b") || (r["b"] = copy(x.beta))
+    return RobustRma(r, x)
+end
 
 # R: robust(x, cluster, ...): the cluster variable given by position or by keyword (not both)
 function _robust_cluster(cl, cluster)

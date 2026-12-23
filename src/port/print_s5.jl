@@ -424,7 +424,8 @@ function _nt(x::ListRma)
     NamedTuple{Tuple(ks)}(Tuple(getfield(x, k) for k in ks))
 end
 Base.keys(x::ListRma) = keys(_nt(x))
-Base.getindex(x::ListRma, s::Symbol) = getfield(x, s)
+# R: x$pi.lb of an FE / EE / CE fit is NULL (no pi.lb in names()), as x.pi_lb gives; the package's own readers use _pi_lb()
+Base.getindex(x::ListRma, s::Symbol) = (x isa PredictRma && s in (:pi_lb, :pi_ub) && _pred_nopi(x)) ? nothing : getfield(x, s)
 Base.haskey(x::ListRma, s::Symbol) = s in keys(x)
 
 _rname(s::Symbol) = replace(String(s), "_" => ".")

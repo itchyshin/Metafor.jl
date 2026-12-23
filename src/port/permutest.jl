@@ -138,7 +138,10 @@ end
 
 _isna(v) = ismissing(v) || isnan(v)
 # mean(pred(v), na.rm=TRUE) as in R (comparisons with NA are NA and dropped)
-function _nanmean_pred(v::AbstractVector, pred)
+# `obs` is the observed statistic the permuted ones are compared with: in R a comparison with an NA is NA, so every term
+# is dropped and the mean of nothing is NaN (R's NA/NaN p-value), not 0.
+function _nanmean_pred(v::AbstractVector, pred; obs=0.0)
+    (ismissing(obs) || isnan(obs)) && return NaN
     s = 0; n = 0
     for e in v
         isnan(e) && continue
@@ -165,16 +168,16 @@ function _perm_pvals(alt, p2, stat, comptol, zperm, bperm, zobs, bobs)
         v = view(perm, :, j); o = obs[j]
         if alt == "two.sided"
             if p2 == "abs"
-                out[j] = _nanmean_pred(v, e -> abs(e) >= abs(o) - comptol)
+                out[j] = _nanmean_pred(v, e -> abs(e) >= abs(o) - comptol; obs=o)
             elseif o > _nanmedian(v)
-                out[j] = 2 * _nanmean_pred(v, e -> e >= o - comptol)
+                out[j] = 2 * _nanmean_pred(v, e -> e >= o - comptol; obs=o)
             else
-                out[j] = 2 * _nanmean_pred(v, e -> e <= o + comptol)
+                out[j] = 2 * _nanmean_pred(v, e -> e <= o + comptol; obs=o)
             end
         elseif alt == "less"
-            out[j] = _nanmean_pred(v, e -> e <= o + comptol)
+            out[j] = _nanmean_pred(v, e -> e <= o + comptol; obs=o)
         else
-            out[j] = _nanmean_pred(v, e -> e >= o - comptol)
+            out[j] = _nanmean_pred(v, e -> e >= o - comptol; obs=o)
         end
     end
     out[out .> 1] .= 1.0
@@ -301,7 +304,7 @@ function permutest(x::RmaUni; exact=false, iter=1000, btt=nothing, permci=false,
     end
     comptol = con["comptol"]
     pval = _perm_pvals(con["alternative"], con["p2defn"], con["stat"], comptol, zperm, bperm, zobs, bobs)
-    QMp = _nanmean_pred(QMperm, e -> e >= QMobs - comptol)
+    QMp = _nanmean_pred(QMperm, e -> e >= QMobs - comptol; obs=QMobs)
 
     ci_lb = copy(x.ci_lb); ci_ub = copy(x.ci_ub)
     permci_out = false

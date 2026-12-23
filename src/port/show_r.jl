@@ -260,6 +260,9 @@ function Base.propertynames(x::RResult, private::Bool=false)
     fit = _rr_fit(x)
     fit === nothing ? own : (own..., propertynames(fit)...)
 end
+# robust() of an rma.uni fit lists the elements of the fit as its own (R's object is the fit with the tests replaced), so they
+# are listed once, not again from the fit
+Base.propertynames(x::RobustRma, private::Bool=false) = unique(invoke(propertynames, Tuple{RResult,Bool}, x, private))
 Base.show(io::IO, x::RResult{C}) where {C} = print(io, "RResult{:", C, "} with ", length(x), " elements")
 
 _rtext_of(x::RResult, d) = sprint(show, MIME"text/plain"(), _rr_d(x))

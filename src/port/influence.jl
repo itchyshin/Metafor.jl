@@ -570,6 +570,13 @@ function _out3(resid, se, z, slab, nn, na, digits)
                             "digits" => _digits(digits))
 end
 
+# Warn about every argument in `kw` (call order) that influence.rma.uni does not use (R: .chkdots(ddd, c("btt", "measure",
+# "time", "code1", "code2"))); 'time', 'code1', 'code2' are R's hidden options and are not warned about.
+function _chk_dots(kw)
+    ex = [string(k) for k in keys(kw) if !(k in (:time, :code1, :code2))]
+    isempty(ex) || @warn "Extra argument" * (length(ex) > 1 ? "s " : " ") * "(" * join(["'$e'" for e in ex], ", ") * ") disregarded."
+    return nothing
+end
 """R: rstandard.rma.uni / .rma.mh / .rma.peto / .rma.mv (`cluster` for rma.mv)."""
 rstandard(x::RmaUni; kw...) = _pd(_rstandard_uni(x; kw...))
 function _rstandard_uni(x::RmaUni; type="marginal", digits=nothing, na_action="na.omit")
@@ -614,9 +621,8 @@ R: influence.rma.uni.  Returns Dict with "inf" (rstudent, dffits, cook.d, cov.r,
 inf, slab), "dfbs", "ids", "not.na", "is.infl" (logical as in R; `missing` = R's NA), "tau2", "QE", "k", "p", "m".
 """
 influence(x::RmaUni; kw...) = (r = _influence_uni(x; kw...); r isa Metafor.RResult ? r : _pd(r))
-function _influence_uni(x::RmaUni; btt=nothing, digits=nothing, measure="all", na_action="na.omit", progbar=false,
-                        parallel=_NOARG, ncpus=_NOARG, cl=_NOARG)
-    _chk_par_dots(parallel, ncpus, cl)
+function _influence_uni(x::RmaUni; btt=nothing, digits=nothing, measure="all", na_action="na.omit", progbar=false, kw...)
+    _chk_dots(kw)
     digits = _named_digits(digits, x)
     na = _na(na_action)
     x.k == 1 && throw(ArgumentError("Stopped because k = 1."))
@@ -712,18 +718,26 @@ function _influence_uni(x::RmaUni; btt=nothing, digits=nothing, measure="all", n
 end
 
 # R: rstudent / cooks.distance / dfbetas of rma.uni pass 'progbar' and '...' on to influence.rma.uni
-rstudent(x::RmaUni; digits=nothing, na_action="na.omit", progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG) =
-    influence(x; digits=digits, measure="rstudent", na_action=na_action, progbar=progbar, parallel=parallel, ncpus=ncpus, cl=cl)
-cooks_distance(x::RmaUni; btt=nothing, na_action="na.omit", progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG) =
-    influence(x; btt=btt, measure="cooks.distance", na_action=na_action, progbar=progbar, parallel=parallel, ncpus=ncpus, cl=cl)
-dfbetas(x::RmaUni; na_action="na.omit", progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG) =
-    influence(x; measure="dfbetas", na_action=na_action, progbar=progbar, parallel=parallel, ncpus=ncpus, cl=cl)
+# Any other argument (R's 'cluster', 'parallel', 'ncpus', 'cl', ...) is warned about in call order, as .chkdots() does.
+rstudent(x::RmaUni; digits=nothing, na_action="na.omit", progbar=false, kw...) =
+    influence(x; digits=digits, measure="rstudent", na_action=na_action, progbar=progbar, kw...)
+cooks_distance(x::RmaUni; btt=nothing, na_action="na.omit", progbar=false, kw...) =
+    influence(x; btt=btt, measure="cooks.distance", na_action=na_action, progbar=progbar, kw...)
+dfbetas(x::RmaUni; na_action="na.omit", progbar=false, kw...) =
+    influence(x; measure="dfbetas", na_action=na_action, progbar=progbar, kw...)
 
 # R: rstudent.rma.mh / .rma.peto(model, digits, progbar, ...). The method for plain fits lives in uni_methods.jl
 # (rstudent(::Rma)); this one takes R's extra arguments off and calls it.
-function rstudent(x::Union{RmaMh,RmaPeto}; progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG, kw...)
-    _chk_par_dots(parallel, ncpus, cl)
-    return invoke(rstudent, Tuple{Metafor.Rma}, x; kw...)
+function rstudent(x::Union{RmaMh,RmaPeto}; digits=nothing, na_action="na.omit", progbar=false, kw...)
+    # R: rstudent.rma.mh / .rma.peto(model, digits, progbar, ...): .chkdots(ddd, c("time", "code1", "code2")) warns about the rest
+    # (e.g. 'cluster', 'parallel', 'ncpus', 'cl'), in call order; the result is the usual one
+    Metafor._warn_extra([replace(string(k), "_" => ".") for k in keys(kw) if !(k in (:time, :code1, :code2))])
+    return invoke(rstudent, Tuple{Metafor.Rma}, x; digits=digits, na_action=na_action)
+end
+
+# R: rstudent / cooks.distance / dfbetas / influence of rma.ls stop in .chkclass(notav = "rma.ls"), whatever the arguments
+for f in (:rstudent, :cooks_distance, :dfbetas, :influence)
+    @eval $f(x::Metafor.RmaLs; kw...) = throw(ArgumentError("Method not available for objects of class \"rma.ls\"."))
 end
 
 function rstudent(x::MhPetoRefit; digits=nothing, na_action="na.omit", progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG)
@@ -940,20 +954,28 @@ function dfbetas(x::MvRefit; cluster=nothing, reestimate=true, na_action="na.omi
     miss, clf, cl = _clusters(cluster, f)
     ids = _unique(cl)
     vals = fill(NaN, length(ids), f.p)
+    nfail = 0
     for (i, idv) in enumerate(ids)
         res = try
             _mvdel(x, cl .== idv, reestimate)
         catch
-            continue
+            nfail += 1; continue
         end
-        any(res.coef_na) && continue
+        any(res.coef_na) && (nfail += 1; continue)
         tmp = _mvrefit(x, trues(f.k), res.sigma2, res.tau2, res.rho, x.control; gamma2=res.gamma2, phi=res.phi)
         vals[i, :] = (f.beta .- res.beta) ./ sqrt.(diag(tmp.vb))
     end
     v, names = _mvnamed(f, vals, miss, clf, ids, na)
+    # R: a cluster whose model cannot be fitted (or has an inestimable coefficient) gives one NA, which rbind() recycles to a
+    # row of NAs; when that happens for every cluster the matrix has one column and colnames(out) <- rownames(x$beta)
+    # stops (na.omit only; na.exclude and na.pass assign the column into the full matrix first)
+    (na == "na.omit" && f.p > 1 && nfail == length(ids)) &&
+        throw(ArgumentError("length of 'dimnames' [2] not equal to array extent"))
+    # R: with na.action na.fail neither branch that builds 'out' runs; the check for missing values (in _mvnamed) comes first
+    na == "na.fail" && throw(ErrorException("object 'out' not found"))
     out = Dict{String,Any}(n => v[:, j] for (j, n) in enumerate(f.coefnames))
     out["rownames"] = names
-    return out
+    return _pd(out, vcat(String.(f.coefnames), "rownames"))      # R: a data frame, its columns in the order of the coefficients
 end
 
 end # module InfluenceFamily
