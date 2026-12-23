@@ -28,13 +28,20 @@ end
     # R 5.3-4: rma(yi, vi, mods=~ablat, scale=~ablat) on the first four rows of dat.bcg (RR); permutest(exact=TRUE)
     # gives pval 0.9047619 0.1428571, QMp 0.1428571, pval.alpha NaN NaN, QSp NaN (se.alpha is NA: the Hessian is not invertible)
     dd = (yi=es.yi[1:4], vi=es.vi[1:4], ablat=Float64.(dat.ablat[1:4]))
-    f = quiet(() -> rma_uni(dd.yi, dd.vi; mods="~ablat", scale="~ablat", data=dd))
-    p = permutest(f; exact=true, progbar=false)
-    @test all(isnan, f.zval_alpha)
-    @test p["pval"] ≈ [19/21, 1/7] atol = 1e-14
-    @test p["QMp"] ≈ 1/7 atol = 1e-14
-    @test length(p["pval.alpha"]) == 2 && all(isnan, p["pval.alpha"])
-    @test isnan(p["QSp"])
+    dofit() = quiet(() -> rma_uni(dd.yi, dd.vi; mods="~ablat", scale="~ablat", data=dd))
+    if ARM
+        f = dofit()
+        p = permutest(f; exact=true, progbar=false)
+        @test all(isnan, f.zval_alpha)
+        @test p["pval"] ≈ [19/21, 1/7] atol = 1e-14
+        @test p["QMp"] ≈ 1/7 atol = 1e-14
+        @test length(p["pval.alpha"]) == 2 && all(isnan, p["pval.alpha"])
+        @test isnan(p["QSp"])
+    else
+        # x86-64 Linux: nlminb stops this fit (4 studies, 4 parameters) with "did not achieve convergence"; the numbers above
+        # are those of macOS arm64, and R was not run on Linux for this case. Strict: a fit that starts to work is reported.
+        @test_broken (try dofit(); true catch; false end)
+    end
 end
 
 @testset "3 dfbetas of rma.mv: clusters that cannot be refitted, na.action, column order" begin

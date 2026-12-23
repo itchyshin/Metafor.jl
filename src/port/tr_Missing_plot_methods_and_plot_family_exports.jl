@@ -853,5 +853,8 @@ function funnel(x::AbstractDict{String,Any}; draw::Bool=true, pch_fill=21, kwarg
     length(fill) == length(fit.not_na) || (fill = falses(length(fit.not_na)))
     xl = get(kwargs, :xlab, nothing)
     xl === nothing && (xl = _setlab(x.fit === nothing ? fit.measure : x.fit.measure, nothing, get(kwargs, :atransf, nothing), 1))
+    us = get(kwargs, :slab, nothing)       # R compares a `slab` given here, not the labels of the result, with x$k.all
+    us === nothing || length(us) == x["k.all"] ||
+        throw(ArgumentError("Length of the 'slab' argument ($(length(us))) does not correspond to the size of the original dataset ($(x["k.all"]))."))
     funnel_trace(fit; draw=draw, fill=fill, pch_fill=pch_fill, k_all=x["k.all"], slab=x["slab"], xlab=xl, (k => v for (k, v) in kwargs if k != :xlab)...)
 end

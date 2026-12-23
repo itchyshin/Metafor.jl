@@ -27,3 +27,19 @@ letters14 = string.(collect('a':'n'))
     end
     @test MP.funnel(tf; draw=false, label=true) !== nothing
 end
+
+@testset "funnel(trimfill) of a fit with a missing study or a subset: the result's own labels are not checked" begin
+    # R 5.3-4: with study 3 missing k.all = 13 and a slab of 13 labels is cut to the 12 studies; with subset = c(1:4, 6:13)
+    # x$slab has 13 labels and x$k.all is 14: the default plot draws, a slab of 13 labels stops with the length message, and
+    # one of 14 labels stops too (R: "arguments imply differing number of rows: 13, 14")
+    yna = Vector{Union{Missing,Float64}}(dat.yi); yna[3] = missing
+    ta = trimfill(rma_uni(yna, dat.vi; method="DL"))
+    @test ta["k.all"] == 13
+    @test MP.funnel(ta; draw=false, slab=["s$i" for i in 1:13]).slab == ["s$i" for i in 1:13 if i != 3]
+    ts = trimfill(rma_uni(dat.yi, dat.vi; method="DL", subset=[1:4; 6:13]))
+    @test ts["k.all"] == 14 && length(ts["slab"]) == 13
+    @test MP.funnel(ts; draw=false).slab == [["Study $i" for i in 1:13 if i != 5]; "Filled 1"]
+    e = try MP.funnel(ts; draw=false, slab=["s$i" for i in 1:13]); nothing catch err; err end
+    @test e isa ArgumentError && startswith(e.msg, "Length of the 'slab' argument (13)")
+    @test_throws Exception MP.funnel(ts; draw=false, slab=["s$i" for i in 1:14])
+end

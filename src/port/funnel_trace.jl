@@ -72,7 +72,7 @@ function funnel_trace(x; rec=nothing, yaxis::AbstractString="sei", xlim=nothing,
     kall = k_all !== nothing ? Int(k_all) : x isa Union{Rma,_PlotFitView} ? _rkall(x) : hasproperty(x, :k_all) ? x.k_all : length(x.yi_f)
     istf = fill !== nothing                # R: inherits(x, "rma.uni.trimfill")
     slabv = slab === nothing ? _slabs(x) : String[s === missing ? "NA" : string(s) for s in slab]     # R: an NA label is drawn as "NA"
-    if slab !== nothing
+    if slab !== nothing && !istf           # (a trim-and-fill result passes its own labels; the user's are checked in funnel())
         length(slab) == kall || throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not correspond to the size of the original dataset ($kall)."))
     end
     pchv = _plot_cexp(pch, kall)
