@@ -947,20 +947,28 @@ function dfbetas(x::MvRefit; cluster=nothing, reestimate=true, na_action="na.omi
     miss, clf, cl = _clusters(cluster, f)
     ids = _unique(cl)
     vals = fill(NaN, length(ids), f.p)
+    nfail = 0
     for (i, idv) in enumerate(ids)
         res = try
             _mvdel(x, cl .== idv, reestimate)
         catch
-            continue
+            nfail += 1; continue
         end
-        any(res.coef_na) && continue
+        any(res.coef_na) && (nfail += 1; continue)
         tmp = _mvrefit(x, trues(f.k), res.sigma2, res.tau2, res.rho, x.control; gamma2=res.gamma2, phi=res.phi)
         vals[i, :] = (f.beta .- res.beta) ./ sqrt.(diag(tmp.vb))
     end
     v, names = _mvnamed(f, vals, miss, clf, ids, na)
+    # R: a cluster whose model cannot be fitted (or has an inestimable coefficient) gives one NA, which rbind() recycles to a
+    # row of NAs; when that happens for every cluster the matrix has one column and colnames(out) <- rownames(x$beta)
+    # stops (na.omit only; na.exclude and na.pass assign the column into the full matrix first)
+    (na == "na.omit" && f.p > 1 && nfail == length(ids)) &&
+        throw(ArgumentError("length of 'dimnames' [2] not equal to array extent"))
+    # R: with na.action na.fail neither branch that builds 'out' runs; the check for missing values (in _mvnamed) comes first
+    na == "na.fail" && throw(ErrorException("object 'out' not found"))
     out = Dict{String,Any}(n => v[:, j] for (j, n) in enumerate(f.coefnames))
     out["rownames"] = names
-    return out
+    return _pd(out, vcat(String.(f.coefnames), "rownames"))      # R: a data frame, its columns in the order of the coefficients
 end
 
 end # module InfluenceFamily
