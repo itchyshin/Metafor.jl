@@ -174,9 +174,8 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
                  vcov::Bool=false, addx::Bool=false, newscale=nothing, addz::Bool=false, prob=nothing, digits=nothing,
                  pi_type=nothing, predtype=nothing, newvi=nothing, na_action=nothing, verbose=false, kwargs...)
     ls = x isa RmaLs
-    # R: predict.rma.ls has no 'na.action' argument (it falls into '...', is warned about, and the rows with a missing yi are
-    # dropped, as na.omit does); predict.rma uses options(na.action) ("na.omit" unless given here)
-    na = _naact(ls || na_action === nothing ? "na.omit" : na_action)
+    # `na_action` stands for R's options(na.action), which predict.rma and predict.rma.ls both read ("na.omit" unless given here)
+    na = _naact(na_action === nothing ? "na.omit" : na_action)
     # R: a non-numeric 'hetvar' stops; a numeric one replaces tau^2 in the prediction interval (predict.rma.ls has no
     # 'hetvar' argument, so there it is one of the disregarded extra arguments)
     hetvar = get(kwargs, :hetvar, nothing)
@@ -191,7 +190,6 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
     # newscale and addz but not verbose, hetvar, tau2.levels or gamma2.levels.
     ex = String[]
     if ls
-        na_action === nothing || push!(ex, "na.action")
         verbose === false || push!(ex, "verbose")
         append!(ex, [replace(string(k), "_" => ".") for k in keys(kwargs)])
     else

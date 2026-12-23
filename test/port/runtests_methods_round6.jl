@@ -41,20 +41,26 @@ end
     end
 end
 
-@testset "3 predict of a location-scale fit has no na.action argument" begin
-    yi = copy(es.yi[1:10]); yi[3] = NaN
-    dd = (yi=yi, vi=es.vi[1:10], ablat=Float64.(dat.ablat[1:10]))
-    f = quiet(() -> rma_uni(dd.yi, dd.vi; mods="~ablat", scale="~ablat", data=dd))
-    p0 = predict(f)
-    @test length(p0.pred) == 9
-    for na in ("na.pass", "na.exclude")
-        p = @test_logs (:warn, w("na.action")) predict(f; na_action=na)
-        @test length(p.pred) == 9 && p.pred == p0.pred && p.se == p0.se
+@testset "3 predict of a location-scale fit follows options(na.action), here the argument na_action" begin
+    # R 5.3-4, dat.bcg (RR), rma(yi, vi, mods = ~ ablat, scale = ~ ablat) with study 3 missing in yi or in ablat, after
+    # options(na.action = ...): the length of predict(res)$pred, the number of NAs and the third value. (An earlier version of
+    # this test, 22 December, took R's warning about an *argument* na.action for its answer to the option; that was wrong.)
+    R = Dict(("yi", "na.omit") => (12, 0, -1.24154), ("yi", "na.exclude") => (13, 1, NaN), ("yi", "na.pass") => (13, 0, -0.955955),
+             ("ablat", "na.omit") => (12, 0, -1.24154), ("ablat", "na.exclude") => (13, 1, NaN), ("ablat", "na.pass") => (13, 1, NaN))
+    for miss in ("yi", "ablat")
+        y = Vector{Union{Missing,Float64}}(es.yi); a = Vector{Union{Missing,Float64}}(dat.ablat)
+        miss == "yi" ? (y[3] = missing) : (a[3] = missing)
+        f = quiet(() -> rma_uni(y, es.vi; mods="~ablat", scale="~ablat", data=(ablat=a,)))
+        @test (@test_logs predict(f)).pred == predict(f; na_action="na.omit").pred
+        for na in ("na.omit", "na.exclude", "na.pass")
+            p = @test_logs predict(f; na_action=na)
+            n, nna, third = R[(miss, na)]
+            @test length(p.pred) == n && count(isnan, p.pred) == nna
+            @test isnan(third) ? isnan(p.pred[3]) : isapprox(p.pred[3], third; rtol=1e-5)
+        end
+        e = try predict(f; na_action="na.fail"); nothing catch err; err end
+        @test e isa ErrorException && e.msg == "Missing values in results."
     end
-    # rma.uni fits keep the argument (R: options(na.action))
-    fu = quiet(() -> rma_uni(dd.yi, dd.vi; mods="~ablat", data=dd))
-    @test length(predict(fu; na_action="na.omit").pred) == 9
-    @test length(predict(fu; na_action="na.exclude").pred) == 10
 end
 
 @testset "4 predict of a location-scale fit with an intercept-only scale model: newscale = 1" begin
