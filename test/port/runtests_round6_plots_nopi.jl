@@ -108,3 +108,19 @@ end
     fr = rma_glmm(; A..., measure="OR", model="UM.FS")
     @test MP.labbe(fr; draw=false, pi=true) !== nothing
 end
+
+@testset "addpoly(predict()) without prediction interval: R's order of the checks" begin
+    # R 5.3-4, dat.bcg (RR), rma(yi, vi, mods = ~ ablat, method = "FE"), predict(newmods = 10) and predict(newmods = c(10, 30)):
+    # one row stops for the missing bounds, two rows stop first because only one polygon may use such a style; both warn before.
+    # A wrong predstyle stops without the warning.
+    b = Metafor.load_dataset("dat.bcg"); d = Metafor.escalc("RR"; ai=b.tpos, bi=b.tneg, ci=b.cpos, di=b.cneg)
+    f = Metafor.rma_uni(d.yi, d.vi; mods="~ablat", data=(ablat=Float64.(b.ablat),), method="FE")
+    msg(nm, ps) = try Metafor.addpoly_predict(Metafor.predict(f; newmods=nm); addpred=true, predstyle=ps); "ok" catch e; e.msg end
+    W = (:warn, "Could not extract prediction interval bounds.")
+    for ps in ("polygon", "bar", "diamond", "shade", "line2", "dist")
+        @test (@test_logs W msg([10.0], ps)) == "Cannot add prediction interval if 'pi.lb' and 'pi.ub' are unspecified."
+        @test (@test_logs W msg([10.0, 30.0], ps)) == "Can only use predstyle='$ps' when plotting a single polygon."
+    end
+    @test (@test_logs W msg([10.0, 30.0], "line")) == "ok"
+    @test occursin("should be one of", @test_logs msg([10.0], "zzz"))
+end

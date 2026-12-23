@@ -1577,11 +1577,12 @@ passed on to `predict` as in R, and the SE, distribution and degrees of freedom 
 """
 # R: predict() has no pi.lb / pi.ub (NULL) for FE / EE / CE fits, rma.mh and rma.peto fits and rma.mv fits with struct GEN or GDIAG:
 # addpoly() warns and addpoly.default() then stops for any predstyle but "line" (which draws no interval)
-function _addpoly_nopi(predstyle, kwargs)
+function _addpoly_nopi(predstyle, kwargs, k::Int=1)
+    ps = predstyle === nothing ? "line" : _matcharg(predstyle, ("line", "line2", "polygon", "diamond", "bar", "shade", "dist"))
     @warn "Could not extract prediction interval bounds."
-    ((predstyle === nothing ? "line" : _matcharg(predstyle, ("line", "line2", "polygon", "diamond", "bar", "shade", "dist"))) == "line" || get(kwargs, :preddist, nothing) !== nothing) ||
-        throw(ErrorException("Cannot add prediction interval if 'pi.lb' and 'pi.ub' are unspecified."))
-    nothing
+    (ps == "line" || get(kwargs, :preddist, nothing) !== nothing) && return nothing
+    k == 1 || throw(ArgumentError("Can only use predstyle='$ps' when plotting a single polygon."))
+    throw(ErrorException("Cannot add prediction interval if 'pi.lb' and 'pi.ub' are unspecified."))
 end
 
 function addpoly_rma(x::Union{RmaUni,RmaMh,RmaPeto,RmaMv,RmaGlmm}; row=-2, level=nothing, annotate=nothing, addpred=false, predstyle=nothing,
@@ -1665,7 +1666,7 @@ function addpoly_predict(p; rows=-2, annotate=nothing, addpred=false, predstyle=
     pred = collect(Float64, p.pred)
     pse = nothing; pdist = "norm"; pddf = Inf; pilevel = nothing
     if addpred && _pred_nopi(p)
-        _addpoly_nopi(predstyle, kwargs)
+        _addpoly_nopi(predstyle, kwargs, length(pred))
         pi_lb = fill(NaN, length(pred)); pi_ub = fill(NaN, length(pred))
     elseif addpred
         pi_lb = collect(Float64, _pi_lb(p)); pi_ub = collect(Float64, _pi_ub(p))
