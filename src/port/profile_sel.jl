@@ -60,7 +60,7 @@ function selobj(f::RmaUniSelmodel)
     x = f.uni
     vals = map(fieldnames(RmaUni)) do fn
         fn === :beta ? copy(f.beta) : fn === :tau2 ? f.tau2 : fn === :tau2_fix ? f.tau2_fix :
-        fn === :fit_stats ? f.fit_stats : getfield(x, fn)
+        fn === :fit_stats ? f.fit_stats : fn === :rx ? nothing : getfield(x, fn)
     end
     RmaUni(vals...)
 end

@@ -94,12 +94,17 @@ struct RmaUni <: Rma
     fit_stats::NamedTuple{(:ML, :REML),Tuple{Vector{Float64},Vector{Float64}}}
     coefnames::Vector{String}
     slab_null::Bool
+    # not an R element: the trimfill() or robust() result this fit stands for (its class goes on top of "rma.uni"), or nothing;
+    # see uni_classes.jl
+    rx::Any
 end
 
 # R fields that are aliases of stored ones: k.eff = k, p.eff = p, ddf = dfs
 function Base.getproperty(x::RmaUni, s::Symbol)
     s === :k_eff && return getfield(x, :k)
     s === :p_eff && return getfield(x, :p)
+    # robust(clubSandwich = TRUE): degrees of freedom that are not whole numbers, one per coefficient (uni_classes.jl)
+    (s === :ddf || s === :dfs || s === :QMdf) && getfield(x, :rx) !== nothing && return _rx_df(x, s)
     s === :ddf && return getfield(x, :dfs)
     # R: x$control is the list the user passed (list() when there was none); the full control list the fit used stays in
     # the field, and `_fullcontrol(x)` reads it
@@ -116,7 +121,7 @@ end
 # the control list a fit used (user entries over the defaults), for refits
 _fullcontrol(x::RmaUni) = getfield(x, :control)
 _fullcontrol(x) = x.control
-Base.propertynames(x::RmaUni, private::Bool=false) = (fieldnames(RmaUni)..., :k_eff, :p_eff, :ddf)
+Base.propertynames(x::RmaUni, private::Bool=false) = (fieldnames(RmaUni)[1:end-1]..., :k_eff, :p_eff, :ddf)   # without rx
 
 """
     RmaLs
@@ -2712,7 +2717,7 @@ function _rma_uni_fit(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods
                  yi, vi, X, wts, yi_f, vi_f, X_f, wts_f,
                  tau2 isa Number ? float(tau2) : (let t = fill(NaN, k_f); t[not_na] = tau2; t end),
                  Mmat, collect(Bool, not_na), ids, slabv, measure, method, model, weighted, test, ddf, s2w, btt, m,
-                 alpha_level, con, user_control, fit_stats, xnames, slab === nothing)
+                 alpha_level, con, user_control, fit_stats, xnames, slab === nothing, nothing)
     vlev > 1 && _verbose_msg("Preparing the output ...")
     vlev > 0 && print(stdout, "\n")            # R: if (verbose) cat("\n")
     if isls

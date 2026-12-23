@@ -172,7 +172,7 @@ heterogeneity variance in it. For an `rma_mv` fit see `predict(x::RmaMv)`, which
 """
 function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adjust=false, transf=nothing, targs=nothing,
                  vcov::Bool=false, addx::Bool=false, newscale=nothing, addz::Bool=false, prob=nothing, digits=nothing,
-                 pi_type=nothing, predtype=nothing, newvi=nothing, na_action=nothing, verbose=false, _cs=nothing, kwargs...)
+                 pi_type=nothing, predtype=nothing, newvi=nothing, na_action=nothing, verbose=false, _cs=_cs_ctx(x), kwargs...)
     ls = x isa RmaLs
     tst = _cs === nothing ? x.test : _cs_test(_cs)     # R: for a clubSandwich fit predict.rma sets x$test from x$coef_test
     # `na_action` stands for R's options(na.action), which predict.rma and predict.rma.ls both read ("na.omit" unless given here)
@@ -699,7 +699,7 @@ function _confint_uni(x::RmaUni; level=nothing, fixed::Bool=false, random::Bool=
         con_tau2_min = con[:tau2_min]
     end
     if fixed
-        crit = x.test in ("knha", "adhoc", "t") ? _qt_upper(alpha / 2, x.ddf) : _qnorm_upper(alpha / 2)
+        crit = x.test in ("knha", "adhoc", "t") ? _qt_ddf(alpha / 2, x.ddf) : _qnorm_upper(alpha / 2)
         beta = _betav(x)
         lb = beta .- crit .* x.se; ub = beta .+ crit .* x.se
         if transf isa Function
@@ -882,21 +882,14 @@ end
 # (the public list also holds :class, which reads through :class_f and is not a field)
 Base.hasproperty(x::AnovaWald, s::Symbol) = s in propertynames(x, true) || s in propertynames(x)
 # R: class(x) of the fitted model, stored as the element 'class' of a Wald.btt test (14 Dec 2026: robust.rma and rma.uni.trimfill
-# objects have their own class vectors, see anova(::RobustRma) in show_r.jl and anova(::TrimfillRma) there)
+# objects have their own class vectors, see _uni_rclass() in uni_classes.jl)
 function _anova_rclass(x)
-    x isa RmaUniSelmodel && return ["rma.uni.selmodel", "rma.uni", "rma"]
+    x isa RmaUniSelmodel && return ["rma.uni.selmodel"; _uni_rclass(x.uni)]
     x isa RmaLs && return ["rma.ls", "rma.uni", "rma"]
-    x isa RmaUni && return ["rma.uni", "rma"]
+    x isa RmaUni && return _uni_rclass(x)
     x isa RmaMv && return (_is_robust_mv(x) ? ["robust.rma", "rma", "rma.mv"] : ["rma.mv", "rma"])
     x isa RmaGlmm && return ["rma.glmm", "rma"]
     return ["rma.uni", "rma"]
-end
-# the same test with another class vector (a robust.rma or rma.uni.trimfill object is analysed through the plain rma.uni fit it holds)
-function _anova_setclass(a, cls)
-    a isa AnovaWald || return a
-    ex = getfield(a, :extra)
-    haskey(ex, :class_f) || return a
-    AnovaWald((getfield(a, f) for f in fieldnames(AnovaWald)[1:end-1])..., merge(ex, (class_f=cls,)))
 end
 
 """
@@ -1072,7 +1065,7 @@ function _btt_names_spec(b)
 end
 
 function anova(x::Rma; btt=nothing, X=nothing, att=nothing, Z=nothing, rhs=nothing, adjust=nothing, digits=nothing,
-               refit::Bool=false, fixed::Bool=false, L=nothing, abbrev::Bool=false, test=nothing, df=nothing, _cs=nothing)
+               refit::Bool=false, fixed::Bool=false, L=nothing, abbrev::Bool=false, test=nothing, df=nothing, _cs=_cs_ctx(x))
     _ismhp(x) && throw(ArgumentError("Method not applicable to objects of class \"$(x isa RmaMh ? "rma.mh" : "rma.peto")\"."))
     btt = _btt_names_spec(btt); att = _btt_names_spec(att)
     # R: a list for 'btt' (or 'att') gives one Wald test per element, of class "list.anova.rma"
@@ -1265,7 +1258,7 @@ function anova(object::Rma, object2::Rma; refit::Bool=false, df=nothing, test=no
     _ismhp(object) && throw(ArgumentError("Method not applicable to objects of class \"$(object isa RmaMh ? "rma.mh" : "rma.peto")\"."))
     digits = _anova_digits_model(digits); _anova2_rchecks(object; kwargs...)
     (_ismhp(object2)) && throw(ArgumentError("Function not applicable to objects of class \"rma.mh\" or \"rma.peto\"."))
-    typeof(object) === typeof(object2) || throw(ArgumentError("Class of 'object' must be the same as class of 'object2'."))
+    (typeof(object) === typeof(object2) && (!(object isa RmaUni) || _uni_rclass(object) == _uni_rclass(object2))) || throw(ArgumentError("Class of 'object' must be the same as class of 'object2'."))
     tst = test === nothing ? "LRT" : _matcharg(test, ["LRT", "Wald"])
     dg = _rdigits_arg(digits, object)
     mf, mr = object, object2
@@ -1326,7 +1319,7 @@ function anova(object::Rma, object2::Rma; refit::Bool=false, df=nothing, test=no
     pval = _pchisq_upper(LRT, pdiff)
     lsm = mf isa RmaLs
     return AnovaLRT(copy(fsf), copy(fsr), parms_f, parms_r, LRT, pval, mf.QE, mr.QE, lsm ? NaN : mf.tau2, lsm ? NaN : mr.tau2, R2, mf.method,
-                    (class_f=lsm ? ["rma.ls", "rma.uni", "rma"] : ["rma.uni", "rma"], digits=dg, type="LRT"))
+                    (class_f=lsm ? ["rma.ls", "rma.uni", "rma"] : mf isa RmaUni ? _uni_rclass(mf) : ["rma.uni", "rma"], digits=dg, type="LRT"))
 end
 
 # R: .get.digits(digits = digits, xdigits = x$digits, dmiss = missing(digits)): the digits stored with the fit are the
@@ -1510,6 +1503,7 @@ end
 """
 function rstandard(x::Rma; type="marginal", digits=nothing, na_action="na.omit")
     _ismhp(x) && return _rstandard_mhp(x; digits=digits, na_action=na_action)
+    _chk_notrobust_uni(x)
     type = _matcharg(type, ("marginal", "conditional"))
     na = _naact(na_action)
     (type == "conditional" && (x.weights !== nothing || !x.weighted)) &&
@@ -1603,7 +1597,7 @@ function vcov(x::RmaAny; type="fixed", na_action="na.omit")
         x isa RmaUniSelmodel && throw(ArgumentError("Method not available for objects of class \"rma.uni.selmodel\"."))
         x isa RmaGlmm && _glmm_noapplicable("hatvalues")    # R: hatvalues() has no method for rma.glmm
         # R: robust.rma objects stop; an rma.mv fit takes its own hat matrix (hatvalues.rma.mv)
-        (x isa RmaMv && x.robust !== nothing) && throw(ArgumentError("Extraction of var-cov matrix of the residuals not available for objects of this type."))
+        ((x isa RmaMv && x.robust !== nothing) || _is_robust_uni(x)) && throw(ArgumentError("Extraction of var-cov matrix of the residuals not available for objects of this type."))
         H = x isa RmaMv ? hatvalues(x; type="matrix") : invoke(hatvalues, Tuple{Rma}, x; type="matrix")
         ImH = Matrix(I, x.k, x.k) - H
         ve = ImH * x.M * ImH'
@@ -1895,7 +1889,8 @@ function _blup_core(x, level, na_action, ranef_, transf, digits, targs=nothing)
     na = _naact(na_action)
     digits === nothing && (digits = _fit_digits(x))          # R: digits default x$digits
     alpha = _level(level === nothing ? x.level : level)     # R: .level() on the stored value as well
-    crit = _crit(x, alpha, x.dfs isa Missing ? 0 : x.dfs)
+    # R: crit has one value per coefficient for robust(clubSandwich = TRUE) fits; crit * se recycles it over the studies
+    crit = x.dfs isa AbstractVector ? _recycle_r(_qt_ddf(alpha / 2, x.dfs), x.k_f) : _crit(x, alpha, x.dfs isa Missing ? 0 : x.dfs)
     (x.weights !== nothing || !x.weighted) && throw(ArgumentError("Extraction of random effects not available for models with non-standard weights."))
     tf = x.tau2_f isa Number ? fill(x.tau2_f, x.k_f) : x.tau2_f
     li = [isinf(t) ? 1.0 : t / (t + v) for (t, v) in zip(tf, x.vi_f)]
@@ -2031,6 +2026,7 @@ Leave-one-out diagnostics (R: `influence.rma.uni`): `inf` (`rstudent`, `dffits`,
 function influence(x::Rma; btt=nothing, digits=nothing, na_action="na.omit", measure="all", _fn="influence")
     (x isa RmaMh || x isa RmaPeto || x isa RmaMv) && throw(ArgumentError(_r_nomethod_msg(x, _fn)))
     x isa RmaLs && throw(ArgumentError("Method not available for objects of class \"rma.ls\"."))
+    measure == "cooks.distance" || _chk_notrobust_uni(x)     # R: influence.rma.uni() allows only this measure for robust.rma objects
     na = _naact(na_action)
     k, p = x.k, x.p
     k == 1 && throw(ErrorException("Stopped because k = 1."))

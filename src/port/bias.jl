@@ -36,7 +36,7 @@ _diag_tau2(x) = (t = x.tau2; t isa Number ? Float64(t) : Float64(first(t)))
 function _diag_chkclass(x; must=nothing, notav=String[], notap=String[])
     cls = _diag_cls(x)
     cl = Dict("rma.ls" => ["rma.ls", "rma.uni", "rma"], "rma.mh" => ["rma.mh", "rma"], "rma.peto" => ["rma.peto", "rma"],
-              "rma.mv" => (_is_robust_mv(x) ? ["robust.rma", "rma", "rma.mv"] : ["rma.mv", "rma"]), "rma.uni" => ["rma.uni", "rma"])[cls]
+              "rma.mv" => (_is_robust_mv(x) ? ["robust.rma", "rma", "rma.mv"] : ["rma.mv", "rma"]), "rma.uni" => (cls == "rma.uni" ? _uni_rclass(x) : String[]))[cls]
     must !== nothing && !(must in cl) && error("Argument 'x' must be an object of class \"$must\".")
     for b in notap
         b in cl && error("Method not applicable to objects of class \"$(cl[1])\".")
@@ -336,7 +336,7 @@ function _trimfill_body(x; side=nothing, estimator="L0", maxiter=100, ilim=nothi
         # R: attr(yi.fill, "measure") <- x$measure; ni.fill <- c(x$ni.f, ni[(k-k0+1):k])
         ni_f = fit_ni(x)
         ni_fill = ni_f === nothing ? nothing : vcat(ni_f, ni_f[x.not_na][ix][(k - k0i + 1):k])
-        fit = _diag_fit(yi_fill, vi_fill; weights=wi_fill, ni=ni_fill, method=x.method, weighted=x.weighted, measure=x.measure, dots...)
+        fit = _diag_fit(yi_fill, vi_fill; weights=wi_fill, ni=ni_fill, method=x.method, weighted=x.weighted, measure=x.measure, digits=_fit_digits(x), dots...)
         _set_fit_digits!(fit, _fit_digits(x))      # R: the refit gets digits = x$digits
         out["fill"] = vcat(fill(false, x.k_f), fill(true, k0i))
         ids = x.ids
@@ -347,9 +347,9 @@ function _trimfill_body(x; side=nothing, estimator="L0", maxiter=100, ilim=nothi
         nnm = x.not_na isa AbstractVector{Bool} ? collect(x.not_na) : [i in x.not_na for i in 1:x.k_f]
         ni_out = ni_fill === nothing ? nothing : ni_fill[vcat(nnm, fill(true, k0i))]
     else
-        fit = x
+        fit = _uni_replace(x)          # its own copy of the arrays (uni_classes.jl)
         out["fill"] = fill(false, k)
-        out["ids"] = x.ids
+        out["ids"] = copy(x.ids)
         # R: with k0 = 0 the object keeps x$slab as it is (whole numbers 1:k when no labels were given) and x$slab.null
         out["slab"] = x.slab_null ? collect(x.ids) : string.(_slabs(x))
         out["slab.null"] = x.slab_null
@@ -1980,6 +1980,7 @@ function _diag_coeftable(x, part::String)
         n = length(d["estimate"])
         d["tval"] = d["zval"]
         d["df"] = ddf isa AbstractVector ? Float64.(ddf) : fill(ddf isa Missing ? NaN : Float64(ddf), n)
+        length(d["df"]) == 1 && n > 1 && (d["df"] = fill(d["df"][1], n))       # R: data.frame() recycles the one NA of coef_test = "saddlepoint"
     end
     return d
 end
@@ -2009,6 +2010,10 @@ function vif(x; btt=nothing, att=nothing, table=false, reestimate=false, sim=fal
         throw(NotImplementedInPort("vif() of a selection model with 'sim' or 'reestimate=true' is not available."))
     simn >= 2 && !(x isa RmaUni || x isa RmaMv || x isa RmaLs) &&
         error("Cannot use 'sim' with models of this class.")
+    if _is_robust_uni(x) || _is_robust_mv(x)
+        simn >= 2 && error("Cannot use 'sim' with models of class 'robust.rma'.")
+        reestimate && error("Cannot use 'restimate=TRUE' with models of class 'robust.rma'.")
+    end
     seed === nothing || RRngCore.set_seed(seed)
     bttmiss = btt === nothing; attmiss = att === nothing
     !attmiss && !isls && error("Argument 'att' only relevant for location-scale models.")

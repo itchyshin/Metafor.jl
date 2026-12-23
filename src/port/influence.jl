@@ -578,7 +578,7 @@ function _chk_dots(kw)
     return nothing
 end
 """R: rstandard.rma.uni / .rma.mh / .rma.peto / .rma.mv (`cluster` for rma.mv)."""
-rstandard(x::RmaUni; kw...) = _pd(_rstandard_uni(x; kw...))
+rstandard(x::RmaUni; kw...) = (Metafor._chk_notrobust_uni(x); _pd(_rstandard_uni(x; kw...)))
 function _rstandard_uni(x::RmaUni; type="marginal", digits=nothing, na_action="na.omit")
     na = _na(na_action)
     digits = _named_digits(digits, x)
@@ -622,6 +622,7 @@ inf, slab), "dfbs", "ids", "not.na", "is.infl" (logical as in R; `missing` = R's
 """
 influence(x::RmaUni; kw...) = (r = _influence_uni(x; kw...); r isa Metafor.RResult ? r : _pd(r))
 function _influence_uni(x::RmaUni; btt=nothing, digits=nothing, measure="all", na_action="na.omit", progbar=false, kw...)
+    measure == "cooks.distance" || Metafor._chk_notrobust_uni(x)     # R: a robust.rma object is allowed for this measure only
     _chk_dots(kw)
     digits = _named_digits(digits, x)
     na = _na(na_action)

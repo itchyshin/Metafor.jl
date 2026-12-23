@@ -116,7 +116,12 @@ in R's `robust(res, cluster = study)`. Returns a [`RobustRma`](@ref) with R's na
 answers the fields of the fit (`r.tau2`) and displays as R's print() does.
 """
 function robust(x::RmaUni, cl=nothing; cluster=nothing, kw...)
+    x = _uni_replace(x)                # the result holds elements of the fit: its own copies (uni_classes.jl)
     r = _robust_dict_call(x, _robust_cluster(cl, cluster); kw...)
+    # R: .get.digits(digits, xdigits = x$digits, dmiss = missing(digits)): the digits of the fit, replaced by 'digits' if given
+    xdig = _dig_nt(_fit_digits(x))
+    xdig === nothing || (r["digits"] = Dict{String,Any}(String(k) => v for (k, v) in
+        pairs(merge(_RDIGITS, xdig, something(_dig_nt(get(kw, :digits, nothing)), (;))))))
     # R: the robust.rma object is the rma.uni fit with the tests replaced, so every element of the fit is an element of the
     # result too (tau2, QE, k, yi, X, ...); the elements robust() computed keep their robust values. The fields that are the
     # port's own (the user's control list, the coefficient names) are not elements of R's object.

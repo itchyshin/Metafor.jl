@@ -153,9 +153,9 @@ end
 # ---------------------------------------------------------------- class vector and .chkclass()
 
 function _rmou_rclass(x)
-    x isa RmaUniSelmodel && return ["rma.uni.selmodel", "rma.uni", "rma"]
+    x isa RmaUniSelmodel && return ["rma.uni.selmodel"; _uni_rclass(x.uni)]
     x isa RmaLs && return ["rma.ls", "rma.uni", "rma"]
-    x isa RmaUni && return ["rma.uni", "rma"]
+    x isa RmaUni && return _uni_rclass(x)
     x isa RmaMv && return (x.robust === nothing ? ["rma.mv", "rma"] : ["robust.rma", "rma.mv", "rma"])
     x isa RmaPeto && return ["rma.peto", "rma"]
     x isa RmaMh && return ["rma.mh", "rma"]

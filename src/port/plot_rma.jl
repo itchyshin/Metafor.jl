@@ -35,7 +35,8 @@ function plot_rma(x::Union{RmaUni,RmaMh,RmaPeto}; rec=nothing, qqplot::Bool=fals
     int_only = isuni ? x.int_only : true
     forest_trace(x; rec=r, par_cex=pc, mfrow=mf, na_action=na_action, forest_kw...)
     title!(r, "Forest Plot")
-    funnel_trace(x; rec=r, funnel_kw...)
+    tf = isuni && getfield(x, :rx) isa TrimfillRma ? getfield(x, :rx) : nothing     # R: funnel() of a trimfill() result draws the filled-in studies apart
+    tf === nothing ? funnel_trace(x; rec=r, funnel_kw...) : funnel(tf; rec=r, draw=false, funnel_kw...)
     title!(r, int_only ? "Funnel Plot" : "Residual Funnel Plot")
     if int_only
         radial(x; rec=r, par_cex=pc, draw=false, radial_kw...)
