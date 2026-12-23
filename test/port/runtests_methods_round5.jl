@@ -66,3 +66,73 @@ end
     @test collect(keys(r1)) == ["intrcpt", "x", "rownames"]
     @test r1["x"] ≈ [0.3051741, 0.1382057, 0.7111484, -1.0381486] atol = 1e-6
 end
+
+@testset "4 robust() of an rma.uni fit has the elements of the fit, as R's robust.rma object does" begin
+    # R 5.3-4: names(robust(res, cluster = trial)) holds the 76 names of the rma.uni fit plus n, tcl, vbest, robumethod,
+    # cluster, meat; tau2, QE, k, yi, X, method, ... are the fit's, se, zval, pval, ci.lb, ci.ub, vb, QM, QMdf, QMp, test,
+    # dfs, ddf are the robust ones.
+    f = rma_uni(es.yi, es.vi; mods=Float64.(dat.ablat))
+    rb = quiet(() -> robust(f, dat.trial))
+    for k in ("tau2", "QE", "QEp", "k", "k.f", "k.all", "p", "I2", "H2", "yi", "vi", "X", "weights", "M", "method", "slab",
+              "ids", "not.na", "btt", "m", "level", "b", "beta", "n", "tcl", "vbest", "robumethod", "cluster", "meat")
+        @test haskey(rb, k)
+    end
+    @test rb["tau2"] == f.tau2 && rb["QE"] == f.QE && rb["k"] == f.k && rb["yi"] == f.yi
+    @test rb["se"] != f.se && rb["test"] == "t" && rb["dfs"] == 11
+    @test length(unique(propertynames(rb))) == length(propertynames(rb))
+    @test !haskey(rb, "user_control") && !haskey(rb, "coefnames")
+end
+
+@testset "5 confint of rma.uni: the message for an empty tau^2 interval is printed" begin
+    # R 5.3-4, yi = c(0.2,0.21,0.19,0.2,0.205,0.195), vi = 0.1 (six times): print(confint(res)) shows the table and the message
+    # "\nThe upper and lower CI bounds for tau^2 both fall below 0.\nThe CIs are therefore equal to the null/empty set."
+    res = rma_uni([0.2, 0.21, 0.19, 0.2, 0.205, 0.195], fill(0.1, 6))
+    ci = confint(res)
+    @test ci.ci_null
+    txt = @test_logs (:info, "\nThe upper and lower CI bounds for tau^2 both fall below 0.\nThe CIs are therefore equal to the null/empty set.") repr("text/plain", ci)
+    @test occursin("<0.0000 <0.0000", txt)
+    ci3 = confint(res; control=(tau2_min=-0.05,))
+    @test_logs (:info, "\nThe upper and lower CI bounds for tau^2 both fall below -0.05.\nThe CIs are therefore equal to the null/empty set.") repr("text/plain", ci3)
+    # no message when the interval is not empty
+    @test_logs repr("text/plain", confint(res; type="PL"))
+end
+
+@testset "7 relevel() and droplevels() with more arguments in a formula" begin
+    # R 5.3-4 (r7.R of the evidence folder): rma(yi, vi, mods = ~ <term>) on 24 rows with two missing values of g.
+    # relevel(x, ref, ...) and droplevels(x, exclude, ...) ignore what falls into '...'; ref = TRUE is 1 and ref = 2.5 is 2;
+    # `exclude` drops the levels it matches (compared as text) and, without an NA in it, the missing values become a level "NA".
+    yi = [0.405, -0.466, 0.182, 0.062, 0.298, 0.386, -0.132, -0.334, 0.294, -0.395, 0.148, -0.169, 0.483, 0.085, 0.507, 0.562, -0.199, 0.473, 0.813, -0.411, -0.175, 0.161, 0.128, 0.274]
+    vi = [0.034, 0.037, 0.047, 0.034, 0.072, 0.086, 0.06, 0.057, 0.038, 0.089, 0.041, 0.057, 0.041, 0.042, 0.059, 0.071, 0.051, 0.044, 0.057, 0.08, 0.059, 0.038, 0.063, 0.048]
+    x = [-0.256, -0.213, 0.305, 0.394, -0.808, 1.306, 0.38, -0.361, 0.258, 0.996, -0.085, 0.55, -0.902, -0.104, 0.866, 0.516, 0.682, 1.231, -0.088, -1.147, 1.473, 1.589, 1.452, 0.124]
+    g = Union{Missing,String}[repeat(["a", "b", "c"], 8)...]; g[[4, 9]] .= missing
+    h = repeat(["p", "p", "q", "q"], 6)
+    d = (yi=yi, vi=vi, x=x, g=Metafor.EsFactor(["a", "b", "c"], g, false), h=Metafor.EsFactor(["p", "q"], h, false))
+    cases = [
+    ("relevel(g, 'a', 'b')", 22, "intrcpt,relevel(g, \"a\", \"b\")b,relevel(g, \"a\", \"b\")c", "0x1.2fed420bd932fp-2;-0x1.933b275000f52p-2;-0x1.5c6fd4f053b5ep-4"),
+    ("relevel(g,'c',foo=1)", 22, "intrcpt,relevel(g, \"c\", foo = 1)a,relevel(g, \"c\", foo = 1)b", "0x1.b1a2999f888abp-3;0x1.5c6fd4f053b53p-4;-0x1.3c1f3213ec077p-2"),
+    ("relevel(g, ref=TRUE)", 22, "intrcpt,relevel(g, ref = TRUE)b,relevel(g, ref = TRUE)c", "0x1.2fed420bd932fp-2;-0x1.933b275000f52p-2;-0x1.5c6fd4f053b5ep-4"),
+    ("relevel(g, ref=2.5)", 22, "intrcpt,relevel(g, ref = 2.5)a,relevel(g, ref = 2.5)c", "-0x1.8d3795109f07ap-4;0x1.933b275000f4ap-2;0x1.3c1f3213ec074p-2"),
+    ("relevel(g, re=3)", 22, "intrcpt,relevel(g, re = 3)a,relevel(g, re = 3)b", "0x1.b1a2999f888abp-3;0x1.5c6fd4f053b53p-4;-0x1.3c1f3213ec077p-2"),
+    ("relevel(r='b', x=g)", 22, "intrcpt,relevel(r = \"b\", x = g)a,relevel(r = \"b\", x = g)c", "-0x1.8d3795109f07ap-4;0x1.933b275000f4ap-2;0x1.3c1f3213ec074p-2"),
+    ("relevel(g, 2, 3, 4)", 22, "intrcpt,relevel(g, 2, 3, 4)a,relevel(g, 2, 3, 4)c", "-0x1.8d3795109f07ap-4;0x1.933b275000f4ap-2;0x1.3c1f3213ec074p-2"),
+    ("droplevels(g, x)", 24, "intrcpt,droplevels(g, x)b,droplevels(g, x)c,droplevels(g, x)NA", "0x1.30e0a606af1ap-2;-0x1.946333d39f92bp-2;-0x1.5fbf61dc9617dp-4;-0x1.f6d5ad40d220dp-4"),
+    ("droplevels(g, exclude='a')", 17, "intrcpt,droplevels(g, exclude = \"a\")c,droplevels(g, exclude = \"a\")NA", "-0x1.922d2f2b2ada9p-4;0x1.3e26c48c3df76p-2;0x1.16e17a40a0894p-2"),
+    ("droplevels(g, exclude=c('a','z'))", 17, "intrcpt,droplevels(g, exclude = c(\"a\", \"z\"))c,droplevels(g, exclude = c(\"a\", \"z\"))NA", "-0x1.922d2f2b2ada9p-4;0x1.3e26c48c3df76p-2;0x1.16e17a40a0894p-2"),
+    ("droplevels(g, e='b')", 16, "intrcpt,droplevels(g, e = \"b\")c,droplevels(g, e = \"b\")NA", "0x1.2fad7744f6a18p-2;-0x1.5b901ed90a936p-4;-0x1.f131cbf090a12p-4"),
+    ("droplevels(g, 'c', foo)", 17, "intrcpt,droplevels(g, \"c\", foo)b,droplevels(g, \"c\", foo)NA", "0x1.2f3b10e1653c3p-2;-0x1.9263dc3c4eb6ap-2;-0x1.ef1ac1dd15622p-4"),
+    ("droplevels(g, exclude=NULL)", 24, "intrcpt,droplevels(g, exclude = NULL)b,droplevels(g, exclude = NULL)c,droplevels(g, exclude = NULL)NA", "0x1.30e0a606af1ap-2;-0x1.946333d39f92bp-2;-0x1.5fbf61dc9617dp-4;-0x1.f6d5ad40d220dp-4"),
+    ("droplevels(g, exclude=TRUE)", 24, "intrcpt,droplevels(g, exclude = TRUE)b,droplevels(g, exclude = TRUE)c,droplevels(g, exclude = TRUE)NA", "0x1.30e0a606af1ap-2;-0x1.946333d39f92bp-2;-0x1.5fbf61dc9617dp-4;-0x1.f6d5ad40d220dp-4"),
+    ("droplevels(g, exclude=1)", 24, "intrcpt,droplevels(g, exclude = 1)b,droplevels(g, exclude = 1)c,droplevels(g, exclude = 1)NA", "0x1.30e0a606af1ap-2;-0x1.946333d39f92bp-2;-0x1.5fbf61dc9617dp-4;-0x1.f6d5ad40d220dp-4"),
+    ("droplevels(relevel(g,'c'), exclude='a')", 17, "intrcpt,droplevels(relevel(g, \"c\"), exclude = \"a\")b,droplevels(relevel(g, \"c\"), exclude = \"a\")NA", "0x1.b336f182e6817p-3;-0x1.3e26c48c3df75p-2;-0x1.3a2a525ceb6edp-5"),
+    ("droplevels(g, h)", 24, "intrcpt,droplevels(g, h)b,droplevels(g, h)c,droplevels(g, h)NA", "0x1.30e0a606af1ap-2;-0x1.946333d39f92bp-2;-0x1.5fbf61dc9617dp-4;-0x1.f6d5ad40d220dp-4"),
+    ]
+    for (f, k, names, hexs) in cases
+        @testset "$f" begin
+            fit = quiet(() -> rma_uni(d.yi, d.vi; mods="~ " * f, data=d, method="REML"))
+            @test fit.k == k
+            @test join(fit.coefnames, ",") == names
+            # the estimates agree with R to the last few bits (the fit's arithmetic is not R's, as for every formula)
+            @test isapprox(fit.beta, parse.(Float64, split(hexs, ";")); rtol=1e-11)
+        end
+    end
+end

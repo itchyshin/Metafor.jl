@@ -815,33 +815,58 @@ function _f_facnode(n, data, k; fn="relevel")
     end
     throw(NotImplementedInPort("'$(_f_deparse(n))' as the argument of $fn() is not supported in a formula."))
 end
-# relevel(x, ref) and droplevels(x) of a factor, as R does
+# relevel(x, ref, ...) and droplevels(x, exclude, ...) of a factor, as R does. The arguments are matched as R matches them
+# (exact names, then partial names, then position); what is left over falls into '...', which both methods ignore (R never
+# evaluates it, so it is not looked at here either).
+function _f_match_formals(args, formals)
+    slot = Any[nothing for _ in formals]; rest = Any[]; used = falses(length(args))
+    for (i, a) in enumerate(args)      # exact names
+        a isa Tuple && a[1] === :named && a[2] isa String || continue
+        j = findfirst(==(a[2]), formals)
+        j === nothing && continue
+        slot[j] === nothing || throw(ErrorException("formal argument \"$(formals[j])\" matched by multiple actual arguments"))
+        slot[j] = a[3]; used[i] = true
+    end
+    for (i, a) in enumerate(args)      # partial names (a prefix of exactly one unused formal)
+        (used[i] || !(a isa Tuple && a[1] === :named && a[2] isa String && !isempty(a[2]))) && continue
+        js = [j for j in eachindex(formals) if slot[j] === nothing && startswith(formals[j], a[2])]
+        length(js) == 1 || continue
+        slot[js[1]] = a[3]; used[i] = true
+    end
+    for (i, a) in enumerate(args)      # positions
+        used[i] && continue
+        (a isa Tuple && a[1] === :named) && continue
+        j = findfirst(isnothing, slot)
+        j === nothing && continue
+        slot[j] = a; used[i] = true
+    end
+    return slot
+end
 function _f_relevel_node(n, data, k)
     args = n[3]
     if n[2] == "droplevels"
-        (length(args) == 1 && !(args[1] isa Tuple && args[1][1] === :named && args[1][2] != "x")) ||
-            throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: in a formula droplevels() takes the factor only."))
-        x = args[1] isa Tuple && args[1][1] === :named ? args[1][3] : args[1]
-        f = _f_facnode(x, data, k; fn="droplevels")
+        slot = _f_match_formals(args, ["x", "exclude"])
+        slot[1] === nothing && throw(ErrorException("argument \"x\" is missing, with no default"))
+        f = _f_facnode(slot[1], data, k; fn="droplevels")
         present = Set(skipmissing(f.vals))
-        return _LevelCol(f.vals, String[l for l in f.levels if l in present], f.ordered)
-    end
-    # relevel(x, ref): matched by name (the name `ref` may be shortened), then by position
-    slot = Any[nothing, nothing]; rest = Any[]
-    for a in args
-        if a isa Tuple && a[1] === :named
-            j = a[2] == "x" ? 1 : (a[2] isa String && !isempty(a[2]) && startswith("ref", a[2])) ? 2 : 0
-            j == 0 && throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: relevel() takes x and ref."))
-            slot[j] === nothing || throw(ErrorException("formal argument \"$(j == 1 ? "x" : "ref")\" matched by multiple actual arguments"))
-            slot[j] = a[3]
-        else
-            push!(rest, a)
+        keep = String[l for l in f.levels if l in present]
+        if slot[2] !== nothing
+            # R: factor(x, exclude = exclude) drops the levels that match() finds in `exclude` (compared as text when the levels
+            # are text, as they are for a factor); the default, NA, drops nothing but the NA level
+            ex = _f_exclude_values(slot[2], data)
+            exs = Set(string(e) for e in _f_exclude_text(ex) if !ismissing(e))
+            keep = String[l for l in keep if !(l in exs)]
+            # R: when `exclude` has no NA, the missing values of the factor become a level of their own, last and called "NA"
+            # (and are no longer missing); a level that is already called "NA" cannot be told apart here
+            if any(ismissing, f.vals) && !any(ismissing, ex)
+                "NA" in keep && throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: a level called \"NA\" next to missing values."))
+                push!(keep, "NA")
+                return _LevelCol(Union{Missing,String}[ismissing(v) ? "NA" : (v in keep ? v : missing) for v in f.vals], keep, f.ordered)
+            end
         end
+        return _LevelCol(Union{Missing,String}[ismissing(v) || !(v in keep) ? missing : v for v in f.vals], keep, f.ordered)
     end
-    for j in 1:2
-        slot[j] === nothing && !isempty(rest) && (slot[j] = popfirst!(rest))
-    end
-    isempty(rest) || throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: relevel() takes x and ref."))
+    slot = _f_match_formals(args, ["x", "ref"])
     slot[1] === nothing && throw(ErrorException("argument \"x\" is missing, with no default"))
     f = _f_facnode(slot[1], data, k; fn="relevel")
     f.ordered && throw(ErrorException("'relevel' only for unordered factors"))
@@ -855,13 +880,32 @@ function _f_relevel_node(n, data, k)
         ref === nothing && throw(ErrorException("'ref' must be an existing level"))
     elseif ismissing(r)
         throw(ErrorException("'ref' must be an existing level"))
-    elseif r isa Real && !(r isa Bool) && isinteger(r)
-        ref = Int(r)
-        (ref < 1 || ref > nl) && throw(ErrorException("ref = $ref must be in 1L:$nl"))
+    elseif r isa Real && !isnan(r)
+        # R: ref < 1 || ref > nlev stops; lev[c(ref, seq_along(lev)[-ref])] truncates a number such as 2.5 to 2 and TRUE is 1
+        rv = r isa Bool ? (r ? 1.0 : 0.0) : float(r)
+        if rv < 1 || rv > nl
+            isinteger(rv) || throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: 'ref' must be a level or a number in 1:$nl."))
+            throw(ErrorException("ref = $(Int(rv)) must be in 1L:$nl"))
+        end
+        ref = Int(trunc(rv))
     else
         throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: 'ref' must be a level or a whole number."))
     end
     return _LevelCol(f.vals, String[f.levels[ref]; f.levels[[i for i in 1:nl if i != ref]]], false)
+end
+# the values of the `exclude` argument of droplevels(): a constant (number, string, TRUE, FALSE, NA, NULL, c(...)) or a column of the data
+function _f_exclude_values(a, data)
+    a = _f_unparen(a)
+    if a isa String && !(a in ("TRUE", "T", "FALSE", "F", "NA", "NULL"))
+        return Any[_f_isna(x) ? missing : x for x in _f_rawcol(a, data)]
+    end
+    return _f_lit(a)
+end
+# R: match(levels, exclude) compares as the later type of logical < number < text
+function _f_exclude_text(ex)
+    any(x -> x isa AbstractString, ex) && return Any[ismissing(x) ? missing : x isa Bool ? (x ? "TRUE" : "FALSE") : x isa AbstractString ? x : _r_as_character(x) for x in ex]
+    any(x -> x isa Real && !(x isa Bool), ex) && return Any[ismissing(x) ? missing : _r_as_character(x isa Bool ? (x ? 1.0 : 0.0) : x) for x in ex]
+    return Any[ismissing(x) ? missing : (x ? "TRUE" : "FALSE") for x in ex]
 end
 
 # a factor with declared levels and R's "ordered" class (used for the reference grid of emmprep())
