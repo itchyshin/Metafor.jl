@@ -156,6 +156,9 @@ function _newmods_named(nm, coefnames, p, int_incl)
     return X[:, sortperm(pos)], nothing
 end
 
+# R: identical(newmods, 1) / identical(newscale, 1): the number 1 or a numeric vector holding just 1 (not a matrix)
+_is_one(v) = (v isa Real && v == 1) || (v isa AbstractVector{<:Real} && length(v) == 1 && v[1] == 1)
+
 """
     predict(x::Rma; newmods, intercept, level, adjust=false, transf, targs, vcov=false, addx=false, newscale, addz=false, prob,
             digits, pi_type, predtype, newvi, hetvar, na_action="na.omit") -> PredictRma
@@ -169,9 +172,11 @@ heterogeneity variance in it. For an `rma_mv` fit see `predict(x::RmaMv)`, which
 """
 function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adjust=false, transf=nothing, targs=nothing,
                  vcov::Bool=false, addx::Bool=false, newscale=nothing, addz::Bool=false, prob=nothing, digits=nothing,
-                 pi_type=nothing, predtype=nothing, newvi=nothing, na_action="na.omit", verbose=false, kwargs...)
-    na = _naact(na_action)
+                 pi_type=nothing, predtype=nothing, newvi=nothing, na_action=nothing, verbose=false, kwargs...)
     ls = x isa RmaLs
+    # R: predict.rma.ls has no 'na.action' argument (it falls into '...', is warned about, and the rows with a missing yi are
+    # dropped, as na.omit does); predict.rma uses options(na.action) ("na.omit" unless given here)
+    na = _naact(ls || na_action === nothing ? "na.omit" : na_action)
     # R: a non-numeric 'hetvar' stops; a numeric one replaces tau^2 in the prediction interval (predict.rma.ls has no
     # 'hetvar' argument, so there it is one of the disregarded extra arguments)
     hetvar = get(kwargs, :hetvar, nothing)
@@ -186,6 +191,7 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
     # newscale and addz but not verbose, hetvar, tau2.levels or gamma2.levels.
     ex = String[]
     if ls
+        na_action === nothing || push!(ex, "na.action")
         verbose === false || push!(ex, "verbose")
         append!(ex, [replace(string(k), "_" => ".") for k in keys(kwargs)])
     else
@@ -202,10 +208,10 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
     ptype, spec_ddf = _predtype(pi_type, predtype)
     int_spec = intercept !== nothing
     icpt = intercept === nothing ? x.intercept : intercept
-    if newmods !== nothing && x.int_only && !(ls && newmods isa Number && newmods == 1)
+    if newmods !== nothing && x.int_only && !(ls && _is_one(newmods))
         throw(ArgumentError("Cannot specify new moderator values for models without moderators."))
     end
-    if ls && newscale !== nothing && x.Z_int_incl && x.q == 1 && !(newscale isa Number && newscale == 1)
+    if ls && newscale !== nothing && x.Z_int_incl && x.q == 1 && !_is_one(newscale)
         throw(ArgumentError("Cannot specify new scale values for models without scale variables."))
     end
     local X_new::Matrix{Float64}, Z_new::Matrix{Float64}

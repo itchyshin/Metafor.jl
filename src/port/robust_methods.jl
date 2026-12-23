@@ -675,11 +675,10 @@ end
 """
     robust_dict(x, cluster; adjust=true, clubSandwich=false, digits=nothing, kw...) -> Dict{String,Any}
 
-R's robust() for an RmaUni or RmaMv fit; the result Dict has R's names (plus "warnings").
+R's robust() for an RmaUni or RmaMv fit; the result Dict has R's names (the warnings were issued while computing; R's object keeps no "warnings" element).
 """
 function robust_dict(x, cluster; adjust=true, clubSandwich::Bool=false, digits=nothing, kw...)
-    r, wl = robust_fit(fit_dict(x), cluster; adjust=adjust, clubSandwich=clubSandwich, digits=digits, kw...)
-    r["warnings"] = wl
+    r, _ = robust_fit(fit_dict(x), cluster; adjust=adjust, clubSandwich=clubSandwich, digits=digits, kw...)
     return r
 end
 

@@ -728,9 +728,16 @@ dfbetas(x::RmaUni; na_action="na.omit", progbar=false, kw...) =
 
 # R: rstudent.rma.mh / .rma.peto(model, digits, progbar, ...). The method for plain fits lives in uni_methods.jl
 # (rstudent(::Rma)); this one takes R's extra arguments off and calls it.
-function rstudent(x::Union{RmaMh,RmaPeto}; progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG, kw...)
-    _chk_par_dots(parallel, ncpus, cl)
-    return invoke(rstudent, Tuple{Metafor.Rma}, x; kw...)
+function rstudent(x::Union{RmaMh,RmaPeto}; digits=nothing, na_action="na.omit", progbar=false, kw...)
+    # R: rstudent.rma.mh / .rma.peto(model, digits, progbar, ...): .chkdots(ddd, c("time", "code1", "code2")) warns about the rest
+    # (e.g. 'cluster', 'parallel', 'ncpus', 'cl'), in call order; the result is the usual one
+    Metafor._warn_extra([replace(string(k), "_" => ".") for k in keys(kw) if !(k in (:time, :code1, :code2))])
+    return invoke(rstudent, Tuple{Metafor.Rma}, x; digits=digits, na_action=na_action)
+end
+
+# R: rstudent / cooks.distance / dfbetas / influence of rma.ls stop in .chkclass(notav = "rma.ls"), whatever the arguments
+for f in (:rstudent, :cooks_distance, :dfbetas, :influence)
+    @eval $f(x::Metafor.RmaLs; kw...) = throw(ArgumentError("Method not available for objects of class \"rma.ls\"."))
 end
 
 function rstudent(x::MhPetoRefit; digits=nothing, na_action="na.omit", progbar=false, parallel=_NOARG, ncpus=_NOARG, cl=_NOARG)

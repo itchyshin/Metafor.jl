@@ -302,7 +302,10 @@ function confint(x::RmaMv; refit=nothing, random=nothing, type=nothing, kwargs..
     fixed = get(kwargs, :fixed, false)
     named = any(k -> k in (:sigma2, :tau2, :rho, :gamma2, :phi), keys(kwargs))
     rf = refit === nothing ? ((fixed && !named) ? (; kw...) -> x : _cmv_default_refit(x)) : refit
-    return confint_rma_mv(x; refit=rf, kwargs...)
+    # only the arguments confint_rma_mv() knows are passed on; the rest was warned about above and is disregarded
+    known = (:parm, :level, :fixed, :sigma2, :tau2, :rho, :gamma2, :phi, :digits, :transf, :targs, :verbose, :control,
+             :xlim, :extint, :time)
+    return confint_rma_mv(x; refit=rf, (k => v for (k, v) in kwargs if k in known)...)
 end
 
 """
