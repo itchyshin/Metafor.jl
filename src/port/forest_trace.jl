@@ -1575,6 +1575,15 @@ Translation of R's `addpoly.rma()`: adds a polygon for the estimate of an interc
 (from `predict`, so Knapp-Hartung CIs are respected) to the forest plot recorded in `rec`. `predtype` (or `pi_type`) is
 passed on to `predict` as in R, and the SE, distribution and degrees of freedom of the prediction interval come from it.
 """
+# R: predict() has no pi.lb / pi.ub (NULL) for FE / EE / CE fits, rma.mh and rma.peto fits and rma.mv fits with struct GEN or GDIAG:
+# addpoly() warns and addpoly.default() then stops for any predstyle but "line" (which draws no interval)
+function _addpoly_nopi(predstyle, kwargs)
+    @warn "Could not extract prediction interval bounds."
+    ((predstyle === nothing ? "line" : _matcharg(predstyle, ("line", "line2", "polygon", "diamond", "bar", "shade", "dist"))) == "line" || get(kwargs, :preddist, nothing) !== nothing) ||
+        throw(ErrorException("Cannot add prediction interval if 'pi.lb' and 'pi.ub' are unspecified."))
+    nothing
+end
+
 function addpoly_rma(x::Union{RmaUni,RmaMh,RmaPeto,RmaMv,RmaGlmm}; row=-2, level=nothing, annotate=nothing, addpred=false, predstyle=nothing,
                      predlim=nothing, digits=nothing, width=nothing, mlab=nothing, transf=nothing, atransf=nothing,
                      targs=nothing, efac=nothing, col=nothing, border=nothing, lty=nothing, cex=nothing, rec=nothing,
@@ -1588,12 +1597,15 @@ function addpoly_rma(x::Union{RmaUni,RmaMh,RmaPeto,RmaMv,RmaGlmm}; row=-2, level
     ptype_kw = predtype !== nothing ? (; predtype=lowercase(String(predtype))) : pi_type !== nothing ? (; predtype=lowercase(String(pi_type))) : (;)
     local beta, cil, ciu, pil, piu
     pse = nothing; pdist = "norm"
-    if x isa Union{RmaUni,RmaMv,RmaGlmm}
+    if x isa Union{RmaUni,RmaMv,RmaGlmm,RmaMh,RmaPeto}    # R: predict(x, level = level) for every class, rma.mh and rma.peto included
         pr = predict(x; level=lvl, ptype_kw...)
         # R: an rma.mv fit with several tau^2 levels gives one interval per level and addpoly.default() stops
         length(pr.ci_lb) > 1 && throw(ErrorException("Length of ('ci.lb','ci.ub') does not match the length of 'x'."))
         beta = pr.pred[1]; cil = pr.ci_lb[1]; ciu = pr.ci_ub[1]
-        if addpred
+        if addpred && x isa RmaMv && _pred_nopi(pr)    # struct GEN / GDIAG: pi.lb and pi.ub are NULL
+            _addpoly_nopi(predstyle, kwargs)
+            pil = NaN; piu = NaN
+        elseif addpred && !(x isa Union{RmaMh,RmaPeto})    # rma.mh / rma.peto: no prediction interval (the warning below)
             pil = _pi_lb(pr)[1]; piu = _pi_ub(pr)[1]
             pdist = pr.pi_dist
             pse = pr.pi_se[1]
@@ -1606,10 +1618,8 @@ function addpoly_rma(x::Union{RmaUni,RmaMh,RmaPeto,RmaMv,RmaGlmm}; row=-2, level
     fe = x.method in ("FE", "EE", "CE")
     # R: predict() of a FE / EE / CE fit (and of rma.mh and rma.peto fits) has no pi.lb / pi.ub (NULL), so addpoly.rma() warns and
     # addpoly.default() gets no prediction interval: it stops for any predstyle but "line" and draws no interval for "line"
-    if addpred && (fe || x isa Union{RmaMh,RmaPeto})
-        @warn "Could not extract prediction interval bounds."
-        ((predstyle === nothing ? "line" : _matcharg(predstyle, ("line", "line2", "polygon", "diamond", "bar", "shade", "dist"))) == "line" || get(kwargs, :preddist, nothing) !== nothing) ||
-            throw(ErrorException("Cannot add prediction interval if 'pi.lb' and 'pi.ub' are unspecified."))
+    if addpred && ((fe && !(x isa RmaMv)) || x isa Union{RmaMh,RmaPeto})
+        _addpoly_nopi(predstyle, kwargs)
         pil = NaN; piu = NaN
     end
     mlab_ = mlab === nothing ? (fe ? (x.method == "FE" ? "Fixed-Effect Model" : x.method == "EE" ? "Equal-Effects Model" : "Common-Effect Model") : "Random-Effects Model") : mlab
@@ -1654,7 +1664,10 @@ function addpoly_predict(p; rows=-2, annotate=nothing, addpred=false, predstyle=
     end
     pred = collect(Float64, p.pred)
     pse = nothing; pdist = "norm"; pddf = Inf; pilevel = nothing
-    if addpred
+    if addpred && _pred_nopi(p)
+        _addpoly_nopi(predstyle, kwargs)
+        pi_lb = fill(NaN, length(pred)); pi_ub = fill(NaN, length(pred))
+    elseif addpred
         pi_lb = collect(Float64, _pi_lb(p)); pi_ub = collect(Float64, _pi_ub(p))
         # R: the 'level', 'dist', 'ddf' and 'se' attributes of pi.lb
         pdist = get(ex, :pi_dist, "norm")

@@ -412,8 +412,9 @@ const _LIST_PUBLIC = (PredictRma=(:pred, :se, :ci_lb, :ci_ub, :pi_lb, :pi_ub, :s
 # R drops pi.lb / pi.ub (and cr.lb, cr.ub, pi.se, the level elements) from the predict() result of an rma.mv fit with
 # struct GEN or GDIAG; the struct keeps the vectors, the flag `nopi` in the side table hides them
 # the stored bounds, for the package's own functions (plots, reporter): FE / EE / CE fits hide them from the user, as R does
-_pi_lb(p::PredictRma) = getfield(p, :pi_lb)
-_pi_ub(p::PredictRma) = getfield(p, :pi_ub)
+# R's pi.lb / pi.ub of those fits are NULL: the readers get NaN (no interval), not the stored confidence bounds
+_pi_lb(p::PredictRma) = _pred_nopi(p) ? fill(NaN, length(getfield(p, :pi_lb))) : getfield(p, :pi_lb)
+_pi_ub(p::PredictRma) = _pred_nopi(p) ? fill(NaN, length(getfield(p, :pi_ub))) : getfield(p, :pi_ub)
 _pi_lb(p) = p.pi_lb
 _pi_ub(p) = p.pi_ub
 _pred_nopi(x::PredictRma) = get(get(_PRED_EXTRA, getfield(x, :pred), (;)), :nopi, false) === true

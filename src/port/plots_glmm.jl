@@ -164,6 +164,8 @@ function labbe(x::RmaGlmm; xlim=nothing, ylim=nothing, lim=nothing, xlab=nothing
     ci_lb_v = ci_ub_v = pi_lb_v = pi_ub_v = nothing
     if ci || pi
         pr = predict(x)
+        # R: predict() of a FE fit has no pi.lb / pi.ub (NULL), so polygon() fails
+        pi && _pred_nopi(pr) && throw(ArgumentError("'x' and 'y' lengths differ"))
         ci_lb_v = pr.ci_lb[1] .+ 1 .* x_vals; ci_ub_v = pr.ci_ub[1] .+ 1 .* x_vals
         pi_lb_v = _pi_lb(pr)[1] .+ 1 .* x_vals; pi_ub_v = _pi_ub(pr)[1] .+ 1 .* x_vals
     end
