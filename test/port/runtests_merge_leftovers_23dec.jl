@@ -49,7 +49,7 @@ end
                            ("sqrtninv", "negexp", [-0.711211665787257, 0.203481706056252, 0.000875165574423, 0.280008512826667]),
                            ("sqrtninv", "halfnorm", [-0.711184052866992, 0.204567435817371, 0.000573950277819, 0.280028442875827]))
         s = quiet(() -> MX.selmodel(F; type=ty, prec=pr))
-        @test [s.beta[1], s.se[1], s.delta[1], s.tau2] ≈ want rtol = 1e-4
+        @test [s.beta[1], s.se[1], s.delta[1], s.tau2] ≈ want rtol = 1e-3     # numerical Hessian: se differs 6e-4 on x86-64 Linux
     end
 end
 

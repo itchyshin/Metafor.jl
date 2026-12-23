@@ -118,10 +118,6 @@ answers the fields of the fit (`r.tau2`) and displays as R's print() does.
 function robust(x::RmaUni, cl=nothing; cluster=nothing, kw...)
     x = _uni_replace(x)                # the result holds elements of the fit: its own copies (uni_classes.jl)
     r = _robust_dict_call(x, _robust_cluster(cl, cluster); kw...)
-    # R: .get.digits(digits, xdigits = x$digits, dmiss = missing(digits)): the digits of the fit, replaced by 'digits' if given
-    xdig = _dig_nt(_fit_digits(x))
-    xdig === nothing || (r["digits"] = Dict{String,Any}(String(k) => v for (k, v) in
-        pairs(merge(_RDIGITS, xdig, something(_dig_nt(get(kw, :digits, nothing)), (;))))))
     # R: the robust.rma object is the rma.uni fit with the tests replaced, so every element of the fit is an element of the
     # result too (tau2, QE, k, yi, X, ...); the elements robust() computed keep their robust values. The fields that are the
     # port's own (the user's control list, the coefficient names) are not elements of R's object.
@@ -130,11 +126,12 @@ function robust(x::RmaUni, cl=nothing; cluster=nothing, kw...)
         k = replace(String(p), "_" => ".")
         haskey(r, k) || (r[k] = getproperty(x, p))
     end
-    # R: robust() keeps the digits of the fit and 'digits' replaces them. Done here for clubSandwich = TRUE only: print(), anova() and
-    # predict() of these fits read r["digits"] (see _as_uni()).
-    if r["robumethod"] == "clubSandwich"
-        dg = merge(_RDIGITS, something(_dig_nt(_fit_digits(x)), (;)), something(_dig_nt(get(kw, :digits, nothing)), (;)))
-        r["digits"] = RobustCore.get_digits(nothing, Dict{String,Any}(String(k) => v for (k, v) in pairs(dg)))
+    # R: .get.digits(digits, xdigits = x$digits, dmiss = missing(digits)): the digits of the fit, replaced by 'digits' if
+    # given; print(), anova() and predict() of a clubSandwich fit read r["digits"] also when the fit has none (see _as_uni())
+    xdig = _dig_nt(_fit_digits(x))
+    if xdig !== nothing || r["robumethod"] == "clubSandwich"
+        dg = merge(_RDIGITS, something(xdig, (;)), something(_dig_nt(get(kw, :digits, nothing)), (;)))
+        r["digits"] = Dict{String,Any}(String(k) => v for (k, v) in pairs(dg))
     end
     haskey(r, "b") || (r["b"] = copy(x.beta))
     return RobustRma(r, x)
