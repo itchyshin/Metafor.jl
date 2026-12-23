@@ -47,6 +47,9 @@ function funnel_trace(x; rec=nothing, yaxis::AbstractString="sei", xlim=nothing,
                       label=false, offset=0.4, refline2=nothing, level2=nothing, lty2=3.0, ci_res::Int=1000,
                       colci=nothing, colref=nothing, colbox=nothing, at_lab=nothing, legend=false, ni=nothing, wts_in=nothing,
                       fill=nothing, pch_fill=21.0, k_all=nothing, draw::Bool=false, file=nothing)
+    # R: funnel.rma() has no 'ni' argument (it is one of the '...' passed on to the graphics functions, which ignore it) and reads
+    # the sample sizes from x$ni; only funnel.default() (funnel_default_trace, which hands over a NamedTuple) takes 'ni'
+    x isa NamedTuple || (ni = nothing)
     r = rec === nothing ? Recorder() : rec
     yaxis in ("sei", "vi", "seinv", "vinv", "ni", "ninv", "sqrtni", "sqrtninv", "lni", "wi") ||
         throw(ArgumentError("'arg' should be one of “sei”, “vi”, “seinv”, “vinv”, “ni”, “ninv”, “sqrtni”, “sqrtninv”, “lni”, “wi”"))
