@@ -100,7 +100,13 @@ end
 
 Base.show(io::IO, ::MIME"text/plain", x::RmaMv) = print(io, rtext_mv(x; digits=_show_digits(io, x)))
 Base.show(io::IO, ::MIME"text/plain", x::Union{RmaLs,RmaMh,RmaPeto}) = print(io, rtext(x; digits=_show_digits(io, x)))
-Base.show(io::IO, ::MIME"text/plain", x::RmaUniSelmodel) = print(io, rtext_selmodel(x; digits=_show_digits(io, x)))
+Base.show(io::IO, ::MIME"text/plain", x::RmaUniSelmodel) = _print_sel(io, x, _show_digits(io, x))
+# R: selmodel() of a trimfill() result keeps the class of that result (unless it had to refit the model), and so the lines on it
+function _print_sel(io::IO, x::RmaUniSelmodel, d; showfit::Bool=false)
+    rx = getfield(x.uni, :rx)
+    rx isa TrimfillRma && _print_trimfill_head(io, rx, d)
+    print(io, rtext_selmodel(x; digits=d, showfit=showfit))
+end
 Base.show(io::IO, ::MIME"text/plain", x::AnovaLRT) =
     print(io, rtext(x; digits=_show_digits(io, get(getfield(x, :extra), :digits, nothing))))
 
@@ -161,7 +167,7 @@ end
 Base.show(io::IO, ::MIME"text/plain", s::SummaryRmaMv) =
     print(io, rtext_mv(getfield(s, :x); showfit=true, digits=_summary_digits(io, getfield(s, :x), getfield(s, :digits))))
 Base.show(io::IO, ::MIME"text/plain", s::SummarySelmodel) =
-    print(io, rtext_selmodel(getfield(s, :x); showfit=true, digits=_summary_digits(io, getfield(s, :x), getfield(s, :digits))))
+    _print_sel(io, getfield(s, :x), _summary_digits(io, getfield(s, :x), getfield(s, :digits)); showfit=true)
 
 # list(...) results of blup / ranef and friends (R: print.list.rma)
 function Base.show(io::IO, m::MIME"text/plain", x::RmaList)
@@ -319,6 +325,10 @@ Base.hasproperty(x::TrimfillRma, s::Symbol) = s in propertynames(x, true)
 # trimfill: R's print.rma.uni() of an rma.uni.trimfill object
 Base.show(io::IO, ::MIME"text/plain", x::TrimfillRma) = _print_trimfill(io, x, _show_digits(io, x["fit"]))
 function _print_trimfill(io::IO, x::TrimfillRma, d; showfit::Bool=false)
+    _print_trimfill_head(io, x, d)
+    _print_rma(io, x["fit"]; digits=d, showfit=showfit)
+end
+function _print_trimfill_head(io::IO, x::TrimfillRma, d)
     dd = d === nothing ? _RDIGITS : d
     println(io)
     println(io, "Estimated number of missing studies on the ", x["side"], " side: ", x["k0"], " (SE = ",
@@ -327,7 +337,6 @@ function _print_trimfill(io::IO, x::TrimfillRma, d; showfit::Bool=false)
         println(io, "Test of H0: no missing studies on the ", x["side"], " side:     ", repeat(" ", length(string(x["k0"]))),
                 "p-val ", _rfmtp(x["p.k0"], dd.pval; equal=true, sep=true))
     end
-    _print_rma(io, x["fit"]; digits=d, showfit=showfit)
 end
 
 # cumul: R's print.list.rma() (the columns before 'slab', in R's order)

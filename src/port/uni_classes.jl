@@ -17,7 +17,17 @@ _is_robust_uni(x) = x isa RmaUni && getfield(x, :rx) isa RobustRma
 _chk_notrobust_uni(x) = _is_robust_uni(x) && throw(ArgumentError(_notavail_msg("robust.rma")))
 
 _as_uni(x) = x
-_uni_replace(x::RmaUni, new) = RmaUni((haskey(new, f) ? new[f] : getfield(x, f) for f in fieldnames(RmaUni))...)
+# R copies on assignment: the new fit gets its own arrays, so that changing a result never changes the fit it was made from
+_own(v) = v
+_own(v::Union{AbstractArray,Dict}) = copy(v)
+_own(v::NamedTuple) = map(_own, v)
+# the fit with the fields in `new` replaced; the call and the digits of a fit are registered under the identity of `beta`
+function _uni_replace(x::RmaUni, new=(;))
+    res = RmaUni((haskey(new, f) ? new[f] : _own(getfield(x, f)) for f in fieldnames(RmaUni))...)
+    call0 = rcall(x)
+    call0 === nothing || (_FIT_CALLS[getfield(res, :beta)] = call0)
+    return _set_fit_digits!(res, _fit_digits(x))
+end
 function _as_uni(x::TrimfillRma)
     slab = x["slab"]
     return _uni_replace(x["fit"], (ids=collect(Int, x["ids"]), slab=slab isa AbstractVector{<:Integer} ? collect(Int, slab) : String.(slab),
@@ -30,12 +40,8 @@ function _as_uni(r::RobustRma)
     dd = r["dfs"]
     # R: one whole number, unless clubSandwich = TRUE (_rx_df)
     dfs = r["robumethod"] == "clubSandwich" || !(dd isa Real && isinteger(dd)) ? missing : Int(dd)
-    # the digits and the call of a fit are registered under the identity of `beta`: the robust fit has its own digits
-    beta = copy(x.beta)
-    res = _uni_replace(x, (beta=beta, se=fl(r["se"]), zval=fl(r["zval"]), pval=fl(r["pval"]), ci_lb=fl(r["ci.lb"]), ci_ub=fl(r["ci.ub"]),
+    res = _uni_replace(x, (se=fl(r["se"]), zval=fl(r["zval"]), pval=fl(r["pval"]), ci_lb=fl(r["ci.lb"]), ci_ub=fl(r["ci.ub"]),
                            vb=Matrix{Float64}(r["vb"]), QM=na(r["QM"]), QMdf=(x.m, dfs), QMp=na(r["QMp"]), test="t", dfs=dfs, s2w=1.0, rx=r))
-    call0 = rcall(x)
-    call0 === nothing || (_FIT_CALLS[beta] = call0)
     dig = _dig_nt(r["digits"])
     (_fit_digits(x) === nothing && all(==(4), dig)) || _set_fit_digits!(res, dig)
     return res

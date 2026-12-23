@@ -347,9 +347,9 @@ function _trimfill_body(x; side=nothing, estimator="L0", maxiter=100, ilim=nothi
         nnm = x.not_na isa AbstractVector{Bool} ? collect(x.not_na) : [i in x.not_na for i in 1:x.k_f]
         ni_out = ni_fill === nothing ? nothing : ni_fill[vcat(nnm, fill(true, k0i))]
     else
-        fit = x
+        fit = _uni_replace(x)          # its own copy of the arrays (uni_classes.jl)
         out["fill"] = fill(false, k)
-        out["ids"] = x.ids
+        out["ids"] = copy(x.ids)
         # R: with k0 = 0 the object keeps x$slab as it is (whole numbers 1:k when no labels were given) and x$slab.null
         out["slab"] = x.slab_null ? collect(x.ids) : string.(_slabs(x))
         out["slab.null"] = x.slab_null

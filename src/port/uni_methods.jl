@@ -884,7 +884,7 @@ Base.hasproperty(x::AnovaWald, s::Symbol) = s in propertynames(x, true) || s in 
 # R: class(x) of the fitted model, stored as the element 'class' of a Wald.btt test (14 Dec 2026: robust.rma and rma.uni.trimfill
 # objects have their own class vectors, see _uni_rclass() in uni_classes.jl)
 function _anova_rclass(x)
-    x isa RmaUniSelmodel && return ["rma.uni.selmodel", "rma.uni", "rma"]
+    x isa RmaUniSelmodel && return ["rma.uni.selmodel"; _uni_rclass(x.uni)]
     x isa RmaLs && return ["rma.ls", "rma.uni", "rma"]
     x isa RmaUni && return _uni_rclass(x)
     x isa RmaMv && return (_is_robust_mv(x) ? ["robust.rma", "rma", "rma.mv"] : ["rma.mv", "rma"])

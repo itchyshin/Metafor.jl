@@ -116,6 +116,7 @@ in R's `robust(res, cluster = study)`. Returns a [`RobustRma`](@ref) with R's na
 answers the fields of the fit (`r.tau2`) and displays as R's print() does.
 """
 function robust(x::RmaUni, cl=nothing; cluster=nothing, kw...)
+    x = _uni_replace(x)                # the result holds elements of the fit: its own copies (uni_classes.jl)
     r = _robust_dict_call(x, _robust_cluster(cl, cluster); kw...)
     # R: .get.digits(digits, xdigits = x$digits, dmiss = missing(digits)): the digits of the fit, replaced by 'digits' if given
     xdig = _dig_nt(_fit_digits(x))
