@@ -457,7 +457,8 @@ const _UTIL_LOG_MEASURES = ("RR", "OR", "MPORM", "PETO", "MPRR", "MPOR", "MPORC"
 The deterministic inputs that R's `emmprep()` passes to `emmeans::qdrg()`: coefficients and their var-cov matrix with
 `intrcpt` renamed to `(Intercept)`, the degrees of freedom (`Inf` for `test = "z"`, else the smallest `ddf`), `sigma = sqrt(tau2)`
 (0 when NA) and the back-transformation implied by the measure (`"log"`, `"logit"`, `"probit"`, `"sqrt"`, or `nothing`).
-Same errors as R (`coef.na`). The emmeans reference grid itself (emmeans(), contrast(), pairs(), joint_tests()) is not translated.
+Same errors as R (`coef.na`). The estimated marginal means are given by `emmeans(emmprep(x), spec)`; contrast(), pairs() and
+joint_tests() of the emmeans package are not translated.
 """
 function emmprep_args(x::Rma; df=nothing, sigma=nothing, tran=nothing)
     hasproperty(x, :coef_na) && any(x.coef_na) && throw(ErrorException("Cannot use function when some redundant predictors were dropped from the model."))

@@ -26,7 +26,7 @@ on demand (without it a warning is issued and only the layout is returned); `fil
 `"fit"`, `"prec"`, `"vi"`, `"resid"`, `"rstandard"`, `"abs.resid"`, `"abs.rstandard"` (partial names are matched);
 `decreasing=true` reverses a vector `order`. `pch`, `psize`, `colout` and `colci` can be vectors of the length of the
 original data set, `shade` can be a logical or numeric vector, and `addpred` can be a number (counted as `true` unless
-0, as in R). Not translated: `fonts` and `tabfig`.
+0, as in R). Not translated: `tabfig`.
 """
 forest(x::RmaUni; draw::Bool=true, kwargs...) = forest_trace(x; draw=draw, kwargs...)
 # R: forest.rma() refuses location-scale fits (.chkclass(..., notav="rma.ls"))
