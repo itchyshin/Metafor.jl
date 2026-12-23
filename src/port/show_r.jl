@@ -527,6 +527,10 @@ function Base.show(io::IO, ::MIME"text/plain", x::RFrame)
     EscalcMethods._print_df(io, String.(x.rownames), String.(x.names), cols; table=false)
 end
 Base.show(io::IO, x::RFrame) = show(io, MIME"text/plain"(), x)
+# the conv_*() results: print.escalc() or print.data.frame()
+Base.show(io::IO, m::MIME"text/plain", x::HelperFrame) =
+    "escalc" in x.cls && haskey(x.attrs, "yi.names") ? show(io, m, _hf_escalc(x)) : show(io, m, Reshape._as_frame(x))
+Base.show(io::IO, x::HelperFrame) = show(io, MIME"text/plain"(), x)
 
 # R: print.confint.rma() and print.list.confint.rma() of confint(<selmodel fit>)
 Base.show(io::IO, m::MIME"text/plain", x::SelmodelConfint) = _print_confint2(io, x; digits=_show_digits(io, x.digits))

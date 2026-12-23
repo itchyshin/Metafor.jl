@@ -824,8 +824,17 @@ end
 # R's forest.default(x, vi, ...) and funnel.default(yi, vi, ...): `vi` may be given by position or by name
 _up_vi(vi, kwargs) = vi === nothing && haskey(kwargs, :vi) ? (kwargs[:vi], Base.structdiff(values(kwargs), NamedTuple{(:vi,)})) :
                      (vi, values(kwargs))
+# R: attr(yi, "slab"), attr(yi, "measure") and attr(yi, "ni") of an escalc() column, for the arguments that are not given
+function _up_yattr(yi, kwargs, map)
+    yi isa EscalcMethods.ECol || return kwargs
+    a = EscalcMethods.attributes(yi)
+    val(nm) = nm == "measure" && a[nm] isa AbstractVector ? first(a[nm]) : a[nm]
+    nt = (; (arg => val(nm) for (nm, arg) in map if haskey(a, nm) && !haskey(kwargs, arg) && (nm == "measure" || length(a[nm]) == length(yi)))...)
+    return merge(nt, kwargs)
+end
 function forest(x::AbstractVector{<:Union{Missing,Real}}, vi=nothing; draw::Bool=true, kwargs...)
     vi, kwargs = _up_vi(vi, kwargs)
+    kwargs = _up_yattr(x, kwargs, ("slab" => :slab, "measure" => :measure))
     vi === nothing && !any(k -> k in (:sei, :ci_lb, :ci_ub), keys(kwargs)) &&
         throw(ErrorException("Must specify the 'vi' or 'sei' argument (or 'ci.lb' and 'ci.ub')."))
     forest_default_trace(_up_vec(x); vi=vi === nothing ? nothing : _up_vec(vi), draw=draw, kwargs...)
@@ -843,6 +852,7 @@ end
 function funnel(x::AbstractVector{<:Union{Missing,Real}}, vi=nothing; draw::Bool=true, kwargs...)
     vi, kwargs = _up_vi(vi, kwargs)
     vi === nothing && !any(k -> k == :sei, keys(kwargs)) && throw(ErrorException("Must specify the 'vi' or 'sei' argument."))
+    kwargs = _up_yattr(x, kwargs, ("slab" => :slab, "measure" => :yi_measure, "ni" => :ni))
     funnel_default_trace(_up_vec(x); vi=vi === nothing ? nothing : _up_vec(vi), draw=draw, kwargs...)
 end
 funnel(x::Escalc; draw::Bool=true, kwargs...) =

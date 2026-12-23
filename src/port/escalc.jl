@@ -1933,8 +1933,8 @@ end
 _es_framecol(v) = v isa Union{HFactor,Reshape.RFactor} ?
     EsFactor(v.levels, Union{Missing,String}[ismissing(c) ? missing : v.levels[c] for c in v.codes]) : _es_colv(v)
 es_frame(d::HelperFrame) =
-    EsFrame(EsCol[EsCol(n, _es_framecol(v), Pair{String,Any}[k => a[k] for k in sort!(collect(keys(a)))]) for (n, v, a) in zip(d.names, d.cols, d.colattrs)];
-            rownames=d.rownames, rn_int=d.rownames === nothing, attrs=Pair{String,Any}[k => d.attrs[k] for k in sort!(collect(keys(d.attrs)))])
+    EsFrame(EsCol[EsCol(n, _es_framecol(v), Pair{String,Any}[k => deepcopy(a[k]) for k in sort!(collect(keys(a)))]) for (n, v, a) in zip(d.names, d.cols, d.colattrs)];
+            rownames=d.rownames, rn_int=d.rownames === nothing, attrs=Pair{String,Any}[k => deepcopy(d.attrs[k]) for k in sort!(collect(keys(d.attrs)))])
 es_frame(d::Reshape.RFrame) =
     EsFrame(EsCol[EsCol(n, _es_framecol(v)) for (n, v) in zip(Reshape._make_unique(d.names), d.columns)]; rownames=d.rownames,
             rn_int=all(s -> occursin(r"^[0-9]+$", s), d.rownames))
@@ -2204,7 +2204,7 @@ function escalc(measure=_NoMeasure(); yi=nothing, vi=nothing, sei=nothing, data=
         ss !== nothing && (sl = sl[ss])
         any(x -> ismissing(x) || (x isa AbstractFloat && isnan(x)), sl) && _fail("NAs in study labels.")
         if length(unique(sl)) < length(sl)
-            sl = _es_make_unique(String[string(x) for x in sl])
+            sl = _es_make_unique(String[_slabtext(x) for x in sl])
         end
         slab = sl
     end

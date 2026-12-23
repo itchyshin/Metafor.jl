@@ -717,7 +717,7 @@ function cbind(args...; deparse_level=1, kwargs...)   # R: deparse.level is not 
         push!(items, (String(k), v))
     end
     isempty(items) && _fail("no arguments")
-    frames = Any[(nm, a isa Escalc ? _asframe(a) : a) for (nm, a) in items]
+    frames = Any[(nm, _argframe(a)) for (nm, a) in items]
     nr = maximum(it -> it[2] isa EscalcFrame ? nrow(it[2]) : length(it[2]), frames)
     names = String[]; cols = Any[]; cattrs = Dict{String,Any}[]
     rn = nothing; rnkind = :auto
@@ -787,7 +787,7 @@ of the first argument, rebuild the `ni` and `slab` attributes of each `yi` varia
 argument has them; `slab` made unique), and give row names as `rbind.data.frame` does.
 """
 function rbind(args...)
-    fr = EscalcFrame[a isa Escalc ? _asframe(a) : a for a in args]
+    fr = EscalcFrame[_argframe(a) for a in args]
     isempty(fr) && _fail("no arguments")
     f1 = fr[1]
     nm1 = getfield(f1, :_names)
@@ -1070,11 +1070,12 @@ function _fun_mean(narm::Bool)
 end
 
 # default fun3: the most frequent value (ties: the last one in sorted order)
-function _fun_mode(narm::Bool)
+function _fun_mode(narm::Bool, levels=nothing)
     x -> begin
         vals = narm ? String[a for a in x if !ismissing(a)] : x
         hasna = !narm && any(ismissing, vals)
-        keys_ = sort(unique(String[a for a in vals if !ismissing(a)]); lt=_rcoll_lt)
+        # (table() of a factor has its levels in their order)
+        keys_ = levels === nothing ? sort(unique(String[a for a in vals if !ismissing(a)]); lt=_rcoll_lt) : levels
         cnt = Dict(k => count(v -> !ismissing(v) && v == k, vals) for k in keys_)   # (missing == k is missing, not false)
         tab = Pair{Union{Missing,String},Int}[k => cnt[k] for k in keys_]
         hasna && push!(tab, missing => count(ismissing, vals))
@@ -1287,7 +1288,7 @@ function aggregate(x0::Union{EscalcFrame,Escalc}; cluster=nothing, time=nothing,
         rs = Any[]
         for g in groups
             v = c isa EFactor ? Union{Missing,String}[c[a] for a in g] : _take(c, g)
-            push!(rs, f(v))
+            push!(rs, fun === nothing && c isa EFactor ? _fun_mode(narm[2], c.levels)(v) : f(v))
         end
         col = _results_col(rs)
         T == "factor" && (col = EFactor(col))
@@ -1491,6 +1492,9 @@ _dig_to_nt(d) = d
 function _ef(x::Escalc)
     f = x.frame
     f === nothing && return EscalcFrame(x)
+    return _ef(f, ["escalc", "data.frame"])    # R: removing or re-adding 'yi' does not change the class
+end
+function _ef(f, cls::Vector{String})
     names = String[c.name for c in f.cols]
     cols = Any[c.v isa EsFactor ? EFactor(c.v.vals; levels=c.v.levels, ordered=c.v.ordered) : c.v for c in f.cols]
     cattrs = Dict{String,Any}[]
@@ -1505,7 +1509,6 @@ function _ef(x::Escalc)
     for (k, v) in f.attrs
         at[k] = k == "digits" ? _dig_to_nt(v) : v
     end
-    cls = ["escalc", "data.frame"]    # R: removing or re-adding 'yi' does not change the class
     EscalcFrame(names, cols; colattrs=cattrs, rn=f.rownames,
                 rnkind=es_rownames_auto(f) ? :auto : f.rn_int ? :int : :chr, attrs=at, class=cls)
 end
@@ -1639,8 +1642,13 @@ _PM._fit_data(x::EscalcFrame) = _PM._fit_data(_esframe(x))
 _PM._fit_colattrs(x::EscalcFrame, name::AbstractString) = _PM._fit_colattrs(_esframe(x), name)
 # the conv_*() functions return a HelperFrame of R's class "escalc"
 aggregate(x::_PM.HelperFrame; kwargs...) = aggregate(_PM._hf_escalc(x); kwargs...)
-cbind(x::_PM.HelperFrame, args...; kwargs...) = cbind(_PM._hf_escalc(x), args...; kwargs...)
-rbind(x::_PM.HelperFrame, args...; kwargs...) = rbind(_PM._hf_escalc(x), args...; kwargs...)
+cbind(x::_PM.HelperFrame, args...; kwargs...) = _wrap(cbind(_argframe(x), args...; kwargs...))
+rbind(x::_PM.HelperFrame, args...; deparse_level=1) = _wrap(rbind(_argframe(x), args...))
+# an argument of cbind() and rbind(): the data frames of the package as an EscalcFrame
+_argframe(a) = a
+_argframe(a::Escalc) = _asframe(a)
+_argframe(a::_PM.HelperFrame) = _ef(_PM.es_frame(copy(a)), copy(a.cls))
+_argframe(a::_PM.Reshape.RFrame) = _ef(_PM.es_frame(a), ["data.frame"])
 
 Base.show(io::IO, ::MIME"text/plain", x::Escalc; kwargs...) = print_escalc(io, x; kwargs...)
 Base.show(io::IO, x::Escalc) = print_escalc(io, x)

@@ -77,13 +77,13 @@ _len(c) = length(c)
 nrow(d::RFrame) = isempty(d.columns) ? length(d.rownames) : _len(d.columns[1])
 ncol(d::RFrame) = length(d.columns)
 Base.size(d::RFrame) = (nrow(d), ncol(d))
-Base.names(d::RFrame) = d.names
+Base.names(d::RFrame) = copy(d.names)
 Base.getindex(d::RFrame, name::AbstractString) = d.columns[findfirst(==(String(name)), d.names)]
 Base.getindex(d::RFrame, name::Symbol) = d[String(name)]
 Base.haskey(d::RFrame, name) = String(name) in d.names
 Base.copy(d::RFrame) = RFrame(copy(d.names), copy(d.columns), copy(d.rownames))
 
-_take(c::RFactor, idx) = RFactor(c.levels, Union{Missing,Int}[i === nothing ? missing : c.codes[i] for i in idx])
+_take(c::RFactor, idx) = RFactor(copy(c.levels), Union{Missing,Int}[i === nothing ? missing : c.codes[i] for i in idx])
 _take(c::MatrixColumn, idx) = MatrixColumn(eltype(c)[c.v[i] for i in idx])
 function _take(c::AbstractVector, idx)
     out = Vector{Union{eltype(c),Missing}}(undef, length(idx))

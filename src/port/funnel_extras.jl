@@ -245,6 +245,7 @@ function fit_ni(x)
     if x isa Union{RmaMh,RmaPeto,RmaGlmm}
         return collect(Float64, x.ni_f)
     end
+    x isa RmaUniSelmodel && return fit_ni(x.uni)
     c = rcall(x)
     c === nothing && return nothing
     data = c[:data]

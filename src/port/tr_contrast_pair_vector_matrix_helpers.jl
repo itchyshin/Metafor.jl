@@ -102,7 +102,7 @@ function contrmat(data=nothing; grp1=nothing, grp2=nothing, last=nothing, shorte
     cn = check ? Reshape._make_names(lvls; unique=true) : copy(lvls)
 
     if append   # cbind.data.frame: duplicated names are kept
-        return Reshape.RFrame(vcat(df.names, cn), vcat(copy(df.columns), Any[X[:, j] for j in axes(X, 2)]),
+        return Reshape.RFrame(vcat(df.names, cn), vcat(Any[deepcopy(c) for c in df.columns], Any[X[:, j] for j in axes(X, 2)]),
                               copy(df.rownames))
     end
     Reshape.RArray(X; dimnames=(string.(1:n), cn))

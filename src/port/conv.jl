@@ -255,7 +255,7 @@ function _escalc_gen(x::HelperFrame, yn, vn, measure)
     iy = colindex(out, yn); iv = colindex(out, vn)
     out.cols[iy] = _vf2m(yi); out.cols[iv] = _vf2m(vi)
     out.colattrs[iy] = copy(out.colattrs[iy]); out.colattrs[iy]["measure"] = measure
-    out.attrs = Dict{String,Any}("digits" => _ESC_DIGITS)
+    out.attrs = Dict{String,Any}("digits" => deepcopy(_ESC_DIGITS))
     old_yn = get(x.attrs, "yi.names", String[]); old_vn = get(x.attrs, "vi.names", String[])
     yns = unique(vcat([yn], collect(String.(old_yn)))); vns = unique(vcat([vn], collect(String.(old_vn))))
     out.attrs["yi.names"] = filter(in(out.names), yns)
@@ -295,7 +295,7 @@ function conv_wald(; out=nothing, ci_lb=nothing, ci_ub=nothing, zval=nothing, pv
     x, has_data = _workframe(data)
     yin, vin = _yivinames(x, var_names)
 
-    outv, _ = _getcv("out", out, x); lb, _ = _getcv("ci.lb", ci_lb, x); ub, _ = _getcv("ci.ub", ci_ub, x)
+    outv, outattrs = _getcv("out", out, x); lb, _ = _getcv("ci.lb", ci_lb, x); ub, _ = _getcv("ci.ub", ci_ub, x)
     zv, _ = _getcv("zval", zval, x); pv, _ = _getcv("pval", pval, x); nn, _ = _getcv("n", n, x)
     lev, _ = _getcv("level", level, x; default=95)
     inc, _ = _getcv("include", include, x; numeric=false)
@@ -323,6 +323,8 @@ function conv_wald(; out=nothing, ci_lb=nothing, ci_ub=nothing, zval=nothing, pv
         x = _newframe(k, [yin, vin])
     end
     _put!(x, yin, outv, replace)
+    # R: x[[yi.name]] <- out takes the attributes of 'out' (measure, slab, ni), which sapply(out, transf) drops
+    replace == "complete" && !(transf isa Function) && (x.colattrs[colindex(x, yin)] = deepcopy(outattrs))
     # ni attribute
     ia = colattr(x, yin)
     if haskey(ia, "ni")

@@ -100,7 +100,7 @@ HelperFrame(names, cols; rownames=nothing, attrs=Dict{String,Any}(), cls=["data.
     HelperFrame(String.(names), Any[c for c in cols], [Dict{String,Any}() for _ in cols], rownames,
                 Dict{String,Any}(attrs), String.(cls))
 Base.copy(f::HelperFrame) = HelperFrame(copy(f.names), Any[copy(c) for c in f.cols],
-    [copy(a) for a in f.colattrs], f.rownames === nothing ? nothing : copy(f.rownames), copy(f.attrs), copy(f.cls))
+    [deepcopy(a) for a in f.colattrs], f.rownames === nothing ? nothing : copy(f.rownames), deepcopy(f.attrs), copy(f.cls))
 hnrow(f::HelperFrame) = isempty(f.cols) ? 0 : length(f.cols[1])
 hncol(f::HelperFrame) = length(f.cols)
 hasname(f::HelperFrame, nm) = nm in f.names
@@ -634,11 +634,11 @@ function _to_frame(data)
     # R: the 'yi' column of an escalc() result carries measure, slab and ni, which the conv.*() functions keep and use
     for (i, nm) in enumerate(f.names)
         a = _fit_yattr(data, nt, nm)
-        a === nothing || (f.colattrs[i] = Dict{String,Any}(a))
+        a === nothing || (f.colattrs[i] = Dict{String,Any}(k => deepcopy(v) for (k, v) in a))
     end
     if data isa Union{Escalc,EsFrame,EscalcMethods.EscalcFrame}
         for (k, v) in es_frame(data).attrs
-            k in ("yi.names", "vi.names") && (f.attrs[k] = v)
+            k in ("yi.names", "vi.names") && (f.attrs[k] = copy(v))
         end
         haskey(f.attrs, "yi.names") && (f.cls = ["escalc", "data.frame"])
     end

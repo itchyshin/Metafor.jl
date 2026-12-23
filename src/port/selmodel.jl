@@ -885,7 +885,7 @@ end
 # R: a selection model inherits from "rma.uni" and is accepted: its estimates, tau^2 and log-likelihood take the place of
 # those of the fit
 function selmodel(x::RmaUniSelmodel; ni=x.ni, kwargs...)
-    obj = ProfileLikelihoodSel.selobj(x)
+    obj = deepcopy(ProfileLikelihoodSel.selobj(x))
     _set_fit_digits!(obj, _fit_digits(x))
     res = _selmodel_fit(obj; ni=ni, kwargs...)
     _record_fit_call!(res, selmodel, (x,), (; (k => v for (k, v) in kwargs if v !== nothing)...))
@@ -928,13 +928,17 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     # when the base fit uses supported weighting and variance controls.
     rstart_ok = _selr_on() && !(type_ == "stepfun" && decreasing) && _selr_supported_start(x)
     if !(meth in ("FE", "EE", "CE", "ML"))
+        # R: x$yi keeps its attributes measure and ni, and slab when no study was left out for missing values
+        slab_ = all(x.not_na) ? x.slab : nothing
+        ni_ = fit_ni(x); ni_ === nothing || (ni_ = ni_[x.not_na])
         x = try
             with_logger(NullLogger()) do
                 # R passes x$X with its column names, so the refit keeps the names of the coefficients
                 rma_uni(x.yi, x.vi; weights=x.weights,
                         mods=NamedTuple{Tuple(Symbol.(x.coefnames))}(Tuple(collect(c) for c in eachcol(x.X))),
                         intercept=false, method="ML", weighted=x.weighted,
-                        test=x.test, level=x.level, tau2=(x.tau2_fix ? x.tau2 : nothing), control=_fullcontrol(x), skipr2=true)
+                        test=x.test, level=x.level, tau2=(x.tau2_fix ? x.tau2 : nothing), control=_fullcontrol(x), skipr2=true,
+                        measure=x.measure, slab=slab_, ni=ni_)
             end
         catch
             error("Could not refit input model using method='ML'.")

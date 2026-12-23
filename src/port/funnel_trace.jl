@@ -19,6 +19,8 @@ const _PLOT_FUNNEL_YLAB = Dict("sei" => "Standard Error", "vi" => "Variance", "s
 function _plot_fit_subset(x, kall::Integer)
     # rma.mh / rma.peto fits record no call; their `ids` are the positions of the fit's studies in the original data set
     (x isa RmaMh || x isa RmaPeto) && return length(x.ids) == kall ? nothing : collect(Int, x.ids)
+    # (the 'subset' argument of selmodel() is another one)
+    x isa RmaUniSelmodel && return length(x.ids) == kall ? nothing : collect(Int, x.ids)
     c = rcall(x)
     c === nothing && return nothing
     sub = c[:subset]

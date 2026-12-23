@@ -34,14 +34,14 @@ end
 function _as_rmalist(x::Leave1outRma)
     ex = get(_L1O_EXTRA, getfield(x, :estimate), (;))
     dig = get(ex, :digits, nothing)
-    return RmaList(merge(_nt(x), dig === nothing ? (;) : (digits=dig,), (; transf=get(ex, :transf, false) === true)), "list.rma")
+    return RmaList(merge(_nt(x), dig === nothing ? (;) : (digits=deepcopy(dig),), (; transf=get(ex, :transf, false) === true)), "list.rma")
 end
 
 # cumul() (R class c("list.rma", "cumul.rma")): the columns before 'slab' in R's order, then slab and transf
 function _as_rmalist(x::CumulRma)
     ks = [k for k in _CUMUL_COLS if haskey(x, k)]
     nt = NamedTuple{Tuple(Symbol.(replace.(ks, "." => "_")))}(Tuple(Float64.(x[k]) for k in ks))
-    dig = haskey(x, "digits") ? (digits=x["digits"],) : (;)
+    dig = haskey(x, "digits") ? (digits=deepcopy(x["digits"]),) : (;)
     return RmaList(merge(nt, (slab=string.(x["slab"]),), dig, (transf=get(x, "transf", false) === true,)), "list.rma")
 end
 
