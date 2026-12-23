@@ -574,7 +574,9 @@ function _f_eval(n, data, k)
         (length(n[3]) == 1 && !(n[3][1] isa Tuple && n[3][1][1] === :named)) ||
             throw(NotImplementedInPort("'$(_f_deparse(n))' is not supported: in a formula $f() takes one argument."))
         fn = Dict("log" => log, "exp" => exp, "sqrt" => sqrt, "abs" => abs, "log10" => log10, "log2" => log2, "log1p" => log1p, "sin" => sin,
-                  "cos" => cos, "tanh" => tanh, "floor" => floor, "ceiling" => ceil, "round" => round)[f]
+                  "cos" => cos, "tanh" => _ctanh, "floor" => floor, "ceiling" => ceil, "round" => round)[f]
+        # (tanh() is the C library's, as in R: Julia's own tanh differs from it in the last bit for about 1 argument in 5, which
+        # moves the end point of a location-scale fit by up to 1e-7 in a standard error)
         # R: NaN outside the domain, where Julia throws (sin(Inf) is NaN); round() is half to even, as in Julia
         return Float64[(x < 0 && f in ("log", "sqrt", "log10", "log2")) || (f == "log1p" && x < -1) || (f in ("sin", "cos") && isinf(x)) ? NaN : fn(x) for x in _f_eval(n[3][1], data, k)]
     elseif n[2] in _F_CMP
