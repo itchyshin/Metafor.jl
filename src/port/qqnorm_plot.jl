@@ -50,32 +50,37 @@ function _plot_resid_mhpeto(x::Union{RmaMh,RmaPeto}, type::Symbol, slab)
     (resid=resid, se=se, z=resid ./ se, slab=slabv)
 end
 
+# R: the arguments of `...` that name graphics parameters of the plot (limits, labels, title)
+_plot_qqnorm_ex(xlim, ylim, xlab, ylab, main) =
+    (; (k => v for (k, v) in pairs((xlim=xlim, ylim=ylim, xlab=xlab, ylab=ylab, main=main)) if v !== nothing)...)
+
 # the common body (R repeats it in the three methods)
+# `ex`: the graphics arguments R passes on in `...` (xlim, ylim, xlab, ylab, main), recorded with every call that gets them
 function _plot_qqnorm_body(r::Recorder, z, slabs, k, pch, col, bg, grid, gridcol, lty, label, offset, pos; env=nothing,
-                         envcol=_grey(-0.15))
-    sav = qqnorm!(r, z; pch=pch, col=col, bg=bg, bty="l")
+                         envcol=_grey(-0.15), ex::NamedTuple=(;))
+    sav = qqnorm!(r, z; pch=pch, col=col, bg=bg, bty="l", ex...)
     ord = sortperm(z)
     slabs = slabs[ord]
     if env !== nothing
-        polygon!(r; x=vcat(env[1], reverse(env[3])), y=vcat(env[2], reverse(env[4])), col=envcol, border=missing)
-        lines!(r, env[1], env[2]; lty=lty[2])
-        lines!(r, env[3], env[4]; lty=lty[2])
+        polygon!(r; x=vcat(env[1], reverse(env[3])), y=vcat(env[2], reverse(env[4])), col=envcol, border=missing, ex...)
+        lines!(r, env[1], env[2]; lty=lty[2], ex...)
+        lines!(r, env[3], env[4]; lty=lty[2], ex...)
     end
     if grid === true
         grid!(r; col=gridcol)
-        box!(r; bty="l")
+        box!(r; bty="l", ex...)
     end
-    abline!(r; a=0.0, b=1.0, lty=lty[1])
-    points!(r, sav.x, sav.y; pch=pch, col=col, bg=bg)
+    abline!(r; a=0.0, b=1.0, lty=lty[1], ex...)
+    points!(r, sav.x, sav.y; pch=pch, col=col, bg=bg, ex...)
     ((label isa AbstractString && label == "none") || label === false) && return sav
     ((label isa AbstractString && label == "all") || label === true) && (label = k)
     if label isa AbstractString && env !== nothing        # R: label points outside the envelope ("out", or any other text)
         pos_x = sav.x[ord]; pos_y = sav.y[ord]
         for i in 1:k
             (pos_y[i] < env[2][i] || pos_y[i] > env[4][i]) || continue
-            pos <= 4 ? text!(r, pos_x[i], pos_y[i], slabs[i]; pos=float(pos), offset=offset) :
-            pos == 13 ? text!(r, pos_x[i], pos_y[i], slabs[i]; pos=(pos_x[i] - pos_y[i] >= 0 ? 1.0 : 3.0), offset=offset) :
-            pos == 24 ? text!(r, pos_x[i], pos_y[i], slabs[i]; pos=(pos_x[i] - pos_y[i] <= 0 ? 2.0 : 4.0), offset=offset) : nothing
+            pos <= 4 ? text!(r, pos_x[i], pos_y[i], slabs[i]; pos=float(pos), offset=offset, ex...) :
+            pos == 13 ? text!(r, pos_x[i], pos_y[i], slabs[i]; pos=(pos_x[i] - pos_y[i] >= 0 ? 1.0 : 3.0), offset=offset, ex...) :
+            pos == 24 ? text!(r, pos_x[i], pos_y[i], slabs[i]; pos=(pos_x[i] - pos_y[i] <= 0 ? 2.0 : 4.0), offset=offset, ex...) : nothing
         end
     end
     if label isa Number
@@ -88,11 +93,11 @@ function _plot_qqnorm_body(r::Recorder, z, slabs, k, pch, col, bg, grid, gridcol
         for i in 1:k
             if sum(dev .> dev[i]) < label
                 if pos <= 4
-                    text!(r, pos_x[i], pos_y[i], slabs[i]; pos=float(pos), offset=offset)
+                    text!(r, pos_x[i], pos_y[i], slabs[i]; pos=float(pos), offset=offset, ex...)
                 elseif pos == 13
-                    text!(r, pos_x[i], pos_y[i], slabs[i]; pos=(pos_x[i] - pos_y[i] >= 0 ? 1.0 : 3.0), offset=offset)
+                    text!(r, pos_x[i], pos_y[i], slabs[i]; pos=(pos_x[i] - pos_y[i] >= 0 ? 1.0 : 3.0), offset=offset, ex...)
                 elseif pos == 24
-                    text!(r, pos_x[i], pos_y[i], slabs[i]; pos=(pos_x[i] - pos_y[i] <= 0 ? 2.0 : 4.0), offset=offset)
+                    text!(r, pos_x[i], pos_y[i], slabs[i]; pos=(pos_x[i] - pos_y[i] <= 0 ? 2.0 : 4.0), offset=offset, ex...)
                 end
             end
         end
@@ -113,13 +118,14 @@ and sample quantiles) plus `trace` and `fig`. For `RmaMh`/`RmaPeto` fits `slab` 
 `envelope=true` (R's default, also implied by `label="out"`) adds the pseudo confidence envelope from `reps` simulated
 normal samples. The samples come from this package's copy of R's random number generator, so `seed = s` gives the
 envelope that R draws with `seed = s` (or after `set.seed(s)`); without `seed` the generator continues from its current
-state, as R's does. `smooth=true` smooths the two envelope lines with Friedman's super smoother ([`r_supsmu`](@ref),
+state, as R's does. `xlim`, `ylim`, `xlab`, `ylab` and `main` are the graphics arguments that R passes on through `...`. `smooth=true` smooths the two envelope lines with Friedman's super smoother ([`r_supsmu`](@ref),
 R's `supsmu()`), with `bass` controlling the smoothness. `rec` adds the calls to an existing recorder (used by
 [`plot_rma`](@ref) with `qqplot = true`).
 """
 function qqnorm(y::RmaUni; type::Union{Symbol,AbstractString}=:rstandard, pch=21, col=nothing, bg=nothing, grid=false, envelope=true,
                 level=nothing, bonferroni::Bool=false, reps::Int=1000, smooth::Bool=true, bass=0, label=false,
-                offset=0.3, pos::Int=13, lty=nothing, seed=nothing, rec=nothing, draw::Bool=true, file=nothing)
+                offset=0.3, pos::Int=13, lty=nothing, seed=nothing, xlim=nothing, ylim=nothing, xlab=nothing, ylab=nothing, main=nothing,
+                rec=nothing, draw::Bool=true, file=nothing)
     type = Symbol(type)
     type in (:rstandard, :rstudent) || throw(ArgumentError("'arg' should be one of “rstandard”, “rstudent”"))   # R: match.arg()
     y.k == 1 && throw(ErrorException("Stopped because k = 1."))
@@ -137,7 +143,8 @@ function qqnorm(y::RmaUni; type::Union{Symbol,AbstractString}=:rstandard, pch=21
     draw_env = envelope === true || envelope isa AbstractString
     env = draw_env ? _plot_envelope(y, y.k, level === nothing ? y.level : level, bonferroni, reps, seed, smooth, bass) : nothing
     sav = _plot_qqnorm_body(r, zi, slabs, y.k, pch, col, bg, grid, gridcol, lty, label, offset, pos;
-                          env=env, envcol=envelope isa AbstractString ? envelope : _grey(-0.15))
+                          env=env, envcol=envelope isa AbstractString ? envelope : _grey(-0.15),
+                          ex=_plot_qqnorm_ex(xlim, ylim, xlab, ylab, main))
     fig = draw ? render_trace(r.calls; file=file) : nothing
     (x=sav.x, y=sav.y, trace=r.calls, fig=fig)
 end
@@ -153,7 +160,8 @@ line through the origin with slope 1. There is no pseudo confidence envelope for
 Returns R's value as `x`, `y` (theoretical and sample quantiles) plus `trace` and `fig`.
 """
 function qqnorm(y::Union{RmaMh,RmaPeto}; slab=nothing, type::Union{Symbol,AbstractString}=:rstandard, pch=21, col=nothing, bg=nothing, grid=false,
-                label=false, offset=0.3, pos::Int=13, rec=nothing, draw::Bool=true, file=nothing)
+                label=false, offset=0.3, pos::Int=13, xlim=nothing, ylim=nothing, xlab=nothing, ylab=nothing, main=nothing,
+                rec=nothing, draw::Bool=true, file=nothing)
     type = Symbol(type)
     type in (:rstandard, :rstudent) || throw(ArgumentError("'arg' should be one of “rstandard”, “rstudent”"))   # R: match.arg()
     y.k == 1 && throw(ErrorException("Stopped because k = 1."))
@@ -165,7 +173,8 @@ function qqnorm(y::Union{RmaMh,RmaPeto}; slab=nothing, type::Union{Symbol,Abstra
     grid isa AbstractString && (gridcol = grid; grid = true)
     res = _plot_resid_mhpeto(y, type, slab)
     keep = .!isnan.(res.z)
-    sav = _plot_qqnorm_body(r, res.z[keep], _slabs(res)[keep], y.k, pch, col, bg, grid, gridcol, ["solid", "solid"], label, offset, pos)
+    sav = _plot_qqnorm_body(r, res.z[keep], _slabs(res)[keep], y.k, pch, col, bg, grid, gridcol, ["solid", "solid"], label, offset, pos;
+                          ex=_plot_qqnorm_ex(xlim, ylim, xlab, ylab, main))
     fig = draw ? render_trace(r.calls; file=file) : nothing
     (x=sav.x, y=sav.y, trace=r.calls, fig=fig)
 end

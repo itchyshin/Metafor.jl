@@ -181,7 +181,11 @@ function _plot_panel!(M, ax, trace; sc=1.0)
             ux = extrema(x); uy = extrema(y)
             usr = [ux[1] - 0.04 * (ux[2] - ux[1]), ux[2] + 0.04 * (ux[2] - ux[1]),
                    uy[1] - 0.04 * (uy[2] - uy[1]), uy[2] + 0.04 * (uy[2] - uy[1])]
-            xlab = "Theoretical Quantiles"; ylab = "Sample Quantiles"; bty = get(a, "bty", "o")
+            # R: xlim / ylim passed on to qqnorm() set the plot region (extended by 4 percent on each side)
+            if haskey(a, "xlim"); lx = _plot_num(a["xlim"]); usr[1] = lx[1] - 0.04 * (lx[2] - lx[1]); usr[2] = lx[2] + 0.04 * (lx[2] - lx[1]); end
+            if haskey(a, "ylim"); ly = _plot_num(a["ylim"]); usr[3] = ly[1] - 0.04 * (ly[2] - ly[1]); usr[4] = ly[2] + 0.04 * (ly[2] - ly[1]); end
+            xlab = haskey(a, "xlab") ? _plot_label(M, a["xlab"]) : "Theoretical Quantiles"
+            ylab = haskey(a, "ylab") ? _plot_label(M, a["ylab"]) : "Sample Quantiles"; bty = get(a, "bty", "o")
             main = haskey(a, "main") ? _plot_label(M, a["main"]) : "Normal Q-Q Plot"      # R's qqnorm default
         elseif c.fn == "axis"
             side = Int(a["side"])
