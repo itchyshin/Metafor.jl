@@ -17,7 +17,7 @@ module PermutestLs
 
 using Logging
 using ..Metafor
-using ..Metafor: RmaLs, rma_uni, _set_btt, _perm_pvals, _each_uperm, _row_classes_sorted, _match_arg,
+using ..Metafor: RmaLs, rma_uni, _set_btt, _perm_pvals, _perm_exact_int, _perm_iter_check, _each_uperm, _row_classes_sorted, _match_arg,
                      _nanmean_pred, RRngCore
 
 export permutest_ls
@@ -158,10 +158,11 @@ function permutest_ls(x::RmaLs; exact=false, iter=1000, btt=nothing, att=nothing
     if !skip_beta
         X_exact = exact === true; X_iter = iter
         if X_exact || X_exact_iter <= X_iter
-            X_exact = true; X_iter = Int(X_exact_iter)
+            X_exact = true; X_iter = _perm_exact_int(X_exact_iter, " of the location model")
         end
         X_exact || draw_seed!()
         nc = x.int_only ? 1 : p
+        _perm_iter_check(X_iter)
         zp = fill(NaN, X_iter, nc); bp = fill(NaN, X_iter, nc); QMp_ = fill(NaN, X_iter)
         st!(i, r) = (bp[i, :] = r.beta; zp[i, :] = r.zval; QMp_[i] = _qm(r.QM); nothing)
         # R quirk: as.data.frame(X)[order(...),] drops a one-column X to a vector; X[perm,] then fails
@@ -217,11 +218,12 @@ function permutest_ls(x::RmaLs; exact=false, iter=1000, btt=nothing, att=nothing
     if !skip_alpha
         Z_exact = exact === true; Z_iter = iter
         if Z_exact || Z_exact_iter <= Z_iter
-            Z_exact = true; Z_iter = Int(Z_exact_iter)
+            Z_exact = true; Z_iter = _perm_exact_int(Z_exact_iter, " of the scale model")
         end
         Z_exact || draw_seed!()
         # R quirk: a one-column Z loses its dimension in R's sorting step, so Z[perm,] fails
         size(Zm, 2) == 1 && throw(ArgumentError("incorrect number of dimensions"))
+        _perm_iter_check(Z_iter)
         zap = fill(NaN, Z_iter, q); ap = fill(NaN, Z_iter, q); QSp_ = fill(NaN, Z_iter)
         sta!(i, r) = (ap[i, :] = r.alpha; zap[i, :] = r.zval_alpha; QSp_[i] = _qm(r.QS); nothing)
         if Z_exact

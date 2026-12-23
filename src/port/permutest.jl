@@ -108,6 +108,15 @@ function _each_uperm(f, cnt::Vector{Int})
     rec(1)
 end
 
+# R stops when the matrix of the permutation results cannot have that many rows (its limit is the largest integer)
+_perm_iter_check(n) = n > typemax(Int32) && throw(ArgumentError("Number of iterations requested too large."))
+# `what`: "" or " of the location model" / " of the scale model"
+function _perm_exact_int(n, what)
+    isinf(n) && throw(ArgumentError("Too many iterations required for an exact permutation test$what."))
+    _perm_iter_check(n)
+    return Int(n)
+end
+
 function _perm_exact_iter(x::RmaUni)
     x.int_only && return 2.0^x.k
     classes = _row_classes(x.X)
@@ -231,9 +240,9 @@ function permutest(x::RmaUni; exact=false, iter=1000, btt=nothing, permci=false,
     X_iter = iter
     if X_exact || X_exact_iter <= X_iter
         X_exact = true
-        X_iter = isfinite(X_exact_iter) ? Int(X_exact_iter) : throw(ArgumentError("Too many iterations required for an exact permutation test."))
+        X_iter = _perm_exact_int(X_exact_iter, "")
     end
-    X_iter == Inf && throw(ArgumentError("Too many iterations required for an exact permutation test."))
+    _perm_iter_check(X_iter)
     # random draws come from this version of R's generator unless an AbstractRNG is passed as `rng`
     # (the earlier non-R path). As in R, a seed is drawn first (as.integer(runif(1)*2e9)) and used when
     # `seed` is not given.
