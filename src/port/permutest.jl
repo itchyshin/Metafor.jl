@@ -141,7 +141,7 @@ _isna(v) = ismissing(v) || isnan(v)
 # `obs` is the observed statistic the permuted ones are compared with: in R a comparison with an NA is NA, so every term
 # is dropped and the mean of nothing is NaN (R's NA/NaN p-value), not 0.
 function _nanmean_pred(v::AbstractVector, pred; obs=0.0)
-    isnan(obs) && return NaN
+    (ismissing(obs) || isnan(obs)) && return NaN
     s = 0; n = 0
     for e in v
         isnan(e) && continue
