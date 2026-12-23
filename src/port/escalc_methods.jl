@@ -361,7 +361,7 @@ Base.copy(x::EscalcFrame) = EscalcFrame(copy(getfield(x, :_names)), copy(getfiel
     [_copyattrs(d) for d in getfield(x, :_colattrs)], copy(getfield(x, :_rn)), getfield(x, :_rnkind),
     _copyattrs(getfield(x, :_attrs)), copy(getfield(x, :_class)))
 # an attribute dictionary with its own vectors
-_copyattrs(d::Dict{String,Any}) = Dict{String,Any}(k => v isa AbstractArray ? copy(v) : v for (k, v) in d)
+_copyattrs(d::Dict{String,Any}) = Dict{String,Any}(k => v isa Array ? copy(v) : v for (k, v) in d)
 
 const _FIELDS = (:_names, :_cols, :_colattrs, :_rn, :_rnkind, :_attrs, :_class)
 _colidx(x::EscalcFrame, name::AbstractString) = findfirst(==(String(name)), getfield(x, :_names))

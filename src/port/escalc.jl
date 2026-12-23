@@ -2241,7 +2241,7 @@ function escalc(measure=_NoMeasure(); yi=nothing, vi=nothing, sei=nothing, data=
     end
     local dat::EsFrame
     if has_data && append
-        dat = EsFrame(EsCol[EsCol(c.name, copy(c.v), Pair{String,Any}[k => v isa AbstractArray ? copy(v) : v for (k, v) in c.attrs]) for c in dframe.cols], copy(dframe.rownames), dframe.rn_int, Pair{String,Any}[], dframe.rn_explicit)
+        dat = EsFrame(EsCol[EsCol(c.name, copy(c.v), Pair{String,Any}[k => v isa Array ? copy(v) : v for (k, v) in c.attrs]) for c in dframe.cols], copy(dframe.rownames), dframe.rn_int, Pair{String,Any}[], dframe.rn_explicit)
         has(nm) = any(c -> c.name == nm, dat.cols)
         colv(nm) = dat.cols[findfirst(c -> c.name == nm, dat.cols)].v
         yi_rep = (replace || !has(vn1)) ? trues(k) : Bool[ismissing(x) || (x isa Number && isnan(x)) for x in colv(vn1)]
