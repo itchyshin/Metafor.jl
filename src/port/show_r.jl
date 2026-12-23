@@ -317,9 +317,8 @@ end
 Base.hasproperty(x::TrimfillRma, s::Symbol) = s in propertynames(x, true)
 
 # trimfill: R's print.rma.uni() of an rma.uni.trimfill object
-function Base.show(io::IO, ::MIME"text/plain", x::TrimfillRma)
-    fit = x["fit"]
-    d = _show_digits(io, fit)
+Base.show(io::IO, ::MIME"text/plain", x::TrimfillRma) = _print_trimfill(io, x, _show_digits(io, x["fit"]))
+function _print_trimfill(io::IO, x::TrimfillRma, d; showfit::Bool=false)
     dd = d === nothing ? _RDIGITS : d
     println(io)
     println(io, "Estimated number of missing studies on the ", x["side"], " side: ", x["k0"], " (SE = ",
@@ -328,7 +327,7 @@ function Base.show(io::IO, ::MIME"text/plain", x::TrimfillRma)
         println(io, "Test of H0: no missing studies on the ", x["side"], " side:     ", repeat(" ", length(string(x["k0"]))),
                 "p-val ", _rfmtp(x["p.k0"], dd.pval; equal=true, sep=true))
     end
-    _print_rma(io, fit; digits=d)
+    _print_rma(io, x["fit"]; digits=d, showfit=showfit)
 end
 
 # cumul: R's print.list.rma() (the columns before 'slab', in R's order)
@@ -343,30 +342,6 @@ end
 # robust() of an rma.uni fit: R's print.rma.uni() of a robust.rma object
 _rtext_of(x::RobustRma, d) = sprint(_print_robust_uni, getfield(x, :fit), x, d)
 
-# R: a robust.rma object inherits from the class of the fit, so coef(), vcov(), predict(), anova() and the other
-# methods of the fit work on it, with the cluster-robust var-cov matrix and t / F tests on its degrees of freedom.
-# The same here: the fit with its tests replaced by the robust ones. For clubSandwich=true the degrees of freedom
-# differ between coefficients and are not whole numbers; coef(), vcov(), confint() and the other methods that read the stored
-# tests do not cover that case.
-# `cs = true` (anova() and predict(): they work out the tests and degrees of freedom afresh from the clubSandwich state, see
-# robust_cs.jl) leaves the degrees of freedom of the fit missing; nothing reads them there.
-function _robust_as_fit(r::RobustRma; cs::Bool=false)
-    x = getfield(r, :fit)
-    x isa RmaUni || throw(ArgumentError("Method not available for this robust() result."))
-    dd = r["dfs"]
-    cs && (dd = missing)
-    (dd isa Missing || (dd isa Real && isinteger(dd))) ||
-        throw(NotImplementedInPort("Methods for robust() results with clubSandwich=TRUE (Satterthwaite degrees of freedom) are not available; the results are in the fields of the object."))
-    dfs = dd isa Missing ? missing : Int(dd)
-    fl(v) = Float64[float(z) for z in (v isa AbstractArray ? vec(v) : [v])]
-    qm = r["QM"]; qmp = r["QMp"]
-    ov = Dict{Symbol,Any}(:se => fl(r["se"]), :zval => fl(r["zval"]), :pval => fl(r["pval"]), :ci_lb => fl(r["ci.lb"]), :ci_ub => fl(r["ci.ub"]),
-                          :vb => Matrix{Float64}(r["vb"]), :QM => (qm === nothing ? missing : float(qm)), :QMdf => (x.m, dfs),
-                          :QMp => (qmp === nothing ? missing : float(qmp)), :test => "t", :dfs => dfs, :s2w => 1.0)
-    res = RmaUni((haskey(ov, f) ? ov[f] : getfield(x, f) for f in fieldnames(RmaUni))...)
-    _set_fit_digits!(res, _fit_digits(x))
-    return res
-end
 # R: robust() has methods for rma.uni and rma.mv fits only; the other classes stop
 robust(x::RmaLs, cl=nothing; kw...) = throw(ArgumentError("Method not available for objects of class \"rma.ls\"."))
 robust(x::RmaUniSelmodel, cl=nothing; kw...) = throw(ArgumentError("Method not available for objects of class \"rma.uni.selmodel\"."))
@@ -388,23 +363,13 @@ InfluenceFamily.cumul(x::RmaGlmm; kwargs...) = throw(ArgumentError(_r_nomethod_m
 _notavail_msg(cls) = "Method not available for objects of class \"$cls\"."
 for f in (:regtest, :tes, :fsn, :hettest)
     @eval $f(x::RmaUniSelmodel, args...; kwargs...) = throw(ArgumentError(_notavail_msg("rma.uni.selmodel")))
-    @eval $f(x::RobustRma, args...; kwargs...) = throw(ArgumentError(_notavail_msg("robust.rma")))
 end
 tes(x::RmaGlmm, args...; kwargs...) = throw(ArgumentError(_notavail_msg("rma.glmm")))
 hettest(x::RmaGlmm, args...; kwargs...) = throw(ArgumentError(_notavail_msg("rma.glmm")))
 # R: llplot() takes a measure; given a model object it stops in .chkclass(class(measure), notap = "rma", type = "Function")
-_llplot_cls(x) = x isa RobustRma ? "robust.rma" : x isa RmaUniSelmodel ? "rma.uni.selmodel" : x isa RmaLs ? "rma.ls" : x isa RmaGlmm ? "rma.glmm" :
+_llplot_cls(x) = x isa RmaUni ? _uni_rclass(x)[1] : x isa RmaUniSelmodel ? "rma.uni.selmodel" : x isa RmaLs ? "rma.ls" : x isa RmaGlmm ? "rma.glmm" :
                  x isa RmaMv ? "rma.mv" : x isa RmaMh ? "rma.mh" : x isa RmaPeto ? "rma.peto" : "rma.uni"
-llplot(x::Union{Rma,RobustRma}, args...; kwargs...) = throw(ArgumentError("Function not applicable to objects of class \"$(_llplot_cls(x))\"."))
-
-# R: confint.rma.uni() on a robust.rma object: the random-effects part is that of the fit, `fixed = TRUE` gives the
-# cluster-robust confidence intervals
-confint(r::RobustRma; kw...) = confint(_robust_as_fit(r); kw...)
-coef(r::RobustRma; kw...) = coef(_robust_as_fit(r); kw...)
-vcov(r::RobustRma; kw...) = vcov(_robust_as_fit(r); kw...)
-# R: for robust(clubSandwich = TRUE) fits anova() and predict() work out the tests and degrees of freedom afresh (robust_cs.jl)
-predict(r::RobustRma; kw...) = (c = _cs_ctx(r); c === nothing ? predict(_robust_as_fit(r); kw...) : predict(_robust_as_fit(r; cs=true); kw..., _cs=c))
-anova(r::RobustRma; kw...) = (c = _cs_ctx(r); _anova_setclass(c === nothing ? anova(_robust_as_fit(r); kw...) : anova(_robust_as_fit(r; cs=true); kw..., _cs=c), ["robust.rma", "rma", "rma.uni"]))   # R: class(x) is c("robust.rma", "rma", "rma.uni")
+llplot(x::Rma, args...; kwargs...) = throw(ArgumentError("Function not applicable to objects of class \"$(_llplot_cls(x))\"."))
 
 # R: summary(<robust.rma>) is summary.rma(), whose print adds the fit statistics to print.rma.uni()
 """
@@ -419,30 +384,17 @@ end
 Base.summary(r::RobustRma; digits=nothing) = SummaryRobust(r, digits)
 function Base.show(io::IO, ::MIME"text/plain", s::SummaryRobust)
     r = getfield(s, :r); fit = getfield(r, :fit)
-    _print_robust_uni(io, fit, r, _summary_digits(io, fit, getfield(s, :digits)); showfit=true)
+    _print_robust_uni(io, fit, r, _summary_digits(io, _as_uni(r), getfield(s, :digits)); showfit=true)
 end
 Base.show(io::IO, s::SummaryRobust) = show(io, getfield(s, :r))
+Base.getproperty(s::SummaryRobust, n::Symbol) = n in (:r, :digits) ? getfield(s, n) : getproperty(getfield(s, :r), n)
+Base.propertynames(s::SummaryRobust, private::Bool=false) = propertynames(getfield(s, :r), private)
 # R: coef(summary(<robust.rma>)) is coef.summary.rma(): the coefficient table as a data frame (t-test columns, df per coefficient)
 function coef(s::SummaryRobust; kwargs...)
     r = getfield(s, :r); x = getfield(r, :fit)
     fl(v) = Float64[float(z) for z in (v isa AbstractArray ? vec(v) : [v])]
     return _coef_table(x.coefnames, fl(x.beta), fl(r["se"]), fl(r["zval"]), fl(r["pval"]), fl(r["ci.lb"]), fl(r["ci.ub"]), "t", r["dfs"])
 end
-
-# trimfill(): R's rma.uni.trimfill object is the rma.uni fit of the data with the filled studies (class c("rma.uni.trimfill",
-# "rma.uni", "rma")), so the methods of rma.uni fits work on it. Here they go to that fit (element "fit"). funnel(),
-# forest() and print() have their own methods for the result.
-for f in (:coef, :vcov, :predict, :confint, :fitted, :residuals, :rstandard, :rstudent, :hatvalues, :weights,
-          :influence, :cooks_distance, :dfbetas, :leave1out, :cumul, :blup, :ranef, :fitstats, :logLik, :deviance, :AIC,
-          :BIC, :nobs, :ranktest, :regtest, :baujat, :radial, :qqnorm, :model_matrix)
-    isdefined(@__MODULE__, f) || continue
-    fn = getfield(@__MODULE__, f)
-    fn isa Function || continue
-    @eval (::$(typeof(fn)))(x::TrimfillRma, args...; kw...) = $fn(x["fit"], args...; kw...)
-end
-
-# R: class(x) of a trimfill object is c("rma.uni.trimfill", "rma.uni", "rma"); the btt test stores it as the element 'class'
-anova(x::TrimfillRma, args...; kw...) = _anova_setclass(anova(x["fit"], args...; kw...), ["rma.uni.trimfill", "rma.uni", "rma"])
 
 # leave1out(): R's print.list.rma(), with the digits of the result and without the 'se' column after a transformation
 Base.show(io::IO, ::MIME"text/plain", x::Leave1outRma) =
@@ -475,7 +427,7 @@ function _print_robust_uni(io::IO, fit, r, digits; showfit::Bool=false)
     end
     se = Float64.(r["se"]); zval = Float64.(r["zval"]); pval = Float64.(r["pval"])
     cn = ["estimate", "se", "tval", "df", "pval", "ci.lb", "ci.ub"]
-    dd = r["ddf"]; ddf = round.(dd isa Number ? fill(float(dd), p) : Float64.(dd); digits=2)
+    dd = r["ddf"]; ddf = round.(length(dd) == 1 ? fill(float(first(dd)), p) : Float64.(dd); digits=2)   # R: data.frame() recycles one value (coef_test = "saddlepoint": NA)
     cols = Vector{String}[_mv_fx(beta, d.est), _mv_fx(se, d.se), _mv_fx(zval, d.test), [_rnum(v) for v in ddf],
                           [_rfmtp(v, d.pval) for v in pval], _mv_fx(Float64.(r["ci.lb"]), d.ci), _mv_fx(Float64.(r["ci.ub"]), d.ci)]
     for j in 2:7                                                       # R: .addfootsym(res.table, 2:7, footsym[1])

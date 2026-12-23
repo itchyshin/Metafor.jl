@@ -416,7 +416,7 @@ end
 R: anova(x, btt=<list>) / anova(x, att=<list>): one Wald test per element of the list (a vector of integer
 vectors or of coefficient names); `adjust` applies p.adjust() across the tests.
 """
-function anova_list(x::Rma; btt=nothing, att=nothing, adjust=nothing, digits=nothing, fixed::Bool=false, _cs=nothing)
+function anova_list(x::Rma; btt=nothing, att=nothing, adjust=nothing, digits=nothing, fixed::Bool=false, _cs=_cs_ctx(x))
     (btt === nothing) == (att === nothing) && throw(ArgumentError("Specify a list for either 'btt' or 'att'."))
     specs = btt === nothing ? att : btt
     sav = AnovaWald[btt === nothing ? anova(x; att=s, digits=digits, fixed=fixed) : anova(x; btt=s, digits=digits, fixed=fixed, _cs=_cs)

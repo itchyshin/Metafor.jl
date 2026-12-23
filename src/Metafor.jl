@@ -180,6 +180,7 @@ include("port/robust_cs.jl")     # anova() and predict() of robust(clubSandwich 
 include("port/cumul_bridge.jl")  # cumul results accepted by plot_cumul and forest_cumul_trace
 include("port/plots_glmm.jl")    # forest, regplot and labbe for rma.glmm fits; baujat stub
 include("port/emmprep.jl")       # emmprep(): reference grid (EmmGrid) and emmeans() for rma.uni, rma.ls, rma.mv, rma.glmm fits
+include("port/uni_classes.jl")   # rma.uni methods on trimfill() and robust() results (R: classes on top of rma.uni); after all methods are defined
 export contrmat, pairmat, vec2mat
 export deltamethod, DeltaMethod, coef_deltamethod, vcov_deltamethod, print_deltamethod, se, se_rma
 export formula_rma, model_matrix_rma, update_rma, simulate_rma, update_formula, deparse_formula, fit_call, RmaCall,

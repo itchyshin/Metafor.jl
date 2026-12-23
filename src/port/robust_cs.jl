@@ -26,6 +26,9 @@ function _cs_ctx(r::RobustRma)
     return CSCtx(_cs_state_quiet(F, r["cluster"], r["vbest"]), String(r["coef_test"]), String(r["wald_test"]))
 end
 
+_cs_ctx(x) = nothing
+_cs_ctx(x::RmaUni) = (r = getfield(x, :rx); r isa RobustRma ? _cs_ctx(r) : nothing)
+
 function _cs_ctx(x::RmaMv)
     rb = x.robust
     (rb === nothing || rb.robumethod != "clubSandwich" || !hasproperty(rb, :csfit)) && return nothing

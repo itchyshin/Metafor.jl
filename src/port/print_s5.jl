@@ -198,7 +198,7 @@ _istest(x) = x.test in ("knha", "adhoc", "t")
 
 function _coef_table(x::RmaUni, d; signif::Bool=true)
     t = _istest(x)
-    ddf = x.dfs isa Missing ? fill(NaN, x.p) : fill(float(x.dfs), x.p)
+    ddf = x.dfs isa Missing ? fill(NaN, x.p) : x.dfs isa AbstractVector ? _recycle_r(x.dfs, x.p) : fill(float(x.dfs), x.p)
     cn = ["estimate", "se", t ? "tval" : "zval"]
     cols = [[_rfmtx(v, d.est) for v in x.beta], [_rfmtx(v, d.se) for v in x.se], [_rfmtx(v, d.test) for v in x.zval]]
     t && (push!(cn, "df"); push!(cols, [_rnum(round(v; digits=2)) for v in ddf]))
@@ -299,10 +299,15 @@ struct SummaryRma
 end
 SummaryRma(x::RmaUni) = SummaryRma(x, nothing)
 Base.summary(x::RmaUni; digits=nothing) = SummaryRma(x, digits)
-Base.getproperty(s::SummaryRma, n::Symbol) = getproperty(getfield(s, :x), n)
-Base.propertynames(s::SummaryRma, private::Bool=false) = propertynames(getfield(s, :x), private)
-Base.show(io::IO, ::MIME"text/plain", s::SummaryRma) = _print_rma(io, getfield(s, :x); showfit=true, digits=_summary_digits(io, getfield(s, :x), getfield(s, :digits)))
-Base.show(io::IO, s::SummaryRma) = show(io, getfield(s, :x))
+# the object R's summary.rma() was given: the fit, or the trimfill() result it stands for (uni_classes.jl)
+_summary_obj(s::SummaryRma) = (x = getfield(s, :x); something(getfield(x, :rx), x))
+Base.getproperty(s::SummaryRma, n::Symbol) = getproperty(_summary_obj(s), n)
+Base.propertynames(s::SummaryRma, private::Bool=false) = propertynames(_summary_obj(s), private)
+function Base.show(io::IO, ::MIME"text/plain", s::SummaryRma)
+    x = getfield(s, :x); d = _summary_digits(io, x, getfield(s, :digits))
+    getfield(x, :rx) isa TrimfillRma ? _print_trimfill(io, getfield(x, :rx), d; showfit=true) : _print_rma(io, x; showfit=true, digits=d)
+end
+Base.show(io::IO, s::SummaryRma) = show(io, _summary_obj(s))
 
 # ---------------------------------------------------------------- escalc
 

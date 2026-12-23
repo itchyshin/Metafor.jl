@@ -51,6 +51,7 @@ function _tr_rclass(x)
     x isa RmaPeto && return ["rma.peto", "rma"]
     x isa RmaMh && return ["rma.mh", "rma"]
     if x isa RmaUni
+        getfield(x, :rx) === nothing || return _uni_rclass(x)
         m = x.model
         return m == "rma.uni" ? ["rma.uni", "rma"] : [m, "rma.uni", "rma"]
     end
