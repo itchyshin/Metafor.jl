@@ -136,3 +136,84 @@ end
         end
     end
 end
+
+@testset "8 tanh() in a formula is the C library's tanh, as in R" begin
+    # R 5.3-4 evaluates tanh() with the C library, which is correctly rounded for these arguments; Julia's own tanh is not (it
+    # differs in the last bit for about 1 argument in 5) and that moved the end point of a location-scale fit by up to 1e-7 in a
+    # standard error. Fits: rma(yi, vi, mods = ~ x, scale = <formula>, method = "REML") on two small data sets (the data set 2
+    # has missing values); R's alpha and se.alpha in hexadecimal. The numbers are compared exactly on macOS arm64 only.
+    function rd(p)
+        L = readlines(p); hdr = split(L[1], ","); rows = [split(l, ",") for l in L[2:end]]
+        col(h) = [r[findfirst(==(h), hdr)] for r in rows]
+        num(h) = Union{Missing,Float64}[x == "" ? missing : parse(Float64, x) for x in col(h)]
+        (yi=num("yi"), vi=num("vi"), x=num("x"), z=num("z"), tanh=num("tanh"),
+         b=Union{Missing,Bool}[x == "" ? missing : x == "TRUE" for x in col("b")],
+         g=Metafor.EsFactor(["a", "b", "c", "u"], Union{Missing,String}[x == "" ? missing : String(x) for x in col("g")], false))
+    end
+    D = [rd(joinpath(@__DIR__, "formula_round5_d1.csv")), rd(joinpath(@__DIR__, "formula_round5_d2.csv"))]
+    hx(s) = parse.(Float64, split(s, ";"))
+    cases = [("tanh(tanh)", 1, "intrcpt|tanh(tanh)", "-0x1.4578cead7e36fp+1;-0x1.1c8153f975b3dp+0", "0x1.2f79698f70fd9p-1;0x1.94ff708ed26d9p+0"),
+             ("+I(x^2) %in% tanh(x)", 2, "intrcpt|I(x^2):tanh(x)", "-0x1.9065355d22f03p+1;-0x1.35556c328cec2p+0", "0x1.c37ef9a294cafp-1;0x1.aa9aed1c2caafp+0"),
+             ("tanh(x)*g", 2, "intrcpt|tanh(x)|gb|gc|tanh(x):gb|tanh(x):gc",
+              "-0x1.572b6b63fa851p+1;-0x1.7b62284459ccbp+0;-0x1.06878ad976508p+1;-0x1.2c83124240f7ap+2;-0x1.31442f2717e01p+1;0x1.c3dc1f9a8e2ap+2",
+              "0x1.60b7af798836bp+0;0x1.2dde739a7efa1p+1;0x1.2c735401321b5p+2;0x1.b3ac6bf1a8c86p+2;0x1.6abc036a383e1p+2;0x1.0da9744410157p+3"),
+             ("+z/I(b)/I(b)+tanh(tanh)", 1, "intrcpt|z|tanh(tanh)|z:I(b)TRUE", "0x1.84c23b79adb4bp-3;-0x1.605c88f862675p-1;-0x1.41e219d1314cfp-1;-0x1.1a25b1b5f83ecp-1",
+              "0x1.f6473b0123dcfp+0;0x1.2c8e1ddcdbfc8p-1;0x1.b1743d7970f5p+0;0x1.0450930825ae5p-1")]
+    for (f, ds, names, al, sa) in cases
+        @testset "$f" begin
+            d = D[ds]
+            fit = quiet(() -> rma_uni(d.yi, d.vi; mods="~ x", scale="~ " * f, data=d, method="REML"))
+            @test join(fit.alphanames, "|") == names
+            if ARM
+                @test fit.alpha == hx(al)
+                @test fit.se_alpha == hx(sa)
+            else
+                @test isapprox(fit.alpha, hx(al); rtol=1e-5)
+                @test isapprox(fit.se_alpha, hx(sa); rtol=1e-5)
+            end
+        end
+    end
+end
+
+@testset "6 arguments that a method does not use are warned about, as R does (.chkdots)" begin
+    # R 5.3-4 (r6.R, r6f.R of the evidence folder): one warning "Extra argument ('x') disregarded." for each call below.
+    # (R repeats the warning of confint() of rma.ls and rma.mv fits once per component it profiles; that is not copied.)
+    dd = (yi=es.yi, vi=es.vi, ablat=Float64.(dat.ablat), trial=dat.trial)
+    fit = rma_uni(dd.yi, dd.vi)
+    fitls = quiet(() -> rma_uni(dd.yi, dd.vi; scale="~ ablat", data=dd))
+    fitmv = quiet(() -> rma_mv(dd.yi, dd.vi; random="~ 1 | trial", data=dd))
+    fitmh = rma_mh(; tab..., measure="RR")
+    fitpt = rma_peto(; tab...)
+    w(n) = "Extra argument ('$n') disregarded."
+    @test_logs (:warn, w("tau2")) confint(fit; tau2=1.0, fixed=true)
+    @test_logs (:warn, w("alpha")) confint(fit; alpha=1)
+    @test_logs confint(fit; fixed=true, random=false)
+    @test_logs confint(fit; xlim=[0.0, 2.0])
+    @test_logs (:warn, "Argument 'parm' (currently) ignored.") (:warn, w("foo")) confint(fit; parm=1, foo=2)
+    @test_logs (:warn, w("random")) confint(fitls; fixed=true, random=false)
+    @test_logs (:warn, w("random")) confint(fitmv; fixed=true, random=false)
+    @test_logs (:warn, w("random")) confint(fitmh; random=true)
+    @test_logs (:warn, w("fixed")) confint(fitmh; fixed=true)
+    @test_logs (:warn, w("type")) confint(fitmh; type="PL")
+    @test_logs (:warn, w("foo")) confint(fitpt; foo=1)
+    @test_logs confint(fitmh)
+    @test_logs (:warn, w("tau2.val")) predict(fit; tau2_val=-1.0)
+    @test_logs (:warn, w("foo")) predict(fit; foo=1)
+    @test_logs (:warn, w("newscale")) predict(fit; newscale=1.0)
+    @test_logs (:warn, w("addz")) predict(fit; addz=true)
+    @test_logs predict(fit; verbose=true)
+    @test_logs predict(fit; hetvar=0.1)
+    @test_logs predict(fit; tau2_levels=1)
+    @test_logs (:warn, w("foo")) predict(fitls; foo=1)
+    @test_logs (:warn, w("verbose")) predict(fitls; verbose=true)
+    @test_logs (:warn, w("hetvar")) predict(fitls; hetvar=1.0)
+    @test_logs (:warn, "Extra arguments ('tau2.levels', 'gamma2.levels') disregarded.") predict(fitls; tau2_levels=1, gamma2_levels=2)
+    @test_logs (:warn, w("foo")) predict(fitmv; foo=1)
+    @test_logs predict(fitmv; verbose=true)
+    @test_logs (:warn, w("foo")) predict(fitmh; foo=1)
+    @test_logs predict(fitmh; transf=exp)
+    @test_logs (:warn, w("method")) update(fitmh; method="ML")
+    @test_logs (:warn, w("method")) update(fitpt; method="ML")
+    @test_logs (:warn, w("foo")) rma_mh(; tab..., measure="RR", foo=1)
+    @test_logs (:warn, "Extra arguments ('foo', 'bar') disregarded.") rma_peto(; tab..., foo=1, bar=2)
+end

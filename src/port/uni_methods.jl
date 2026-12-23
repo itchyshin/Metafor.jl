@@ -179,9 +179,21 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
         (hetvar isa Real || (hetvar isa AbstractArray && eltype(hetvar) <: Real)) ||
             throw(ArgumentError("Argument 'hetvar' must be a numeric vector."))
     else
-        ls && hetvar !== nothing && @warn "Extra argument ('hetvar') disregarded."
         hetvar = nothing
     end
+    # R: what predict.rma / predict.rma.ls has no use for falls into '...' and is warned about (.chkdots). predict.rma takes
+    # hetvar, tau2.levels and gamma2.levels (the last two are for rma.mv fits) but not newscale or addz; predict.rma.ls takes
+    # newscale and addz but not verbose, hetvar, tau2.levels or gamma2.levels.
+    ex = String[]
+    if ls
+        verbose === false || push!(ex, "verbose")
+        append!(ex, [replace(string(k), "_" => ".") for k in keys(kwargs)])
+    else
+        newscale === nothing || push!(ex, "newscale")
+        addz && push!(ex, "addz")
+        append!(ex, [replace(string(k), "_" => ".") for k in keys(kwargs) if !(k in (:hetvar, :tau2_levels, :gamma2_levels))])
+    end
+    _warn_extra(ex)
     adjust isa Bool || throw(ArgumentError("Argument 'adjust' must be a logical."))
     alpha = _level(level === nothing ? x.level : level)     # R: .level() on the stored value as well
     transf === false && (transf = nothing)
@@ -454,9 +466,29 @@ Confidence intervals (R: `confint.rma.uni`, `.rma.mh`, `.rma.peto`, `.rma.ls`). 
 `type` "qp" (default), "pl", "ht", "wald", "wald.log", "wald.sqrt", "genq" (default for GENQ/GENQM fits) and
 optionally the coefficients (`fixed=true`). `control` may set `tol`, `maxiter`, `tau2_min`, `tau2_max`; `xlim` sets the search range.
 """
-function confint(x::Rma; level=nothing, fixed::Bool=false, random::Bool=true, control=nothing, type=nothing, parm=nothing,
+function confint(x::Rma; level=nothing, fixed=nothing, random=nothing, control=nothing, type=nothing, parm=nothing,
                  transf=nothing, targs=nothing, xlim=nothing, digits=nothing, verbose=false, alpha=nothing, kwargs...)
     parm === nothing || @warn "Argument 'parm' (currently) ignored."
+    # R: an argument that the method of this class does not have falls into '...' and is warned about (once here; R repeats the
+    # warning for each component it then profiles). rma.uni has no 'alpha'; rma.ls has no 'random' and no 'type'; rma.mh and
+    # rma.peto have only parm, level, digits, transf and targs. 'time', 'xlim', 'extint' (and 'code1', 'code2') are R's hidden options.
+    ex = String[]
+    if _ismhp(x)
+        for (k, v) in (("fixed", fixed), ("random", random), ("control", control), ("type", type), ("xlim", xlim),
+                       ("verbose", verbose === false ? nothing : verbose), ("alpha", alpha))
+            v === nothing || push!(ex, k)
+        end
+        hidden = (:time,)
+    elseif x isa RmaLs
+        random === nothing || push!(ex, "random"); type === nothing || push!(ex, "type")
+        hidden = (:time, :xlim, :extint, :code1, :code2)
+    else
+        alpha === nothing || push!(ex, "alpha")
+        hidden = (:time, :xlim, :extint)
+    end
+    append!(ex, [replace(string(k), "_" => ".") for k in keys(kwargs) if !(k in hidden)])
+    _warn_extra(ex)
+    fixed === nothing && (fixed = false); random === nothing && (random = true)
     transf === false && (transf = nothing)
     digits === nothing && (digits = _fit_digits(x))          # R: digits default x$digits
     if x isa RmaLs
@@ -2144,3 +2176,9 @@ cooks_distance(x::Rma; btt=nothing, na_action="na.omit") = invoke(influence, Tup
 """
 dfbetas(x::Rma; na_action="na.omit") = invoke(influence, Tuple{Rma}, x; na_action=na_action, measure="dfbetas", _fn="dfbetas")
 
+# R: .chkdots(): the arguments that fell into '...' and are not used, in one warning (R's wording, argument names with dots)
+function _warn_extra(names)
+    isempty(names) && return nothing
+    @warn "Extra argument" * (length(names) > 1 ? "s " : " ") * "(" * join(["'$n'" for n in names], ", ") * ") disregarded."
+    return nothing
+end

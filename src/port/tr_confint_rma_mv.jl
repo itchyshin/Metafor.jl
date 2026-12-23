@@ -290,8 +290,15 @@ R: `confint(x)` for an `rma.mv` fit (`confint.rma.mv`): profile-likelihood CIs f
 components, and Wald-type CIs for the coefficients with `fixed=true`. `refit` may supply the refitting function;
 by default the model is refitted from the stored design.
 """
-function confint(x::RmaMv; refit=nothing, random::Bool=true, type=nothing, kwargs...)
-    type === nothing || @warn "Argument 'type' is not used for rma.mv models."
+function confint(x::RmaMv; refit=nothing, random=nothing, type=nothing, kwargs...)
+    # R: confint.rma.mv has no 'random' and no 'type'; they fall into '...' and are warned about (once here; R repeats the
+    # warning for each component it then profiles). 'time', 'xlim', 'extint', 'code1' and 'code2' are R's hidden options.
+    ex = String[]
+    random === nothing || push!(ex, "random"); type === nothing || push!(ex, "type")
+    append!(ex, [replace(string(k), "_" => ".") for k in keys(kwargs)
+                 if !(k in (:time, :xlim, :extint, :code1, :code2, :parm, :level, :fixed, :sigma2, :tau2, :rho, :gamma2, :phi,
+                            :digits, :transf, :targs, :verbose, :control))])
+    _warn_extra(ex)
     fixed = get(kwargs, :fixed, false)
     named = any(k -> k in (:sigma2, :tau2, :rho, :gamma2, :phi), keys(kwargs))
     rf = refit === nothing ? ((fixed && !named) ? (; kw...) -> x : _cmv_default_refit(x)) : refit
@@ -349,6 +356,8 @@ function _predict_rma_mv_r(x::RmaMv; newmods=nothing, intercept=nothing, tau2_le
             @warn "Arguments 'tau2.levels' and 'gamma2.levels' ignored when specifying the 'hetvar' argument."
         end
     end
+    # R: predict.rma has no 'newscale' or 'addz' (and the other names it does not know), which are warned about; 'verbose' is its own
+    _warn_extra([replace(string(k), "_" => ".") for k in keys(kwargs) if k !== :verbose])
     pt = predtype === nothing ? (pi_type === nothing ? "default" : lowercase(String(pi_type))) : lowercase(String(predtype))
     core = _rd_predict_core(x; newmods=newmods, intercept=intercept, tau2_levels=tau2_levels, gamma2_levels=gamma2_levels,
                             level=level, adjust=adjust, pi_type=pt, newvi=newvi, hetvar=hetvar)

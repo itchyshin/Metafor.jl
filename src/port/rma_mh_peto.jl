@@ -262,6 +262,8 @@ function _rma_mh_fit(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothi
                 x1i=nothing, x2i=nothing, t1i=nothing, t2i=nothing,
                 measure::AbstractString="OR", data=nothing, slab=nothing, subset=nothing,
                 add=1 / 2, to="only0", drop00=true, correct::Bool=true, level=95, verbose=false, digits=nothing, kwargs...)
+    # R: .chkdots(ddd, c("outlist", "onlyo1", "addyi", "addvi", "time"))
+    _warn_extra([replace(string(k), "_" => ".") for k in keys(kwargs) if !(k in (:outlist, :onlyo1, :addyi, :addvi, :time))])
     slab = _slab_from_data(slab, data)
     measure = String(measure)
     measure in ("OR", "RR", "RD", "IRR", "IRD") ||
@@ -473,6 +475,8 @@ rma_peto(; kwargs...) = _record_mhpeto_call!(_rma_peto_fit(; kwargs...), rma_pet
 function _rma_peto_fit(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing,
                   data=nothing, slab=nothing, subset=nothing,
                   add=1 / 2, to="only0", drop00=true, level=95, verbose=false, digits=nothing, kwargs...)
+    # R: .chkdots(ddd, c("outlist", "time"))
+    _warn_extra([replace(string(k), "_" => ".") for k in keys(kwargs) if !(k in (:outlist, :time))])
     slab = _slab_from_data(slab, data)
     pr = _mh_prepare(add, to, drop00, "rma.peto")
     addv = [pr.add1, pr.add2]; tov = [pr.to1, pr.to2]; dropv = [pr.d1, pr.d2]
