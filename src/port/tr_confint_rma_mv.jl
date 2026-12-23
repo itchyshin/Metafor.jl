@@ -359,8 +359,8 @@ function _predict_rma_mv_r(x::RmaMv; newmods=nothing, intercept=nothing, tau2_le
             @warn "Arguments 'tau2.levels' and 'gamma2.levels' ignored when specifying the 'hetvar' argument."
         end
     end
-    # R: predict.rma has no 'newscale' or 'addz' (and the other names it does not know), which are warned about; 'verbose' is its own
-    _warn_extra([replace(string(k), "_" => ".") for k in keys(kwargs) if k !== :verbose])
+    # R: predict.rma has no 'newscale' or 'addz' (and the other names it does not know), which are warned about; 'verbose' and 'prob' are its own
+    _warn_extra([replace(string(k), "_" => ".") for k in keys(kwargs) if !(k in (:verbose, :prob))])
     pt = predtype === nothing ? (pi_type === nothing ? "default" : lowercase(String(pi_type))) : lowercase(String(predtype))
     core = _rd_predict_core(x; newmods=newmods, intercept=intercept, tau2_levels=tau2_levels, gamma2_levels=gamma2_levels,
                             level=level, adjust=adjust, pi_type=pt, newvi=newvi, hetvar=hetvar)

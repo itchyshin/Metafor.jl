@@ -573,7 +573,7 @@ end
 # Warn about every argument in `kw` (call order) that influence.rma.uni does not use (R: .chkdots(ddd, c("btt", "measure",
 # "time", "code1", "code2"))); 'time', 'code1', 'code2' are R's hidden options and are not warned about.
 function _chk_dots(kw)
-    ex = [string(k) for k in keys(kw) if !(k in (:time, :code1, :code2))]
+    ex = [k === :_usermeasure ? "measure" : string(k) for k in keys(kw) if !(k in (:time, :code1, :code2))]
     isempty(ex) || @warn "Extra argument" * (length(ex) > 1 ? "s " : " ") * "(" * join(["'$e'" for e in ex], ", ") * ") disregarded."
     return nothing
 end
@@ -719,12 +719,14 @@ end
 
 # R: rstudent / cooks.distance / dfbetas of rma.uni pass 'progbar' and '...' on to influence.rma.uni
 # Any other argument (R's 'cluster', 'parallel', 'ncpus', 'cl', ...) is warned about in call order, as .chkdots() does.
+# R: these three set 'measure' themselves; one given by the user is warned about and has no effect (it must not replace theirs)
+_own_measure(kw) = [(k === :measure ? :_usermeasure : k) => v for (k, v) in kw]
 rstudent(x::RmaUni; digits=nothing, na_action="na.omit", progbar=false, kw...) =
-    influence(x; digits=digits, measure="rstudent", na_action=na_action, progbar=progbar, kw...)
+    influence(x; digits=digits, measure="rstudent", na_action=na_action, progbar=progbar, _own_measure(kw)...)
 cooks_distance(x::RmaUni; btt=nothing, na_action="na.omit", progbar=false, kw...) =
-    influence(x; btt=btt, measure="cooks.distance", na_action=na_action, progbar=progbar, kw...)
+    influence(x; btt=btt, measure="cooks.distance", na_action=na_action, progbar=progbar, _own_measure(kw)...)
 dfbetas(x::RmaUni; na_action="na.omit", progbar=false, kw...) =
-    influence(x; measure="dfbetas", na_action=na_action, progbar=progbar, kw...)
+    influence(x; measure="dfbetas", na_action=na_action, progbar=progbar, _own_measure(kw)...)
 
 # R: rstudent.rma.mh / .rma.peto(model, digits, progbar, ...). The method for plain fits lives in uni_methods.jl
 # (rstudent(::Rma)); this one takes R's extra arguments off and calls it.
