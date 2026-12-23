@@ -936,8 +936,8 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
             points!(r; x=yi[i], y=rowsv[i], pch=pchv[i], col=coloutv[i], cex=cexv * psize_[i])
     end
     (int_only && addfit) && abline!(r; h=0.0, lty=_plot_lty_check(ltyv[3]))
-    text!(r, textposv[1], ylimv[2] - (top - 1) + 1 + rowadjv[1], header_left === nothing ? missing : header_left; pos=4.0, font=2.0, cex=cexv)
-    text!(r, textposv[2], ylimv[2] - (top - 1) + 1 + rowadjv[2], header_right === nothing ? missing : header_right; pos=2.0, font=2.0, cex=cexv)
+    text!(r, textposv[1], ylimv[2] - (top - 1) + 1 + rowadjv[1], header_left === nothing ? nothing : header_left; pos=4.0, font=2.0, cex=cexv)
+    text!(r, textposv[2], ylimv[2] - (top - 1) + 1 + rowadjv[2], header_right === nothing ? nothing : header_right; pos=2.0, font=2.0, cex=cexv)
 
     res = (xlim=r.usr[1:2], alim=alimv, at=atv, ylim=ylimv, rows=rowsv, cex=cexv, cex_lab=cex_labv, cex_axis=cex_axisv,
            ilab_xpos=ilab_xposv, ilab_pos=ilab_posv, textpos=textposv, areas=[area_slab, area_forest, area_anno],
@@ -1936,8 +1936,8 @@ function forest_cumul_trace(x; rec=nothing, par_cex::Real=1.0, mfrow=(1, 1), ann
         isnan(yi[i]) && continue
         (yi[i] >= alimv[1] && yi[i] <= alimv[2]) && points!(r; x=yi[i], y=rowsv[i], pch=pchv[i], cex=cexv * psizev[i], col=colx[i])
     end
-    text!(r, textposv[1], ylimv[2] - (top - 1) + 1 + rowadjv[1], header_left === nothing ? missing : header_left; pos=4.0, font=2.0, cex=cexv)
-    text!(r, textposv[2], ylimv[2] - (top - 1) + 1 + rowadjv[2], header_right === nothing ? missing : header_right; pos=2.0, font=2.0, cex=cexv)
+    text!(r, textposv[1], ylimv[2] - (top - 1) + 1 + rowadjv[1], header_left === nothing ? nothing : header_left; pos=4.0, font=2.0, cex=cexv)
+    text!(r, textposv[2], ylimv[2] - (top - 1) + 1 + rowadjv[2], header_right === nothing ? nothing : header_right; pos=2.0, font=2.0, cex=cexv)
     res = (xlim=r.usr[1:2], alim=alimv, at=atv, ylim=ylimv, rows=rowsv, cex=cexv, cex_lab=cex_labv, cex_axis=cex_axisv,
            ilab_xpos=ilab_xposv, ilab_pos=ilab_posv, textpos=textposv)
     _PLOT_FOREST_ENV[] = Dict{Symbol,Any}(:xlim => res.xlim, :alim => alimv, :at => atv, :ylim => ylimv, :rows => rowsv,
