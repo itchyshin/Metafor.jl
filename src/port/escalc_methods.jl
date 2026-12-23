@@ -23,6 +23,8 @@ module EscalcMethods
 
 import .._rcoll_lt, .._factor_pos
 import ..DataFrames, .._f_levels
+# the nrow/ncol of DataFrames (DataAPI's), extended here: `using Metafor, DataFrames` leaves one function, not two
+import ..DataFrames: nrow, ncol
 import ..Escalc, ..eattr, ..EsFrame, ..EsCol, ..EsFactor, ..es_rownames_auto, ..head, .._RWIDTH, .._rfmtx, .._rfmtp, .._rformat_num, .._rline, .._RDIGITS, .._rnum, .._make_unique
 using Distributions: Normal, quantile, ccdf
 using LinearAlgebra: Symmetric, cholesky, issuccess, eigvals, inv
@@ -69,8 +71,7 @@ variable). Behaves as the plain vector `data`; `attributes(col)` gives the attri
 element (`x.yi[1] = 5.0`) changes `x`. A change of length (`push!`, `deleteat!`, `filter!`, ..., also through a
 `DataFrame` that holds the column) first gives the column its own copy of the values, so `x` is not changed.
 Assigning the column to a `DataFrame` (`df.yi = x.yi`, `df[!, :yi] = x.yi`) stores a copy. `ni` and `slab` are
-reported only while the values are those the column was created with, some possibly set to `missing` (they no longer
-line up after a reorder).
+reported as long as the rows have not been reordered or subsetted (values may be edited, as in R).
 """
 mutable struct ECol{T,V<:AbstractVector{T}} <: AbstractVector{T}
     data::V
@@ -118,9 +119,23 @@ Base.unique!(c::ECol) = (unique!(_own!(c)); c)
 Base.size(c::ECol) = size(c.data)
 Base.getindex(c::ECol, i::Int) = c.data[i]
 Base.setindex!(c::ECol, v, i::Int) = (c.data[i] = v)
-# R drops 'ni' and 'slab' when rows are reordered or subsetted
-attributes(c::ECol) = c.orig === nothing || all(((v, o),) -> ismissing(v) || isequal(v, o), zip(c.data, c.orig)) ? c.attrs :
+# R keeps 'ni' and 'slab' when values are edited and drops them when rows are reordered or subsetted. A change of
+# length is handled by _own!; a reorder shows as two or more changed values that are all among the original ones.
+attributes(c::ECol) = c.orig === nothing || !_rearranged(c.data, c.orig) ? c.attrs :
     filter(p -> p.first != "ni" && p.first != "slab", c.attrs)
+function _rearranged(data, orig)
+    count(((v, o),) -> !ismissing(v) && !isequal(v, o), zip(data, orig)) >= 2 || return false
+    left = Dict{Any,Int}()
+    for o in orig
+        left[o] = get(left, o, 0) + 1
+    end
+    for v in data
+        ismissing(v) && continue
+        get(left, v, 0) > 0 || return false
+        left[v] -= 1
+    end
+    return true
+end
 
 # ---- column normalisation: every column is Union{Missing,Int|Float64|Bool|String} or an EFactor
 
@@ -343,8 +358,10 @@ end
 _iscls(x::EscalcFrame) = "escalc" in getfield(x, :_class)
 Base.size(x::EscalcFrame) = (nrow(x), ncol(x))
 Base.copy(x::EscalcFrame) = EscalcFrame(copy(getfield(x, :_names)), copy(getfield(x, :_cols)),
-    [copy(d) for d in getfield(x, :_colattrs)], copy(getfield(x, :_rn)), getfield(x, :_rnkind),
-    copy(getfield(x, :_attrs)), copy(getfield(x, :_class)))
+    [_copyattrs(d) for d in getfield(x, :_colattrs)], copy(getfield(x, :_rn)), getfield(x, :_rnkind),
+    _copyattrs(getfield(x, :_attrs)), copy(getfield(x, :_class)))
+# an attribute dictionary with its own vectors
+_copyattrs(d::Dict{String,Any}) = Dict{String,Any}(k => v isa AbstractArray ? copy(v) : v for (k, v) in d)
 
 const _FIELDS = (:_names, :_cols, :_colattrs, :_rn, :_rnkind, :_attrs, :_class)
 _colidx(x::EscalcFrame, name::AbstractString) = findfirst(==(String(name)), getfield(x, :_names))
@@ -728,7 +745,7 @@ function cbind(args...; deparse_level=1, kwargs...)   # R: deparse.level is not 
             for (j, c) in enumerate(getfield(a, :_cols))
                 push!(names, nm === nothing ? getfield(a, :_names)[j] : string(nm, ".", getfield(a, :_names)[j]))
                 push!(cols, n == nr ? c : _take(c, [mod1(r, n) for r in 1:nr]))
-                push!(cattrs, copy(getfield(a, :_colattrs)[j]))
+                push!(cattrs, _copyattrs(getfield(a, :_colattrs)[j]))
             end
             if rn === nothing && getfield(a, :_rnkind) != :auto && n == nr
                 rn = copy(getfield(a, :_rn)); rnkind = getfield(a, :_rnkind)
@@ -739,7 +756,7 @@ function cbind(args...; deparse_level=1, kwargs...)   # R: deparse.level is not 
             (n != nr && (n == 0 || nr % n != 0)) && _fail("arguments imply differing number of rows")
             v = _norm(a)
             push!(names, nm); push!(cols, n == nr ? v : _take(v, [mod1(r, n) for r in 1:nr]))
-            push!(cattrs, a isa ECol ? copy(attributes(a)) : Dict{String,Any}())
+            push!(cattrs, a isa ECol ? _copyattrs(attributes(a)) : Dict{String,Any}())
         end
     end
     first_is_escalc = frames[1][2] isa EscalcFrame && _iscls(frames[1][2])
@@ -795,7 +812,7 @@ function rbind(args...)
         ncol(f) == ncol(f1) || _fail("numbers of columns of arguments do not match")
         sort(getfield(f, :_names)) == sort(nm1) || _fail("names do not match previous names")
     end
-    cols = Any[]; cattrs = [copy(d) for d in getfield(f1, :_colattrs)]
+    cols = Any[]; cattrs = [_copyattrs(d) for d in getfield(f1, :_colattrs)]
     for (j, nm) in enumerate(nm1)
         acc = getfield(f1, :_cols)[j]
         for f in fr[2:end]
@@ -820,7 +837,7 @@ function rbind(args...)
     end
     uniq = _make_unique_sep(labs; sep="")
     kind = auto && uniq == labs ? :auto : (uniq != labs || any(f -> getfield(f, :_rnkind) == :chr, fr)) ? :chr : :int
-    dat = EscalcFrame(nm1, cols; colattrs=cattrs, rn=uniq, rnkind=kind, attrs=copy(getfield(f1, :_attrs)),
+    dat = EscalcFrame(nm1, cols; colattrs=cattrs, rn=uniq, rnkind=kind, attrs=_copyattrs(getfield(f1, :_attrs)),
                       class=getfield(f1, :_class))
     if _iscls(f1)
         dn = getfield(dat, :_names)

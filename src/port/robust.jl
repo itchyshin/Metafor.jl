@@ -162,7 +162,8 @@ function robust(x::RmaMv, cl=nothing; cluster=nothing, kw...)
     QMdf = (isnan(qd[1]) ? x.m : Int(qd[1]), float(qd[2]))
     QMp = r["QMp"] === nothing ? missing : r["QMp"]
     tcl = Dict(n => c for (n, c) in zip(r["tcl"]["names"], r["tcl"]["counts"]))
-    base = NamedTuple(f => getfield(x, f) for f in fieldnames(RmaMv))
+    # R copies on assignment: the robust fit gets its own arrays
+    base = NamedTuple(f => (v = getfield(x, f); v isa Union{AbstractArray,AbstractDict,NamedTuple} ? deepcopy(v) : v) for f in fieldnames(RmaMv))
     # R: robust() keeps the digits of the fit and 'digits' replaces them (.get.digits(digits, xdigits = x$digits, dmiss = FALSE)). The digits
     # are registered under the identity of `beta`, so the robust fit gets its own copy of `beta` (and of the recorded call) to leave x alone.
     dgiven = get(kw, :digits, nothing)
@@ -173,7 +174,7 @@ function robust(x::RmaMv, cl=nothing; cluster=nothing, kw...)
            robust=(n=r["n"], tcl=tcl, vbest=r["vbest"], robumethod=r["robumethod"], cluster=r["cluster"],
                    meat=r["meat"], wrapfit=r))
     # clubSandwich = TRUE: anova() and predict() rebuild the clubSandwich state from the original fit (its vb and s2w are replaced here)
-    r["robumethod"] == "clubSandwich" && (new = merge(new, (robust=merge(new.robust, (csfit=RobustCore.fit_dict(x),)),)))
+    r["robumethod"] == "clubSandwich" && (new = merge(new, (robust=merge(new.robust, (csfit=deepcopy(RobustCore.fit_dict(x)),)),)))
     res = RmaMv(; merge(base, new)...)
     call0 = get(_FIT_CALLS, x.beta, nothing)
     call0 === nothing || (_FIT_CALLS[res.beta] = call0)

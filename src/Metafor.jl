@@ -10,7 +10,7 @@ module Metafor
 
 using Distributions: Normal, quantile, pdf, cdf
 import Tables          # data= accepts any Tables.jl table (a DataFrame, for example)
-import DataFrames      # load_dataset() returns a DataFrame (used qualified: DataFrames' nrow/ncol stay out of scope)
+import DataFrames      # load_dataset() returns a DataFrame (used qualified; nrow/ncol are its functions, extended in escalc_methods.jl)
 using Distributions.SpecialFunctions: loggamma, digamma
 
 export escalc, Escalc,

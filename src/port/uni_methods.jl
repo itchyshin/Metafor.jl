@@ -85,8 +85,12 @@ end
 
 # newmods / newscale -> design matrix (R predict.rma / predict.rma.ls)
 function _newdesign(nm, p, int_incl, int_only, intercept, int_spec, what, ls)
+    if nm isa AbstractString || (nm isa AbstractArray && !isempty(nm) && all(v -> v isa AbstractString, nm))
+        throw(ArgumentError("Argument '$what' should only contain numeric variables."))     # R: a character vector or matrix
+    end
     if !(nm isa AbstractVector || nm isa AbstractMatrix || nm isa Number)
-        throw(ArgumentError("Argument '$what' should be a vector or matrix, but is of class '$(typeof(nm))'."))
+        cls = nm isa Tuple ? "list" : nm isa DataFrames.AbstractDataFrame ? "data.frame" : string(typeof(nm))     # R: class(newmods)[1]
+        throw(ArgumentError("Argument '$what' should be a vector or matrix, but is of class '$cls'."))
     end
     nm isa Number && (nm = [nm])
     ncol_ = nm isa AbstractMatrix ? size(nm, 2) : 1
@@ -220,7 +224,7 @@ function predict(x::Rma; newmods=nothing, intercept=nothing, level=nothing, adju
     if newmods !== nothing
         _newmods_isnamed(newmods) && ((newmods, rnames) = _newmods_named(newmods, x.coefnames, x.p, x.int_incl))
         X_new, k_new = _newdesign(newmods, x.p, x.int_incl, x.int_only, icpt, int_spec, "newmods", ls)
-        size(X_new, 2) == x.p || throw(ArgumentError("Dimensions of 'newmods' ($(size(X_new, 2))) do not match the dimensions of the model ($(x.p))."))
+        size(X_new, 2) == x.p || throw(ArgumentError("Dimensions of 'newmods' ($(size(X_new, 2))) do not the match dimensions of the model ($(x.p))."))
     end
     if ls && newscale !== nothing
         zicpt = (newmods !== nothing || intercept === nothing) ? true : intercept
@@ -708,7 +712,7 @@ function _confint_uni(x::RmaUni; level=nothing, fixed::Bool=false, random::Bool=
         lb, ub = _sortpairs(lb, ub)
         res_fixed = hcat(beta, lb, ub)
     end
-    return Confint(res_fixed, res_random, ci_null, lb_sign, ub_sign, con_tau2_min, x.coefnames)
+    return Confint(res_fixed, res_random, ci_null, lb_sign, ub_sign, con_tau2_min, copy(x.coefnames))
 end
 
 # R: confint.rma.ls(): profile-likelihood CIs for the scale coefficients (refit with one alpha fixed), Wald CIs for beta
@@ -809,7 +813,7 @@ function _confint_ls(x::RmaLs; level=nothing, fixed::Bool=false, random::Bool=tr
         lb, ub = _sortpairs(lb, ub)
         res_fixed = hcat(beta, lb, ub)
     end
-    return Confint(res_fixed, res_random, false, lbs, ubs, NaN, x.coefnames, _digits9(digits, x), rnames)
+    return Confint(res_fixed, res_random, false, lbs, ubs, NaN, copy(x.coefnames), _digits9(digits, x), rnames)
 end
 
 # ---------------------------------------------------------------- anova
@@ -1096,7 +1100,7 @@ function anova(x::Rma; btt=nothing, X=nothing, att=nothing, Z=nothing, rhs=nothi
                 QSdf = (m, missing); QSp = _pchisq_upper(QS, m)
             end
             adj === nothing || (QSp = _padjust([QSp], adj)[1])
-            return AnovaWald(_na(QS), QSdf, _na(QSp), Float64[], Float64[], Float64[], Float64[], a, m, "Wald.att",
+            return AnovaWald(_na(QS), QSdf, _na(QSp), Float64[], Float64[], Float64[], Float64[], copy(a), m, "Wald.att",
                              ex(:QS => _na(QS), :QSdf => QSdf, :QSp => _na(QSp), :att => a, :k => x.k, :q => x.q, :test => x.test))
         end
         b = if btt === nothing
@@ -1128,7 +1132,7 @@ function anova(x::Rma; btt=nothing, X=nothing, att=nothing, Z=nothing, rhs=nothi
         end
         end
         adj === nothing || (QMp = _padjust([QMp], adj)[1])
-        return AnovaWald(_na(QM), QMdf, _na(QMp), Float64[], Float64[], Float64[], Float64[], b, m, "Wald.btt",
+        return AnovaWald(_na(QM), QMdf, _na(QMp), Float64[], Float64[], Float64[], Float64[], copy(b), m, "Wald.btt",
                          ex(:k => x.k, :p => x.p, :test => x.test, :class_f => _anova_rclass(x)))
     end
     if ls && Z !== nothing
@@ -1567,14 +1571,14 @@ observed outcomes (`"obs"`, `"marginal"`), of the fitted values (`"fitted"`) or 
 function vcov(x::RmaAny; type="fixed", na_action="na.omit")
     type = _matcharg(type, ("fixed", "beta", "alpha", "delta", "obs", "marginal", "fitted", "resid"))
     na = _naact(na_action)
-    vb = x.vb
+    vb = copy(x.vb)                                     # changing the result must not change the fit
     if type == "fixed"
-        return x isa RmaLs ? (beta=vb, alpha=x.va) : x isa RmaUniSelmodel ? (beta=vb, delta=copy(x.vd)) : vb
+        return x isa RmaLs ? (beta=vb, alpha=copy(x.va)) : x isa RmaUniSelmodel ? (beta=vb, delta=copy(x.vd)) : vb
     elseif type == "beta"
         return vb
     elseif type == "alpha"
         x isa RmaLs || throw(ArgumentError("Can only extract var-cov matrix of alpha coefficients for location-scale models."))
-        return x.va
+        return copy(x.va)
     elseif type == "delta"
         x isa RmaUniSelmodel || throw(ArgumentError("Can only extract var-cov matrix of delta coefficients for selection models."))
         return copy(x.vd)
@@ -1715,7 +1719,7 @@ function fitstats(x::RmaAny, others::RmaAny...; REML=nothing, names=nothing)
     _chk_same_data((x, others...))
     n = 1 + length(others)
     cn = n == 1 ? (names === nothing ? String[] : _model_names(names, 1)) : _model_names(names, n)
-    return FitStats(hcat((reml ? o.fit_stats.REML : o.fit_stats.ML for o in (x, others...))...), x.fit_stats, reml, cn)
+    return FitStats(hcat((reml ? o.fit_stats.REML : o.fit_stats.ML for o in (x, others...))...), map(copy, x.fit_stats), reml, cn)
 end
 
 # a 5 x n matrix (rows ll, dev, AIC, BIC, AICc) that also answers `.ML` / `.REML` with the stats of the first model
@@ -1757,10 +1761,37 @@ function Base.getproperty(f::FitStats, s::Symbol)
     return getfield(f, s)
 end
 
+"R's \"logLik\" value: a number (`value`) with the attributes `nall`, `nobs` and `df` of the fit."
+struct LogLik <: Real
+    value::Float64
+    nall::Int
+    nobs::Int
+    df::Int
+end
+(::Type{T})(x::LogLik) where {T<:AbstractFloat} = T(x.value)
+Base.float(x::LogLik) = x.value
+Base.promote_rule(::Type{LogLik}, ::Type{T}) where {T<:Real} = promote_type(Float64, T)
+for f in (:+, :-, :*, :/, :^, :(==), :<, :<=)
+    @eval Base.$f(a::LogLik, b::LogLik) = $f(a.value, b.value)
+end
+Base.:-(x::LogLik) = -x.value
+Base.abs(x::LogLik) = abs(x.value)
+for f in (:isnan, :isinf, :isfinite, :signbit)
+    @eval Base.$f(x::LogLik) = $f(x.value)
+end
+Base.hash(x::LogLik, h::UInt) = hash(x.value, h)
+Base.rtoldefault(::Type{LogLik}) = Base.rtoldefault(Float64)
+Base.show(io::IO, x::LogLik) = show(io, x.value)
+Base.show(io::IO, ::MIME"text/plain", x::LogLik) = print(io, "'log Lik.' ", _r_as_character(round(x.value; sigdigits=7)), " (df=", x.df, ")")
+nobs(x::LogLik) = x.nobs
+
 """
-    logLik(x; REML=nothing) -> Float64
+    logLik(x; REML=nothing) -> LogLik
 """
-logLik(x::RmaAny; REML=nothing) = _reml_default(x, REML) ? x.fit_stats.REML[1] : x.fit_stats.ML[1]
+function logLik(x::RmaAny; REML=nothing)
+    reml = _reml_default(x, REML)
+    return LogLik(reml ? x.fit_stats.REML[1] : x.fit_stats.ML[1], x.k_eff, x.k_eff - (reml ? x.p_eff : 0), x.parms)
+end
 """
     deviance(x; REML=nothing)
 

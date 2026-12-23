@@ -302,7 +302,7 @@ function _reporter_rmd(x::RmaUni, objpath::String, format::String, digits, fores
     crit = -quantile(Normal(), x.level / (2 * x.k))
     infres = influence(x)
     rstud = Float64.(infres.inf.rstudent); cookd = Float64.(infres.inf.cook_d); islab = string.(_slabs(infres.inf))
-    fpval(p, pd=digits.pval) = "\$p " * (p < 10.0^(-pd) ? "< " * fx(10.0^(-pd), pd) : "= " * fx(p, pd)) * "\$"
+    fpval(p, pd=digits.pval) = "\$p " * (p < inv(10.0^pd) ? "< " * fx(inv(10.0^pd), pd) : "= " * fx(p, pd)) * "\$"
     lv = _rep_num(x.level)
 
     header = "---\noutput:\n"

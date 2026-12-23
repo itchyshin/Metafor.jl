@@ -342,9 +342,9 @@ function permutest(x::RmaUni; exact=false, iter=1000, btt=nothing, permci=false,
             end
         end
     end
-    res_ = PermutestRmaUni(pval, x.QMdf, QMp, x.beta, x.se, x.zval, ci_lb, ci_ub, x.QM, x.k, x.p, x.btt, x.m,
+    res_ = PermutestRmaUni(pval, x.QMdf, QMp, copy(x.beta), copy(x.se), copy(x.zval), ci_lb, ci_ub, x.QM, x.k, x.p, copy(x.btt), x.m,
                     x.test, x.dfs, x.int_only, x.int_incl, X_exact_iter, X_exact, permci_out,
-                    con["alternative"], con["p2defn"], con["stat"], QMperm, zperm, bperm, coefnames)
+                    con["alternative"], con["p2defn"], con["stat"], QMperm, zperm, bperm, copy(coefnames))
     _PERM_DIGITS[res_.zval_perm] = _digits9(digits, x)
     return res_
 end

@@ -106,7 +106,7 @@ Base.@kwdef struct RmaUniSelmodel <: Rma
     ni::Any = nothing
 end
 
-logLik(x::RmaUniSelmodel; REML=nothing) = x.ll
+logLik(x::RmaUniSelmodel; REML=nothing) = LogLik(x.ll, x.k, x.k, x.parms)     # R: logLik.rma, method "ML"
 
 # R builds the selmodel object as `res <- x` (the ML fit of the input model) and then overwrites some elements;
 # every other element (X.f, yi.f, intercept, slab, not.na, k.eff, ...) is the input model's. The same here:
@@ -924,6 +924,9 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     end
 
     meth = x.method
+    # R: x$ni, the sample sizes of the fit (recovered from its recorded call), for prec = "ninv" / "sqrtninv"
+    nifit = ni === nothing && prec !== nothing ? fit_ni(x) : nothing
+    nifit !== nothing && (nifit = nifit[x.not_na])
     # The R-order path supports continuous models and the translated stepcon optimizers
     # when the base fit uses supported weighting and variance controls.
     rstart_ok = _selr_on() && !(type_ == "stepfun" && decreasing) && _selr_supported_start(x)
@@ -956,7 +959,8 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     precspec = prec !== nothing
     if precspec
         prec = _match_arg(String(prec), ["sei", "vi", "ninv", "sqrtninv"])     # R match.arg
-        if prec in ("ninv", "sqrtninv") && (ni === nothing || any(isnan, Float64.(ni)))
+        prec in ("ninv", "sqrtninv") && ni === nothing && (ni = nifit)
+        if prec in ("ninv", "sqrtninv") && (ni === nothing || any(v -> ismissing(v) || isnan(v), ni))
             throw(ArgumentError("No sample size information stored in model object (or sample size information stored in model object contains NAs)."))
         end
         preci = prec == "sei" ? sqrt.(vi) : prec == "vi" ? copy(vi) : prec == "ninv" ? 1 ./ Float64.(ni) : 1 ./ sqrt.(Float64.(ni))
@@ -1470,9 +1474,9 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
                    QM, QMp, delta=delta_hat, vd, se_delta, zval_delta, pval_delta, ci_lb_delta, ci_ub_delta, deltas,
                    delta_fix=.!isnan.(delta_arg), hessian=H, hest, ll, ll0, LRT, LRTdf, LRTp, LRT_tau2, LRTp_tau2,
                    type=type_, steps=steps_v, stepsspec, decreasing, alternative, pvals, pgrp, ptable=ptab, k, k0=count(.!subset_v),
-                   k1=count(subset_v), p, parms, method=x.method, model="rma.uni.selmodel", int_only, int_incl, btt, m=x.m,
-                   level=x.level, yi=x.yi, vi=x.vi, X=x.X, fit_stats=fs, delta_lb, delta_ub, delta_min, delta_max, tau2_max,
-                   pval_min, opt, coefnames=x.coefnames, uni=x, tau2_fix=tau2fix, betaspec, prec, scaleprec, control,
+                   k1=count(subset_v), p, parms, method=x.method, model="rma.uni.selmodel", int_only, int_incl, btt=copy(btt), m=x.m,
+                   level=x.level, yi=copy(x.yi), vi=copy(x.vi), X=copy(x.X), fit_stats=fs, delta_lb, delta_ub, delta_min, delta_max, tau2_max,
+                   pval_min, opt, coefnames=copy(x.coefnames), uni=_uni_replace(x), tau2_fix=tau2fix, betaspec, prec, scaleprec, control,
                    defmap=(defmap || decreasing), ni)      # R: decreasing=TRUE sets ddd$defmap <- TRUE, kept in x$defmap
     _set_fit_digits!(res, xdigits)                     # R: digits default x$digits
     return res

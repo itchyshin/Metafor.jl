@@ -338,7 +338,7 @@ _rowkey(M, i) = join((string(M[i, j]) for j in 1:size(M, 2)), " + ")
 
 # ---- .process.G.aftersub(): everything that does not depend on which rows are NA
 # innercols: vector of raw columns (one variable for the plain structures; several for SP/GEN/GDIAG, as numeric matrix `innerM`)
-function _proc_aftersub(isG::Bool, st::String, inner, innerM, outer, names, tau2, rho, k)
+function _proc_aftersub(isG::Bool, st::String, inner, innerM, outer, names, tau2, rho, k; raw=nothing)
     sp = _isSP(st); gen = _isGEN(st)
     tl = isG ? "tau2" : "gamma2"; rl = isG ? "rho" : "phi"
     nin = (sp || gen) ? size(innerM, 2) : 1
@@ -355,7 +355,8 @@ function _proc_aftersub(isG::Bool, st::String, inner, innerM, outer, names, tau2
     inner_lv = String[]; inner_codes = Int[]; keys = String[]; nlev = 0
     if sp || gen
         any(isnan, innerM) && throw(ArgumentError("No NAs allowed in variables specified via the 'random' argument."))
-        keys = [_rowkey(innerM, i) for i in 1:k]
+        # R pastes the values of the inner variables; 'raw' holds them when one is not numeric (innerM is then their design matrix)
+        keys = raw === nothing ? [_rowkey(innerM, i) for i in 1:k] : [join((c[i] for c in raw), " + ") for i in 1:k]
         inner_lv = sort(unique(keys))
         nlev = length(inner_lv)
     else
@@ -397,7 +398,8 @@ function _proc_aftersub(isG::Bool, st::String, inner, innerM, outer, names, tau2
     end
     Z2 = nout == 1 ? ones(k, 1) : Float64[outer_codes[i] == l ? 1.0 : 0.0 for i in 1:k, l in 1:nout]
     return (; st, sp, gen, names, inner_lv, inner_codes, keys, innerM, outer_lv, outer_codes, nlev_f=nlev, nout_f=nout,
-            values, tau2s, rhos, tau2=tau2v, rho=rhov, Z1, Z2, nin)
+            values, tau2s, rhos, tau2=tau2v, rho=rhov, Z1, Z2, nin,
+            labels = !sp ? String[] : raw === nothing ? [_lbl(x) for x in innerM[:, 1]] : raw[1])
 end
 
 # Great-circle distance in km between two points given in decimal degrees, on the WGS-84 ellipsoid (the formula of
@@ -419,7 +421,7 @@ function _gcdist(lon1, lon2, lat1, lat2)
 end
 
 # distance matrix of the (non-NA) inner variables for the spatial structures
-function _dist_matrix(spec, innerM_k, first_labels, st)
+function _dist_matrix(spec, innerM_k, first_labels, st, first_name)
     if spec isa Tuple && length(spec) == 2 && spec[2] isa AbstractMatrix
         labs = string.(spec[1]); M = Matrix{Float64}(spec[2])
     elseif spec isa AbstractMatrix
@@ -451,7 +453,7 @@ function _dist_matrix(spec, innerM_k, first_labels, st)
     size(M, 1) == size(M, 2) || throw(ArgumentError("Distance matrices specified via 'dist' must be square matrices."))
     _mv_issymmetric(M) || throw(ArgumentError("Distance matrices specified via 'dist' must be symmetric matrices."))
     length(unique(labs)) == length(labs) || throw(ArgumentError("Distance matrices specified via 'dist' must have unique dimension names."))
-    all(l -> l in labs, first_labels) || throw(ArgumentError("There are levels in the inner variable for which there are no matching rows/columns in the corresponding 'dist' matrix."))
+    all(l -> l in labs, first_labels) || throw(ArgumentError("There are levels in '$first_name' for which there are no matching rows/columns in the corresponding 'dist' matrix."))
     idx = [findfirst(==(l), labs) for l in first_labels]
     return M[idx, idx]
 end
@@ -557,8 +559,7 @@ function _proc_afterna(AS, keep::AbstractVector{Bool}, tau2::Vector{Float64}, rh
     Dmat = nothing; rho_init = nothing
     if sp
         innerM_k = AS.innerM[keep, :]
-        first_labels = [_lbl(x) for x in AS.innerM[keep, 1]]
-        Dmat = _dist_matrix(distspec, innerM_k, first_labels, st)
+        Dmat = _dist_matrix(distspec, innerM_k, AS.labels[keep], st, AS.names[1])
         lt = [Dmat[i, j] for (i, j) in _lowtri(size(Dmat, 1))]
         rho_init = _plot_quantile7(lt, 0.25)   # R quantile type 7, exact (Statistics.quantile differs in the last bits)
     end
@@ -1264,10 +1265,18 @@ function _rma_mv_fit(yi, V; mods=nothing, data=nothing, slab=nothing, random=not
                 occursin(_IDENT, v) || throw(NotImplementedInPort("Term '$v' in the inner formula is not supported (only plain variable names)."))
             end
             cols = [_mv_getvar(data, v) for v in vars]
-            all(c -> all(x -> x isa Real && !ismissing(x), c), cols) ||
-                throw(NotImplementedInPort("Spatial structures need numeric inner variables."))
-            innerM = reduce(hcat, [Float64.(c) for c in cols])
-            AS[ti] = _proc_aftersub(ti == 1, gs, nothing, innerM, outer, vcat(String.(vars), t.outer[1]), tau2a, rhoa, k_all)
+            all(c -> length(c) == k_all, cols) || throw(ArgumentError("Length of the variables specified via the 'random' argument does not match the length of the data."))
+            any(c -> any(ismissing, c), cols) && throw(ArgumentError("No NAs allowed in variables specified via the 'random' argument."))
+            raw = nothing
+            if all(c -> all(x -> x isa Real, c), cols)
+                innerM = reduce(hcat, [Float64.(c) for c in cols])
+            else
+                # R: station names and other factors: the levels are the values as they are, a distance matrix is matched to
+                # them by its names, and a metric ('dist') is applied to the columns of model.matrix(~ vars - 1)
+                raw = [String[_lbl(x) for x in c] for c in cols]
+                innerM = Matrix{Float64}(_design("~" * join(vars, "+") * "-1", data, k_all)[1])
+            end
+            AS[ti] = _proc_aftersub(ti == 1, gs, nothing, innerM, outer, vcat(String.(vars), t.outer[1]), tau2a, rhoa, k_all; raw=raw)
         elseif _isGEN(gs)
             Mi, nmi, _, _ = _design("~" * t.lhs, data, k_all)
             nmi = [all(x -> abs(x - 1) < 1e-8, Mi[:, j]) ? "intrcpt" : nmi[j] for j in 1:size(Mi, 2)]

@@ -58,7 +58,7 @@ end
 function _rfmtp(p, digits::Integer; equal::Bool=false, sep::Bool=false)
     digits = max(digits, 1)
     cutoff = "." * repeat("0", digits - 1) * "1"
-    ncutoff = 10.0^(-digits)
+    ncutoff = inv(10.0^digits)     # R: as.numeric(".01"); 10.0^-2 is one unit above 0.01
     eq = equal ? "=" : ""
     sp = sep ? " " : ""
     _isna(p) && return eq * sp * "NA"

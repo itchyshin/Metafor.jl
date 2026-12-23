@@ -272,6 +272,9 @@ function permutest_ls(x::RmaLs; exact=false, iter=1000, btt=nothing, att=nothing
     out["alternative"] = con["alternative"]; out["p2defn"] = con["p2defn"]; out["stat"] = con["stat"]
     out["coefnames"] = coefnames0; out["alpha.names"] = alphanames0       # R: rownames of beta and alpha, used for the plot titles
     out["class"] = ["permutest.rma.ls", "permutest.rma.uni"]      # R: class(x), so plot_permutest() accepts the result
+    for (key, v) in out                                             # R copies on assignment: no array of the fit is shared
+        v isa AbstractArray && (out[key] = copy(v))
+    end
     out
 end
 

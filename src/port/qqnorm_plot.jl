@@ -184,3 +184,6 @@ function qqnorm(y::Union{RmaMh,RmaPeto}; slab=nothing, type::Union{Symbol,Abstra
     fig = draw ? render_trace(r.calls; file=file) : nothing
     (x=sav.x, y=sav.y, trace=r.calls, fig=fig)
 end
+
+# R: qqnorm.rma.mv() refuses every rma.mv fit, with the first class of a robust() result in the message
+qqnorm(y::RmaMv, args...; kwargs...) = throw(ArgumentError(_notavail_msg(_is_robust_mv(y) ? "robust.rma" : "rma.mv")))

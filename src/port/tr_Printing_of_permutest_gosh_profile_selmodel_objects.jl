@@ -32,15 +32,8 @@ _trvec(v) = v === nothing ? Float64[] : [_trf(z) for z in (v isa AbstractArray ?
 
 # R: .get.digits(digits = digits, xdigits = x$digits): the object's digits, then the requested ones
 function _trdigits(xd, d)
-    nt(z) = z === nothing ? nothing : z isa Integer ? z : z isa AbstractDict ?
-        NamedTuple{Tuple(Symbol.(collect(keys(z))))}(Tuple(Int.(values(z)))) : z isa NamedTuple ? z :
-        z isa AbstractVector ? Int(first(z)) : Int(z)
-    r = _RDIGITS
-    for z in (nt(xd), nt(d))
-        z === nothing && continue
-        r = z isa Integer ? map(_ -> Int(z), _RDIGITS) : merge(r, NamedTuple{Tuple(k for k in keys(z) if k in keys(_RDIGITS))}(
-            Tuple(z[k] for k in keys(z) if k in keys(_RDIGITS))))
-    end
+    d isa Tuple && !isempty(d) && (d = d[1])               # an unnamed vector acts through its first value
+    r = merge(_RDIGITS, something(_dig_nt(xd), (;)), something(_dig_nt(d), (;)))
     r.pval <= 1 ? merge(r, (pval=2,)) : r
 end
 

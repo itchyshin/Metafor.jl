@@ -467,7 +467,7 @@ function cumul(x::Union{RmaUni,MhPetoRefit}; order=nothing, digits=nothing, tran
                            "Qp" => cols["QEp"][s], "I2" => cols["I2"][s], "H2" => cols["H2"][s])
     mhp || (out["tau2"] = cols["tau2"][s])
     if collapse
-        out["slab"] = flev === nothing ? _str.(uorvar[s]) : flev[uorvar[s]]; out["slab.null"] = false
+        out["slab"] = flev === nothing ? String[z isa AbstractFloat ? Metafor._r_as_character(z) : _str(z) for z in uorvar[s]] : flev[uorvar[s]]; out["slab.null"] = false     # R: as.character()
     else
         out["slab"] = Metafor._rslab(_cumul_slab_null(x), slab[s]); out["ids"] = ids[s]; out["slab.null"] = _cumul_slab_null(x)   # R: x$slab.null
         # R: data <- x$data[order, , drop=FALSE]; out$data <- data[show, , drop=FALSE] (no element when the fit had

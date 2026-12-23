@@ -345,7 +345,8 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
                       lty=nothing, cex=nothing, cex_lab=nothing, cex_axis=nothing, top=3, rowadj=nothing,
                       textpos=nothing, annosym=nothing, xlabadj=nothing, xlabfont=1, at_lab=nothing,
                       showweights=false, preddist=nothing, predlim=nothing, predtail=nothing, predtype=nothing, pi_type=nothing,
-                      decreasing::Bool=false, order_call::Bool=false, tabfig=nothing, fonts=nothing, na_action="na.omit", draw::Bool=false, file=nothing)
+                      decreasing::Bool=false, order_call::Bool=false, tabfig=nothing, fonts=nothing, na_action="na.omit", draw::Bool=false, file=nothing, subset=nothing)
+    subset === nothing || throw(ArgumentError("Function does not have a 'subset' argument."))     # R: forest.rma
     na = _naact(na_action)                     # R: na.act <- getOption("na.action")
     isuni = x isa Union{RmaUni,_PlotFitView}   # _PlotFitView: rma.mv and selmodel fits (forest_regplot_mv_selmodel.jl)
     r = rec === nothing ? Recorder() : rec

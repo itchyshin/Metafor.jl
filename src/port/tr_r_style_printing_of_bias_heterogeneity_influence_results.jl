@@ -311,7 +311,7 @@ function _trp_print_summary_lm(io, fit; digits::Integer=4)
     r2 = mss / (mss + rss); adj = 1 - (1 - r2) * (n / rdf)
     fstat = (mss / p) / resvar
     pF = ccdf(FDist(p, rdf), fstat)
-    g(v) = Printf.format(Printf.Format("%." * string(digits) * "g"), v)
+    g(v) = Printf.format(Printf.Format("%" * string(digits + 1) * "." * string(digits) * "g"), v)     # R: formatC(v, digits=), width digits + 1
     print(io, "Multiple R-squared:  ", g(r2), ",\tAdjusted R-squared:  ", g(adj), " \nF-statistic: ", g(fstat), " on ", p, " and ", rdf,
           " DF,  p-value: ", strip(_trp_formatpval([pF], digits)[1]), "\n\n")
 end

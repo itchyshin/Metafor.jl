@@ -103,3 +103,10 @@ anova(x::Rma, y::UniWrap, more...; kw...) = anova(x, _as_uni(y), map(_as_uni, mo
 
 # R: summary.rma() keeps every element of the object
 Base.summary(x::TrimfillRma; digits=nothing) = SummaryRma(_as_uni(x), digits)
+
+# R: summary() of a summary object is a summary object again; the digits stay unless new ones are given
+for T in (:SummaryRma, :SummaryRmaMv, :SummarySelmodel, :SummaryRmaX)
+    @eval Base.summary(s::$T; digits=nothing) = digits === nothing ? s : $T(getfield(s, :x), digits)
+end
+Base.summary(s::SummaryRobust; digits=nothing) = digits === nothing ? s : SummaryRobust(getfield(s, :r), digits)
+Base.summary(s::SummaryGlmm; digits=nothing) = digits === nothing ? s : summary(getfield(s, :x); digits=digits)
