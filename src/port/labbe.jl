@@ -108,7 +108,7 @@ As in R, `pi=true` raises the error `'x' and 'y' lengths differ` for an `RmaMh` 
 function labbe(x::Union{RmaUni,RmaMh,RmaPeto}; tables=nothing, xlim=nothing, ylim=nothing, lim=nothing, xlab=nothing,
                ylab=nothing, flip::Bool=false, ci=false, pi=false, grid=false, legend=false, add=nothing, to=nothing,
                transf=nothing, targs=nothing, pch=21, psize=nothing, plim=(0.5, 3.5), col=nothing, bg=nothing, lty=nothing,
-               llim=nothing, addyi::Bool=true, addvi::Bool=true, slab=nothing, draw::Bool=true, file=nothing)
+               llim=nothing, addyi::Bool=true, addvi::Bool=true, slab=nothing, lwd=nothing, main=nothing, draw::Bool=true, file=nothing)
     x isa RmaUni && !x.int_only && throw(ArgumentError("L'Abbe plots can only be drawn for models without moderators."))
     measure = x.measure
     pt_measure = measure in ("IRR", "IRD", "IRSD")
@@ -260,16 +260,18 @@ function labbe(x::Union{RmaUni,RmaMh,RmaPeto}; tables=nothing, xlim=nothing, yli
     xlab === nothing && (xlab = _plot_setlab_prop(pm, transf) * " (Group 1)")
     ylab === nothing && (ylab = _plot_setlab_prop(pm, transf) * " (Group 2)")
 
-    plot!(r, NaN, NaN; xlim=xlim, ylim=ylim, xlab=xlab, ylab=ylab)
-    pi && polygon!(r, [x_vals; reverse(x_vals)], [pi_lb_v; reverse(pi_ub_v)]; col=picol, border=missing)
-    ci && polygon!(r, [x_vals; reverse(x_vals)], [ci_lb_v; reverse(ci_ub_v)]; col=cicol, border=missing)
+    # R: lwd and main are among the '...' that labbe.rma() passes on to plot(), polygon(), box(), segments(), lines() and points()
+    ex = (; (k => v for (k, v) in pairs((lwd=lwd, main=main)) if v !== nothing)...)
+    plot!(r, NaN, NaN; xlim=xlim, ylim=ylim, xlab=xlab, ylab=ylab, ex...)
+    pi && polygon!(r, [x_vals; reverse(x_vals)], [pi_lb_v; reverse(pi_ub_v)]; col=picol, border=missing, ex...)
+    ci && polygon!(r, [x_vals; reverse(x_vals)], [ci_lb_v; reverse(ci_ub_v)]; col=cicol, border=missing, ex...)
     if grid === true
         grid!(r; col=gridcol)
-        box!(r)
+        box!(r; ex...)
     end
-    segments!(r, minimum(x_vals), minimum(x_vals), maximum(x_vals), maximum(x_vals); lty=lty[1])
-    lines!(r, x_vals, y_vals; lty=lty[2])
-    points!(r; x=xo, y=yo, cex=psize_o, pch=pch_o, col=col_o, bg=bg_o)
+    segments!(r, minimum(x_vals), minimum(x_vals), maximum(x_vals), maximum(x_vals); lty=lty[1], ex...)
+    lines!(r, x_vals, y_vals; lty=lty[2], ex...)
+    points!(r; x=xo, y=yo, cex=psize_o, pch=pch_o, col=col_o, bg=bg_o, ex...)
 
     lopts = Dict{Symbol,Any}(:x => intrcpt > 0 ? "bottomright" : "topleft", :y => nothing, :inset => 0.01, :cex => 1.0, :pt_cex => 2.5)
     if legend isa Union{NamedTuple,AbstractDict}

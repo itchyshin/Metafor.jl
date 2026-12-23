@@ -255,6 +255,10 @@ function _plot_digits3(d)
     dv
 end
 
+# R: formatC(x, width = w) of a character vector goes through format(), which pads to the common width of the vector:
+# at least `w`, and at least the longest string
+_plot_fc_width(col::AbstractVector{<:AbstractString}, w::Integer) = (m = max(w, maximum(length.(col); init=0)); [lpad(v, m) for v in col])
+
 # R: annotation text of forest()/addpoly(): fmtx per column, formatC(width), paste0 of the pieces
 function _plot_annotext(cols::Vector{Vector{Float64}}, digits1::Integer, width, annosym)
     f = [r_fmtx(c, digits1) for c in cols]
@@ -262,8 +266,9 @@ function _plot_annotext(cols::Vector{Vector{Float64}}, digits1::Integer, width, 
     length(w) == length(cols) || throw(ArgumentError("Length of the 'width' argument ($(length(w))) does not match the number of annotation columns ($(length(cols)))."))
     n = length(f[1])
     out = String[]
+    f = [_plot_fc_width(f[j], w[j]) for j in 1:3]
     for i in 1:n
-        s = lpad(f[1][i], w[1]) * annosym[1] * lpad(f[2][i], w[2]) * annosym[2] * lpad(f[3][i], w[3]) * annosym[3]
+        s = f[1][i] * annosym[1] * f[2][i] * annosym[2] * f[3][i] * annosym[3]
         push!(out, s)
     end
     out, w
@@ -398,8 +403,7 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
         borderv = border_in === nothing ? _grey(-0.3) : border_in
         ps_ext && @warn "Argument 'predstyle' not relevant for meta-regression models."
     end
-    ltyv = lty === nothing ? ["solid", "dotted", "solid"] :
-           (v = collect(Any, lty isa AbstractVector ? lty : [lty]); length(v) == 1 ? Any[v[1], "dotted", "solid"] : length(v) == 2 ? Any[v[1], v[2], "solid"] : v)
+    ltyv = _plot_lty_vec(lty, ["dotted", "solid"], ["solid", "dotted", "solid"])
     ef = Float64[float(e) for e in (efac isa AbstractVector ? (length(efac) == 1 ? fill(efac[1], 4) : efac) : fill(efac, 4))]
     length(efac isa AbstractVector ? efac : [efac]) == 2 && (ef = ef[[1, 1, 2, 2]])
     length(efac isa AbstractVector ? efac : [efac]) == 3 && (ef = ef[[1, 2, 3, 3]])
@@ -486,12 +490,15 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
 
     # fitted values
     local pred, pred_ci_lb, pred_ci_ub
+    pi_null = false
     if int_only
         pred = x.X_f * (isuni ? x.beta : [x.beta])
         pred_ci_lb = fill(NaN, k); pred_ci_ub = fill(NaN, k)
     else
         pr = predict(x; level=lvl, na_action="na.pass", ptype_kw...)
         pred = collect(Float64, pr.pred)
+        # R: predict() of a FE / EE / CE fit has no pi.lb / pi.ub (NULL); pred.ci.lb is then NULL and seq() stops in the loop below
+        pi_null = addpred_true && pr isa PredictRma && _pred_nopi(pr)
         if addpred_true
             pred_ci_lb = collect(Float64, _pi_lb(pr)); pred_ci_ub = collect(Float64, _pi_ub(pr))
         else
@@ -699,7 +706,7 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
             rect!(r, xlimv[1], s - 0.5, xlimv[2], s + 0.5; border=colshadev, col=colshadev)
         end
     end
-    abline!(r; h=ylimv[2] - (top - 1), lty=ltyv[3])
+    abline!(r; h=ylimv[2] - (top - 1), lty=_plot_lty_check(ltyv[3]))
     usr = r.usr
     if refline isa Real && !isnan(refline)       # R: if (is.numeric(refline)); refline = NA is logical, so no line
         segments!(r, refline, usr[3], refline, ylimv[2] - (top - 1); lty="dotted")
@@ -722,6 +729,7 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
     if addfit && !int_only
         for i in 1:k
             isnan(pred[i]) && continue
+            pi_null && throw(ErrorException("'from' must be of length 1"))
             xs = vcat(_plot_seq(pred_ci_lb[i], pred[i], pl), _plot_seq(pred[i], pred_ci_ub[i], pl), _plot_seq(pred_ci_ub[i], pred[i], pl), _plot_seq(pred[i], pred_ci_lb[i], pl))
             poladds = [j * (polheight / (pl - 1)) for j in 0:pl-1]
             ys = vcat(rowsv[i] .+ poladds, rowsv[i] + polheight .- poladds, rowsv[i] .- poladds, rowsv[i] - polheight .+ poladds)
@@ -737,7 +745,7 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
     beta = beta_ci_lb = beta_ci_ub = beta_pi_lb = beta_pi_ub = NaN
     pr_raw = nothing
     if addfit && int_only
-        if isuni
+        if isuni || x isa Union{RmaMh,RmaPeto}    # R: predict(x, level = level) for every class, so rma.mh / rma.peto fits honour 'level'
             pr = predict(x; level=lvl, ptype_kw...)
             pr_raw = pr
             beta = pr.pred[1]; beta_ci_lb = pr.ci_lb[1]; beta_ci_ub = pr.ci_ub[1]
@@ -762,7 +770,7 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
         end
         if !fe && addpred_lgl
             if ps == "line" || ps == "line2"
-                segments!(r, max(beta_pi_lb, alimv[1]), -1.0, min(beta_pi_ub, alimv[2]), -1.0; lty=ltyv[2], col=colv[2])
+                segments!(r, max(beta_pi_lb, alimv[1]), -1.0, min(beta_pi_ub, alimv[2]), -1.0; lty=_plot_lty_check(ltyv[2]), col=colv[2])
                 if beta_pi_lb >= alimv[1]
                     segments!(r, beta_pi_lb, -1 - ciendheight, beta_pi_lb, -1 + ciendheight; col=colv[2])
                 else
@@ -895,7 +903,7 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
             wv = width === nothing ? [maximum(length.(c)) for c in fcols] :
                  (width isa AbstractVector ? collect(Int, width) : fill(Int(width), 4))
             length(wv) == 4 || throw(ArgumentError("Length of the 'width' argument ($(length(wv))) does not match the number of annotation columns (4)."))
-            fcols = [[lpad(v, wv[j]) for v in fcols[j]] for j in 1:4]
+            fcols = [_plot_fc_width(fcols[j], wv[j]) for j in 1:4]
             width_out = wv[2:end]
             wsym = "%" * repeat(string(first(asym[1])), 3)
             annotext = [string(fcols[1][i], wsym, fcols[2][i], asym[1], fcols[3][i], asym[2], fcols[4][i], asym[3]) for i in eachindex(fcols[1])]
@@ -927,9 +935,9 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
         (yi[i] >= alimv[1] && yi[i] <= alimv[2]) &&
             points!(r; x=yi[i], y=rowsv[i], pch=pchv[i], col=coloutv[i], cex=cexv * psize_[i])
     end
-    (int_only && addfit) && abline!(r; h=0.0, lty=ltyv[3])
-    text!(r, textposv[1], ylimv[2] - (top - 1) + 1 + rowadjv[1], header_left === nothing ? missing : header_left; pos=4.0, font=2.0, cex=cexv)
-    text!(r, textposv[2], ylimv[2] - (top - 1) + 1 + rowadjv[2], header_right === nothing ? missing : header_right; pos=2.0, font=2.0, cex=cexv)
+    (int_only && addfit) && abline!(r; h=0.0, lty=_plot_lty_check(ltyv[3]))
+    text!(r, textposv[1], ylimv[2] - (top - 1) + 1 + rowadjv[1], header_left === nothing ? nothing : header_left; pos=4.0, font=2.0, cex=cexv)
+    text!(r, textposv[2], ylimv[2] - (top - 1) + 1 + rowadjv[2], header_right === nothing ? nothing : header_right; pos=2.0, font=2.0, cex=cexv)
 
     res = (xlim=r.usr[1:2], alim=alimv, at=atv, ylim=ylimv, rows=rowsv, cex=cexv, cex_lab=cex_labv, cex_axis=cex_axisv,
            ilab_xpos=ilab_xposv, ilab_pos=ilab_posv, textpos=textposv, areas=[area_slab, area_forest, area_anno],
@@ -1210,6 +1218,29 @@ function _plot_predshade!(r, ps, rowy, drow; pred0, pse, pdist, pddf, pd, predli
     end
 end
 
+# R: `lty <- c(lty, "dotted", "solid")` and the like: c() of a number and strings gives a character vector, so a numeric `lty`
+# of length 1 (or 2 for forest.rma) turns into the strings "2", ... that segments() then reads as hex line types
+# (the vector `fill` is what R appends: the defaults for the elements that were not given)
+function _plot_lty_vec(lty, fill::AbstractVector, default::AbstractVector)
+    lty === nothing && return collect(Any, default)
+    v = collect(Any, lty isa AbstractVector ? lty : [lty])
+    length(v) < length(fill) + 1 && (v = vcat(v, fill[length(v):end]))
+    any(e -> e isa AbstractString, v) ? Any[e isa AbstractString ? e : (isinteger(e) ? string(Int(e)) : string(e)) for e in v] : v
+end
+
+# R: GE_LTYpar() for a character line type: a name, or a string of 2, 4, 6 or 8 hex digits (none of them 0)
+function _plot_lty_check(l)
+    l isa AbstractString || return l
+    l in ("blank", "solid", "dashed", "dotted", "dotdash", "longdash", "twodash") && return l
+    n = length(l)
+    (n == 0 || isodd(n) || n > 8) && throw(ErrorException("invalid line type: must be length 2, 4, 6 or 8"))
+    for c in l
+        (isascii(c) && isxdigit(c)) || throw(ErrorException("invalid hex digit in 'color' or 'lty'"))
+        c == '0' && throw(ErrorException("invalid line type: zeroes are not allowed"))
+    end
+    l
+end
+
 # R: the loop adding the CI lines, CI end bars and arrows (forest.rma / forest.cumul.rma)
 function _plot_ci_ends!(r, yi, vi, ci_lb, ci_ub, rowsv, colciv, alimv, lty1, ciendheight, arrowwidth, arrowheight)
     for i in eachindex(yi)
@@ -1222,7 +1253,7 @@ function _plot_ci_ends!(r, yi, vi, ci_lb, ci_ub, rowsv, colciv, alimv, lty1, cie
             ax, ay = _plot_arrow_xy(:l, alimv, arrowwidth, rowsv[i], arrowheight)
             polygon!(r; x=ax, y=ay, col=colciv[i], border=colciv[i]); continue
         end
-        segments!(r, max(ci_lb[i], alimv[1]), rowsv[i], min(ci_ub[i], alimv[2]), rowsv[i]; lty=lty1, col=colciv[i])
+        segments!(r, max(ci_lb[i], alimv[1]), rowsv[i], min(ci_ub[i], alimv[2]), rowsv[i]; lty=_plot_lty_check(lty1), col=colciv[i])
         if ci_lb[i] >= alimv[1]
             segments!(r, ci_lb[i], rowsv[i] - ciendheight, ci_lb[i], rowsv[i] + ciendheight; col=colciv[i])
         else
@@ -1331,7 +1362,7 @@ function addpoly_default(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=nothi
         borderv = border === nothing ? "black" : border
     end
     lcolv = lcol === nothing ? "black" : lcol
-    ltyv = lty === nothing ? ["dotted", "solid"] : (v = collect(Any, lty isa AbstractVector ? lty : [lty]); length(v) == 1 ? Any[v[1], "solid"] : v)
+    ltyv = _plot_lty_vec(lty, ["solid"], ["dotted", "solid"])
     cexv = cex === nothing ? _plot_env(:cex) : float(cex)
     # mlab
     local mlabv
@@ -1473,10 +1504,10 @@ function addpoly_default(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=nothi
     pipolheight = (height / 100) * cexv * ef[4]
     for i in 1:k
         if ps == "line" || ps == "line2"
-            segments!(r, max(pil[i], alim_[1]), rowsv[i], min(piu[i], alim_[2]), rowsv[i]; lty=ltyv[1], col=lcolx[i])
+            segments!(r, max(pil[i], alim_[1]), rowsv[i], min(piu[i], alim_[2]), rowsv[i]; lty=_plot_lty_check(ltyv[1]), col=lcolx[i])
             if !isnan(pil[i])
                 if pil[i] >= alim_[1]
-                    segments!(r, pil[i], rowsv[i] - ciendheight, pil[i], rowsv[i] + ciendheight; lty=ltyv[2], col=lcolx[i])
+                    segments!(r, pil[i], rowsv[i] - ciendheight, pil[i], rowsv[i] + ciendheight; lty=_plot_lty_check(ltyv[2]), col=lcolx[i])
                 else
                     ax, ay = _plot_arrow_xy(:l, alim_, arrowwidth, rowsv[i], arrowheight)
                     polygon!(r; x=ax, y=ay, col=lcolx[i], border=lcolx[i])
@@ -1484,7 +1515,7 @@ function addpoly_default(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=nothi
             end
             if !isnan(piu[i])
                 if piu[i] <= alim_[2]
-                    segments!(r, piu[i], rowsv[i] - ciendheight, piu[i], rowsv[i] + ciendheight; lty=ltyv[2], col=lcolx[i])
+                    segments!(r, piu[i], rowsv[i] - ciendheight, piu[i], rowsv[i] + ciendheight; lty=_plot_lty_check(ltyv[2]), col=lcolx[i])
                 else
                     ax, ay = _plot_arrow_xy(:r, alim_, arrowwidth, rowsv[i], arrowheight)
                     polygon!(r; x=ax, y=ay, col=lcolx[i], border=lcolx[i])
@@ -1544,6 +1575,15 @@ Translation of R's `addpoly.rma()`: adds a polygon for the estimate of an interc
 (from `predict`, so Knapp-Hartung CIs are respected) to the forest plot recorded in `rec`. `predtype` (or `pi_type`) is
 passed on to `predict` as in R, and the SE, distribution and degrees of freedom of the prediction interval come from it.
 """
+# R: predict() has no pi.lb / pi.ub (NULL) for FE / EE / CE fits, rma.mh and rma.peto fits and rma.mv fits with struct GEN or GDIAG:
+# addpoly() warns and addpoly.default() then stops for any predstyle but "line" (which draws no interval)
+function _addpoly_nopi(predstyle, kwargs)
+    @warn "Could not extract prediction interval bounds."
+    ((predstyle === nothing ? "line" : _matcharg(predstyle, ("line", "line2", "polygon", "diamond", "bar", "shade", "dist"))) == "line" || get(kwargs, :preddist, nothing) !== nothing) ||
+        throw(ErrorException("Cannot add prediction interval if 'pi.lb' and 'pi.ub' are unspecified."))
+    nothing
+end
+
 function addpoly_rma(x::Union{RmaUni,RmaMh,RmaPeto,RmaMv,RmaGlmm}; row=-2, level=nothing, annotate=nothing, addpred=false, predstyle=nothing,
                      predlim=nothing, digits=nothing, width=nothing, mlab=nothing, transf=nothing, atransf=nothing,
                      targs=nothing, efac=nothing, col=nothing, border=nothing, lty=nothing, cex=nothing, rec=nothing,
@@ -1557,12 +1597,15 @@ function addpoly_rma(x::Union{RmaUni,RmaMh,RmaPeto,RmaMv,RmaGlmm}; row=-2, level
     ptype_kw = predtype !== nothing ? (; predtype=lowercase(String(predtype))) : pi_type !== nothing ? (; predtype=lowercase(String(pi_type))) : (;)
     local beta, cil, ciu, pil, piu
     pse = nothing; pdist = "norm"
-    if x isa Union{RmaUni,RmaMv,RmaGlmm}
+    if x isa Union{RmaUni,RmaMv,RmaGlmm,RmaMh,RmaPeto}    # R: predict(x, level = level) for every class, rma.mh and rma.peto included
         pr = predict(x; level=lvl, ptype_kw...)
         # R: an rma.mv fit with several tau^2 levels gives one interval per level and addpoly.default() stops
         length(pr.ci_lb) > 1 && throw(ErrorException("Length of ('ci.lb','ci.ub') does not match the length of 'x'."))
         beta = pr.pred[1]; cil = pr.ci_lb[1]; ciu = pr.ci_ub[1]
-        if addpred
+        if addpred && x isa RmaMv && _pred_nopi(pr)    # struct GEN / GDIAG: pi.lb and pi.ub are NULL
+            _addpoly_nopi(predstyle, kwargs)
+            pil = NaN; piu = NaN
+        elseif addpred && !(x isa Union{RmaMh,RmaPeto})    # rma.mh / rma.peto: no prediction interval (the warning below)
             pil = _pi_lb(pr)[1]; piu = _pi_ub(pr)[1]
             pdist = pr.pi_dist
             pse = pr.pi_se[1]
@@ -1573,6 +1616,12 @@ function addpoly_rma(x::Union{RmaUni,RmaMh,RmaPeto,RmaMv,RmaGlmm}; row=-2, level
         beta = x.beta; cil = x.ci_lb; ciu = x.ci_ub; pil = NaN; piu = NaN
     end
     fe = x.method in ("FE", "EE", "CE")
+    # R: predict() of a FE / EE / CE fit (and of rma.mh and rma.peto fits) has no pi.lb / pi.ub (NULL), so addpoly.rma() warns and
+    # addpoly.default() gets no prediction interval: it stops for any predstyle but "line" and draws no interval for "line"
+    if addpred && ((fe && !(x isa RmaMv)) || x isa Union{RmaMh,RmaPeto})
+        _addpoly_nopi(predstyle, kwargs)
+        pil = NaN; piu = NaN
+    end
     mlab_ = mlab === nothing ? (fe ? (x.method == "FE" ? "Fixed-Effect Model" : x.method == "EE" ? "Equal-Effects Model" : "Common-Effect Model") : "Random-Effects Model") : mlab
     pdf_ = (x isa Union{RmaUni,RmaMv,RmaGlmm} && addpred && pdist != "norm") ? float(pr.pi_ddf[1]) : Inf
     addpoly_default([beta]; ci_lb=[cil], ci_ub=[ciu], pi_lb=[pil], pi_ub=[piu], rows=row, level=lvl, annotate=annotate,
@@ -1615,7 +1664,10 @@ function addpoly_predict(p; rows=-2, annotate=nothing, addpred=false, predstyle=
     end
     pred = collect(Float64, p.pred)
     pse = nothing; pdist = "norm"; pddf = Inf; pilevel = nothing
-    if addpred
+    if addpred && _pred_nopi(p)
+        _addpoly_nopi(predstyle, kwargs)
+        pi_lb = fill(NaN, length(pred)); pi_ub = fill(NaN, length(pred))
+    elseif addpred
         pi_lb = collect(Float64, _pi_lb(p)); pi_ub = collect(Float64, _pi_ub(p))
         # R: the 'level', 'dist', 'ddf' and 'se' attributes of pi.lb
         pdist = get(ex, :pi_dist, "norm")
@@ -1661,7 +1713,7 @@ function forest_cumul_trace(x; rec=nothing, par_cex::Real=1.0, mfrow=(1, 1), ann
     colv = col === nothing ? "black" : col
     colciv = colci === nothing ? colv : colci
     colshadev = colshade === nothing ? _grey(-0.1) : colshade
-    ltyv = lty === nothing ? ["solid", "solid"] : (v = collect(Any, lty isa AbstractVector ? lty : [lty]); length(v) == 1 ? Any[v[1], "solid"] : v)
+    ltyv = _plot_lty_vec(lty, ["solid"], ["solid", "solid"])
     ef = Float64[float(e) for e in (efac isa AbstractVector ? (length(efac) == 1 ? fill(efac[1], 4) : efac) : fill(efac, 4))]
     ne = efac isa AbstractVector ? length(efac) : 1
     ne == 2 && (ef = Float64[ef[1], ef[2], 1, 1])
@@ -1810,7 +1862,7 @@ function forest_cumul_trace(x; rec=nothing, par_cex::Real=1.0, mfrow=(1, 1), ann
             rect!(r, xlimv[1], s - 0.5, xlimv[2], s + 0.5; border=colshadev, col=colshadev)
         end
     end
-    abline!(r; h=ylimv[2] - (top - 1), lty=ltyv[2])
+    abline!(r; h=ylimv[2] - (top - 1), lty=_plot_lty_check(ltyv[2]))
     usr = r.usr
     refline isa Real && !isnan(refline) && segments!(r, refline, usr[3], refline, ylimv[2] - (top - 1); lty="dotted")
     height = usr[4] - usr[3]
@@ -1884,8 +1936,8 @@ function forest_cumul_trace(x; rec=nothing, par_cex::Real=1.0, mfrow=(1, 1), ann
         isnan(yi[i]) && continue
         (yi[i] >= alimv[1] && yi[i] <= alimv[2]) && points!(r; x=yi[i], y=rowsv[i], pch=pchv[i], cex=cexv * psizev[i], col=colx[i])
     end
-    text!(r, textposv[1], ylimv[2] - (top - 1) + 1 + rowadjv[1], header_left === nothing ? missing : header_left; pos=4.0, font=2.0, cex=cexv)
-    text!(r, textposv[2], ylimv[2] - (top - 1) + 1 + rowadjv[2], header_right === nothing ? missing : header_right; pos=2.0, font=2.0, cex=cexv)
+    text!(r, textposv[1], ylimv[2] - (top - 1) + 1 + rowadjv[1], header_left === nothing ? nothing : header_left; pos=4.0, font=2.0, cex=cexv)
+    text!(r, textposv[2], ylimv[2] - (top - 1) + 1 + rowadjv[2], header_right === nothing ? nothing : header_right; pos=2.0, font=2.0, cex=cexv)
     res = (xlim=r.usr[1:2], alim=alimv, at=atv, ylim=ylimv, rows=rowsv, cex=cexv, cex_lab=cex_labv, cex_axis=cex_axisv,
            ilab_xpos=ilab_xposv, ilab_pos=ilab_posv, textpos=textposv)
     _PLOT_FOREST_ENV[] = Dict{Symbol,Any}(:xlim => res.xlim, :alim => alimv, :at => atv, :ylim => ylimv, :rows => rowsv,

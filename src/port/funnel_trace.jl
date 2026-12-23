@@ -47,6 +47,9 @@ function funnel_trace(x; rec=nothing, yaxis::AbstractString="sei", xlim=nothing,
                       label=false, offset=0.4, refline2=nothing, level2=nothing, lty2=3.0, ci_res::Int=1000,
                       colci=nothing, colref=nothing, colbox=nothing, at_lab=nothing, legend=false, ni=nothing, wts_in=nothing,
                       fill=nothing, pch_fill=21.0, k_all=nothing, draw::Bool=false, file=nothing)
+    # R: funnel.rma() has no 'ni' argument (it is one of the '...' passed on to the graphics functions, which ignore it) and reads
+    # the sample sizes from x$ni; only funnel.default() (funnel_default_trace, which hands over a NamedTuple) takes 'ni'
+    x isa NamedTuple || (ni = nothing)
     r = rec === nothing ? Recorder() : rec
     yaxis in ("sei", "vi", "seinv", "vinv", "ni", "ninv", "sqrtni", "sqrtninv", "lni", "wi") ||
         throw(ArgumentError("'arg' should be one of “sei”, “vi”, “seinv”, “vinv”, “ni”, “ninv”, “sqrtni”, “sqrtninv”, “lni”, “wi”"))
@@ -69,7 +72,7 @@ function funnel_trace(x; rec=nothing, yaxis::AbstractString="sei", xlim=nothing,
     kall = k_all !== nothing ? Int(k_all) : x isa Union{Rma,_PlotFitView} ? _rkall(x) : hasproperty(x, :k_all) ? x.k_all : length(x.yi_f)
     istf = fill !== nothing                # R: inherits(x, "rma.uni.trimfill")
     slabv = slab === nothing ? _slabs(x) : String[s === missing ? "NA" : string(s) for s in slab]     # R: an NA label is drawn as "NA"
-    if slab !== nothing && !istf           # (the labels of a trim-and-fill result are those of its studies already)
+    if slab !== nothing
         length(slab) == kall || throw(ArgumentError("Length of the 'slab' argument ($(length(slab))) does not correspond to the size of the original dataset ($kall)."))
     end
     pchv = _plot_cexp(pch, kall)
