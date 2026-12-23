@@ -23,3 +23,16 @@ const ARM = Sys.isapple() && Sys.ARCH === :aarch64
     @test_logs (:warn, "Extra argument ('foo') disregarded.") cooks_distance(res; foo=1)
     @test_logs (:warn, "Extra arguments ('cluster', 'foo') disregarded.") influence(res; cluster=1:13, foo=2)
 end
+
+@testset "2 permutest of a location-scale fit: no Hessian gives NaN, not 0" begin
+    # R 5.3-4: rma(yi, vi, mods=~ablat, scale=~ablat) on the first four rows of dat.bcg (RR); permutest(exact=TRUE)
+    # gives pval 0.9047619 0.1428571, QMp 0.1428571, pval.alpha NaN NaN, QSp NaN (se.alpha is NA: the Hessian is not invertible)
+    dd = (yi=es.yi[1:4], vi=es.vi[1:4], ablat=Float64.(dat.ablat[1:4]))
+    f = quiet(() -> rma_uni(dd.yi, dd.vi; mods="~ablat", scale="~ablat", data=dd))
+    p = permutest(f; exact=true, progbar=false)
+    @test all(isnan, f.zval_alpha)
+    @test p["pval"] ≈ [19/21, 1/7] atol = 1e-14
+    @test p["QMp"] ≈ 1/7 atol = 1e-14
+    @test length(p["pval.alpha"]) == 2 && all(isnan, p["pval.alpha"])
+    @test isnan(p["QSp"])
+end

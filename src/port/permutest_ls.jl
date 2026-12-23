@@ -201,7 +201,7 @@ function permutest_ls(x::RmaLs; exact=false, iter=1000, btt=nothing, att=nothing
             bp[1, :] = bobs; zp[1, :] = zobs; QMp_[1] = _qm(x.QM)
         end
         out["pval"] = _perm_pvals(con["alternative"], con["p2defn"], con["stat"], comptol, zp, bp, zobs, bobs)
-        out["QMp"] = _nanmean_pred(QMp_, e -> e >= _qm(x.QM) - comptol)
+        out["QMp"] = _nanmean_pred(QMp_, e -> e >= _qm(x.QM) - comptol; obs=_qm(x.QM))
         # R: out$zval.perm <- data.frame(zval.perm); out$beta.perm <- data.frame(beta.perm); names(...) <- colnames(x$X)
         bnames = length(coefnames0) == nc ? coefnames0 : coefnames0[1:min(nc, length(coefnames0))]
         out["QM.perm"] = QMp_; out["zval.perm"] = PermFrame(zp, bnames); out["beta.perm"] = PermFrame(bp, bnames)
@@ -247,7 +247,7 @@ function permutest_ls(x::RmaLs; exact=false, iter=1000, btt=nothing, att=nothing
             pa = _perm_pvals(con["alternative"], con["p2defn"], con["stat"], comptol, zap, ap, zaobs, aobs)
         end
         out["pval.alpha"] = [x.alpha_fix[j] ? NaN : pa[j] for j in 1:q]
-        out["QSp"] = _nanmean_pred(QSp_, e -> e >= _qm(x.QS) - comptol)
+        out["QSp"] = _nanmean_pred(QSp_, e -> e >= _qm(x.QS) - comptol; obs=_qm(x.QS))
         # R: names(out$zval.alpha.perm) <- names(out$alpha.perm) <- colnames(x$Z)
         anames = length(alphanames0) == q ? alphanames0 : alphanames0[1:min(q, length(alphanames0))]
         out["QS.perm"] = QSp_; out["zval.alpha.perm"] = PermFrame(zap, anames); out["alpha.perm"] = PermFrame(ap, anames)
