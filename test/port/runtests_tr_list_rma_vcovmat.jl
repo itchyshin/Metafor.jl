@@ -113,8 +113,8 @@ const ITER = 1e-5
         @test chk_list(MP.tail_list_rma(pr), "pred_tail")
         @test chk_list(MP.tail_list_rma(pr, 3), "pred_tail3")
         @test chk_list(MP.tail_list_rma(pr, -8), "pred_tailneg")
-        # GAP (print_rma.jl, not this file): _print_listrma prints cr.lb/cr.ub of an RmaList; R's print.list.rma drops them
-        @test_broken txt(MP.rtext(MP.tail_list_rma(pr, 3)), "pred_tail_print")
+        # R: print.list.rma drops cr.lb and cr.ub
+        @test txt(MP.rtext(MP.tail_list_rma(pr, 3)), "pred_tail_print")
         pr2 = MP.set_list_rma(pr, "foo", collect(1:10) .* 1.5)
         @test chk_list(pr2, "pred_set_new")
         @test chk_frame(MP.as_data_frame_list_rma(pr2), "pred_set_new_df")
