@@ -19,6 +19,17 @@
 # R's .metafor environment: forest() stores what addpoly() reads back
 using Distributions: TDist
 
+# R: if (is.numeric(refline)) lsegments(refline, ...): one dotted line for each value; NA draws none
+function _reflines!(r, refline, y0, y1)
+    if refline isa Real
+        isnan(refline) || segments!(r, refline, y0, refline, y1; lty="dotted")
+    elseif refline isa Union{AbstractVector,Tuple} && all(v -> v isa Union{Real,Missing}, refline)
+        v = [ismissing(e) ? NaN : float(e) for e in refline]
+        isempty(v) || segments!(r, v, y0, v, y1; lty="dotted")
+    end
+    return nothing
+end
+
 const _PLOT_FOREST_ENV = Ref{Union{Nothing,Dict{Symbol,Any}}}(nothing)
 _plot_env(name::Symbol, default=nothing) = (e = _PLOT_FOREST_ENV[]; e === nothing ? default : get(e, name, default))
 
@@ -714,9 +725,7 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
     end
     abline!(r; h=ylimv[2] - (top - 1), lty=_plot_lty_check(ltyv[3]))
     usr = r.usr
-    if refline isa Real && !isnan(refline)       # R: if (is.numeric(refline)); refline = NA is logical, so no line
-        segments!(r, refline, usr[3], refline, ylimv[2] - (top - 1); lty="dotted")
-    end
+    _reflines!(r, refline, usr[3], ylimv[2] - (top - 1))
     height = usr[4] - usr[3]
     local cexv, cex_labv, cex_axisv
     if cex === nothing
@@ -1877,7 +1886,7 @@ function forest_cumul_trace(x; rec=nothing, par_cex::Real=1.0, mfrow=(1, 1), ann
     end
     abline!(r; h=ylimv[2] - (top - 1), lty=_plot_lty_check(ltyv[2]))
     usr = r.usr
-    refline isa Real && !isnan(refline) && segments!(r, refline, usr[3], refline, ylimv[2] - (top - 1); lty="dotted")
+    _reflines!(r, refline, usr[3], ylimv[2] - (top - 1))
     height = usr[4] - usr[3]
     local cexv, cex_labv, cex_axisv
     if cex === nothing

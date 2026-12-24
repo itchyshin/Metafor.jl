@@ -269,7 +269,7 @@ function forest_default_trace(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=
     end
     abline!(r; h=ylimv[2] - (top - 1), lty=_plot_lty_check(ltyv[2]))
     usr = r.usr
-    refline isa Real && !isnan(refline) && segments!(r, refline, usr[3], refline, ylimv[2] - (top - 1); lty="dotted")
+    _reflines!(r, refline, usr[3], ylimv[2] - (top - 1))
     height = usr[4] - usr[3]
     local cexv, cex_labv, cex_axisv
     if cex === nothing
