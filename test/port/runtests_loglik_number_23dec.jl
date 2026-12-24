@@ -27,3 +27,17 @@ end
     X[1, 1] = 99.0
     @test f.X[1, 1] == 1.0
 end
+
+@testset "study labels of selmodel() of a trimfill() result" begin
+    E = M_LL.escalc("ZCOR"; ri=:ri, ni=:ni, data=M_LL.load_dataset("dat.molloy2014"), slab=:authors)
+    sel(m) = with_logger(NullLogger()) do
+        M_LL.selmodel(M_LL.trimfill(M_LL.rma(:yi, :vi; data=E, method=m)); type="halfnorm")
+    end
+    for m in ("REML", "DL")              # R refits with method="ML": the studies are numbered
+        @test string.(sel(m).slab) == string.(1:18)
+    end
+    s = sel("ML")                        # no refit: the labels of the trimfill() result stay
+    @test string.(s.slab[[1, 18]]) == ["Axelsson et al..1", "Filled 2"]
+    plain = with_logger(() -> M_LL.selmodel(M_LL.rma(:yi, :vi; data=E); type="halfnorm"), NullLogger())
+    @test string(plain.slab[1]) == "Axelsson et al..1"
+end

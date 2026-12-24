@@ -931,8 +931,9 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     # when the base fit uses supported weighting and variance controls.
     rstart_ok = _selr_on() && !(type_ == "stepfun" && decreasing) && _selr_supported_start(x)
     if !(meth in ("FE", "EE", "CE", "ML"))
-        # R: x$yi keeps its attributes measure and ni, and slab when no study was left out for missing values
-        slab_ = all(x.not_na) ? x.slab : nothing
+        # R: x$yi keeps its attributes measure and ni, and slab when no study was left out for missing values.
+        # trimfill() puts its labels in x$slab only, so the refit of its result numbers the studies
+        slab_ = !all(x.not_na) ? nothing : getfield(x, :rx) isa TrimfillRma ? collect(1:length(x.slab)) : x.slab
         ni_ = fit_ni(x); ni_ === nothing || (ni_ = ni_[x.not_na])
         x = try
             with_logger(NullLogger()) do
