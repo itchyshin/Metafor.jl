@@ -128,47 +128,145 @@ _pad(s::AbstractString, w::Integer) = lpad(s, w)
 # R: round(100*(1-level), digits) printed via paste0()
 _pct(level, digits) = (v = round(100 * (1 - level); digits=digits); v == round(v) ? string(Int(round(v))) : string(v))
 
-# R: .setlab() for the measures that metafor labels specifically (others fall back to the generic label)
+# R: .setlab() (misc.func.hidden.r): per measure the short and the long label, and for each back-transformation that R
+# recognises (family, short label, long label for transf, long label for atransf). R's plotmath labels are plain text here.
+const _SETLAB_TABLE = Dict{String,Tuple{String,String,Vector{NTuple{4,String}}}}()
+for (ms, short, long, back) in (
+        ("RR MPRR", "Log[RR]", "Log Risk Ratio",
+         NTuple{4,String}[("exp", "Risk Ratio", "Risk Ratio", "Risk Ratio (log scale)")]),
+        ("OR PETO D2OR D2ORN D2ORL MPOR MPORC MPPETO MPORM", "Log[OR]", "Log Odds Ratio",
+         NTuple{4,String}[("exp", "Odds Ratio", "Odds Ratio", "Odds Ratio (log scale)")]),
+        ("RD MPRD", "Risk Difference", "Risk Difference",
+         NTuple{4,String}[]),
+        ("AS", "Arcsine RD", "Arcsine Transformed Risk Difference",
+         NTuple{4,String}[]),
+        ("PHI", "Phi", "Phi Coefficient",
+         NTuple{4,String}[]),
+        ("ZPHI", "Fisher's z[phi]", "Fisher's z Transformed Phi Coefficient",
+         NTuple{4,String}[("ztor", "Phi", "Phi Coefficient", "Phi Coefficient")]),
+        ("YUQ", "Yule's Q", "Yule's Q",
+         NTuple{4,String}[]),
+        ("YUY", "Yule's Y", "Yule's Y",
+         NTuple{4,String}[]),
+        ("IRR", "Log[IRR]", "Log Incidence Rate Ratio",
+         NTuple{4,String}[("exp", "Rate Ratio", "Incidence Rate Ratio", "Incidence Rate Ratio (log scale)")]),
+        ("IRD", "IRD", "Incidence Rate Difference",
+         NTuple{4,String}[]),
+        ("IRSD", "IRSD", "Square Root Transformed Incidence Rate Difference",
+         NTuple{4,String}[]),
+        ("MD", "MD", "Mean Difference",
+         NTuple{4,String}[]),
+        ("POMPMD", "POMPMD", "POMP Mean Difference",
+         NTuple{4,String}[]),
+        ("SMD SMDH SMD1 SMD1H PBIT OR2D OR2DN OR2DL", "SMD", "Standardized Mean Difference",
+         NTuple{4,String}[]),
+        ("ROM ROMC", "Log[RoM]", "Log Ratio of Means",
+         NTuple{4,String}[("exp", "Ratio of Means", "Ratio of Means", "Ratio of Means (log scale)")]),
+        ("RPB", "Correlation", "Point-Biserial Correlation Coefficient",
+         NTuple{4,String}[]),
+        ("ZPB", "Fisher's z[phi]", "Fisher's z Transformed Point-Biserial Correlation Coefficient",
+         NTuple{4,String}[("ztor", "Correlation", "Point-Biserial Correlation Coefficient", "Point-Biserial Correlation Coefficient")]),
+        ("VR VRC", "Log[VR]", "Log Variability Ratio",
+         NTuple{4,String}[("exp", "VR", "Variability Ratio", "Variability Ratio (log scale)")]),
+        ("CVR CVRC", "Log[CVR]", "Log Coefficient of Variation Ratio",
+         NTuple{4,String}[("exp", "CVR", "Coefficient of Variation Ratio", "Coefficient of Variation Ratio (log scale)")]),
+        ("COR UCOR RTET RBIS", "Correlation", "Correlation Coefficient",
+         NTuple{4,String}[]),
+        ("ZCOR ZTET ZBIS", "Fisher's z[r]", "Fisher's z Transformed Correlation Coefficient",
+         NTuple{4,String}[("ztor", "Correlation", "Correlation Coefficient", "Correlation Coefficient")]),
+        ("PCOR", "Correlation", "Partial Correlation Coefficient",
+         NTuple{4,String}[]),
+        ("ZPCOR", "Fisher's z[r]", "Fisher's z Transformed Partial Correlation Coefficient",
+         NTuple{4,String}[("ztor", "Correlation", "Partial Correlation Coefficient", "Partial Correlation Coefficient")]),
+        ("SPCOR", "Correlation", "Semi-Partial Correlation Coefficient",
+         NTuple{4,String}[]),
+        ("ZSPCOR", "Fisher's z[r]", "Fisher's z Transformed Semi-Partial Correlation Coefficient",
+         NTuple{4,String}[("ztor", "Correlation", "Semi-Partial Correlation Coefficient", "Semi-Partial Correlation Coefficient")]),
+        ("R2 R2F", "R²", "Coefficient of Determination",
+         NTuple{4,String}[]),
+        ("ZR2 ZR2F", "z[R²]", "z Transformed Coefficient of Determination",
+         NTuple{4,String}[("ztor2", "R²", "Coefficient of Determination", "Coefficient of Determination")]),
+        ("PR", "Proportion", "Proportion",
+         NTuple{4,String}[]),
+        ("PLN", "Log[Pr]", "Log Proportion",
+         NTuple{4,String}[("exp", "Proportion", "Proportion", "Proportion (log scale)")]),
+        ("PLO", "Log[Odds]", "Log Odds",
+         NTuple{4,String}[("ilogit", "Proportion", "Proportion", "Proportion (logit scale)"), ("exp", "Odds", "Odds", "Odds (log scale)")]),
+        ("PRZ", "Phi^-1(p)", "Probit Transformed Proportion",
+         NTuple{4,String}[("iprobit", "Proportion", "Proportion", "Proportion (probit scale)")]),
+        ("PAS", "arcsin(sqrt(p))", "Arcsine Transformed Proportion",
+         NTuple{4,String}[("iarcsin", "Proportion", "Proportion", "Proportion (arcsine scale)")]),
+        ("PFT", "PFT", "Double Arcsine Transformed Proportion",
+         NTuple{4,String}[("ipft", "Proportion", "Proportion", "Proportion")]),
+        ("IR", "Rate", "Incidence Rate",
+         NTuple{4,String}[]),
+        ("IRLN", "Log[IR]", "Log Incidence Rate",
+         NTuple{4,String}[("exp", "Rate", "Incidence Rate", "Incidence Rate (log scale)")]),
+        ("IRS", "Sqrt[IR]", "Square Root Transformed Incidence Rate",
+         NTuple{4,String}[("isqrt", "Rate", "Incidence Rate", "Incidence Rate (square root scale)")]),
+        ("IRFT", "IRFT", "Freeman-Tukey Transformed Incidence Rate",
+         NTuple{4,String}[]),
+        ("MN", "Mean", "Mean",
+         NTuple{4,String}[]),
+        ("POMPMN", "POMP Mean", "POMP Mean",
+         NTuple{4,String}[]),
+        ("SMN", "Std. Mean", "Standardized Mean",
+         NTuple{4,String}[]),
+        ("MNLN", "Log[Mean]", "Log Mean",
+         NTuple{4,String}[("exp", "Mean", "Mean", "Mean (log scale)")]),
+        ("SDLN", "Log[SD]", "Log Standard Deviation",
+         NTuple{4,String}[("exp", "SD", "Standard Deviation", "Standard Deviation (log scale)")]),
+        ("CVLN", "Log[CV]", "Log Coefficient of Variation",
+         NTuple{4,String}[("exp", "CV", "Coefficient of Variation", "Coefficient of Variation (log scale)")]),
+        ("MC", "Mean Change", "Mean Change",
+         NTuple{4,String}[]),
+        ("POMPMC", "POMPMC", "POMP Mean Change",
+         NTuple{4,String}[]),
+        ("SMCC SMCR SMCRH SMCRP SMCRPH", "SMC", "Standardized Mean Change",
+         NTuple{4,String}[]),
+        ("ARAW", "Alpha", "Cronbach's alpha",
+         NTuple{4,String}[]),
+        ("AHW", "Alpha[HW]", "Transformed Cronbach's alpha",
+         NTuple{4,String}[("iahw", "Alpha", "Cronbach's alpha", "Cronbach's alpha")]),
+        ("ABT", "Alpha[B]", "Transformed Cronbach's alpha",
+         NTuple{4,String}[("iabt", "Alpha", "Cronbach's alpha", "Cronbach's alpha")]),
+        ("REH", "Log[REH]", "Log Relative Excess Heterozygosity",
+         NTuple{4,String}[("exp", "REH", "Relative Excess Heterozygosity", "Relative Excess Heterozygosity (log scale)")]),
+        ("CLES CLESN CLESCN", "CLES", "Common Language Effect Size",
+         NTuple{4,String}[]),
+        ("AUC AUCN AUCCN", "AUC", "Area under the Curve",
+         NTuple{4,String}[]),
+        ("HR", "Log[HR]", "Log Hazard Ratio",
+         NTuple{4,String}[("exp", "HR", "Hazard Ratio", "Hazard Ratio (log scale)")]),
+        ("HD", "HD", "Hazard Difference",
+         NTuple{4,String}[]),
+    )
+    for m in split(ms); _SETLAB_TABLE[String(m)] = (short, long, back); end
+end
+
+_setlab_isback(f, fam) =
+    fam == "exp" ? (f === exp || f === transf_exp_int) :
+    fam == "ztor" ? (f === tanh || f === transf_ztor || f === transf_ztor_int) :
+    fam == "ztor2" ? f === transf_ztor2 :
+    fam == "ilogit" ? (f === transf_ilogit || f === transf_ilogit_int) :
+    fam == "iprobit" ? (f === transf_iprobit || f === transf_iprobit_int) :
+    fam == "iarcsin" ? (f === transf_iarcsin || f === transf_iarcsin_int) :
+    fam == "ipft" ? f === transf_ipft_hm :
+    fam == "isqrt" ? f === transf_isqrt :
+    fam == "iahw" ? (f === transf_iahw || f === transf_iahw_int) :
+    fam == "iabt" ? (f === transf_iabt || f === transf_iabt_int) : false
+
+# a measure that R does not label gets the generic label
 function _setlab(measure, transf, atransf, gentype::Int; short::Bool=false)
     lab = gentype == 1 ? "Observed Outcome" : gentype == 2 ? "Overall Estimate" : "Estimate"
-    plain = transf === nothing && atransf === nothing
-    isexp(f) = f === exp
-    logratio = Dict("RR" => ("Log[RR]", "Log Risk Ratio", "Risk Ratio"),
-                    "MPRR" => ("Log[RR]", "Log Risk Ratio", "Risk Ratio"),
-                    "OR" => ("Log[OR]", "Log Odds Ratio", "Odds Ratio"),
-                    "PETO" => ("Log[OR]", "Log Odds Ratio", "Odds Ratio"),
-                    "IRR" => ("Log[IRR]", "Log Incidence Rate Ratio", "Rate Ratio"),
-                    "ROM" => ("Log[RoM]", "Log Ratio of Means", "Ratio of Means"))
-    longexp = Dict("Risk Ratio" => "Risk Ratio (log scale)", "Odds Ratio" => "Odds Ratio (log scale)",
-                   "Rate Ratio" => "Incidence Rate Ratio (log scale)", "Ratio of Means" => "Ratio of Means (log scale)")
-    longtr = Dict("RR" => "Risk Ratio", "MPRR" => "Risk Ratio", "OR" => "Odds Ratio", "PETO" => "Odds Ratio",
-                  "IRR" => "Incidence Rate Ratio", "ROM" => "Ratio of Means")
-    simple = Dict("RD" => ("Risk Difference", "Risk Difference"), "MD" => ("MD", "Mean Difference"),
-                  "SMD" => ("SMD", "Standardized Mean Difference"), "SMDH" => ("SMD", "Standardized Mean Difference"),
-                  "COR" => ("Correlation", "Correlation Coefficient"), "IRD" => ("IRD", "Incidence Rate Difference"),
-                  "AS" => ("Arcsine RD", "Arcsine Transformed Risk Difference"))
     m = measure === nothing ? "GEN" : String(measure)
-    if haskey(logratio, m)
-        s, l, e = logratio[m]
-        if plain
-            lab = short ? s : l
-        else
-            lab = short ? lab : "Transformed " * l
-            isexp(atransf) && (lab = short ? e : longexp[e])
-            isexp(transf) && (lab = e)
-        end
-    elseif haskey(simple, m)
-        s, l = simple[m]
-        plain ? (lab = short ? s : l) : (lab = short ? lab : "Transformed " * l)
-    elseif m in ("ZCOR", "ZTET", "ZBIS")
-        # R's short label of the untransformed case is the expression 'Fisher's ' * z[r]; the generic short label is kept for it
-        isztor(f) = f === transf_ztor || f === transf_ztor_int || f === tanh
-        if plain
-            short || (lab = "Fisher's z Transformed Correlation Coefficient")
-        else
-            short || (lab = "Transformed Fisher's z Transformed Correlation Coefficient")
-            (isztor(atransf) || isztor(transf)) && (lab = short ? "Correlation" : "Correlation Coefficient")
-        end
+    haskey(_SETLAB_TABLE, m) || return lab
+    sh, lg, back = _SETLAB_TABLE[m]
+    transf === nothing && atransf === nothing && return short ? sh : lg
+    short || (lab = startswith(lg, "Transformed ") ? lg : "Transformed " * lg)
+    for (fam, bshort, blong, ascale) in back
+        _setlab_isback(atransf, fam) && (lab = short ? bshort : ascale)
+        _setlab_isback(transf, fam) && (lab = short ? bshort : blong)
     end
     lab
 end

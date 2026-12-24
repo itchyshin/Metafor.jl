@@ -62,6 +62,8 @@ _plot_vec(v) = v isa AbstractVector ? v : [v]
 _plot_rep(v, n) = (vv = _plot_vec(v); length(vv) == n ? vv : length(vv) == 0 ? fill(missing, n) : [vv[mod1(i, length(vv))] for i in 1:n])
 _plot_num(v) = [_plot_isna(e) ? NaN : float(e) for e in _plot_vec(v)]
 _plot_str(v) = [_plot_isna(e) ? "" : string(e) for e in _plot_vec(v)]
+# labels of a text call: a whole number is written without decimals (as R does), a text label such as "6.0" is kept as it is
+_plot_textlab(v) = [_plot_isna(e) ? "" : e isa AbstractFloat && isinteger(e) && abs(e) < 1e15 ? string(Int(e)) : string(e) for e in _plot_vec(v)]
 
 # font of a text call: bold for R's font 2 and 4; `family` (recorded when forest() / addpoly() get `fonts`) picks the
 # typeface, with R's generic families of the pdf device ("serif" = Times, "mono" = Courier, "sans" = the default one)
@@ -365,7 +367,7 @@ function _plot_panel!(M, ax, trace; sc=1.0)
                 M.ablines!(ax, first(_plot_num(get(a, "a", 0.0))), first(_plot_num(get(a, "b", 1.0))); color=col, linestyle=ls, linewidth=lw)
             end
         elseif fn == "text"
-            x = _plot_num(a["x"]); y = _plot_num(a["y"]); lab = _plot_str(a["labels"]); n = max(length(x), length(y), length(lab))
+            x = _plot_num(a["x"]); y = _plot_num(a["y"]); lab = _plot_textlab(a["labels"]); n = max(length(x), length(y), length(lab))
             x = _plot_rep(x, n); y = _plot_rep(y, n)
             pos = _plot_num(_plot_rep(get(a, "pos", NaN), n)); cex = first(_plot_num(get(a, "cex", 1.0)))
             off = first(_plot_num(get(a, "offset", 0.5))) * 6 * _PLOT_PT * sc
@@ -375,9 +377,13 @@ function _plot_panel!(M, ax, trace; sc=1.0)
                 p = isnan(pos[i]) ? 0 : Int(pos[i])
                 al, of = p == 1 ? ((:center, :top), (0, -off)) : p == 2 ? ((:right, :center), (-off, 0)) :
                          p == 3 ? ((:center, :bottom), (0, off)) : p == 4 ? ((:left, :center), (off, 0)) : ((:center, :center), (0, 0))
-                M.text!(ax, x[i], y[i]; text=replace(lab[mod1(i, length(lab))], r"^(-?\d+)\.0$" => s"\1"), align=al, offset=of, fontsize=fs * cex, font=_plot_font(a),
+                M.text!(ax, x[i], y[i]; text=lab[mod1(i, length(lab))], align=al, offset=of, fontsize=fs * cex, font=_plot_font(a),
                         color=_plot_color(M, tcol[i]))
             end
+        elseif fn == "rug"      # R: rug(x) on side 1, ticksize 0.03, lwd 0.5
+            rx = filter(!isnan, _plot_num(a["x"])); yr = usr[4] - usr[3]
+            M.linesegments!(ax, [M.Point2f(v, yy) for v in rx for yy in (usr[3], usr[3] + 0.03 * yr)];
+                            color=_plot_color(M, get(a, "col", "black")), linewidth=0.5 * 0.75 * _PLOT_PT)
         elseif fn == "grid"
             gc = _plot_color(M, get(a, "col", "lightgray"))
             xt = has_axis_call[1] ? [t[1] for t in ticks[1]] : Float64[]

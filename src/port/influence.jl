@@ -579,7 +579,7 @@ function _chk_dots(kw)
 end
 """R: rstandard.rma.uni / .rma.mh / .rma.peto / .rma.mv (`cluster` for rma.mv)."""
 rstandard(x::RmaUni; kw...) = (Metafor._chk_notrobust_uni(x); _pd(_rstandard_uni(x; kw...)))
-function _rstandard_uni(x::RmaUni; type="marginal", digits=nothing, na_action="na.omit")
+function _rstandard_uni(x::RmaUni; type="marginal", digits=nothing, na_action="na.omit", progbar=false)   # R: `...` takes progbar and ignores it
     na = _na(na_action)
     digits = _named_digits(digits, x)
     type = string(type)

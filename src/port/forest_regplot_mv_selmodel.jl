@@ -80,6 +80,8 @@ function forest_trace(x::RmaMv; addpred=false, slab_null=nothing, kwargs...)
             lev = a[1]
             addpred = true
         end
+    elseif !x.int_only && !(addpred isa Union{Bool,Number})      # R: with moderators only isTRUE(addpred) is asked
+        addpred = false
     end
     forest_trace(_plot_fit_view(x; tau2_levels=lev, slab_null=slab_null); addpred=addpred, kwargs...)
 end

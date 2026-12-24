@@ -895,7 +895,7 @@ end
 function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="greater", prec=nothing, subset=nothing,
                   delta=nothing, steps=nothing, decreasing::Bool=false, control=nothing, tau2=nothing, beta=nothing,
                   skiphes::Bool=false, skiphet::Bool=false, skipintcheck::Bool=false, scaleprec=nothing,
-                  defmap::Bool=false, ptable::Bool=false, retopt::Bool=false, pval=nothing, verbose::Bool=false,
+                  defmap::Bool=false, ptable::Bool=false, retopt::Bool=false, pval=nothing, verbose::Real=false,
                   ni=nothing, digits=nothing, kwargs...)
     # `ni` = R's x$ni (sample sizes; the Julia RmaUni does not keep them); other keywords = R's `...`
     # R: .get.digits(digits, xdigits=x$digits): the digits of the fit, with an explicit 'digits' on top (taken before
@@ -909,7 +909,7 @@ function _selmodel_fit(x::RmaUni; type=nothing, alternative::AbstractString="gre
     h = filter(t -> occursin(Regex(type), t), collect(_SEL_TYPES))     # R type.options[grep(type, type.options)[1]]
     type_ = isempty(h) ? nothing : h[1]
     type_ === nothing && throw(ArgumentError("Unknown 'type' specified (see 'help(selmodel)' for options)."))
-    verbose && @info "fitting selection model (type=$type_) ..."
+    verbose != 0 && @info "fitting selection model (type=$type_) ..."
     if type_ in ("trunc", "truncest") && alternative == "two.sided"
         throw(ArgumentError("Cannot use alternative='two-sided' with this type of selection model."))
     end

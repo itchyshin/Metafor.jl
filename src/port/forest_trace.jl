@@ -375,6 +375,8 @@ function forest_trace(x::Union{RmaUni,RmaMh,RmaPeto,_PlotFitView}; rec=nothing, 
         addpred_lgl = addpred
     elseif addpred isa Number
         addpred_lgl = addpred != 0
+    elseif hasproperty(x, :int_only) && !x.int_only      # R: with moderators only isTRUE(addpred) is asked, so a text value has no effect
+        addpred_lgl = false
     else
         throw(ErrorException("invalid 'y' type in 'x && y'"))
     end
