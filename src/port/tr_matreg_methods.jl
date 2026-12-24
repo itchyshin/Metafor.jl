@@ -234,7 +234,7 @@ function matreg_predict(x::Matreg, newmods=nothing; intercept=nothing, addx::Boo
     end
     do_transf = transf !== nothing
     if do_transf
-        f = targs === nothing ? transf : (v -> transf(v, targs))
+        f = targs === nothing ? transf : (v -> _apptransf(transf, (v,), targs)[1])
         pred = Float64.(f.(pred)); se = fill(NaN, k)
         ci_lb = Float64.(f.(ci_lb)); ci_ub = Float64.(f.(ci_ub))
     end

@@ -210,7 +210,7 @@ function regplot(x::Union{RmaUni,RmaLs,_PlotFitView}; mod=nothing, pred=true, ci
     end
 
     if transf isa Function
-        if targs !== nothing && !applicable(transf, 1.0, targs)
+        if targs !== nothing && !_takestargs(transf, targs)
             throw(ArgumentError("Function specified via 'transf' does not appear to have an argument for 'targs'."))
         end
         yi = _plot_nap(yi, transf, targs); predv = _plot_nap(predv, transf, targs)

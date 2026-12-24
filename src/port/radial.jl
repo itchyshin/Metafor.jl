@@ -28,7 +28,7 @@ function _plot_ids_slab(x::Union{RmaMh,RmaPeto}, slab)
     ids, _slabtext.(slab)
 end
 
-_plot_apply_transf(f, v, targs) = f === nothing ? v : [targs === nothing ? f(e) : f(e, targs) for e in v]
+_plot_apply_transf(f, v, targs) = f === nothing ? v : (targs === nothing ? [f(e) for e in v] : _apptransf(f, v, targs))
 
 """
     radial(x; center=false, xlim, zlim, xlab, zlab, atz, aty, steps=7, level, digits=2, transf, targs, pch=21,
@@ -161,7 +161,7 @@ function radial(x::Union{RmaUni,RmaGlmm,RmaMh,RmaPeto}; center::Bool=false, xlim
     len = ya_xpos + 0.02 * (xlims[2] - xlims[1])
     xis, zis = arcxz(atyis, len)
     if transf isa Function
-        if targs !== nothing && !applicable(transf, 1.0, targs)
+        if targs !== nothing && !_takestargs(transf, targs)
             throw(ArgumentError("Function specified via 'transf' does not appear to have an argument for 'targs'."))
         end
         atyis_lab = _plot_apply_transf(transf, atyis_lab, targs)

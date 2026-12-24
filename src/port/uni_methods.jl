@@ -77,10 +77,13 @@ function _istargsfun(f)
                  transf_iabt_int, transf_dtocles_int, transf_exp_mode, transf_ilogit_mode, transf_iprobit_mode, transf_ztor_mode,
                  transf_iarcsin_mode, transf_iahw_mode, transf_iabt_mode)
 end
+# R: transf(z, targs). A built-in transformation takes 'targs' as a keyword, a user function as its second argument
+_targscall(f, z, targs) = applicable(f, z, targs) ? f(z, targs) : f(z; targs=targs)
+_takestargs(f, targs) = applicable(f, 1.0, targs) || applicable(f, 1.0; targs=targs)
 function _apptransf(f, v, targs)
     # R: sapply(v, transf); a transformation that answers a one-element vector (the transf_*_int family) gives a number, a failed integral NA
     one(r) = (r isa AbstractVector && length(r) == 1) ? (ismissing(r[1]) ? NaN : r[1]) : r
-    [isnan(z) ? NaN : one(targs === nothing ? f(z) : f(z; targs=targs)) for z in v]
+    [isnan(z) ? NaN : one(targs === nothing ? f(z) : _targscall(f, z, targs)) for z in v]
 end
 
 # newmods / newscale -> design matrix (R predict.rma / predict.rma.ls)
@@ -1921,7 +1924,7 @@ _applytransf(f, v) = [isnan(z) ? NaN : f(z) for z in v]
 function _applytransf(f, v, targs, x)
     targs === nothing && x isa RmaUni && _istargsfun(f) && (targs = (tau2=x.tau2,))
     targs === nothing && return _applytransf(f, v)
-    return _apptransf(z -> applicable(f, z, targs) ? f(z, targs) : f(z; targs=targs), v, nothing)
+    return _apptransf(f, v, targs)
 end
 
 function _blup_core(x, level, na_action, ranef_, transf, digits, targs=nothing)

@@ -235,7 +235,7 @@ function labbe(x::Union{RmaUni,RmaMh,RmaPeto}; tables=nothing, xlim=nothing, yli
     end
 
     if transf isa Function
-        if targs !== nothing && !applicable(transf, 1.0, targs)
+        if targs !== nothing && !_takestargs(transf, targs)
             throw(ArgumentError("Function specified via 'transf' does not appear to have an argument for 'targs'."))
         end
         tf(v) = v === nothing ? nothing : _plot_apply_transf(transf, v, targs)

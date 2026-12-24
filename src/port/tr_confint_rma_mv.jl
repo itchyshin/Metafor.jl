@@ -245,7 +245,7 @@ function confint_rma_mv(x::RmaMv; refit, parm=nothing, level=nothing, fixed::Boo
         beta = copy(x.beta)
         lb = beta .- crit .* x.se; ub = beta .+ crit .* x.se
         if transf !== nothing
-            tf = targs === nothing ? (v -> Float64[transf(z) for z in v]) : (v -> Float64[transf(z, targs) for z in v])
+            tf = v -> Float64[z for z in _apptransf(transf, v, targs)]
             beta = tf(beta); lb = tf(lb); ub = tf(ub)
         end
         lb, ub = _cmv_psort(lb, ub)

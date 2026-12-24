@@ -41,7 +41,7 @@ const _PLOT_POLYLEN = 10000
 _plot_libm(f) = f === exp ? _cexp : f === log ? _clog : f === tanh ? _ctanh : f === atanh ? _catanh : f
 
 # sapply(v, f[, targs]) with NA kept
-_plot_sapply(f, v, targs=nothing) = (g = _plot_libm(f); Float64[isnan(e) ? NaN : float(targs === nothing ? g(e) : g(e, targs)) for e in v])
+_plot_sapply(f, v, targs=nothing) = Float64[float(e) for e in _apptransf(_plot_libm(f), v, targs)]
 
 # R's qnorm() (nmath/qnorm.c, Wichura's AS 241) for a probability on the natural scale, bit for bit as the compiled R
 # library computes it: on arm64 each `a * r + b` of the C source is one fused multiply-add (the C compiler contracts

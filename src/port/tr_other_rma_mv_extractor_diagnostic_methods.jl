@@ -184,7 +184,7 @@ function _tr_ranef(f::RmaMv, wrapfit; level=nothing, digits=nothing, transf=noth
         push!(names, _tr_gh_name(ctx_t, ti)); push!(frames, fr); push!(vcs, vp)
     end
     if transf isa Function
-        tf(v) = targs === nothing ? Float64[transf(z) for z in v] : Float64[transf(z, targs) for z in v]
+        tf(v) = Float64[z for z in _apptransf(transf, v, targs)]
         frames = Any[fr === nothing ? nothing :
                      (intrcpt=tf(fr.intrcpt), pi_lb=tf(fr.pi_lb), pi_ub=tf(fr.pi_ub), rownames=fr.rownames)
                      for fr in frames]
