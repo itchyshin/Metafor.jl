@@ -1,0 +1,131 @@
+{
+  "name": "dat.obrien2003",
+  "title": "Studies on the Relationship Between BMI and Risk of Preeclampsia",
+  "description": "Results from 13 studies on the relationship between maternal body mass index (BMI) and the risk of preeclampsia.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.obrien2003.csv",
+  "nrow": 43,
+  "ncol": 13,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study id",
+      "n_missing": 0
+    },
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "(first) author of the study",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "ref",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "reference number",
+      "n_missing": 0
+    },
+    {
+      "name": "ch",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "exclusion due to chronic hypertension (yes/no)",
+      "n_missing": 0
+    },
+    {
+      "name": "dm",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "exclusion due to diabetes mellitus (yes/no)",
+      "n_missing": 0
+    },
+    {
+      "name": "mg",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "exclusion due to multiple gestation (yes/no)",
+      "n_missing": 0
+    },
+    {
+      "name": "grp",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "n_missing": 0,
+      "description_note": "this column is not listed in the \\format table of the Rd file"
+    },
+    {
+      "name": "bmi.lb",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "lower bound of the BMI interval",
+      "n_missing": 10
+    },
+    {
+      "name": "bmi.ub",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "upper bound of the BMI interval",
+      "n_missing": 13
+    },
+    {
+      "name": "bmi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "midpoint of the BMI interval",
+      "n_missing": 0
+    },
+    {
+      "name": "cases",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of preeclampsia cases in the BMI group",
+      "n_missing": 0
+    },
+    {
+      "name": "total",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of individuals in the BMI group",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "obstetrics", "risk ratios", "proportions", "multilevel models", "dose-response models"],
+  "details": "The dataset includes the results from 13 studies examining the relationship between maternal body mass index (BMI) and the risk of preeclampsia. For each study, results are given in terms of the number of preeclampsia cases within two or more groups defined by the lower and upper BMI bounds as shown in the dataset (NA means that the interval is either open to the left or right). The bmi variable is the interval midpoint as defined by O'Brien et al. (2003).",
+  "source": "O'Brien, T. E., Ray, J. G., & Chan, W.-S. (2003). Maternal body mass index and the risk of preeclampsia: A systematic overview. Epidemiology, 14(3), 368–374. https://doi.org/10.1097/00001648-200305000-00020",
+  "source_rd": "\\source{\n   O'Brien, T. E., Ray, J. G., & Chan, W.-S. (2003). Maternal body mass index and the risk of preeclampsia: A systematic overview. \\emph{Epidemiology}, \\bold{14}(3), 368--374. \\verb{https://doi.org/10.1097/00001648-200305000-00020}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

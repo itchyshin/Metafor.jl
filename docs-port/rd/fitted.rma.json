@@ -1,0 +1,69 @@
+{
+ "topic": "fitted.rma",
+ "title": "Fitted Values for 'rma' Objects",
+ "r_functions": [
+  "fitted.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "fitted",
+    "r_name": "fitted.rma",
+    "signature": "fitted(x::RmaAny; na_action=\"na.omit\")"
+   }
+  ]
+ },
+ "description": "Function that calculates fitted values for rma models that have been fitted.",
+ "usage": [
+  "fitted(res)",
+  "fitted(res; na_action=\"na.exclude\")"
+ ],
+ "arguments": [
+  {
+   "r_name": "object",
+   "native_name": "x",
+   "default": null,
+   "description": "a fitted rma model.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "",
+   "availability": "not available yet",
+   "note": "Julia has no catch-all argument here; the one extra option is na_action (below)."
+  },
+  {
+   "r_name": null,
+   "native_name": "na_action",
+   "default": "\"na.omit\"",
+   "description": "how studies with missing values are handled (R's options(na.action)): \"na.omit\" leaves them out, \"na.exclude\" and \"na.pass\" keep them as NaN, \"na.fail\" raises an error if any are missing.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [],
+ "value": {
+  "summary": "A Vector with the fitted values. For location-scale models, a NamedTuple (location=..., scale=...).",
+  "fields": []
+ },
+ "sections": [],
+ "note": [
+  "The predict function also provides standard errors and confidence intervals for the fitted values. Best linear unbiased predictions (BLUPs) that combine the fitted values based on the fixed effects and the estimated contributions of the random effects can be obtained with blup (only for rma_uni fits).",
+  "For models not involving moderators, the fitted values are all identical to the estimated value of the model intercept."
+ ],
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "predict",
+  "blup"
+ ],
+ "examples": {
+  "file": "examples/rd/fitted.rma.jl",
+  "note": ""
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

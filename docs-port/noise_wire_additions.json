@@ -1,0 +1,20 @@
+{
+ "_note": "16 Dec 2026: additions to the R-noise wire. noise_wire.json is pinned and unedited; gen.jl reads this file and appends these names (it stops if a name is already in the wire). Entry for the alias name rma: owner ruling of 16 Dec 2026 extending decision 5 to rma.",
+ "additions": {
+  "rma": {
+   "cases": {
+    "rma_uni_fits_fresh": [
+     "U_allocint/fit",
+     "U_allocint/confint",
+     "U_allocint/ranef"
+    ]
+   },
+   "evidence": [
+    "records/noise-evidence-16dec/rma/evidence-rma.tsv",
+    "records/noise-evidence-16dec/rma/r-rma-jitter.tsv",
+    "records/noise-evidence-16dec/rma/julia-rma.log"
+   ],
+   "summary": "Evidence rows: 3 failing quantity row(s) in the table, over 20 seeds (seeds 1 to 20, live R 5.3-4, 16 December 2026): Julia-vs-R gap 7.08e-09 (I2 and confint random[3]) and 1.19e-09 (ranef se[6]); R's own largest movement under the jitter 1.13e-08 and 1.90e-09, that is 1.6 times the gap, in 8 of 20 seeds. Wired for the name rma by the owner's ruling of 16 December 2026, which extends decision 5 (14 Dec 2026, the owner decision sheet of 14 December 2026) to the alias name rma: rma is the same function as rma_uni (rma === rma_uni, bitwise identical fits, julia-rma.log), the same record (rma_uni_fits_fresh) and the same three cases as RmaUni and rma_uni."
+  }
+ }
+}

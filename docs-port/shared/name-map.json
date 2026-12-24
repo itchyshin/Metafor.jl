@@ -1,0 +1,4270 @@
+{
+ "pkgdown": "pkgdown-0031b3e.json",
+ "final_section_pattern": "<Language>-side types and helpers",
+ "names": {
+  "abbreviate": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "addpoly": {
+   "r_names": [
+    "addpoly",
+    "addpoly.default",
+    "addpoly.predict.rma",
+    "addpoly.rma"
+   ],
+   "primary_r": "addpoly",
+   "rd": "addpoly",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "addpoly_default": {
+   "r_names": [
+    "addpoly.default"
+   ],
+   "primary_r": "addpoly.default",
+   "rd": "addpoly.default",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "addpoly_predict": {
+   "r_names": [
+    "addpoly.predict.rma"
+   ],
+   "primary_r": "addpoly.predict.rma",
+   "rd": "addpoly.predict.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "addpoly_rma": {
+   "r_names": [
+    "addpoly.rma"
+   ],
+   "primary_r": "addpoly.rma",
+   "rd": "addpoly.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "aggregate": {
+   "r_names": [
+    "aggregate.escalc"
+   ],
+   "primary_r": "aggregate.escalc",
+   "rd": "aggregate.escalc",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "aggregate_escalc": {
+   "r_names": [
+    "aggregate.escalc"
+   ],
+   "primary_r": "aggregate.escalc",
+   "rd": "aggregate.escalc",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "AIC": {
+   "r_names": [
+    "AIC.matreg",
+    "AIC.rma"
+   ],
+   "primary_r": "AIC.matreg",
+   "rd": "methods.matreg",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "anova": {
+   "r_names": [
+    "anova.rma"
+   ],
+   "primary_r": "anova.rma",
+   "rd": "anova.rma",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "anova_list": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "anova_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "AnovaLRT": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "anova.rma",
+   "in_py": false,
+   "in_jl": true
+  },
+  "AnovaWald": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "anova.rma",
+   "in_py": false,
+   "in_jl": true
+  },
+  "as_data_frame": {
+   "r_names": [
+    "as.data.frame.anova.rma",
+    "as.data.frame.confint.rma",
+    "as.data.frame.list.anova.rma",
+    "as.data.frame.list.confint.rma",
+    "as.data.frame.list.rma",
+    "as.data.frame.vif.rma"
+   ],
+   "primary_r": "as.data.frame.anova.rma",
+   "rd": "methods.anova.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "as_data_frame_anova": {
+   "r_names": [
+    "as.data.frame.anova.rma"
+   ],
+   "primary_r": "as.data.frame.anova.rma",
+   "rd": "methods.anova.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "as_data_frame_confint": {
+   "r_names": [
+    "as.data.frame.confint.rma"
+   ],
+   "primary_r": "as.data.frame.confint.rma",
+   "rd": "methods.confint.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "as_data_frame_list_anova": {
+   "r_names": [
+    "as.data.frame.list.anova.rma"
+   ],
+   "primary_r": "as.data.frame.list.anova.rma",
+   "rd": "methods.anova.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "as_data_frame_list_confint": {
+   "r_names": [
+    "as.data.frame.list.confint.rma"
+   ],
+   "primary_r": "as.data.frame.list.confint.rma",
+   "rd": "methods.confint.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "as_data_frame_list_rma": {
+   "r_names": [
+    "as.data.frame.list.rma"
+   ],
+   "primary_r": "as.data.frame.list.rma",
+   "rd": "methods.list.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "as_data_frame_vif": {
+   "r_names": [
+    "as.data.frame.vif.rma"
+   ],
+   "primary_r": "as.data.frame.vif.rma",
+   "rd": "methods.vif.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "as_matrix": {
+   "r_names": [
+    "as.matrix.list.rma"
+   ],
+   "primary_r": "as.matrix.list.rma",
+   "rd": "methods.list.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "as_matrix_list_rma": {
+   "r_names": [
+    "as.matrix.list.rma"
+   ],
+   "primary_r": "as.matrix.list.rma",
+   "rd": "methods.list.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "as_vcovmat": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "attr": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "AttrArray": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "baujat": {
+   "r_names": [
+    "baujat",
+    "baujat.rma"
+   ],
+   "primary_r": "baujat",
+   "rd": "baujat",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "BIC": {
+   "r_names": [
+    "BIC.matreg",
+    "BIC.rma"
+   ],
+   "primary_r": "BIC.matreg",
+   "rd": "methods.matreg",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "bldiag": {
+   "r_names": [
+    "bldiag"
+   ],
+   "primary_r": "bldiag",
+   "rd": "bldiag",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "blsplit": {
+   "r_names": [
+    "blsplit"
+   ],
+   "primary_r": "blsplit",
+   "rd": "blsplit",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "blup": {
+   "r_names": [
+    "blup",
+    "blup.rma.uni"
+   ],
+   "primary_r": "blup",
+   "rd": "blup",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "cbind": {
+   "r_names": [
+    "cbind.escalc"
+   ],
+   "primary_r": "cbind.escalc",
+   "rd": "methods.escalc",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "cbind_escalc": {
+   "r_names": [
+    "cbind.escalc"
+   ],
+   "primary_r": "cbind.escalc",
+   "rd": "methods.escalc",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "cmicalc": {
+   "r_names": [
+    "cmicalc"
+   ],
+   "primary_r": "cmicalc",
+   "rd": "cmicalc",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "coef": {
+   "r_names": [
+    "coef.deltamethod",
+    "coef.matreg",
+    "coef.permutest.rma.uni",
+    "coef.rma",
+    "coef.summary.rma"
+   ],
+   "primary_r": "coef.rma",
+   "rd": "coef.rma",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "coef_deltamethod": {
+   "r_names": [
+    "coef.deltamethod"
+   ],
+   "primary_r": "coef.deltamethod",
+   "rd": "methods.deltamethod",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "colattrs": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "Confint": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "confint.rma",
+   "in_py": false,
+   "in_jl": true
+  },
+  "confint": {
+   "r_names": [
+    "confint.matreg",
+    "confint.rma.glmm",
+    "confint.rma.ls",
+    "confint.rma.mh",
+    "confint.rma.mv",
+    "confint.rma.peto",
+    "confint.rma.uni",
+    "confint.rma.uni.selmodel"
+   ],
+   "primary_r": "confint.rma.glmm",
+   "rd": "confint.rma",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "confint_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "confint_rma_mv": {
+   "r_names": [
+    "confint.rma.mv"
+   ],
+   "primary_r": "confint.rma.mv",
+   "rd": "confint.rma",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "confint_selmodel": {
+   "r_names": [
+    "confint.rma.uni.selmodel"
+   ],
+   "primary_r": "confint.rma.uni.selmodel",
+   "rd": "confint.rma",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "ConfintMatreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "ConfintMvError": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "contrmat": {
+   "r_names": [
+    "contrmat"
+   ],
+   "primary_r": "contrmat",
+   "rd": "contrmat",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "conv_2x2": {
+   "r_names": [
+    "conv.2x2"
+   ],
+   "primary_r": "conv.2x2",
+   "rd": "conv.2x2",
+   "section": "Effect Sizes / Outcome Measures / Data Prep",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "conv_delta": {
+   "r_names": [
+    "conv.delta"
+   ],
+   "primary_r": "conv.delta",
+   "rd": "conv.delta",
+   "section": "Effect Sizes / Outcome Measures / Data Prep",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "conv_fivenum": {
+   "r_names": [
+    "conv.fivenum"
+   ],
+   "primary_r": "conv.fivenum",
+   "rd": "conv.fivenum",
+   "section": "Effect Sizes / Outcome Measures / Data Prep",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "conv_wald": {
+   "r_names": [
+    "conv.wald"
+   ],
+   "primary_r": "conv.wald",
+   "rd": "conv.wald",
+   "section": "Effect Sizes / Outcome Measures / Data Prep",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "cooks_distance": {
+   "r_names": [
+    "cooks.distance.rma.mv",
+    "cooks.distance.rma.uni"
+   ],
+   "primary_r": "cooks.distance.rma.mv",
+   "rd": "influence.rma.mv",
+   "section": "Model Diagnostics",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "cooks_distance_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "copy_escalc": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "cumul": {
+   "r_names": [
+    "cumul",
+    "cumul.rma.mh",
+    "cumul.rma.peto",
+    "cumul.rma.uni"
+   ],
+   "primary_r": "cumul",
+   "rd": "cumul",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "CumulRma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "dataset_info": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "default_digits": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "DeltaMethod": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "deltamethod",
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "deltamethod": {
+   "r_names": [
+    "deltamethod"
+   ],
+   "primary_r": "deltamethod",
+   "rd": "deltamethod",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "deparse_formula": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "deviance": {
+   "r_names": [
+    "deviance.rma"
+   ],
+   "primary_r": "deviance.rma",
+   "rd": "fitstats",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "df_residual": {
+   "r_names": [
+    "df.residual.rma"
+   ],
+   "primary_r": "df.residual.rma",
+   "rd": "fitstats",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "dfbetas": {
+   "r_names": [
+    "dfbetas.rma.mv",
+    "dfbetas.rma.uni"
+   ],
+   "primary_r": "dfbetas.rma.mv",
+   "rd": "influence.rma.mv",
+   "section": "Model Diagnostics",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "dfbetas_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "dfround": {
+   "r_names": [
+    "dfround"
+   ],
+   "primary_r": "dfround",
+   "rd": "dfround",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "dollar_assign_escalc": {
+   "r_names": [
+    "$<-.escalc"
+   ],
+   "primary_r": "$<-.escalc",
+   "rd": "methods.escalc",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "eattr": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "ECol": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "EFactor": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "EmmGrid": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "emmprep": {
+   "r_names": [
+    "emmprep"
+   ],
+   "primary_r": "emmprep",
+   "rd": "emmprep",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "emmprep_args": {
+   "r_names": [
+    "emmprep"
+   ],
+   "primary_r": "emmprep",
+   "rd": "emmprep",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "es_frame": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "es_rownames_auto": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "escalc": {
+   "r_names": [
+    "escalc"
+   ],
+   "primary_r": "escalc",
+   "rd": "escalc",
+   "section": "Effect Sizes / Outcome Measures / Data Prep",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "Escalc": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "escalc",
+   "in_py": true,
+   "in_jl": true
+  },
+  "escalc_info": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "EscalcFrame": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "EsCol": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "EsFactor": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "EsFrame": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "Factor": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "fit_call": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "fitstats": {
+   "r_names": [
+    "fitstats",
+    "fitstats.rma"
+   ],
+   "primary_r": "fitstats",
+   "rd": "fitstats",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "FitStats": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "fitted": {
+   "r_names": [
+    "fitted.rma"
+   ],
+   "primary_r": "fitted.rma",
+   "rd": "fitted.rma",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "FmtChar": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "fmtp": {
+   "r_names": [
+    "fmtp"
+   ],
+   "primary_r": "fmtp",
+   "rd": "formatters",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "fmtp2": {
+   "r_names": [
+    "fmtp2"
+   ],
+   "primary_r": "fmtp2",
+   "rd": "formatters",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "fmtt": {
+   "r_names": [
+    "fmtt"
+   ],
+   "primary_r": "fmtt",
+   "rd": "formatters",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "fmtx": {
+   "r_names": [
+    "fmtx"
+   ],
+   "primary_r": "fmtx",
+   "rd": "formatters",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "forest": {
+   "r_names": [
+    "forest",
+    "forest.cumul.rma",
+    "forest.default",
+    "forest.rma"
+   ],
+   "primary_r": "forest",
+   "rd": "forest",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "forest_cumul_trace": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "forest_default_trace": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "forest_trace": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "format_confint_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "format_escalc": {
+   "r_names": [
+    "format.escalc"
+   ],
+   "primary_r": "format.escalc",
+   "rd": "print.escalc",
+   "section": "Print Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "format_list_anova": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "format_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "format_predict_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "format_real": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "format_summary_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "format_vcovmat": {
+   "r_names": [
+    "print.vcovmat"
+   ],
+   "primary_r": "print.vcovmat",
+   "rd": "methods.vcovmat",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "formula": {
+   "r_names": [
+    "formula.rma"
+   ],
+   "primary_r": "formula.rma",
+   "rd": "formula.rma",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "formula_rma": {
+   "r_names": [
+    "formula.rma"
+   ],
+   "primary_r": "formula.rma",
+   "rd": "formula.rma",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "fsn": {
+   "r_names": [
+    "fsn"
+   ],
+   "primary_r": "fsn",
+   "rd": "fsn",
+   "section": "Publication Bias",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "FsnResult": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "funnel": {
+   "r_names": [
+    "funnel",
+    "funnel.default",
+    "funnel.rma"
+   ],
+   "primary_r": "funnel",
+   "rd": "funnel",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "funnel_default_trace": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "funnel_trace": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "get_digits": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "get_na_action": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "getitem_escalc": {
+   "r_names": [
+    "[.escalc"
+   ],
+   "primary_r": "[.escalc",
+   "rd": "methods.escalc",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "getmfopt": {
+   "r_names": [
+    "getmfopt"
+   ],
+   "primary_r": "getmfopt",
+   "rd": "mfopt",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "gosh": {
+   "r_names": [
+    "gosh",
+    "gosh.rma"
+   ],
+   "primary_r": "gosh",
+   "rd": "gosh",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "hatvalues": {
+   "r_names": [
+    "hatvalues.rma.mv",
+    "hatvalues.rma.uni"
+   ],
+   "primary_r": "hatvalues.rma.mv",
+   "rd": "influence.rma.mv",
+   "section": "Model Diagnostics",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "hc": {
+   "r_names": [
+    "hc",
+    "hc.rma.uni"
+   ],
+   "primary_r": "hc",
+   "rd": "hc",
+   "section": "Publication Bias",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "HcResult": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "head": {
+   "r_names": [
+    "head.list.rma"
+   ],
+   "primary_r": "head.list.rma",
+   "rd": "methods.list.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "head_escalc": {
+   "r_names": [
+    "head.escalc"
+   ],
+   "primary_r": "head.escalc",
+   "rd": "methods.escalc",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "head_list_rma": {
+   "r_names": [
+    "head.list.rma"
+   ],
+   "primary_r": "head.list.rma",
+   "rd": "methods.list.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "HelperFrame": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "hettest": {
+   "r_names": [
+    "hettest"
+   ],
+   "primary_r": "hettest",
+   "rd": "hettest",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "HettestResult": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "HFactor": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "HMatrix": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "ICTable": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "IMPLEMENTED": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "InflRma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "influence": {
+   "r_names": [
+    "influence.rma.uni"
+   ],
+   "primary_r": "influence.rma.uni",
+   "rd": "influence.rma.uni",
+   "section": "Model Diagnostics",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "labbe": {
+   "r_names": [
+    "labbe",
+    "labbe.rma"
+   ],
+   "primary_r": "labbe",
+   "rd": "labbe",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "leave1out": {
+   "r_names": [
+    "leave1out",
+    "leave1out.rma.mh",
+    "leave1out.rma.peto",
+    "leave1out.rma.uni"
+   ],
+   "primary_r": "leave1out",
+   "rd": "leave1out",
+   "section": "Model Diagnostics",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "Leave1outRma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "list_datasets": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "list_metadat": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "ListAnovaRma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "list.anova.rma",
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "ListRma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "list.rma",
+   "in_py": true,
+   "in_jl": true
+  },
+  "ListSelmodelConfint": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "llplot": {
+   "r_names": [
+    "llplot"
+   ],
+   "primary_r": "llplot",
+   "rd": "llplot",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "load_dataset": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "load_metadat": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "logLik": {
+   "r_names": [
+    "logLik.matreg",
+    "logLik.rma"
+   ],
+   "primary_r": "logLik.matreg",
+   "rd": "methods.matreg",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "Matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "matreg",
+   "in_py": true,
+   "in_jl": true
+  },
+  "matreg": {
+   "r_names": [
+    "matreg"
+   ],
+   "primary_r": "matreg",
+   "rd": "matreg",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "matreg_AIC": {
+   "r_names": [
+    "AIC.matreg"
+   ],
+   "primary_r": "AIC.matreg",
+   "rd": "methods.matreg",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "matreg_BIC": {
+   "r_names": [
+    "BIC.matreg"
+   ],
+   "primary_r": "BIC.matreg",
+   "rd": "methods.matreg",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "matreg_coef": {
+   "r_names": [
+    "coef.matreg"
+   ],
+   "primary_r": "coef.matreg",
+   "rd": "methods.matreg",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "matreg_confint": {
+   "r_names": [
+    "confint.matreg"
+   ],
+   "primary_r": "confint.matreg",
+   "rd": "methods.matreg",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "matreg_predict": {
+   "r_names": [
+    "predict.matreg"
+   ],
+   "primary_r": "predict.matreg",
+   "rd": "predict.matreg",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "matreg_print": {
+   "r_names": [
+    "print.matreg"
+   ],
+   "primary_r": "print.matreg",
+   "rd": "print.matreg",
+   "section": "Print Methods",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "matreg_sigma": {
+   "r_names": [
+    "sigma.matreg"
+   ],
+   "primary_r": "sigma.matreg",
+   "rd": "methods.matreg",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "matreg_summary": {
+   "r_names": [
+    "summary.matreg"
+   ],
+   "primary_r": "summary.matreg",
+   "rd": "print.matreg",
+   "section": "Print Methods",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "matreg_vcov": {
+   "r_names": [
+    "vcov.matreg"
+   ],
+   "primary_r": "vcov.matreg",
+   "rd": "methods.matreg",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "MatregConfint": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "MatregPredict": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "MatregSummary": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "summary.matreg",
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "MatrixColumn": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "MetaforWarning": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "model_matrix": {
+   "r_names": [
+    "model.matrix.rma"
+   ],
+   "primary_r": "model.matrix.rma",
+   "rd": "model.matrix.rma",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "model_matrix_rhs": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "model_matrix_rma": {
+   "r_names": [
+    "model.matrix.rma"
+   ],
+   "primary_r": "model.matrix.rma",
+   "rd": "model.matrix.rma",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "NA": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "NamedVec": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "NamedVector": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "ncol": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "new_escalc": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "nobs": {
+   "r_names": [
+    "nobs.rma"
+   ],
+   "primary_r": "nobs.rma",
+   "rd": "fitstats",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "NotImplementedInPort": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "nrow": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "pairmat": {
+   "r_names": [
+    "pairmat"
+   ],
+   "primary_r": "pairmat",
+   "rd": "pairmat",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "permutest": {
+   "r_names": [
+    "permutest",
+    "permutest.rma.ls",
+    "permutest.rma.uni"
+   ],
+   "primary_r": "permutest",
+   "rd": "permutest",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "permutest_ls": {
+   "r_names": [
+    "permutest.rma.ls"
+   ],
+   "primary_r": "permutest.rma.ls",
+   "rd": "permutest",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "PermutestRmaUni": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "permutest.rma.uni",
+   "in_py": false,
+   "in_jl": true
+  },
+  "plot": {
+   "r_names": [
+    "plot.cumul.rma",
+    "plot.gosh.rma",
+    "plot.infl.rma.uni",
+    "plot.permutest.rma.uni",
+    "plot.profile.rma",
+    "plot.rma.glmm",
+    "plot.rma.mh",
+    "plot.rma.mv",
+    "plot.rma.peto",
+    "plot.rma.uni",
+    "plot.rma.uni.selmodel",
+    "plot.vif.rma"
+   ],
+   "primary_r": "plot.rma.glmm",
+   "rd": "plot.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28",
+   "jl": {
+    "r_names": [],
+    "primary_r": null,
+    "rd": null,
+    "section": null,
+    "why": "The Julia site does not yet document its plot() against R's plot.rma help page (nine arguments have no description); gen.jl uses these fields in place of the ones above. Remove this key when they are described."
+   }
+  },
+  "plot_cumul": {
+   "r_names": [
+    "plot.cumul.rma"
+   ],
+   "primary_r": "plot.cumul.rma",
+   "rd": "plot.cumul.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "plot_gosh": {
+   "r_names": [
+    "plot.gosh.rma"
+   ],
+   "primary_r": "plot.gosh.rma",
+   "rd": "plot.gosh.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "plot_infl": {
+   "r_names": [
+    "plot.infl.rma.uni"
+   ],
+   "primary_r": "plot.infl.rma.uni",
+   "rd": "plot.infl.rma.uni",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "plot_permutest": {
+   "r_names": [
+    "plot.permutest.rma.uni"
+   ],
+   "primary_r": "plot.permutest.rma.uni",
+   "rd": "plot.permutest.rma.uni",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "plot_profile": {
+   "r_names": [
+    "plot.profile.rma"
+   ],
+   "primary_r": "plot.profile.rma",
+   "rd": "profile.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "plot_rma": {
+   "r_names": [
+    "plot.rma"
+   ],
+   "primary_r": "plot.rma",
+   "rd": "plot.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "plot_rma_glmm": {
+   "r_names": [
+    "plot.rma.glmm"
+   ],
+   "primary_r": "plot.rma.glmm",
+   "rd": "plot.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "plot_rma_mv": {
+   "r_names": [
+    "plot.rma.mv"
+   ],
+   "primary_r": "plot.rma.mv",
+   "rd": "plot.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "plot_selmodel": {
+   "r_names": [
+    "plot.rma.uni.selmodel"
+   ],
+   "primary_r": "plot.rma.uni.selmodel",
+   "rd": "plot.rma.uni.selmodel",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "plot_vif": {
+   "r_names": [
+    "plot.vif.rma"
+   ],
+   "primary_r": "plot.vif.rma",
+   "rd": "plot.vif.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "points": {
+   "r_names": [
+    "points.regplot"
+   ],
+   "primary_r": "points.regplot",
+   "rd": "regplot",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "points_regplot": {
+   "r_names": [
+    "points.regplot"
+   ],
+   "primary_r": "points.regplot",
+   "rd": "regplot",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "predict": {
+   "r_names": [
+    "predict.matreg",
+    "predict.rma",
+    "predict.rma.ls"
+   ],
+   "primary_r": "predict.rma",
+   "rd": "predict.rma",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "predict_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "PredictMatreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "PredictRma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "predict.rma",
+   "in_py": false,
+   "in_jl": true
+  },
+  "print_confint_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "print_deltamethod": {
+   "r_names": [
+    "print.deltamethod"
+   ],
+   "primary_r": "print.deltamethod",
+   "rd": "print.deltamethod",
+   "section": "Print Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "print_escalc": {
+   "r_names": [
+    "print.escalc"
+   ],
+   "primary_r": "print.escalc",
+   "rd": "print.escalc",
+   "section": "Print Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "print_list_anova": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "print_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "print_predict_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "print_rma_glmm": {
+   "r_names": [
+    "print.rma.glmm"
+   ],
+   "primary_r": "print.rma.glmm",
+   "rd": "print.rma",
+   "section": "Print Methods",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "profile": {
+   "r_names": [
+    "profile.rma.uni",
+    "profile.rma.mv"
+   ],
+   "primary_r": "profile.rma.uni",
+   "rd": "profile.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "profile_rma_ls": {
+   "r_names": [
+    "profile.rma.ls"
+   ],
+   "primary_r": "profile.rma.ls",
+   "rd": "profile.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "profile_rma_mv": {
+   "r_names": [
+    "profile.rma.mv"
+   ],
+   "primary_r": "profile.rma.mv",
+   "rd": "profile.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "profile_rma_uni": {
+   "r_names": [
+    "profile.rma.uni"
+   ],
+   "primary_r": "profile.rma.uni",
+   "rd": "profile.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "profile_selmodel": {
+   "r_names": [
+    "profile.rma.uni.selmodel"
+   ],
+   "primary_r": "profile.rma.uni.selmodel",
+   "rd": "profile.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "ProfileRma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "qqnorm": {
+   "r_names": [
+    "qqnorm.rma.glmm",
+    "qqnorm.rma.mh",
+    "qqnorm.rma.mv",
+    "qqnorm.rma.peto",
+    "qqnorm.rma.uni"
+   ],
+   "primary_r": "qqnorm.rma.glmm",
+   "rd": "qqnorm.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "qqnorm_rma_glmm": {
+   "r_names": [
+    "qqnorm.rma.glmm"
+   ],
+   "primary_r": "qqnorm.rma.glmm",
+   "rd": "qqnorm.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "qqnorm_rma_mv": {
+   "r_names": [
+    "qqnorm.rma.mv"
+   ],
+   "primary_r": "qqnorm.rma.mv",
+   "rd": "qqnorm.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "r_abbreviate": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "radial": {
+   "r_names": [
+    "radial",
+    "radial.rma"
+   ],
+   "primary_r": "radial",
+   "rd": "radial",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "ranef": {
+   "r_names": [
+    "ranef",
+    "ranef.rma.mv",
+    "ranef.rma.uni"
+   ],
+   "primary_r": "ranef",
+   "rd": "ranef",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "ranef_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "ranktest": {
+   "r_names": [
+    "ranktest"
+   ],
+   "primary_r": "ranktest",
+   "rd": "ranktest",
+   "section": "Publication Bias",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "RanktestResult": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "RArray": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "rbind": {
+   "r_names": [
+    "rbind.escalc"
+   ],
+   "primary_r": "rbind.escalc",
+   "rd": "methods.escalc",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "rbind_escalc": {
+   "r_names": [
+    "rbind.escalc"
+   ],
+   "primary_r": "rbind.escalc",
+   "rd": "methods.escalc",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "rcalc": {
+   "r_names": [
+    "rcalc"
+   ],
+   "primary_r": "rcalc",
+   "rd": "rcalc",
+   "section": "Effect Sizes / Outcome Measures / Data Prep",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "RCall": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "rcall": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "rclass": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "RDataFrame": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "read_metadat": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "register_escalc_methods": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "regplot": {
+   "r_names": [
+    "regplot",
+    "regplot.rma"
+   ],
+   "primary_r": "regplot",
+   "rd": "regplot",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "regtest": {
+   "r_names": [
+    "regtest"
+   ],
+   "primary_r": "regtest",
+   "rd": "regtest",
+   "section": "Publication Bias",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "RegtestResult": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "render_bias_result": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_deltamethod": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_fsn": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_gosh": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_hc": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_hettest": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_infl": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_permutest": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_profile": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_ranktest": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_regtest": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_rma_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_selmodel": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_summary_rma_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_tes": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "render_vif": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "replmiss": {
+   "r_names": [
+    "replmiss"
+   ],
+   "primary_r": "replmiss",
+   "rd": "replmiss",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "reporter": {
+   "r_names": [
+    "reporter",
+    "reporter.rma.uni"
+   ],
+   "primary_r": "reporter",
+   "rd": "reporter",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "reporter_rmd": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "reset_mfopt": {
+   "r_names": [
+    "mfopt"
+   ],
+   "primary_r": "mfopt",
+   "rd": "mfopt",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "residuals": {
+   "r_names": [
+    "residuals.rma"
+   ],
+   "primary_r": "residuals.rma",
+   "rd": "residuals.rma",
+   "section": "Model Diagnostics",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "residuals_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "RFactor": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "RFormula": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "RFrame": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "RFun": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "RList": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "rma": {
+   "r_names": [
+    "rma"
+   ],
+   "primary_r": "rma",
+   "rd": "rma.uni",
+   "section": "Model Fitting",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "Rma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "rma",
+   "in_py": false,
+   "in_jl": true
+  },
+  "rma_glmm": {
+   "r_names": [
+    "rma.glmm"
+   ],
+   "primary_r": "rma.glmm",
+   "rd": "rma.glmm",
+   "section": "Model Fitting",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "rma_mh": {
+   "r_names": [
+    "rma.mh"
+   ],
+   "primary_r": "rma.mh",
+   "rd": "rma.mh",
+   "section": "Model Fitting",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "rma_mv": {
+   "r_names": [
+    "rma.mv"
+   ],
+   "primary_r": "rma.mv",
+   "rd": "rma.mv",
+   "section": "Model Fitting",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "rma_peto": {
+   "r_names": [
+    "rma.peto"
+   ],
+   "primary_r": "rma.peto",
+   "rd": "rma.peto",
+   "section": "Model Fitting",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "rma_uni": {
+   "r_names": [
+    "rma.uni"
+   ],
+   "primary_r": "rma.uni",
+   "rd": "rma.uni",
+   "section": "Model Fitting",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "RmaCall": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "RmaGlmm": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "rma.glmm",
+   "in_py": true,
+   "in_jl": true
+  },
+  "RmaList": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "list.rma",
+   "in_py": false,
+   "in_jl": true
+  },
+  "RmaLs": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "rma.ls",
+   "in_py": true,
+   "in_jl": true
+  },
+  "RmaMh": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "rma.mh",
+   "in_py": true,
+   "in_jl": true
+  },
+  "RmaMv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "rma.mv",
+   "in_py": true,
+   "in_jl": true
+  },
+  "RmaPeto": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "rma.peto",
+   "in_py": true,
+   "in_jl": true
+  },
+  "RMatrix": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "RmaUni": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "rma.uni",
+   "in_py": true,
+   "in_jl": true
+  },
+  "RmaUniSelmodel": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "rma.uni.selmodel",
+   "in_py": false,
+   "in_jl": true
+  },
+  "rnorm": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "rnorm_r": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "robust": {
+   "r_names": [
+    "robust",
+    "robust.rma.mv",
+    "robust.rma.uni"
+   ],
+   "primary_r": "robust",
+   "rd": "robust",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "RobustRma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "rownames": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "RResult": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "RSparse": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "rstandard": {
+   "r_names": [
+    "rstandard.rma.mh",
+    "rstandard.rma.mv",
+    "rstandard.rma.peto",
+    "rstandard.rma.uni"
+   ],
+   "primary_r": "rstandard.rma.mh",
+   "rd": "residuals.rma",
+   "section": "Model Diagnostics",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "RStrVec": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "rstudent": {
+   "r_names": [
+    "rstudent.rma.mh",
+    "rstudent.rma.mv",
+    "rstudent.rma.peto",
+    "rstudent.rma.uni"
+   ],
+   "primary_r": "rstudent.rma.mh",
+   "rd": "residuals.rma",
+   "section": "Model Diagnostics",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "rsubset": {
+   "r_names": [
+    "[.escalc"
+   ],
+   "primary_r": "[.escalc",
+   "rd": "methods.escalc",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "rtext": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "rtext_fsn": {
+   "r_names": [
+    "print.fsn"
+   ],
+   "primary_r": "print.fsn",
+   "rd": "print.fsn",
+   "section": "Print Methods",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "rtext_gosh": {
+   "r_names": [
+    "print.gosh.rma"
+   ],
+   "primary_r": "print.gosh.rma",
+   "rd": "print.gosh.rma",
+   "section": "Print Methods",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "rtext_hc": {
+   "r_names": [
+    "print.hc.rma.uni"
+   ],
+   "primary_r": "print.hc.rma.uni",
+   "rd": "print.hc.rma.uni",
+   "section": "Print Methods",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "rtext_hettest": {
+   "r_names": [
+    "print.hettest"
+   ],
+   "primary_r": "print.hettest",
+   "rd": "hettest",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "rtext_infl": {
+   "r_names": [
+    "print.infl.rma.uni"
+   ],
+   "primary_r": "print.infl.rma.uni",
+   "rd": "influence.rma.uni",
+   "section": "Model Diagnostics",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "rtext_mv": {
+   "r_names": [
+    "print.rma.mv"
+   ],
+   "primary_r": "print.rma.mv",
+   "rd": "print.rma",
+   "section": "Print Methods",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "rtext_permutest": {
+   "r_names": [
+    "print.permutest.rma.uni"
+   ],
+   "primary_r": "print.permutest.rma.uni",
+   "rd": "print.permutest.rma.uni",
+   "section": "Print Methods",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "rtext_profile": {
+   "r_names": [
+    "print.profile.rma"
+   ],
+   "primary_r": "print.profile.rma",
+   "rd": "profile.rma",
+   "section": "Plots / Figures",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "rtext_ranktest": {
+   "r_names": [
+    "print.ranktest"
+   ],
+   "primary_r": "print.ranktest",
+   "rd": "print.ranktest.rma",
+   "section": "Print Methods",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "rtext_regtest": {
+   "r_names": [
+    "print.regtest"
+   ],
+   "primary_r": "print.regtest",
+   "rd": "print.regtest.rma",
+   "section": "Print Methods",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "rtext_selmodel": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "rtext_tes": {
+   "r_names": [
+    "print.tes"
+   ],
+   "primary_r": "print.tes",
+   "rd": "tes",
+   "section": "Publication Bias",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "rtext_vif": {
+   "r_names": [
+    "print.vif.rma"
+   ],
+   "primary_r": "print.vif.rma",
+   "rd": "vif",
+   "section": "Model Diagnostics",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "rwidth": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "se": {
+   "r_names": [
+    "se"
+   ],
+   "primary_r": "se",
+   "rd": "se",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "se_default": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "se_rma": {
+   "r_names": [
+    "se.rma"
+   ],
+   "primary_r": "se.rma",
+   "rd": "se",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "selmodel": {
+   "r_names": [
+    "selmodel",
+    "selmodel.rma.uni"
+   ],
+   "primary_r": "selmodel",
+   "rd": "selmodel",
+   "section": "Publication Bias",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "SelmodelCIError": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "SelmodelConfint": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "set_list_rma": {
+   "r_names": [
+    "$<-.list.rma"
+   ],
+   "primary_r": "$<-.list.rma",
+   "rd": "methods.list.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "set_mfopt_raw": {
+   "r_names": [
+    "mfopt"
+   ],
+   "primary_r": "mfopt",
+   "rd": "mfopt",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "set_na_action": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "set_seed": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-12-04"
+  },
+  "setattr!": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "setmfopt": {
+   "r_names": [
+    "setmfopt"
+   ],
+   "primary_r": "setmfopt",
+   "rd": "mfopt",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "sigma": {
+   "r_names": [
+    "sigma.matreg"
+   ],
+   "primary_r": "sigma.matreg",
+   "rd": "methods.matreg",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "simulate": {
+   "r_names": [
+    "simulate.rma"
+   ],
+   "primary_r": "simulate.rma",
+   "rd": "simulate.rma",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "simulate_rma": {
+   "r_names": [
+    "simulate.rma"
+   ],
+   "primary_r": "simulate.rma",
+   "rd": "simulate.rma",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "space_on": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "subset_list_rma": {
+   "r_names": [
+    "[.list.rma"
+   ],
+   "primary_r": "[.list.rma",
+   "rd": "methods.list.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "subset_vcovmat": {
+   "r_names": [
+    "[.vcovmat"
+   ],
+   "primary_r": "[.vcovmat",
+   "rd": "methods.vcovmat",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "summary": {
+   "r_names": [
+    "summary.escalc",
+    "summary.matreg",
+    "summary.rma"
+   ],
+   "primary_r": "summary.escalc",
+   "rd": "print.escalc",
+   "section": "Print Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "summary_escalc": {
+   "r_names": [
+    "summary.escalc"
+   ],
+   "primary_r": "summary.escalc",
+   "rd": "print.escalc",
+   "section": "Print Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "summary_matreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "SummaryGlmm": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "summary.rma (glmm)",
+   "in_py": false,
+   "in_jl": true
+  },
+  "SummaryMatreg": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "SummaryRma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": "summary.rma",
+   "in_py": false,
+   "in_jl": true
+  },
+  "SummaryRmaMv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "SummaryRmaX": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true
+  },
+  "SummarySelmodel": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "tail": {
+   "r_names": [
+    "tail.list.rma"
+   ],
+   "primary_r": "tail.list.rma",
+   "rd": "methods.list.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "tail_list_rma": {
+   "r_names": [
+    "tail.list.rma"
+   ],
+   "primary_r": "tail.list.rma",
+   "rd": "methods.list.rma",
+   "section": "Other Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "tes": {
+   "r_names": [
+    "tes"
+   ],
+   "primary_r": "tes",
+   "rd": "tes",
+   "section": "Publication Bias",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "TesResult": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "to_long": {
+   "r_names": [
+    "to.long"
+   ],
+   "primary_r": "to.long",
+   "rd": "to.long",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "to_table": {
+   "r_names": [
+    "to.table"
+   ],
+   "primary_r": "to.table",
+   "rd": "to.table",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "to_wide": {
+   "r_names": [
+    "to.wide"
+   ],
+   "primary_r": "to.wide",
+   "rd": "to.wide",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_abt": {
+   "r_names": [
+    "transf.abt"
+   ],
+   "primary_r": "transf.abt",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_ahw": {
+   "r_names": [
+    "transf.ahw"
+   ],
+   "primary_r": "transf.ahw",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_arcsin": {
+   "r_names": [
+    "transf.arcsin"
+   ],
+   "primary_r": "transf.arcsin",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_clestod": {
+   "r_names": [
+    "transf.clestod"
+   ],
+   "primary_r": "transf.clestod",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_dtobesd": {
+   "r_names": [
+    "transf.dtobesd"
+   ],
+   "primary_r": "transf.dtobesd",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_dtocles": {
+   "r_names": [
+    "transf.dtocles"
+   ],
+   "primary_r": "transf.dtocles",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_dtocles_int": {
+   "r_names": [
+    "transf.dtocles.int"
+   ],
+   "primary_r": "transf.dtocles.int",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_dtocliffd": {
+   "r_names": [
+    "transf.dtocliffd"
+   ],
+   "primary_r": "transf.dtocliffd",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_dtolnor_logis": {
+   "r_names": [
+    "transf.dtolnor.logis"
+   ],
+   "primary_r": "transf.dtolnor.logis",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_dtolnor_norm": {
+   "r_names": [
+    "transf.dtolnor.norm"
+   ],
+   "primary_r": "transf.dtolnor.norm",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_dtomd": {
+   "r_names": [
+    "transf.dtomd"
+   ],
+   "primary_r": "transf.dtomd",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_dtoovl": {
+   "r_names": [
+    "transf.dtoovl"
+   ],
+   "primary_r": "transf.dtoovl",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_dtorbis": {
+   "r_names": [
+    "transf.dtorbis"
+   ],
+   "primary_r": "transf.dtorbis",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_dtorpb": {
+   "r_names": [
+    "transf.dtorpb"
+   ],
+   "primary_r": "transf.dtorpb",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_dtou1": {
+   "r_names": [
+    "transf.dtou1"
+   ],
+   "primary_r": "transf.dtou1",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_dtou2": {
+   "r_names": [
+    "transf.dtou2"
+   ],
+   "primary_r": "transf.dtou2",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_dtou3": {
+   "r_names": [
+    "transf.dtou3"
+   ],
+   "primary_r": "transf.dtou3",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_exp_int": {
+   "r_names": [
+    "transf.exp.int"
+   ],
+   "primary_r": "transf.exp.int",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_exp_mode": {
+   "r_names": [
+    "transf.exp.mode"
+   ],
+   "primary_r": "transf.exp.mode",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_iabt": {
+   "r_names": [
+    "transf.iabt"
+   ],
+   "primary_r": "transf.iabt",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_iabt_int": {
+   "r_names": [
+    "transf.iabt.int"
+   ],
+   "primary_r": "transf.iabt.int",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_iabt_mode": {
+   "r_names": [
+    "transf.iabt.mode"
+   ],
+   "primary_r": "transf.iabt.mode",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_iahw": {
+   "r_names": [
+    "transf.iahw"
+   ],
+   "primary_r": "transf.iahw",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_iahw_int": {
+   "r_names": [
+    "transf.iahw.int"
+   ],
+   "primary_r": "transf.iahw.int",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_iahw_mode": {
+   "r_names": [
+    "transf.iahw.mode"
+   ],
+   "primary_r": "transf.iahw.mode",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_iarcsin": {
+   "r_names": [
+    "transf.iarcsin"
+   ],
+   "primary_r": "transf.iarcsin",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_iarcsin_int": {
+   "r_names": [
+    "transf.iarcsin.int"
+   ],
+   "primary_r": "transf.iarcsin.int",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_iarcsin_mode": {
+   "r_names": [
+    "transf.iarcsin.mode"
+   ],
+   "primary_r": "transf.iarcsin.mode",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_iirft": {
+   "r_names": [
+    "transf.iirft"
+   ],
+   "primary_r": "transf.iirft",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_ilogit": {
+   "r_names": [
+    "transf.ilogit"
+   ],
+   "primary_r": "transf.ilogit",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_ilogit_int": {
+   "r_names": [
+    "transf.ilogit.int"
+   ],
+   "primary_r": "transf.ilogit.int",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_ilogit_mode": {
+   "r_names": [
+    "transf.ilogit.mode"
+   ],
+   "primary_r": "transf.ilogit.mode",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_ipft": {
+   "r_names": [
+    "transf.ipft"
+   ],
+   "primary_r": "transf.ipft",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_ipft_hm": {
+   "r_names": [
+    "transf.ipft.hm"
+   ],
+   "primary_r": "transf.ipft.hm",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_iprobit": {
+   "r_names": [
+    "transf.iprobit"
+   ],
+   "primary_r": "transf.iprobit",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_iprobit_int": {
+   "r_names": [
+    "transf.iprobit.int"
+   ],
+   "primary_r": "transf.iprobit.int",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_iprobit_mode": {
+   "r_names": [
+    "transf.iprobit.mode"
+   ],
+   "primary_r": "transf.iprobit.mode",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_irft": {
+   "r_names": [
+    "transf.irft"
+   ],
+   "primary_r": "transf.irft",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_isqrt": {
+   "r_names": [
+    "transf.isqrt"
+   ],
+   "primary_r": "transf.isqrt",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_lnortod_logis": {
+   "r_names": [
+    "transf.lnortod.logis"
+   ],
+   "primary_r": "transf.lnortod.logis",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_lnortod_norm": {
+   "r_names": [
+    "transf.lnortod.norm"
+   ],
+   "primary_r": "transf.lnortod.norm",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_lnortord": {
+   "r_names": [
+    "transf.lnortord"
+   ],
+   "primary_r": "transf.lnortord",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_lnortorr": {
+   "r_names": [
+    "transf.lnortorr"
+   ],
+   "primary_r": "transf.lnortorr",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_lnortortet_digby": {
+   "r_names": [
+    "transf.lnortortet.digby"
+   ],
+   "primary_r": "transf.lnortortet.digby",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_lnortortet_pearson": {
+   "r_names": [
+    "transf.lnortortet.pearson"
+   ],
+   "primary_r": "transf.lnortortet.pearson",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_logit": {
+   "r_names": [
+    "transf.logit"
+   ],
+   "primary_r": "transf.logit",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_pft": {
+   "r_names": [
+    "transf.pft"
+   ],
+   "primary_r": "transf.pft",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_probit": {
+   "r_names": [
+    "transf.probit"
+   ],
+   "primary_r": "transf.probit",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_r2toz": {
+   "r_names": [
+    "transf.r2toz"
+   ],
+   "primary_r": "transf.r2toz",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_rpbtod": {
+   "r_names": [
+    "transf.rpbtod"
+   ],
+   "primary_r": "transf.rpbtod",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_rpbtorbis": {
+   "r_names": [
+    "transf.rpbtorbis"
+   ],
+   "primary_r": "transf.rpbtorbis",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_rtod": {
+   "r_names": [
+    "transf.rtod"
+   ],
+   "primary_r": "transf.rtod",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_rtorpb": {
+   "r_names": [
+    "transf.rtorpb"
+   ],
+   "primary_r": "transf.rtorpb",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_rtoz": {
+   "r_names": [
+    "transf.rtoz"
+   ],
+   "primary_r": "transf.rtoz",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_ztor": {
+   "r_names": [
+    "transf.ztor"
+   ],
+   "primary_r": "transf.ztor",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_ztor2": {
+   "r_names": [
+    "transf.ztor2"
+   ],
+   "primary_r": "transf.ztor2",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_ztor_int": {
+   "r_names": [
+    "transf.ztor.int"
+   ],
+   "primary_r": "transf.ztor.int",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "transf_ztor_mode": {
+   "r_names": [
+    "transf.ztor.mode"
+   ],
+   "primary_r": "transf.ztor.mode",
+   "rd": "transf",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "trimfill": {
+   "r_names": [
+    "trimfill",
+    "trimfill.rma.uni"
+   ],
+   "primary_r": "trimfill",
+   "rd": "trimfill",
+   "section": "Publication Bias",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "TrimfillRma": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": false,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "unregister_escalc_methods": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  },
+  "update": {
+   "r_names": [
+    "update.rma"
+   ],
+   "primary_r": "update.rma",
+   "rd": "update.rma",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "update_formula": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "update_rma": {
+   "r_names": [
+    "update.rma"
+   ],
+   "primary_r": "update.rma",
+   "rd": "update.rma",
+   "section": "Inference Methods",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "vcalc": {
+   "r_names": [
+    "vcalc"
+   ],
+   "primary_r": "vcalc",
+   "rd": "vcalc",
+   "section": "Effect Sizes / Outcome Measures / Data Prep",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "vcov": {
+   "r_names": [
+    "vcov.deltamethod",
+    "vcov.matreg",
+    "vcov.rma"
+   ],
+   "primary_r": "vcov.deltamethod",
+   "rd": "methods.deltamethod",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "vcov_deltamethod": {
+   "r_names": [
+    "vcov.deltamethod"
+   ],
+   "primary_r": "vcov.deltamethod",
+   "rd": "methods.deltamethod",
+   "section": "Extractor Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "vcov_mat": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "vcv_phylo": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "vec2mat": {
+   "r_names": [
+    "vec2mat"
+   ],
+   "primary_r": "vec2mat",
+   "rd": "vec2mat",
+   "section": "Convenience Functions",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true,
+   "added": "2026-11-28"
+  },
+  "vif": {
+   "r_names": [
+    "vif",
+    "vif.rma"
+   ],
+   "primary_r": "vif",
+   "rd": "vif",
+   "section": "Model Diagnostics",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "weights": {
+   "r_names": [
+    "weights.rma.glmm",
+    "weights.rma.mh",
+    "weights.rma.mv",
+    "weights.rma.peto",
+    "weights.rma.uni"
+   ],
+   "primary_r": "weights.rma.glmm",
+   "rd": "weights.rma",
+   "section": "Model Diagnostics",
+   "r_class": null,
+   "in_py": true,
+   "in_jl": true
+  },
+  "weights_mv": {
+   "r_names": [],
+   "primary_r": null,
+   "rd": null,
+   "section": null,
+   "r_class": null,
+   "in_py": true,
+   "in_jl": false
+  }
+ }
+}

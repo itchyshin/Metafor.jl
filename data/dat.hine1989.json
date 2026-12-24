@@ -1,0 +1,76 @@
+{
+  "name": "dat.hine1989",
+  "title": "Studies on Prophylactic Use of Lidocaine After a Heart Attack",
+  "description": "Results from 6 studies evaluating mortality from prophylactic use of lidocaine in acute myocardial infarction.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.hine1989.csv",
+  "nrow": 6,
+  "ncol": 6,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study number",
+      "n_missing": 0
+    },
+    {
+      "name": "source",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "source of data",
+      "n_missing": 0
+    },
+    {
+      "name": "n1i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in lidocaine group",
+      "n_missing": 0
+    },
+    {
+      "name": "n2i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in control group",
+      "n_missing": 0
+    },
+    {
+      "name": "ai",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of deaths in lidocaine group",
+      "n_missing": 0
+    },
+    {
+      "name": "ci",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of deaths in control group",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "cardiology", "risk differences"],
+  "details": "Hine et al. (1989) conducted a meta-analysis of death rates in randomized controlled trials in which prophylactic lidocaine was administered to patients with confirmed or suspected acute myocardial infarction. The dataset describes the mortality at the end of the assigned treatment period for control and intravenous lidocaine treatment groups for six studies. The question of interest is whether there is a detrimental effect of lidocaine. Because the studies were conducted to compare rates of arrhythmias following a heart attack, the studies, taken individually, are too small to detect important differences in mortality rates.\n\nThe data in this dataset were obtained from Table I in Normand (1999, p. 322).",
+  "source": "Normand, S. T. (1999). Meta-analysis: Formulating, evaluating, combining, and reporting. Statistics in Medicine, 18(3), 321–359. https://doi.org/10.1002/(sici)1097-0258(19990215)18:3<321::aid-sim28>3.0.co;2-p",
+  "source_rd": "\\source{\n   Normand, S. T. (1999). Meta-analysis: Formulating, evaluating, combining, and reporting. \\emph{Statistics in Medicine}, \\bold{18}(3), 321--359. \\verb{https://doi.org/10.1002/(sici)1097-0258(19990215)18:3<321::aid-sim28>3.0.co;2-p}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

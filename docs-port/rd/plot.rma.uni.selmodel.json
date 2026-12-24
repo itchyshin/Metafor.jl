@@ -1,0 +1,223 @@
+{
+ "topic": "plot.rma.uni.selmodel",
+ "title": "Plot Method for Selection Model Objects",
+ "r_functions": [
+  "plot.rma.uni.selmodel"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "plot_selmodel",
+    "r_name": "plot.rma.uni.selmodel",
+    "signature": "plot_selmodel(f::RmaUniSelmodel; xlim=nothing, ylim=nothing, n=1000, prec=\"max\", scale=false, ci=false, reps=1000, shade=true, rug=true, add=false, lty=[\"solid\", \"dotted\"], lwd=[2, 1], seed=nothing, dsim=nothing, draw=true, file=nothing)"
+   }
+  ]
+ },
+ "description": "Function that plots the selection function estimated by a fitted selection model.",
+ "usage": [
+  "plot_selmodel(sel1; scale=true)",
+  "plot_selmodel(sel2; add=true)",
+  "plot_selmodel(sel1; ci=\"wald\")"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "f",
+   "default": null,
+   "description": "a selection model object obtained with selmodel.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "xlim",
+   "native_name": "xlim",
+   "default": "nothing",
+   "description": "x-axis limits. Essentially the range of p-values for which the selection function should be drawn. If unspecified, the function sets the limits automatically.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ylim",
+   "native_name": "ylim",
+   "default": "nothing",
+   "description": "y-axis limits. If unspecified, the function sets the limits automatically.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "n",
+   "native_name": "n",
+   "default": "1000",
+   "description": "numeric value to specify for how many p-values within the x-axis limits the function value should be computed (the default is 1000).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "prec",
+   "native_name": "prec",
+   "default": "\"max\"",
+   "description": "either a character string (with options \"max\", \"min\", \"mean\", or \"median\") or a numeric value. See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "scale",
+   "native_name": "scale",
+   "default": "false",
+   "description": "logical to specify whether the function values should be rescaled to a 0 to 1 range (the default is false).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ci",
+   "native_name": "ci",
+   "default": "false",
+   "description": "logical to specify whether a confidence interval should be drawn around the selection function (the default is false). Can also be a string (with options \"boot\" or \"wald\"). See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "reps",
+   "native_name": "reps",
+   "default": "1000",
+   "description": "numeric value to specify the number of bootstrap samples to draw for generating the confidence interval bounds (the default is 1000).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "shade",
+   "native_name": "shade",
+   "default": "true",
+   "description": "logical to specify whether the confidence interval region should be shaded (the default is true). Can also be a character string to specify the color for the shading.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "rug",
+   "native_name": "rug",
+   "default": "true",
+   "description": "logical to specify whether the observed p-values should be added as tick marks on the x-axis (the default is true).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "add",
+   "native_name": "add",
+   "default": "false",
+   "description": "logical to specify whether the function should be added to an existing plot (the default is false).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "lty",
+   "native_name": "lty",
+   "default": "[\"solid\", \"dotted\"]",
+   "description": "the line types for the selection function and the confidence interval bounds.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "lwd",
+   "native_name": "lwd",
+   "default": "[2, 1]",
+   "description": "the line widths for the selection function and the confidence interval bounds.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "",
+   "availability": "not available yet",
+   "note": "Extra drawing arguments such as col are not available in Julia yet; unknown keywords raise an error."
+  },
+  {
+   "r_name": null,
+   "native_name": "seed",
+   "default": "nothing",
+   "description": "seed for the random numbers of the bootstrap confidence interval (Julia's generator, so draws differ from R's).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "dsim",
+   "default": "nothing",
+   "description": "bootstrap draws supplied directly (for testing), normally left alone.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "draw",
+   "default": "true",
+   "description": "if true, the figure is drawn with CairoMakie; if false, only the values are returned.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "file",
+   "default": "nothing",
+   "description": "optional file name to save the figure to.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "The function lets one draw the estimated selection function for a fitted selection model.",
+  "Where the selection function uses a precision measure (which, strictly speaking, measures imprecision), the level of precision at which the function is drawn can be chosen. Setting prec=\"max\" draws the function for the least precise study (largest imprecision), and prec=\"min\" does so for the most precise study (smallest imprecision). The settings prec=\"mean\" and prec=\"median\" draw it at the mean and the median level of imprecision, respectively. A numeric value for prec can be given instead, as the precision value itself (prec=\"max\" corresponds to prec=1, and higher levels of precision correspond to values of prec below 1).",
+  "A confidence interval around the selection function is added with ci=true (equivalently, ci=\"boot\"). Its bounds come from parametric bootstrapping, and the reps argument sets how many bootstrap samples are drawn to produce them. Building the interval can take a while when n and reps are both large.",
+  "If the selection function has a single $\\delta$ parameter, one more possibility is ci=\"wald\". The confidence interval is then built from the Wald-type CI that belongs to the $\\delta$ parameter, which is much quicker than parametric bootstrapping. Step function models also offer this option, even when they have several $\\delta$ parameters."
+ ],
+ "value": {
+  "summary": "A NamedTuple with the values of the selection function (R returns the same data frame invisibly), the recorded drawing calls and the figure.",
+  "fields": [
+   {
+    "r_name": "xs",
+    "native_name": "xs",
+    "description": "the p-values at which the function was computed."
+   },
+   {
+    "r_name": "ys",
+    "native_name": "ys",
+    "description": "the values of the selection function."
+   },
+   {
+    "r_name": "ys.lb",
+    "native_name": "ys_lb",
+    "description": "lower confidence interval bounds."
+   },
+   {
+    "r_name": "ys.ub",
+    "native_name": "ys_ub",
+    "description": "upper confidence interval bounds."
+   },
+   {
+    "r_name": null,
+    "native_name": "trace",
+    "description": "the recorded drawing calls."
+   },
+   {
+    "r_name": null,
+    "native_name": "fig",
+    "description": "the CairoMakie figure (nothing when draw=false)."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "Selection functions cannot be drawn for selection models of type \"trunc\" or \"truncest\"; the function raises an error for these.",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "selmodel",
+  "confint_selmodel"
+ ],
+ "examples": {
+  "file": "examples/rd/plot.rma.uni.selmodel.jl",
+  "note": "The four plot calls of R's example, written with the generic plot() and draw=false (the curve is computed and nothing is drawn). plot_selmodel(sel) is the same function under its long name."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

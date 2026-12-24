@@ -1,0 +1,148 @@
+{
+  "name": "dat.white2020",
+  "title": "Studies on the Relationship between Sexual Signal Expression and Individual Quality",
+  "description": "Results from 41 studies examining the relationship between measures of individual quality and the expression of structurally coloured sexual signals.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.white2020.csv",
+  "nrow": 186,
+  "ncol": 15,
+  "columns": [
+    {
+      "name": "study_id",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study-level ID",
+      "n_missing": 0
+    },
+    {
+      "name": "obs",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "observation-level ID",
+      "n_missing": 0
+    },
+    {
+      "name": "exp_obs",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "whether the study is observational or experimental",
+      "n_missing": 0
+    },
+    {
+      "name": "control",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "whether the study did (1) or did not (0) include a non-sexual control trait",
+      "n_missing": 0
+    },
+    {
+      "name": "class",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "class of the study organisms",
+      "n_missing": 0
+    },
+    {
+      "name": "genus",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "class of the study organisms",
+      "n_missing": 0
+    },
+    {
+      "name": "species",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "species of the study organisms",
+      "n_missing": 0
+    },
+    {
+      "name": "sex",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "sex of the study organisms",
+      "n_missing": 0
+    },
+    {
+      "name": "iridescent",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "whether the colour signals were iridescent (1) or not (0)",
+      "n_missing": 0
+    },
+    {
+      "name": "col_var",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "the colour variable quantified",
+      "n_missing": 0
+    },
+    {
+      "name": "col_component",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "whether the colour variable is chromatic or achromatic",
+      "n_missing": 0
+    },
+    {
+      "name": "quality_measure",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "the measure of individual quality used",
+      "n_missing": 0
+    },
+    {
+      "name": "region",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "the body region from which colour was sampled",
+      "n_missing": 0
+    },
+    {
+      "name": "n",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study sample size",
+      "n_missing": 0
+    },
+    {
+      "name": "r",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "Pearson's correlation coefficient",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The object is a data frame which contains the following columns:",
+  "concepts": ["ecology", "evolution", "correlation coefficients"],
+  "details": "The 186 rows in this dataset come from 41 experimental and observational studies reporting on the correlation between measures of individual quality (age, body condition, immune function, parasite resistance) and the expression of structurally coloured sexual signals across 28 species. The purpose of this meta-analysis was to test whether structural colour signals show heightened condition-dependent expression, as predicted by evolutionary models of 'honest' signalling.",
+  "source": "White, T. E. (2020). Structural colours reflect individual quality: A meta-analysis. Biology Letters, 16(4), 20200001. https://doi.org/10.1098/rsbl.2020.0001",
+  "source_rd": "\\source{\n   White, T. E. (2020). Structural colours reflect individual quality: A meta-analysis. \\emph{Biology Letters}, \\bold{16}(4), 20200001. \\verb{https://doi.org/10.1098/rsbl.2020.0001}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

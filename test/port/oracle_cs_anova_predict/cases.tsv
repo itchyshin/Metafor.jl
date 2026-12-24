@@ -1,0 +1,1239 @@
+c0001	bcg_mv	trial	R1	anova		
+c0002	bcg_mv	trial	R1	anova	btt=3	
+c0003	bcg_mv	trial	R1	anova	btt=2	
+c0004	bcg_mv	trial	R1	anova	btt=2,3	
+c0005	bcg_mv	trial	R1	anova	btt=1,2,3	
+c0006	bcg_mv	trial	R1	anova	btt=3;rhs=0.1	
+c0007	bcg_mv	trial	R1	anova	bttlist=1|3;adjust=holm	
+c0008	bcg_mv	trial	R1	anova	X=0,0,1	
+c0009	bcg_mv	trial	R1	anova	X=0,0,1;rhs=0.5	
+c0010	bcg_mv	trial	R1	anova	X=0,0,0|0,1,1	
+c0011	bcg_mv	trial	R1	anova	X=0,1,0|0,1,1	
+c0012	bcg_mv	trial	R1	anova	X=1,0,0|0,1,0|1,1,1;adjust=TRUE	
+c0013	bcg_mv	trial	R1	anova	X=0,1,0|0,2,0	
+c0014	bcg_mv	trial	R1	anova	X=1,0	
+c0015	bcg_mv	trial	R1	predict		
+c0016	bcg_mv	trial	R1	predict	newmods=10,1970|50,1940|33,1950	
+c0017	bcg_mv	trial	R1	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0018	bcg_mv	trial	R1	predict	newmods=10,1970	
+c0019	bcg_mv	trial	R1	predict	newmods=10,1970|50,1940|33,1950;intercept=FALSE	
+c0020	bcg_mv	trial	R1	predict	newmods=10,1970|50,1940|33,1950;addx=TRUE;level=90	
+c0021	bcg_mv	trial	R1	predict	newmods=10,1970|50,1940|33,1950;adjust=TRUE;vcov=TRUE	
+c0022	bcg_mv	trial	R1	predict	newmods=10,1970|50,1940|33,1950;predtype=t	
+c0023	bcg_mv	trial	R1	predict	newmods=10,1970|50,1940|33,1950;predtype=simple	
+c0024	bcg_mv	trial	R1	predict	newmods=10,1970|50,1940|33,1950;predtype=t5;newvi=0.01	
+c0025	bcg_mv	trial	R1	predict	newmods=10,1970|50,1940|33,1950;transf=exp	
+c0026	bcg_mv	trial	R1	predict	newmods=10,1970|50,1940|33,1950;prob='<0'	
+c0027	bcg_mv	trial	R1	predict	level=80	
+c0028	bcg_mv	trial	R2	anova		
+c0029	bcg_mv	trial	R2	anova	btt=3	
+c0030	bcg_mv	trial	R2	anova	X=0,1,0|1,0,0	
+c0031	bcg_mv	trial	R2	predict		
+c0032	bcg_mv	trial	R2	predict	newmods=10,1970|50,1940|33,1950	
+c0033	bcg_mv	trial	R2	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0034	bcg_mv	trial	R3	anova		
+c0035	bcg_mv	trial	R3	anova	btt=3	
+c0036	bcg_mv	trial	R3	anova	X=0,1,0|1,0,0	
+c0037	bcg_mv	trial	R3	predict		
+c0038	bcg_mv	trial	R3	predict	newmods=10,1970|50,1940|33,1950	
+c0039	bcg_mv	trial	R3	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0040	bcg_mv	trial	R4	anova		
+c0041	bcg_mv	trial	R4	anova	btt=3	
+c0042	bcg_mv	trial	R4	anova	X=0,1,0|1,0,0	
+c0043	bcg_mv	trial	R4	predict		
+c0044	bcg_mv	trial	R4	predict	newmods=10,1970|50,1940|33,1950	
+c0045	bcg_mv	trial	R4	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0046	bcg_mv	trial	R5	anova		
+c0047	bcg_mv	trial	R5	anova	btt=3	
+c0048	bcg_mv	trial	R5	anova	X=0,1,0|1,0,0	
+c0049	bcg_mv	trial	R5	predict		
+c0050	bcg_mv	trial	R5	predict	newmods=10,1970|50,1940|33,1950	
+c0051	bcg_mv	trial	R5	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0052	bcg_mv	trial	R6	anova		
+c0053	bcg_mv	trial	R6	anova	btt=3	
+c0054	bcg_mv	trial	R6	anova	X=0,1,0|1,0,0	
+c0055	bcg_mv	trial	R6	predict		
+c0056	bcg_mv	trial	R6	predict	newmods=10,1970|50,1940|33,1950	
+c0057	bcg_mv	trial	R6	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0058	bcg_mv	trial	R7	anova		
+c0059	bcg_mv	trial	R7	anova	btt=3	
+c0060	bcg_mv	trial	R7	anova	X=0,1,0|1,0,0	
+c0061	bcg_mv	trial	R7	predict		
+c0062	bcg_mv	trial	R7	predict	newmods=10,1970|50,1940|33,1950	
+c0063	bcg_mv	trial	R7	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0064	bcg_mv	trial	R8	anova		
+c0065	bcg_mv	trial	R8	anova	btt=3	
+c0066	bcg_mv	trial	R8	anova	X=0,1,0|1,0,0	
+c0067	bcg_mv	trial	R8	predict		
+c0068	bcg_mv	trial	R8	predict	newmods=10,1970|50,1940|33,1950	
+c0069	bcg_mv	trial	R8	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0070	bcg_mv	dec	R1	anova		
+c0071	bcg_mv	dec	R1	anova	btt=3	
+c0072	bcg_mv	dec	R1	anova	btt=2	
+c0073	bcg_mv	dec	R1	anova	btt=2,3	
+c0074	bcg_mv	dec	R1	anova	btt=1,2,3	
+c0075	bcg_mv	dec	R1	anova	btt=3;rhs=0.1	
+c0076	bcg_mv	dec	R1	anova	bttlist=1|3;adjust=holm	
+c0077	bcg_mv	dec	R1	anova	X=0,0,1	
+c0078	bcg_mv	dec	R1	anova	X=0,0,1;rhs=0.5	
+c0079	bcg_mv	dec	R1	anova	X=0,0,0|0,1,1	
+c0080	bcg_mv	dec	R1	anova	X=0,1,0|0,1,1	
+c0081	bcg_mv	dec	R1	anova	X=1,0,0|0,1,0|1,1,1;adjust=TRUE	
+c0082	bcg_mv	dec	R1	anova	X=0,1,0|0,2,0	
+c0083	bcg_mv	dec	R1	anova	X=1,0	
+c0084	bcg_mv	dec	R1	predict		
+c0085	bcg_mv	dec	R1	predict	newmods=10,1970|50,1940|33,1950	
+c0086	bcg_mv	dec	R1	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0087	bcg_mv	dec	R1	predict	newmods=10,1970	
+c0088	bcg_mv	dec	R1	predict	newmods=10,1970|50,1940|33,1950;intercept=FALSE	
+c0089	bcg_mv	dec	R1	predict	newmods=10,1970|50,1940|33,1950;addx=TRUE;level=90	
+c0090	bcg_mv	dec	R1	predict	newmods=10,1970|50,1940|33,1950;adjust=TRUE;vcov=TRUE	
+c0091	bcg_mv	dec	R1	predict	newmods=10,1970|50,1940|33,1950;predtype=t	
+c0092	bcg_mv	dec	R1	predict	newmods=10,1970|50,1940|33,1950;predtype=simple	
+c0093	bcg_mv	dec	R1	predict	newmods=10,1970|50,1940|33,1950;predtype=t5;newvi=0.01	
+c0094	bcg_mv	dec	R1	predict	newmods=10,1970|50,1940|33,1950;transf=exp	
+c0095	bcg_mv	dec	R1	predict	newmods=10,1970|50,1940|33,1950;prob='<0'	
+c0096	bcg_mv	dec	R1	predict	level=80	
+c0097	bcg_mv	dec	R2	anova		
+c0098	bcg_mv	dec	R2	anova	btt=3	
+c0099	bcg_mv	dec	R2	anova	X=0,1,0|1,0,0	
+c0100	bcg_mv	dec	R2	predict		
+c0101	bcg_mv	dec	R2	predict	newmods=10,1970|50,1940|33,1950	
+c0102	bcg_mv	dec	R2	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0103	bcg_mv	dec	R3	anova		
+c0104	bcg_mv	dec	R3	anova	btt=3	
+c0105	bcg_mv	dec	R3	anova	X=0,1,0|1,0,0	
+c0106	bcg_mv	dec	R3	predict		
+c0107	bcg_mv	dec	R3	predict	newmods=10,1970|50,1940|33,1950	
+c0108	bcg_mv	dec	R3	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0109	bcg_mv	dec	R4	anova		
+c0110	bcg_mv	dec	R4	anova	btt=3	
+c0111	bcg_mv	dec	R4	anova	X=0,1,0|1,0,0	
+c0112	bcg_mv	dec	R4	predict		
+c0113	bcg_mv	dec	R4	predict	newmods=10,1970|50,1940|33,1950	
+c0114	bcg_mv	dec	R4	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0115	bcg_mv	dec	R5	anova		
+c0116	bcg_mv	dec	R5	anova	btt=3	
+c0117	bcg_mv	dec	R5	anova	X=0,1,0|1,0,0	
+c0118	bcg_mv	dec	R5	predict		
+c0119	bcg_mv	dec	R5	predict	newmods=10,1970|50,1940|33,1950	
+c0120	bcg_mv	dec	R5	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0121	bcg_mv	dec	R6	anova		
+c0122	bcg_mv	dec	R6	anova	btt=3	
+c0123	bcg_mv	dec	R6	anova	X=0,1,0|1,0,0	
+c0124	bcg_mv	dec	R6	predict		
+c0125	bcg_mv	dec	R6	predict	newmods=10,1970|50,1940|33,1950	
+c0126	bcg_mv	dec	R6	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0127	bcg_mv	dec	R7	anova		
+c0128	bcg_mv	dec	R7	anova	btt=3	
+c0129	bcg_mv	dec	R7	anova	X=0,1,0|1,0,0	
+c0130	bcg_mv	dec	R7	predict		
+c0131	bcg_mv	dec	R7	predict	newmods=10,1970|50,1940|33,1950	
+c0132	bcg_mv	dec	R7	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0133	bcg_mv	dec	R8	anova		
+c0134	bcg_mv	dec	R8	anova	btt=3	
+c0135	bcg_mv	dec	R8	anova	X=0,1,0|1,0,0	
+c0136	bcg_mv	dec	R8	predict		
+c0137	bcg_mv	dec	R8	predict	newmods=10,1970|50,1940|33,1950	
+c0138	bcg_mv	dec	R8	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0139	bcg_mv_int	trial	R1	anova		
+c0140	bcg_mv_int	trial	R1	anova	btt=1	
+c0141	bcg_mv_int	trial	R1	anova	X=1	
+c0142	bcg_mv_int	trial	R1	anova	X=1;rhs=0.5	
+c0143	bcg_mv_int	trial	R1	predict		
+c0144	bcg_mv_int	trial	R1	predict	newmods=1	
+c0145	bcg_mv_int	trial	R1	predict	level=90;predtype=riley	
+c0146	bcg_mv_int	trial	R1	predict	transf=exp;vcov=TRUE	
+c0147	bcg_mv_int	trial	R2	anova		
+c0148	bcg_mv_int	trial	R2	predict		
+c0149	bcg_mv_int	trial	R3	anova		
+c0150	bcg_mv_int	trial	R3	predict		
+c0151	bcg_mv_int	trial	R4	anova		
+c0152	bcg_mv_int	trial	R4	predict		
+c0153	bcg_mv_int	trial	R5	anova		
+c0154	bcg_mv_int	trial	R5	predict		
+c0155	bcg_mv_int	trial	R6	anova		
+c0156	bcg_mv_int	trial	R6	predict		
+c0157	bcg_mv_int	trial	R7	anova		
+c0158	bcg_mv_int	trial	R7	predict		
+c0159	bcg_mv_int	trial	R8	anova		
+c0160	bcg_mv_int	trial	R8	predict		
+c0161	bcg_mv_int	dec	R1	anova		
+c0162	bcg_mv_int	dec	R1	anova	btt=1	
+c0163	bcg_mv_int	dec	R1	anova	X=1	
+c0164	bcg_mv_int	dec	R1	anova	X=1;rhs=0.5	
+c0165	bcg_mv_int	dec	R1	predict		
+c0166	bcg_mv_int	dec	R1	predict	newmods=1	
+c0167	bcg_mv_int	dec	R1	predict	level=90;predtype=riley	
+c0168	bcg_mv_int	dec	R1	predict	transf=exp;vcov=TRUE	
+c0169	bcg_mv_int	dec	R2	anova		
+c0170	bcg_mv_int	dec	R2	predict		
+c0171	bcg_mv_int	dec	R3	anova		
+c0172	bcg_mv_int	dec	R3	predict		
+c0173	bcg_mv_int	dec	R4	anova		
+c0174	bcg_mv_int	dec	R4	predict		
+c0175	bcg_mv_int	dec	R5	anova		
+c0176	bcg_mv_int	dec	R5	predict		
+c0177	bcg_mv_int	dec	R6	anova		
+c0178	bcg_mv_int	dec	R6	predict		
+c0179	bcg_mv_int	dec	R7	anova		
+c0180	bcg_mv_int	dec	R7	predict		
+c0181	bcg_mv_int	dec	R8	anova		
+c0182	bcg_mv_int	dec	R8	predict		
+c0183	bcg_uni	trial	R1	anova		
+c0184	bcg_uni	trial	R1	anova	btt=3	
+c0185	bcg_uni	trial	R1	anova	btt=2	
+c0186	bcg_uni	trial	R1	anova	btt=2,3	
+c0187	bcg_uni	trial	R1	anova	btt=1,2,3	
+c0188	bcg_uni	trial	R1	anova	btt=3;rhs=0.1	
+c0189	bcg_uni	trial	R1	anova	bttlist=1|3;adjust=holm	
+c0190	bcg_uni	trial	R1	anova	X=0,0,1	
+c0191	bcg_uni	trial	R1	anova	X=0,0,1;rhs=0.5	
+c0192	bcg_uni	trial	R1	anova	X=0,0,0|0,1,1	
+c0193	bcg_uni	trial	R1	anova	X=0,1,0|0,1,1	
+c0194	bcg_uni	trial	R1	anova	X=1,0,0|0,1,0|1,1,1;adjust=TRUE	
+c0195	bcg_uni	trial	R1	anova	X=0,1,0|0,2,0	
+c0196	bcg_uni	trial	R1	anova	X=1,0	
+c0197	bcg_uni	trial	R1	predict		
+c0198	bcg_uni	trial	R1	predict	newmods=10,1970|50,1940|33,1950	
+c0199	bcg_uni	trial	R1	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0200	bcg_uni	trial	R1	predict	newmods=10,1970	
+c0201	bcg_uni	trial	R1	predict	newmods=10,1970|50,1940|33,1950;intercept=FALSE	
+c0202	bcg_uni	trial	R1	predict	newmods=10,1970|50,1940|33,1950;addx=TRUE;level=90	
+c0203	bcg_uni	trial	R1	predict	newmods=10,1970|50,1940|33,1950;adjust=TRUE;vcov=TRUE	
+c0204	bcg_uni	trial	R1	predict	newmods=10,1970|50,1940|33,1950;predtype=t	
+c0205	bcg_uni	trial	R1	predict	newmods=10,1970|50,1940|33,1950;predtype=simple	
+c0206	bcg_uni	trial	R1	predict	newmods=10,1970|50,1940|33,1950;predtype=t5;newvi=0.01	
+c0207	bcg_uni	trial	R1	predict	newmods=10,1970|50,1940|33,1950;transf=exp	
+c0208	bcg_uni	trial	R1	predict	newmods=10,1970|50,1940|33,1950;prob='<0'	
+c0209	bcg_uni	trial	R1	predict	level=80	
+c0210	bcg_uni	trial	R2	anova		
+c0211	bcg_uni	trial	R2	anova	btt=3	
+c0212	bcg_uni	trial	R2	anova	X=0,1,0|1,0,0	
+c0213	bcg_uni	trial	R2	predict		
+c0214	bcg_uni	trial	R2	predict	newmods=10,1970|50,1940|33,1950	
+c0215	bcg_uni	trial	R2	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0216	bcg_uni	trial	R3	anova		
+c0217	bcg_uni	trial	R3	anova	btt=3	
+c0218	bcg_uni	trial	R3	anova	X=0,1,0|1,0,0	
+c0219	bcg_uni	trial	R3	predict		
+c0220	bcg_uni	trial	R3	predict	newmods=10,1970|50,1940|33,1950	
+c0221	bcg_uni	trial	R3	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0222	bcg_uni	trial	R4	anova		
+c0223	bcg_uni	trial	R4	anova	btt=3	
+c0224	bcg_uni	trial	R4	anova	X=0,1,0|1,0,0	
+c0225	bcg_uni	trial	R4	predict		
+c0226	bcg_uni	trial	R4	predict	newmods=10,1970|50,1940|33,1950	
+c0227	bcg_uni	trial	R4	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0228	bcg_uni	trial	R5	anova		
+c0229	bcg_uni	trial	R5	anova	btt=3	
+c0230	bcg_uni	trial	R5	anova	X=0,1,0|1,0,0	
+c0231	bcg_uni	trial	R5	predict		
+c0232	bcg_uni	trial	R5	predict	newmods=10,1970|50,1940|33,1950	
+c0233	bcg_uni	trial	R5	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0234	bcg_uni	trial	R6	anova		
+c0235	bcg_uni	trial	R6	anova	btt=3	
+c0236	bcg_uni	trial	R6	anova	X=0,1,0|1,0,0	
+c0237	bcg_uni	trial	R6	predict		
+c0238	bcg_uni	trial	R6	predict	newmods=10,1970|50,1940|33,1950	
+c0239	bcg_uni	trial	R6	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0240	bcg_uni	trial	R7	anova		
+c0241	bcg_uni	trial	R7	anova	btt=3	
+c0242	bcg_uni	trial	R7	anova	X=0,1,0|1,0,0	
+c0243	bcg_uni	trial	R7	predict		
+c0244	bcg_uni	trial	R7	predict	newmods=10,1970|50,1940|33,1950	
+c0245	bcg_uni	trial	R7	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0246	bcg_uni	trial	R8	anova		
+c0247	bcg_uni	trial	R8	anova	btt=3	
+c0248	bcg_uni	trial	R8	anova	X=0,1,0|1,0,0	
+c0249	bcg_uni	trial	R8	predict		
+c0250	bcg_uni	trial	R8	predict	newmods=10,1970|50,1940|33,1950	
+c0251	bcg_uni	trial	R8	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0252	bcg_uni	dec	R1	anova		
+c0253	bcg_uni	dec	R1	anova	btt=3	
+c0254	bcg_uni	dec	R1	anova	btt=2	
+c0255	bcg_uni	dec	R1	anova	btt=2,3	
+c0256	bcg_uni	dec	R1	anova	btt=1,2,3	
+c0257	bcg_uni	dec	R1	anova	btt=3;rhs=0.1	
+c0258	bcg_uni	dec	R1	anova	bttlist=1|3;adjust=holm	
+c0259	bcg_uni	dec	R1	anova	X=0,0,1	
+c0260	bcg_uni	dec	R1	anova	X=0,0,1;rhs=0.5	
+c0261	bcg_uni	dec	R1	anova	X=0,0,0|0,1,1	
+c0262	bcg_uni	dec	R1	anova	X=0,1,0|0,1,1	
+c0263	bcg_uni	dec	R1	anova	X=1,0,0|0,1,0|1,1,1;adjust=TRUE	
+c0264	bcg_uni	dec	R1	anova	X=0,1,0|0,2,0	
+c0265	bcg_uni	dec	R1	anova	X=1,0	
+c0266	bcg_uni	dec	R1	predict		
+c0267	bcg_uni	dec	R1	predict	newmods=10,1970|50,1940|33,1950	
+c0268	bcg_uni	dec	R1	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0269	bcg_uni	dec	R1	predict	newmods=10,1970	
+c0270	bcg_uni	dec	R1	predict	newmods=10,1970|50,1940|33,1950;intercept=FALSE	
+c0271	bcg_uni	dec	R1	predict	newmods=10,1970|50,1940|33,1950;addx=TRUE;level=90	
+c0272	bcg_uni	dec	R1	predict	newmods=10,1970|50,1940|33,1950;adjust=TRUE;vcov=TRUE	
+c0273	bcg_uni	dec	R1	predict	newmods=10,1970|50,1940|33,1950;predtype=t	
+c0274	bcg_uni	dec	R1	predict	newmods=10,1970|50,1940|33,1950;predtype=simple	
+c0275	bcg_uni	dec	R1	predict	newmods=10,1970|50,1940|33,1950;predtype=t5;newvi=0.01	
+c0276	bcg_uni	dec	R1	predict	newmods=10,1970|50,1940|33,1950;transf=exp	
+c0277	bcg_uni	dec	R1	predict	newmods=10,1970|50,1940|33,1950;prob='<0'	
+c0278	bcg_uni	dec	R1	predict	level=80	
+c0279	bcg_uni	dec	R2	anova		
+c0280	bcg_uni	dec	R2	anova	btt=3	
+c0281	bcg_uni	dec	R2	anova	X=0,1,0|1,0,0	
+c0282	bcg_uni	dec	R2	predict		
+c0283	bcg_uni	dec	R2	predict	newmods=10,1970|50,1940|33,1950	
+c0284	bcg_uni	dec	R2	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0285	bcg_uni	dec	R3	anova		
+c0286	bcg_uni	dec	R3	anova	btt=3	
+c0287	bcg_uni	dec	R3	anova	X=0,1,0|1,0,0	
+c0288	bcg_uni	dec	R3	predict		
+c0289	bcg_uni	dec	R3	predict	newmods=10,1970|50,1940|33,1950	
+c0290	bcg_uni	dec	R3	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0291	bcg_uni	dec	R4	anova		
+c0292	bcg_uni	dec	R4	anova	btt=3	
+c0293	bcg_uni	dec	R4	anova	X=0,1,0|1,0,0	
+c0294	bcg_uni	dec	R4	predict		
+c0295	bcg_uni	dec	R4	predict	newmods=10,1970|50,1940|33,1950	
+c0296	bcg_uni	dec	R4	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0297	bcg_uni	dec	R5	anova		
+c0298	bcg_uni	dec	R5	anova	btt=3	
+c0299	bcg_uni	dec	R5	anova	X=0,1,0|1,0,0	
+c0300	bcg_uni	dec	R5	predict		
+c0301	bcg_uni	dec	R5	predict	newmods=10,1970|50,1940|33,1950	
+c0302	bcg_uni	dec	R5	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0303	bcg_uni	dec	R6	anova		
+c0304	bcg_uni	dec	R6	anova	btt=3	
+c0305	bcg_uni	dec	R6	anova	X=0,1,0|1,0,0	
+c0306	bcg_uni	dec	R6	predict		
+c0307	bcg_uni	dec	R6	predict	newmods=10,1970|50,1940|33,1950	
+c0308	bcg_uni	dec	R6	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0309	bcg_uni	dec	R7	anova		
+c0310	bcg_uni	dec	R7	anova	btt=3	
+c0311	bcg_uni	dec	R7	anova	X=0,1,0|1,0,0	
+c0312	bcg_uni	dec	R7	predict		
+c0313	bcg_uni	dec	R7	predict	newmods=10,1970|50,1940|33,1950	
+c0314	bcg_uni	dec	R7	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0315	bcg_uni	dec	R8	anova		
+c0316	bcg_uni	dec	R8	anova	btt=3	
+c0317	bcg_uni	dec	R8	anova	X=0,1,0|1,0,0	
+c0318	bcg_uni	dec	R8	predict		
+c0319	bcg_uni	dec	R8	predict	newmods=10,1970|50,1940|33,1950	
+c0320	bcg_uni	dec	R8	predict	newmods=10,1970|50,1940|33,1950;predtype=riley	
+c0321	bcg_uni_a	alloc	R1	anova		
+c0322	bcg_uni_a	alloc	R1	anova	btt=2	
+c0323	bcg_uni_a	alloc	R1	anova	btt=2	
+c0324	bcg_uni_a	alloc	R1	anova	btt=2;rhs=0.1	
+c0325	bcg_uni_a	alloc	R1	anova	bttlist=1|2;adjust=holm	
+c0326	bcg_uni_a	alloc	R1	anova	X=0,1	
+c0327	bcg_uni_a	alloc	R1	anova	X=0,1;rhs=0.5	
+c0328	bcg_uni_a	alloc	R1	anova	X=0,0|0,1	
+c0329	bcg_uni_a	alloc	R1	anova	X=0,1|0,1	
+c0330	bcg_uni_a	alloc	R1	anova	X=1,0|0,1|1,1;adjust=TRUE	
+c0331	bcg_uni_a	alloc	R1	anova	X=0,1|0,2	
+c0332	bcg_uni_a	alloc	R1	anova	X=1	
+c0333	bcg_uni_a	alloc	R1	predict		
+c0334	bcg_uni_a	alloc	R1	predict	newmods=10,30,50	
+c0335	bcg_uni_a	alloc	R1	predict	newmods=10,30,50;predtype=riley	
+c0336	bcg_uni_a	alloc	R1	predict	newmods=10,30,50	
+c0337	bcg_uni_a	alloc	R1	predict	newmods=10,30,50;intercept=FALSE	
+c0338	bcg_uni_a	alloc	R1	predict	newmods=10,30,50;addx=TRUE;level=90	
+c0339	bcg_uni_a	alloc	R1	predict	newmods=10,30,50;adjust=TRUE;vcov=TRUE	
+c0340	bcg_uni_a	alloc	R1	predict	newmods=10,30,50;predtype=t	
+c0341	bcg_uni_a	alloc	R1	predict	newmods=10,30,50;predtype=simple	
+c0342	bcg_uni_a	alloc	R1	predict	newmods=10,30,50;predtype=t5;newvi=0.01	
+c0343	bcg_uni_a	alloc	R1	predict	newmods=10,30,50;transf=exp	
+c0344	bcg_uni_a	alloc	R1	predict	newmods=10,30,50;prob='<0'	
+c0345	bcg_uni_a	alloc	R1	predict	level=80	
+c0346	bcg_uni_a	alloc	R2	anova		
+c0347	bcg_uni_a	alloc	R2	anova	btt=2	
+c0348	bcg_uni_a	alloc	R2	anova	X=0,1|1,0	
+c0349	bcg_uni_a	alloc	R2	predict		
+c0350	bcg_uni_a	alloc	R2	predict	newmods=10,30,50	
+c0351	bcg_uni_a	alloc	R2	predict	newmods=10,30,50;predtype=riley	
+c0352	bcg_uni_a	alloc	R3	anova		
+c0353	bcg_uni_a	alloc	R3	anova	btt=2	
+c0354	bcg_uni_a	alloc	R3	anova	X=0,1|1,0	
+c0355	bcg_uni_a	alloc	R3	predict		
+c0356	bcg_uni_a	alloc	R3	predict	newmods=10,30,50	
+c0357	bcg_uni_a	alloc	R3	predict	newmods=10,30,50;predtype=riley	
+c0358	bcg_uni_a	alloc	R4	anova		
+c0359	bcg_uni_a	alloc	R4	anova	btt=2	
+c0360	bcg_uni_a	alloc	R4	anova	X=0,1|1,0	
+c0361	bcg_uni_a	alloc	R4	predict		
+c0362	bcg_uni_a	alloc	R4	predict	newmods=10,30,50	
+c0363	bcg_uni_a	alloc	R4	predict	newmods=10,30,50;predtype=riley	
+c0364	bcg_uni_a	alloc	R5	anova		
+c0365	bcg_uni_a	alloc	R5	anova	btt=2	
+c0366	bcg_uni_a	alloc	R5	anova	X=0,1|1,0	
+c0367	bcg_uni_a	alloc	R5	predict		
+c0368	bcg_uni_a	alloc	R5	predict	newmods=10,30,50	
+c0369	bcg_uni_a	alloc	R5	predict	newmods=10,30,50;predtype=riley	
+c0370	bcg_uni_a	alloc	R6	anova		
+c0371	bcg_uni_a	alloc	R6	anova	btt=2	
+c0372	bcg_uni_a	alloc	R6	anova	X=0,1|1,0	
+c0373	bcg_uni_a	alloc	R6	predict		
+c0374	bcg_uni_a	alloc	R6	predict	newmods=10,30,50	
+c0375	bcg_uni_a	alloc	R6	predict	newmods=10,30,50;predtype=riley	
+c0376	bcg_uni_a	alloc	R7	anova		
+c0377	bcg_uni_a	alloc	R7	anova	btt=2	
+c0378	bcg_uni_a	alloc	R7	anova	X=0,1|1,0	
+c0379	bcg_uni_a	alloc	R7	predict		
+c0380	bcg_uni_a	alloc	R7	predict	newmods=10,30,50	
+c0381	bcg_uni_a	alloc	R7	predict	newmods=10,30,50;predtype=riley	
+c0382	bcg_uni_a	alloc	R8	anova		
+c0383	bcg_uni_a	alloc	R8	anova	btt=2	
+c0384	bcg_uni_a	alloc	R8	anova	X=0,1|1,0	
+c0385	bcg_uni_a	alloc	R8	predict		
+c0386	bcg_uni_a	alloc	R8	predict	newmods=10,30,50	
+c0387	bcg_uni_a	alloc	R8	predict	newmods=10,30,50;predtype=riley	
+c0388	bcg_uni_a	dec	R1	anova		
+c0389	bcg_uni_a	dec	R1	anova	btt=2	
+c0390	bcg_uni_a	dec	R1	anova	btt=2	
+c0391	bcg_uni_a	dec	R1	anova	btt=2;rhs=0.1	
+c0392	bcg_uni_a	dec	R1	anova	bttlist=1|2;adjust=holm	
+c0393	bcg_uni_a	dec	R1	anova	X=0,1	
+c0394	bcg_uni_a	dec	R1	anova	X=0,1;rhs=0.5	
+c0395	bcg_uni_a	dec	R1	anova	X=0,0|0,1	
+c0396	bcg_uni_a	dec	R1	anova	X=0,1|0,1	
+c0397	bcg_uni_a	dec	R1	anova	X=1,0|0,1|1,1;adjust=TRUE	
+c0398	bcg_uni_a	dec	R1	anova	X=0,1|0,2	
+c0399	bcg_uni_a	dec	R1	anova	X=1	
+c0400	bcg_uni_a	dec	R1	predict		
+c0401	bcg_uni_a	dec	R1	predict	newmods=10,30,50	
+c0402	bcg_uni_a	dec	R1	predict	newmods=10,30,50;predtype=riley	
+c0403	bcg_uni_a	dec	R1	predict	newmods=10,30,50	
+c0404	bcg_uni_a	dec	R1	predict	newmods=10,30,50;intercept=FALSE	
+c0405	bcg_uni_a	dec	R1	predict	newmods=10,30,50;addx=TRUE;level=90	
+c0406	bcg_uni_a	dec	R1	predict	newmods=10,30,50;adjust=TRUE;vcov=TRUE	
+c0407	bcg_uni_a	dec	R1	predict	newmods=10,30,50;predtype=t	
+c0408	bcg_uni_a	dec	R1	predict	newmods=10,30,50;predtype=simple	
+c0409	bcg_uni_a	dec	R1	predict	newmods=10,30,50;predtype=t5;newvi=0.01	
+c0410	bcg_uni_a	dec	R1	predict	newmods=10,30,50;transf=exp	
+c0411	bcg_uni_a	dec	R1	predict	newmods=10,30,50;prob='<0'	
+c0412	bcg_uni_a	dec	R1	predict	level=80	
+c0413	bcg_uni_a	dec	R2	anova		
+c0414	bcg_uni_a	dec	R2	anova	btt=2	
+c0415	bcg_uni_a	dec	R2	anova	X=0,1|1,0	
+c0416	bcg_uni_a	dec	R2	predict		
+c0417	bcg_uni_a	dec	R2	predict	newmods=10,30,50	
+c0418	bcg_uni_a	dec	R2	predict	newmods=10,30,50;predtype=riley	
+c0419	bcg_uni_a	dec	R3	anova		
+c0420	bcg_uni_a	dec	R3	anova	btt=2	
+c0421	bcg_uni_a	dec	R3	anova	X=0,1|1,0	
+c0422	bcg_uni_a	dec	R3	predict		
+c0423	bcg_uni_a	dec	R3	predict	newmods=10,30,50	
+c0424	bcg_uni_a	dec	R3	predict	newmods=10,30,50;predtype=riley	
+c0425	bcg_uni_a	dec	R4	anova		
+c0426	bcg_uni_a	dec	R4	anova	btt=2	
+c0427	bcg_uni_a	dec	R4	anova	X=0,1|1,0	
+c0428	bcg_uni_a	dec	R4	predict		
+c0429	bcg_uni_a	dec	R4	predict	newmods=10,30,50	
+c0430	bcg_uni_a	dec	R4	predict	newmods=10,30,50;predtype=riley	
+c0431	bcg_uni_a	dec	R5	anova		
+c0432	bcg_uni_a	dec	R5	anova	btt=2	
+c0433	bcg_uni_a	dec	R5	anova	X=0,1|1,0	
+c0434	bcg_uni_a	dec	R5	predict		
+c0435	bcg_uni_a	dec	R5	predict	newmods=10,30,50	
+c0436	bcg_uni_a	dec	R5	predict	newmods=10,30,50;predtype=riley	
+c0437	bcg_uni_a	dec	R6	anova		
+c0438	bcg_uni_a	dec	R6	anova	btt=2	
+c0439	bcg_uni_a	dec	R6	anova	X=0,1|1,0	
+c0440	bcg_uni_a	dec	R6	predict		
+c0441	bcg_uni_a	dec	R6	predict	newmods=10,30,50	
+c0442	bcg_uni_a	dec	R6	predict	newmods=10,30,50;predtype=riley	
+c0443	bcg_uni_a	dec	R7	anova		
+c0444	bcg_uni_a	dec	R7	anova	btt=2	
+c0445	bcg_uni_a	dec	R7	anova	X=0,1|1,0	
+c0446	bcg_uni_a	dec	R7	predict		
+c0447	bcg_uni_a	dec	R7	predict	newmods=10,30,50	
+c0448	bcg_uni_a	dec	R7	predict	newmods=10,30,50;predtype=riley	
+c0449	bcg_uni_a	dec	R8	anova		
+c0450	bcg_uni_a	dec	R8	anova	btt=2	
+c0451	bcg_uni_a	dec	R8	anova	X=0,1|1,0	
+c0452	bcg_uni_a	dec	R8	predict		
+c0453	bcg_uni_a	dec	R8	predict	newmods=10,30,50	
+c0454	bcg_uni_a	dec	R8	predict	newmods=10,30,50;predtype=riley	
+c0455	bcg_uni_fe	dec	R1	anova		
+c0456	bcg_uni_fe	dec	R1	anova	btt=2	
+c0457	bcg_uni_fe	dec	R1	anova	btt=2	
+c0458	bcg_uni_fe	dec	R1	anova	btt=2;rhs=0.1	
+c0459	bcg_uni_fe	dec	R1	anova	bttlist=1|2;adjust=holm	
+c0460	bcg_uni_fe	dec	R1	anova	X=0,1	
+c0461	bcg_uni_fe	dec	R1	anova	X=0,1;rhs=0.5	
+c0462	bcg_uni_fe	dec	R1	anova	X=0,0|0,1	
+c0463	bcg_uni_fe	dec	R1	anova	X=0,1|0,1	
+c0464	bcg_uni_fe	dec	R1	anova	X=1,0|0,1|1,1;adjust=TRUE	
+c0465	bcg_uni_fe	dec	R1	anova	X=0,1|0,2	
+c0466	bcg_uni_fe	dec	R1	anova	X=1	
+c0467	bcg_uni_fe	dec	R1	predict		
+c0468	bcg_uni_fe	dec	R1	predict	newmods=10,30,50	
+c0469	bcg_uni_fe	dec	R1	predict	newmods=10,30,50;predtype=riley	
+c0470	bcg_uni_fe	dec	R1	predict	newmods=10,30,50	
+c0471	bcg_uni_fe	dec	R1	predict	newmods=10,30,50;intercept=FALSE	
+c0472	bcg_uni_fe	dec	R1	predict	newmods=10,30,50;addx=TRUE;level=90	
+c0473	bcg_uni_fe	dec	R1	predict	newmods=10,30,50;adjust=TRUE;vcov=TRUE	
+c0474	bcg_uni_fe	dec	R1	predict	newmods=10,30,50;predtype=t	
+c0475	bcg_uni_fe	dec	R1	predict	newmods=10,30,50;predtype=simple	
+c0476	bcg_uni_fe	dec	R1	predict	newmods=10,30,50;predtype=t5;newvi=0.01	
+c0477	bcg_uni_fe	dec	R1	predict	newmods=10,30,50;transf=exp	
+c0478	bcg_uni_fe	dec	R1	predict	newmods=10,30,50;prob='<0'	
+c0479	bcg_uni_fe	dec	R1	predict	level=80	
+c0480	bcg_uni_fe	dec	R2	anova		
+c0481	bcg_uni_fe	dec	R2	anova	btt=2	
+c0482	bcg_uni_fe	dec	R2	anova	X=0,1|1,0	
+c0483	bcg_uni_fe	dec	R2	predict		
+c0484	bcg_uni_fe	dec	R2	predict	newmods=10,30,50	
+c0485	bcg_uni_fe	dec	R2	predict	newmods=10,30,50;predtype=riley	
+c0486	bcg_uni_fe	dec	R3	anova		
+c0487	bcg_uni_fe	dec	R3	anova	btt=2	
+c0488	bcg_uni_fe	dec	R3	anova	X=0,1|1,0	
+c0489	bcg_uni_fe	dec	R3	predict		
+c0490	bcg_uni_fe	dec	R3	predict	newmods=10,30,50	
+c0491	bcg_uni_fe	dec	R3	predict	newmods=10,30,50;predtype=riley	
+c0492	bcg_uni_fe	dec	R4	anova		
+c0493	bcg_uni_fe	dec	R4	anova	btt=2	
+c0494	bcg_uni_fe	dec	R4	anova	X=0,1|1,0	
+c0495	bcg_uni_fe	dec	R4	predict		
+c0496	bcg_uni_fe	dec	R4	predict	newmods=10,30,50	
+c0497	bcg_uni_fe	dec	R4	predict	newmods=10,30,50;predtype=riley	
+c0498	bcg_uni_fe	dec	R5	anova		
+c0499	bcg_uni_fe	dec	R5	anova	btt=2	
+c0500	bcg_uni_fe	dec	R5	anova	X=0,1|1,0	
+c0501	bcg_uni_fe	dec	R5	predict		
+c0502	bcg_uni_fe	dec	R5	predict	newmods=10,30,50	
+c0503	bcg_uni_fe	dec	R5	predict	newmods=10,30,50;predtype=riley	
+c0504	bcg_uni_fe	dec	R6	anova		
+c0505	bcg_uni_fe	dec	R6	anova	btt=2	
+c0506	bcg_uni_fe	dec	R6	anova	X=0,1|1,0	
+c0507	bcg_uni_fe	dec	R6	predict		
+c0508	bcg_uni_fe	dec	R6	predict	newmods=10,30,50	
+c0509	bcg_uni_fe	dec	R6	predict	newmods=10,30,50;predtype=riley	
+c0510	bcg_uni_fe	dec	R7	anova		
+c0511	bcg_uni_fe	dec	R7	anova	btt=2	
+c0512	bcg_uni_fe	dec	R7	anova	X=0,1|1,0	
+c0513	bcg_uni_fe	dec	R7	predict		
+c0514	bcg_uni_fe	dec	R7	predict	newmods=10,30,50	
+c0515	bcg_uni_fe	dec	R7	predict	newmods=10,30,50;predtype=riley	
+c0516	bcg_uni_fe	dec	R8	anova		
+c0517	bcg_uni_fe	dec	R8	anova	btt=2	
+c0518	bcg_uni_fe	dec	R8	anova	X=0,1|1,0	
+c0519	bcg_uni_fe	dec	R8	predict		
+c0520	bcg_uni_fe	dec	R8	predict	newmods=10,30,50	
+c0521	bcg_uni_fe	dec	R8	predict	newmods=10,30,50;predtype=riley	
+c0522	bcg_uni_unw	dec	R1	anova		
+c0523	bcg_uni_unw	dec	R1	anova	btt=3	
+c0524	bcg_uni_unw	dec	R1	anova	btt=2	
+c0525	bcg_uni_unw	dec	R1	anova	btt=2,3	
+c0526	bcg_uni_unw	dec	R1	anova	btt=1,2,3	
+c0527	bcg_uni_unw	dec	R1	anova	btt=3;rhs=0.1	
+c0528	bcg_uni_unw	dec	R1	anova	bttlist=1|3;adjust=holm	
+c0529	bcg_uni_unw	dec	R1	anova	X=0,0,1	
+c0530	bcg_uni_unw	dec	R1	anova	X=0,0,1;rhs=0.5	
+c0531	bcg_uni_unw	dec	R1	anova	X=0,0,0|0,1,1	
+c0532	bcg_uni_unw	dec	R1	anova	X=0,1,0|0,1,1	
+c0533	bcg_uni_unw	dec	R1	anova	X=1,0,0|0,1,0|1,1,1;adjust=TRUE	
+c0534	bcg_uni_unw	dec	R1	anova	X=0,1,0|0,2,0	
+c0535	bcg_uni_unw	dec	R1	anova	X=1,0	
+c0536	bcg_uni_unw	dec	R1	predict		
+c0537	bcg_uni_unw	dec	R1	predict	newmods=10,1970|50,1940	
+c0538	bcg_uni_unw	dec	R1	predict	newmods=10,1970|50,1940;predtype=riley	
+c0539	bcg_uni_unw	dec	R1	predict	newmods=10,1970	
+c0540	bcg_uni_unw	dec	R1	predict	newmods=10,1970|50,1940;intercept=FALSE	
+c0541	bcg_uni_unw	dec	R1	predict	newmods=10,1970|50,1940;addx=TRUE;level=90	
+c0542	bcg_uni_unw	dec	R1	predict	newmods=10,1970|50,1940;adjust=TRUE;vcov=TRUE	
+c0543	bcg_uni_unw	dec	R1	predict	newmods=10,1970|50,1940;predtype=t	
+c0544	bcg_uni_unw	dec	R1	predict	newmods=10,1970|50,1940;predtype=simple	
+c0545	bcg_uni_unw	dec	R1	predict	newmods=10,1970|50,1940;predtype=t5;newvi=0.01	
+c0546	bcg_uni_unw	dec	R1	predict	newmods=10,1970|50,1940;transf=exp	
+c0547	bcg_uni_unw	dec	R1	predict	newmods=10,1970|50,1940;prob='<0'	
+c0548	bcg_uni_unw	dec	R1	predict	level=80	
+c0549	bcg_uni_unw	dec	R2	anova		
+c0550	bcg_uni_unw	dec	R2	anova	btt=3	
+c0551	bcg_uni_unw	dec	R2	anova	X=0,1,0|1,0,0	
+c0552	bcg_uni_unw	dec	R2	predict		
+c0553	bcg_uni_unw	dec	R2	predict	newmods=10,1970|50,1940	
+c0554	bcg_uni_unw	dec	R2	predict	newmods=10,1970|50,1940;predtype=riley	
+c0555	bcg_uni_unw	dec	R3	anova		
+c0556	bcg_uni_unw	dec	R3	anova	btt=3	
+c0557	bcg_uni_unw	dec	R3	anova	X=0,1,0|1,0,0	
+c0558	bcg_uni_unw	dec	R3	predict		
+c0559	bcg_uni_unw	dec	R3	predict	newmods=10,1970|50,1940	
+c0560	bcg_uni_unw	dec	R3	predict	newmods=10,1970|50,1940;predtype=riley	
+c0561	bcg_uni_unw	dec	R4	anova		
+c0562	bcg_uni_unw	dec	R4	anova	btt=3	
+c0563	bcg_uni_unw	dec	R4	anova	X=0,1,0|1,0,0	
+c0564	bcg_uni_unw	dec	R4	predict		
+c0565	bcg_uni_unw	dec	R4	predict	newmods=10,1970|50,1940	
+c0566	bcg_uni_unw	dec	R4	predict	newmods=10,1970|50,1940;predtype=riley	
+c0567	bcg_uni_unw	dec	R5	anova		
+c0568	bcg_uni_unw	dec	R5	anova	btt=3	
+c0569	bcg_uni_unw	dec	R5	anova	X=0,1,0|1,0,0	
+c0570	bcg_uni_unw	dec	R5	predict		
+c0571	bcg_uni_unw	dec	R5	predict	newmods=10,1970|50,1940	
+c0572	bcg_uni_unw	dec	R5	predict	newmods=10,1970|50,1940;predtype=riley	
+c0573	bcg_uni_unw	dec	R6	anova		
+c0574	bcg_uni_unw	dec	R6	anova	btt=3	
+c0575	bcg_uni_unw	dec	R6	anova	X=0,1,0|1,0,0	
+c0576	bcg_uni_unw	dec	R6	predict		
+c0577	bcg_uni_unw	dec	R6	predict	newmods=10,1970|50,1940	
+c0578	bcg_uni_unw	dec	R6	predict	newmods=10,1970|50,1940;predtype=riley	
+c0579	bcg_uni_unw	dec	R7	anova		
+c0580	bcg_uni_unw	dec	R7	anova	btt=3	
+c0581	bcg_uni_unw	dec	R7	anova	X=0,1,0|1,0,0	
+c0582	bcg_uni_unw	dec	R7	predict		
+c0583	bcg_uni_unw	dec	R7	predict	newmods=10,1970|50,1940	
+c0584	bcg_uni_unw	dec	R7	predict	newmods=10,1970|50,1940;predtype=riley	
+c0585	bcg_uni_unw	dec	R8	anova		
+c0586	bcg_uni_unw	dec	R8	anova	btt=3	
+c0587	bcg_uni_unw	dec	R8	anova	X=0,1,0|1,0,0	
+c0588	bcg_uni_unw	dec	R8	predict		
+c0589	bcg_uni_unw	dec	R8	predict	newmods=10,1970|50,1940	
+c0590	bcg_uni_unw	dec	R8	predict	newmods=10,1970|50,1940;predtype=riley	
+c0591	bcg_uni_kn	dec	R1	anova		
+c0592	bcg_uni_kn	dec	R1	anova	btt=2	
+c0593	bcg_uni_kn	dec	R1	anova	btt=2	
+c0594	bcg_uni_kn	dec	R1	anova	btt=2;rhs=0.1	
+c0595	bcg_uni_kn	dec	R1	anova	bttlist=1|2;adjust=holm	
+c0596	bcg_uni_kn	dec	R1	anova	X=0,1	
+c0597	bcg_uni_kn	dec	R1	anova	X=0,1;rhs=0.5	
+c0598	bcg_uni_kn	dec	R1	anova	X=0,0|0,1	
+c0599	bcg_uni_kn	dec	R1	anova	X=0,1|0,1	
+c0600	bcg_uni_kn	dec	R1	anova	X=1,0|0,1|1,1;adjust=TRUE	
+c0601	bcg_uni_kn	dec	R1	anova	X=0,1|0,2	
+c0602	bcg_uni_kn	dec	R1	anova	X=1	
+c0603	bcg_uni_kn	dec	R1	predict		
+c0604	bcg_uni_kn	dec	R1	predict	newmods=10,30,50	
+c0605	bcg_uni_kn	dec	R1	predict	newmods=10,30,50;predtype=riley	
+c0606	bcg_uni_kn	dec	R1	predict	newmods=10,30,50	
+c0607	bcg_uni_kn	dec	R1	predict	newmods=10,30,50;intercept=FALSE	
+c0608	bcg_uni_kn	dec	R1	predict	newmods=10,30,50;addx=TRUE;level=90	
+c0609	bcg_uni_kn	dec	R1	predict	newmods=10,30,50;adjust=TRUE;vcov=TRUE	
+c0610	bcg_uni_kn	dec	R1	predict	newmods=10,30,50;predtype=t	
+c0611	bcg_uni_kn	dec	R1	predict	newmods=10,30,50;predtype=simple	
+c0612	bcg_uni_kn	dec	R1	predict	newmods=10,30,50;predtype=t5;newvi=0.01	
+c0613	bcg_uni_kn	dec	R1	predict	newmods=10,30,50;transf=exp	
+c0614	bcg_uni_kn	dec	R1	predict	newmods=10,30,50;prob='<0'	
+c0615	bcg_uni_kn	dec	R1	predict	level=80	
+c0616	bcg_uni_kn	dec	R2	anova		
+c0617	bcg_uni_kn	dec	R2	anova	btt=2	
+c0618	bcg_uni_kn	dec	R2	anova	X=0,1|1,0	
+c0619	bcg_uni_kn	dec	R2	predict		
+c0620	bcg_uni_kn	dec	R2	predict	newmods=10,30,50	
+c0621	bcg_uni_kn	dec	R2	predict	newmods=10,30,50;predtype=riley	
+c0622	bcg_uni_kn	dec	R3	anova		
+c0623	bcg_uni_kn	dec	R3	anova	btt=2	
+c0624	bcg_uni_kn	dec	R3	anova	X=0,1|1,0	
+c0625	bcg_uni_kn	dec	R3	predict		
+c0626	bcg_uni_kn	dec	R3	predict	newmods=10,30,50	
+c0627	bcg_uni_kn	dec	R3	predict	newmods=10,30,50;predtype=riley	
+c0628	bcg_uni_kn	dec	R4	anova		
+c0629	bcg_uni_kn	dec	R4	anova	btt=2	
+c0630	bcg_uni_kn	dec	R4	anova	X=0,1|1,0	
+c0631	bcg_uni_kn	dec	R4	predict		
+c0632	bcg_uni_kn	dec	R4	predict	newmods=10,30,50	
+c0633	bcg_uni_kn	dec	R4	predict	newmods=10,30,50;predtype=riley	
+c0634	bcg_uni_kn	dec	R5	anova		
+c0635	bcg_uni_kn	dec	R5	anova	btt=2	
+c0636	bcg_uni_kn	dec	R5	anova	X=0,1|1,0	
+c0637	bcg_uni_kn	dec	R5	predict		
+c0638	bcg_uni_kn	dec	R5	predict	newmods=10,30,50	
+c0639	bcg_uni_kn	dec	R5	predict	newmods=10,30,50;predtype=riley	
+c0640	bcg_uni_kn	dec	R6	anova		
+c0641	bcg_uni_kn	dec	R6	anova	btt=2	
+c0642	bcg_uni_kn	dec	R6	anova	X=0,1|1,0	
+c0643	bcg_uni_kn	dec	R6	predict		
+c0644	bcg_uni_kn	dec	R6	predict	newmods=10,30,50	
+c0645	bcg_uni_kn	dec	R6	predict	newmods=10,30,50;predtype=riley	
+c0646	bcg_uni_kn	dec	R7	anova		
+c0647	bcg_uni_kn	dec	R7	anova	btt=2	
+c0648	bcg_uni_kn	dec	R7	anova	X=0,1|1,0	
+c0649	bcg_uni_kn	dec	R7	predict		
+c0650	bcg_uni_kn	dec	R7	predict	newmods=10,30,50	
+c0651	bcg_uni_kn	dec	R7	predict	newmods=10,30,50;predtype=riley	
+c0652	bcg_uni_kn	dec	R8	anova		
+c0653	bcg_uni_kn	dec	R8	anova	btt=2	
+c0654	bcg_uni_kn	dec	R8	anova	X=0,1|1,0	
+c0655	bcg_uni_kn	dec	R8	predict		
+c0656	bcg_uni_kn	dec	R8	predict	newmods=10,30,50	
+c0657	bcg_uni_kn	dec	R8	predict	newmods=10,30,50;predtype=riley	
+c0658	bcg_uni_w	dec	R1	anova		
+c0659	bcg_uni_w	dec	R1	anova	btt=2	
+c0660	bcg_uni_w	dec	R1	anova	btt=2	
+c0661	bcg_uni_w	dec	R1	anova	btt=2;rhs=0.1	
+c0662	bcg_uni_w	dec	R1	anova	bttlist=1|2;adjust=holm	
+c0663	bcg_uni_w	dec	R1	anova	X=0,1	
+c0664	bcg_uni_w	dec	R1	anova	X=0,1;rhs=0.5	
+c0665	bcg_uni_w	dec	R1	anova	X=0,0|0,1	
+c0666	bcg_uni_w	dec	R1	anova	X=0,1|0,1	
+c0667	bcg_uni_w	dec	R1	anova	X=1,0|0,1|1,1;adjust=TRUE	
+c0668	bcg_uni_w	dec	R1	anova	X=0,1|0,2	
+c0669	bcg_uni_w	dec	R1	anova	X=1	
+c0670	bcg_uni_w	dec	R1	predict		
+c0671	bcg_uni_w	dec	R1	predict	newmods=10,30,50	
+c0672	bcg_uni_w	dec	R1	predict	newmods=10,30,50;predtype=riley	
+c0673	bcg_uni_w	dec	R1	predict	newmods=10,30,50	
+c0674	bcg_uni_w	dec	R1	predict	newmods=10,30,50;intercept=FALSE	
+c0675	bcg_uni_w	dec	R1	predict	newmods=10,30,50;addx=TRUE;level=90	
+c0676	bcg_uni_w	dec	R1	predict	newmods=10,30,50;adjust=TRUE;vcov=TRUE	
+c0677	bcg_uni_w	dec	R1	predict	newmods=10,30,50;predtype=t	
+c0678	bcg_uni_w	dec	R1	predict	newmods=10,30,50;predtype=simple	
+c0679	bcg_uni_w	dec	R1	predict	newmods=10,30,50;predtype=t5;newvi=0.01	
+c0680	bcg_uni_w	dec	R1	predict	newmods=10,30,50;transf=exp	
+c0681	bcg_uni_w	dec	R1	predict	newmods=10,30,50;prob='<0'	
+c0682	bcg_uni_w	dec	R1	predict	level=80	
+c0683	bcg_uni_w	dec	R2	anova		
+c0684	bcg_uni_w	dec	R2	anova	btt=2	
+c0685	bcg_uni_w	dec	R2	anova	X=0,1|1,0	
+c0686	bcg_uni_w	dec	R2	predict		
+c0687	bcg_uni_w	dec	R2	predict	newmods=10,30,50	
+c0688	bcg_uni_w	dec	R2	predict	newmods=10,30,50;predtype=riley	
+c0689	bcg_uni_w	dec	R3	anova		
+c0690	bcg_uni_w	dec	R3	anova	btt=2	
+c0691	bcg_uni_w	dec	R3	anova	X=0,1|1,0	
+c0692	bcg_uni_w	dec	R3	predict		
+c0693	bcg_uni_w	dec	R3	predict	newmods=10,30,50	
+c0694	bcg_uni_w	dec	R3	predict	newmods=10,30,50;predtype=riley	
+c0695	bcg_uni_w	dec	R4	anova		
+c0696	bcg_uni_w	dec	R4	anova	btt=2	
+c0697	bcg_uni_w	dec	R4	anova	X=0,1|1,0	
+c0698	bcg_uni_w	dec	R4	predict		
+c0699	bcg_uni_w	dec	R4	predict	newmods=10,30,50	
+c0700	bcg_uni_w	dec	R4	predict	newmods=10,30,50;predtype=riley	
+c0701	bcg_uni_w	dec	R5	anova		
+c0702	bcg_uni_w	dec	R5	anova	btt=2	
+c0703	bcg_uni_w	dec	R5	anova	X=0,1|1,0	
+c0704	bcg_uni_w	dec	R5	predict		
+c0705	bcg_uni_w	dec	R5	predict	newmods=10,30,50	
+c0706	bcg_uni_w	dec	R5	predict	newmods=10,30,50;predtype=riley	
+c0707	bcg_uni_w	dec	R6	anova		
+c0708	bcg_uni_w	dec	R6	anova	btt=2	
+c0709	bcg_uni_w	dec	R6	anova	X=0,1|1,0	
+c0710	bcg_uni_w	dec	R6	predict		
+c0711	bcg_uni_w	dec	R6	predict	newmods=10,30,50	
+c0712	bcg_uni_w	dec	R6	predict	newmods=10,30,50;predtype=riley	
+c0713	bcg_uni_w	dec	R7	anova		
+c0714	bcg_uni_w	dec	R7	anova	btt=2	
+c0715	bcg_uni_w	dec	R7	anova	X=0,1|1,0	
+c0716	bcg_uni_w	dec	R7	predict		
+c0717	bcg_uni_w	dec	R7	predict	newmods=10,30,50	
+c0718	bcg_uni_w	dec	R7	predict	newmods=10,30,50;predtype=riley	
+c0719	bcg_uni_w	dec	R8	anova		
+c0720	bcg_uni_w	dec	R8	anova	btt=2	
+c0721	bcg_uni_w	dec	R8	anova	X=0,1|1,0	
+c0722	bcg_uni_w	dec	R8	predict		
+c0723	bcg_uni_w	dec	R8	predict	newmods=10,30,50	
+c0724	bcg_uni_w	dec	R8	predict	newmods=10,30,50;predtype=riley	
+c0725	bcg_uni_int	dec	R1	anova		
+c0726	bcg_uni_int	dec	R1	anova	btt=1	
+c0727	bcg_uni_int	dec	R1	anova	X=1	
+c0728	bcg_uni_int	dec	R1	anova	X=1;rhs=0.5	
+c0729	bcg_uni_int	dec	R1	predict		
+c0730	bcg_uni_int	dec	R1	predict	newmods=1	
+c0731	bcg_uni_int	dec	R1	predict	level=90;predtype=riley	
+c0732	bcg_uni_int	dec	R1	predict	transf=exp;vcov=TRUE	
+c0733	bcg_uni_int	dec	R2	anova		
+c0734	bcg_uni_int	dec	R2	predict		
+c0735	bcg_uni_int	dec	R3	anova		
+c0736	bcg_uni_int	dec	R3	predict		
+c0737	bcg_uni_int	dec	R4	anova		
+c0738	bcg_uni_int	dec	R4	predict		
+c0739	bcg_uni_int	dec	R5	anova		
+c0740	bcg_uni_int	dec	R5	predict		
+c0741	bcg_uni_int	dec	R6	anova		
+c0742	bcg_uni_int	dec	R6	predict		
+c0743	bcg_uni_int	dec	R7	anova		
+c0744	bcg_uni_int	dec	R7	predict		
+c0745	bcg_uni_int	dec	R8	anova		
+c0746	bcg_uni_int	dec	R8	predict		
+c0747	kon_mv	district	R1	anova		
+c0748	kon_mv	district	R1	anova	btt=1	
+c0749	kon_mv	district	R1	anova	X=1	
+c0750	kon_mv	district	R1	anova	X=1;rhs=0.5	
+c0751	kon_mv	district	R1	predict		
+c0752	kon_mv	district	R1	predict	newmods=1	
+c0753	kon_mv	district	R1	predict	level=90;predtype=riley	
+c0754	kon_mv	district	R1	predict	transf=exp;vcov=TRUE	
+c0755	kon_mv	district	R2	anova		
+c0756	kon_mv	district	R2	predict		
+c0757	kon_mv	district	R3	anova		
+c0758	kon_mv	district	R3	predict		
+c0759	kon_mv	district	R4	anova		
+c0760	kon_mv	district	R4	predict		
+c0761	kon_mv	district	R5	anova		
+c0762	kon_mv	district	R5	predict		
+c0763	kon_mv	district	R6	anova		
+c0764	kon_mv	district	R6	predict		
+c0765	kon_mv	district	R7	anova		
+c0766	kon_mv	district	R7	predict		
+c0767	kon_mv	district	R8	anova		
+c0768	kon_mv	district	R8	predict		
+c0769	kon_mv_mod	district	R1	anova		
+c0770	kon_mv_mod	district	R1	anova	btt=2	
+c0771	kon_mv_mod	district	R1	anova	btt=2	
+c0772	kon_mv_mod	district	R1	anova	btt=2;rhs=0.1	
+c0773	kon_mv_mod	district	R1	anova	bttlist=1|2;adjust=holm	
+c0774	kon_mv_mod	district	R1	anova	X=0,1	
+c0775	kon_mv_mod	district	R1	anova	X=0,1;rhs=0.5	
+c0776	kon_mv_mod	district	R1	anova	X=0,0|0,1	
+c0777	kon_mv_mod	district	R1	anova	X=0,1|0,1	
+c0778	kon_mv_mod	district	R1	anova	X=1,0|0,1|1,1;adjust=TRUE	
+c0779	kon_mv_mod	district	R1	anova	X=0,1|0,2	
+c0780	kon_mv_mod	district	R1	anova	X=1	
+c0781	kon_mv_mod	district	R1	predict		
+c0782	kon_mv_mod	district	R1	predict	newmods=-10,0,20	
+c0783	kon_mv_mod	district	R1	predict	newmods=-10,0,20;predtype=riley	
+c0784	kon_mv_mod	district	R1	predict	newmods=-10,0,20	
+c0785	kon_mv_mod	district	R1	predict	newmods=-10,0,20;intercept=FALSE	
+c0786	kon_mv_mod	district	R1	predict	newmods=-10,0,20;addx=TRUE;level=90	
+c0787	kon_mv_mod	district	R1	predict	newmods=-10,0,20;adjust=TRUE;vcov=TRUE	
+c0788	kon_mv_mod	district	R1	predict	newmods=-10,0,20;predtype=t	
+c0789	kon_mv_mod	district	R1	predict	newmods=-10,0,20;predtype=simple	
+c0790	kon_mv_mod	district	R1	predict	newmods=-10,0,20;predtype=t5;newvi=0.01	
+c0791	kon_mv_mod	district	R1	predict	newmods=-10,0,20;transf=exp	
+c0792	kon_mv_mod	district	R1	predict	newmods=-10,0,20;prob='<0'	
+c0793	kon_mv_mod	district	R1	predict	level=80	
+c0794	kon_mv_mod	district	R2	anova		
+c0795	kon_mv_mod	district	R2	anova	btt=2	
+c0796	kon_mv_mod	district	R2	anova	X=0,1|1,0	
+c0797	kon_mv_mod	district	R2	predict		
+c0798	kon_mv_mod	district	R2	predict	newmods=-10,0,20	
+c0799	kon_mv_mod	district	R2	predict	newmods=-10,0,20;predtype=riley	
+c0800	kon_mv_mod	district	R3	anova		
+c0801	kon_mv_mod	district	R3	anova	btt=2	
+c0802	kon_mv_mod	district	R3	anova	X=0,1|1,0	
+c0803	kon_mv_mod	district	R3	predict		
+c0804	kon_mv_mod	district	R3	predict	newmods=-10,0,20	
+c0805	kon_mv_mod	district	R3	predict	newmods=-10,0,20;predtype=riley	
+c0806	kon_mv_mod	district	R4	anova		
+c0807	kon_mv_mod	district	R4	anova	btt=2	
+c0808	kon_mv_mod	district	R4	anova	X=0,1|1,0	
+c0809	kon_mv_mod	district	R4	predict		
+c0810	kon_mv_mod	district	R4	predict	newmods=-10,0,20	
+c0811	kon_mv_mod	district	R4	predict	newmods=-10,0,20;predtype=riley	
+c0812	kon_mv_mod	district	R5	anova		
+c0813	kon_mv_mod	district	R5	anova	btt=2	
+c0814	kon_mv_mod	district	R5	anova	X=0,1|1,0	
+c0815	kon_mv_mod	district	R5	predict		
+c0816	kon_mv_mod	district	R5	predict	newmods=-10,0,20	
+c0817	kon_mv_mod	district	R5	predict	newmods=-10,0,20;predtype=riley	
+c0818	kon_mv_mod	district	R6	anova		
+c0819	kon_mv_mod	district	R6	anova	btt=2	
+c0820	kon_mv_mod	district	R6	anova	X=0,1|1,0	
+c0821	kon_mv_mod	district	R6	predict		
+c0822	kon_mv_mod	district	R6	predict	newmods=-10,0,20	
+c0823	kon_mv_mod	district	R6	predict	newmods=-10,0,20;predtype=riley	
+c0824	kon_mv_mod	district	R7	anova		
+c0825	kon_mv_mod	district	R7	anova	btt=2	
+c0826	kon_mv_mod	district	R7	anova	X=0,1|1,0	
+c0827	kon_mv_mod	district	R7	predict		
+c0828	kon_mv_mod	district	R7	predict	newmods=-10,0,20	
+c0829	kon_mv_mod	district	R7	predict	newmods=-10,0,20;predtype=riley	
+c0830	kon_mv_mod	district	R8	anova		
+c0831	kon_mv_mod	district	R8	anova	btt=2	
+c0832	kon_mv_mod	district	R8	anova	X=0,1|1,0	
+c0833	kon_mv_mod	district	R8	predict		
+c0834	kon_mv_mod	district	R8	predict	newmods=-10,0,20	
+c0835	kon_mv_mod	district	R8	predict	newmods=-10,0,20;predtype=riley	
+c0836	kon_mv_W	district	R1	anova		
+c0837	kon_mv_W	district	R1	anova	btt=2	
+c0838	kon_mv_W	district	R1	anova	btt=2	
+c0839	kon_mv_W	district	R1	anova	btt=2;rhs=0.1	
+c0840	kon_mv_W	district	R1	anova	bttlist=1|2;adjust=holm	
+c0841	kon_mv_W	district	R1	anova	X=0,1	
+c0842	kon_mv_W	district	R1	anova	X=0,1;rhs=0.5	
+c0843	kon_mv_W	district	R1	anova	X=0,0|0,1	
+c0844	kon_mv_W	district	R1	anova	X=0,1|0,1	
+c0845	kon_mv_W	district	R1	anova	X=1,0|0,1|1,1;adjust=TRUE	
+c0846	kon_mv_W	district	R1	anova	X=0,1|0,2	
+c0847	kon_mv_W	district	R1	anova	X=1	
+c0848	kon_mv_W	district	R1	predict		
+c0849	kon_mv_W	district	R1	predict	newmods=-10,0,20	
+c0850	kon_mv_W	district	R1	predict	newmods=-10,0,20;predtype=riley	
+c0851	kon_mv_W	district	R1	predict	newmods=-10,0,20	
+c0852	kon_mv_W	district	R1	predict	newmods=-10,0,20;intercept=FALSE	
+c0853	kon_mv_W	district	R1	predict	newmods=-10,0,20;addx=TRUE;level=90	
+c0854	kon_mv_W	district	R1	predict	newmods=-10,0,20;adjust=TRUE;vcov=TRUE	
+c0855	kon_mv_W	district	R1	predict	newmods=-10,0,20;predtype=t	
+c0856	kon_mv_W	district	R1	predict	newmods=-10,0,20;predtype=simple	
+c0857	kon_mv_W	district	R1	predict	newmods=-10,0,20;predtype=t5;newvi=0.01	
+c0858	kon_mv_W	district	R1	predict	newmods=-10,0,20;transf=exp	
+c0859	kon_mv_W	district	R1	predict	newmods=-10,0,20;prob='<0'	
+c0860	kon_mv_W	district	R1	predict	level=80	
+c0861	kon_mv_W	district	R2	anova		
+c0862	kon_mv_W	district	R2	anova	btt=2	
+c0863	kon_mv_W	district	R2	anova	X=0,1|1,0	
+c0864	kon_mv_W	district	R2	predict		
+c0865	kon_mv_W	district	R2	predict	newmods=-10,0,20	
+c0866	kon_mv_W	district	R2	predict	newmods=-10,0,20;predtype=riley	
+c0867	kon_mv_W	district	R3	anova		
+c0868	kon_mv_W	district	R3	anova	btt=2	
+c0869	kon_mv_W	district	R3	anova	X=0,1|1,0	
+c0870	kon_mv_W	district	R3	predict		
+c0871	kon_mv_W	district	R3	predict	newmods=-10,0,20	
+c0872	kon_mv_W	district	R3	predict	newmods=-10,0,20;predtype=riley	
+c0873	kon_mv_W	district	R4	anova		
+c0874	kon_mv_W	district	R4	anova	btt=2	
+c0875	kon_mv_W	district	R4	anova	X=0,1|1,0	
+c0876	kon_mv_W	district	R4	predict		
+c0877	kon_mv_W	district	R4	predict	newmods=-10,0,20	
+c0878	kon_mv_W	district	R4	predict	newmods=-10,0,20;predtype=riley	
+c0879	kon_mv_W	district	R5	anova		
+c0880	kon_mv_W	district	R5	anova	btt=2	
+c0881	kon_mv_W	district	R5	anova	X=0,1|1,0	
+c0882	kon_mv_W	district	R5	predict		
+c0883	kon_mv_W	district	R5	predict	newmods=-10,0,20	
+c0884	kon_mv_W	district	R5	predict	newmods=-10,0,20;predtype=riley	
+c0885	kon_mv_W	district	R6	anova		
+c0886	kon_mv_W	district	R6	anova	btt=2	
+c0887	kon_mv_W	district	R6	anova	X=0,1|1,0	
+c0888	kon_mv_W	district	R6	predict		
+c0889	kon_mv_W	district	R6	predict	newmods=-10,0,20	
+c0890	kon_mv_W	district	R6	predict	newmods=-10,0,20;predtype=riley	
+c0891	kon_mv_W	district	R7	anova		
+c0892	kon_mv_W	district	R7	anova	btt=2	
+c0893	kon_mv_W	district	R7	anova	X=0,1|1,0	
+c0894	kon_mv_W	district	R7	predict		
+c0895	kon_mv_W	district	R7	predict	newmods=-10,0,20	
+c0896	kon_mv_W	district	R7	predict	newmods=-10,0,20;predtype=riley	
+c0897	kon_mv_W	district	R8	anova		
+c0898	kon_mv_W	district	R8	anova	btt=2	
+c0899	kon_mv_W	district	R8	anova	X=0,1|1,0	
+c0900	kon_mv_W	district	R8	predict		
+c0901	kon_mv_W	district	R8	predict	newmods=-10,0,20	
+c0902	kon_mv_W	district	R8	predict	newmods=-10,0,20;predtype=riley	
+c0903	kon_mv_na	district	R1	anova		
+c0904	kon_mv_na	district	R1	anova	btt=2	
+c0905	kon_mv_na	district	R1	anova	btt=2	
+c0906	kon_mv_na	district	R1	anova	btt=2;rhs=0.1	
+c0907	kon_mv_na	district	R1	anova	bttlist=1|2;adjust=holm	
+c0908	kon_mv_na	district	R1	anova	X=0,1	
+c0909	kon_mv_na	district	R1	anova	X=0,1;rhs=0.5	
+c0910	kon_mv_na	district	R1	anova	X=0,0|0,1	
+c0911	kon_mv_na	district	R1	anova	X=0,1|0,1	
+c0912	kon_mv_na	district	R1	anova	X=1,0|0,1|1,1;adjust=TRUE	
+c0913	kon_mv_na	district	R1	anova	X=0,1|0,2	
+c0914	kon_mv_na	district	R1	anova	X=1	
+c0915	kon_mv_na	district	R1	predict		
+c0916	kon_mv_na	district	R1	predict	newmods=-10,0,20	
+c0917	kon_mv_na	district	R1	predict	newmods=-10,0,20;predtype=riley	
+c0918	kon_mv_na	district	R1	predict	newmods=-10,0,20	
+c0919	kon_mv_na	district	R1	predict	newmods=-10,0,20;intercept=FALSE	
+c0920	kon_mv_na	district	R1	predict	newmods=-10,0,20;addx=TRUE;level=90	
+c0921	kon_mv_na	district	R1	predict	newmods=-10,0,20;adjust=TRUE;vcov=TRUE	
+c0922	kon_mv_na	district	R1	predict	newmods=-10,0,20;predtype=t	
+c0923	kon_mv_na	district	R1	predict	newmods=-10,0,20;predtype=simple	
+c0924	kon_mv_na	district	R1	predict	newmods=-10,0,20;predtype=t5;newvi=0.01	
+c0925	kon_mv_na	district	R1	predict	newmods=-10,0,20;transf=exp	
+c0926	kon_mv_na	district	R1	predict	newmods=-10,0,20;prob='<0'	
+c0927	kon_mv_na	district	R1	predict	level=80	
+c0928	kon_mv_na	district	R2	anova		
+c0929	kon_mv_na	district	R2	anova	btt=2	
+c0930	kon_mv_na	district	R2	anova	X=0,1|1,0	
+c0931	kon_mv_na	district	R2	predict		
+c0932	kon_mv_na	district	R2	predict	newmods=-10,0,20	
+c0933	kon_mv_na	district	R2	predict	newmods=-10,0,20;predtype=riley	
+c0934	kon_mv_na	district	R3	anova		
+c0935	kon_mv_na	district	R3	anova	btt=2	
+c0936	kon_mv_na	district	R3	anova	X=0,1|1,0	
+c0937	kon_mv_na	district	R3	predict		
+c0938	kon_mv_na	district	R3	predict	newmods=-10,0,20	
+c0939	kon_mv_na	district	R3	predict	newmods=-10,0,20;predtype=riley	
+c0940	kon_mv_na	district	R4	anova		
+c0941	kon_mv_na	district	R4	anova	btt=2	
+c0942	kon_mv_na	district	R4	anova	X=0,1|1,0	
+c0943	kon_mv_na	district	R4	predict		
+c0944	kon_mv_na	district	R4	predict	newmods=-10,0,20	
+c0945	kon_mv_na	district	R4	predict	newmods=-10,0,20;predtype=riley	
+c0946	kon_mv_na	district	R5	anova		
+c0947	kon_mv_na	district	R5	anova	btt=2	
+c0948	kon_mv_na	district	R5	anova	X=0,1|1,0	
+c0949	kon_mv_na	district	R5	predict		
+c0950	kon_mv_na	district	R5	predict	newmods=-10,0,20	
+c0951	kon_mv_na	district	R5	predict	newmods=-10,0,20;predtype=riley	
+c0952	kon_mv_na	district	R6	anova		
+c0953	kon_mv_na	district	R6	anova	btt=2	
+c0954	kon_mv_na	district	R6	anova	X=0,1|1,0	
+c0955	kon_mv_na	district	R6	predict		
+c0956	kon_mv_na	district	R6	predict	newmods=-10,0,20	
+c0957	kon_mv_na	district	R6	predict	newmods=-10,0,20;predtype=riley	
+c0958	kon_mv_na	district	R7	anova		
+c0959	kon_mv_na	district	R7	anova	btt=2	
+c0960	kon_mv_na	district	R7	anova	X=0,1|1,0	
+c0961	kon_mv_na	district	R7	predict		
+c0962	kon_mv_na	district	R7	predict	newmods=-10,0,20	
+c0963	kon_mv_na	district	R7	predict	newmods=-10,0,20;predtype=riley	
+c0964	kon_mv_na	district	R8	anova		
+c0965	kon_mv_na	district	R8	anova	btt=2	
+c0966	kon_mv_na	district	R8	anova	X=0,1|1,0	
+c0967	kon_mv_na	district	R8	predict		
+c0968	kon_mv_na	district	R8	predict	newmods=-10,0,20	
+c0969	kon_mv_na	district	R8	predict	newmods=-10,0,20;predtype=riley	
+c0970	kon_uni	district	R1	anova		
+c0971	kon_uni	district	R1	anova	btt=2	
+c0972	kon_uni	district	R1	anova	btt=2	
+c0973	kon_uni	district	R1	anova	btt=2;rhs=0.1	
+c0974	kon_uni	district	R1	anova	bttlist=1|2;adjust=holm	
+c0975	kon_uni	district	R1	anova	X=0,1	
+c0976	kon_uni	district	R1	anova	X=0,1;rhs=0.5	
+c0977	kon_uni	district	R1	anova	X=0,0|0,1	
+c0978	kon_uni	district	R1	anova	X=0,1|0,1	
+c0979	kon_uni	district	R1	anova	X=1,0|0,1|1,1;adjust=TRUE	
+c0980	kon_uni	district	R1	anova	X=0,1|0,2	
+c0981	kon_uni	district	R1	anova	X=1	
+c0982	kon_uni	district	R1	predict		
+c0983	kon_uni	district	R1	predict	newmods=-10,0,20	
+c0984	kon_uni	district	R1	predict	newmods=-10,0,20;predtype=riley	
+c0985	kon_uni	district	R1	predict	newmods=-10,0,20	
+c0986	kon_uni	district	R1	predict	newmods=-10,0,20;intercept=FALSE	
+c0987	kon_uni	district	R1	predict	newmods=-10,0,20;addx=TRUE;level=90	
+c0988	kon_uni	district	R1	predict	newmods=-10,0,20;adjust=TRUE;vcov=TRUE	
+c0989	kon_uni	district	R1	predict	newmods=-10,0,20;predtype=t	
+c0990	kon_uni	district	R1	predict	newmods=-10,0,20;predtype=simple	
+c0991	kon_uni	district	R1	predict	newmods=-10,0,20;predtype=t5;newvi=0.01	
+c0992	kon_uni	district	R1	predict	newmods=-10,0,20;transf=exp	
+c0993	kon_uni	district	R1	predict	newmods=-10,0,20;prob='<0'	
+c0994	kon_uni	district	R1	predict	level=80	
+c0995	kon_uni	district	R2	anova		
+c0996	kon_uni	district	R2	anova	btt=2	
+c0997	kon_uni	district	R2	anova	X=0,1|1,0	
+c0998	kon_uni	district	R2	predict		
+c0999	kon_uni	district	R2	predict	newmods=-10,0,20	
+c1000	kon_uni	district	R2	predict	newmods=-10,0,20;predtype=riley	
+c1001	kon_uni	district	R3	anova		
+c1002	kon_uni	district	R3	anova	btt=2	
+c1003	kon_uni	district	R3	anova	X=0,1|1,0	
+c1004	kon_uni	district	R3	predict		
+c1005	kon_uni	district	R3	predict	newmods=-10,0,20	
+c1006	kon_uni	district	R3	predict	newmods=-10,0,20;predtype=riley	
+c1007	kon_uni	district	R4	anova		
+c1008	kon_uni	district	R4	anova	btt=2	
+c1009	kon_uni	district	R4	anova	X=0,1|1,0	
+c1010	kon_uni	district	R4	predict		
+c1011	kon_uni	district	R4	predict	newmods=-10,0,20	
+c1012	kon_uni	district	R4	predict	newmods=-10,0,20;predtype=riley	
+c1013	kon_uni	district	R5	anova		
+c1014	kon_uni	district	R5	anova	btt=2	
+c1015	kon_uni	district	R5	anova	X=0,1|1,0	
+c1016	kon_uni	district	R5	predict		
+c1017	kon_uni	district	R5	predict	newmods=-10,0,20	
+c1018	kon_uni	district	R5	predict	newmods=-10,0,20;predtype=riley	
+c1019	kon_uni	district	R6	anova		
+c1020	kon_uni	district	R6	anova	btt=2	
+c1021	kon_uni	district	R6	anova	X=0,1|1,0	
+c1022	kon_uni	district	R6	predict		
+c1023	kon_uni	district	R6	predict	newmods=-10,0,20	
+c1024	kon_uni	district	R6	predict	newmods=-10,0,20;predtype=riley	
+c1025	kon_uni	district	R7	anova		
+c1026	kon_uni	district	R7	anova	btt=2	
+c1027	kon_uni	district	R7	anova	X=0,1|1,0	
+c1028	kon_uni	district	R7	predict		
+c1029	kon_uni	district	R7	predict	newmods=-10,0,20	
+c1030	kon_uni	district	R7	predict	newmods=-10,0,20;predtype=riley	
+c1031	kon_uni	district	R8	anova		
+c1032	kon_uni	district	R8	anova	btt=2	
+c1033	kon_uni	district	R8	anova	X=0,1|1,0	
+c1034	kon_uni	district	R8	predict		
+c1035	kon_uni	district	R8	predict	newmods=-10,0,20	
+c1036	kon_uni	district	R8	predict	newmods=-10,0,20;predtype=riley	
+c1037	asn_mv	study	R1	anova		
+c1038	asn_mv	study	R1	anova	btt=3	
+c1039	asn_mv	study	R1	anova	btt=2	
+c1040	asn_mv	study	R1	anova	btt=2,3	
+c1041	asn_mv	study	R1	anova	btt=1,2,3	
+c1042	asn_mv	study	R1	anova	btt=3;rhs=0.1	
+c1043	asn_mv	study	R1	anova	bttlist=1|3;adjust=holm	
+c1044	asn_mv	study	R1	anova	X=0,0,1	
+c1045	asn_mv	study	R1	anova	X=0,0,1;rhs=0.5	
+c1046	asn_mv	study	R1	anova	X=0,0,0|0,1,1	
+c1047	asn_mv	study	R1	anova	X=0,1,0|0,1,1	
+c1048	asn_mv	study	R1	anova	X=1,0,0|0,1,0|1,1,1;adjust=TRUE	
+c1049	asn_mv	study	R1	anova	X=0,1,0|0,2,0	
+c1050	asn_mv	study	R1	anova	X=1,0	
+c1051	asn_mv	study	R1	predict		
+c1052	asn_mv	study	R1	predict	newmods=0,0|1,0|0,1	
+c1053	asn_mv	study	R1	predict	newmods=0,0|1,0|0,1;predtype=riley	
+c1054	asn_mv	study	R1	predict	newmods=0,0	
+c1055	asn_mv	study	R1	predict	newmods=0,0|1,0|0,1;intercept=FALSE	
+c1056	asn_mv	study	R1	predict	newmods=0,0|1,0|0,1;addx=TRUE;level=90	
+c1057	asn_mv	study	R1	predict	newmods=0,0|1,0|0,1;adjust=TRUE;vcov=TRUE	
+c1058	asn_mv	study	R1	predict	newmods=0,0|1,0|0,1;predtype=t	
+c1059	asn_mv	study	R1	predict	newmods=0,0|1,0|0,1;predtype=simple	
+c1060	asn_mv	study	R1	predict	newmods=0,0|1,0|0,1;predtype=t5;newvi=0.01	
+c1061	asn_mv	study	R1	predict	newmods=0,0|1,0|0,1;transf=exp	
+c1062	asn_mv	study	R1	predict	newmods=0,0|1,0|0,1;prob='<0'	
+c1063	asn_mv	study	R1	predict	level=80	
+c1064	asn_mv	study	R2	anova		
+c1065	asn_mv	study	R2	anova	btt=3	
+c1066	asn_mv	study	R2	anova	X=0,1,0|1,0,0	
+c1067	asn_mv	study	R2	predict		
+c1068	asn_mv	study	R2	predict	newmods=0,0|1,0|0,1	
+c1069	asn_mv	study	R2	predict	newmods=0,0|1,0|0,1;predtype=riley	
+c1070	asn_mv	study	R3	anova		
+c1071	asn_mv	study	R3	anova	btt=3	
+c1072	asn_mv	study	R3	anova	X=0,1,0|1,0,0	
+c1073	asn_mv	study	R3	predict		
+c1074	asn_mv	study	R3	predict	newmods=0,0|1,0|0,1	
+c1075	asn_mv	study	R3	predict	newmods=0,0|1,0|0,1;predtype=riley	
+c1076	asn_mv	study	R4	anova		
+c1077	asn_mv	study	R4	anova	btt=3	
+c1078	asn_mv	study	R4	anova	X=0,1,0|1,0,0	
+c1079	asn_mv	study	R4	predict		
+c1080	asn_mv	study	R4	predict	newmods=0,0|1,0|0,1	
+c1081	asn_mv	study	R4	predict	newmods=0,0|1,0|0,1;predtype=riley	
+c1082	asn_mv	study	R5	anova		
+c1083	asn_mv	study	R5	anova	btt=3	
+c1084	asn_mv	study	R5	anova	X=0,1,0|1,0,0	
+c1085	asn_mv	study	R5	predict		
+c1086	asn_mv	study	R5	predict	newmods=0,0|1,0|0,1	
+c1087	asn_mv	study	R5	predict	newmods=0,0|1,0|0,1;predtype=riley	
+c1088	asn_mv	study	R6	anova		
+c1089	asn_mv	study	R6	anova	btt=3	
+c1090	asn_mv	study	R6	anova	X=0,1,0|1,0,0	
+c1091	asn_mv	study	R6	predict		
+c1092	asn_mv	study	R6	predict	newmods=0,0|1,0|0,1	
+c1093	asn_mv	study	R6	predict	newmods=0,0|1,0|0,1;predtype=riley	
+c1094	asn_mv	study	R7	anova		
+c1095	asn_mv	study	R7	anova	btt=3	
+c1096	asn_mv	study	R7	anova	X=0,1,0|1,0,0	
+c1097	asn_mv	study	R7	predict		
+c1098	asn_mv	study	R7	predict	newmods=0,0|1,0|0,1	
+c1099	asn_mv	study	R7	predict	newmods=0,0|1,0|0,1;predtype=riley	
+c1100	asn_mv	study	R8	anova		
+c1101	asn_mv	study	R8	anova	btt=3	
+c1102	asn_mv	study	R8	anova	X=0,1,0|1,0,0	
+c1103	asn_mv	study	R8	predict		
+c1104	asn_mv	study	R8	predict	newmods=0,0|1,0|0,1	
+c1105	asn_mv	study	R8	predict	newmods=0,0|1,0|0,1;predtype=riley	
+c1106	asn_mv_yr	study	R1	anova		
+c1107	asn_mv_yr	study	R1	anova	btt=2	
+c1108	asn_mv_yr	study	R1	anova	btt=2	
+c1109	asn_mv_yr	study	R1	anova	btt=2;rhs=0.1	
+c1110	asn_mv_yr	study	R1	anova	bttlist=1|2;adjust=holm	
+c1111	asn_mv_yr	study	R1	anova	X=0,1	
+c1112	asn_mv_yr	study	R1	anova	X=0,1;rhs=0.5	
+c1113	asn_mv_yr	study	R1	anova	X=0,0|0,1	
+c1114	asn_mv_yr	study	R1	anova	X=0,1|0,1	
+c1115	asn_mv_yr	study	R1	anova	X=1,0|0,1|1,1;adjust=TRUE	
+c1116	asn_mv_yr	study	R1	anova	X=0,1|0,2	
+c1117	asn_mv_yr	study	R1	anova	X=1	
+c1118	asn_mv_yr	study	R1	predict		
+c1119	asn_mv_yr	study	R1	predict	newmods=-3,0,3	
+c1120	asn_mv_yr	study	R1	predict	newmods=-3,0,3;predtype=riley	
+c1121	asn_mv_yr	study	R1	predict	newmods=-3,0,3	
+c1122	asn_mv_yr	study	R1	predict	newmods=-3,0,3;intercept=FALSE	
+c1123	asn_mv_yr	study	R1	predict	newmods=-3,0,3;addx=TRUE;level=90	
+c1124	asn_mv_yr	study	R1	predict	newmods=-3,0,3;adjust=TRUE;vcov=TRUE	
+c1125	asn_mv_yr	study	R1	predict	newmods=-3,0,3;predtype=t	
+c1126	asn_mv_yr	study	R1	predict	newmods=-3,0,3;predtype=simple	
+c1127	asn_mv_yr	study	R1	predict	newmods=-3,0,3;predtype=t5;newvi=0.01	
+c1128	asn_mv_yr	study	R1	predict	newmods=-3,0,3;transf=exp	
+c1129	asn_mv_yr	study	R1	predict	newmods=-3,0,3;prob='<0'	
+c1130	asn_mv_yr	study	R1	predict	level=80	
+c1131	asn_mv_yr	study	R2	anova		
+c1132	asn_mv_yr	study	R2	anova	btt=2	
+c1133	asn_mv_yr	study	R2	anova	X=0,1|1,0	
+c1134	asn_mv_yr	study	R2	predict		
+c1135	asn_mv_yr	study	R2	predict	newmods=-3,0,3	
+c1136	asn_mv_yr	study	R2	predict	newmods=-3,0,3;predtype=riley	
+c1137	asn_mv_yr	study	R3	anova		
+c1138	asn_mv_yr	study	R3	anova	btt=2	
+c1139	asn_mv_yr	study	R3	anova	X=0,1|1,0	
+c1140	asn_mv_yr	study	R3	predict		
+c1141	asn_mv_yr	study	R3	predict	newmods=-3,0,3	
+c1142	asn_mv_yr	study	R3	predict	newmods=-3,0,3;predtype=riley	
+c1143	asn_mv_yr	study	R4	anova		
+c1144	asn_mv_yr	study	R4	anova	btt=2	
+c1145	asn_mv_yr	study	R4	anova	X=0,1|1,0	
+c1146	asn_mv_yr	study	R4	predict		
+c1147	asn_mv_yr	study	R4	predict	newmods=-3,0,3	
+c1148	asn_mv_yr	study	R4	predict	newmods=-3,0,3;predtype=riley	
+c1149	asn_mv_yr	study	R5	anova		
+c1150	asn_mv_yr	study	R5	anova	btt=2	
+c1151	asn_mv_yr	study	R5	anova	X=0,1|1,0	
+c1152	asn_mv_yr	study	R5	predict		
+c1153	asn_mv_yr	study	R5	predict	newmods=-3,0,3	
+c1154	asn_mv_yr	study	R5	predict	newmods=-3,0,3;predtype=riley	
+c1155	asn_mv_yr	study	R6	anova		
+c1156	asn_mv_yr	study	R6	anova	btt=2	
+c1157	asn_mv_yr	study	R6	anova	X=0,1|1,0	
+c1158	asn_mv_yr	study	R6	predict		
+c1159	asn_mv_yr	study	R6	predict	newmods=-3,0,3	
+c1160	asn_mv_yr	study	R6	predict	newmods=-3,0,3;predtype=riley	
+c1161	asn_mv_yr	study	R7	anova		
+c1162	asn_mv_yr	study	R7	anova	btt=2	
+c1163	asn_mv_yr	study	R7	anova	X=0,1|1,0	
+c1164	asn_mv_yr	study	R7	predict		
+c1165	asn_mv_yr	study	R7	predict	newmods=-3,0,3	
+c1166	asn_mv_yr	study	R7	predict	newmods=-3,0,3;predtype=riley	
+c1167	asn_mv_yr	study	R8	anova		
+c1168	asn_mv_yr	study	R8	anova	btt=2	
+c1169	asn_mv_yr	study	R8	anova	X=0,1|1,0	
+c1170	asn_mv_yr	study	R8	predict		
+c1171	asn_mv_yr	study	R8	predict	newmods=-3,0,3	
+c1172	asn_mv_yr	study	R8	predict	newmods=-3,0,3;predtype=riley	
+c1173	bk_mv	trial	R1	anova		
+c1174	bk_mv	trial	R1	anova	btt=2	
+c1175	bk_mv	trial	R1	anova	btt=2	
+c1176	bk_mv	trial	R1	anova	btt=2;rhs=0.1	
+c1177	bk_mv	trial	R1	anova	bttlist=1|2;adjust=holm	
+c1178	bk_mv	trial	R1	anova	X=0,1	
+c1179	bk_mv	trial	R1	anova	X=0,1;rhs=0.5	
+c1180	bk_mv	trial	R1	anova	X=0,0|0,1	
+c1181	bk_mv	trial	R1	anova	X=0,1|0,1	
+c1182	bk_mv	trial	R1	anova	X=1,0|0,1|1,1;adjust=TRUE	
+c1183	bk_mv	trial	R1	anova	X=0,1|0,2	
+c1184	bk_mv	trial	R1	anova	X=1	
+c1185	bk_mv	trial	R1	predict		
+c1186	bk_mv	trial	R1	predict	newmods=1,0|0,1|0.5,0.5	
+c1187	bk_mv	trial	R1	predict	newmods=1,0|0,1|0.5,0.5;predtype=riley	
+c1188	bk_mv	trial	R1	predict	newmods=1,0	
+c1189	bk_mv	trial	R1	predict	newmods=1,0|0,1|0.5,0.5;intercept=FALSE	
+c1190	bk_mv	trial	R1	predict	newmods=1,0|0,1|0.5,0.5;addx=TRUE;level=90	
+c1191	bk_mv	trial	R1	predict	newmods=1,0|0,1|0.5,0.5;adjust=TRUE;vcov=TRUE	
+c1192	bk_mv	trial	R1	predict	newmods=1,0|0,1|0.5,0.5;predtype=t	
+c1193	bk_mv	trial	R1	predict	newmods=1,0|0,1|0.5,0.5;predtype=simple	
+c1194	bk_mv	trial	R1	predict	newmods=1,0|0,1|0.5,0.5;predtype=t5;newvi=0.01	
+c1195	bk_mv	trial	R1	predict	newmods=1,0|0,1|0.5,0.5;transf=exp	
+c1196	bk_mv	trial	R1	predict	newmods=1,0|0,1|0.5,0.5;prob='<0'	
+c1197	bk_mv	trial	R1	predict	level=80	
+c1198	bk_mv	trial	R2	anova		
+c1199	bk_mv	trial	R2	anova	btt=2	
+c1200	bk_mv	trial	R2	anova	X=0,1|1,0	
+c1201	bk_mv	trial	R2	predict		
+c1202	bk_mv	trial	R2	predict	newmods=1,0|0,1|0.5,0.5	
+c1203	bk_mv	trial	R2	predict	newmods=1,0|0,1|0.5,0.5;predtype=riley	
+c1204	bk_mv	trial	R3	anova		
+c1205	bk_mv	trial	R3	anova	btt=2	
+c1206	bk_mv	trial	R3	anova	X=0,1|1,0	
+c1207	bk_mv	trial	R3	predict		
+c1208	bk_mv	trial	R3	predict	newmods=1,0|0,1|0.5,0.5	
+c1209	bk_mv	trial	R3	predict	newmods=1,0|0,1|0.5,0.5;predtype=riley	
+c1210	bk_mv	trial	R4	anova		
+c1211	bk_mv	trial	R4	anova	btt=2	
+c1212	bk_mv	trial	R4	anova	X=0,1|1,0	
+c1213	bk_mv	trial	R4	predict		
+c1214	bk_mv	trial	R4	predict	newmods=1,0|0,1|0.5,0.5	
+c1215	bk_mv	trial	R4	predict	newmods=1,0|0,1|0.5,0.5;predtype=riley	
+c1216	bk_mv	trial	R5	anova		
+c1217	bk_mv	trial	R5	anova	btt=2	
+c1218	bk_mv	trial	R5	anova	X=0,1|1,0	
+c1219	bk_mv	trial	R5	predict		
+c1220	bk_mv	trial	R5	predict	newmods=1,0|0,1|0.5,0.5	
+c1221	bk_mv	trial	R5	predict	newmods=1,0|0,1|0.5,0.5;predtype=riley	
+c1222	bk_mv	trial	R6	anova		
+c1223	bk_mv	trial	R6	anova	btt=2	
+c1224	bk_mv	trial	R6	anova	X=0,1|1,0	
+c1225	bk_mv	trial	R6	predict		
+c1226	bk_mv	trial	R6	predict	newmods=1,0|0,1|0.5,0.5	
+c1227	bk_mv	trial	R6	predict	newmods=1,0|0,1|0.5,0.5;predtype=riley	
+c1228	bk_mv	trial	R7	anova		
+c1229	bk_mv	trial	R7	anova	btt=2	
+c1230	bk_mv	trial	R7	anova	X=0,1|1,0	
+c1231	bk_mv	trial	R7	predict		
+c1232	bk_mv	trial	R7	predict	newmods=1,0|0,1|0.5,0.5	
+c1233	bk_mv	trial	R7	predict	newmods=1,0|0,1|0.5,0.5;predtype=riley	
+c1234	bk_mv	trial	R8	anova		
+c1235	bk_mv	trial	R8	anova	btt=2	
+c1236	bk_mv	trial	R8	anova	X=0,1|1,0	
+c1237	bk_mv	trial	R8	predict		
+c1238	bk_mv	trial	R8	predict	newmods=1,0|0,1|0.5,0.5	
+c1239	bk_mv	trial	R8	predict	newmods=1,0|0,1|0.5,0.5;predtype=riley	

@@ -1,0 +1,22 @@
+G501	std	~ x + z	x,z|mat|1,NA	
+G502	std	~ x + z	|mat|1,NA	
+G503	std	~ x + z	|mat|NA,NA	
+G504	std	~ x + z	x,z|mat|1,2;1,NA	
+G505	std	~ x + z	x,z|mat|NA,2;1,3	
+G506	std	~ x + z	|mat|1,2;NA,3;4,5	
+G507	std	~ x + z	|vec|1,NA	
+G508	std	~ x + z	x,z|vec|NA,NaN	
+G509	std	~ x + z	x,z|mat|1,2;1,NA	na.pass
+G510	std	~ x + z	x,z|mat|1,2;NA,3;4,5	na.exclude
+G511	std	~ x + z	|vec|1,NA	na.pass
+G512	std	~ x + z	x,z|mat|1,2;1,NA	na.fail
+G513	std	~ x + z	x,z|mat|1,2;1,3	na.fail
+G514	std	~ x + z	x,z|mat|1,2;1,3	na.pass
+G515	std	~ x + z	x,z|mat|1,NA	na.pass
+G516	std	~ x + z	x,z|mat|1,NA	na.exclude
+G517	std	~ x	|vec|1,NA,3	
+G518	std	~ x	|vec|NA	
+G519	std	~ x	|vec|1,NA,3	na.pass
+G520	std	~ 0 + x + z	|mat|1,2;3,NA	
+G521	std	~ x + I(x^2)	x|vec|1,NA,3	
+G522	std	~ x + I(x^2)	x|vec|1,NA,3	na.pass

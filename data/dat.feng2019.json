@@ -1,0 +1,132 @@
+{
+  "name": "dat.feng2019",
+  "title": "Studies on the Prevalence of Depression After Myocardial Infarction",
+  "description": "Results from 19 studies assessing the prevalence of depression after myocardial infarction",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.feng2019.csv",
+  "nrow": 19,
+  "ncol": 13,
+  "columns": [
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "first author",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "region",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "country",
+      "n_missing": 0
+    },
+    {
+      "name": "design",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study design",
+      "n_missing": 0
+    },
+    {
+      "name": "source",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "sample source",
+      "n_missing": 0
+    },
+    {
+      "name": "age",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean age",
+      "n_missing": 1
+    },
+    {
+      "name": "males",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "percentage of males",
+      "n_missing": 0
+    },
+    {
+      "name": "first",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "percentage of first-time MI",
+      "n_missing": 2
+    },
+    {
+      "name": "questionnaire",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "self-report questionnaire",
+      "n_missing": 4
+    },
+    {
+      "name": "interview",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "structured interview",
+      "n_missing": 14
+    },
+    {
+      "name": "timing",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "timing of depression assessment",
+      "n_missing": 0
+    },
+    {
+      "name": "depr",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "subjects with depression",
+      "n_missing": 0
+    },
+    {
+      "name": "n",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "sample size",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["psychology", "cardiology", "prevalence"],
+  "details": "This data set comes from a meta-analysis with 19 studies to estimate the prevalence of depression after a myocardial infarction. The variables depr and n contain the number of depressive patients and the total number of patients.",
+  "source": "Feng, L., Li, L., Liu, W., Yang, J., Wang, Q., Shi, L., & Luo, M. (2019). Prevalence of depression in myocardial infarction: A PRISMA-compliant meta-analysis. Medicine, 98(8), e14596. https://doi.org/10.1097/md.0000000000014596",
+  "source_rd": "\\source{\n   Feng, L., Li, L., Liu, W., Yang, J., Wang, Q., Shi, L., & Luo, M. (2019). Prevalence of depression in myocardial infarction: A PRISMA-compliant meta-analysis. \\emph{Medicine}, \\bold{98}(8), e14596. \\verb{https://doi.org/10.1097/md.0000000000014596}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

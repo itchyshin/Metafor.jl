@@ -1,0 +1,140 @@
+{
+  "name": "dat.bourassa1996",
+  "title": "Studies on the Association between Handedness and Eye-Dominance",
+  "description": "Results from 47 studies on the association between handedness and eye-dominance.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.bourassa1996.csv",
+  "nrow": 96,
+  "ncol": 14,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study number",
+      "n_missing": 0
+    },
+    {
+      "name": "sample",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "sample number",
+      "n_missing": 0
+    },
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "(first) author",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "selection",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "selection of subjects on the basis of eyedness or handedness",
+      "n_missing": 0
+    },
+    {
+      "name": "investigator",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "investigator (psychologist, educationalist, or other)",
+      "n_missing": 0
+    },
+    {
+      "name": "hand_assess",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "method to assess handedness (questionnaire or performance based)",
+      "n_missing": 0
+    },
+    {
+      "name": "eye_assess",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "method to assess eyedness (see 'Details')",
+      "n_missing": 0
+    },
+    {
+      "name": "mage",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "mean age of sample",
+      "n_missing": 3
+    },
+    {
+      "name": "lh.le",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of left-handed left-eyed individuals",
+      "n_missing": 0
+    },
+    {
+      "name": "lh.re",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of left-handed right-eyed individuals",
+      "n_missing": 0
+    },
+    {
+      "name": "rh.le",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of right-handed left-eyed individuals",
+      "n_missing": 0
+    },
+    {
+      "name": "rh.re",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of right-handed right-eyed individuals",
+      "n_missing": 0
+    },
+    {
+      "name": "sex",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "sex of the sample (combined, male, or female)",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["psychology", "odds ratios", "multilevel models"],
+  "details": "The 47 studies included in this meta-analysis examined the association between handedness and eye-dominance (ocular dominance or eyedness). Results are given in terms of 2x2 tables, indicating the number of left-handed left-eyed, left-handed right-eyed, right-handed left-eyed, and right-handed right-eyed individuals in each sample. Note that some studies included multiple (independent) samples, so that the meta-analysis included 54 samples in total. Also, for some studies, the combined data of the males and females are further broken down into the two subgroups.\n\nIn some studies, there was indication that the selection of subjects was not random with respect to handedness and/or eyedness. While this should not influence the size of the association as measured with the odds ratio, this invalidates those studies for assessing the overall percentage of left-eyed and left-handed individuals.\n\nHandedness was assessed in the individual studies either based on a questionnaire or based on task performance. Eyedness was assessed based on various methods: E.1 methods are based on task performance, while E.2.a denotes assessment based on a questionnaire. The performance based methods could be further broken down into: E.1.a.i (monocular procedure with object/instrument held in one hand), E.1.a.ii (monocular procedure with object/instrument held in both hands), E.1.b (binocular procedure), E.1.c (a combination of the previous methods), and E.1.d (some other method).",
+  "source": "Bourassa, D. C., McManus, I. C., & Bryden, M. P. (1996). Handedness and eye-dominance: A meta-analysis of their relationship. Laterality, 1(1), 5–34. https://doi.org/10.1080/713754206",
+  "source_rd": "\\source{\n   Bourassa, D. C., McManus, I. C., & Bryden, M. P. (1996). Handedness and eye-dominance: A meta-analysis of their relationship. \\emph{Laterality}, \\bold{1}(1), 5--34. \\verb{https://doi.org/10.1080/713754206}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

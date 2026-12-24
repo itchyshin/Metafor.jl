@@ -1,0 +1,108 @@
+{
+  "name": "dat.berkey1998",
+  "title": "Studies on Treatments for Periodontal Disease",
+  "description": "Results from 5 trials comparing surgical and non-surgical treatments for medium-severity periodontal disease one year after treatment.",
+  "r_class": ["escalc", "data.frame"],
+  "kind": "data.frame",
+  "file": "dat.berkey1998.csv",
+  "nrow": 10,
+  "ncol": 9,
+  "escalc": {
+    "yi.names": ["yi"],
+    "vi.names": ["vi"],
+    "digits": [
+      4
+    ]
+  },
+  "columns": [
+    {
+      "name": "trial",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "trial number",
+      "n_missing": 0
+    },
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study author(s)",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "ni",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients",
+      "n_missing": 0
+    },
+    {
+      "name": "outcome",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "outcome (PD = probing depth; AL = attachment level)",
+      "n_missing": 0
+    },
+    {
+      "name": "yi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "observed mean difference in outcome (surgical versus non-surgical)",
+      "n_missing": 0,
+      "escalc_measure": "MD"
+    },
+    {
+      "name": "vi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "corresponding sampling variance",
+      "n_missing": 0
+    },
+    {
+      "name": "v1i",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "variances and covariances of the observed effects",
+      "n_missing": 0
+    },
+    {
+      "name": "v2i",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "variances and covariances of the observed effects",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "dentistry", "raw mean differences", "multivariate models"],
+  "details": "The dataset includes the results from 5 trials that compared surgical and non-surgical methods for the treatment of medium-severity periodontal disease. Reported outcomes include the change in probing depth (PD) and attachment level (AL) one year after the treatment. The outcome measure used for this meta-analysis was the (raw) mean difference, calculated in such a way that positive values indicate that surgery was more effective than non-surgical treatment in decreasing the probing depth and increasing the attachment level (so, the results from the various trials indicate that surgery is preferable for reducing the probing depth, while non-surgical treatment is preferable for increasing the attachment level). Since each trial provides effect size estimates for both outcomes, the estimates are correlated. A multivariate model can be used to meta-analyze the two outcomes simultaneously.\n\nThe v1i and v2i values are the variances and covariances of the observed effects. In particular, for each study, variables v1i and v2i form a 2x2 variance-covariance matrix of the observed effects, with the diagonal elements corresponding to the sampling variances of the mean differences (the first for probing depth, the second for attachment level) and the off-diagonal value corresponding to the covariance of the two mean differences. Below, the full (block diagonal) variance-covariance for all studies is constructed from these two variables.\n\nThe dataset dat.berkey1998r is the same as dat.berkey1998 except that the first row of each study corresponds to outcome AL and the second to outcome PD (i.e., the rows are reversed).",
+  "source": "Berkey, C. S., Antczak-Bouckoms, A., Hoaglin, D. C., Mosteller, F., & Pihlstrom, B. L. (1995). Multiple-outcomes meta-analysis of treatments for periodontal disease. Journal of Dental Research, 74(4), 1030–1039. https://doi.org/10.1177/00220345950740040201\n\nBerkey, C. S., Hoaglin, D. C., Antczak-Bouckoms, A., Mosteller, F., & Colditz, G. A. (1998). Meta-analysis of multiple outcomes by regression with random effects. Statistics in Medicine, 17(22), 2537–2550. https://doi.org/10.1002/(sici)1097-0258(19981130)17:22<2537::aid-sim953>3.0.co;2-c",
+  "source_rd": "\\source{\n   Berkey, C. S., Antczak-Bouckoms, A., Hoaglin, D. C., Mosteller, F., & Pihlstrom, B. L. (1995). Multiple-outcomes meta-analysis of treatments for periodontal disease. \\emph{Journal of Dental Research}, \\bold{74}(4), 1030--1039. \\verb{https://doi.org/10.1177/00220345950740040201}\n\n   Berkey, C. S., Hoaglin, D. C., Antczak-Bouckoms, A., Mosteller, F., & Colditz, G. A. (1998). Meta-analysis of multiple outcomes by regression with random effects. \\emph{Statistics in Medicine}, \\bold{17}(22), 2537--2550. \\verb{https://doi.org/10.1002/(sici)1097-0258(19981130)17:22<2537::aid-sim953>3.0.co;2-c}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

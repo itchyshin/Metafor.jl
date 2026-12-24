@@ -1,0 +1,626 @@
+{
+ "topic": "forest.default",
+ "title": "Forest Plots (Default Method)",
+ "r_functions": [
+  "forest.default"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "forest_default_trace",
+    "r_name": "forest.default",
+    "signature": "forest_default_trace(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=nothing, ci_ub=nothing, measure=nothing, rec=nothing, par_cex=1.0, mfrow=(1, 1), annotate=true, showweights=false, header=true, xlim=nothing, alim=nothing, olim=nothing, ylim=nothing, at=nothing, steps=5, level=95, refline=0, digits=2, width=nothing, xlab=nothing, slab=nothing, ilab=nothing, ilab_lab=nothing, ilab_xpos=nothing, ilab_pos=nothing, order=nothing, order_call=false, subset=nothing, transf=nothing, atransf=nothing, targs=nothing, rows=nothing, efac=1, pch=15, psize=nothing, plim=(0.5, 1.5), col=nothing, colci=nothing, shade=nothing, colshade=nothing, lty=nothing, cex=nothing, cex_lab=nothing, cex_axis=nothing, top=3, rowadj=nothing, textpos=nothing, annosym=nothing, xlabadj=nothing, xlabfont=1, at_lab=nothing, decreasing=false, draw=false, file=nothing)"
+   }
+  ]
+ },
+ "description": "Function that draws forest plots from a given set of data.",
+ "usage": [
+  "forest_default_trace(yi; vi=vi)",
+  "forest_default_trace(yi; ci_lb=lb, ci_ub=ub)",
+  "forest_default_trace(yi; vi=vi, slab=slab, atransf=exp, at=log.([0.05, 0.25, 1, 4, 20]), xlim=[-10, 8], order=\"est\")"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "required",
+   "description": "vector of length k with the estimates (Vector).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "vi",
+   "native_name": "vi",
+   "default": "nothing",
+   "description": "vector of length k with the corresponding sampling variances.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "sei",
+   "native_name": "sei",
+   "default": "nothing",
+   "description": "vector of length k with the corresponding standard errors (note: only one of the two, vi or sei, needs to be specified).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ci.lb",
+   "native_name": "ci_lb",
+   "default": "nothing",
+   "description": "vector of length k with the corresponding lower confidence interval bounds. Not needed if vi or sei is specified. See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ci.ub",
+   "native_name": "ci_ub",
+   "default": "nothing",
+   "description": "vector of length k with the corresponding upper confidence interval bounds. Not needed if vi or sei is specified. See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "annotate",
+   "native_name": "annotate",
+   "default": "true",
+   "description": "logical to specify whether annotations should be added to the plot (the default is true).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "showweights",
+   "native_name": "showweights",
+   "default": "false",
+   "description": "logical to specify whether the annotations should also include the inverse variance weights (the default is false).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "header",
+   "native_name": "header",
+   "default": "true",
+   "description": "logical to specify whether column headings should be added to the plot (the default is true). Can also be a string or a list of strings to specify the left and right headings (or only the left one).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "xlim",
+   "native_name": "xlim",
+   "default": "nothing",
+   "description": "horizontal limits of the plot region. If unspecified, the function sets the horizontal plot limits to some sensible values.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "alim",
+   "native_name": "alim",
+   "default": "nothing",
+   "description": "the x-axis limits. If unspecified, the function sets the x-axis limits to some sensible values.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "olim",
+   "native_name": "olim",
+   "default": "nothing",
+   "description": "argument to specify observation limits (a vector of length 2). If unspecified, no limits are used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ylim",
+   "native_name": "ylim",
+   "default": "nothing",
+   "description": "the y-axis limits of the plot. If unspecified, the function sets the y-axis limits to some sensible values. Can also be a single value to set the lower bound (while the upper bound is still set automatically).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "at",
+   "native_name": "at",
+   "default": "nothing",
+   "description": "position of the x-axis tick marks and corresponding labels. If unspecified, the function sets the tick mark positions/labels to some sensible values.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "steps",
+   "native_name": "steps",
+   "default": "5",
+   "description": "the number of tick marks for the x-axis (the default is 5). Ignored when the positions are specified via the at argument.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "level",
+   "native_name": "level",
+   "default": "95",
+   "description": "numeric value between 0 and 100 to specify the confidence interval level (the default is 95).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "refline",
+   "native_name": "refline",
+   "default": "0",
+   "description": "numeric value to specify the location of the vertical 'reference' line (the default is 0). The line can be suppressed by setting this argument to NaN. Can also be a vector to add multiple lines.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "2",
+   "description": "integer to specify the number of decimal places to which the annotations and tick mark labels of the x-axis should be rounded (the default is 2). Can also be a vector of two integers, the first to specify the number of decimal places for the annotations, the second for the x-axis labels (when showweights=true, can also specify a third value for the weights). In R, an integer value (2L) drops trailing zeros for the x-axis labels while a numeric value (2) keeps them.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "width",
+   "native_name": "width",
+   "default": "nothing",
+   "description": "optional integer to manually adjust the width of the columns for the annotations (either a single integer or a vector of the same length as the number of annotation columns).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "xlab",
+   "native_name": "xlab",
+   "default": "nothing",
+   "description": "title for the x-axis. If unspecified, the function sets an appropriate axis title. Can also be a vector of three/two values (to also/only add labels at the end points of the x-axis limits).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "slab",
+   "native_name": "slab",
+   "default": "nothing",
+   "description": "optional vector with labels for the k studies. If unspecified, simple labels are created within the function. To suppress labels, set this argument to NaN.",
+   "availability": "available",
+   "note": "R can also take the labels from the attributes of x; here pass them explicitly via slab."
+  },
+  {
+   "r_name": "ilab",
+   "native_name": "ilab",
+   "default": "nothing",
+   "description": "optional vector, matrix, or DataFrame or NamedTuple providing additional information about the studies that should be added to the plot.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ilab.lab",
+   "native_name": "ilab_lab",
+   "default": "nothing",
+   "description": "optional character vector with (column) labels for the variable(s) given via ilab.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ilab.xpos",
+   "native_name": "ilab_xpos",
+   "default": "nothing",
+   "description": "optional numeric vector to specify the horizontal position(s) of the variable(s) given via ilab.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ilab.pos",
+   "native_name": "ilab_pos",
+   "default": "nothing",
+   "description": "integer(s) (either 1, 2, 3, or 4) to specify the alignment of the variable(s) given via ilab (2 means right, 4 means left aligned). If unspecified, the default is to center the values.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "order",
+   "native_name": "order",
+   "default": "nothing",
+   "description": "optional character string to specify how the studies should be ordered. Can also be a variable based on which the studies will be ordered. See 'Details'.",
+   "availability": "available",
+   "note": "A vector given to order is treated as sort keys; set order_call=true to treat it as a permutation instead."
+  },
+  {
+   "r_name": "subset",
+   "native_name": "subset",
+   "default": "nothing",
+   "description": "optional (logical or numeric) vector to specify the subset of studies that should be included in the plot.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "transf",
+   "native_name": "transf",
+   "default": "nothing",
+   "description": "optional argument to specify a function to transform the estimates and corresponding confidence interval bounds (Function (for example exp)). If unspecified, no transformation is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "atransf",
+   "native_name": "atransf",
+   "default": "nothing",
+   "description": "optional argument to specify a function to transform the x-axis labels and annotations (Function (for example exp)). If unspecified, no transformation is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "targs",
+   "native_name": "targs",
+   "default": "nothing",
+   "description": "optional arguments needed by the function specified via transf or atransf.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "rows",
+   "native_name": "rows",
+   "default": "nothing",
+   "description": "optional vector to specify the rows (or more generally, the positions) for plotting the estimates. Can also be a single value to specify the row of the first estimate (the remaining estimates are then plotted below this starting row).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "efac",
+   "native_name": "efac",
+   "default": "1",
+   "description": "vertical expansion factor for confidence interval limits and arrows. The default value of 1 should usually work fine. Can also be a vector of two numbers, the first for CI limits, the second for arrows.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "pch",
+   "native_name": "pch",
+   "default": "15",
+   "description": "plotting symbol to use for the estimates. By default, a filled square (15) is used. Can also be a vector of values.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "psize",
+   "native_name": "psize",
+   "default": "nothing",
+   "description": "optional numeric value to specify the point sizes for the estimates. If unspecified, the point sizes are a function of the precision of the estimates. Can also be a vector of values.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "plim",
+   "native_name": "plim",
+   "default": "(0.5, 1.5)",
+   "description": "numeric vector of length 2 to scale the point sizes (ignored when psize is specified). See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "col",
+   "native_name": "col",
+   "default": "nothing",
+   "description": "optional character string to specify the color of the estimates. Can also be a vector.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "colci",
+   "native_name": "colci",
+   "default": "nothing",
+   "description": "optional character string to specify the color of the CI lines. Can also be a vector.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "shade",
+   "native_name": "shade",
+   "default": "nothing",
+   "description": "optional character string or a (logical or numeric) vector for shading rows of the plot. See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "colshade",
+   "native_name": "colshade",
+   "default": "nothing",
+   "description": "optional argument to specify the color for the shading.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "lty",
+   "native_name": "lty",
+   "default": "nothing",
+   "description": "optional argument to specify the line type for the confidence intervals. If unspecified, the function sets this to \"solid\" by default.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "fonts",
+   "native_name": "fonts",
+   "default": null,
+   "description": "optional character string to specify the font for the study labels, annotations, and the extra information (if specified via ilab). If unspecified, the default font is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "cex",
+   "native_name": "cex",
+   "default": "nothing",
+   "description": "optional character and symbol expansion factor. If unspecified, the function sets this to a sensible value.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "cex.lab",
+   "native_name": "cex_lab",
+   "default": "nothing",
+   "description": "optional expansion factor for the x-axis title. If unspecified, the function sets this to a sensible value.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "cex.axis",
+   "native_name": "cex_axis",
+   "default": "nothing",
+   "description": "optional expansion factor for the x-axis labels. If unspecified, the function sets this to a sensible value.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "top",
+   "native_name": "top",
+   "default": "3",
+   "description": "single numeric value to specify the amount of space (in terms of number of rows) to leave empty at the top of the plot (e.g., for adding headers). The default is 3. (Additional optional argument.)",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "annosym",
+   "native_name": "annosym",
+   "default": "nothing",
+   "description": "vector of length 3 to select the left bracket, separation, and right bracket symbols for the annotations. The default is [\" [\", \", \", \"]\"]. Can also include a 4th element to adjust the look of the minus symbol (for example a proper minus sign \"\\u2212\" instead of a hyphen-minus), and a 5th element that should be a space-like symbol (for example an 'en space', \"\\u2002\") used in place of numbers when lining up numbers exactly. (Additional optional argument.)",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "tabfig",
+   "native_name": "tabfig",
+   "default": null,
+   "description": "single numeric value (1, 2, or 3) to set annosym automatically to a vector that exactly aligns the numbers in the annotations when using a font that provides 'tabular figures'. Value 1 uses a minus (\\u2212) and an en space (\\u2002), value 2 an en dash (\\u2013) and an en space, value 3 a minus and a figure space (\\u2007). (Additional optional argument.)",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "textpos",
+   "native_name": "textpos",
+   "default": "nothing",
+   "description": "numeric vector of length 2 to specify the placement of the study labels and the annotations. The default is to use the horizontal limits of the plot region, i.e., the study labels to the right of xlim[1] and the annotations to the left of xlim[2]. (Additional optional argument.)",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "rowadj",
+   "native_name": "rowadj",
+   "default": "nothing",
+   "description": "numeric vector of length 3 to vertically adjust the position of the study labels, the annotations, and the extra information (if specified via ilab). (Additional optional argument.)",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "(keywords)",
+   "default": "",
+   "description": "other arguments.",
+   "availability": "available",
+   "note": "All extra options are explicit keyword arguments."
+  },
+  {
+   "r_name": "(native) measure",
+   "native_name": "measure",
+   "default": "nothing",
+   "description": "the effect size measure the estimates are on, used to build the default axis title and header. This takes the place of the measure attribute that escalc attaches to the estimates in R. nothing means a generic outcome (\"GEN\").",
+   "availability": "available",
+   "note": "Native-only argument."
+  },
+  {
+   "r_name": "(native) decreasing",
+   "native_name": "decreasing",
+   "default": "false",
+   "description": "logical: when order is given, sort in decreasing order. (R accepts this through its dots.)",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "(native) at_lab",
+   "native_name": "at_lab",
+   "default": "nothing",
+   "description": "optional labels for the x-axis tick marks given via at. (R accepts this through its dots.)",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "(native) xlabadj, xlabfont",
+   "native_name": "xlabadj, xlabfont",
+   "default": "nothing, 1",
+   "description": "adjustment and font of the end-point labels when xlab has three/two values. (R accepts these through its dots.)",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "(native) par_cex, mfrow",
+   "native_name": "par_cex, mfrow",
+   "default": "1.0, (1, 1)",
+   "description": "graphics settings that mimic R's par(\"cex\") and par(\"mfrow\") so that sizes match R when the plot is one panel of a larger figure.",
+   "availability": "available",
+   "note": "Native-only arguments."
+  },
+  {
+   "r_name": "(native) trace / rec",
+   "native_name": "rec",
+   "default": "nothing",
+   "description": "an existing drawing record to add to (used when the plot is part of a multi-panel figure).",
+   "availability": "available",
+   "note": "Native-only argument."
+  },
+  {
+   "r_name": "(native) draw",
+   "native_name": "draw",
+   "default": "false",
+   "description": "logical: whether to render the figure. With draw=false only the layout and the drawing record are computed.",
+   "availability": "available",
+   "note": "Native-only argument."
+  },
+  {
+   "r_name": "(native) ax / file",
+   "native_name": "file",
+   "default": "nothing",
+   "description": "where to draw.",
+   "availability": "available",
+   "note": "Native-only argument: a file path to save the rendered figure to."
+  },
+  {
+   "r_name": "(native) order_call",
+   "native_name": "order_call",
+   "default": "false",
+   "description": "logical: treat a vector given to order as the permutation itself rather than as sort keys (R decides this by looking at whether the call text starts with order().",
+   "availability": "available",
+   "note": "Native-only argument."
+  }
+ ],
+ "details": [
+  "Each effect size estimate is drawn (by default as a filled square) together with its level% confidence interval, shown as a horizontal line that extends out from the estimate. The estimates go in via the x argument. They must be accompanied either by sampling variances (argument vi) or by standard errors (argument sei). The intervals are computed as $y_i \\pm z_{crit} \\sqrt{v_i}$. In this formula $y_i$ is the estimate of the ith study and $v_i$ is its sampling variance, so the standard error is $SE_i = \\sqrt{v_i}$. The value $z_{crit}$ is the suitable critical value of a standard normal distribution (e.g., 1.96 for a 95% CI). The interval bounds can instead be given directly through the ci_lb and ci_ub arguments.",
+  {
+   "heading": "Adding Additional Information to the Plot",
+   "paragraphs": [
+    "Columns with additional study information can be placed next to the plot through the ilab argument. The input is either a single variable or a whole matrix / DataFrame or NamedTuple, which needs one row for every study that appears in the forest plot. Argument ilab_xpos sets where the ilab variables are placed horizontally. Argument ilab_pos sets how the values of those variables should be aligned. Argument ilab_lab adds headers to the columns.",
+    "Pooled estimates can be drawn in the plot as polygons by the addpoly function. The documentation of that function contains examples."
+   ]
+  },
+  {
+   "heading": "Shading Rows",
+   "paragraphs": [
+    "The shade argument shades rows of the plot. It accepts one of these character strings: \"zebra\" (identical to shade=true) or \"zebra2\", both for zebra-style shading that begins at the first or the second study respectively, or \"all\", which shades every row. It can also be a logical or numeric vector that says which rows to shade. The color of the shaded rows is set with the colshade argument."
+   ]
+  },
+  {
+   "heading": "Applying a Transformation",
+   "paragraphs": [
+    "The transf argument applies a suitable function to the estimates and to their confidence interval bounds. With log odds ratios, for instance, an exponential function as transf produces a forest plot of the odds ratios. A non-linear transformation, such as the exponential, makes the interval bounds asymmetric, which does not look very appealing. The atransf argument is an alternative: it transforms the x-axis labels and annotations only. An exponential function as atransf, for example, turns the x-axis into a log scale. For other transformation functions that are useful in meta-analysis, see transf. Examples follow below."
+   ]
+  },
+  {
+   "heading": "Ordering of Studies",
+   "paragraphs": [
+    "Studies are laid out from top to bottom by default. The first study of the dataset goes in row k, the second in row k-1, and the pattern continues down to the last study, which sits in the first row. The order argument changes this. With order=\"rev\", the studies appear in reverse order. With order=\"est\", they are sorted by their estimates. With order=\"prec\", they are sorted by their sampling variances.",
+    "'Caterpillar plots' are the plots made with order=\"est\". When there are many studies, they usually drop the study labels and annotations by setting slab=NaN and annotate=false.",
+    "Another option is to give order a variable by which the studies are sorted (see 'Examples'). The rows argument also lets the user choose where the estimates are drawn: the rows or, put more generally, the positions."
+   ]
+  },
+  {
+   "heading": "Adjusting the Point Sizes",
+   "paragraphs": [
+    "Unless psize is specified, point sizes depend on how precise the estimates are (i.e., on their inverse standard errors), so that precise estimates stand out more. Because the sizes follow the inverse standard errors, the areas come out in proportion to the inverse sampling variances. These are the weights the estimates would receive in an equal-effects model. The sizes are then rescaled, however, so that the smallest point has size plim[1] and the largest has size plim[2] (elements one and two of plim). Following the rescaling, the relative point sizes (that is, areas) no longer correspond to the relative weights of such a model exactly. To keep the relative sizes exact, set the second element of plim to NaN. The points are then rescaled so that the smallest one has the size in the first element, and all others are scaled in proportion. The largest point may end up very large. The reverse is to put NaN in the first element of plim: the largest point gets the size in the second element, and all others are scaled in proportion. The smallest point may then be very small and barely distinguishable from the confidence interval line. A third element in plim prevents this by enforcing a minimal point size."
+   ]
+  }
+ ],
+ "value": {
+  "summary": "A NamedTuple with the values R returns invisibly, which are useful as a starting point to customize the plot, plus the drawing record.",
+  "fields": [
+   {
+    "r_name": "xlim",
+    "native_name": "xlim",
+    "description": "horizontal limits of the plot region."
+   },
+   {
+    "r_name": "alim",
+    "native_name": "alim",
+    "description": "x-axis limits."
+   },
+   {
+    "r_name": "at",
+    "native_name": "at",
+    "description": "positions of the x-axis tick marks."
+   },
+   {
+    "r_name": "ylim",
+    "native_name": "ylim",
+    "description": "y-axis limits."
+   },
+   {
+    "r_name": "rows",
+    "native_name": "rows",
+    "description": "rows in which the estimates were drawn."
+   },
+   {
+    "r_name": "cex",
+    "native_name": "cex",
+    "description": "character and symbol expansion factor used."
+   },
+   {
+    "r_name": "cex.lab",
+    "native_name": "cex_lab",
+    "description": "expansion factor used for the x-axis title."
+   },
+   {
+    "r_name": "cex.axis",
+    "native_name": "cex_axis",
+    "description": "expansion factor used for the x-axis labels."
+   },
+   {
+    "r_name": "ilab.xpos",
+    "native_name": "ilab_xpos",
+    "description": "horizontal positions of the ilab columns."
+   },
+   {
+    "r_name": "ilab.pos",
+    "native_name": "ilab_pos",
+    "description": "alignment of the ilab columns."
+   },
+   {
+    "r_name": "textpos",
+    "native_name": "textpos",
+    "description": "placement of the study labels and annotations."
+   },
+   {
+    "r_name": "",
+    "native_name": "trace",
+    "description": "the recorded drawing primitives (native-only)."
+   }
+  ]
+ },
+ "sections": [
+  {
+   "heading": "Note",
+   "paragraphs": [
+    "The function sets some sensible values for the optional arguments, but it may be necessary to adjust these in certain circumstances. The function actually returns some information about the chosen values. Printing this information is useful as a starting point to customize the plot. If the number of studies is quite large, the labels, annotations, and symbols may become quite small and impossible to read. Making the figure taller may then provide a more readable figure (one should call the function again after adjusting the figure size, so that the label/symbol sizes can be properly adjusted). Also, the cex, cex_lab, and cex_axis arguments are then useful to adjust the symbol and text sizes. If the estimates are bounded (e.g., correlations are bounded between -1 and +1, proportions are bounded between 0 and 1), one can use the olim argument to enforce those limits (i.e., the estimates and confidence interval bounds cannot exceed those limits then). The lty argument can also be a vector of two elements, the first for specifying the line type of the individual CIs (\"solid\" by default), the second for the line type of the horizontal line that is automatically added to the plot (\"solid\" by default; set to \"blank\" to remove it). In Julia, forest() accepts fitted models only; for plain vectors call forest_default_trace."
+   ]
+  },
+  {
+   "heading": "Additional Optional Arguments",
+   "paragraphs": [
+    "Five more options go through the dots (...) in R, so their names have to be written in full there. In Julia, top, annosym, tabfig, textpos and rowadj are ordinary keyword arguments of the function.",
+    "top is a single number. It sets how many rows stay free above the studies, for example to make room for column headings. Three rows are left free when it is not given.",
+    "annosym chooses the symbols that surround the numbers in the annotation column. It has three elements: the opening bracket, the separator between the two interval bounds, and the closing bracket; the default is [\" [\", \", \", \"]\"]. A fourth element, if given, replaces the minus symbol, so that a true minus sign can be shown where a hyphen-minus would otherwise appear. A fifth element, if given, is a space-like character (for example an 'en space') that stands in for a digit; this matters only when the numbers have to line up exactly. For example, annosym=[\" [\", \", \", \"]\", \"\\u2212\", \"\\u2002\"] gives a true minus sign and an 'en space'. In R, the decimal mark of the annotations follows options(OutDec=\",\"), set before the plot is made.",
+    "tabfig is a shortcut for annosym when the font has 'tabular figures' (digits of equal width). It takes the value 1, 2 or 3 and fills in annosym so that the numbers align exactly. With 1, the minus is \"\\u2212\" (a minus sign) and the space is \"\\u2002\" (an 'en space'). With 2, they are \"\\u2013\" (an 'en dash') and \"\\u2002\". With 3, they are \"\\u2212\" and \"\\u2007\" (a 'figure space'). Which value works depends on the font: 1 or 2 for Calibri and Carlito; 1, 2 or 3 for Source Sans 3 and Palatino Linotype; 2 for Computer Modern, Latin Modern and Segoe UI; 3 for Lato, Roboto and Open Sans (and possibly Arial). Other fonts have not been tried.",
+    "textpos is a vector of two numbers that says where the study labels and the annotations are placed on the horizontal axis. By default they sit at the edges of the plot region: the labels start at xlim[1] and run to the right, and the annotations end at xlim[2].",
+    "rowadj is a vector of three numbers that moves text up or down: the first shifts the study labels, the second the annotations, and the third the extra columns given with ilab. Small shifts of this kind help when pieces of text that were added with different alignments do not sit on the same line."
+   ]
+  }
+ ],
+ "note": null,
+ "references": [
+  "Lewis, S., & Clarke, M. (2001). Forest plots: Trying to see the wood and the trees. British Medical Journal, 322(7300), 1479-1480. https://doi.org/10.1136/bmj.322.7300.1479",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "forest",
+  "forest_trace",
+  "addpoly"
+ ],
+ "examples": {
+  "file": "examples/rd/forest.default.jl",
+  "note": "Every R example is translated with forest_default_trace."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "julia_only": {
+  "clim": "The older name of olim, kept because R still accepts it (R's help page does not list it). The same checks apply as for olim; when both are given, clim is used."
+ }
+}

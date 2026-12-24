@@ -1,0 +1,80 @@
+{
+ "topic": "se",
+ "title": "Extract the Standard Errors from Fitted Models",
+ "r_functions": [
+  "se",
+  "se.default",
+  "se.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "se",
+    "r_name": "se",
+    "signature": "se(object; type=nothing)  /  se(object; kwargs...)"
+   },
+   {
+    "native_name": "se",
+    "r_name": "se.default",
+    "signature": "se(x; kwargs...)"
+   },
+   {
+    "native_name": "se_rma",
+    "r_name": "se.rma",
+    "signature": "se_rma(x::Rma; kwargs...)"
+   }
+  ]
+ },
+ "description": "Function for getting the standard errors of fitted models (R class \"rma\").",
+ "usage": [
+  "se(object)"
+ ],
+ "arguments": [
+  {
+   "r_name": "object",
+   "native_name": "x",
+   "default": null,
+   "description": "a fitted model (from rma(), rma_uni(), rma_mh(), rma_peto(), rma_glmm() or rma_mv()). The default method also accepts other objects for which vcov() is defined (for example deltamethod results).",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": "...",
+   "native_name": "kwargs...",
+   "default": null,
+   "description": "other arguments (passed on to vcov() by the default method).",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": null,
+   "native_name": "type",
+   "default": "nothing",
+   "description": "for location-scale models and selection models, \"beta\", \"alpha\" or \"delta\" returns only the standard errors of that part.",
+   "availability": "available",
+   "note": "Native argument (in R it is passed through ...)."
+  }
+ ],
+ "details": [],
+ "value": {
+  "summary": "A vector with the standard errors (a NamedVec with the coefficient names). For location-scale models the result has parts beta and alpha, and for selection models beta and delta.",
+  "fields": []
+ },
+ "sections": [],
+ "note": null,
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mh",
+  "rma_peto",
+  "rma_glmm",
+  "rma_mv"
+ ],
+ "examples": {
+  "file": "examples/rd/se.jl",
+  "note": "Translation of the examples section of the R help page."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

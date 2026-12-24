@@ -1,0 +1,4 @@
+# rma_mv (Julia). No new exported names; rma_mv/RmaMv/predict/robust keep their names.
+# New keywords of rma_mv: R, Rscale, W, gamma2, phi, cvvc, dist, sparse (accepted). New RmaMv fields:
+# h_nlevels, h_nlevels_f, h_levels_f, h_levels_k, h_levels_comb_k, vvc, W, withR, Rscale, sparse, h_codes.
+# Internal (not exported): _optim_nm, _optim_vmmin, _optim_cgmin, _mv_optimize (optim_mv.jl).

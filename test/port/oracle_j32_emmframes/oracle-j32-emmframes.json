@@ -1,0 +1,35 @@
+{
+  "R": "R version 4.6.0 (2026-04-24)",
+  "metafor": "5.3.4",
+  "cases": {
+    "call_s1": {
+      "fn": "selmodel.rma.uni",
+      "argnames": ["x", "type"],
+      "text": "selmodel.rma.uni(x = res_ml, type = \"logistic\")"
+    },
+    "call_s2": {
+      "fn": "selmodel.rma.uni",
+      "argnames": ["x", "type"],
+      "text": "selmodel.rma.uni(x = res_int, type = \"halfnorm\")"
+    },
+    "call_u1": {
+      "fn": "selmodel.rma.uni",
+      "argnames": ["x", "type"],
+      "text": "selmodel.rma.uni(x = res_ml, type = \"halfnorm\")"
+    },
+    "call_rma": {
+      "fn": "rma",
+      "argnames": ["yi", "vi", "mods", "data", "method"],
+      "text": "rma(yi = yi, vi = vi, mods = ~ablat, data = datc, method = \"ML\")"
+    },
+    "formula": {
+      "s1_mods": "~ablat",
+      "s1_yi": "NULL",
+      "s2_mods": "NULL",
+      "s3_mods": "NULL",
+      "res_ml": "~ablat"
+    },
+    "beta_u1": [0.20557178280081, -0.0281791849637327],
+    "delta_u1": 0.74093428561093
+  }
+}

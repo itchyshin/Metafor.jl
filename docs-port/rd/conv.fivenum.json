@@ -1,0 +1,251 @@
+{
+ "topic": "conv.fivenum",
+ "title": "Estimate Means and Standard Deviations from Five-Number Summary Values",
+ "r_functions": [
+  "conv.fivenum"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "conv_fivenum",
+    "r_name": "conv.fivenum",
+    "signature": "conv_fivenum(; min=nothing, q1=nothing, median=nothing, q3=nothing, max=nothing, n=nothing, data=nothing, include=nothing, method=\"default\", dist=\"norm\", transf::Bool=true, test::Bool=true, var_names=[\"mean\", \"sd\"], append::Bool=true, replace=\"ifna\", kwargs...)"
+   }
+  ]
+ },
+ "description": "Estimates means and standard deviations from a set of five-number summary values.",
+ "usage": [
+  "conv_fivenum(; min=nothing, q1=nothing, median=nothing, q3=nothing, max=nothing, n=nothing, data=nothing, include=nothing, method=\"default\", dist=\"norm\", transf::Bool=true, test::Bool=true, var_names=[\"mean\", \"sd\"], append::Bool=true, replace=\"ifna\", kwargs...)",
+  "conv_fivenum(; min=:min, q1=:q1, median=:median, q3=:q3, max=:max, n=:n, data=dat)"
+ ],
+ "arguments": [
+  {
+   "r_name": "min",
+   "native_name": "min",
+   "default": "nothing",
+   "description": "Minimum values (Vector, or a Symbol naming a column of data).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "q1",
+   "native_name": "q1",
+   "default": "nothing",
+   "description": "Lower (first) quartile values (Vector, or a Symbol naming a column of data).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "median",
+   "native_name": "median",
+   "default": "nothing",
+   "description": "Median values (Vector, or a Symbol naming a column of data).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "q3",
+   "native_name": "q3",
+   "default": "nothing",
+   "description": "Upper (third) quartile values (Vector, or a Symbol naming a column of data).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "max",
+   "native_name": "max",
+   "default": "nothing",
+   "description": "Maximum values (Vector, or a Symbol naming a column of data).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "n",
+   "native_name": "n",
+   "default": "nothing",
+   "description": "Sample sizes (Vector, or a Symbol naming a column of data).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "data",
+   "native_name": "data",
+   "default": "nothing",
+   "description": "Optional data frame containing the variables given to the arguments above. A NamedTuple of columns, a DataFrame-like table or the package's own data frame is accepted.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "include",
+   "native_name": "include",
+   "default": "nothing",
+   "description": "Optional (logical or 1-based numeric) vector to specify the subset of studies for which means and standard deviations should be estimated.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "method",
+   "native_name": "method",
+   "default": "\"default\"",
+   "description": "String to specify the method to use. Either \"default\" (same as \"luo/wan/shi\", which is the current default), \"qe\", \"bc\", \"mln\" or \"blue\". Can be abbreviated. See Details.",
+   "availability": "available",
+   "note": "The values \"qe\", \"bc\", \"mln\" and \"blue\" are translations of the R packages estmeansd and metaBLUE and are available in Julia. \"blue\" is part of Metafor. \"qe\", \"bc\" and \"mln\" are in the optional add-on package MetaforEstmeansd (GPL-3.0-or-later): load it with using MetaforEstmeansd, otherwise they stop with a message that says how to add it. A vector of two strings sets the method for the means and for the SDs separately."
+  },
+  {
+   "r_name": "dist",
+   "native_name": "dist",
+   "default": "\"norm\"",
+   "description": "String to specify the assumed distribution for the underlying data (\"norm\" for a normal distribution or \"lnorm\" for a log-normal distribution). Can also be a vector of strings if different distributions are assumed for different studies. Only relevant when method=\"default\".",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "transf",
+   "native_name": "transf",
+   "default": "true",
+   "description": "Whether the estimated means and standard deviations of the log-transformed data should be back-transformed as described by Shi et al. (2020b). Only relevant when dist=\"lnorm\" and method=\"default\".",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "test",
+   "native_name": "test",
+   "default": "true",
+   "description": "Whether a study should be excluded from the estimation if the test for skewness is significant (whether this is applicable depends on the method; see Details).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "var.names",
+   "native_name": "var_names",
+   "default": "[\"mean\", \"sd\"]",
+   "description": "Two names: the name of the variable for the estimated means and the name of the variable for the estimated standard deviations.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "append",
+   "native_name": "append",
+   "default": "true",
+   "description": "Whether the data frame given via data should be returned together with the estimated values.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "replace",
+   "native_name": "replace",
+   "default": "\"ifna\"",
+   "description": "String or logical to specify how values in var_names should be replaced (\"ifna\" or false, \"all\" or true, or \"complete\"). Only relevant when data is given and the variables in var_names already exist in it. See Value.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "kwargs...",
+   "default": null,
+   "description": "Other arguments. Only verbose and seed are accepted; seed seeds the random numbers of the methods \"bc\" and \"mln\"; verbose is accepted but the messages of estmeansd are not shown.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "Various effect size measures are based on means and standard deviations (SDs), such as ratios of means / response ratios and raw or standardized mean differences (see escalc for details). Some authors report other statistics instead of means and SDs, e.g., the so-called five-number summary, built from the sample minimum, the lower (first) quartile, the median, the upper (third) quartile and the maximum (plus the sample sizes). Sometimes only some of these values are given.",
+  "The function estimates means and SDs from five-number summary values by various methods from the literature: Bland (2015), Cai et al. (2021), Hozo et al. (2005), Luo et al. (2016), McGrath et al. (2020), Shi et al. (2020a), Walter & Yao (2007), Wan et al. (2014), and Yang et al. (2022).",
+  "With method=\"default\" (equivalent to \"luo/wan/shi\"), the function applies the following methods:",
+  {
+   "heading": "Case 1: Min, Median, Max",
+   "paragraphs": [
+    "For a study that reports nothing but the minimum, median and maximum (and the sample size), the function takes the mean from equation (7) of Luo et al. (2016) and the SD from equation (9) of Wan et al. (2014)."
+   ]
+  },
+  {
+   "heading": "Case 2: Q1, Median, Q3",
+   "paragraphs": [
+    "For a study that reports nothing but the first (lower) quartile, the median and the third (upper) quartile (and the sample size), the function takes the mean from equation (11) of Luo et al. (2016) and the SD from equation (16) of Wan et al. (2014)."
+   ]
+  },
+  {
+   "heading": "Case 3: Min, Q1, Median, Q3, Max",
+   "paragraphs": [
+    "For a study that reports the complete five-number summary (together with the sample size), the function takes the mean from equation (15) of Luo et al. (2016) and the SD from equation (10) of Shi et al. (2020a)."
+   ]
+  },
+  "The median is not needed by Wan et al. (2014) or Shi et al. (2020a), which means the SD can be obtained even when the median is missing. This is handy when a study reports the mean directly but, in place of the SD, gives the quartiles (first/third) and/or the minimum/maximum.",
+  "These methods need a sample size of at least 5. Studies with smaller samples are left out of the estimation. The function also verifies that $min \\le q1 \\le median \\le q3 \\le max$ and stops with an error for any study where this fails.",
+  {
+   "heading": "Test for Skewness",
+   "paragraphs": [
+    "All of these methods were derived assuming normally distributed data. A test of this assumption needs the raw data. For each of the three cases described earlier, though, Shi et al. (2023) derived skewness tests that need only the given quantile values and sample sizes. The tests are run automatically. By default (test=true), a study is dropped from the estimation when its test is significant. Set test=false to keep all studies, but expect the methods to be less accurate when the data seem to come from a skewed (and thus non-normal) distribution."
+   ]
+  },
+  {
+   "heading": "Log-Normal Distribution",
+   "paragraphs": [
+    "With dist=\"lnorm\", a log-normal distribution is assumed for the raw data. Shi et al. (2020b) describe methods that yield mean and SD estimates for the log-transformed data in each of the three cases above, and these are used. With transf=true (the default), these estimates on the log scale are converted back to a mean and SD for the raw data, by means of the bias-corrected back-transformation of Shi et al. (2020b). The skewness test is also run when dist=\"lnorm\", but it then examines whether the log-transformed data are skewed."
+   ]
+  },
+  {
+   "heading": "Alternative Methods",
+   "paragraphs": [
+    "In R, the estmeansd package provides alternative methods that handle the same three cases: quantile estimation (method=\"qe\", McGrath et al., 2020), the Box-Cox approach (method=\"bc\", McGrath et al., 2020), and the method for non-normal distributions of unknown form (method=\"mln\", Cai et al., 2021). They do not assume normal data, so test is ignored. They require positive values, except quantile estimation, which handles negative values too, but assumes normality then (so the skewness test applies if test=true). These methods may all struggle when values repeat (many ties or rounded values). Both the Box-Cox approach and the method for non-normal distributions of unknown form work with simulated data, so repeated runs give slightly different results unless the seed is set.",
+    "Using method=\"blue\" makes R call BLUE_s from the metaBLUE package (Yang et al., 2022), which presumes normality of the data (so the skewness test applies when test=true).",
+    "These four methods rely on estmeansd and metaBLUE, two R packages. In Julia they are translated: \"blue\" is part of Metafor, and \"qe\", \"bc\" and \"mln\" are in the optional add-on package MetaforEstmeansd, which must be loaded first."
+   ]
+  }
+ ],
+ "value": {
+  "summary": "If data was not given or append=false, a data frame with two variables named var_names[1] (default \"mean\") and var_names[2] (default \"sd\") holding the estimated means and SDs. If data was given and append=true, the data frame is returned with these variables added or filled in. If a variable in var_names already exists and replace=\"ifna\" (or false), only its missing values are replaced with the estimates (where possible). With replace=\"all\" (or true), every value for which an estimate can be computed is replaced, but a non-missing value is never replaced with a missing one; replace=\"complete\" replaces all values. Per-column attributes are kept in the colattrs field of the result.",
+  "fields": [
+   {
+    "r_name": "attr \"est\"",
+    "native_name": "colattrs[<mean or sd column>][\"est\"]",
+    "description": "Logical vector that is true for values that were estimated (added when missing values of an existing variable are replaced)."
+   },
+   {
+    "r_name": "attr \"tval\"",
+    "native_name": "colattrs[<mean column>][\"tval\"]",
+    "description": "Test statistic of the test for skewness."
+   },
+   {
+    "r_name": "attr \"crit\"",
+    "native_name": "colattrs[<mean column>][\"crit\"]",
+    "description": "Critical value of the test for skewness."
+   },
+   {
+    "r_name": "attr \"sig\"",
+    "native_name": "colattrs[<mean column>][\"sig\"]",
+    "description": "Whether the test for skewness was significant."
+   },
+   {
+    "r_name": "attr \"dist\"",
+    "native_name": "colattrs[<mean column>][\"dist\"]",
+    "description": "The assumed distribution."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "A word of caution: under the given distributional assumptions, the estimated means and SDs are approximately unbiased, and so are effect size estimates computed from them (assuming the measure is unbiased when computed from directly given means and SDs). However, estimated means and SDs are less precise (more variable) than directly given ones (especially under case 1), so computing the sampling variance of a measure with equations that assume directly given means and SDs will tend to underestimate its actual sampling variance, giving too much weight to estimates based on estimated means and SDs (see also McGrath et al., 2023). It is therefore prudent to treat such effect size estimates with caution (for example, by examining in a moderator analysis whether studies that give means and SDs directly differ systematically from those where they had to be estimated, and/or as part of a sensitivity analysis). McGrath et al. (2023) also suggest bootstrapping to estimate the sampling variance of such effect size estimates (see the R package metamedian). Methods for estimating means and SDs from five-number summary values are an active area of research. Currently method=\"default\" is identical to method=\"luo/wan/shi\", but this might change in the future; for reproducibility, set method=\"luo/wan/shi\" explicitly.",
+ "references": [
+  "Bland, M. (2015). Estimating mean and standard deviation from the sample size, three quartiles, minimum, and maximum. International Journal of Statistics in Medical Research, 4(1), 57-64. https://doi.org/10.6000/1929-6029.2015.04.01.6",
+  "Cai, S., Zhou, J., & Pan, J. (2021). Estimating the sample mean and standard deviation from order statistics and sample size in meta-analysis. Statistical Methods in Medical Research, 30(12), 2701-2719. https://doi.org/10.1177/09622802211047348",
+  "Hozo, S. P., Djulbegovic, B. & Hozo, I. (2005). Estimating the mean and variance from the median, range, and the size of a sample. BMC Medical Research Methodology, 5, 13. https://doi.org/10.1186/1471-2288-5-13",
+  "Luo, D., Wan, X., Liu, J. & Tong, T. (2016). Optimally estimating the sample mean from the sample size, median, mid-range, and/or mid-quartile range. Statistical Methods in Medical Research, 27(6), 1785-1805. https://doi.org/10.1177/0962280216669183",
+  "McGrath, S., Zhao, X., Steele, R., Thombs, B. D., Benedetti, A., & the DEPRESsion Screening Data (DEPRESSD) Collaboration (2020). Estimating the sample mean and standard deviation from commonly reported quantiles in meta-analysis. Statistical Methods in Medical Research, 29(9), 2520-2537. https://doi.org/10.1177/0962280219889080",
+  "McGrath, S., Katzenschlager, S., Zimmer, A. J., Seitel, A., Steele, R., & Benedetti, A. (2023). Standard error estimation in meta-analysis of studies reporting medians. Statistical Methods in Medical Research, 32(2), 373-388. https://doi.org/10.1177/09622802221139233",
+  "Shi, J., Luo, D., Weng, H., Zeng, X.-T., Lin, L., Chu, H. & Tong, T. (2020a). Optimally estimating the sample standard deviation from the five-number summary. Research Synthesis Methods, 11(5), 641-654. https://doi.org/https://doi.org/10.1002/jrsm.1429",
+  "Shi, J., Tong, T., Wang, Y. & Genton, M. G. (2020b). Estimating the mean and variance from the five-number summary of a log-normal distribution. Statistics and Its Interface, 13(4), 519-531. https://doi.org/10.4310/sii.2020.v13.n4.a9",
+  "Shi, J., Luo, D., Wan, X., Liu, Y., Liu, J., Bian, Z. & Tong, T. (2023). Detecting the skewness of data from the five-number summary and its application in meta-analysis. Statistical Methods in Medical Research, 32(7), 1338-1360. https://doi.org/10.1177/09622802231172043",
+  "Walter, S. D. & Yao, X. (2007). Effect sizes can be calculated for studies reporting ranges for outcome variables in systematic reviews. Journal of Clinical Epidemiology, 60(8), 849-852. https://doi.org/10.1016/j.jclinepi.2006.11.003",
+  "Wan, X., Wang, W., Liu, J. & Tong, T. (2014). Estimating the sample mean and standard deviation from the sample size, median, range and/or interquartile range. BMC Medical Research Methodology, 14, 135. https://doi.org/10.1186/1471-2288-14-135",
+  "Yang, X., Hutson, A. D., & Wang, D. (2022). A generalized BLUE approach for combining location and scale information in a meta-analysis. Journal of Applied Statistics, 49(15), 3846-3867. https://doi.org/10.1080/02664763.2021.1967890",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "escalc"
+ ],
+ "examples": {
+  "file": "examples/rd/conv.fivenum.jl",
+  "note": "The R examples translated line by line, including the methods \"qe\", \"bc\", \"mln\" and \"blue\" (translations of estmeansd and metaBLUE; qe, bc and mln need the add-on MetaforEstmeansd; blue, bc and mln agree with R to 4e-15, qe to 6.8e-8)."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

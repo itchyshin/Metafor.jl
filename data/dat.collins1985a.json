@@ -1,0 +1,140 @@
+{
+  "name": "dat.collins1985a",
+  "title": "Studies on the Treatment of Upper Gastrointestinal Bleeding by a Histamine H2 Antagonist",
+  "description": "Results from studies examining the effectiveness of histamine H2 antagonists (cimetidine or ranitidine) in treating patients with acute upper gastrointestinal hemorrhage.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.collins1985a.csv",
+  "nrow": 27,
+  "ncol": 14,
+  "columns": [
+    {
+      "name": "id",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study number",
+      "n_missing": 0
+    },
+    {
+      "name": "trial",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "first author of trial",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "year of publication",
+      "n_missing": 0
+    },
+    {
+      "name": "ref",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "reference number",
+      "n_missing": 1
+    },
+    {
+      "name": "trt",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "C = cimetidine, R = ranitidine",
+      "n_missing": 0
+    },
+    {
+      "name": "ctrl",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "P = placebo, AA = antacids, UT = usual treatment",
+      "n_missing": 0
+    },
+    {
+      "name": "nti",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in treatment group",
+      "n_missing": 0
+    },
+    {
+      "name": "b.xti",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in treatment group with persistent or recurrent bleedings",
+      "n_missing": 2
+    },
+    {
+      "name": "o.xti",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in treatment group in need of operation",
+      "n_missing": 5
+    },
+    {
+      "name": "d.xti",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in treatment group that died",
+      "n_missing": 3
+    },
+    {
+      "name": "nci",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in control group",
+      "n_missing": 0
+    },
+    {
+      "name": "b.xci",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in control group with persistent or recurrent bleedings",
+      "n_missing": 2
+    },
+    {
+      "name": "o.xci",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in control group in need of operation",
+      "n_missing": 5
+    },
+    {
+      "name": "d.xci",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in control group that died",
+      "n_missing": 3
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "odds ratios", "Peto's method", "generalized linear models"],
+  "details": "The data were obtained from Tables 1 and 2 in Collins and Langman (1985). The authors used Peto's (one-step) method for meta-analyzing the 27 trials. This approach is implemented in the rma.peto function. Using the same dataset, van Houwelingen, Zwinderman, and Stijnen (1993) describe some alternative approaches for analyzing these data, including fixed- and random-effects conditional logistic models. Those are implemented in the rma.glmm function.",
+  "source": "Collins, R., & Langman, M. (1985). Treatment with histamine H2 antagonists in acute upper gastrointestinal hemorrhage. New England Journal of Medicine, 313(11), 660–666. https://doi.org/10.1056/NEJM198509123131104",
+  "source_rd": "\\source{\n   Collins, R., & Langman, M. (1985). Treatment with histamine H2 antagonists in acute upper gastrointestinal hemorrhage. \\emph{New England Journal of Medicine}, \\bold{313}(11), 660--666. \\verb{https://doi.org/10.1056/NEJM198509123131104}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

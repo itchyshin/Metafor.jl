@@ -1,0 +1,132 @@
+{
+  "name": "dat.franchini2012",
+  "title": "Studies on Dopamine Agonists to Reduce \"Off-Time\" in Patients with Advanced Parkinson Disease",
+  "description": "Results from 7 trials examining the effectiveness of four dopamine agonists and placebo to reduce \"off-time\" in patients with advanced Parkinson disease.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.franchini2012.csv",
+  "nrow": 7,
+  "ncol": 13,
+  "columns": [
+    {
+      "name": "Study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study label",
+      "n_missing": 0
+    },
+    {
+      "name": "Treatment1",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "treatment 1",
+      "n_missing": 0
+    },
+    {
+      "name": "y1",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "treatment effect arm 1",
+      "n_missing": 0
+    },
+    {
+      "name": "sd1",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard deviation arm 2",
+      "n_missing": 0
+    },
+    {
+      "name": "n1",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "sample size arm 1",
+      "n_missing": 0
+    },
+    {
+      "name": "Treatment2",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "treatment 2",
+      "n_missing": 0
+    },
+    {
+      "name": "y2",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "treatment effect arm 2",
+      "n_missing": 0
+    },
+    {
+      "name": "sd2",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard deviation arm 2",
+      "n_missing": 0
+    },
+    {
+      "name": "n2",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "sample size arm 1",
+      "n_missing": 0
+    },
+    {
+      "name": "Treatment3",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "treatment 3",
+      "n_missing": 6
+    },
+    {
+      "name": "y3",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "treatment effect arm 3",
+      "n_missing": 6
+    },
+    {
+      "name": "sd3",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard deviation arm 2",
+      "n_missing": 6
+    },
+    {
+      "name": "n3",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "sample size arm 1",
+      "n_missing": 6
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "raw mean differences", "network meta-analysis"],
+  "details": "This network meta-analysis compared the effectiveness of four active treatments and placebo in patients with advanced Parkinson disease (Franchini et al., 2012). The outcome is mean lost work-time reduction in patients given dopamine agonists as adjunct therapy. The data are given as sample size, mean, and standard deviation in each trial arm.\n\nThis dataset was used as an example in the supplemental material of Dias et al. (2013) where placebo is coded as 1 and the four active drugs as 2 to 5.",
+  "source": "Dias, S., Sutton, A. J., Ades, A. E., & Welton, N. J. (2013). Evidence synthesis for decision making 2: A generalized linear modeling framework for pairwise and network meta-analysis of randomized controlled trials. Medical Decision Making, 33(5), 607–617. https://doi.org/10.1177/0272989X12458724\n\nFranchini, A. J., Dias, S., Ades, A. E., Jansen, J. P., & Welton, N. J. (2012). Accounting for correlation in network meta-analysis with multi-arm trials. Research Synthesis Methods, 3(2), 142–160. https://doi.org/10.1002/jrsm.1049",
+  "source_rd": "\\source{\n   Dias, S., Sutton, A. J., Ades, A. E., & Welton, N. J. (2013). Evidence synthesis for decision making 2: A generalized linear modeling framework for pairwise and network meta-analysis of randomized controlled trials. \\emph{Medical Decision Making}, \\bold{33}(5), 607--617. \\verb{https://doi.org/10.1177/0272989X12458724}\n\n   Franchini, A. J., Dias, S., Ades, A. E., Jansen, J. P., & Welton, N. J. (2012). Accounting for correlation in network meta-analysis with multi-arm trials. \\emph{Research Synthesis Methods}, \\bold{3}(2), 142--160. \\verb{https://doi.org/10.1002/jrsm.1049}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

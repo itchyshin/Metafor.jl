@@ -1,0 +1,616 @@
+[
+ {
+  "r_name": "rma.uni",
+  "native_name": "rma_uni",
+  "r_signature": "rma.uni(yi, vi, sei, weights, ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, m1i, m2i, sd1i, sd2i, xi, mi, ri, ti, fi, pi, sdi, r2i, mini, maxi, ni, mods, scale, measure=\"GEN\", data, slab, subset, add=1/2, to=\"only0\", drop00=FALSE, intercept=TRUE, method=\"REML\", weighted=TRUE, test=\"z\", level=95, btt, att, tau2, verbose=FALSE, digits, control, \\dots) rma(yi, vi, sei, weights, ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, m1i, m2i, sd1i, sd2i, xi, mi, ri, ti, fi, pi, sdi, r2i, mini, maxi, ni, mods, scale, measure=\"GEN\", data, slab, subset, add=1/2, to=\"only0\", drop00=FALSE, intercept=TRUE, method=\"REML\", weighted=TRUE, test=\"z\", level=95, btt, att, tau2, verbose=FALSE, digits, control, \\dots)",
+  "native_signature": "function rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=nothing, scale=nothing, data=nothing, slab=nothing, subset=nothing, method=\"REML\", weighted::Bool=true, test=\"z\", level=95, btt=nothing, att=nothing, tau2=nothing, intercept::Bool=true, control=nothing, verbose=false, knha=nothing, dfs=nothing, skipr2::Bool=false, i2def=\"1\", r2def=\"1\", link=\"log\", measure=\"GEN\", optbeta::Bool=false, randhet::Bool=false, alpha=nothing, skiphes::Bool=false, digits=nothing, _alpha_at=nothing, kwargs...)",
+  "argument_renames": [],
+  "returns_difference": "Result is a Julia struct (RmaUni, or RmaLs when a scale part is given; `rma` is an alias of `rma_uni`), not an R list with a class attribute. Field names follow R with '.' replaced by '_' (ci.lb becomes ci_lb). Vector entries that are NA in R are NaN; single summary numbers that are NA in R are `missing`. There is no 1-vs-0 indexing change in the fields. R2 is `nothing` for intercept-only models.",
+  "behaviour_differences": [
+   "The raw-data arguments of R (ai, bi, ci, di, n1i, n2i, x1i, ..., ni, and add, to, drop00) are not in the Julia argument list; pass already computed effect sizes (yi, vi or sei), for example from escalc.",
+   "The model formula for moderators is written as a text string such as \"~ ablat + alloc\" with a NamedTuple as data, because Julia has no R formula object.",
+   "Settings in control use R's names, where '.' and '_' are interchangeable, and names are not partially matched as in R.",
+   "Julia has extra keyword arguments (knha, dfs, skipr2, i2def, r2def, link, optbeta, randhet, alpha, skiphes); link=\"identity\", optbeta, randhet and a fixed alpha work with the default optimiser nlminb and agree with R on fresh cases (24 calls, JLFIX12-VERIFY); GENQM is translated; with an optimiser other than nlminb the identity link and optbeta raise a 'not implemented' error; a fixed tau2 of Inf raises R's own error message.",
+   "Unknown extra arguments are collected in kwargs (R: '...')."
+  ],
+  "match_with_R": "measured with gaps: ls-norm flat likelihood: alpha2 -37.2 vs R -24.2 (relative 0.54), because R's nlminb stops on a flat likelihood. measure=GEN (R reads a yi attribute JSON cannot carry). Since this record: rma.ls link=identity, optbeta and randhet are implemented and were checked against fresh R output (JLFIX12-VERIFY); GENQM and its confidence interval use a translation of CompQuadForm's farebrother algorithm, but could not be compared with R (CompQuadForm is not installed in the R used). (group \"rma.uni and rma.ls\"; R cases 409; 403 matched (lead's own re-run: 403 pass, 6 fail).; source MORNING.md sections 3, 4)",
+  "where": "src/port/rma_uni.jl:561",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rma.mh",
+  "native_name": "rma_mh",
+  "r_signature": "rma.mh(ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, measure=\"OR\", data, slab, subset, add=1/2, to=\"only0\", drop00=TRUE, correct=TRUE, level=95, verbose=FALSE, digits, \\dots)",
+  "native_signature": "function rma_mh(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing, x1i=nothing, x2i=nothing, t1i=nothing, t2i=nothing, measure::AbstractString=\"OR\", data=nothing, slab=nothing, subset=nothing, add=1 / 2, to=\"only0\", drop00=true, correct::Bool=true, level=95, verbose=false, digits=nothing, kwargs...)",
+  "argument_renames": [],
+  "returns_difference": "Result is a Julia struct (RmaMh), not an R list with a class attribute. Field names follow R with '.' replaced by '_' (ci.lb becomes ci_lb). Vector entries that are NA in R are NaN; single summary numbers that are NA in R are `missing`. There is no 1-vs-0 indexing change in the fields.",
+  "behaviour_differences": [
+   "All arguments are keyword arguments; there are no positional ones.",
+   "Supported measures are OR, RR, RD (2x2 tables) and IRR, IRD (person-time data), as in R's documented usage.",
+   "add, to and drop00 may be one value or a vector of two (first for escalc, second for the Mantel-Haenszel step); data columns may be given by name as a Symbol or String."
+  ],
+  "match_with_R": "measured within tolerance (group \"rma.mh and rma.peto\"; R cases 137 (with their methods); 137 matched (recorded report; the aggregate suite passes in the lead's run).; source MORNING.md sections 3, 4)",
+  "where": "src/port/rma_mh_peto.jl:258",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rma.peto",
+  "native_name": "rma_peto",
+  "r_signature": "rma.peto(ai, bi, ci, di, n1i, n2i, data, slab, subset, add=1/2, to=\"only0\", drop00=TRUE, level=95, verbose=FALSE, digits, \\dots)",
+  "native_signature": "function rma_peto(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing, data=nothing, slab=nothing, subset=nothing, add=1 / 2, to=\"only0\", drop00=true, level=95, verbose=false, digits=nothing, kwargs...)",
+  "argument_renames": [],
+  "returns_difference": "Result is a Julia struct (RmaPeto), not an R list with a class attribute. Field names follow R with '.' replaced by '_' (ci.lb becomes ci_lb). Vector entries that are NA in R are NaN; single summary numbers that are NA in R are `missing`. There is no 1-vs-0 indexing change in the fields.",
+  "behaviour_differences": [
+   "All arguments are keyword arguments; there are no positional ones.",
+   "The Julia result keeps no study labels; later plots of this fit need `slab` passed again."
+  ],
+  "match_with_R": "measured within tolerance (group \"rma.mh and rma.peto\"; R cases 137 (with their methods); 137 matched (recorded report; the aggregate suite passes in the lead's run).; source MORNING.md sections 3, 4)",
+  "where": "src/port/rma_mh_peto.jl:465",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rma.glmm",
+  "native_name": "rma_glmm",
+  "r_signature": "rma.glmm(ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, xi, mi, ti, ni, mods, measure, data, slab, subset, add=1/2, to=\"only0\", drop00=TRUE, intercept=TRUE, model=\"UM.FS\", method=\"ML\", coding=1/2, cor=FALSE, test=\"z\", level=95, btt, nAGQ=7, verbose=FALSE, digits, control, \\dots)",
+  "native_signature": "function rma_glmm(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing, x1i=nothing, x2i=nothing, t1i=nothing, t2i=nothing, xi=nothing, mi=nothing, ti=nothing, ni=nothing, mods=nothing, measure=nothing, data=nothing, slab=nothing, subset=nothing, add=1 / 2, to=\"only0\", drop00::Bool=true, intercept::Bool=true, model=nothing, method=\"ML\", coding=1 / 2, cor::Bool=false, test=\"z\", level=95, btt=nothing, nAGQ::Int=7, verbose=false, digits=nothing, control=nothing, na_action=\"na.omit\", kwargs...)",
+  "argument_renames": [],
+  "returns_difference": "Result is a Julia struct (RmaGlmm), not an R list with a class attribute. Field names follow R with '.' replaced by '_' (ci.lb becomes ci_lb). Vector entries that are NA in R are NaN; single summary numbers that are NA in R are `missing`. There is no 1-vs-0 indexing change in the fields.",
+  "behaviour_differences": [
+   "The measures OR, IRR, PLO, IRLN and also RR, RD, PR and PLN (experimental in R) are available; RR, RD, PR and PLN agree with R on fresh fits to 1.1e-7.",
+   "The R option getOption(\"na.action\") is replaced by the keyword na_action (default \"na.omit\").",
+   "Model fitting uses Julia's own optimiser and Hessian; the comparison record gives standard errors for model UM.RS that differ by 0.4 to 3.7 percent from R (exact Hessian against lme4 finite differences).",
+   "Moderators can be a vector, matrix, NamedTuple or a text formula with `data`."
+  ],
+  "match_with_R": "measured with gaps: UM.RS se 0.4 to 3.7% (exact Hessian vs lme4 finite differences), one cor case 21%; CM.EL optimizer sweeps; 3 non-converged CM.EL cases; the CM.EL fixed-effect standard error is exact; RR, RD, PR and PLN work (9 fresh fits within 1.1e-7 of R). (group \"rma.glmm fits\"; R cases 336 of 339; 241 match, 35 unmatched, 49 R errors reproduced with R's exact message (lead's re-run).; source MORNING.md sections 4, 5; utilities coverage record)",
+  "where": "src/port/rma_glmm.jl:202",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "rma.mv",
+  "native_name": "rma_mv",
+  "r_signature": "rma.mv(yi, V, W, mods, data, slab, subset, random, struct=\"CS\", intercept=TRUE, method=\"REML\", test=\"z\", dfs=\"residual\", level=95, btt, R, Rscale=\"cor\", sigma2, tau2, rho, gamma2, phi, cvvc=FALSE, sparse=FALSE, verbose=FALSE, digits, control, \\dots)",
+  "native_signature": "function rma_mv(yi, V; mods=nothing, data=nothing, slab=nothing, random=nothing, struct_=\"CS\", intercept::Bool=true, method=\"REML\", test=\"z\", dfs=\"residual\", level=95, btt=nothing, sigma2=nothing, tau2=nothing, rho=nothing, gamma2=nothing, phi=nothing, W=nothing, R=nothing, Rscale=\"cor\", cvvc=false, dist=nothing, control=nothing, verbose=false, sparse::Bool=false, subset=nothing, measure=\"GEN\", optbeta::Bool=false)",
+  "argument_renames": [
+   [
+    "struct",
+    "struct_"
+   ]
+  ],
+  "returns_difference": "Result is a Julia struct (RmaMv), not an R list with a class attribute. Field names follow R with '.' replaced by '_' (ci.lb becomes ci_lb). Vector entries that are NA in R are NaN; single summary numbers that are NA in R are `missing`. There is no 1-vs-0 indexing change in the fields. Field `g_nlevels_k` is an extra, derived property.",
+  "behaviour_differences": [
+   "The argument `struct` is called `struct_` because `struct` is a reserved word in Julia; it can be a text or a vector of two texts.",
+   "`random` is given as a text formula such as \"~ 1 | study\" or a vector of such texts, not an R formula.",
+   "`R` is a Dict from a \"~ 1 | factor\" name to a matrix.",
+   "The optimiser: the default nlminb is a translation of R's own routine (the Fortran library that nlminb calls, since 30 November), and Nelder-Mead, BFGS and CG are R's own optim algorithms; every other optimiser name is replaced by BFGS followed by a Newton polish. When nlminb reports code 7 or 8 the fit is retried with that substitute and a warning is given, where R may stop with an error. The record below is older and shows p-values and tau2 differing by 1e-6 to 1e-4 from before that translation.",
+   "phylogenetic structures and optbeta together with cvvc raise a 'not implemented' error (optbeta, vccon, lambda1/lambda2, nearpd, restart, `beta=` and subset work and agree with R on fresh cases: JLFIX12-VERIFY, JLFIX14-VERIFY); `sparse` is accepted but dense algebra is used.",
+   "V can be a matrix (for example from vcalc), a vector of sampling variances or a scalar."
+  ],
+  "match_with_R": "measured with gaps: Older record, before the nlminb translation (the ledger now lists the open items): R's nlminb stops short: 1e-6 to 1e-4 in p-values and tau2 (berkey and kon optimizer cases up to 9e-4 in p-values). sp-SPGAU and two-UN-HCS differ because R stops at a worse optimum; two-UN-HCS makes the Julia package raise a convergence error; sp-SPLIN: R's nlminb fails and Julia errors like R; ucminf is not implemented (R's ucminf is replaced by the BFGS substitute). Likelihood check two-UN-HCS QM 3.6e-7. (group \"rma.mv\"; R cases 101 full fits (without R error); 94 likelihood checks at R's estimates that can be fixed; Full fits: 97 of 101 matched (recorded report). Likelihood at R's estimates: 93 of 94 (recorded report).; source MORNING.md section 4)",
+  "where": "src/port/rma_mv.jl:806",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "funnel",
+  "native_name": "funnel",
+  "r_signature": "funnel(x, \\dots) \\method{funnel}{rma}(x, yaxis=\"sei\", xlim, ylim, xlab, ylab, slab, steps=5, at, atransf, targs, digits, level=x$level, addtau2=FALSE, type=\"rstandard\", back, shade, hlines, refline, lty=3, pch, pch.fill, col, bg, label=FALSE, offset=0.4, legend=FALSE, \\dots) \\method{funnel}{default}(x, vi, sei, ni, subset, yaxis=\"sei\", xlim, ylim, xlab, ylab, slab, steps=5, at, atransf, targs, digits, level=95, back, shade, hlines, refline=0, lty=3, pch, col, bg, label=FALSE, offset=0.4, legend=FALSE, \\dots)",
+  "native_signature": "function funnel(x::RmaUni; yaxis::AbstractString=\"sei\", xlim=nothing, ylim=nothing, xlab=nothing, ylab=nothing, slab=nothing, steps::Int=5, at=nothing, atransf=nothing, targs=nothing, digits=nothing, level=nothing, addtau2::Bool=false, type::Symbol=:rstandard, refline=nothing, refline2=nothing, level2=nothing, lty=(3, 3), label=false, offset=0.4, shade=nothing, ci_res::Int=1000, draw::Bool=true, file=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a data frame (invisibly) with x, y and slab. Julia returns a named tuple with x, y, slab plus xlim, ylim, refline (final axis limits and reference line, which R does not return) and fig (the Makie figure, or nothing).",
+  "behaviour_differences": [
+   "Julia has one `funnel` that accepts a fitted rma_uni model only; R's generic dispatches to funnel.rma and funnel.default. The default-method equivalent is `funnel_default_trace` (funnel_extras.jl:176), and the trace version for rma.mh and rma.peto fits is `funnel_trace` (funnel_trace.jl:26).",
+   "Not accepted: trim-and-fill objects, rma.mv and rma.ls fits, `legend`, sample-size based `yaxis` values (ni, ninv, sqrtni, sqrtninv, lni) and vectors for pch, col and bg.",
+   "Drawing needs the CairoMakie package, loaded on demand; if it is missing a warning is given and only the data are returned. `draw=false` returns data only; `file` saves a PNG.",
+   "Line types are given as a tuple, lty=(3,3); `type` is a Julia symbol (:rstandard, :rstudent) not a text string."
+  ],
+  "match_with_R": "measured with gaps: funnel.mv only matches with R's sigma2 (0.313243533, not the REML optimum) held fixed; a free fit differs by 2.5e-8. (group \"funnel.rma and funnel.default\"; R cases 28; 28 matched (recorded report).)",
+  "where": "src/port/funnel.jl:28",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "forest",
+  "native_name": "forest",
+  "r_signature": "forest(x, \\dots) \\method{forest}{rma}(x, annotate=TRUE, addfit=TRUE, addpred=FALSE, predstyle=\"line\", preddist, showweights=FALSE, header=TRUE, xlim, alim, olim, ylim, predlim, at, steps=5, level=x$level, refline=0, digits=2L, width, xlab, slab, mlab, ilab, ilab.lab, ilab.xpos, ilab.pos, order, transf, atransf, targs, rows, efac=1, pch, psize, plim=c(0.5,1.5), colout, colci, col, border, shade, colshade, lty, fonts, cex, cex.lab, cex.axis, \\dots)",
+  "native_signature": "function forest(x::RmaUni; annotate::Bool=true, addfit::Bool=true, addpred=false, predstyle::AbstractString=\"line\", showweights::Bool=false, header=true, xlim=nothing, alim=nothing, olim=nothing, ylim=nothing, at=nothing, steps::Int=5, level=nothing, refline=0, digits=2, width=nothing, xlab=nothing, slab=nothing, mlab=nothing, ilab=nothing, ilab_lab=nothing, ilab_xpos=nothing, ilab_pos=nothing, order=nothing, transf=nothing, atransf=nothing, targs=nothing, rows=nothing, efac=1, pch=15, psize=nothing, plim=(0.5, 1.5), colout=\"black\", colci=nothing, col=nothing, border=nothing, shade=nothing, colshade=nothing, lty=nothing, cex=nothing, cex_lab=nothing, cex_axis=nothing, textpos=nothing, top=3, rowadj=0, annosym=nothing, at_lab=nothing, decreasing::Bool=false, predtype::AbstractString=\"default\", draw::Bool=true, file=nothing)",
+  "argument_renames": [
+   [
+    "ilab.lab",
+    "ilab_lab"
+   ],
+   [
+    "ilab.xpos",
+    "ilab_xpos"
+   ],
+   [
+    "ilab.pos",
+    "ilab_pos"
+   ],
+   [
+    "cex.lab",
+    "cex_lab"
+   ],
+   [
+    "cex.axis",
+    "cex_axis"
+   ]
+  ],
+  "returns_difference": "R returns a list invisibly (xlim, alim, at, ylim, rows, cex, cex.lab, cex.axis, ilab.xpos, ilab.pos, textpos, areas). Julia returns a named tuple with the same entries, with '.' replaced by '_' (cex_lab), plus `fig`, the study labels `slab` and the annotation strings `annotext`.",
+  "behaviour_differences": [
+   "Julia's `forest` takes an rma_uni fit; the recorded-drawing version `forest_trace` accepts rma_uni, rma_mh and rma_peto fits, and forest also works for rma_mv, rma_glmm and selection-model fits (forest_regplot_mv_selmodel.jl).",
+   "predstyle \"shade\" and \"dist\", `preddist`, `predlim`, `fonts`, `tabfig`, vectors for pch, psize, colout and colci, and vectors for shade are accepted (the plot code no longer raises a not-implemented error for them); addpoly with predstyle dist and shade, preddist, fonts and tabfig equals R on fresh cases (second-person check), and 64 of 69 fresh forest cases equal R. forest of rma_mv, rma_glmm and selection-model fits is available.",
+   "The text size `cex` is reduced automatically only for long plots, and the text height is a fixed approximation (matters beyond about 35 rows) because Julia has no 7 x 7 inch device to measure.",
+   "If the model was fitted without study labels, labels \"Study 1\", \"Study 2\", ... are used (detected as labels equal to the row ids).",
+   "Julia adds `decreasing`, `predtype`, `draw` and `file`. Drawing needs CairoMakie (loaded on demand; if missing a warning is given and only the layout is returned).",
+   "`order`, `slab` and `ilab` columns need the length of the original data set, as in R."
+  ],
+  "match_with_R": "measured with gaps: forest.mods2: R's own fit is ill-conditioned (cond about 5e5); Julia 3.7e-11 absolute, closer to the exact value than R. (group \"forest.rma and forest.default\"; R cases 35; 34 matched (recorded report).; source MORNING.md section 4)",
+  "where": "src/port/forest.jl:41",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "forest.rma",
+  "native_name": "forest",
+  "r_signature": "\\method{forest}{rma}(x, annotate=TRUE, addfit=TRUE, addpred=FALSE, predstyle=\"line\", preddist, showweights=FALSE, header=TRUE, xlim, alim, olim, ylim, predlim, at, steps=5, level=x$level, refline=0, digits=2L, width, xlab, slab, mlab, ilab, ilab.lab, ilab.xpos, ilab.pos, order, transf, atransf, targs, rows, efac=1, pch, psize, plim=c(0.5,1.5), colout, colci, col, border, shade, colshade, lty, fonts, cex, cex.lab, cex.axis, \\dots)",
+  "native_signature": "function forest(x::RmaUni; annotate::Bool=true, addfit::Bool=true, addpred=false, predstyle::AbstractString=\"line\", showweights::Bool=false, header=true, xlim=nothing, alim=nothing, olim=nothing, ylim=nothing, at=nothing, steps::Int=5, level=nothing, refline=0, digits=2, width=nothing, xlab=nothing, slab=nothing, mlab=nothing, ilab=nothing, ilab_lab=nothing, ilab_xpos=nothing, ilab_pos=nothing, order=nothing, transf=nothing, atransf=nothing, targs=nothing, rows=nothing, efac=1, pch=15, psize=nothing, plim=(0.5, 1.5), colout=\"black\", colci=nothing, col=nothing, border=nothing, shade=nothing, colshade=nothing, lty=nothing, cex=nothing, cex_lab=nothing, cex_axis=nothing, textpos=nothing, top=3, rowadj=0, annosym=nothing, at_lab=nothing, decreasing::Bool=false, predtype::AbstractString=\"default\", draw::Bool=true, file=nothing)",
+  "argument_renames": [
+   [
+    "ilab.lab",
+    "ilab_lab"
+   ],
+   [
+    "ilab.xpos",
+    "ilab_xpos"
+   ],
+   [
+    "ilab.pos",
+    "ilab_pos"
+   ],
+   [
+    "cex.lab",
+    "cex_lab"
+   ],
+   [
+    "cex.axis",
+    "cex_axis"
+   ]
+  ],
+  "returns_difference": "R returns a list invisibly (xlim, alim, at, ylim, rows, cex, cex.lab, cex.axis, ilab.xpos, ilab.pos, textpos, areas). Julia returns a named tuple with the same entries, with '.' replaced by '_' (cex_lab), plus `fig`, the study labels `slab` and the annotation strings `annotext`.",
+  "behaviour_differences": [
+   "Julia's `forest` takes an rma_uni fit; the recorded-drawing version `forest_trace` accepts rma_uni, rma_mh and rma_peto fits, and forest also works for rma_mv, rma_glmm and selection-model fits (forest_regplot_mv_selmodel.jl).",
+   "predstyle \"shade\" and \"dist\", `preddist`, `predlim`, `fonts`, `tabfig`, vectors for pch, psize, colout and colci, and vectors for shade are accepted (the plot code no longer raises a not-implemented error for them); addpoly with predstyle dist and shade, preddist, fonts and tabfig equals R on fresh cases (second-person check), and 64 of 69 fresh forest cases equal R. forest of rma_mv, rma_glmm and selection-model fits is available.",
+   "The text size `cex` is reduced automatically only for long plots, and the text height is a fixed approximation (matters beyond about 35 rows) because Julia has no 7 x 7 inch device to measure.",
+   "If the model was fitted without study labels, labels \"Study 1\", \"Study 2\", ... are used (detected as labels equal to the row ids).",
+   "Julia adds `decreasing`, `predtype`, `draw` and `file`. Drawing needs CairoMakie (loaded on demand; if missing a warning is given and only the layout is returned).",
+   "`order`, `slab` and `ilab` columns need the length of the original data set, as in R."
+  ],
+  "match_with_R": "measured with gaps: forest.mods2: R's own fit is ill-conditioned (cond about 5e5); Julia 3.7e-11 absolute, closer to the exact value than R. (group \"forest.rma and forest.default\"; R cases 35; 34 matched (recorded report).; source MORNING.md section 4)",
+  "where": "src/port/forest.jl:41",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "forest.default",
+  "native_name": "forest_default_trace",
+  "r_signature": "\\method{forest}{default}(x, vi, sei, ci.lb, ci.ub, annotate=TRUE, showweights=FALSE, header=TRUE, xlim, alim, olim, ylim, at, steps=5, level=95, refline=0, digits=2L, width, xlab, slab, ilab, ilab.lab, ilab.xpos, ilab.pos, order, subset, transf, atransf, targs, rows, efac=1, pch, psize, plim=c(0.5,1.5), col, colci, shade, colshade, lty, fonts, cex, cex.lab, cex.axis, \\dots)",
+  "native_signature": "function forest_default_trace(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=nothing, ci_ub=nothing, measure=nothing, rec=nothing, par_cex::Real=1.0, mfrow=(1, 1), annotate::Bool=true, showweights::Bool=false, header=true, xlim=nothing, alim=nothing, olim=nothing, ylim=nothing, at=nothing, steps::Int=5, level=95, refline=0, digits=2, width=nothing, xlab=nothing, slab=nothing, ilab=nothing, ilab_lab=nothing, ilab_xpos=nothing, ilab_pos=nothing, order=nothing, order_call::Bool=false, subset=nothing, transf=nothing, atransf=nothing, targs=nothing, rows=nothing, efac=1, pch=15, psize=nothing, plim=(0.5, 1.5), col=nothing, colci=nothing, shade=nothing, colshade=nothing, lty=nothing, cex=nothing, cex_lab=nothing, cex_axis=nothing, top=3, rowadj=nothing, textpos=nothing, annosym=nothing, xlabadj=nothing, xlabfont=1, at_lab=nothing, decreasing::Bool=false, draw::Bool=false, file=nothing)",
+  "argument_renames": [
+   [
+    "ci.lb",
+    "ci_lb"
+   ],
+   [
+    "ci.ub",
+    "ci_ub"
+   ],
+   [
+    "ilab.lab",
+    "ilab_lab"
+   ],
+   [
+    "ilab.xpos",
+    "ilab_xpos"
+   ],
+   [
+    "ilab.pos",
+    "ilab_pos"
+   ],
+   [
+    "cex.lab",
+    "cex_lab"
+   ],
+   [
+    "cex.axis",
+    "cex_axis"
+   ]
+  ],
+  "returns_difference": "Returns a named tuple with R's list entries (xlim, alim, at, ylim, rows, cex, cex_lab, cex_axis, ilab_xpos, ilab_pos, textpos) plus `trace`, the recorded drawing calls. It does not return a figure.",
+  "behaviour_differences": [
+   "`x` is the vector of observed outcomes; R's `attr(yi, \"measure\")` is replaced by the keyword `measure` (\"GEN\" when absent).",
+   "`order` given as a vector is treated as sort keys, unless `order_call=true`, which means it is already the final order (R decides by looking at the call text).",
+   "This function records the drawing steps; it does not draw a figure by itself.",
+   "The `fonts` argument is accepted (the first check found that it changed R's cex and Julia's did not; this was fixed and passed a second check); there is no `subset` handling beyond the keyword shown; `digits` given as an integer behaves like R's 2L (axis labels drop trailing zeros), given as a decimal like R's 2."
+  ],
+  "match_with_R": "measured with gaps: forest.mods2: R's own fit is ill-conditioned (cond about 5e5); Julia 3.7e-11 absolute, closer to the exact value than R. (group \"forest.rma and forest.default\"; R cases 35; 34 matched (recorded report).; source MORNING.md section 4)",
+  "where": "src/port/forest_default.jl:16",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "forest.cumul.rma",
+  "native_name": "forest_cumul_trace",
+  "r_signature": "\\method{forest}{cumul.rma}(x, annotate=TRUE, header=TRUE, xlim, alim, olim, ylim, at, steps=5, refline=0, digits=2L, width, xlab, ilab, ilab.lab, ilab.xpos, ilab.pos, transf, atransf, targs, rows, efac=1, pch, psize, col, colci, shade, colshade, lty, fonts, cex, cex.lab, cex.axis, \\dots)",
+  "native_signature": "function forest_cumul_trace(x; rec=nothing, par_cex::Real=1.0, mfrow=(1, 1), annotate::Bool=true, header=true, xlim=nothing, alim=nothing, olim=nothing, ylim=nothing, at=nothing, steps::Int=5, refline=0, digits=2, width=nothing, xlab=nothing, ilab=nothing, ilab_lab=nothing, ilab_xpos=nothing, ilab_pos=nothing, transf=nothing, atransf=nothing, targs=nothing, rows=nothing, efac=1, pch=15, psize=1, col=nothing, colci=nothing, shade=nothing, colshade=nothing, lty=nothing, cex=nothing, cex_lab=nothing, cex_axis=nothing, top=3, rowadj=nothing, textpos=nothing, annosym=nothing, xlabadj=nothing, xlabfont=1, at_lab=nothing, draw::Bool=false, file=nothing)",
+  "argument_renames": [
+   [
+    "ilab.lab",
+    "ilab_lab"
+   ],
+   [
+    "ilab.xpos",
+    "ilab_xpos"
+   ],
+   [
+    "ilab.pos",
+    "ilab_pos"
+   ],
+   [
+    "cex.lab",
+    "cex_lab"
+   ],
+   [
+    "cex.axis",
+    "cex_axis"
+   ]
+  ],
+  "returns_difference": "Returns a named tuple with R's list entries plus `trace`, the recorded drawing calls.",
+  "behaviour_differences": [
+   "Takes the result of the Julia cumulative meta-analysis helper `cumul_plot_data` (an internal helper, not exported) rather than an object from an exported `cumul` call.",
+   "It records drawing steps and can draw with `draw=true` through CairoMakie."
+  ],
+  "match_with_R": "measured with gaps: cumul is defined in the influence code; the forest code keeps private copies for the traces. (group \"cumul data, plot.cumul, forest.cumul\"; R cases 12; 12 matched (recorded report).)",
+  "where": "src/port/forest_trace.jl:1170",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "addpoly",
+  "native_name": null,
+  "r_signature": "addpoly(x, \\dots)",
+  "native_signature": null,
+  "argument_renames": [],
+  "returns_difference": "Not applicable: no native generic.",
+  "behaviour_differences": [
+   "There is no single `addpoly` function in Julia. Use `addpoly_default` for plain numbers, `addpoly_rma` for a fitted model and `addpoly_predict` for a prediction object.",
+   "These add a polygon to a forest plot recorded by `forest_trace` or `forest_cumul_trace`, not to a live graphics device."
+  ],
+  "match_with_R": "not verified as a generic (no native generic exists); the three methods are recorded separately, see addpoly.default, addpoly.rma and addpoly.predict.rma",
+  "where": "no definition (searched src/port; the three methods are at forest_trace.jl:806, :1105, :1141)",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "addpoly.default",
+  "native_name": "addpoly_default",
+  "r_signature": "\\method{addpoly}{default}(x, vi, sei, ci.lb, ci.ub, pi.lb, pi.ub, rows=-1, level, annotate, predstyle, predlim, digits, width, mlab, transf, atransf, targs, efac, col, border, lty, fonts, cex, constarea=FALSE, \\dots)",
+  "native_signature": "function addpoly_default(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=nothing, ci_ub=nothing, pi_lb=nothing, pi_ub=nothing, rows=-1, level=nothing, annotate=nothing, predstyle=nothing, predlim=nothing, digits=nothing, width=nothing, mlab=nothing, transf=nothing, atransf=nothing, targs=nothing, efac=nothing, col=nothing, border=nothing, lty=nothing, cex=nothing, constarea::Bool=false, lcol=nothing, rowadj=nothing, annosym=nothing, textpos=nothing, alim=nothing, olim=nothing, pi_se=nothing, pi_dist=\"norm\", pi_ddf=Inf, pi_level=nothing, rec=nothing, kwargs...)",
+  "argument_renames": [
+   [
+    "ci.lb",
+    "ci_lb"
+   ],
+   [
+    "ci.ub",
+    "ci_ub"
+   ],
+   [
+    "pi.lb",
+    "pi_lb"
+   ],
+   [
+    "pi.ub",
+    "pi_ub"
+   ]
+  ],
+  "returns_difference": "Returns a named tuple with `trace` (the recorded drawing calls) and `rec` (the recorder). R returns nothing useful.",
+  "behaviour_differences": [
+   "Settings not given (such as xlim and digits) are read from the last forest_trace or forest_cumul_trace call, like R's internal settings store.",
+   "Supported predstyle values: \"bar\", \"polygon\", \"diamond\", \"line2\", \"shade\" and \"dist\"; `preddist` is accepted. Checked against fresh R cases (predstyle dist and shade, preddist, fonts, tabfig), second-person check.",
+   "Drawing is recorded in `rec`; there is no live graphics device."
+  ],
+  "match_with_R": "measured with gaps: older record; dist and preddist are implemented since (second-person check against fresh R cases). (group \"addpoly (default, rma, predict)\"; R cases 6; 6 matched (recorded report).)",
+  "where": "src/port/forest_trace.jl:806",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "addpoly.rma",
+  "native_name": "addpoly_rma",
+  "r_signature": "\\method{addpoly}{rma}(x, row=-2, level=x$level, annotate, addpred=FALSE, predstyle, predlim, digits, width, mlab, transf, atransf, targs, efac, col, border, lty, fonts, cex, \\dots)",
+  "native_signature": "function addpoly_rma(x::Union{RmaUni,RmaMh,RmaPeto}; row=-2, level=nothing, annotate=nothing, addpred=false, predstyle=nothing, predlim=nothing, digits=nothing, width=nothing, mlab=nothing, transf=nothing, atransf=nothing, targs=nothing, efac=nothing, col=nothing, border=nothing, lty=nothing, cex=nothing, rec=nothing, kwargs...)",
+  "argument_renames": [],
+  "returns_difference": "Returns a named tuple with `trace` (the recorded drawing calls) and `rec` (the recorder). R returns nothing useful.",
+  "behaviour_differences": [
+   "Works for intercept-only rma_uni, rma_mh and rma_peto fits; a fit with moderators raises the error \"Fitted model should not contain moderators.\"",
+   "The interval comes from `predict`, so Knapp-Hartung intervals are respected.",
+   "`predstyle=\"dist\"` and `preddist` are supported; checked against fresh R cases (second-person check)."
+  ],
+  "match_with_R": "measured with gaps: older record; dist and preddist are implemented since (second-person check against fresh R cases). (group \"addpoly (default, rma, predict)\"; R cases 6; 6 matched (recorded report).)",
+  "where": "src/port/forest_trace.jl:1105",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "addpoly.predict.rma",
+  "native_name": "addpoly_predict",
+  "r_signature": "\\method{addpoly}{predict.rma}(x, rows=-2, annotate, addpred=FALSE, predstyle, predlim, digits, width, mlab, transf, atransf, targs, efac, col, border, lty, fonts, cex, constarea=FALSE, \\dots)",
+  "native_signature": "function addpoly_predict(p; rows=-2, annotate=nothing, addpred=false, predstyle=nothing, predlim=nothing, digits=nothing, width=nothing, mlab=nothing, transf=nothing, atransf=nothing, targs=nothing, efac=nothing, col=nothing, border=nothing, lty=nothing, cex=nothing, constarea::Bool=false, rec=nothing, kwargs...)",
+  "argument_renames": [],
+  "returns_difference": "Returns a named tuple with `trace` (the recorded drawing calls) and `rec` (the recorder). R returns nothing useful.",
+  "behaviour_differences": [
+   "Takes the result of `predict` (a PredictRma object).",
+   "`predstyle=\"dist\"` and `preddist` are supported; checked against fresh R cases (second-person check)."
+  ],
+  "match_with_R": "measured with gaps: older record; dist and preddist are implemented since (second-person check against fresh R cases). (group \"addpoly (default, rma, predict)\"; R cases 6; 6 matched (recorded report).)",
+  "where": "src/port/forest_trace.jl:1141",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "regplot",
+  "native_name": "regplot",
+  "r_signature": "regplot(x, \\dots) \\method{regplot}{rma}(x, mod, pred=TRUE, ci=TRUE, pi=FALSE, shade=TRUE, xlim, ylim, predlim, olim, xlab, ylab, at, digits=2L, transf, atransf, targs, level=x$level, pch, psize, plim=c(0.5,3), col, bg, slab, grid=FALSE, refline, label=FALSE, offset=c(1,1), labsize=1, lcol, lwd, lty, legend=FALSE, xvals, \\dots) \\method{points}{regplot}(x, \\dots)",
+  "native_signature": "function regplot(x::RmaUni; mod=nothing, pred=true, ci=true, pi=false, shade=true, xlim=nothing, ylim=nothing, predlim=nothing, olim=nothing, xlab=nothing, ylab=nothing, at=nothing, digits=nothing, transf=nothing, atransf=nothing, targs=nothing, level=nothing, pch=21, psize=nothing, plim=(0.5, 3), col=nothing, bg=nothing, slab=nothing, grid=false, refline=nothing, label=nothing, offset=(1, 1), labsize=1, lcol=nothing, lwd=nothing, lty=nothing, legend=false, xvals=nothing, at_lab=nothing, draw::Bool=true, file=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns an object of class \"regplot\". Julia returns a named tuple with columns slab, ids, xi, yi, pch, psize, col, bg, label, order (and pred), plus offset, labsize, trace and fig. R's `points` method for this object is points_regplot.",
+  "behaviour_differences": [
+   "Accepts rma_uni fits with moderators; rma_mv, selection-model and rma_glmm fits are also supported (33 and 21 cases compared with R). Intercept-only models raise an error, as in R.",
+   "A `predict` result given to `pred` is accepted only when it was made with `xvals`.",
+   "Drawing needs CairoMakie (loaded on demand)."
+  ],
+  "match_with_R": "measured within tolerance (group \"regplot\"; R cases 8; 8 matched (recorded report).)",
+  "where": "src/port/regplot.jl:36",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "baujat",
+  "native_name": "baujat",
+  "r_signature": "baujat(x, \\dots) \\method{baujat}{rma}(x, xlim, ylim, xlab, ylab, cex, symbol=\"ids\", grid=TRUE, progbar=FALSE, \\dots)",
+  "native_signature": "function baujat(x::Union{RmaUni,RmaMh,RmaPeto}; xlim=nothing, ylim=nothing, xlab=nothing, ylab=nothing, cex=nothing, symbol=\"ids\", grid=true, tables=nothing, slab=nothing, add=nothing, to=nothing, drop00=nothing, correct::Bool=true, draw::Bool=true, file=nothing)",
+  "argument_renames": [],
+  "returns_difference": "Returns a named tuple (R: a data frame) with columns x, y, ids, slab; it also holds `trace` (the recorded drawing calls) and `fig` (the Makie figure, or nothing).",
+  "behaviour_differences": [
+   "Works for rma_uni, rma_mh and rma_peto fits.",
+   "Refits that fail give NaN instead of an error, as with R's try().",
+   "Not supported: the `code1`/`code2` hooks and the `progbar` argument. For rma_mh and rma_peto fits the 2x2 tables may need to be passed again as `tables`.",
+   "`ids` count from 1, as in R."
+  ],
+  "match_with_R": "measured within tolerance (group \"baujat\"; R cases 8; 8 matched (recorded report).)",
+  "where": "src/port/baujat.jl:16",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "labbe",
+  "native_name": "labbe",
+  "r_signature": "labbe(x, \\dots) \\method{labbe}{rma}(x, xlim, ylim, lim, xlab, ylab, flip=FALSE, ci=FALSE, pi=FALSE, grid=FALSE, legend=FALSE, add=x$add, to=x$to, transf, targs, pch=21, psize, plim=c(0.5,3.5), col, bg, lty, \\dots)",
+  "native_signature": "function labbe(x::Union{RmaUni,RmaMh,RmaPeto}; tables=nothing, xlim=nothing, ylim=nothing, lim=nothing, xlab=nothing, ylab=nothing, flip::Bool=false, ci=false, pi=false, grid=false, legend=false, add=1 / 2, to=\"only0\", transf=nothing, targs=nothing, pch=21, psize=nothing, plim=(0.5, 3.5), col=nothing, bg=nothing, lty=nothing, llim=nothing, addyi::Bool=true, addvi::Bool=true, slab=nothing, draw::Bool=true, file=nothing)",
+  "argument_renames": [],
+  "returns_difference": "Returns a named tuple (R: a data frame) with columns x, y, cex, pch, col, bg, ids, slab; it also holds `trace` (the recorded drawing calls) and `fig` (the Makie figure, or nothing).",
+  "behaviour_differences": [
+   "Julia fit objects do not keep R's 2x2 tables, so they must be passed again as `tables=(ai=, bi=, ci=, di=)`; `add` and `to` must be given as in the original fit (R reads them from the object).",
+   "Works for intercept-only rma_uni fits with measures RR, OR, RD, AS, IRR, IRD and IRSD and for rma_mh fits (13 fresh R cases, second-person check).",
+   "`pi=true` for rma_mh fits stops with R's error, as R does; for rma_peto too."
+  ],
+  "match_with_R": "measured within tolerance (group \"labbe\"; R cases 7; 7 matched (recorded report).)",
+  "where": "src/port/labbe.jl:72",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "radial",
+  "native_name": "radial",
+  "r_signature": "radial(x, \\dots) \\method{radial}{rma}(x, center=FALSE, xlim, zlim, xlab, zlab, atz, aty, steps=7, level=x$level, digits=2, transf, targs, pch=21, col, bg, back, arc.res=100, cex, cex.lab, cex.axis, \\dots)",
+  "native_signature": "function radial(x::Union{RmaUni,RmaMh,RmaPeto}; center::Bool=false, xlim=nothing, zlim=nothing, xlab=nothing, zlab=nothing, atz=nothing, aty=nothing, steps::Int=7, level=nothing, digits=2, transf=nothing, targs=nothing, pch=21, col=nothing, bg=nothing, back=nothing, arc_res=100, cex=nothing, cex_lab=nothing, cex_axis=nothing, slab=nothing, draw::Bool=true, file=nothing, rec=nothing, par_cex::Real=1.0)",
+  "argument_renames": [
+   [
+    "arc.res",
+    "arc_res"
+   ],
+   [
+    "cex.lab",
+    "cex_lab"
+   ],
+   [
+    "cex.axis",
+    "cex_axis"
+   ]
+  ],
+  "returns_difference": "Returns a named tuple (R: a data frame) with columns x, y, ids, slab; it also holds `trace` (the recorded drawing calls) and `fig` (the Makie figure, or nothing).",
+  "behaviour_differences": [
+   "Works for intercept-only rma_uni fits and for rma_mh and rma_peto fits.",
+   "rma_mh and rma_peto fits do not store study labels, so pass `slab` to label points.",
+   "`transf` is a function applied to the y-axis labels."
+  ],
+  "match_with_R": "measured within tolerance (group \"radial\"; R cases 9; 9 matched (recorded report).)",
+  "where": "src/port/radial.jl:31",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "llplot",
+  "native_name": "llplot",
+  "r_signature": "llplot(measure, yi, vi, sei, ai, bi, ci, di, n1i, n2i, data, subset, drop00=TRUE, xvals=1000, xlim, ylim, xlab, ylab, scale=TRUE, lty, lwd, col, level=99.99, refline=0, \\dots)",
+  "native_signature": "function llplot(measure::AbstractString; yi=nothing, vi=nothing, sei=nothing, ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing, subset=nothing, drop00::Bool=true, xvals::Int=1000, xlim=nothing, ylim=nothing, xlab=nothing, ylab=nothing, scale::Bool=true, lty=nothing, lwd=nothing, col=nothing, level=99.99, refline=0, onlyo1::Bool=false, addyi::Bool=true, addvi::Bool=true, draw::Bool=true, file=nothing)",
+  "argument_renames": [],
+  "returns_difference": "Returns a named tuple with the likelihood matrix `lls` (studies by xvals, NaN outside each study's confidence interval) plus `trace` and `fig`.",
+  "behaviour_differences": [
+   "Only measure \"GEN\" and \"OR\" are available, as in R; other measures give the same error.",
+   "There is no `data` argument; pass the vectors directly.",
+   "Julia adds `onlyo1`, `addyi`, `addvi`, `draw` and `file`.",
+   "The noncentral hypergeometric density for OR is re-implemented in Julia; the comparison record gives a relative difference of 1.3e-10 from R (R's BiasedUrn rounding)."
+  ],
+  "match_with_R": "measured with gaps: llplot.OR: Julia 1.3e-10 relative; R's BiasedUrn dFNCHypergeo rounding (the Julia implementation agrees with 40-digit mpmath to 1e-15). (group \"llplot\"; R cases 7 (PETO, RR, RD are R errors); 6 matched (recorded report).; source MORNING.md section 4)",
+  "where": "src/port/llplot.jl:94",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "gosh",
+  "native_name": "gosh",
+  "r_signature": "gosh(x, \\dots) \\method{gosh}{rma}(x, subsets, progbar=TRUE, parallel=\"no\", ncpus=1, cl, \\dots)",
+  "native_signature": "gosh(x; subsets=nothing, progbar::Bool=true, parallel=\"no\", ncpus=1, cl=nothing, ddd...)",
+  "argument_renames": [],
+  "returns_difference": "R returns an object of class \"gosh.rma\" (data frame `res`, matrix `incl`). Julia returns the corresponding result object (the earlier internal helper gosh_data is replaced by an exported gosh).",
+  "behaviour_differences": [
+   "Fits all subsets exactly in R's expand.grid order when there are few enough, and draws random subsets as R does; 8 fresh random-subset runs equal R (the subsets exactly, the statistics to 1e-10), also with parallel=\"multicore\". On x86-64 Linux R itself draws other subsets for some seeds, so the tests keep a separate set of reference values for that platform.",
+   "The progress bar and cluster arguments are accepted as in R; threads are used only for the closed-form models."
+  ],
+  "match_with_R": "Done in the 1 December ledger (independently checked against fresh R output). The older group record (7 of 7 cases) is kept in the Verification page.",
+  "where": "src/port/tr_Missing_plot_methods_and_plot_family_exports.jl; plot_rma.jl",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "plot.gosh.rma",
+  "native_name": "plot_gosh",
+  "r_signature": "\\method{plot}{gosh.rma}(x, het=\"I2\", pch=16, cex, out, col, alpha, border, xlim, ylim, xhist=TRUE, yhist=TRUE, hh=0.3, breaks, adjust, lwd, labels, \\dots)",
+  "native_signature": "function plot_gosh(g; het::AbstractString=\"I2\", pch=16.0, cex=nothing, out=nothing, col=nothing, alpha=nothing, border=nothing, xlim=nothing, ylim=nothing, xhist::Bool=true, yhist::Bool=true, hh=0.3, breaks=\"Sturges\", adjust=1.0, lwd=2.0, labels=nothing, rec=nothing, draw::Bool=false, file=nothing)",
+  "argument_renames": [],
+  "returns_difference": "Returns a named tuple (recorded drawing calls).",
+  "behaviour_differences": [
+   "Takes the result of gosh().",
+   "Works for intercept-only fits and for models with moderators (the pairs layout, `out`, `breaks` and `alpha` equal R on 5 fresh cases, second-person check).",
+   "The histogram break points and kernel density estimates are replicated from R's hist() and density().",
+   "`draw` is false by default."
+  ],
+  "match_with_R": "measured with gaps: older record; random subsets are implemented since (see gosh). (group \"gosh and plot.gosh\"; R cases 7; 7 matched (recorded report).)",
+  "where": "src/port/plot_rma.jl:263",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "plot.permutest.rma.uni",
+  "native_name": "plot_permutest",
+  "r_signature": "\\method{plot}{permutest.rma.uni}(x, beta, alpha, QM=FALSE, QS=FALSE, breaks=\"Scott\", freq=FALSE, col, border, col.out, col.ref, col.density, trim=0, adjust=1, lwd=c(2,0,0,4), legend=FALSE, \\dots)",
+  "native_signature": "plot_permutest(x; beta=nothing, alpha=nothing, QM::Bool=false, QS::Bool=false, breaks=\"Scott\", freq::Bool=false, ...)",
+  "argument_renames": [],
+  "returns_difference": "Returns the recorded drawing calls of the histograms, as the other plot functions do.",
+  "behaviour_differences": [
+   "Histogram break rules other than 'Scott', 'Sturges', a number or break points raise a not-implemented error.",
+   "Drawing needs CairoMakie, loaded on demand; the tests compare the recorded graphics calls with R's, not pixels."
+  ],
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_Missing_plot_methods_and_plot_family_exports.jl",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "plot.rma",
+  "native_name": "plot_rma",
+  "r_signature": "\\method{plot}{rma.uni}(x, qqplot=FALSE, \\dots) \\method{plot}{rma.mh}(x, qqplot=FALSE, \\dots) \\method{plot}{rma.peto}(x, qqplot=FALSE, \\dots) \\method{plot}{rma.glmm}(x, qqplot=FALSE, \\dots) # not currently implemented \\method{plot}{rma.mv}(x, qqplot=FALSE, \\dots) # not currently implemented",
+  "native_signature": "function plot_rma(x::Union{RmaUni,RmaMh,RmaPeto}; rec=nothing, qqplot::Bool=false, forest_kw=(;), funnel_kw=(;), radial_kw=(;), draw::Bool=false, file=nothing)",
+  "argument_renames": [],
+  "returns_difference": "Returns a named tuple with `trace`, the recorded drawing calls of the four panels.",
+  "behaviour_differences": [
+   "Works for rma_uni, rma_mh and rma_peto fits. R's usage lists rma.glmm and rma.mv as 'not currently implemented', and Julia has no function for them either.",
+   "The `qqplot=true` panel is not covered by the comparison record; the envelope of qqnorm itself is implemented (see qqnorm).",
+   "Options for each panel are passed in `forest_kw`, `funnel_kw` and `radial_kw` named tuples rather than through '...'.",
+   "`draw` is false by default."
+  ],
+  "match_with_R": "measured within tolerance (group \"plot.rma.uni, plot.rma.mh, plot.rma.peto\"; R cases 6; 6 matched (recorded report).)",
+  "where": "src/port/plot_rma.jl:21",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "plot.cumul.rma",
+  "native_name": "plot_cumul",
+  "r_signature": "\\method{plot}{cumul.rma}(x, yaxis, xlim, ylim, xlab, ylab, at, transf, atransf, targs, digits, cols, grid=TRUE, pch=19, cex=1, lwd=2, \\dots)",
+  "native_signature": "function plot_cumul(x; yaxis=nothing, xlim=nothing, ylim=nothing, xlab=nothing, ylab=nothing, at=nothing, transf=nothing, atransf=nothing, targs=nothing, digits=nothing, cols=nothing, grid=true, pch=19.0, cex=1.0, lwd=2.0, rec=nothing, at_lab=nothing, draw::Bool=false, file=nothing)",
+  "argument_renames": [],
+  "returns_difference": "Returns a named tuple with `estim`, `yval`, `col` and `trace`.",
+  "behaviour_differences": [
+   "Takes the result of the internal helper `cumul_plot_data` (plot_rma.jl:389), not the output of an exported cumulative-analysis call.",
+   "`draw` is false by default."
+  ],
+  "match_with_R": "measured with gaps: cumul is defined in the influence code; the forest code keeps private copies for the traces. (group \"cumul data, plot.cumul, forest.cumul\"; R cases 12; 12 matched (recorded report).)",
+  "where": "src/port/plot_rma.jl:493",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "plot.infl.rma.uni",
+  "native_name": "plot_infl",
+  "r_signature": "\\method{plot}{infl.rma.uni}(x, plotinf=TRUE, plotdfbs=FALSE, dfbsnew=FALSE, logcov=TRUE, slab.style=1, las=0, pch=21, bg, bg.infl, col.na, \\dots)",
+  "native_signature": "function plot_infl(x; plotinf=true, plotdfbs=false, dfbsnew::Bool=false, logcov::Bool=true, slab_style::Integer=1, las=0, pch=21, bg=nothing, bg_infl=\"red\", col_na=nothing, rec=nothing, draw::Bool=false, file=nothing)",
+  "argument_renames": [
+   [
+    "slab.style",
+    "slab_style"
+   ],
+   [
+    "bg.infl",
+    "bg_infl"
+   ],
+   [
+    "col.na",
+    "col_na"
+   ]
+  ],
+  "returns_difference": "Returns a named tuple with `trace`.",
+  "behaviour_differences": [
+   "Takes the result of `influence` for an rma_uni fit.",
+   "Label style 3 (abbreviated labels) works only when all labels have 4 characters or fewer; R's abbreviate() is not reproduced beyond that.",
+   "`slab.style` is called `slab_style` and must be an integer; `bg.infl` is `bg_infl`.",
+   "The panel layout is not part of the recorded output."
+  ],
+  "match_with_R": "measured with gaps: Julia label abbreviation only for labels of 4 characters or fewer. (group \"plot.infl.rma.uni\"; R cases 6; 6 matched (recorded report).)",
+  "where": "src/port/plot_rma.jl:85",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "plot.profile.rma",
+  "native_name": "plot_profile",
+  "r_signature": "\\method{plot}{profile.rma}(x, xlim, ylim, pch=19, xlab, ylab, main, refline=TRUE, cline=FALSE, \\dots)",
+  "native_signature": "function plot_profile(p; xlim=nothing, ylim=nothing, pch=19.0, xlab=nothing, ylab=nothing, main=nothing, refline::Bool=true, cline=false, rec=nothing, draw::Bool=false, file=nothing)",
+  "argument_renames": [],
+  "returns_difference": "Returns a named tuple with `trace`.",
+  "behaviour_differences": [
+   "Draws only the plot half and only profiles with one parameter (comps == 1).",
+   "The profile object must be a named tuple or struct with fields tau2, ll, vc, maxll, xlim, ylim, method; it is not a profile.rma object. The comparison record covers the drawing only, and the profile calculation is measured separately under the profile functions.",
+   "`draw` is false by default."
+  ],
+  "match_with_R": "measured with gaps: Plot half only: the profile computation itself is measured under the profile rows. (group \"plot.profile\"; R cases 2; 2 matched (recorded report).)",
+  "where": "src/port/plot_rma.jl:567",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "plot.rma.uni.selmodel",
+  "native_name": "plot_selmodel",
+  "r_signature": "\\method{plot}{rma.uni.selmodel}(x, xlim, ylim, n=1000, prec=\"max\", scale=FALSE, ci=FALSE, reps=1000, shade=TRUE, rug=TRUE, add=FALSE, lty=c(\"solid\",\"dotted\"), lwd=c(2,1), \\dots)",
+  "native_signature": "plot_selmodel(sel; ci=\"wald\", draw=false, ...)",
+  "argument_renames": [],
+  "returns_difference": "Returns the recorded drawing calls of the selection-function plot.",
+  "behaviour_differences": [
+   "Drawing needs CairoMakie, loaded on demand; the tests compare the recorded graphics calls with R's, not pixels."
+  ],
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_Selection_model_confint_and_plot.jl; selmodel.jl",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "plot.vif.rma",
+  "native_name": "plot_vif",
+  "r_signature": "\\method{plot}{vif.rma}(x, breaks=\"Scott\", freq=FALSE, col, border, col.out, col.density, trim=0, adjust=1, lwd=c(2,0), \\dots)",
+  "native_signature": "plot_vif(x; breaks=\"Scott\", freq::Bool=false, col=nothing, border=nothing, col_out=nothing, col_density=nothing, ...)",
+  "argument_renames": [],
+  "returns_difference": "Returns the recorded drawing calls of the histograms of the simulated variance inflation factors.",
+  "behaviour_differences": [
+   "Drawing needs CairoMakie, loaded on demand; the tests compare the recorded graphics calls with R's, not pixels."
+  ],
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_Missing_plot_methods_and_plot_family_exports.jl",
+  "status": "confirmed"
+ },
+ {
+  "r_name": "qqnorm.rma",
+  "native_name": "qqnorm",
+  "r_signature": "\\method{qqnorm}{rma.uni}(y, type=\"rstandard\", pch=21, col, bg, grid=FALSE, envelope=TRUE, level=y$level, bonferroni=FALSE, reps=1000, smooth=TRUE, bass=0, label=FALSE, offset=0.3, pos=13, lty, \\dots) \\method{qqnorm}{rma.mh}(y, type=\"rstandard\", pch=21, col, bg, grid=FALSE, label=FALSE, offset=0.3, pos=13, \\dots) \\method{qqnorm}{rma.peto}(y, type=\"rstandard\", pch=21, col, bg, grid=FALSE, label=FALSE, offset=0.3, pos=13, \\dots) \\method{qqnorm}{rma.glmm}(y, \\dots) # not currently implemented \\method{qqnorm}{rma.mv}(y, \\dots) # not currently implemented",
+  "native_signature": "function qqnorm(y::RmaUni; type::Symbol=:rstandard, pch=21, col=nothing, bg=nothing, grid=false, envelope=true, level=nothing, bonferroni::Bool=false, reps::Int=1000, smooth::Bool=true, bass=0, label=false, offset=0.3, pos::Int=13, lty=nothing, draw::Bool=true, file=nothing)",
+  "argument_renames": [],
+  "returns_difference": "Returns a named tuple (R: a data frame) with columns x, y (theoretical and sample quantiles); it also holds `trace` (the recorded drawing calls) and `fig` (the Makie figure, or nothing).",
+  "behaviour_differences": [
+   "The default `envelope=true` draws the simulation envelope as R does, with R's random-number generator and its smoother (supsmu); it was checked on 6 fresh R cases (seeds 901 to 905) on arm64 macOS. On x86-64 Linux R's own rnorm(), qnorm() and supsmu() differ in the last bits, so an envelope drawn there can differ from R's on Linux at about 1e-8.",
+   "`type` is a Julia symbol (:rstandard) not a text string.",
+   "For rma_mh and rma_peto fits (second method, qqnorm_plot.jl:84), pass `slab` for labels, since those fits keep no study labels.",
+   "R's rma.glmm and rma.mv methods are 'not currently implemented' in R as well; Julia has none.",
+   "Drawing needs CairoMakie (loaded on demand)."
+  ],
+  "match_with_R": "measured with gaps: older record; the envelope is implemented since (see the behaviour note). (group \"qqnorm\"; R cases 8; 8 matched (recorded report).)",
+  "where": "src/port/qqnorm_plot.jl:61",
+  "status": "confirmed"
+ }
+]

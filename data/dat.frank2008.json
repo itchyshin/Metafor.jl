@@ -1,0 +1,84 @@
+{
+  "name": "dat.frank2008",
+  "title": "Studies on the Association Between the CASP8 -652 6N del Promoter Polymorphism and Breast Cancer Risk",
+  "description": "Results from 4 case-control studies examining the association between the CASP8 -652 6N del promoter polymorphism and breast cancer risk.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.frank2008.csv",
+  "nrow": 4,
+  "ncol": 7,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study identifier",
+      "n_missing": 0
+    },
+    {
+      "name": "bc.ins.ins",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of cases who have a homozygous insertion polymorphism",
+      "n_missing": 0
+    },
+    {
+      "name": "bc.ins.del",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of cases who have a heterozygous insertion/deletion polymorphism",
+      "n_missing": 0
+    },
+    {
+      "name": "bc.del.del",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of cases who have a homozygous deletion polymorphism",
+      "n_missing": 0
+    },
+    {
+      "name": "ct.ins.ins",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of controls who have a homozygous insertion polymorphism",
+      "n_missing": 0
+    },
+    {
+      "name": "ct.ins.del",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of controls who are heterozygous insertion/deletion polymorphism",
+      "n_missing": 0
+    },
+    {
+      "name": "ct.del.del",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of controls who have a homozygous deletion polymorphism",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "oncology", "genetics", "odds ratios"],
+  "details": "The 4 studies included in this dataset are case-control studies that have examined the association between the CASP8 -652 6N del promoter polymorphism and breast cancer risk. Breast cancer cases and controls were genotyped and either had a homozygous insertion, a heterozygous insertion/deletion, or a homozygous deletion polymorphism.\n\nZiegler et al. (2011) used the same dataset to illustrate the use of meta-analytic methods to examine deviations from Hardy-Weinberg equilibrium across multiple studies. The relative excess heterozygosity (REH) is the proposed measure for such a meta-analysis, which can be computed by setting measure=\"REH\".",
+  "source": "Frank, B., Rigas, S. H., Bermejo, J. L., Wiestler, M., Wagner, K., Hemminki, K., Reed, M. W., Sutter, C., Wappenschmidt, B., Balasubramanian, S. P., Meindl, A., Kiechle, M., Bugert, P., Schmutzler, R. K., Bartram, C. R., Justenhoven, C., Ko, Y.-D., Brüning, T., Brauch, H., Hamann, U., Pharoah, P. P. D., Dunning, A. M., Pooley, K. A., Easton, D. F., Cox, A. & Burwinkel, B. (2008). The CASP8 -652 6N del promoter polymorphism and breast cancer risk: A multicenter study. Breast Cancer Research and Treatment, 111(1), 139–144. https://doi.org/10.1007/s10549-007-9752-z",
+  "source_rd": "\\source{\n   Frank, B., Rigas, S. H., Bermejo, J. L., Wiestler, M., Wagner, K., Hemminki, K., Reed, M. W., Sutter, C., Wappenschmidt, B., Balasubramanian, S. P., Meindl, A., Kiechle, M., Bugert, P., Schmutzler, R. K., Bartram, C. R., Justenhoven, C., Ko, Y.-D., Brüning, T., Brauch, H., Hamann, U., Pharoah, P. P. D., Dunning, A. M., Pooley, K. A., Easton, D. F., Cox, A. & Burwinkel, B. (2008). The CASP8 -652 6N del promoter polymorphism and breast cancer risk: A multicenter study. \\emph{Breast Cancer Research and Treatment}, \\bold{111}(1), 139--144. \\verb{https://doi.org/10.1007/s10549-007-9752-z}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

@@ -1,0 +1,136 @@
+{
+ "topic": "to.wide",
+ "title": "Convert Data from a Long to a Wide Format",
+ "r_functions": [
+  "to.wide"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "to_wide",
+    "r_name": "to.wide",
+    "signature": "to_wide(data=nothing; study=nothing, grp=nothing, ref=nothing, grpvars=nothing, postfix=[\".1\", \".2\"], addid=true, addcomp=true, adddesign=true, minlen=2, var_names=[\"id\", \"comp\", \"design\"])"
+   }
+  ]
+ },
+ "description": "Function for converting data that are given in long format to wide format.",
+ "usage": [
+  "to_wide(data; study, grp, ref=nothing, grpvars, postfix=[\".1\", \".2\"], addid=true, addcomp=true, adddesign=true, minlen=2, var_names=[\"id\", \"comp\", \"design\"])"
+ ],
+ "arguments": [
+  {
+   "r_name": "data",
+   "native_name": "data",
+   "default": "nothing",
+   "description": "a data frame in long format (a NamedTuple of columns, a Dict or a DataFrame).",
+   "availability": "available",
+   "note": "Required."
+  },
+  {
+   "r_name": "study",
+   "native_name": "study",
+   "default": "nothing",
+   "description": "either the name (given as a character string) or the position (given as a single number, counting from 1) of the study variable in the data frame.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "grp",
+   "native_name": "grp",
+   "default": "nothing",
+   "description": "either the name (given as a character string) or the position (given as a single number, counting from 1) of the group variable in the data frame.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "ref",
+   "native_name": "ref",
+   "default": "nothing",
+   "description": "optional character string to specify the reference group (must be one of the groups in the group variable). If not given, the most frequently occurring group is used as the reference group.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "grpvars",
+   "native_name": "grpvars",
+   "default": "nothing",
+   "description": "either the names (given as a character vector) or the positions (given as a numeric vector, counting from 1) of the group-level variables.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "postfix",
+   "native_name": "postfix",
+   "default": "[\".1\", \".2\"]",
+   "description": "a character vector of length 2 giving the affix that is placed after the names of the group-level variables for the first and second group.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "addid",
+   "native_name": "addid",
+   "default": "true",
+   "description": "logical to specify whether a row id variable should be added to the data frame.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "addcomp",
+   "native_name": "addcomp",
+   "default": "true",
+   "description": "logical to specify whether a comparison id variable should be added to the data frame.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "adddesign",
+   "native_name": "adddesign",
+   "default": "true",
+   "description": "logical to specify whether a design id variable should be added to the data frame.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "minlen",
+   "native_name": "minlen",
+   "default": "2",
+   "description": "integer to specify the minimum length of the shortened group names for the comparison and design id variables.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  },
+  {
+   "r_name": "var.names",
+   "native_name": "var_names",
+   "default": "[\"id\", \"comp\", \"design\"]",
+   "description": "character vector with three elements to specify the name of the id, comparison, and design variables.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  }
+ ],
+ "details": [
+  "A meta-analytic dataset can be in a 'long' format, in which every row stands for one study group (e.g., a treatment arm). This function restructures such a dataset into a 'wide' format, where every group of a study is set against one reference group.",
+  "Use the study and grp arguments to say which columns of the dataset hold the study and the group (give character strings, or the numbers of the columns). The optional ref argument sets the reference group, which has to be a value that occurs in the grp variable. With grpvars, the variables that contain group-level outcomes are named, either as a character vector or by column position, and every other variable counts as a study-level outcome.",
+  "In the restructured dataset, a study with two groups gives a single row, which contrasts the first group against the second (reference) group. Studies having three or more groups (the medical literature often calls them 'multiarm' or 'multitreatment' studies) repeat the reference group as often as needed. A three-group study thus gives two rows, with two groups each contrasted against the same reference group.",
+  "When a study lacks the reference group, another group of that same study serves as its reference group. The choice follows the ordering of the grp factor levels (i.e., the last level of the factor that occurs in the study becomes the reference group).",
+  "The strings in the postfix argument are appended to the variable names for group-level outcomes, so that the first and the second group can be told apart in the restructured dataset.",
+  "Variables for a row id, a comparison id and a design id can be requested, and they are then added. The row id is just a unique number for each row of the new dataset. The comparison id variable shows which two groups were compared with each other. The design id variable shows which groups a given study included. For the comparison and design variables, group names are shortened (to at least minlen, though the actual length may be longer so that group names stay unique)."
+ ],
+ "value": {
+  "summary": "A data frame with rows contrasting groups against a reference group and an appropriate number of columns (depending on the number of group-level outcome variables).",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "contrmat",
+  "to_long"
+ ],
+ "examples": {
+  "file": "examples/rd/to.wide.jl",
+  "note": "Restructures dat.senn2013 and dat.hasselblad1998 from long to wide format."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

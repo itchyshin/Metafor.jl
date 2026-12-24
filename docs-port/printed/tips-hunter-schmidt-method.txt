@@ -1,0 +1,115 @@
+#MIXED
+# res_reml
+
+
+Random-Effects Model (k = 160; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0331 (SE = 0.0051)
+tau (square root of estimated tau^2 value):      0.1819
+I^2 (total heterogeneity / total variability):   88.95%
+H^2 (total variability / sampling variability):  9.05
+
+Test for Heterogeneity:
+Q(df = 159) = 6136.9194, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval   ci.lb   ci.ub      
+  0.2444  0.0170  14.3885  <.0001  0.2111  0.2777  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_dl
+
+
+Random-Effects Model (k = 160; tau^2 estimator: DL)
+
+tau^2 (estimated amount of total heterogeneity): 0.1546 (SE = 0.0619)
+tau (square root of estimated tau^2 value):      0.3932
+I^2 (total heterogeneity / total variability):   97.41%
+H^2 (total variability / sampling variability):  38.60
+
+Test for Heterogeneity:
+Q(df = 159) = 6136.9194, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2414  0.0326  7.4155  <.0001  0.1776  0.3052  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_hs
+
+
+Random-Effects Model (k = 160; tau^2 estimator: HS)
+
+tau^2 (estimated amount of total heterogeneity): 0.1383 (SE = 0.0495)
+tau (square root of estimated tau^2 value):      0.3719
+I^2 (total heterogeneity / total variability):   97.11%
+H^2 (total variability / sampling variability):  34.63
+
+Test for Heterogeneity:
+Q(df = 159) = 6136.9194, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2415  0.0309  7.8062  <.0001  0.1809  0.3021  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_hsn
+
+
+Random-Effects Model (k = 160; tau^2 estimator: HS)
+
+tau^2 (estimated amount of total heterogeneity): 0.1383 (SE = 0.0495)
+tau (square root of estimated tau^2 value):      0.3719
+I^2 (total heterogeneity / total variability):   97.11%
+H^2 (total variability / sampling variability):  34.63
+
+Test for Heterogeneity:
+Q(df = 159) = 6136.9194, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.2005  0.0805  2.4916  0.0127  0.0428  0.3582  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_hsav
+
+
+Random-Effects Model (k = 160; tau^2 estimator: HS)
+
+tau^2 (estimated amount of total heterogeneity): 0.0179 (SE = 0.0052)
+tau (square root of estimated tau^2 value):      0.1338
+I^2 (total heterogeneity / total variability):   74.51%
+H^2 (total variability / sampling variability):  3.92
+
+Test for Heterogeneity:
+Q(df = 159) = 647.6782, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2005  0.0295  6.7947  <.0001  0.1427  0.2583  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+

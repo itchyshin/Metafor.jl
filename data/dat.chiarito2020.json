@@ -1,0 +1,272 @@
+{
+  "name": "dat.chiarito2020",
+  "title": "Studies Investigating the Efficacy of P2Y12-Inhibitors in Atherosclerosis",
+  "description": "Data on baseline parameters, efficacy endpoints and risk-of-bias from nine studies.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.chiarito2020.csv",
+  "nrow": 9,
+  "ncol": 29,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study identifier",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "p2y12",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "type of P2Y12 inhibitor",
+      "n_missing": 0
+    },
+    {
+      "name": "duration.months",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "study duration",
+      "n_missing": 0
+    },
+    {
+      "name": "p2y12.daily.dosage",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "daily dosage of P2Y12 inhibitor",
+      "n_missing": 0
+    },
+    {
+      "name": "aspirin.daily.dosage",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "daily dosage of aspirin",
+      "n_missing": 0
+    },
+    {
+      "name": "p2y12.daily.mg",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "daily dose of P2Y12 inhibitor (mg)",
+      "n_missing": 0
+    },
+    {
+      "name": "aspirin.daily.mg",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "daily dose of aspirin (mg)",
+      "n_missing": 0
+    },
+    {
+      "name": "baseline.age",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean age at baseline",
+      "n_missing": 0
+    },
+    {
+      "name": "baseline.males",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "proportion of males in study population",
+      "n_missing": 0
+    },
+    {
+      "name": "baseline.diabetes",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "proportion of diabetic patients in study population",
+      "n_missing": 1
+    },
+    {
+      "name": "baseline.hypertension",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "proportion of patients with hypertension in study population",
+      "n_missing": 1
+    },
+    {
+      "name": "baseline.dyslipidaemia",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "proportion of patients with dyslipidaemia in study population",
+      "n_missing": 2
+    },
+    {
+      "name": "p2y12.mi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of patients with myocardial infarction in experimental group",
+      "n_missing": 1
+    },
+    {
+      "name": "p2y12.stroke",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of patients with stroke in experimental group",
+      "n_missing": 1
+    },
+    {
+      "name": "p2y12.death",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of deaths in experimental group",
+      "n_missing": 0
+    },
+    {
+      "name": "p2y12.vdeath",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of vascular deaths in experimental group",
+      "n_missing": 2
+    },
+    {
+      "name": "p2y12.total",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "total number of patients experimental group",
+      "n_missing": 0
+    },
+    {
+      "name": "aspirin.mi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of patients with myocardial infarction in control group",
+      "n_missing": 1
+    },
+    {
+      "name": "aspirin.stroke",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of patients with stroke in control group",
+      "n_missing": 1
+    },
+    {
+      "name": "aspirin.death",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of deaths in control group",
+      "n_missing": 0
+    },
+    {
+      "name": "aspirin.vdeath",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "number of vascular deaths in control group",
+      "n_missing": 2
+    },
+    {
+      "name": "aspirin.total",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "total number of patients in control group",
+      "n_missing": 0
+    },
+    {
+      "name": "rob.R",
+      "r_class": "ordered factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "risk of bias arising from the randomization process (R)",
+      "n_missing": 0,
+      "levels": ["low risk", "some concerns", "high risk"],
+      "ordered": true
+    },
+    {
+      "name": "rob.D",
+      "r_class": "ordered factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "risk of bias due to deviations from intended interventions (D)",
+      "n_missing": 0,
+      "levels": ["low risk", "some concerns", "high risk"],
+      "ordered": true
+    },
+    {
+      "name": "rob.Mi",
+      "r_class": "ordered factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "risk of bias due to missing outcome data (Mi)",
+      "n_missing": 0,
+      "levels": ["low risk", "some concerns", "high risk"],
+      "ordered": true
+    },
+    {
+      "name": "rob.Me",
+      "r_class": "ordered factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "risk of bias in measurement of the outcome (Me)",
+      "n_missing": 0,
+      "levels": ["low risk", "some concerns", "high risk"],
+      "ordered": true
+    },
+    {
+      "name": "rob.S",
+      "r_class": "ordered factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "risk of bias in selection of the reported result (S)",
+      "n_missing": 0,
+      "levels": ["low risk", "some concerns", "high risk"],
+      "ordered": true
+    },
+    {
+      "name": "rob.overall",
+      "r_class": "ordered factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "overall risk of bias",
+      "n_missing": 0,
+      "levels": ["low risk", "some concerns", "high risk"],
+      "ordered": true
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "cardiology", "odds ratios", "risk-of-bias"],
+  "details": "Chiarito et al. (2020) reviewed studies investigating the efficacy of P2Y12-inhibitors (compared to aspirin) for the secondary prevention of myocardial infarction in patients with established atherosclerosis.\n\nA diagnosis of atherosclerosis, the development of lesions in arteries, is a risk factor for myocardial infarction or stroke, and a range of therapies (including aspirin, other drugs, or surgery) are available. P2Y12-inhibitors are antiplatelet drugs and as such might serve as an alternative to the commonly used aspirin; it was of interest to review and summarize the current scientific evidence on the efficacy of this type of drug in comparison to aspirin. To this end, Chiarito et al. (2020) performed a systematic review and meta-analysis; the systematic review had been pre-registered (PROSPERO CRD42018115037), and the investigation included a risk-of-bias assessment of the nine studies included. Co-primary endpoints were myocardial infarction and stroke, secondary endpoints were death and vascular death.",
+  "source": "Chiarito, M., Sanz-Sánchez, J., Cannata, F., Cao, D., Sturla, M., Panico, C., Godino, C., Regazzoli, D., Reimers, B., De Caterina, R., Condorelli, G., Ferrante, G., & Stefanini, G. G. (2020). Monotherapy with a P2Y12 inhibitor or aspirin for secondary prevention in patients with established atherosclerosis: A systematic review and meta-analysis. The Lancet, 395(10235), 1487–1495. https://doi.org/10.1016/s0140-6736(20)30315-9",
+  "source_rd": "\\source{\n   Chiarito, M., Sanz-Sánchez, J., Cannata, F., Cao, D., Sturla, M., Panico, C., Godino, C., Regazzoli, D., Reimers, B., De Caterina, R., Condorelli, G., Ferrante, G., & Stefanini, G. G. (2020). Monotherapy with a P2Y12 inhibitor or aspirin for secondary prevention in patients with established atherosclerosis: A systematic review and meta-analysis. \\emph{The Lancet}, \\bold{395}(10235), 1487--1495. \\verb{https://doi.org/10.1016/s0140-6736(20)30315-9}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

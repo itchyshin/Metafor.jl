@@ -1,0 +1,77 @@
+{
+ "topic": "print.confint.rma",
+ "title": "Print Methods for 'confint.rma' and 'list.confint.rma' Objects",
+ "r_functions": [
+  "print.confint.rma",
+  "print.list.confint.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "rtext",
+    "r_name": "print.confint.rma",
+    "signature": "rtext(x; digits=nothing)"
+   },
+   {
+    "native_name": "Base.show",
+    "r_name": "print.list.confint.rma",
+    "signature": "show(io, MIME\"text/plain\"(), x)"
+   }
+  ]
+ },
+ "description": "Functions that print the results of confint (R classes confint.rma and list.confint.rma). In Julia, confint returns a Confint (or an RmaList of them). rtext(ci) gives the text that R would print, and display(ci) shows it.",
+ "usage": [
+  "ci = confint(res)",
+  "print(rtext(ci; digits=nothing))",
+  "display(ci)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "(required)",
+   "description": "an object obtained with confint (R classes confint.rma or list.confint.rma).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "integer to specify the number of decimal places to which the printed results should be rounded (the default is to take the value from the object).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "",
+   "default": "",
+   "description": "other arguments.",
+   "availability": "not available yet",
+   "note": "There is no catch-all argument in Julia."
+  }
+ ],
+ "details": [
+  "The output contains:",
+  "- estimate of a model coefficient or a variance/correlation parameter",
+  "- the lower confidence interval bound",
+  "- the upper confidence interval bound"
+ ],
+ "value": {
+  "summary": "rtext returns the printed text as a String; display returns nothing. R's print method does not return an object.",
+  "fields": []
+ },
+ "sections": [],
+ "note": [],
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "confint"
+ ],
+ "examples": {
+  "file": null,
+  "note": "The R help page has no examples section; see examples/rd/confint.rma.jl for printed results."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

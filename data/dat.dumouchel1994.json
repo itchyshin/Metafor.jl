@@ -1,0 +1,90 @@
+{
+  "name": "dat.dumouchel1994",
+  "title": "Nitrogen dioxide data set",
+  "description": "Nine studies investigating the effect of NO2 exposure on respiratory illness in children.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.dumouchel1994.csv",
+  "nrow": 9,
+  "ncol": 7,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study label",
+      "n_missing": 0
+    },
+    {
+      "name": "smoke",
+      "r_class": "factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "adjustment for smoking (y/n)",
+      "n_missing": 0,
+      "levels": ["no", "yes"],
+      "ordered": false
+    },
+    {
+      "name": "no2",
+      "r_class": "factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "direct measurement of NO2 concentration (y/n)",
+      "n_missing": 0,
+      "levels": ["no", "yes"],
+      "ordered": false
+    },
+    {
+      "name": "gender",
+      "r_class": "factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "adjustment for gender (y/n)",
+      "n_missing": 0,
+      "levels": ["no", "yes"],
+      "ordered": false
+    },
+    {
+      "name": "or",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "odds ratio for childhood respiratory illness",
+      "n_missing": 0
+    },
+    {
+      "name": "lower",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "lower bound of 95 percent CI",
+      "n_missing": 0
+    },
+    {
+      "name": "upper",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "upper bound of 95 percent CI",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "pulmonology", "odds ratios", "meta-regression"],
+  "details": "Hasselblad et al. (1992) investigated the effects of nitrogen dioxide (NO2) exposure on the occurrence of respiratory illness in children. Their data were picked up by DuMouchel (1994) as an illustrative example in his article on Bayesian meta-analysis, and were also part of his \"hblm\" S-Plus software package. DuMouchel's dataset differs slightly from the figures quoted by Hasselblad et al. (1992), apparently because he had additional, more detailed data available.\n\nThe data set features three study-level covariables reflecting characteristics of the study designs, namely, whether the quoted estimate had been adjusted for parents' smoking status, whether NO2 exposure had been measured directly (or presence of a gas stove in the household had been used as a proxy instead), and whether the quoted effect had been adjusted for gender. Inclusion of the covariables allows to account for the studies' design features, quantify their effects, and adjust for these.",
+  "source": "DuMouchel, W. H. (1994). Hierarchical Bayes linear models for meta-analysis. Technical Report 27, National Institute of Statistical Sciences (NISS); Research Triangle Park, NC, USA. https://www.niss.org/research/technical-reports/hierarchical-bayes-linear-models-meta-analysis-1994",
+  "source_rd": "\\source{\n   DuMouchel, W. H. (1994). Hierarchical Bayes linear models for meta-analysis. Technical Report 27, National Institute of Statistical Sciences (NISS); Research Triangle Park, NC, USA. \\verb{https://www.niss.org/research/technical-reports/hierarchical-bayes-linear-models-meta-analysis-1994}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

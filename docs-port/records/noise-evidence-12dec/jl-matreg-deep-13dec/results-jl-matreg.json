@@ -1,0 +1,784 @@
+{
+ "cases": {
+  "bldiag/NULL-argument": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "bldiag/all-NULL": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "bldiag/bigger-blocks": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "bldiag/character-arg": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "bldiag/list-arg": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "bldiag/logical": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "bldiag/nested-list-error": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "bldiag/order-permutation": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "bldiag/order-variable": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "bldiag/order-variable-chr": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "bldiag/order-wrong-length": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": "Length of the 'order' argument (3) does not correspond to the dimensions of the matrix (4x4).",
+   "r_error": "Length of the 'order' argument (3) does not correspond to the dimensions of the matrix (4x4)."
+  },
+  "bldiag/scalar-vector-matrix": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "bldiag/scalars": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "bldiag/single-matrix": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "bldiag/three-matrices-nonsquare": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "bldiag/two-matrices": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "bldiag/vector-diag": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "bldiag/with-NA": {
+   "family": "bldiag",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "blsplit/NA-cluster": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "blsplit/NA-cluster-sorted": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "blsplit/all-singletons": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "blsplit/character": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "blsplit/character-sorted": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "blsplit/dimnames": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "blsplit/err-length": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": "Length of the variable specified via 'cluster' (3) does not correspond to the dimensions of the matrix (6x6).",
+   "r_error": "Length of the variable specified via 'cluster' (3) does not correspond to the dimensions of the matrix (6x6)."
+  },
+  "blsplit/err-no-cluster": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": "Must specify the 'cluster' variable.",
+   "r_error": "Must specify the 'cluster' variable."
+  },
+  "blsplit/err-nonsquare": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": "Argument 'x' must be a symmetric matrix.",
+   "r_error": "Argument 'x' must be a symmetric matrix."
+  },
+  "blsplit/err-nonsymmetric": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": "Argument 'x' must be a symmetric matrix.",
+   "r_error": "Argument 'x' must be a symmetric matrix."
+  },
+  "blsplit/err-not-matrix": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": "Argument 'x' must be a matrix.",
+   "r_error": "Argument 'x' must be a matrix."
+  },
+  "blsplit/factor": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "blsplit/factor-sorted": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "blsplit/fun-det": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 4.8740719924848775e-15,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "blsplit/fun-diag": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "blsplit/fun-round-args": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "blsplit/fun-sum": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 4.831798682246165e-15,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "blsplit/numeric": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "blsplit/numeric-sorted": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "blsplit/single-cluster": {
+   "family": "blsplit",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cor-V": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 5.143068258028367e-14,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cor-V-formula": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 5.143068258028367e-14,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cor-V-level80": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 5.143068258028367e-14,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cor-V-ztor": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 2.6455732366834953e-14,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cor-bad-nonpd": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": "Cannot invert R[x,x] matrix.",
+   "r_error": "Cannot invert R[x,x] matrix."
+  },
+  "matreg/cor-n": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 5.3064545718322344e-14,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cor-n-formula": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 2.1105354251445815e-14,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cor-n-idx": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 5.3064545718322344e-14,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cor-n-level90": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 2.1105354251445815e-14,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cor-n-nodimnames-idx": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 5.3064545718322344e-14,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cor-n-small-n": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 9.382438964407793e-15,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cor-n-x1": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 3.817481221178755e-14,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cor-n-ztor": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 2.2493759959647324e-13,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cor-nearpd": {
+   "family": "matreg",
+   "issues": [
+    "matreg numeric: tab matreg numeric: tab[1]: got 4.720619920489777e7, R 4.72061991739322e7 (abs gap 0.030965566635131836, rel 6.559639872940961e-10)",
+    "matreg numeric: tab matreg numeric: tab[2]: got -4.9037353069651134e7, R -4.90373530374844e7 (abs gap 0.0321667343378067, rel 6.55963920263361e-10)",
+    "matreg numeric: tab matreg numeric: tab[3]: got 9.761961548095277e6, R 9.76196154169178e6 (abs gap 0.006403496488928795, rel 6.559641176192391e-10)",
+    "matreg numeric: vb matreg numeric: vb[1]: got -2.2973456161065152e13, R -2.29734561309256e13 (abs gap 30139.55078125, rel 1.3119293244118283e-9)",
+    "matreg numeric: vb matreg numeric: vb[2]: got 2.3864608338708816e13, R 2.38646083074002e13 (abs gap 31308.6171875, rel 1.3119267152518686e-9)",
+    "matreg numeric: vb matreg numeric: vb[3]: got -4.750774021520185e12, R -4.75077401528751e12 (abs gap 6232.6748046875, rel 1.3119282846608538e-9)",
+    "matreg numeric: vb matreg numeric: vb[4]: got 2.3864608338708816e13, R 2.38646083074002e13 (abs gap 31308.6171875, rel 1.3119267152518686e-9)",
+    "matreg numeric: vb matreg numeric: vb[5]: got -2.479032985249463e13, R -2.47903298199715e13 (abs gap 32523.12890625, rel 1.3119280438152473e-9)",
+    "matreg numeric: vb matreg numeric: vb[6]: got 4.935059296407671e12, R 4.93505928993323e12 (abs gap 6474.4404296875, rel 1.3119275877585447e-9)",
+    "matreg numeric: vb matreg numeric: vb[7]: got -4.750774021520185e12, R -4.75077401528751e12 (abs gap 6232.6748046875, rel 1.3119282846608538e-9)",
+    "matreg numeric: vb matreg numeric: vb[8]: got 4.935059296407671e12, R 4.93505928993323e12 (abs gap 6474.4404296875, rel 1.3119275877585447e-9)",
+    "matreg numeric: vb matreg numeric: vb[9]: got -9.824328812336675e11, R -9.82432879944786e11 (abs gap 1288.8814697265625, rel 1.3119282711700358e-9)",
+    "matreg numeric: scalar fields matreg numeric: scalar fields[1]: got 9.677342781366074e7, R 9.67734277501809e7 (abs gap 0.06347984075546265, rel 6.559635452754124e-10)",
+    "matreg numeric: scalar fields matreg numeric: scalar fields[1]: got 9.976642039552653e7, R 9.97664203300833e7 (abs gap 0.06544323265552521, rel 6.559645263306259e-10)",
+    "matreg numeric: scalar fields matreg numeric: scalar fields[1]: got -9.580569254552414e7, R -9.5805692482679e7 (abs gap 0.0628451406955719, rel 6.559645785863284e-10)",
+    "matreg numeric: scalar fields matreg numeric: scalar fields[1]: got -9.876875520157127e7, R -9.87687551367825e7 (abs gap 0.06478877365589142, rel 6.559642628497948e-10)",
+    "matreg numeric: scalar fields matreg numeric: scalar fields[1]: got -9.580569254552414e9, R -9.5805692482679e9 (abs gap 6.284513473510742, rel 6.559645163722331e-10)",
+    "matreg numeric: fit.stats matreg numeric: fit.stats[1]: got -9.580569254552414e9, R -9.5805692482679e9 (abs gap 6.284513473510742, rel 6.559645163722331e-10)",
+    "matreg numeric: coef matreg numeric: coef[1]: got 4.720619920489777e7, R 4.72061991739322e7 (abs gap 0.030965566635131836, rel 6.559639872940961e-10)",
+    "matreg numeric: coef matreg numeric: coef[2]: got -4.9037353069651134e7, R -4.90373530374844e7 (abs gap 0.0321667343378067, rel 6.55963920263361e-10)",
+    "matreg numeric: coef matreg numeric: coef[3]: got 9.761961548095277e6, R 9.76196154169178e6 (abs gap 0.006403496488928795, rel 6.559641176192391e-10)",
+    "matreg numeric: confint matreg numeric: confint[1]: got 4.720619920489777e7, R 4.72061991739322e7 (abs gap 0.030965566635131836, rel 6.559639872940961e-10)",
+    "matreg numeric: confint matreg numeric: confint[2]: got -4.9037353069651134e7, R -4.90373530374844e7 (abs gap 0.0321667343378067, rel 6.55963920263361e-10)",
+    "matreg numeric: confint matreg numeric: confint[3]: got 9.761961548095277e6, R 9.76196154169178e6 (abs gap 0.006403496488928795, rel 6.559641176192391e-10)",
+    "matreg text: confint print: confint print text differs",
+    "matreg numeric: confint matreg numeric: confint[1]: got 4.720619920489777e7, R 4.72061991739322e7 (abs gap 0.030965566635131836, rel 6.559639872940961e-10)",
+    "matreg numeric: confint matreg numeric: confint[2]: got -4.9037353069651134e7, R -4.90373530374844e7 (abs gap 0.0321667343378067, rel 6.55963920263361e-10)",
+    "matreg numeric: confint matreg numeric: confint[3]: got 9.761961548095277e6, R 9.76196154169178e6 (abs gap 0.006403496488928795, rel 6.559641176192391e-10)",
+    "matreg text: print: print text differs: line 3: port 'x1   47206199.2049  NA    NA  97    NA     NA     NA   ' | R 'x1   47206199.1739  NA    NA  97    NA     NA     NA   '",
+    "matreg text: summary: summary text differs: line 3: port 'x1   47206199.2049  NA    NA  97    NA     NA     NA   ' | R 'x1   47206199.1739  NA    NA  97    NA     NA     NA   '"
+   ],
+   "max_rel_gap": 2.1975548301580422e-16,
+   "pass": false,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cor3-V": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 5.742537936208873e-15,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cov-V": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 3.583661608502843e-13,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cov-V-means": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 4.4200099251675136e-13,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cov-n": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 2.61534914767852e-13,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/cov-n-means": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 2.61534914767852e-13,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg/err-V-dim": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": "Dimensions of 'V' (3x3) do not match the number of elements in 'R' (6).",
+   "r_error": "Dimensions of 'V' (3x3) do not match the number of elements in 'R' (6)."
+  },
+  "matreg/err-cov-ztor": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": "Cannot use a covariance matrix as input when 'ztor=TRUE'.",
+   "r_error": "Cannot use a covariance matrix as input when 'ztor=TRUE'."
+  },
+  "matreg/err-n-and-V": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": "Either 'V' or 'n' must be specified, not both.",
+   "r_error": "Either 'V' or 'n' must be specified, not both."
+  },
+  "matreg/err-n-small": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": "Cannot fit model when 'n' is equal to or less than the number of regression coefficients.",
+   "r_error": "Cannot fit model when 'n' is equal to or less than the number of regression coefficients."
+  },
+  "matreg/err-neither": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": "Either 'V' or 'n' must be specified.",
+   "r_error": "Either 'V' or 'n' must be specified."
+  },
+  "matreg/err-unknown-var": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": "Could not find variable 'zz' in the 'R' matrix.",
+   "r_error": "Could not find variable 'zz' in the 'R' matrix."
+  },
+  "matreg/err-y-in-x": {
+   "family": "matreg",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": "Variable 'y' should not be an element of 'x'.",
+   "r_error": "Variable 'y' should not be an element of 'x'."
+  },
+  "matreg_predict/err/pred/no-newmods": {
+   "family": "matreg_predict",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": "Argument 'newmods' must be specified.",
+   "r_error": "Argument 'newmods' must be specified."
+  },
+  "matreg_predict/err/pred/wrong-length": {
+   "family": "matreg_predict",
+   "issues": [],
+   "max_rel_gap": 0.0,
+   "pass": true,
+   "port_error": "Dimensions of 'newmods' (2) do not the match dimensions of the model (3).",
+   "r_error": "Dimensions of 'newmods' (2) do not the match dimensions of the model (3)."
+  },
+  "matreg_predict/pred/V/matrix-rows": {
+   "family": "matreg_predict",
+   "issues": [],
+   "max_rel_gap": 3.1706197155456104e-15,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg_predict/pred/V/vector": {
+   "family": "matreg_predict",
+   "issues": [],
+   "max_rel_gap": 3.1706197155456104e-15,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg_predict/pred/cov/vector": {
+   "family": "matreg_predict",
+   "issues": [],
+   "max_rel_gap": 1.8917575617258098e-15,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg_predict/pred/n/level90": {
+   "family": "matreg_predict",
+   "issues": [],
+   "max_rel_gap": 4.3702972057754934e-15,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg_predict/pred/n/matrix": {
+   "family": "matreg_predict",
+   "issues": [],
+   "max_rel_gap": 3.0369686861921487e-15,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg_predict/pred/n/transf-adjust": {
+   "family": "matreg_predict",
+   "issues": [],
+   "max_rel_gap": 3.0369686861921487e-15,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  },
+  "matreg_predict/pred/n/vector": {
+   "family": "matreg_predict",
+   "issues": [],
+   "max_rel_gap": 3.0369686861921487e-15,
+   "pass": true,
+   "port_error": null,
+   "r_error": null
+  }
+ },
+ "families": {
+  "bldiag": {
+   "cases": 18,
+   "fail": 0,
+   "pass": 18,
+   "r_error_cases": 1,
+   "r_error_raised": 1,
+   "r_error_text_equal": 1
+  },
+  "blsplit": {
+   "cases": 20,
+   "fail": 0,
+   "pass": 20,
+   "r_error_cases": 5,
+   "r_error_raised": 5,
+   "r_error_text_equal": 5
+  },
+  "matreg": {
+   "cases": 26,
+   "fail": 1,
+   "pass": 25,
+   "r_error_cases": 8,
+   "r_error_raised": 8,
+   "r_error_text_equal": 8
+  },
+  "matreg_predict": {
+   "cases": 9,
+   "fail": 0,
+   "pass": 9,
+   "r_error_cases": 2,
+   "r_error_raised": 2,
+   "r_error_text_equal": 2
+  }
+ },
+ "quantities": {
+  "bldiag numeric: values": {
+   "compared": 17,
+   "max_rel_gap_of_matching": 0.0,
+   "ok": 17
+  },
+  "bldiag text: storage type": {
+   "compared": 17,
+   "max_rel_gap_of_matching": 0.0,
+   "ok": 17
+  },
+  "bldiag: dimension": {
+   "compared": 17,
+   "max_rel_gap_of_matching": 0.0,
+   "ok": 17
+  },
+  "blsplit numeric: block values": {
+   "compared": 38,
+   "max_rel_gap_of_matching": 0.0,
+   "ok": 38
+  },
+  "blsplit numeric: fun results": {
+   "compared": 9,
+   "max_rel_gap_of_matching": 4.8740719924848775e-15,
+   "ok": 9
+  },
+  "blsplit text: block dimnames": {
+   "compared": 3,
+   "max_rel_gap_of_matching": 0.0,
+   "ok": 3
+  },
+  "blsplit text: names": {
+   "compared": 15,
+   "max_rel_gap_of_matching": 0.0,
+   "ok": 15
+  },
+  "blsplit: block dimension": {
+   "compared": 38,
+   "max_rel_gap_of_matching": 0.0,
+   "ok": 38
+  },
+  "blsplit: number of blocks": {
+   "compared": 15,
+   "max_rel_gap_of_matching": 0.0,
+   "ok": 15
+  },
+  "error raised where R stops": {
+   "compared": 16,
+   "max_rel_gap_of_matching": 0.0,
+   "ok": 16
+  },
+  "error text equal to R's": {
+   "compared": 16,
+   "max_rel_gap_of_matching": 0.0,
+   "ok": 16
+  },
+  "matreg numeric: coef": {
+   "compared": 18,
+   "max_rel_gap_of_matching": 9.103936139353312e-15,
+   "ok": 17
+  },
+  "matreg numeric: confint": {
+   "compared": 36,
+   "max_rel_gap_of_matching": 2.61534914767852e-13,
+   "ok": 34
+  },
+  "matreg numeric: fit.stats": {
+   "compared": 110,
+   "max_rel_gap_of_matching": 4.771486016208153e-15,
+   "ok": 109
+  },
+  "matreg numeric: logLik/AIC/BIC/sigma": {
+   "compared": 44,
+   "max_rel_gap_of_matching": 4.323198286834258e-15,
+   "ok": 44
+  },
+  "matreg numeric: predict": {
+   "compared": 28,
+   "max_rel_gap_of_matching": 4.3702972057754934e-15,
+   "ok": 28
+  },
+  "matreg numeric: scalar fields": {
+   "compared": 156,
+   "max_rel_gap_of_matching": 2.2331618809016393e-13,
+   "ok": 151
+  },
+  "matreg numeric: tab": {
+   "compared": 119,
+   "max_rel_gap_of_matching": 4.4200099251675136e-13,
+   "ok": 118
+  },
+  "matreg numeric: vb": {
+   "compared": 18,
+   "max_rel_gap_of_matching": 9.382438964407793e-15,
+   "ok": 17
+  },
+  "matreg text: confint print": {
+   "compared": 18,
+   "max_rel_gap_of_matching": 0.0,
+   "ok": 17
+  },
+  "matreg text: predict print": {
+   "compared": 7,
+   "max_rel_gap_of_matching": 0.0,
+   "ok": 7
+  },
+  "matreg text: print": {
+   "compared": 18,
+   "max_rel_gap_of_matching": 0.0,
+   "ok": 17
+  },
+  "matreg text: row names": {
+   "compared": 18,
+   "max_rel_gap_of_matching": 0.0,
+   "ok": 18
+  },
+  "matreg text: summary": {
+   "compared": 18,
+   "max_rel_gap_of_matching": 0.0,
+   "ok": 17
+  },
+  "matreg text: test": {
+   "compared": 18,
+   "max_rel_gap_of_matching": 0.0,
+   "ok": 18
+  }
+ },
+ "tol_det": {
+  "rtol": 1.0e-10,
+  "atol": 1.0e-12
+ }
+}

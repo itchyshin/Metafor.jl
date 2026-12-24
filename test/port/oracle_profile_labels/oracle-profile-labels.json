@@ -1,0 +1,235 @@
+{
+  "meta": {
+    "R": "R version 4.6.0 (2026-04-24)",
+    "metafor": "5.3.4"
+  },
+  "cases": {
+    "uni": [
+      {
+        "xlab": "expression(paste(tau^2, \" Value\"))",
+        "ylab": "Restricted Log-Likelihood",
+        "main": "expression(paste(\"Profile Plot for \", tau^2))"
+      }
+    ],
+    "uni.sqrt": [
+      {
+        "xlab": "expression(paste(tau, \" Value\"))",
+        "ylab": "Restricted Log-Likelihood",
+        "main": "expression(paste(\"Profile Plot for \", tau))"
+      }
+    ],
+    "uni.exp": [
+      {
+        "xlab": "expression(paste(tau^2, \" Value\"))",
+        "ylab": "Restricted Likelihood",
+        "main": "expression(paste(\"Profile Plot for \", tau^2))"
+      }
+    ],
+    "uni.ml.exp": [
+      {
+        "xlab": "expression(paste(tau^2, \" Value\"))",
+        "ylab": "Likelihood",
+        "main": "expression(paste(\"Profile Plot for \", tau^2))"
+      }
+    ],
+    "ls.q1": [
+      {
+        "xlab": "expression(paste(alpha, \" Value\"))",
+        "ylab": "Restricted Log-Likelihood",
+        "main": "expression(paste(\"Profile Plot for \", alpha))"
+      }
+    ],
+    "ls.q2": [
+      {
+        "xlab": "alpha[1] ~ \"Value\"",
+        "ylab": "Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ alpha[1]"
+      },
+      {
+        "xlab": "alpha[2] ~ \"Value\"",
+        "ylab": "Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ alpha[2]"
+      }
+    ],
+    "ls.q2.alpha2": [
+      {
+        "xlab": "alpha[2] ~ \"Value\"",
+        "ylab": "Restricted Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ alpha[2]"
+      }
+    ],
+    "ls.q2.exp": [
+      {
+        "xlab": "alpha[1] ~ \"Value\"",
+        "ylab": "Restricted Likelihood",
+        "main": "\"Profile Plot for\" ~ alpha[1]"
+      }
+    ],
+    "sel.d1": [
+      {
+        "xlab": "expression(paste(tau^2, \" Value\"))",
+        "ylab": "Log-Likelihood",
+        "main": "expression(paste(\"Profile Plot for \", tau^2))"
+      },
+      {
+        "xlab": "expression(paste(delta, \" Value\"))",
+        "ylab": "Log-Likelihood",
+        "main": "expression(paste(\"Profile Plot for \", delta))"
+      }
+    ],
+    "sel.d1.tau2": [
+      {
+        "xlab": "expression(paste(tau^2, \" Value\"))",
+        "ylab": "Log-Likelihood",
+        "main": "expression(paste(\"Profile Plot for \", tau^2))"
+      }
+    ],
+    "sel.d1.delta": [
+      {
+        "xlab": "expression(paste(delta, \" Value\"))",
+        "ylab": "Log-Likelihood",
+        "main": "expression(paste(\"Profile Plot for \", delta))"
+      }
+    ],
+    "sel.d2": [
+      {
+        "xlab": "expression(paste(tau^2, \" Value\"))",
+        "ylab": "Log-Likelihood",
+        "main": "expression(paste(\"Profile Plot for \", tau^2))"
+      },
+      {
+        "xlab": "delta[1] ~ \"Value\"",
+        "ylab": "Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ delta[1]"
+      },
+      {
+        "xlab": "delta[2] ~ \"Value\"",
+        "ylab": "Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ delta[2]"
+      }
+    ],
+    "sel.d2.delta2": [
+      {
+        "xlab": "delta[2] ~ \"Value\"",
+        "ylab": "Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ delta[2]"
+      }
+    ],
+    "mv2": [
+      {
+        "xlab": "sigma[1]^2 ~ \"Value\"",
+        "ylab": "Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ sigma[1]^2"
+      },
+      {
+        "xlab": "sigma[2]^2 ~ \"Value\"",
+        "ylab": "Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ sigma[2]^2"
+      }
+    ],
+    "mv2.sigma2.2": [
+      {
+        "xlab": "sigma[2]^2 ~ \"Value\"",
+        "ylab": "Restricted Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ sigma[2]^2"
+      }
+    ],
+    "mv2.sigma2.1": [
+      {
+        "xlab": "sigma[1]^2 ~ \"Value\"",
+        "ylab": "Restricted Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ sigma[1]^2"
+      }
+    ],
+    "mv2.fixed": [
+      {
+        "xlab": "sigma[2]^2 ~ \"Value\"",
+        "ylab": "Restricted Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ sigma[2]^2"
+      }
+    ],
+    "mv2.exp": [
+      {
+        "xlab": "sigma[1]^2 ~ \"Value\"",
+        "ylab": "Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ sigma[1]^2"
+      },
+      {
+        "xlab": "sigma[2]^2 ~ \"Value\"",
+        "ylab": "Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ sigma[2]^2"
+      }
+    ],
+    "mv2.sigma2.2.exp": [
+      {
+        "xlab": "sigma[2]^2 ~ \"Value\"",
+        "ylab": "Restricted Likelihood",
+        "main": "\"Profile Plot for\" ~ sigma[2]^2"
+      }
+    ],
+    "mv1": [
+      {
+        "xlab": "expression(paste(sigma^2, \" Value\"))",
+        "ylab": "Restricted Log-Likelihood",
+        "main": "expression(paste(\"Profile Plot for \", sigma^2))"
+      }
+    ],
+    "mv1.exp": [
+      {
+        "xlab": "expression(paste(sigma^2, \" Value\"))",
+        "ylab": "Restricted Likelihood",
+        "main": "expression(paste(\"Profile Plot for \", sigma^2))"
+      }
+    ],
+    "hcs": [
+      {
+        "xlab": "tau[1]^2 ~ \"Value\"",
+        "ylab": "Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ tau[1]^2"
+      },
+      {
+        "xlab": "tau[2]^2 ~ \"Value\"",
+        "ylab": "Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ tau[2]^2"
+      },
+      {
+        "xlab": "expression(paste(rho, \" Value\"))",
+        "ylab": "Log-Likelihood",
+        "main": "expression(paste(\"Profile Plot for \", rho))"
+      }
+    ],
+    "hcs.tau2.2": [
+      {
+        "xlab": "tau[2]^2 ~ \"Value\"",
+        "ylab": "Restricted Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ tau[2]^2"
+      }
+    ],
+    "hcs.rho": [
+      {
+        "xlab": "expression(paste(rho, \" Value\"))",
+        "ylab": "Restricted Log-Likelihood",
+        "main": "expression(paste(\"Profile Plot for \", rho))"
+      }
+    ],
+    "hcs.fixed": [
+      {
+        "xlab": "tau[2]^2 ~ \"Value\"",
+        "ylab": "Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ tau[2]^2"
+      },
+      {
+        "xlab": "expression(paste(rho, \" Value\"))",
+        "ylab": "Log-Likelihood",
+        "main": "expression(paste(\"Profile Plot for \", rho))"
+      }
+    ],
+    "hcs.fixed.tau2.2": [
+      {
+        "xlab": "tau[2]^2 ~ \"Value\"",
+        "ylab": "Restricted Log-Likelihood",
+        "main": "\"Profile Plot for\" ~ tau[2]^2"
+      }
+    ]
+  }
+}

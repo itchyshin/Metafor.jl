@@ -1,0 +1,23 @@
+{
+ "_note": "20 Dec 2026 (lane jl-n-perm): rule R1 entry for one row of the argument sweep of permutest (record argsweep_permutest_fresh), measured afresh on the current arithmetic of the port. It replaces the entry of setaside_wire.json for the same case, which gen.jl withdraws (the pinned wire is not edited). The build STOPS unless this file holds exactly this one entry under rule R1 and its r1-ratio-table.tsv gives, for every failing number of the case, 20 seeds, a ratio (R's largest own movement / gap between Julia and R) of at least 1 and the verdict FOUND.",
+ "additions": {
+  "permutest": {
+   "cases": {
+    "argsweep_permutest_fresh": [
+     {
+      "case": "permutest.rma.ls::att",
+      "rule": "R1",
+      "evidence": [
+       "records/setaside-evidence-20dec/r1-n/r1-ratio-table.tsv",
+       "records/setaside-evidence-20dec/r1-n/r1-permutest-ls-att.R",
+       "records/setaside-evidence-20dec/r1-n/r1-permutest-ls-att-R.json",
+       "records/setaside-evidence-20dec/r1-n/make_r1_table.py",
+       "records/setaside-evidence-20dec/r1-n/port-att-bc7f90fe.txt"
+      ],
+      "note": "permutest(x, iter = 10, att = 2) on the location-scale fit rma.uni(yi, vi, scale = ~ ablat + yrc) of dat.bcg (log risk ratio; yrc = year - 1966). 6 failing numbers (se_alpha[1], zval_alpha[1], ci_lb_alpha[1], ci_ub_alpha[1], QS[1], QS_perm[1]), all of the observed fit, none a permutation p-value. The tightest (QS[1]): gap between Julia and R 2.75e-08, R's own largest movement over seeds 1 to 20 (inputs multiplied by 1 + 1e-12 u) 3.14e-08, that is 1.14 times the gap; every failing number has a ratio of at least 1 (1.14). The sweep gives the port yi and vi with 15 significant digits and R the full numbers; R given the same 15-digit inputs returns the port's numbers to 15 significant digits (last column of the table). Rule R1 as the owner ruled it (R unstable under the 20-seed relative 1e-12 jitter, with movement / gap of at least 1). Measured on 20 Dec 2026 with the current port values; the earlier entry for this case was measured on earlier arithmetic and is withdrawn."
+     }
+    ]
+   }
+  }
+ }
+}

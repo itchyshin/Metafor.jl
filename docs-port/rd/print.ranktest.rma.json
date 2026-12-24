@@ -1,0 +1,67 @@
+{
+ "topic": "print.ranktest.rma",
+ "title": "Print Method for 'ranktest' Objects",
+ "r_functions": [
+  "print.ranktest"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "rtext_ranktest",
+    "r_name": "print.ranktest",
+    "signature": "rtext_ranktest(x; digits=nothing)"
+   }
+  ]
+ },
+ "description": "Function that prints objects of class \"ranktest\".",
+ "usage": [
+  "rtext_ranktest(x; digits=nothing)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "an object of class \"ranktest\" obtained with ranktest.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "integer to specify the number of decimal places to which the printed results should be rounded (the default is to take the value from the object).",
+   "availability": "available",
+   "note": "nothing means the digits stored in the object (R: x$digits)."
+  },
+  {
+   "r_name": "...",
+   "native_name": "(none)",
+   "default": "nothing",
+   "description": "other arguments.",
+   "availability": "available",
+   "note": "Only the explicit arguments listed here are accepted."
+  }
+ ],
+ "details": [
+  "The output contains the estimate of Kendall's tau rank correlation coefficient and the matching p-value for the test of whether the true tau equals zero.",
+  "In Julia, rtext_ranktest gives back the text written by R's print method, and print(rtext_ranktest(x)) displays it."
+ ],
+ "value": {
+  "summary": "The R function does not return an object; rtext_ranktest returns the printed text as a string.",
+  "fields": []
+ },
+ "sections": [],
+ "note": null,
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "ranktest"
+ ],
+ "examples": {
+  "file": null,
+  "note": "The R help page has no examples section for this topic."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

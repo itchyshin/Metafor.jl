@@ -1,0 +1,134 @@
+# documented per-quantity overrides for the methods suite: OVER[(call id or "*", path)] = (rtol, atol)
+# All entries are rma.ls location-scale results. alpha is estimated with nlminb as in R (the PORT routine DRMNF), so everything
+# that depends on alpha alone agrees with R to 1e-8 or better on both test systems. Two kinds of entries remain
+# (see PROVENANCE-rma-methods.md):
+#   (id, "*")   1e-7: where nlminb stops on a flat likelihood depends on the last bits of the objective (a relative change of
+#               1e-16 moves alpha by up to 3e-8, measured), so 1e-8 cannot hold on every system.
+#   (id, path)  results that use the numerical Hessian of the scale part (vcov of alpha, its standard errors, Wald tests,
+#               intervals of predicted tau^2): 2 x the larger of the gaps measured on arm64 macOS and x86_64 Linux, rounded up,
+#               never above the old value.
+# Every tolerance is at or below the value it replaces (old values in the comments).
+const OVER = Dict{Tuple{String,String},Tuple{Float64,Float64}}(
+    ("anova-Za-Z", "*") => (1e-7, 1e-10),   # was 3.8e-4
+    ("anova-Za-Z", "result.QS") => (2.7e-4, 1e-10),   # numerical Hessian; measured 1.35e-04 (arm64 macOS), 4.14e-06 (x86_64 Linux)
+    ("anova-Za-Z", "result.se") => (1.4e-4, 1e-10),   # numerical Hessian; measured 6.73e-05 (arm64 macOS), 2.04e-06 (x86_64 Linux)
+    ("anova-Za-Z", "result.zval") => (1.4e-4, 1e-10),   # numerical Hessian; measured 6.73e-05 (arm64 macOS), 2.07e-06 (x86_64 Linux)
+    ("anova-Za-Z", "result.pval") => (1e-6, 1e-10),   # numerical Hessian; measured 4.96e-07 (arm64 macOS), 1.53e-08 (x86_64 Linux)
+    ("anova-Za-Z", "result.QSp") => (1e-6, 1e-10),   # numerical Hessian; measured 4.96e-07 (arm64 macOS), 1.53e-08 (x86_64 Linux)
+    ("anova-Za-Z-int", "*") => (1e-7, 1e-10),   # was 2e-3
+    ("anova-Za-Z-int", "result.QS") => (1.6e-3, 1e-10),   # numerical Hessian; measured 5.09e-04 (arm64 macOS), 8.00e-04 (x86_64 Linux)
+    ("anova-Za-Z-int", "result.se") => (8e-4, 1e-10),   # numerical Hessian; measured 2.54e-04 (arm64 macOS), 4.00e-04 (x86_64 Linux)
+    ("anova-Za-Z-int", "result.zval") => (8e-4, 1e-10),   # numerical Hessian; measured 2.54e-04 (arm64 macOS), 4.00e-04 (x86_64 Linux)
+    ("anova-Za-Z-int", "result.pval") => (2e-6, 1e-10),   # numerical Hessian; measured 6.33e-07 (arm64 macOS), 9.96e-07 (x86_64 Linux)
+    ("anova-Za-Z-int", "result.QSp") => (2e-6, 1e-10),   # numerical Hessian; measured 6.33e-07 (arm64 macOS), 9.96e-07 (x86_64 Linux)
+    ("anova-Za-Z-rhs", "*") => (1e-7, 1e-10),   # was 3.9e-4
+    ("anova-Za-Z-rhs", "result.QS") => (2.7e-4, 1e-10),   # numerical Hessian; measured 1.35e-04 (arm64 macOS), 4.09e-06 (x86_64 Linux)
+    ("anova-Za-Z-rhs", "result.se") => (1.4e-4, 1e-10),   # numerical Hessian; measured 6.73e-05 (arm64 macOS), 2.04e-06 (x86_64 Linux)
+    ("anova-Za-Z-rhs", "result.zval") => (1.4e-4, 1e-10),   # numerical Hessian; measured 6.73e-05 (arm64 macOS), 2.04e-06 (x86_64 Linux)
+    ("anova-Za-Z-rhs", "result.pval") => (1.7e-5, 1e-10),   # numerical Hessian; measured 8.04e-06 (arm64 macOS), 2.44e-07 (x86_64 Linux)
+    ("anova-Za-Z-rhs", "result.QSp") => (1.7e-5, 1e-10),   # numerical Hessian; measured 8.04e-06 (arm64 macOS), 2.44e-07 (x86_64 Linux)
+    ("anova-Za-ls", "*") => (1e-7, 1e-10),   # was 3.8e-4
+    ("anova-Za-ls", "result.QS") => (2.7e-4, 1e-10),   # numerical Hessian; measured 1.35e-04 (arm64 macOS), 4.14e-06 (x86_64 Linux)
+    ("anova-Za-ls", "result.QSp") => (1e-6, 1e-10),   # numerical Hessian; measured 4.96e-07 (arm64 macOS), 1.53e-08 (x86_64 Linux)
+    ("anova-btt-adjust-ls_REML", "*") => (1e-7, 1e-10),   # was 1.1e-7
+    ("anova-btt-adjust-ls_knha", "*") => (1e-7, 1e-10),   # was 1.7e-7
+    ("anova-btt-digits-ls_REML", "*") => (1e-7, 1e-10),   # was 1.1e-7
+    ("anova-btt-digits-ls_knha", "*") => (1e-7, 1e-10),   # was 1.7e-7
+    ("anova-btt1-ls_REML", "*") => (1e-7, 1e-10),   # was 2e-7
+    ("anova-btt1-ls_knha", "*") => (1e-7, 1e-10),   # was 1.4e-7
+    ("anova-btt2-ls_REML", "*") => (1e-7, 1e-10),   # was 1.1e-7
+    ("anova-btt2-ls_knha", "*") => (1e-7, 1e-10),   # was 1.7e-7
+    ("anova-btt23-ls_REML", "*") => (1e-7, 1e-10),   # was 1.1e-7
+    ("anova-btt23-ls_knha", "*") => (1e-7, 1e-10),   # was 1.7e-7
+    ("anova-ls-X-mat", "*") => (1e-7, 1e-10),   # was 1.8e-6
+    ("anova-omni-ls_REML", "*") => (1e-7, 1e-10),   # was 1.1e-7
+    ("anova-omni-ls_knha", "*") => (1e-7, 1e-10),   # was 1.7e-7
+    ("coef-ls_REML", "*") => (1e-7, 1e-10),   # was 7.9e-6
+    ("coef-ls_scale_only", "*") => (1e-7, 1e-10),   # was 8.1e-6
+    ("confint-alpha1-ls_ML", "*") => (1e-7, 1e-10),   # was 7.3e-7
+    ("confint-alpha1-ls_scale_only", "*") => (1e-7, 1e-10),   # was 1.3e-6
+    ("confint-alpha2-ls_REML", "*") => (1e-7, 1e-10),   # was 7.9e-6
+    ("confint-alpha2-ls_scale_only", "*") => (1e-7, 1e-10),   # was 8.1e-6
+    ("confint-fixed-ls_ML", "*") => (1e-7, 1e-10),   # was 2.2e-7
+    ("confint-fixed-ls_REML", "*") => (1e-7, 1e-10),   # was 1.9e-7
+    ("confint-fixed-ls_scale_only", "*") => (1e-7, 1e-10),   # was 1e-7
+    ("confint-ls_scale_only", "*") => (1e-7, 1e-10),   # was 8.1e-6
+    ("fitted-ls_REML", "*") => (1e-7, 1e-10),   # was 1e-7
+    ("fitted-ls_scale_only", "*") => (1e-7, 1e-10),   # was 1e-7
+    ("predict-ls-intercept0", "*") => (1e-7, 1e-10),   # was 2.7e-7
+    ("predict-ls-newscale-wrong", "*") => (1e-7, 1e-10),   # was 2.9e-4
+    ("predict-ls-newscale-wrong", "result.ci.ub") => (2.1e-4, 1e-10),   # numerical Hessian; measured 1.01e-04 (arm64 macOS), 3.04e-06 (x86_64 Linux)
+    ("predict-ls-newscale-wrong", "result.se") => (1.3e-4, 1e-10),   # numerical Hessian; measured 6.11e-05 (arm64 macOS), 1.84e-06 (x86_64 Linux)
+    ("predict-ls-newscale-wrong", "result.ci.lb") => (8.8e-5, 1e-10),   # numerical Hessian; measured 4.39e-05 (arm64 macOS), 1.32e-06 (x86_64 Linux)
+    ("predict-ls-scale-only", "*") => (1e-7, 1e-10),   # was 1e-7
+    ("predict-ls-scale-only-ns", "*") => (1e-7, 1e-10),   # was 3.9e-3
+    ("predict-ls-scale-only-ns", "result.ci.ub") => (3.2e-3, 1e-10),   # numerical Hessian; measured 9.92e-04 (arm64 macOS), 1.57e-03 (x86_64 Linux)
+    ("predict-ls-scale-only-ns", "result.se") => (7.2e-4, 1e-10),   # numerical Hessian; measured 2.29e-04 (arm64 macOS), 3.60e-04 (x86_64 Linux)
+    ("predict-ls-scale-only-ns", "result.ci.lb") => (5.4e-4, 1e-10),   # numerical Hessian; measured 1.70e-04 (arm64 macOS), 2.67e-04 (x86_64 Linux)
+    ("predict-ls_ML", "*") => (1e-7, 1e-10),   # was 1.7e-6
+    ("predict-ls_REML", "*") => (1e-7, 1e-10),   # was 2.1e-6
+    ("predict-ls_knha", "*") => (1e-7, 1e-10),   # was 8.7e-7
+    ("predict-nm-ls_ML", "*") => (1e-7, 1e-10),   # was 1.9e-7
+    ("predict-nm-ls_REML", "*") => (1e-7, 1e-10),   # was 1e-7
+    ("predict-nm-ls_knha", "*") => (1e-7, 1e-10),   # was 1e-7
+    ("predict-nmns-addx-ls_ML", "*") => (1e-7, 1e-10),   # was 1.8e-7
+    ("predict-nmns-addx-ls_REML", "*") => (1e-7, 1e-10),   # was 6.3e-7
+    ("predict-nmns-addx-ls_knha", "*") => (1e-7, 1e-10),   # was 6.3e-7
+    ("predict-nmns-exp-ls_ML", "*") => (1e-7, 1e-10),   # was 1.7e-7
+    ("predict-nmns-exp-ls_REML", "*") => (1e-7, 1e-10),   # was 1e-7
+    ("predict-nmns-exp-ls_knha", "*") => (1e-7, 1e-10),   # was 1e-7
+    ("predict-nmns-ls_ML", "*") => (1e-7, 1e-10),   # was 1.9e-7
+    ("predict-nmns-ls_REML", "*") => (1e-7, 1e-10),   # was 1e-6
+    ("predict-nmns-ls_knha", "*") => (1e-7, 1e-10),   # was 9.6e-7
+    ("predict-nmns-pitype-ls_ML", "*") => (1e-7, 1e-10),   # was 1.8e-7
+    ("predict-nmns-pitype-ls_REML", "*") => (1e-7, 1e-10),   # was 2.9e-7
+    ("predict-nmns-pitype-ls_knha", "*") => (1e-7, 1e-10),   # was 2.9e-7
+    ("predict-ns-ls_ML", "*") => (1e-7, 1e-10),   # was 7.3e-7
+    ("predict-ns-ls_ML", "result.ci.ub") => (1.4e-7, 1e-10),   # numerical Hessian; measured < 1e-8 (arm64 macOS), 6.80e-08 (x86_64 Linux)
+    ("predict-ns-ls_ML", "result.se") => (1.1e-7, 1e-10),   # numerical Hessian; measured < 1e-8 (arm64 macOS), 5.41e-08 (x86_64 Linux)
+    ("predict-ns-ls_REML", "*") => (1e-7, 1e-10),   # was 2.9e-3
+    ("predict-ns-ls_REML", "result.ci.ub") => (2.1e-3, 1e-10),   # numerical Hessian; measured 1.02e-03 (arm64 macOS), 3.02e-05 (x86_64 Linux)
+    ("predict-ns-ls_REML", "result.se") => (1.2e-4, 1e-10),   # numerical Hessian; measured 5.76e-05 (arm64 macOS), 1.73e-06 (x86_64 Linux)
+    ("predict-ns-ls_REML", "result.ci.lb") => (7.8e-5, 1e-10),   # numerical Hessian; measured 3.88e-05 (arm64 macOS), 1.17e-06 (x86_64 Linux)
+    ("predict-ns-ls_knha", "*") => (1e-7, 1e-10),   # was 1.1e-3
+    ("predict-ns-ls_knha", "result.ci.ub") => (7.2e-4, 1e-10),   # numerical Hessian; measured 3.59e-04 (arm64 macOS), 1.12e-05 (x86_64 Linux)
+    ("predict-ns-ls_knha", "result.se") => (1.2e-4, 1e-10),   # numerical Hessian; measured 5.76e-05 (arm64 macOS), 1.73e-06 (x86_64 Linux)
+    ("predict-ns-ls_knha", "result.ci.lb") => (8.1e-5, 1e-10),   # numerical Hessian; measured 4.02e-05 (arm64 macOS), 1.21e-06 (x86_64 Linux)
+    ("residuals-cholesky-ls_REML", "*") => (1e-7, 1e-10),   # was 1.6e-7
+    ("residuals-cholesky-ls_scale_only", "*") => (1e-7, 1e-10),   # was 1.7e-7
+    ("residuals-pearson-ls_REML", "*") => (1e-7, 1e-10),   # was 1.6e-7
+    ("residuals-pearson-ls_scale_only", "*") => (1e-7, 1e-10),   # was 1.7e-7
+    ("residuals-response-ls_REML", "*") => (1e-7, 1e-10),   # was 1e-7
+    ("residuals-response-ls_scale_only", "*") => (1e-7, 1e-10),   # was 1.5e-7
+    ("residuals-rstandard-ls_REML", "*") => (1e-7, 1e-10),   # was 1.6e-7
+    ("residuals-rstandard-ls_scale_only", "*") => (1e-7, 1e-10),   # was 1.7e-7
+    ("vcov-alpha-ls_REML", "*") => (1e-7, 1e-10),   # was 3.9e-4
+    ("vcov-alpha-ls_REML", "result") => (2.7e-4, 1e-10),   # numerical Hessian; measured 1.35e-04 (arm64 macOS), 4.08e-06 (x86_64 Linux)
+    ("vcov-alpha-ls_scale_only", "*") => (1e-7, 1e-10),   # was 2e-3
+    ("vcov-alpha-ls_scale_only", "result") => (1.6e-3, 1e-10),   # numerical Hessian; measured 5.08e-04 (arm64 macOS), 7.99e-04 (x86_64 Linux)
+    ("vcov-beta-ls_REML", "*") => (1e-7, 1e-10),   # was 1.7e-7
+    ("vcov-beta-ls_scale_only", "*") => (1e-7, 1e-10),   # was 1e-7
+    ("vcov-fitted-ls_REML", "*") => (1e-7, 1e-10),   # was 4e-7
+    ("vcov-fitted-ls_scale_only", "*") => (1e-7, 1e-10),   # was 1e-7
+    ("vcov-fixed-ls_REML", "*") => (1e-7, 1e-10),   # was 3.9e-4
+    ("vcov-fixed-ls_REML", "result.alpha") => (2.7e-4, 1e-10),   # numerical Hessian; measured 1.35e-04 (arm64 macOS), 4.08e-06 (x86_64 Linux)
+    ("vcov-fixed-ls_scale_only", "*") => (1e-7, 1e-10),   # was 2e-3
+    ("vcov-fixed-ls_scale_only", "result.alpha") => (1.6e-3, 1e-10),   # numerical Hessian; measured 5.08e-04 (arm64 macOS), 7.99e-04 (x86_64 Linux)
+    ("vcov-ls_REML", "*") => (1e-7, 1e-10),   # was 3.9e-4
+    ("vcov-ls_REML", "result.alpha") => (2.7e-4, 1e-10),   # numerical Hessian; measured 1.35e-04 (arm64 macOS), 4.08e-06 (x86_64 Linux)
+    ("vcov-ls_scale_only", "*") => (1e-7, 1e-10),   # was 2e-3
+    ("vcov-ls_scale_only", "result.alpha") => (1.6e-3, 1e-10),   # numerical Hessian; measured 5.08e-04 (arm64 macOS), 7.99e-04 (x86_64 Linux)
+    ("vcov-marginal-ls_REML", "*") => (1e-7, 1e-10),   # was 2.4e-7
+    ("vcov-marginal-ls_scale_only", "*") => (1e-7, 1e-10),   # was 1e-7
+    ("vcov-obs-ls_REML", "*") => (1e-7, 1e-10),   # was 2.4e-7
+    ("vcov-obs-ls_scale_only", "*") => (1e-7, 1e-10),   # was 1e-7
+    ("vcov-resid-ls_REML", "*") => (1e-7, 1e-10),   # was 4e-7
+    ("vcov-resid-ls_scale_only", "*") => (1e-7, 1e-10),   # was 1e-7
+    ("weights-diagonal-ls_REML", "*") => (1e-7, 1e-10),   # was 1.4e-7
+    ("weights-diagonal-ls_scale_only", "*") => (1e-7, 1e-10),   # was 1e-7
+    ("weights-matrix-ls_REML", "*") => (1e-7, 1e-10),   # was 2.4e-7
+    ("weights-matrix-ls_scale_only", "*") => (1e-7, 1e-10),   # was 1e-7
+    # NEW entry (the only one): this call failed before nlminb was translated (NaN bounds); it now agrees to 2.8e-8 on
+    # x86_64 Linux and to 1e-8 on arm64 macOS, which is the rounding sensitivity described above
+    ("confint-ls_REML", "*") => (1e-7, 1e-10),
+)

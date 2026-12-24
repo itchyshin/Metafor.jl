@@ -1,0 +1,82 @@
+{
+ "topic": "methods.confint.rma",
+ "title": "Methods for confint.rma Objects",
+ "r_functions": [
+  "as.data.frame.confint.rma",
+  "as.data.frame.list.confint.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "as_data_frame_confint",
+    "r_name": "as.data.frame.confint.rma",
+    "signature": "as_data_frame_confint(x::Confint; fixed=x.fixed !== nothing, random=x.random !== nothing)"
+   },
+   {
+    "native_name": "as_data_frame_list_confint",
+    "r_name": "as.data.frame.list.confint.rma",
+    "signature": "as_data_frame_list_confint(x::RmaList)"
+   }
+  ]
+ },
+ "description": "Helper methods for the two kinds of result that confint() gives back for a fitted model, R classes \"confint.rma\" and \"list.confint.rma\".",
+ "usage": [
+  "as_data_frame_confint(x::Confint; fixed=x.fixed !== nothing, random=x.random !== nothing)",
+  "as_data_frame_list_confint(x::RmaList)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "an object returned by confint() for a fitted model (R class \"confint.rma\") or a list of such objects, as returned by confint() for models with several variance components (R class \"list.confint.rma\").",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "other arguments.",
+   "availability": "not available yet",
+   "note": "No other arguments are accepted."
+  },
+  {
+   "r_name": null,
+   "native_name": "fixed",
+   "default": "x.fixed !== nothing",
+   "description": "include the table for the fixed effects (only for as_data_frame_confint).",
+   "availability": "available",
+   "note": "Native argument."
+  },
+  {
+   "r_name": null,
+   "native_name": "random",
+   "default": "x.random !== nothing",
+   "description": "include the table for the variance components (only for as_data_frame_confint).",
+   "availability": "available",
+   "note": "Native argument."
+  }
+ ],
+ "details": [
+  "The tables returned by confint() are stacked into one table. The columns are estimate, ci.lb, and ci.ub, and each parameter has one row (row names as in R)."
+ ],
+ "value": {
+  "summary": "An RArray (matrix with row and column names, comparable to an R data frame); nothing when no table is selected.",
+  "fields": []
+ },
+ "sections": [],
+ "note": null,
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "confint",
+  "as_data_frame"
+ ],
+ "examples": {
+  "file": "examples/rd/methods.confint.rma.jl",
+  "note": "Translation of the examples section of the R help page."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

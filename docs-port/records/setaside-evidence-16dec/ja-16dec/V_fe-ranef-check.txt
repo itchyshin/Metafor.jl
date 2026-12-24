@@ -1,0 +1,7 @@
+V_fe/ranef (record rma_mv_fits_fresh): the 30-minute check of 16 Dec 2026
+Case: rma.mv fit with method = "FE" (no random effects), dat.konstantopoulos2011; the operation is ranef().
+R (live, 4.6.0, metafor 5.3-4; V_fe-ranef-R.R and .out): ranef() returns NULL. The fit stores sigma2 = 0 and withS = FALSE, so ranef.rma.mv builds no element and returns its initial NULL.
+Julia (V_fe-ranef-julia.jl and .out): ranef() returns nothing, Julia's NULL. No error, no value; the result is R's result.
+Where the case fails: the fits harness stores R's NULL as an empty list, so the stored oracle holds no element to compare with, and the runner reports "oracle holds no comparable element (harness limit)" with 0 numbers compared (a run of this case alone on the 16 Dec package: pass false, issues as quoted, port error null).
+Conclusion: R's own output (NULL) is the cause; the port's output is the same as R's. The failure is a limit of the comparison harness, not a port difference.
+Companion case V_fe/blup: R stops (no applicable method for blup on rma.mv); the port gives the same error text; it is a pass in the record.

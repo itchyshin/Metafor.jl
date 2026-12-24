@@ -1,0 +1,129 @@
+{
+ "topic": "hc",
+ "title": "Meta-Analysis based on the Method by Henmi and Copas (2010)",
+ "r_functions": [
+  "hc",
+  "hc.rma.uni"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "hc",
+    "r_name": "hc.rma.uni",
+    "signature": "hc(object; transf=nothing, targs=nothing, control=nothing)"
+   },
+   {
+    "native_name": "rtext_hc",
+    "r_name": "print.hc.rma.uni",
+    "signature": "rtext_hc(x; digits=nothing)"
+   }
+  ]
+ },
+ "description": "Computes the pooled estimate, with its confidence interval, that the approach of Henmi and Copas (2010) gives for a random-effects model.",
+ "usage": [
+  "hc(object; transf=nothing, targs=nothing, control=nothing)",
+  "rtext_hc(x; digits=nothing)",
+  "hc(res)",
+  "hc(res; transf=exp)",
+  "print(rtext_hc(hc(res)))"
+ ],
+ "arguments": [
+  {
+   "r_name": "object",
+   "native_name": "object",
+   "default": null,
+   "description": "A fitted rma_uni model without moderators.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits (in rtext_hc)",
+   "default": "nothing",
+   "description": "Optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the value is taken from the object.",
+   "availability": "available",
+   "note": "hc itself takes no digits in Julia; give it when printing: rtext_hc(res; digits=2). Without it, 4 decimals are used."
+  },
+  {
+   "r_name": "transf",
+   "native_name": "transf",
+   "default": "nothing",
+   "description": "Optional function to transform the estimate and the corresponding interval bounds (for example transf=exp; see also transf). If unspecified, no transformation is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "targs",
+   "native_name": "targs",
+   "default": "nothing",
+   "description": "Optional arguments needed by the function given to transf.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "control",
+   "native_name": "control",
+   "default": "nothing",
+   "description": "Control values for the iterative algorithm (Dict or NamedTuple with tol and maxiter). If unspecified, default values are used. See Note.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "Other arguments.",
+   "availability": "not available yet",
+   "note": "No extra keywords are taken."
+  }
+ ],
+ "details": [
+  "The model passed via object must contain no moderators, which means an equal-effects or a random-effects model.",
+  "The usual way of fitting a random-effects model is weighted estimation with inverse-variance weights. Under it, small and large studies receive more and more similar weights as heterogeneity grows. The pooled estimate can then become increasingly biased under some forms of publication bias, namely those in which smaller studies on one side of the funnel plot are missing. The method of Henmi and Copas (2010) counters this problem. Its pooled estimate uses the inverse-variance weights of an equal-effects model, which do not depend on the amount of heterogeneity. Heterogeneity is still estimated (with the DerSimonian-Laird estimator), and it enters both the pooled estimate's standard error and its confidence interval.",
+  "For now, hc handles only rma_uni fits. It therefore serves as a sensitivity analysis to run once the model has been fitted with rma_uni."
+ ],
+ "value": {
+  "summary": "An object of class \"hc.rma.uni\" in R; here a Dict{String,Any} keyed by R's element names. Print it with print(rtext_hc(res)).",
+  "fields": [
+   {
+    "r_name": "beta",
+    "native_name": "res[\"beta\"]",
+    "description": "The pooled estimate."
+   },
+   {
+    "r_name": "se",
+    "native_name": "res[\"se\"]",
+    "description": "Corresponding standard error."
+   },
+   {
+    "r_name": "ci.lb",
+    "native_name": "res[\"ci.lb\"]",
+    "description": "Lower bound of the confidence interval."
+   },
+   {
+    "r_name": "ci.ub",
+    "native_name": "res[\"ci.ub\"]",
+    "description": "Upper bound of the confidence interval."
+   },
+   {
+    "r_name": "...",
+    "native_name": "\"beta.rma\", \"se.rma\", \"ci.lb.rma\", \"ci.ub.rma\", \"tau2\", \"tau2.rma\", \"method\", \"method.rma\"",
+    "description": "Some additional elements (the results of the original model and the heterogeneity estimates)."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "The method uses a root-finding search (R's uniroot). By default, the desired accuracy is $\\epsilon^{0.25}$ (machine epsilon to the power 0.25) and the maximum number of iterations is 1000. Both can be changed with control, for example control=(tol=1e-8, maxiter=2000).",
+ "references": [
+  "Henmi, M., & Copas, J. B. (2010). Confidence intervals for random effects meta-analysis and robustness to publication bias. Statistics in Medicine, 29(29), 2969-2983. https://doi.org/10.1002/sim.4029",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni"
+ ],
+ "examples": {
+  "file": "examples/rd/hc.jl",
+  "note": "The R examples translated line by line; the funnel plot is computed as a layout only (draw=false)."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

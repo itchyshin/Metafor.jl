@@ -1,0 +1,7 @@
+Rule R4 applied to the case glmm_int (rma.glmm UM.FS, bcg, measure OR): per failing number, the port value against the spread of R's own lme4 end points under R's optimiser settings (default, bobyqa with a tight rhoend, Nelder_Mead with tight tolerances; nloptwrap is listed in the table and never counted). Live R 4.6.0, metafor 5.3-4, 16 December 2026.
+
+== glmm_int (emmprep/glmm_int/args, emmprep_args/glmm_int): counting settings ['R-default', 'R-bobyqa-tight', 'R-NM-tight']
+  coef[1] port -0.745013277694 R-default -0.745023325526: covered (spread 7.08e-05 > gap 1e-05, port in [-0.7450233255, -0.7449525545])
+  vcov[1] port 0.0308254249565 R-default 0.0308231025986: covered (spread 7.76e-06 > gap 2.32e-06, port in [0.03081874689, 0.03082651159])
+  sigma[1] port 0.543053703155 R-default 0.543049364156: covered (spread 6.61e-05 > gap 4.34e-06, port in [0.543033333, 0.5430994759])
+  ALL FAILING ELEMENTS COVERED

@@ -1,0 +1,76 @@
+{
+  "name": "dat.hartmannboyce2018",
+  "title": "Studies on the Effectiveness of Nicotine Replacement Therapy for Smoking Cessation",
+  "description": "Results from 133 studies examining the effectiveness of nicotine replacement therapy (NRT) for smoking cessation at 6+ months of follow-up.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.hartmannboyce2018.csv",
+  "nrow": 136,
+  "ncol": 6,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "numeric",
+      "description": "study identifier",
+      "n_missing": 0
+    },
+    {
+      "name": "x.nrt",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of participants in the NRT group who were abstinent at the follow-up",
+      "n_missing": 0
+    },
+    {
+      "name": "n.nrt",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of participants in the NRT group",
+      "n_missing": 0
+    },
+    {
+      "name": "x.ctrl",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of participants in the control group who were abstinent at the follow-up",
+      "n_missing": 0
+    },
+    {
+      "name": "n.ctrl",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of participants in the control group",
+      "n_missing": 0
+    },
+    {
+      "name": "treatment",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "type of NRT provided in the treatment group",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "smoking", "risk ratios", "Mantel-Haenszel method"],
+  "details": "The dataset includes the results from 133 studies examining the effectiveness of nicotine replacement therapy (NRT) for smoking cessation. The results given in this dataset pertain to abstinence at 6+ months of follow-up. NRT was provided to participants in the treatment groups in various forms as indicated by the treatment variable (e.g., gum, patch, inhalator). Note that the dataset includes 136 rows, since a few studies included multiple treatments.",
+  "source": "Hartmann‐Boyce, J., Chepkin, S. C., Ye, W., Bullen, C. & Lancaster, T. (2018). Nicotine replacement therapy versus control for smoking cessation. Cochrane Database of Systematic Reviews, 5, CD000146. https://doi.org//10.1002/14651858.CD000146.pub5",
+  "source_rd": "\\source{\n   Hartmann‐Boyce, J., Chepkin, S. C., Ye, W., Bullen, C. & Lancaster, T. (2018). Nicotine replacement therapy versus control for smoking cessation. \\emph{Cochrane Database of Systematic Reviews}, \\bold{5}, CD000146. \\verb{https://doi.org//10.1002/14651858.CD000146.pub5}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

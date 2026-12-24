@@ -1,0 +1,15 @@
+name = "MetaforEstmeansd"
+uuid = "1c4b14f5-1f1f-4bd2-a0b5-d9d4fb126115"
+license = "GPL-3.0-or-later"
+version = "0.1.0"
+authors = ["Shinichi Nakagawa", "Yefeng Yang", "Wolfgang Viechtbauer"]
+
+[deps]
+Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
+Logging = "56ddb016-857b-54e1-b83d-db4d58db5568"
+Metafor = "94b5b9b2-21e4-4a7e-a252-f6a872564a31"
+
+[compat]
+Distributions = "0.25"
+Logging = "1"
+julia = "1.10"

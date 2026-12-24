@@ -1,0 +1,68 @@
+{
+  "name": "dat.greb2008",
+  "title": "Trials on High-Dose Chemotherapy with Autologous Stem Cell Transplantation in Aggressive Non-Hodgkin Lymphoma",
+  "description": "Results on complete response from 14 trials evaluating high-dose chemotherapy with autologous stem cell transplantation in patients with aggressive non-Hodgkin lymphoma.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.greb2008.csv",
+  "nrow": 14,
+  "ncol": 5,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study label",
+      "n_missing": 0
+    },
+    {
+      "name": "Ee",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "complete responses (high-dose chemotherapy)",
+      "n_missing": 0
+    },
+    {
+      "name": "Ne",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of patients (high-dose chemotherapy)",
+      "n_missing": 0
+    },
+    {
+      "name": "Ec",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "complete responses (standard chemotherapy)",
+      "n_missing": 0
+    },
+    {
+      "name": "Nc",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of patients (standard chemotherapy)",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "oncology", "risk ratios"],
+  "details": "Greb et al. (2008) conducted a Cochrane Review to assess the effects of high-dose chemotherapy with autologous stem cell transplantation as part of the first-line treatment of adult patients with aggressive non-Hodgkin lymphoma. The primary outcome was survival time; the binary outcome 'complete response' was one of several secondary outcomes. For binary outcomes, the Cochrane review used the risk ratio and the common effect model.\n\nThis data set is used as an example in Schwarzer et al. (2015).",
+  "source": "Greb, A., Bohlius, J., Schiefer, D., Schwarzer, G., Schulz, H., & Engert, A. (2008). High-dose chemotherapy with autologous stem cell transplantation in the first line treatment of aggressive Non-Hodgkin Lymphoma (NHL) in adults. Cochrane Database of Systematic Reviews, 1, CD004024. https://doi.org/10.1002/14651858.cd004024.pub2",
+  "source_rd": "\\source{\n   Greb, A., Bohlius, J., Schiefer, D., Schwarzer, G., Schulz, H., & Engert, A. (2008). High-dose chemotherapy with autologous stem cell transplantation in the first line treatment of aggressive Non-Hodgkin Lymphoma (NHL) in adults. \\emph{Cochrane Database of Systematic Reviews}, \\bold{1}, CD004024. \\verb{https://doi.org/10.1002/14651858.cd004024.pub2}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

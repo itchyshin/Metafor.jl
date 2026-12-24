@@ -1,0 +1,92 @@
+{
+  "name": "dat.furukawa2003",
+  "title": "Studies on Low Dosage Tricyclic Antidepressants for the Treatment of Depression",
+  "description": "Results on depression severity from 17 studies comparing low dosage tricyclic antidepressants (TCA) and placebo for the treatment of depression.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.furukawa2003.csv",
+  "nrow": 17,
+  "ncol": 8,
+  "columns": [
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "First author with information on dosage in parentheses",
+      "n_missing": 0
+    },
+    {
+      "name": "Ne",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of patients in low TCA group",
+      "n_missing": 0
+    },
+    {
+      "name": "Me",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "depression severity (low TCA)",
+      "n_missing": 0
+    },
+    {
+      "name": "Se",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard deviation (low TCA)",
+      "n_missing": 0
+    },
+    {
+      "name": "Nc",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of patients in placebo group",
+      "n_missing": 0
+    },
+    {
+      "name": "Mc",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "depression severity (placebo)",
+      "n_missing": 0
+    },
+    {
+      "name": "Sc",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard deviation (placebo)",
+      "n_missing": 0
+    },
+    {
+      "name": "measure",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "depression scale",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["psychology", "psychiatry", "standardized mean differences"],
+  "details": "Furukawa et al. (2003) carried out a systematic review comparing low dosage tricyclic antidepressants (TCA) with placebo for the treatment of depression. They reported the effect on presence/absence of depression and on depression severity at various time points. Here we focus on depression severity at four weeks. Most studies used some version of the Hamilton Depression Rating Scale, however, some studies used the Montgomery-Asberg Depression Rating Scale. Accordingly, it is not possible to pool the estimated effects directly.\n\nThis data set is used as an example in Schwarzer et al. (2015).",
+  "source": "Furukawa, T. A., McGuire, H., & Barbui, C. (2003). Low dosage tricyclic antidepressants for depression. Cochrane Database of Systematic Reviews, 3, CD003197. https://doi.org/10.1002/14651858.CD003197",
+  "source_rd": "\\source{\n   Furukawa, T. A., McGuire, H., & Barbui, C. (2003). Low dosage tricyclic antidepressants for depression. \\emph{Cochrane Database of Systematic Reviews}, \\bold{3}, CD003197. \\verb{https://doi.org/10.1002/14651858.CD003197}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

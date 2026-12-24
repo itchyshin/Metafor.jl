@@ -1,0 +1,24 @@
+# Codecov settings for Metafor.jl. Prepared for review; nothing here has been run or pushed.
+# The upload needs the repository secret CODECOV_TOKEN (see .github/workflows/coverage.yml).
+codecov:
+  require_ci_to_pass: false
+coverage:
+  precision: 1
+  round: down
+  range: "85...95"
+  status:
+    project:
+      default:
+        target: 90%
+        threshold: 1%
+    patch:
+      default:
+        target: 80%
+comment:
+  layout: "condensed_header, files"
+  require_changes: true
+ignore:
+  - "test/**"
+  - "docs/**"
+  - "examples/**"
+  - "src/legacy/**"

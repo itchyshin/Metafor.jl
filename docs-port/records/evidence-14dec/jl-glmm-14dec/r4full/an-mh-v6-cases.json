@@ -1,0 +1,1744 @@
+{
+ "G_CM.AL/AIC": {
+  "fit": "G_CM.AL",
+  "fn": "AIC",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/BIC": {
+  "fit": "G_CM.AL",
+  "fn": "BIC",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/coef": {
+  "fit": "G_CM.AL",
+  "fn": "coef",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/deviance": {
+  "fit": "G_CM.AL",
+  "fn": "deviance",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/df.residual": {
+  "fit": "G_CM.AL",
+  "fn": "df.residual",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/fit": {
+  "fit": "G_CM.AL",
+  "fn": "fit",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/fitstats": {
+  "fit": "G_CM.AL",
+  "fn": "fitstats",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/fitted": {
+  "fit": "G_CM.AL",
+  "fn": "fitted",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/logLik": {
+  "fit": "G_CM.AL",
+  "fn": "logLik",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/logLik-ML": {
+  "fit": "G_CM.AL",
+  "fn": "logLik",
+  "args": {
+   "REML": false
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/nobs": {
+  "fit": "G_CM.AL",
+  "fn": "nobs",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/predict": {
+  "fit": "G_CM.AL",
+  "fn": "predict",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/predict-exp": {
+  "fit": "G_CM.AL",
+  "fn": "predict",
+  "args": {
+   "transf": "exp"
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/predict-lvl90": {
+  "fit": "G_CM.AL",
+  "fn": "predict",
+  "args": {
+   "level": 90
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/print": {
+  "fit": "G_CM.AL",
+  "fn": "print",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/print-digits": {
+  "fit": "G_CM.AL",
+  "fn": "print",
+  "args": {
+   "digits": 2
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/print-predict": {
+  "fit": "G_CM.AL",
+  "fn": "print",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/print-showfit": {
+  "fit": "G_CM.AL",
+  "fn": "print",
+  "args": {
+   "showfit": true
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/residuals": {
+  "fit": "G_CM.AL",
+  "fn": "residuals",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/summary": {
+  "fit": "G_CM.AL",
+  "fn": "summary",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/summary-digits": {
+  "fit": "G_CM.AL",
+  "fn": "summary",
+  "args": {
+   "digits": 2
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.AL/vcov": {
+  "fit": "G_CM.AL",
+  "fn": "vcov",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.EL/AIC": {
+  "fit": "G_CM.EL",
+  "fn": "AIC",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.EL/BIC": {
+  "fit": "G_CM.EL",
+  "fn": "BIC",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.EL/coef": {
+  "fit": "G_CM.EL",
+  "fn": "coef",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.EL/deviance": {
+  "fit": "G_CM.EL",
+  "fn": "deviance",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.EL/df.residual": {
+  "fit": "G_CM.EL",
+  "fn": "df.residual",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.EL/fit": {
+  "fit": "G_CM.EL",
+  "fn": "fit",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 9,
+  "text_fail": false,
+  "numeric_covered": false,
+  "case_R4_covered": false
+ },
+ "G_CM.EL/fitstats": {
+  "fit": "G_CM.EL",
+  "fn": "fitstats",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.EL/fitted": {
+  "fit": "G_CM.EL",
+  "fn": "fitted",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.EL/logLik": {
+  "fit": "G_CM.EL",
+  "fn": "logLik",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.EL/nobs": {
+  "fit": "G_CM.EL",
+  "fn": "nobs",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.EL/predict": {
+  "fit": "G_CM.EL",
+  "fn": "predict",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 8,
+  "text_fail": false,
+  "numeric_covered": true,
+  "case_R4_covered": true
+ },
+ "G_CM.EL/print": {
+  "fit": "G_CM.EL",
+  "fn": "print",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": true,
+  "numeric_covered": null,
+  "text_lines": [
+   [
+    11,
+    "Wld(df = 12) = 163.0895, p-val < .0001",
+    "Wld(df = 12) = 268.4537, p-val < .0001",
+    false
+   ],
+   [
+    17,
+    " -0.7538  0.1801  -4.1862  <.0001  -1.1067  -0.4009  ***",
+    " -0.7538  0.1801  -4.1863  <.0001  -1.1067  -0.4009  ***",
+    false
+   ]
+  ],
+  "text_lines_ok": false,
+  "case_R4_covered": false
+ },
+ "G_CM.EL/residuals": {
+  "fit": "G_CM.EL",
+  "fn": "residuals",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_CM.EL/summary": {
+  "fit": "G_CM.EL",
+  "fn": "summary",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": true,
+  "numeric_covered": null,
+  "text_lines": [
+   [
+    14,
+    "Wld(df = 12) = 163.0895, p-val < .0001",
+    "Wld(df = 12) = 268.4537, p-val < .0001",
+    false
+   ],
+   [
+    20,
+    " -0.7538  0.1801  -4.1862  <.0001  -1.1067  -0.4009  ***",
+    " -0.7538  0.1801  -4.1863  <.0001  -1.1067  -0.4009  ***",
+    false
+   ]
+  ],
+  "text_lines_ok": false,
+  "case_R4_covered": false
+ },
+ "G_CM.EL/vcov": {
+  "fit": "G_CM.EL",
+  "fn": "vcov",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 1,
+  "text_fail": false,
+  "numeric_covered": true,
+  "case_R4_covered": true
+ },
+ "G_UM.FS/AIC": {
+  "fit": "G_UM.FS",
+  "fn": "AIC",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.FS/BIC": {
+  "fit": "G_UM.FS",
+  "fn": "BIC",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.FS/coef": {
+  "fit": "G_UM.FS",
+  "fn": "coef",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 1,
+  "text_fail": false,
+  "numeric_covered": true,
+  "case_R4_covered": true
+ },
+ "G_UM.FS/deviance": {
+  "fit": "G_UM.FS",
+  "fn": "deviance",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 1,
+  "text_fail": false,
+  "numeric_covered": true,
+  "case_R4_covered": true
+ },
+ "G_UM.FS/df.residual": {
+  "fit": "G_UM.FS",
+  "fn": "df.residual",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.FS/fit": {
+  "fit": "G_UM.FS",
+  "fn": "fit",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 10,
+  "text_fail": false,
+  "numeric_covered": false,
+  "case_R4_covered": false
+ },
+ "G_UM.FS/fitstats": {
+  "fit": "G_UM.FS",
+  "fn": "fitstats",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 1,
+  "text_fail": false,
+  "numeric_covered": true,
+  "case_R4_covered": true
+ },
+ "G_UM.FS/fitted": {
+  "fit": "G_UM.FS",
+  "fn": "fitted",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 13,
+  "text_fail": false,
+  "numeric_covered": true,
+  "case_R4_covered": true
+ },
+ "G_UM.FS/logLik": {
+  "fit": "G_UM.FS",
+  "fn": "logLik",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.FS/logLik-ML": {
+  "fit": "G_UM.FS",
+  "fn": "logLik",
+  "args": {
+   "REML": false
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.FS/nobs": {
+  "fit": "G_UM.FS",
+  "fn": "nobs",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.FS/predict": {
+  "fit": "G_UM.FS",
+  "fn": "predict",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 9,
+  "text_fail": false,
+  "numeric_covered": false,
+  "case_R4_covered": false
+ },
+ "G_UM.FS/predict-exp": {
+  "fit": "G_UM.FS",
+  "fn": "predict",
+  "args": {
+   "transf": "exp"
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 8,
+  "text_fail": false,
+  "numeric_covered": false,
+  "case_R4_covered": false
+ },
+ "G_UM.FS/predict-lvl90": {
+  "fit": "G_UM.FS",
+  "fn": "predict",
+  "args": {
+   "level": 90
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 6,
+  "text_fail": false,
+  "numeric_covered": true,
+  "case_R4_covered": true
+ },
+ "G_UM.FS/print": {
+  "fit": "G_UM.FS",
+  "fn": "print",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": true,
+  "numeric_covered": null,
+  "text_lines": [
+   [
+    6,
+    "tau (square root of estimated tau^2 value):      0.5431",
+    "tau (square root of estimated tau^2 value):      0.5430",
+    true
+   ],
+   [
+    17,
+    " -0.7450  0.1756  -4.2434  <.0001  -1.0891  -0.4009  ***",
+    " -0.7450  0.1756  -4.2436  <.0001  -1.0891  -0.4009  ***",
+    false
+   ]
+  ],
+  "text_lines_ok": false,
+  "case_R4_covered": false
+ },
+ "G_UM.FS/print-digits": {
+  "fit": "G_UM.FS",
+  "fn": "print",
+  "args": {
+   "digits": 2
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.FS/print-predict": {
+  "fit": "G_UM.FS",
+  "fn": "print",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.FS/print-showfit": {
+  "fit": "G_UM.FS",
+  "fn": "print",
+  "args": {
+   "showfit": true
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": true,
+  "numeric_covered": null,
+  "text_lines": [
+   [
+    6,
+    "-70.9677    3.5935  171.9354  190.8068  219.9354",
+    "-70.9676    3.5934  171.9353  190.8067  219.9353",
+    false
+   ],
+   [
+    9,
+    "tau (square root of estimated tau^2 value):      0.5431",
+    "tau (square root of estimated tau^2 value):      0.5430",
+    true
+   ],
+   [
+    20,
+    " -0.7450  0.1756  -4.2434  <.0001  -1.0891  -0.4009  ***",
+    " -0.7450  0.1756  -4.2436  <.0001  -1.0891  -0.4009  ***",
+    false
+   ]
+  ],
+  "text_lines_ok": false,
+  "case_R4_covered": false
+ },
+ "G_UM.FS/residuals": {
+  "fit": "G_UM.FS",
+  "fn": "residuals",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 13,
+  "text_fail": false,
+  "numeric_covered": true,
+  "case_R4_covered": true
+ },
+ "G_UM.FS/summary": {
+  "fit": "G_UM.FS",
+  "fn": "summary",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": true,
+  "numeric_covered": null,
+  "text_lines": [
+   [
+    6,
+    "-70.9677    3.5935  171.9354  190.8068  219.9354",
+    "-70.9676    3.5934  171.9353  190.8067  219.9353",
+    false
+   ],
+   [
+    9,
+    "tau (square root of estimated tau^2 value):      0.5431",
+    "tau (square root of estimated tau^2 value):      0.5430",
+    true
+   ],
+   [
+    20,
+    " -0.7450  0.1756  -4.2434  <.0001  -1.0891  -0.4009  ***",
+    " -0.7450  0.1756  -4.2436  <.0001  -1.0891  -0.4009  ***",
+    false
+   ]
+  ],
+  "text_lines_ok": false,
+  "case_R4_covered": false
+ },
+ "G_UM.FS/summary-digits": {
+  "fit": "G_UM.FS",
+  "fn": "summary",
+  "args": {
+   "digits": 2
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.FS/vcov": {
+  "fit": "G_UM.FS",
+  "fn": "vcov",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 1,
+  "text_fail": false,
+  "numeric_covered": true,
+  "case_R4_covered": true
+ },
+ "G_UM.RS/AIC": {
+  "fit": "G_UM.RS",
+  "fn": "AIC",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.RS/BIC": {
+  "fit": "G_UM.RS",
+  "fn": "BIC",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.RS/coef": {
+  "fit": "G_UM.RS",
+  "fn": "coef",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.RS/deviance": {
+  "fit": "G_UM.RS",
+  "fn": "deviance",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.RS/df.residual": {
+  "fit": "G_UM.RS",
+  "fn": "df.residual",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.RS/fit": {
+  "fit": "G_UM.RS",
+  "fn": "fit",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 1,
+  "text_fail": false,
+  "numeric_covered": true,
+  "case_R4_covered": true
+ },
+ "G_UM.RS/fitstats": {
+  "fit": "G_UM.RS",
+  "fn": "fitstats",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.RS/fitted": {
+  "fit": "G_UM.RS",
+  "fn": "fitted",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.RS/logLik": {
+  "fit": "G_UM.RS",
+  "fn": "logLik",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.RS/logLik-ML": {
+  "fit": "G_UM.RS",
+  "fn": "logLik",
+  "args": {
+   "REML": false
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.RS/nobs": {
+  "fit": "G_UM.RS",
+  "fn": "nobs",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.RS/predict": {
+  "fit": "G_UM.RS",
+  "fn": "predict",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.RS/predict-exp": {
+  "fit": "G_UM.RS",
+  "fn": "predict",
+  "args": {
+   "transf": "exp"
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.RS/predict-lvl90": {
+  "fit": "G_UM.RS",
+  "fn": "predict",
+  "args": {
+   "level": 90
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.RS/print": {
+  "fit": "G_UM.RS",
+  "fn": "print",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": true,
+  "numeric_covered": null,
+  "text_lines": [
+   [
+    14,
+    "Wld(df = 12) = 161.1955, p-val < .0001",
+    "Wld(df = 12) = 161.1954, p-val < .0001",
+    false
+   ]
+  ],
+  "text_lines_ok": false,
+  "case_R4_covered": false
+ },
+ "G_UM.RS/print-digits": {
+  "fit": "G_UM.RS",
+  "fn": "print",
+  "args": {
+   "digits": 2
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.RS/print-predict": {
+  "fit": "G_UM.RS",
+  "fn": "print",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.RS/print-showfit": {
+  "fit": "G_UM.RS",
+  "fn": "print",
+  "args": {
+   "showfit": true
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": true,
+  "numeric_covered": null,
+  "text_lines": [
+   [
+    17,
+    "Wld(df = 12) = 161.1955, p-val < .0001",
+    "Wld(df = 12) = 161.1954, p-val < .0001",
+    false
+   ]
+  ],
+  "text_lines_ok": false,
+  "case_R4_covered": false
+ },
+ "G_UM.RS/residuals": {
+  "fit": "G_UM.RS",
+  "fn": "residuals",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.RS/summary": {
+  "fit": "G_UM.RS",
+  "fn": "summary",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": true,
+  "numeric_covered": null,
+  "text_lines": [
+   [
+    17,
+    "Wld(df = 12) = 161.1955, p-val < .0001",
+    "Wld(df = 12) = 161.1954, p-val < .0001",
+    false
+   ]
+  ],
+  "text_lines_ok": false,
+  "case_R4_covered": false
+ },
+ "G_UM.RS/summary-digits": {
+  "fit": "G_UM.RS",
+  "fn": "summary",
+  "args": {
+   "digits": 2
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_UM.RS/vcov": {
+  "fit": "G_UM.RS",
+  "fn": "vcov",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_fe/AIC": {
+  "fit": "G_fe",
+  "fn": "AIC",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_fe/BIC": {
+  "fit": "G_fe",
+  "fn": "BIC",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_fe/coef": {
+  "fit": "G_fe",
+  "fn": "coef",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_fe/deviance": {
+  "fit": "G_fe",
+  "fn": "deviance",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_fe/df.residual": {
+  "fit": "G_fe",
+  "fn": "df.residual",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_fe/fit": {
+  "fit": "G_fe",
+  "fn": "fit",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_fe/fitstats": {
+  "fit": "G_fe",
+  "fn": "fitstats",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_fe/fitted": {
+  "fit": "G_fe",
+  "fn": "fitted",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_fe/logLik": {
+  "fit": "G_fe",
+  "fn": "logLik",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_fe/nobs": {
+  "fit": "G_fe",
+  "fn": "nobs",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_fe/predict": {
+  "fit": "G_fe",
+  "fn": "predict",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_fe/print": {
+  "fit": "G_fe",
+  "fn": "print",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_fe/residuals": {
+  "fit": "G_fe",
+  "fn": "residuals",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_fe/summary": {
+  "fit": "G_fe",
+  "fn": "summary",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_fe/vcov": {
+  "fit": "G_fe",
+  "fn": "vcov",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/AIC": {
+  "fit": "G_mods",
+  "fn": "AIC",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/BIC": {
+  "fit": "G_mods",
+  "fn": "BIC",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/coef": {
+  "fit": "G_mods",
+  "fn": "coef",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/deviance": {
+  "fit": "G_mods",
+  "fn": "deviance",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/df.residual": {
+  "fit": "G_mods",
+  "fn": "df.residual",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/fit": {
+  "fit": "G_mods",
+  "fn": "fit",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/fitstats": {
+  "fit": "G_mods",
+  "fn": "fitstats",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/fitted": {
+  "fit": "G_mods",
+  "fn": "fitted",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/logLik": {
+  "fit": "G_mods",
+  "fn": "logLik",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/logLik-ML": {
+  "fit": "G_mods",
+  "fn": "logLik",
+  "args": {
+   "REML": false
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/nobs": {
+  "fit": "G_mods",
+  "fn": "nobs",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/predict": {
+  "fit": "G_mods",
+  "fn": "predict",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/predict-exp": {
+  "fit": "G_mods",
+  "fn": "predict",
+  "args": {
+   "transf": "exp"
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/predict-lvl90": {
+  "fit": "G_mods",
+  "fn": "predict",
+  "args": {
+   "level": 90
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/predict-newmods": {
+  "fit": "G_mods",
+  "fn": "predict",
+  "args": {
+   "newmods": {
+    ".mat": [
+     [
+      10
+     ],
+     [
+      40
+     ]
+    ]
+   }
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/print": {
+  "fit": "G_mods",
+  "fn": "print",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/print-digits": {
+  "fit": "G_mods",
+  "fn": "print",
+  "args": {
+   "digits": 2
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/print-predict": {
+  "fit": "G_mods",
+  "fn": "print",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/print-showfit": {
+  "fit": "G_mods",
+  "fn": "print",
+  "args": {
+   "showfit": true
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/residuals": {
+  "fit": "G_mods",
+  "fn": "residuals",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/summary": {
+  "fit": "G_mods",
+  "fn": "summary",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/summary-digits": {
+  "fit": "G_mods",
+  "fn": "summary",
+  "args": {
+   "digits": 2
+  },
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ },
+ "G_mods/vcov": {
+  "fit": "G_mods",
+  "fn": "vcov",
+  "args": [],
+  "counting": [
+   "R-default",
+   "R-bobyqa-tight",
+   "R-NM-tight"
+  ],
+  "n_fail_num": 0,
+  "text_fail": false,
+  "numeric_covered": null
+ }
+}

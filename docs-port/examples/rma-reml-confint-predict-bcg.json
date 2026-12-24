@@ -1,0 +1,302 @@
+{
+ "id": "rma-reml-confint-predict-bcg",
+ "title": "Random-effects meta-analysis with REML, tau^2 confidence interval and back-transformed prediction",
+ "intro": "A random-effects model is fitted to the 13 BCG vaccine trials on the log risk ratio scale with REML, using the fitting control threshold=1e-12 and maxiter=1000 in all three languages. The confidence interval for tau^2 (and the derived tau, I^2 and H^2) is then computed, and the pooled effect is back-transformed to a risk ratio with a prediction interval. The Python and Julia text output is identical to the R metafor 5.3-4 reference output, and the numbers agree to within 2.6e-13 (Python) and 2.8e-13 (Julia).",
+ "r_functions": "rma(yi, vi, data=dat) [method REML default]; summary(); confint(res); predict(res, transf=exp)",
+ "data_access": "The BCG data (dat.bcg) are not bundled. They come from your own installation of the R package metadat. Export them once in R with write.csv(metadat::dat.bcg, \"export/dat.bcg.csv\", row.names = FALSE, na = \"NA\"), then read them with load_metadat (Python) or read_metadat (Julia), pointing dir at the folder that holds the CSV. No data rows are shown on this page.",
+ "r_code": "library(metafor)\nlibrary(metadat)\n\ndat <- escalc(measure=\"RR\", ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)\nres <- rma(yi, vi, data=dat, method=\"REML\",\n           control=list(threshold=1e-12, maxiter=1000))\nsummary(res)\nconfint(res)\npredict(res, transf=exp)",
+ "python_code": "import numpy as np\nfrom metafor import load_metadat, escalc, rma, confint, predict\n\nbcg = load_metadat(\"dat.bcg\", dir=\"export\")\ndat = escalc(\"RR\", ai=\"tpos\", bi=\"tneg\", ci=\"cpos\", di=\"cneg\", data=bcg)\nres = rma(dat[\"yi\"], dat[\"vi\"], method=\"REML\", control={\"threshold\": 1e-12, \"maxiter\": 1000})\nprint(res.summary())\nprint(confint(res))\nprint(predict(res, transf=np.exp))",
+ "julia_code": "using Metafor\n\nbcg = read_metadat(\"dat.bcg\"; dir = \"export\")\ndat = escalc(\"RR\"; ai = bcg.tpos, bi = bcg.tneg, ci = bcg.cpos, di = bcg.cneg)\nres = rma_uni(dat.yi, dat.vi; method = \"REML\", control = Dict(\"threshold\" => 1e-12, \"maxiter\" => 1000))\nsummary(res)\nconfint(res)\npredict(res; transf = exp)",
+ "r_output": "Random-Effects Model (k = 13; tau^2 estimator: REML)\n\n  logLik  deviance       AIC       BIC      AICc   \n-12.2024   24.4047   28.4047   29.3746   29.7381   \n\ntau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)\ntau (square root of estimated tau^2 value):      0.5597\nI^2 (total heterogeneity / total variability):   92.22%\nH^2 (total variability / sampling variability):  12.86\n\nTest for Heterogeneity:\nQ(df = 12) = 152.2330, p-val < .0001\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb    ci.ub      \n -0.7145  0.1798  -3.9744  <.0001  -1.0669  -0.3622  *** \n\n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n\n       estimate   ci.lb   ci.ub \ntau^2    0.3132  0.1197  1.1115 \ntau      0.5597  0.3460  1.0543 \nI^2(%)  92.2214 81.9177 97.6781 \nH^2     12.8558  5.5303 43.0680 \n\n   pred  ci.lb  ci.ub  pi.lb  pi.ub \n 0.4894 0.3441 0.6962 0.1546 1.5490 ",
+ "python_output": "Random-Effects Model (k = 13; tau^2 estimator: REML)\n\n  logLik  deviance       AIC       BIC      AICc   \n-12.2024   24.4047   28.4047   29.3746   29.7381   \n\ntau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)\ntau (square root of estimated tau^2 value):      0.5597\nI^2 (total heterogeneity / total variability):   92.22%\nH^2 (total variability / sampling variability):  12.86\n\nTest for Heterogeneity:\nQ(df = 12) = 152.2330, p-val < .0001\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb    ci.ub      \n -0.7145  0.1798  -3.9744  <.0001  -1.0669  -0.3622  *** \n\n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n\n\n       estimate   ci.lb   ci.ub \ntau^2    0.3132  0.1197  1.1115 \ntau      0.5597  0.3460  1.0543 \nI^2(%)  92.2214 81.9177 97.6781 \nH^2     12.8558  5.5303 43.0680 \n\n\n   pred  ci.lb  ci.ub  pi.lb  pi.ub \n 0.4894 0.3441 0.6962 0.1546 1.5490 ",
+ "julia_output": "Random-Effects Model (k = 13; tau^2 estimator: REML)\n\n  logLik  deviance       AIC       BIC      AICc   \n-12.2024   24.4047   28.4047   29.3746   29.7381   \n\ntau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)\ntau (square root of estimated tau^2 value):      0.5597\nI^2 (total heterogeneity / total variability):   92.22%\nH^2 (total variability / sampling variability):  12.86\n\nTest for Heterogeneity:\nQ(df = 12) = 152.2330, p-val < .0001\n\nModel Results:\n\nestimate      se     zval    pval    ci.lb    ci.ub      \n -0.7145  0.1798  -3.9744  <.0001  -1.0669  -0.3622  *** \n\n---\nSignif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1\n\n\n\n       estimate   ci.lb   ci.ub \ntau^2    0.3132  0.1197  1.1115 \ntau      0.5597  0.3460  1.0543 \nI^2(%)  92.2214 81.9177 97.6781 \nH^2     12.8558  5.5303 43.0680 \n\n\n\n   pred  ci.lb  ci.ub  pi.lb  pi.ub \n 0.4894 0.3441 0.6962 0.1546 1.5490 ",
+ "comparison": [
+  {
+   "quantity": "estimate",
+   "r": -0.71453234215814,
+   "python": -0.7145323421581399,
+   "julia": -0.71453234215814,
+   "abs_diff_python": 1.1102230246251565e-16,
+   "abs_diff_julia": 0.0,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "se",
+   "r": 0.179781516105207,
+   "python": 0.17978151610520693,
+   "julia": 0.17978151610520693,
+   "abs_diff_python": 8.326672684688674e-17,
+   "abs_diff_julia": 8.326672684688674e-17,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "zval",
+   "r": -3.97444830613176,
+   "python": -3.974448306131763,
+   "julia": -3.9744483061317633,
+   "abs_diff_python": 2.6645352591003757e-15,
+   "abs_diff_julia": 3.1086244689504383e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "pval",
+   "r": 7.05425810164229e-05,
+   "python": 7.054258101642344e-05,
+   "julia": 7.054258101642324e-05,
+   "abs_diff_python": 5.421010862427522e-19,
+   "abs_diff_julia": 3.3881317890172014e-19,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "ci_lb",
+   "r": -1.06689763881035,
+   "python": -1.0668976388103533,
+   "julia": -1.0668976388103542,
+   "abs_diff_python": 3.3306690738754696e-15,
+   "abs_diff_julia": 4.218847493575595e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "ci_ub",
+   "r": -0.362167045505927,
+   "python": -0.36216704550592654,
+   "julia": -0.3621670455059258,
+   "abs_diff_python": 4.440892098500626e-16,
+   "abs_diff_julia": 1.1657341758564144e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "tau2",
+   "r": 0.313243258136486,
+   "python": 0.313243258136486,
+   "julia": 0.31324325813648596,
+   "abs_diff_python": 0.0,
+   "abs_diff_julia": 5.551115123125783e-17,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "se_tau2",
+   "r": 0.166425752836973,
+   "python": 0.16642575283697317,
+   "julia": 0.16642575283697314,
+   "abs_diff_python": 1.6653345369377348e-16,
+   "abs_diff_julia": 1.3877787807814457e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "I2",
+   "r": 92.2213845212691,
+   "python": 92.22138452126907,
+   "julia": 92.22138452126907,
+   "abs_diff_python": 2.842170943040401e-14,
+   "abs_diff_julia": 2.842170943040401e-14,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "H2",
+   "r": 12.8557582353094,
+   "python": 12.85575823530936,
+   "julia": 12.855758235309358,
+   "abs_diff_python": 4.085620730620576e-14,
+   "abs_diff_julia": 4.263256414560601e-14,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "QE",
+   "r": 152.233008082373,
+   "python": 152.23300808237326,
+   "julia": 152.2330080823733,
+   "abs_diff_python": 2.5579538487363607e-13,
+   "abs_diff_julia": 2.8421709430404007e-13,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "QEp",
+   "r": 1.996764590846e-26,
+   "python": 1.9967645908459918e-26,
+   "julia": 1.9967645908459752e-26,
+   "abs_diff_python": 8.035605913824231e-41,
+   "abs_diff_julia": 2.468078959246014e-40,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "logLik",
+   "r": -12.2023714154936,
+   "python": -12.202371415493571,
+   "julia": -12.20237141549357,
+   "abs_diff_python": 2.842170943040401e-14,
+   "abs_diff_julia": 3.019806626980426e-14,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "AIC",
+   "r": 28.4047428309871,
+   "python": 28.404742830987143,
+   "julia": 28.40474283098714,
+   "abs_diff_python": 4.263256414560601e-14,
+   "abs_diff_julia": 3.907985046680551e-14,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "confint tau2 estimate",
+   "r": 0.313243258136486,
+   "python": 0.313243258136486,
+   "julia": 0.31324325813648596,
+   "abs_diff_python": 0.0,
+   "abs_diff_julia": 5.551115123125783e-17,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "confint tau2 ci_lb",
+   "r": 0.119695312816638,
+   "python": 0.1196953128166378,
+   "julia": 0.11969531281663788,
+   "abs_diff_python": 2.0816681711721685e-16,
+   "abs_diff_julia": 1.249000902703301e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "confint tau2 ci_ub",
+   "r": 1.11148626221544,
+   "python": 1.11148626221544,
+   "julia": 1.1114862622154393,
+   "abs_diff_python": 0.0,
+   "abs_diff_julia": 6.661338147750939e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "confint tau estimate",
+   "r": 0.559681389842905,
+   "python": 0.5596813898429052,
+   "julia": 0.5596813898429052,
+   "abs_diff_python": 1.1102230246251565e-16,
+   "abs_diff_julia": 1.1102230246251565e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "confint tau ci_lb",
+   "r": 0.345970103934774,
+   "python": 0.34597010393477323,
+   "julia": 0.34597010393477334,
+   "abs_diff_python": 7.771561172376096e-16,
+   "abs_diff_julia": 6.661338147750939e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "confint tau ci_ub",
+   "r": 1.05427048816489,
+   "python": 1.054270488164892,
+   "julia": 1.0542704881648919,
+   "abs_diff_python": 1.9984014443252818e-15,
+   "abs_diff_julia": 1.7763568394002505e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "confint I2_pct estimate",
+   "r": 92.2213845212691,
+   "python": 92.22138452126907,
+   "julia": 92.22138452126907,
+   "abs_diff_python": 2.842170943040401e-14,
+   "abs_diff_julia": 2.842170943040401e-14,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "confint I2_pct ci_lb",
+   "r": 81.917722721505,
+   "python": 81.91772272150493,
+   "julia": 81.91772272150492,
+   "abs_diff_python": 7.105427357601002e-14,
+   "abs_diff_julia": 8.526512829121202e-14,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "confint I2_pct ci_ub",
+   "r": 97.6780896050687,
+   "python": 97.67808960506868,
+   "julia": 97.67808960506866,
+   "abs_diff_python": 2.842170943040401e-14,
+   "abs_diff_julia": 4.263256414560601e-14,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "confint H2 estimate",
+   "r": 12.8557582353094,
+   "python": 12.85575823530936,
+   "julia": 12.855758235309358,
+   "abs_diff_python": 4.085620730620576e-14,
+   "abs_diff_julia": 4.263256414560601e-14,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "confint H2 ci_lb",
+   "r": 5.5302768816032,
+   "python": 5.530276881603192,
+   "julia": 5.530276881603195,
+   "abs_diff_python": 7.993605777301127e-15,
+   "abs_diff_julia": 5.329070518200751e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "confint H2 ci_ub",
+   "r": 43.0679841126931,
+   "python": 43.06798411269311,
+   "julia": 43.06798411269309,
+   "abs_diff_python": 1.4210854715202004e-14,
+   "abs_diff_julia": 7.105427357601002e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "predict exp pred",
+   "r": 0.48942093982603,
+   "python": 0.48942093982603,
+   "julia": 0.48942093982602997,
+   "abs_diff_python": 0.0,
+   "abs_diff_julia": 5.551115123125783e-17,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "predict exp ci_lb",
+   "r": 0.344074306106776,
+   "python": 0.3440743061067762,
+   "julia": 0.34407430610677586,
+   "abs_diff_python": 2.220446049250313e-16,
+   "abs_diff_julia": 1.1102230246251565e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "predict exp ci_ub",
+   "r": 0.696166066715427,
+   "python": 0.6961660667154278,
+   "julia": 0.6961660667154282,
+   "abs_diff_python": 7.771561172376096e-16,
+   "abs_diff_julia": 1.2212453270876722e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "predict exp pi_lb",
+   "r": 0.154634313400906,
+   "python": 0.1546343134009057,
+   "julia": 0.15463431340090522,
+   "abs_diff_python": 3.0531133177191805e-16,
+   "abs_diff_julia": 7.771561172376096e-16,
+   "r_provenance": "5.3-4 reference output, full precision"
+  },
+  {
+   "quantity": "predict exp pi_ub",
+   "r": 1.54902783911343,
+   "python": 1.5490278391134342,
+   "julia": 1.5490278391134384,
+   "abs_diff_python": 4.218847493575595e-15,
+   "abs_diff_julia": 8.43769498715119e-15,
+   "r_provenance": "5.3-4 reference output, full precision"
+  }
+ ],
+ "r_source": "R metafor 5.3-4 reference output, generated with control=list(threshold=1e-12, maxiter=1000). The fit quantities (estimate, se, zval, pval, ci_lb, ci_ub, tau2, se_tau2, I2, H2, QE, QEp, logLik, AIC) are full-precision values of the 5.3-4 REML fit. The confint() and predict(transf=exp) rows are full-precision 5.3-4 values for the same fit and control. The R output text blocks are the 5.3-4 printed text of summary() and confint() for this fit (control as above) and of predict(transf=exp) (printed to 4 decimals; that print was produced with R's default control, and its 4-decimal values agree with the full-precision values above).",
+ "status": "partly measured",
+ "not_verified": [
+  "A fresh run of R metafor 5.3-4 for this page: the installed R has metafor 5.0-1, so the R column is the stored 5.3-4 reference output, not a re-run.",
+  "The printed predict(transf=exp) text was produced by R 5.3-4 with its default control rather than threshold=1e-12; only its 4-decimal agreement with the full-precision values was checked.",
+  "That the CSV export used here (from the installed metadat) is identical to the data behind the 5.3-4 reference output beyond the agreement of all computed quantities listed in the table."
+ ],
+ "notes": "Every comparison row has an R 5.3-4 full-precision counterpart (field R provenance). Python and Julia use the same control as the R reference (threshold=1e-12, maxiter=1000); with that control the largest absolute differences are 2.6e-13 (Python) and 2.8e-13 (Julia), both in Q (QE), and all other quantities differ by less than 1e-13. As a cross-check only, a live R 5.0-1 run with the same control gave the same printed text and the same estimate and tau^2 (-0.71453234215814 and 0.313243258136486 to 15 significant digits); this run is not part of the table. The Julia code is shown as typed in the REPL, where the last three expressions display their values."
+}

@@ -1,0 +1,43 @@
+asn001	std	~ as.numeric(x)	
+asn002	std	~ as.integer(x)	
+asn003	std	~ as.integer(z)	
+asn004	std	~ as.numeric(lg)	
+asn005	std	~ as.integer(lg)	
+asn006	reldata	~ as.numeric(cat)	
+asn007	strnum	~ as.numeric(n)	
+asn009	std	~ as.numeric(x > 2)	
+asn010	std	~ as.numeric(factor(cat))	
+asn011	std	~ as.integer(factor(cat))	
+asn012	std	~ I(as.integer(z) * 2)	
+asn013	std	~ log(as.integer(w))	
+asn016	std	~ as.integer(x * 1e10)	
+asn017	intcol	~ as.numeric(n)	
+asn018	intcol	~ as.integer(n)	
+asn019	std	~ as.numeric(x) + as.integer(x)	
+asn020	std	~ poly(as.integer(z), 2)	
+asn021	std	~ as.numeric(I(x))	
+asn022	strnum	~ as.integer(n)	
+asn023	std	~ as.numeric(lg):x	
+asn024	std	~ as.integer(-0.5*z)	
+asn026	ordfac	~ as.numeric(cat)	
+asn027	unused	~ as.numeric(cat)	
+asn028	std	~ as.integer(x) + as.integer(z) + as.numeric(w)	
+asn029	std	~ as.integer(1e10 * x)	
+asn030	std	~ as.numeric(nope)	
+asn031	std	~ as.integer(c)	
+asn032	std	~ as.numeric(x)^2	
+asn033	std	~ as.numeric(factor(lg))	
+asn034	std	~ as.integer(x > 2) * x	
+asn100	std	~ as.numeric(x) + z	
+asn101	std	~ I(as.integer(z) + as.numeric(x))	
+asn102	std	~ as.integer(z)^2	
+asn103	std	~ as.numeric(lg) + as.integer(lg)	
+asn104	reldata	~ as.integer(cat) + x	
+asn106	std	~ as.integer(c) * x	
+asn107	strnum	~ as.numeric(n) * x	
+asn108	std	~ as.numeric(nope)	
+asn109	std	~ as.integer(x > 2) + as.numeric(z > 0)	
+asn110	std	~ sqrt(as.integer(w))	
+asn111	std	~ as.integer(z * 1000)	
+asn112	std	~ as.numeric(z) - 1	
+asn113	std	~ as.integer(t) + as.integer(-t)	

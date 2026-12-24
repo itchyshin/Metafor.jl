@@ -1,0 +1,52 @@
+#MIXED
+Union{Missing, Float64}[0.9162907318741551 0.9808292530117262; -0.5108256237659907 -0.5055485666651469; 1.410986973710262 1.3862943611198906]
+
+# fit_w
+
+
+Random-Effects Model (k = 6; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.1856 (SE = 0.1432)
+tau (square root of estimated tau^2 value):      0.4308
+I^2 (total heterogeneity / total variability):   86.95%
+H^2 (total variability / sampling variability):  7.66
+
+Test for Heterogeneity:
+Q(df = 5) = 31.9235, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval    ci.lb   ci.ub    
+  0.2112  0.1944  1.0862  0.2774  -0.1699  0.5923    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+[1.2351635592213335]
+
+Dict{String, Any}("tval" => Union{Missing, Float64}[0.4, 0.1111111111111111, 0.5172800367425653, 0.5948390738945374], "dist" => ["norm", "norm", "norm", "norm"], "sig" => Union{Missing, Bool}[1, 0, 1, 1], "crit" => Union{Missing, Float64}[0.31792478094097293, 0.3404468622483218, 0.506159608230696, 0.4239440687119285])
+
+# fit_s
+
+
+Random-Effects Model (k = 5; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0 (SE = 0.0420)
+tau (square root of estimated tau^2 value):      0
+I^2 (total heterogeneity / total variability):   0.00%
+H^2 (total variability / sampling variability):  1.00
+
+Test for Heterogeneity:
+Q(df = 4) = 0.0954, p-val = 0.9989
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub     
+  0.3529  0.1095  3.2226  0.0013  0.1383  0.5676  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+

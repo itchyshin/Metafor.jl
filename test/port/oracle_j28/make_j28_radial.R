@@ -1,0 +1,5 @@
+suppressMessages(library(metafor))
+d <- escalc(measure="RR", ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)
+r <- rma.mv(yi, vi, random=~1|trial, data=d); rr <- robust(r, cluster=d$trial)
+f <- function(x) tryCatch({radial(x); "NO ERROR"}, error=function(e) conditionMessage(e))
+cat(f(r), f(rr), sep="\n", file="test/port/oracle_j28/radial_mv_msg.txt")

@@ -1,0 +1,100 @@
+{
+  "name": "dat.steurer2006",
+  "title": "Trials on Single-Agent Purine Analogues for the Treatment of Chronic Lymphocytic Leukaemia",
+  "description": "Results from 4 trials evaluating single-agent purine analogues in patients with chronic lymphocytic leukaemia.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.steurer2006.csv",
+  "nrow": 4,
+  "ncol": 9,
+  "columns": [
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "first author",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "Ne",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of patients (purine antagonists)",
+      "n_missing": 0
+    },
+    {
+      "name": "Nc",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of patients (alkylator-based)",
+      "n_missing": 0
+    },
+    {
+      "name": "HR",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "hazard ratio",
+      "n_missing": 0
+    },
+    {
+      "name": "lowHR",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "lower limit",
+      "n_missing": 0
+    },
+    {
+      "name": "uppHR",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "upper limit",
+      "n_missing": 0
+    },
+    {
+      "name": "lnHR",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "log hazard ratio",
+      "n_missing": 0
+    },
+    {
+      "name": "selnHR",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard error",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "oncology", "hazard ratios"],
+  "details": "Steurer et al. (2006) conducted a Cochrane review to evaluate the effect of single-agent purine analogues for the treatment of chronic lymphocytic leukaemia. This dataset contains data from the main outcome, overall survival. Note, the hazard ratios and confidence limits have been reported in the Cochrane review with only two significant figures and were recalculated using the reported log hazard ratios and standard errors.\n\nThis data set is used as an example in Schwarzer et al. (2015).",
+  "source": "Steurer, M., Pall, G., Richards, S., Schwarzer, G., Bohlius, J., & Greil, R. (2006). Purine antagonists for chronic lymphocytic leukaemia. Cochrane Database of Systematic Reviews, 3, CD004270. https://doi.org/10.1002/14651858.cd004270.pub2",
+  "source_rd": "\\source{\n   Steurer, M., Pall, G., Richards, S., Schwarzer, G., Bohlius, J., & Greil, R. (2006). Purine antagonists for chronic lymphocytic leukaemia. \\emph{Cochrane Database of Systematic Reviews}, \\bold{3}, CD004270. \\verb{https://doi.org/10.1002/14651858.cd004270.pub2}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

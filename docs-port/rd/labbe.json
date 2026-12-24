@@ -1,0 +1,301 @@
+{
+ "topic": "labbe",
+ "title": "L'Abbe Plots for 'rma' Objects",
+ "r_functions": [
+  "labbe",
+  "labbe.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "labbe",
+    "r_name": "labbe.rma",
+    "signature": "labbe(x::Union{RmaUni,RmaMh,RmaPeto}; tables=nothing, xlim=nothing, ylim=nothing, lim=nothing, xlab=nothing, ylab=nothing, flip=false, ci=false, pi=false, grid=false, legend=false, add=1/2, to=\"only0\", transf=nothing, targs=nothing, pch=21, psize=nothing, plim=(0.5, 3.5), col=nothing, bg=nothing, lty=nothing, llim=nothing, addyi=true, addvi=true, slab=nothing, draw=true, file=nothing)"
+   }
+  ]
+ },
+ "description": "Function that draws L'Abbe plots from fitted rma models.",
+ "usage": [
+  "labbe(x; tables=(ai=ai, bi=bi, ci=ci, di=di), xlim=nothing, ylim=nothing, lim=nothing, xlab=nothing, ylab=nothing, flip=false, ci=false, pi=false, grid=false, legend=false, add=1/2, to=\"only0\", transf=nothing, targs=nothing, pch=21, psize=nothing, plim=(0.5, 3.5), col=nothing, bg=nothing, lty=nothing, draw=true, file=nothing)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "(required)",
+   "description": "a fitted model of type RmaUni, RmaMh or RmaPeto.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "xlim",
+   "native_name": "xlim",
+   "default": "nothing",
+   "description": "x-axis limits. If unspecified, the function sets the x-axis limits to some sensible values.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ylim",
+   "native_name": "ylim",
+   "default": "nothing",
+   "description": "y-axis limits. If unspecified, the function sets the y-axis limits to some sensible values.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "lim",
+   "native_name": "lim",
+   "default": "nothing",
+   "description": "axis limits. If specified, this is used for both xlim and ylim.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "xlab",
+   "native_name": "xlab",
+   "default": "nothing",
+   "description": "title for the x-axis. If unspecified, the function sets an appropriate axis title.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ylab",
+   "native_name": "ylab",
+   "default": "nothing",
+   "description": "title for the y-axis. If unspecified, the function sets an appropriate axis title.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "flip",
+   "native_name": "flip",
+   "default": "false",
+   "description": "logical to specify whether the groups to plot on the x- and y-axis should be flipped (the default is false).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ci",
+   "native_name": "ci",
+   "default": "false",
+   "description": "logical to specify whether the confidence interval region should be shown in the plot (the default is false). Can also be a color name.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "pi",
+   "native_name": "pi",
+   "default": "false",
+   "description": "logical to specify whether the prediction interval region should be shown in the plot (the default is false). Can also be a color name. Not available yet for RmaMh fits.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "grid",
+   "native_name": "grid",
+   "default": "false",
+   "description": "logical to specify whether a grid should be added to the plot (the default is false). Can also be a color name.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "legend",
+   "native_name": "legend",
+   "default": "false",
+   "description": "logical to specify whether a legend should be added to the plot (the default is false). See Details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "add",
+   "native_name": "add",
+   "default": "1/2",
+   "description": "amount added to zero cells when computing the arm-level estimates. Julia fits do not store this, so pass the value used when the model was fitted (R reads add=x$add from the object). See the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "to",
+   "native_name": "to",
+   "default": "\"only0\"",
+   "description": "when the values under add should be added. Pass the value used when the model was fitted (R reads to=x$to from the object). See the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "transf",
+   "native_name": "transf",
+   "default": "nothing",
+   "description": "optional argument to specify a function to transform the estimates (e.g., transf=exp; see also transf). If unspecified, no transformation is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "targs",
+   "native_name": "targs",
+   "default": "nothing",
+   "description": "optional arguments needed by the function specified under transf.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "pch",
+   "native_name": "pch",
+   "default": "21",
+   "description": "plotting symbol to use for the estimates (R symbol codes). By default, an open circle is used. Can also be a vector of values.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "psize",
+   "native_name": "psize",
+   "default": "nothing",
+   "description": "optional numeric vector to specify the point sizes for the estimates. If unspecified, the point sizes are a function of the precision of the estimates. Can also be a vector of values.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "plim",
+   "native_name": "plim",
+   "default": "(0.5, 3.5)",
+   "description": "numeric vector of length 2 to scale the point sizes (ignored when psize is specified). See Details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "col",
+   "native_name": "col",
+   "default": "nothing",
+   "description": "optional string to specify the (border) color of the points. Can also be a vector.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "bg",
+   "native_name": "bg",
+   "default": "nothing",
+   "description": "optional string to specify the background color of open plot symbols. Can also be a vector. Set to a missing value to make the plotting symbols transparent.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "lty",
+   "native_name": "lty",
+   "default": "nothing",
+   "description": "optional argument to specify the line type for the diagonal reference line and the line that indicates the pooled estimate based on the fitted model. If unspecified, the function sets this to [\"solid\", \"dashed\"] by default (use \"blank\" to suppress a line).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "llim, addyi, addvi",
+   "default": "nothing, true, true",
+   "description": "other arguments. The hidden R arguments are named arguments here: llim (a length-2 range over which the two reference lines are drawn), addyi and addvi (whether the add/to correction is applied when computing the arm-level estimates and their variances).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "",
+   "native_name": "tables",
+   "default": "nothing",
+   "description": "the 2x2 tables used to fit the model, as a NamedTuple (ai=, bi=, ci=, di=). Julia fits do not keep the tables (R's outdat.f), so they are passed again here.",
+   "availability": "available",
+   "note": "Julia-only argument."
+  },
+  {
+   "r_name": "",
+   "native_name": "slab",
+   "default": "nothing",
+   "description": "optional study labels for the returned table.",
+   "availability": "available",
+   "note": "Julia-only argument."
+  },
+  {
+   "r_name": "",
+   "native_name": "draw",
+   "default": "true",
+   "description": "whether to render the figure. With false, only the coordinates and the drawing record are returned.",
+   "availability": "available",
+   "note": "Julia-only argument."
+  },
+  {
+   "r_name": "",
+   "native_name": "file",
+   "default": "nothing",
+   "description": "optional file path to which the rendered figure is written.",
+   "availability": "available",
+   "note": "Julia-only argument."
+  }
+ ],
+ "details": [
+  "The model given via x has to be free of moderators, which means an equal-effects or a random-effects model, and it must come from rma_uni, rma_mh, or rma_peto. Fitting must also have used measure set to \"RD\" (risk differences), \"RR\" (risk ratios), \"OR\" (odds ratios), or \"AS\" (arcsine square root transformed risk differences). The measures \"IRR\", \"IRD\" and \"IRSD\" (person-time measures) and rma_glmm fits are not supported in Julia yet.",
+  "The function works out the arm-level estimates of the two groups (such as treatment and control), then plots one against the other. What is plotted depends on the measure. For risk differences, the two groups' raw proportions are plotted. For (log) risk ratios, it is the log of the proportions. For (log) odds ratios, the log odds are used. For arcsine square root transformed risk differences, the arcsine square root transformed proportions are plotted. For incidence rate differences, the raw incidence rates are shown. For (log) incidence rate ratios, incidence rates on the log scale are shown, and for square root transformed incidence rate differences, it is the incidence rates after a square root transformation. The transf argument transforms these values (e.g., transf=exp converts log proportions back into raw proportions, see also transf).",
+  "The documentation of the escalc function explains that zero cells can cause problems in the calculation of certain effect size estimates. A common remedy is to add a small constant to each cell of the $2 \\times 2$ tables. R's function by default treats zero cells the way the model fit did. In Julia, those values are passed via add and to.",
+  "Unless psize is specified, point sizes depend on the precision of the estimates, meaning their inverse standard errors. More precise estimates therefore stand out more in the plot. Because the sizes follow the inverse standard errors, the areas of the points scale in proportion to the inverse sampling variances (the weights the estimates would get in an equal-effects model). The sizes are rescaled, though, so that the smallest point has size plim[1] and the largest has size plim[2] (indices start at 1 here, as in R). Consequently, the sizes in relative terms (i.e., areas) no longer match the relative weights of such a model exactly. For exactly proportional sizes, make the second element of plim a missing value (NaN). The points are then rescaled so that the first element of plim becomes the smallest size and every other point is adjusted to match, which can make the largest point very large. Alternatively, make the first element of plim a missing value. The points are then rescaled so that the second element becomes the largest size and all others follow, which can make the smallest point very small. A third value can be added to plim to set a minimal point size, which avoids this problem.",
+  "The solid line shows where both groups have the same estimate, i.e., no difference between them. The dashed line shows the pooled estimate from the fitted model. With ci set to true, the darker shaded region shows the corresponding confidence interval. With pi set to true, the lighter shaded region shows the corresponding prediction interval.",
+  "Giving the legend argument the value true adds a legend to the plot. A keyword given to the same argument sets where the legend goes (e.g., legend=\"topleft\"). Alternatively, the argument can take a dictionary whose elements pt.cex, cex, inset, y, and x each control one legend setting. Elements left out take their defaults."
+ ],
+ "value": {
+  "summary": "A NamedTuple with the components listed below, plus trace (the drawing record) and fig (the rendered figure when draw=true). In R the data frame is returned invisibly.",
+  "fields": [
+   {
+    "r_name": "x",
+    "native_name": "x",
+    "description": "the x-axis coordinates of the points that were plotted."
+   },
+   {
+    "r_name": "y",
+    "native_name": "y",
+    "description": "the y-axis coordinates of the points that were plotted."
+   },
+   {
+    "r_name": "cex",
+    "native_name": "cex",
+    "description": "the point sizes."
+   },
+   {
+    "r_name": "pch",
+    "native_name": "pch",
+    "description": "the plotting symbols."
+   },
+   {
+    "r_name": "col",
+    "native_name": "col",
+    "description": "the point colors."
+   },
+   {
+    "r_name": "bg",
+    "native_name": "bg",
+    "description": "the background colors."
+   },
+   {
+    "r_name": "ids",
+    "native_name": "ids",
+    "description": "the study id numbers."
+   },
+   {
+    "r_name": "slab",
+    "native_name": "slab",
+    "description": "the study labels."
+   }
+  ]
+ },
+ "sections": [],
+ "note": [],
+ "references": [
+  "Jiménez, F. J., Guallar, E., & Martín-Moreno, J. M. (1997). A graphical display useful for meta-analysis. European Journal of Public Health, 7(1), 101-105. https://doi.org/10.1093/eurpub/8.1.92",
+  "L'Abbé, K. A., Detsky, A. S., & O'Rourke, K. (1987). Meta-analysis in clinical research. Annals of Internal Medicine, 107(2), 224-233. https://doi.org/10.7326/0003-4819-107-2-224",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mh",
+  "rma_peto"
+ ],
+ "examples": {
+  "file": "examples/rd/labbe.jl",
+  "note": "Translation of the examples section of the R help page."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

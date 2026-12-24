@@ -1,0 +1,82 @@
+{
+ "topic": "vcov.rma",
+ "title": "Extract Various Types of Variance-Covariance Matrices from 'rma' Objects",
+ "r_functions": [
+  "vcov",
+  "vcov.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "vcov",
+    "r_name": "vcov.rma",
+    "signature": "vcov(x::RmaAny; type=\"fixed\", na_action=\"na.omit\")"
+   }
+  ]
+ },
+ "description": "Extracts different kinds of variance-covariance matrix out of a fitted rma model. By default, the matrix returned is the one for the fixed effects.",
+ "usage": [
+  "vcov(x; type=\"fixed\", na_action=\"na.omit\")"
+ ],
+ "arguments": [
+  {
+   "r_name": "object",
+   "native_name": "x",
+   "default": "(required)",
+   "description": "a fitted rma model.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "type",
+   "native_name": "type",
+   "default": "\"fixed\"",
+   "description": "string to specify the type of variance-covariance matrix to return: type=\"fixed\" returns the variance-covariance matrix of the fixed effects (the default), type=\"obs\" (or equivalently, type=\"marginal\") returns the marginal variance-covariance matrix of the effect size estimates, type=\"fitted\" returns the variance-covariance matrix of the fitted values, type=\"resid\" returns the variance-covariance matrix of the residuals. The values \"beta\" and \"alpha\" (location and scale coefficients of location-scale models) are also accepted, as in R.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "",
+   "default": "",
+   "description": "other arguments.",
+   "availability": "not available yet",
+   "note": "There is no catch-all argument in Julia; see na_action below."
+  },
+  {
+   "r_name": "",
+   "native_name": "na_action",
+   "default": "\"na.omit\"",
+   "description": "how rows with missing values are handled in the matrices for type=\"obs\", \"fitted\" and \"resid\" (R takes this from the na.action option).",
+   "availability": "available",
+   "note": "Julia-only argument."
+  }
+ ],
+ "details": [
+  "Currently, type=\"obs\" works only for models fitted with rma_uni and rma_mv.",
+  "In rma_uni fits, the effect size estimates' marginal variance-covariance matrix is diagonal, with $\\hat{\\tau}^2 + v_i$ as its diagonal elements. Here $\\hat{\\tau}^2$ is the estimated (residual) heterogeneity, which is 0 in equal-effects models, and $v_i$ stands for the sampling variance of study $i$.",
+  "The structure is more complex for rma_mv fits, and it depends on the random effects that the model contains.",
+  "With location-scale models, type=\"fixed\" gives a NamedTuple (beta=, alpha=) that holds the matrices for the location and scale coefficients."
+ ],
+ "value": {
+  "summary": "A Matrix corresponding to the requested variance-covariance matrix.",
+  "fields": []
+ },
+ "sections": [],
+ "note": [],
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mh",
+  "rma_peto",
+  "rma_glmm",
+  "rma_mv"
+ ],
+ "examples": {
+  "file": "examples/rd/vcov.rma.jl",
+  "note": "Translation of the examples section of the R help page."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

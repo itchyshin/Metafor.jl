@@ -1,0 +1,100 @@
+# 20 Dec 2026 (merge p100): cases that match R with the default paths (records/p100/rerun) and fail with one path off. Mac, R 4.6.0, metafor 5.3-4, Julia source of 5fedd0e.
+# result-classes	off-sel	default 1155/1194	off 1155/1194	lost 0	gained 0
+# result-classes	off-ls	default 1155/1194	off 1154/1194	lost 1	gained 0
+# matrix-helpers	off-sel	default 265/265	off 261/265	lost 4	gained 0
+# matrix-helpers	off-ls	default 265/265	off 259/265	lost 6	gained 0
+# text-formula-utils	off-sel	default 1029/1173	off 1029/1173	lost 0	gained 0
+# text-formula-utils	off-ls	default 1029/1173	off 1026/1173	lost 3	gained 0
+# l2-objects	off-sel	default 872/880	off 864/880	lost 8	gained 0
+# l2-objects	off-ls	default 872/880	off 860/880	lost 12	gained 0
+# list-coercion	off-sel	default 1481/1484	off 1479/1484	lost 2	gained 0
+# list-coercion	off-ls	default 1481/1484	off 1469/1484	lost 12	gained 0
+# fits	off-sel	default 3800/3819	off 3792/3819	lost 8	gained 0
+# fits	off-ls	default 3800/3819	off 3770/3819	lost 30	gained 0
+lane	path_off	record	case
+result-classes	off-ls	AnovaWald	AnovaWald/LS_bcg-att2
+matrix-helpers	off-sel	se	se::se/Ssel1
+matrix-helpers	off-sel	se	se::se/Ssel1-delta
+matrix-helpers	off-sel	se_rma	se_rma::se.rma/Ssel1
+matrix-helpers	off-sel	se_rma	se_rma::se.rma/Ssel1-delta
+matrix-helpers	off-ls	se	se::se/Sls
+matrix-helpers	off-ls	se	se::se/Sls-alpha
+matrix-helpers	off-ls	se	se::se/Sls-delta
+matrix-helpers	off-ls	se_rma	se_rma::se.rma/Sls
+matrix-helpers	off-ls	se_rma	se_rma::se.rma/Sls-alpha
+matrix-helpers	off-ls	se_rma	se_rma::se.rma/Sls-delta
+text-formula-utils	off-ls	rtext	rtext/print/ls_int
+text-formula-utils	off-ls	rtext	rtext/summary/ls_int
+text-formula-utils	off-ls	rtext	rtext/summary-dig6/ls_mods
+l2-objects	off-sel	['Rma']	rma/S_ex14_hn
+l2-objects	off-sel	['Rma']	rma/S_hn_less
+l2-objects	off-sel	['Rma']	rma/S_k3_hn
+l2-objects	off-sel	['Rma']	rma/S_negexp
+l2-objects	off-sel	['SummarySelmodel']	summary/S_ex14_hn
+l2-objects	off-sel	['SummarySelmodel']	summary/S_hn_less
+l2-objects	off-sel	['SummarySelmodel']	summary/S_k3_hn
+l2-objects	off-sel	['SummarySelmodel']	summary/S_negexp
+l2-objects	off-ls	['Rma']	rma/LS_bcg
+l2-objects	off-ls	['Rma']	rma/LS_bcg_knha
+l2-objects	off-ls	['Rma']	rma/LS_bcg_s
+l2-objects	off-ls	['Rma']	rma/LS_k3
+l2-objects	off-ls	['Rma']	rma/LS_ties
+l2-objects	off-ls	['Rma']	rma/LS_zerovi
+l2-objects	off-ls	['SummaryRmaX']	summary/LS_bcg
+l2-objects	off-ls	['SummaryRmaX']	summary/LS_bcg_knha
+l2-objects	off-ls	['SummaryRmaX']	summary/LS_bcg_s
+l2-objects	off-ls	['SummaryRmaX']	summary/LS_k3
+l2-objects	off-ls	['SummaryRmaX']	summary/LS_ties
+l2-objects	off-ls	['SummaryRmaX']	summary/LS_zerovi
+list-coercion	off-sel	as_data_frame	as_data_frame::adf/CI_Sbeta
+list-coercion	off-sel	as_data_frame_list_confint	as_data_frame_list_confint::adf/CI_Sbeta
+list-coercion	off-ls	anova_list	anova_list::alist/LA_Ls_att
+list-coercion	off-ls	as_data_frame	as_data_frame::adf/AN_Ls2_a23
+list-coercion	off-ls	as_data_frame	as_data_frame::adf/CI_Ls2
+list-coercion	off-ls	as_data_frame	as_data_frame::adf/LA_Ls_att
+list-coercion	off-ls	as_data_frame	as_data_frame::adf/VIF_Ls2
+list-coercion	off-ls	as_data_frame	as_data_frame::adf/VIF_Ls2_b2
+list-coercion	off-ls	as_data_frame_anova	as_data_frame_anova::adf/AN_Ls2_a23
+list-coercion	off-ls	as_data_frame_list_anova	as_data_frame_list_anova::adf/LA_Ls_att
+list-coercion	off-ls	as_data_frame_list_confint	as_data_frame_list_confint::adf/CI_Ls2
+list-coercion	off-ls	as_data_frame_vif	as_data_frame_vif::adf/VIF_Ls2
+list-coercion	off-ls	as_data_frame_vif	as_data_frame_vif::adf/VIF_Ls2_b2
+list-coercion	off-ls	vcov_mat	vcov_mat::vcov/V_Ls_fixed
+fits	off-sel	fits_selmodel	S_beta_small/anova
+fits	off-sel	fits_selmodel	S_beta_small/fit
+fits	off-sel	fits_selmodel	S_beta_small/predict
+fits	off-sel	fits_selmodel	S_beta_small/print
+fits	off-sel	fits_selmodel	S_beta_small/summary
+fits	off-sel	fits_selmodel	S_beta_small/vcov
+fits	off-sel	infer_profile	S_halfnorm/profile
+fits	off-sel	fits_selmodel	S_negexppow/confint
+fits	off-ls	fits_ls	L_m2/anova
+fits	off-ls	fits_ls	L_m2/blup
+fits	off-ls	fits_ls	L_m2/coef
+fits	off-ls	fits_ls	L_m2/confint
+fits	off-ls	fits_ls	L_m2/fit
+fits	off-ls	fits_ls	L_m2/fitted
+fits	off-ls	fits_ls	L_m2/predict
+fits	off-ls	fits_ls	L_m2/print
+fits	off-ls	fits_ls	L_m2/ranef
+fits	off-ls	fits_ls	L_m2/residuals
+fits	off-ls	fits_ls	L_m2/summary
+fits	off-ls	fits_ls	L_m2/vcov
+fits	off-ls	fits_ls	L_m2/weights
+fits	off-ls	fits_ls	L_m_ml/fit
+fits	off-ls	infer_permutest	L_m_ml/permutest-it
+fits	off-ls	fits_ls	L_m_ml/print
+fits	off-ls	fits_ls	L_m_ml/summary
+fits	off-ls	fits_ls	L_m_ml/vcov
+fits	off-ls	infer_permutest	L_m_re/permutest-att
+fits	off-ls	infer_permutest	L_m_re/permutest-it
+fits	off-ls	fits_ls	L_ml/fit
+fits	off-ls	infer_permutest	L_ml/permutest-it
+fits	off-ls	infer_methods	L_ml/predict-newscale
+fits	off-ls	infer_profile	L_ml/profile
+fits	off-ls	fits_ls	L_ml/vcov
+fits	off-ls	infer_permutest	L_re/permutest-it
+fits	off-ls	infer_methods	L_re/predict-newscale
+fits	off-ls	infer_profile	L_re/profile
+fits	off-ls	fits_ls	L_re/vcov
+fits	off-ls	fits_ls	L_zcor/confint

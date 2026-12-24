@@ -1,0 +1,92 @@
+{
+  "name": "dat.tannersmith2016",
+  "title": "Studies on the Relationship between School Motivation and Criminal Behavior",
+  "description": "Results from 17 studies on the correlation between school motivation/attitudes and subsequent delinquent/criminal behavior.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.tannersmith2016.csv",
+  "nrow": 113,
+  "ncol": 8,
+  "columns": [
+    {
+      "name": "studyid",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study identifier",
+      "n_missing": 0
+    },
+    {
+      "name": "yi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "r-to-z transformed correlation coefficient",
+      "n_missing": 0
+    },
+    {
+      "name": "vi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "corresponding sampling variance",
+      "n_missing": 0
+    },
+    {
+      "name": "sei",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "corresponding standard error",
+      "n_missing": 0
+    },
+    {
+      "name": "aget1",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "age at which the school motivation/attitudes were assessed",
+      "n_missing": 0
+    },
+    {
+      "name": "aget2",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "age at which the delinquent/criminal behavior was assessed",
+      "n_missing": 0
+    },
+    {
+      "name": "propmale",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "proportion of male participants in the sample",
+      "n_missing": 0
+    },
+    {
+      "name": "sexmix",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "whether the sample consisted only of males, only of females, or a mix",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["psychology", "criminology", "correlation coefficients", "multilevel models", "cluster-robust inference", "meta-regression"],
+  "details": "The dataset includes 113 r-to-z transformed correlation coefficients from 17 prospective longitudinal studies that examined the relationship between school motivation/attitudes and subsequent delinquent/criminal behavior.\n\nMultiple coefficients could be extracted from the studies \"given the numerous ways in which school motivation/attitudes variables could be operationalized (e.g., academic aspirations, academic self-efficacy) as well as the numerous ways in which crime/delinquency could be operationalized (e.g., property crime, violent crime)\" (Tanner-Smith et al., 2016).\n\nSince information to compute the covariance between multiple coefficients within studies is not available, Tanner-Smith et al. (2016) illustrate the use of cluster-robust inference methods for the analysis of this dataset.\n\nNote that this dataset is only meant to be used for pedagogical and demonstration purposes and does not constitute a proper review or synthesis of the complete and current research evidence on the given topic.",
+  "source": "Tanner-Smith, E. E., Tipton, E. & Polanin, J. R. (2016). Handling complex meta-analytic data structures using robust variance estimates: A tutorial in R. Journal of Developmental and Life-Course Criminology, 2(1), 85–112. https://doi.org/10.1007/s40865-016-0026-5",
+  "source_rd": "\\source{\n   Tanner-Smith, E. E., Tipton, E. & Polanin, J. R. (2016). Handling complex meta-analytic data structures using robust variance estimates: A tutorial in R. \\emph{Journal of Developmental and Life-Course Criminology}, \\bold{2}(1), 85--112. \\verb{https://doi.org/10.1007/s40865-016-0026-5}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

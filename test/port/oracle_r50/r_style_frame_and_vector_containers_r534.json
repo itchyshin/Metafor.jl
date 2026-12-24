@@ -1,0 +1,225 @@
+{
+  "label": "R 5.3-4 cross-check",
+  "r_version": "R version 4.6.0 (2026-04-24)",
+  "metafor_version": "5.3.4",
+  "functions": ["Python RFrame", "Python RList", "Python RArray", "Python RFactor", "Python NamedVec", "Julia RFrame", "Julia RList", "Julia RArray", "Julia RFactor", "Julia NamedVec", "head", "ncol", "nrow", "rownames", "colattrs", "attr", "setattr!", "rclass", "rwidth"],
+  "inputs": {
+    "df": {
+      "names": ["study", "yi", "vi", "grp"],
+      "rownames": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"],
+      "study": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"],
+      "yi": [0.0475, 0.3365, -0.2387, -0.1598, 0.1206, -0.1026, -0.2861, 0.1067],
+      "vi": [0.0968, 0.0171, 0.0585, 0.0677, 0.0679, 0.05, 0.0331, 0.0185],
+      "grp": ["c", "b", "b", "a", "c", "b", "c", "a"],
+      "grp_levels": ["c", "b", "a"],
+      "attrs": {
+        "measure": "SMD"
+      },
+      "col_attrs": {
+        "yi": {
+          "label": "effect"
+        }
+      }
+    },
+    "list": {
+      "a": [1, 2, 3],
+      "b": "x",
+      "c": {
+        "d": 2.5,
+        "e": [true, "NA"]
+      }
+    },
+    "array": {
+      "dim": [2, 3, 2],
+      "dimnames": [
+        ["r1", "r2"],
+        ["c1", "c2", "c3"],
+        ["k1", "k2"]
+      ],
+      "values_colmajor": [0.669, 1.245, 1.645, 0.477, -0.266, 1.662, 1.007, 1.451, -0.613, -1.723, 1.204, -0.432]
+    },
+    "factor": {
+      "values": ["lo", "hi", "NA", "mid", "hi"],
+      "levels": ["lo", "mid", "hi"]
+    },
+    "named_vec": {
+      "values": [0.1234, 12.5, 55.25],
+      "names": ["tau2", "QE", "I2"]
+    },
+    "width_strings": ["a", "bb", "ééé", "", "NA"],
+    "seed": 20260101
+  },
+  "outputs": {
+    "RFrame": {
+      "nrow": 8,
+      "ncol": 4,
+      "names": ["study", "yi", "vi", "grp"],
+      "rownames": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"],
+      "class": "data.frame",
+      "dim": [8, 4],
+      "col_classes": ["character", "numeric", "numeric", "factor"],
+      "factor_levels": ["c", "b", "a"],
+      "print": ["   study      yi     vi grp", "r1    s1  0.0475 0.0968   c", "r2    s2  0.3365 0.0171   b", "r3    s3 -0.2387 0.0585   b", "r4    s4 -0.1598 0.0677   a", "r5    s5  0.1206 0.0679   c", "r6    s6 -0.1026 0.0500   b", "r7    s7 -0.2861 0.0331   c", "r8    s8  0.1067 0.0185   a"],
+      "str_row_names": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"]
+    },
+    "RList": {
+      "length": 3,
+      "names": ["a", "b", "c"],
+      "class": "list",
+      "classes": ["integer", "character", "list"],
+      "nested_names": ["d", "e"],
+      "print": ["$a", "[1] 1 2 3", "", "$b", "[1] \"x\"", "", "$c", "$c$d", "[1] 2.5", "", "$c$e", "[1] TRUE   NA", "", ""]
+    },
+    "RArray": {
+      "dim": [2, 3, 2],
+      "dimnames": [
+        ["r1", "r2"],
+        ["c1", "c2", "c3"],
+        ["k1", "k2"]
+      ],
+      "class": "array",
+      "length": 12,
+      "values_colmajor": [0.669, 1.245, 1.645, 0.477, -0.266, 1.662, 1.007, 1.451, -0.613, -1.723, 1.204, -0.432],
+      "print": [", , k1", "", "      c1    c2     c3", "r1 0.669 1.645 -0.266", "r2 1.245 0.477  1.662", "", ", , k2", "", "      c1     c2     c3", "r1 1.007 -0.613  1.204", "r2 1.451 -1.723 -0.432", ""],
+      "slice_k1": ["      c1    c2     c3", "r1 0.669 1.645 -0.266", "r2 1.245 0.477  1.662"]
+    },
+    "RFactor": {
+      "levels": ["lo", "mid", "hi"],
+      "codes": [1, 3, "NA", 2, 3],
+      "class": "factor",
+      "n": 5,
+      "print": ["[1] lo   hi   <NA> mid  hi  ", "Levels: lo mid hi"],
+      "nlevels": 3
+    },
+    "NamedVec": {
+      "values": [0.1234, 12.5, 55.25],
+      "names": ["tau2", "QE", "I2"],
+      "print": ["   tau2      QE      I2 ", " 0.1234 12.5000 55.2500 "],
+      "class": "numeric",
+      "length": 3
+    },
+    "head": {
+      "default": ["   study      yi     vi grp", "r1    s1  0.0475 0.0968   c", "r2    s2  0.3365 0.0171   b", "r3    s3 -0.2387 0.0585   b", "r4    s4 -0.1598 0.0677   a", "r5    s5  0.1206 0.0679   c", "r6    s6 -0.1026 0.0500   b"],
+      "n3": ["   study      yi     vi grp", "r1    s1  0.0475 0.0968   c", "r2    s2  0.3365 0.0171   b", "r3    s3 -0.2387 0.0585   b"],
+      "n0": ["[1] study yi    vi    grp  ", "<0 rows> (or 0-length row.names)"],
+      "nrow_n3": 3,
+      "neg2_nrow": 6,
+      "vec": [0.1234, 12.5],
+      "vec_print": ["   tau2      QE ", " 0.1234 12.5000 "],
+      "n_gt": 8
+    },
+    "ncol": {
+      "df": 4,
+      "df_empty": 0,
+      "arr_dim2": 3
+    },
+    "nrow": {
+      "df": 8,
+      "df_empty": 0,
+      "arr_dim1": 2
+    },
+    "rownames": {
+      "df": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"],
+      "default": ["1", "2", "3"],
+      "arr": ["r1", "r2"],
+      "vec": ["tau2", "QE", "I2"]
+    },
+    "colattrs": {
+      "yi": {
+        "label": "effect"
+      },
+      "vi": null,
+      "grp": {
+        "levels": ["c", "b", "a"],
+        "class": "factor"
+      },
+      "study": null
+    },
+    "attr": {
+      "measure": "SMD",
+      "missing": null,
+      "names": ["study", "yi", "vi", "grp"],
+      "class": "data.frame",
+      "row_names": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"],
+      "dim_arr": [2, 3, 2],
+      "levels": ["lo", "mid", "hi"]
+    },
+    "setattr!": {
+      "before": null,
+      "after": "t1",
+      "names_after": ["study", "yi", "vi", "grp"],
+      "print_unchanged": true,
+      "all_attr_names": ["names", "row.names", "measure", "class", "tag"]
+    },
+    "rclass": {
+      "df": "data.frame",
+      "list": "list",
+      "arr": "array",
+      "mat": ["matrix", "array"],
+      "factor": "factor",
+      "numeric": "numeric",
+      "int": "integer",
+      "chr": "character",
+      "lgl": "logical",
+      "rma": ["rma.uni", "rma"]
+    },
+    "rwidth": {
+      "width_option": 80,
+      "nchar_chars": [1, 2, 3, 0, "NA"],
+      "nchar_width": [1, 2, 3, 0, 2],
+      "nchar_bytes": [1, 2, 6, 0, "NA"],
+      "formatC_pad": ["    a", "   bb"],
+      "format_pad": ["a    ", "bb   "]
+    },
+    "Python": {
+      "RFrame": {
+        "nrow": 8,
+        "ncol": 4,
+        "names": ["study", "yi", "vi", "grp"],
+        "rownames": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"],
+        "class": "data.frame",
+        "dim": [8, 4],
+        "col_classes": ["character", "numeric", "numeric", "factor"],
+        "factor_levels": ["c", "b", "a"],
+        "print": ["   study      yi     vi grp", "r1    s1  0.0475 0.0968   c", "r2    s2  0.3365 0.0171   b", "r3    s3 -0.2387 0.0585   b", "r4    s4 -0.1598 0.0677   a", "r5    s5  0.1206 0.0679   c", "r6    s6 -0.1026 0.0500   b", "r7    s7 -0.2861 0.0331   c", "r8    s8  0.1067 0.0185   a"],
+        "str_row_names": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"]
+      },
+      "RList": {
+        "length": 3,
+        "names": ["a", "b", "c"],
+        "class": "list",
+        "classes": ["integer", "character", "list"],
+        "nested_names": ["d", "e"],
+        "print": ["$a", "[1] 1 2 3", "", "$b", "[1] \"x\"", "", "$c", "$c$d", "[1] 2.5", "", "$c$e", "[1] TRUE   NA", "", ""]
+      },
+      "RArray": {
+        "dim": [2, 3, 2],
+        "dimnames": [
+          ["r1", "r2"],
+          ["c1", "c2", "c3"],
+          ["k1", "k2"]
+        ],
+        "class": "array",
+        "length": 12,
+        "values_colmajor": [0.669, 1.245, 1.645, 0.477, -0.266, 1.662, 1.007, 1.451, -0.613, -1.723, 1.204, -0.432],
+        "print": [", , k1", "", "      c1    c2     c3", "r1 0.669 1.645 -0.266", "r2 1.245 0.477  1.662", "", ", , k2", "", "      c1     c2     c3", "r1 1.007 -0.613  1.204", "r2 1.451 -1.723 -0.432", ""],
+        "slice_k1": ["      c1    c2     c3", "r1 0.669 1.645 -0.266", "r2 1.245 0.477  1.662"]
+      },
+      "RFactor": {
+        "levels": ["lo", "mid", "hi"],
+        "codes": [1, 3, "NA", 2, 3],
+        "class": "factor",
+        "n": 5,
+        "print": ["[1] lo   hi   <NA> mid  hi  ", "Levels: lo mid hi"],
+        "nlevels": 3
+      },
+      "NamedVec": {
+        "values": [0.1234, 12.5, 55.25],
+        "names": ["tau2", "QE", "I2"],
+        "print": ["   tau2      QE      I2 ", " 0.1234 12.5000 55.2500 "],
+        "class": "numeric",
+        "length": 3
+      }
+    }
+  }
+}

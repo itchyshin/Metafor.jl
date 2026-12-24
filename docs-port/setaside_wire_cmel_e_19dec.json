@@ -1,0 +1,85 @@
+{
+ "_note": "19 Dec 2026 (merge E): set-aside entries for the three GL_cmel cases of the predict/confint all-classes lane (the dat.bcg CM.EL fit read through predict, vcov and summary), under the owner ruling of 17-18 Dec 2026 that the CM.EL ruling (rule R2) covers them. Pinned by check.jl (own sha256); no other wire file is edited. The build STOPS if the file names any other case or rule.",
+ "additions": {
+  "predict": {
+   "cases": {
+    "predict_fresh": [
+     {
+      "case": "predict/GL_cmel",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-r-settings.R",
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-r-settings.json",
+       "records/setaside-evidence-16dec/cmel-16dec/guard.py",
+       "records/setaside-evidence-16dec/cmel-16dec/guard.tsv",
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-stab.R",
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-stab.json",
+       "records/setaside-evidence-19dec/cmel-e/cmel-read-through-cases.tsv"
+      ],
+      "note": "rma.glmm CM.EL fit on dat.bcg (OR, no moderators), read through predict(). R takes the standard errors and everything derived from them from numDeriv's Hessian with its default r = 16, which is noise-dominated on this likelihood, and R's own other settings contradict it (live R, 16 Dec 2026: se 0.18006604 with the default, 0.18007211 with hessianCtrl r = 4, 0.18007216 with hesspack pracma; QE.Wld 268.4537 with the default, 163.0902 with r = 4, 163.0894 exact). The port takes an accurate Hessian (se 0.18007215, QE.Wld 163.0895); the failing elements of this case are the same numbers as in the guard table of the 16 Dec evidence and are within the record tolerance of R's pracma result. Owner ruling of 16 Dec 2026 (option B), extended by the owner on 17-18 Dec 2026 to the same fit read through vcov, summary and predict: R's noisy default numerical Hessian is an R fault and is not copied (rule R2, read for a default numerical setting that R's own other settings contradict)."
+     }
+    ]
+   }
+  },
+  "vcov": {
+   "cases": {
+    "vcov_fresh": [
+     {
+      "case": "vcov/GL_cmel",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-r-settings.R",
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-r-settings.json",
+       "records/setaside-evidence-16dec/cmel-16dec/guard.py",
+       "records/setaside-evidence-16dec/cmel-16dec/guard.tsv",
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-stab.R",
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-stab.json",
+       "records/setaside-evidence-19dec/cmel-e/cmel-read-through-cases.tsv"
+      ],
+      "note": "rma.glmm CM.EL fit on dat.bcg (OR, no moderators), read through vcov(). R takes the standard errors and everything derived from them from numDeriv's Hessian with its default r = 16, which is noise-dominated on this likelihood, and R's own other settings contradict it (live R, 16 Dec 2026: se 0.18006604 with the default, 0.18007211 with hessianCtrl r = 4, 0.18007216 with hesspack pracma; QE.Wld 268.4537 with the default, 163.0902 with r = 4, 163.0894 exact). The port takes an accurate Hessian (se 0.18007215, QE.Wld 163.0895); the failing elements of this case are the same numbers as in the guard table of the 16 Dec evidence and are within the record tolerance of R's pracma result. Owner ruling of 16 Dec 2026 (option B), extended by the owner on 17-18 Dec 2026 to the same fit read through vcov, summary and predict: R's noisy default numerical Hessian is an R fault and is not copied (rule R2, read for a default numerical setting that R's own other settings contradict)."
+     }
+    ]
+   }
+  },
+  "SummaryRma": {
+   "cases": {
+    "summary_fresh": [
+     {
+      "case": "summary/GL_cmel",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-r-settings.R",
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-r-settings.json",
+       "records/setaside-evidence-16dec/cmel-16dec/guard.py",
+       "records/setaside-evidence-16dec/cmel-16dec/guard.tsv",
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-stab.R",
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-stab.json",
+       "records/setaside-evidence-19dec/cmel-e/cmel-read-through-cases.tsv"
+      ],
+      "note": "rma.glmm CM.EL fit on dat.bcg (OR, no moderators), read through summary(). R takes the standard errors and everything derived from them from numDeriv's Hessian with its default r = 16, which is noise-dominated on this likelihood, and R's own other settings contradict it (live R, 16 Dec 2026: se 0.18006604 with the default, 0.18007211 with hessianCtrl r = 4, 0.18007216 with hesspack pracma; QE.Wld 268.4537 with the default, 163.0902 with r = 4, 163.0894 exact). The port takes an accurate Hessian (se 0.18007215, QE.Wld 163.0895); the failing elements of this case are the same numbers as in the guard table of the 16 Dec evidence and are within the record tolerance of R's pracma result. Owner ruling of 16 Dec 2026 (option B), extended by the owner on 17-18 Dec 2026 to the same fit read through vcov, summary and predict: R's noisy default numerical Hessian is an R fault and is not copied (rule R2, read for a default numerical setting that R's own other settings contradict)."
+     }
+    ]
+   }
+  },
+  "SummaryRmaX": {
+   "cases": {
+    "summary_fresh": [
+     {
+      "case": "summary/GL_cmel",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-r-settings.R",
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-r-settings.json",
+       "records/setaside-evidence-16dec/cmel-16dec/guard.py",
+       "records/setaside-evidence-16dec/cmel-16dec/guard.tsv",
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-stab.R",
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-stab.json",
+       "records/setaside-evidence-19dec/cmel-e/cmel-read-through-cases.tsv"
+      ],
+      "note": "rma.glmm CM.EL fit on dat.bcg (OR, no moderators), read through summary(). R takes the standard errors and everything derived from them from numDeriv's Hessian with its default r = 16, which is noise-dominated on this likelihood, and R's own other settings contradict it (live R, 16 Dec 2026: se 0.18006604 with the default, 0.18007211 with hessianCtrl r = 4, 0.18007216 with hesspack pracma; QE.Wld 268.4537 with the default, 163.0902 with r = 4, 163.0894 exact). The port takes an accurate Hessian (se 0.18007215, QE.Wld 163.0895); the failing elements of this case are the same numbers as in the guard table of the 16 Dec evidence and are within the record tolerance of R's pracma result. Owner ruling of 16 Dec 2026 (option B), extended by the owner on 17-18 Dec 2026 to the same fit read through vcov, summary and predict: R's noisy default numerical Hessian is an R fault and is not copied (rule R2, read for a default numerical setting that R's own other settings contradict)."
+     }
+    ]
+   }
+  }
+ }
+}

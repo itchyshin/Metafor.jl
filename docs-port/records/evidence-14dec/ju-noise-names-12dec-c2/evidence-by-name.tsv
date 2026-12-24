@@ -1,0 +1,48 @@
+name	record	case	n_failing_elements	worst_element	gap_abs	R_max_move	ratio	seeds_ge_gap	seeds	verdict	note
+RmaUni	rma_uni_fits_fresh	U_allocint/fit	1	I2[1] @I2[1]	7.561e-09	1.131e-08	1.5	7	20	FOUND	
+RmaUni	rma_uni_fits_fresh	U_allocint/confint	2	random[3] @random[3]	7.561e-09	1.131e-08	1.5	7	20	FOUND	
+RmaUni	rma_uni_fits_fresh	U_allocint/ranef	6	se[6] @ranef_se[6]	1.268e-09	1.897e-09	1.5	7	20	FOUND	
+RmaUni	j25_rma_uni_args	(no failing case)								-	record fully matched
+as_data_frame	as_data_frame_coercion_fresh	adf/AN_Ls2_a23	2	QS[1] @/QS[1]	6.492e-05	0.0005337	8.22	17	20	FOUND	
+as_data_frame	as_data_frame_coercion_fresh	adf/CI_Ls2	1	values[2] @/matrix[2]	2.306e-07	7.578e-07	3.29	6	20	FOUND	
+as_data_frame	as_data_frame_coercion_fresh	adf/CI_Mv	1	values[2] @/matrix[2]	3.538e-08	1.523e-07	4.3	17	20	FOUND	
+as_data_frame	as_data_frame_coercion_fresh	adf/CI_Mv_s1	1	values[2] @/matrix[2]	3.538e-08	1.523e-07	4.3	17	20	FOUND	
+as_data_frame	as_data_frame_coercion_fresh	adf/CI_Sbeta	1	values[12] @/matrix	NaN vs 3.718245304914122			15 flips	20	NA FLIP	R value is NaN at the failing element; under jitter R turns it into a number in some seeds (discrete NA flip, no numeric gap): not noise by rule
+as_data_frame	as_data_frame_coercion_fresh	adf/LA_Ls_att	2	QS[1] @/QS[1]	2.757e-05	0.0001034	3.75	10	20	FOUND	
+as_data_frame	as_data_frame_coercion_fresh	adf/P_G0	6	pred[1]	2.229872543468847e-05				0	CANNOT TEST	rma.glmm UM.FS on integer counts: no non-integer input, R output identical in 20 of 20 jittered runs; cannot be shown to be noise
+as_data_frame	as_data_frame_coercion_fresh	adf/P_Gna	5	pred[1]	7.162287989137539e-06				0	CANNOT TEST	same, counts with NA
+as_data_frame	as_data_frame_coercion_fresh	adf/VIF_Ls2	4	vif[1] @/alpha/vif[1]	3.869e-06	9.453e-06	2.44	13	20	FOUND	
+as_data_frame	as_data_frame_coercion_fresh	adf/VIF_Ls2_b2	4	vif[1] @/alpha/vif[1]	3.869e-06	9.453e-06	2.44	13	20	FOUND	
+as_data_frame	as_data_frame_fresh	(no failing case)								-	record fully matched
+as_data_frame	argsweep_as_data_frame_fresh	(no failing case)								-	record fully matched
+coef	coef_fresh	coef/GL_umfs	1	v[1]	2.229872543468847e-05				0	CANNOT TEST	rma.glmm on integer counts: cannot be tested
+coef	coef_fresh	coef/GL_umfs_t	1	v[1]	2.229872543468847e-05				0	CANNOT TEST	rma.glmm on integer counts: cannot be tested
+coef	coef_fresh	coef/LS_bcg_m2	4	beta[1] @beta[1]	4.156e-05	9.897e-05	2.38	2	20	FOUND	
+coef	coef_fresh	coef/LS_k3	2	alpha[2] @alpha[2]	3.368	39.05	11.6	16	19	FOUND	in 1 of 20 jittered runs R itself stops (nlminb did not converge): discrete flip, besides the numeric FOUND
+coef	coef_fresh	coef/LS_ties	2	alpha[2] @alpha[2]	0.0922	1.727	18.7	13	20	FOUND	
+coef	j25_coef_summary_x	F4/ls/REML/z/nomods/scale-ablat	10	alpha.ci.lb[1] @alpha.ci.lb[1]	0.002726	0.003768	1.38	7	20	FOUND	record names 1 element; 10 fail (re-listed from the port); all FOUND
+coef	j25_coef_summary_x	F4/ls/REML/z/nomods/scale-ablat+year	14	alpha.zval[2] @alpha.zval[2]	7.184e-07	8.803e-07	1.23	3	20	FOUND	record names 1 element; 14 fail (re-listed from the port); all FOUND
+coef	methods_coef_fresh	(no failing case)								-	record fully matched
+coef	argsweep_coef_fresh	(no failing case)								-	record fully matched
+forest_default_trace	forest_fresh	forest.mods2	16698	call10.x[19291]	4.817e-11	5.784e-11	1.2	3	20	FOUND	record shows 4 first-failing elements; 16698 elements fail at the lane tolerance (re-listed from the port); all FOUND, marginal (min ratio 1.20, 3 of 20 seeds reach the gap at the weakest element)
+matreg_coef	matreg_coef_fresh	cor-nearpd/coef	3	coef[3] @coef[3]	0.04376	0.1217	2.78	3	20	FOUND	
+matreg_vcov	matreg_vcov_fresh	cor-nearpd/vcov	9	vcov[9] @vcov[9]	8807	2.449e+04	2.78	3	20	FOUND	
+profile_rma_ls	profile_ls_fresh	LS_REML/all/steps=4	25	4[2] @part2.ll[1]	0.002081	0.006992	3.36	12	20	FOUND	
+profile_rma_ls	profile_ls_fresh	LS_REML/alpha=1/steps=5	12	ll[5] @ll[5]	0.00169	0.005681	3.36	12	20	FOUND	
+rma	rma_uni_fits_fresh	U_allocint/fit	1	I2[1] @I2[1]	7.561e-09	1.131e-08	1.5	7	20	FOUND	
+rma	rma_uni_fits_fresh	U_allocint/confint	2	random[3] @random[3]	7.561e-09	1.131e-08	1.5	7	20	FOUND	
+rma	rma_uni_fits_fresh	U_allocint/ranef	6	se[6] @ranef_se[6]	1.268e-09	1.897e-09	1.5	7	20	FOUND	
+rma	argsweep_rma_fresh	rma::scale	7	H[2] @H[2]	9.614e-07	1.924e-06	2	7	20	FOUND	numbers FOUND, but the case also fails on printed text (Model Results line); R prints the port line in 1 of 20 seeds; printed text is not noise by rule
+rma	argsweep_rma_fresh	rma::att	8	H[2] @H[2]	1.179e-06	1.55e-06	1.31	4	20	FOUND	numbers FOUND, but the case also fails on printed text (Model Results line); R prints the port line in 5 of 20 seeds; printed text is not noise by rule
+rma	j25_rma_uni_args	(no failing case)								-	record fully matched
+se	se_fresh	se::se/Sglmm	1	values[1]	2.6226864236200687e-06				0	CANNOT TEST	rma.glmm on integer counts: cannot be tested
+se	se_fresh	se::se/Sls	3	values[3] @se_alpha[3]	8.453e-05	0.0002082	2.46	12	20	FOUND	
+se	se_fresh	se::se/Sls-alpha	3	values[3] @se_alpha[3]	8.453e-05	0.0002082	2.46	12	20	FOUND	
+se	se_fresh	se::se/Sls-delta	3	values[3] @se_alpha[3]	8.453e-05	0.0002082	2.46	12	20	FOUND	
+se	se_fresh	se::se/Ssel1	2	values[1] @se_beta[1]	5.049e-06	4.614e-06	0.914	0	20	NOT MET	R moves 0.91 of the gap at best, 0 of 20 seeds reach it (also 0 of 10 at relative 1e-10)
+se	se_fresh	se::se/Ssel1-delta	1	values[1] @se_delta[1]	9.416e-05	8.605e-05	0.914	0	20	NOT MET	R moves 0.91 of the gap at best, 0 of 20 seeds reach it (also 0 of 10 at relative 1e-10)
+se	argsweep_se_fresh	(no failing case)								-	record fully matched
+simulate_rma	simulate_allclasses_fresh	simulate/MV_konst_m1-seed42_n1	3	values[42] @values[42]	2.21e-08	9.444e-08	4.27	17	20	FOUND	
+simulate_rma	simulate_allclasses_fresh	simulate/MV_konst_m1-seed2026_n3_olim	3	values[144] @values[144]	3.443e-08	3.046e-07	8.85	19	20	FOUND	
+simulate_rma	simulate_allclasses_fresh	simulate/MV_konst_m1-withvb_seed11_n2	1	values[90] @values[90]	3.42e-08	3.443e-07	10.1	19	20	FOUND	
+simulate_rma	simulate_rma_fresh	(no failing case)								-	record fully matched

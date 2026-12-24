@@ -1,0 +1,100 @@
+{
+  "name": "dat.anand1999",
+  "title": "Studies on the Effectiveness of Oral Anticoagulants in Patients with Coronary Artery Disease",
+  "description": "Results from 34 trials examining the effectiveness of oral anticoagulants in patients with coronary artery disease.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.anand1999.csv",
+  "nrow": 34,
+  "ncol": 9,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "author(s) or trial name",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "intensity",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "intensity of anticoagulation (low, medium, or high)",
+      "n_missing": 0
+    },
+    {
+      "name": "asp.t",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "concomitant use of aspirin in the treatment group (0 = no, 1 = yes)",
+      "n_missing": 0
+    },
+    {
+      "name": "asp.c",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "concomitant use of aspirin in the control group (0 = no, 1 = yes)",
+      "n_missing": 0
+    },
+    {
+      "name": "ai",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of deaths in the treatment group",
+      "n_missing": 0
+    },
+    {
+      "name": "n1i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in the treatment group",
+      "n_missing": 0
+    },
+    {
+      "name": "ci",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of deaths in the control group",
+      "n_missing": 0
+    },
+    {
+      "name": "n2i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in the control group",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "cardiology", "odds ratios", "Mantel-Haenszel method"],
+  "details": "The dataset includes the results from 34 randomized clinical trials that examined the effectiveness of oral anticoagulants in patients with coronary artery disease. The results given here are focused on the total mortality in the treatment versus control groups.",
+  "source": "Anand, S. S., & Yusuf, S. (1999). Oral anticoagulant therapy in patients with coronary artery disease: A meta-analysis. Journal of the American Medical Association, 282(21), 2058–2067. https://doi.org/10.1001/jama.282.21.2058",
+  "source_rd": "\\source{\n   Anand, S. S., & Yusuf, S. (1999). Oral anticoagulant therapy in patients with coronary artery disease: A meta-analysis. \\emph{Journal of the American Medical Association}, \\bold{282}(21), 2058--2067. \\verb{https://doi.org/10.1001/jama.282.21.2058}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

@@ -1,0 +1,59 @@
+{
+ "_note": "16 Dec 2026 (lane JA): second additions file; setaside_wire.json and setaside_wire_additions.json are pinned and unedited. (1) R2 for the rma_mv V_fe/ranef harness case, owner decision of 16 Dec 2026 after the 30-minute check. (2) R5 for update(evaluate = FALSE), owner decision of 16 Dec 2026 (R5 closed list extended by this one named case).",
+ "additions": {
+  "rma_mv": {
+   "cases": {
+    "rma_mv_fits_fresh": [
+     {
+      "case": "V_fe/ranef",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-16dec/ja-16dec/V_fe-ranef-R.R",
+       "records/setaside-evidence-16dec/ja-16dec/V_fe-ranef-R.out",
+       "records/setaside-evidence-16dec/ja-16dec/V_fe-ranef-julia.jl",
+       "records/setaside-evidence-16dec/ja-16dec/V_fe-ranef-julia.out",
+       "records/setaside-evidence-16dec/ja-16dec/V_fe-ranef-check.txt"
+      ],
+      "note": "Fit: rma.mv with method = \"FE\" (no random effects), ranef(). R's own output is the cause: ranef.rma.mv returns NULL for this fit (live R 4.6.0, metafor 5.3-4, 16 Dec 2026), and the port returns nothing, the same result. The fits comparison stores R's NULL as an empty list, so the oracle holds no element to compare and the case is reported as a harness limit with no number compared. Owner decision of 16 Dec 2026: set aside under R2 after a check that R's output is the cause; the check is in the evidence files."
+     }
+    ]
+   }
+  },
+  "RmaMv": {
+   "cases": {
+    "rma_mv_fits_fresh": [
+     {
+      "case": "V_fe/ranef",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-16dec/ja-16dec/V_fe-ranef-R.R",
+       "records/setaside-evidence-16dec/ja-16dec/V_fe-ranef-R.out",
+       "records/setaside-evidence-16dec/ja-16dec/V_fe-ranef-julia.jl",
+       "records/setaside-evidence-16dec/ja-16dec/V_fe-ranef-julia.out",
+       "records/setaside-evidence-16dec/ja-16dec/V_fe-ranef-check.txt"
+      ],
+      "note": "Fit: rma.mv with method = \"FE\" (no random effects), ranef(). R's own output is the cause: ranef.rma.mv returns NULL for this fit (live R 4.6.0, metafor 5.3-4, 16 Dec 2026), and the port returns nothing, the same result. The fits comparison stores R's NULL as an empty list, so the oracle holds no element to compare and the case is reported as a harness limit with no number compared. Owner decision of 16 Dec 2026: set aside under R2 after a check that R's output is the cause; the check is in the evidence files."
+     }
+    ]
+   }
+  },
+  "update": {
+   "cases": {
+    "argsweep_update_fresh": [
+     {
+      "case": "update.rma::evaluate",
+      "rule": "R5",
+      "evidence": [
+       "records/setaside-evidence-16dec/update-evaluate-false-16dec/fault2-R-update-evaluate-false.R",
+       "records/setaside-evidence-16dec/update-evaluate-false-16dec/fault2-R-update-evaluate-false.out",
+       "records/setaside-evidence-16dec/update-evaluate-false-16dec/update-evaluate-false-julia.jl",
+       "records/setaside-evidence-16dec/update-evaluate-false-16dec/update-evaluate-false-julia.out",
+       "records/setaside-evidence-16dec/update-evaluate-false-16dec/deliberate-difference-update-evaluate-false.tsv"
+      ],
+      "note": "update() with evaluate = FALSE: R returns an unevaluated call of the argument names, rma.uni(yi = yi, vi = vi, mods = ~ablat, data = dat, method = \"DL\"); the port returns the call holding the argument values, rma_uni(yi = Union{Missing, Float64}[-0.889..., ...], ...), because a Julia function is handed values and cannot know the names of its arguments. Owner decision of 16 Dec 2026: this is a deliberate difference (no macro, no argnames option) and joins the closed list of rule R5. update() with evaluate = TRUE is unaffected and matches R. Only this one case of the record is set aside."
+     }
+    ]
+   }
+  }
+ }
+}

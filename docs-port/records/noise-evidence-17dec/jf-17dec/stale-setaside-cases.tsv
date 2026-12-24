@@ -1,0 +1,5 @@
+# 17 Dec 2026 (merge D): the one pinned set-aside entry (rule R2) that the source change of this merge retires. The case failed in the earlier run of the record (old) and matches R in the rerun of 17 Dec 2026 (new): update() of an rma.glmm fit without mods, called with a formula, now stops with R's message "formula expected".
+# old = compare-details-earlier-run.json (sha256 e9c0381e4ac82a187b38c2cd6364d7dd61aed71b2b564a5e88930922aa4f2828), new = compare-details-rerun-17dec.json (sha256 a6970b3277403cfb5bfc48d19b351f345c8fa2708faba5c8efc7ef4c3a0fb2f4); test: test/port/runtests_j31_updfam_jf16.jl
+name	record	case	old_outcome	old_largest_rel_gap	new_outcome	new_largest_rel_gap
+update	update_allclasses_fresh	update/G_bcg_UMFS-formula_ablat	fail	0	match	0
+update_rma	update_allclasses_fresh	update/G_bcg_UMFS-formula_ablat	fail	0	match	0

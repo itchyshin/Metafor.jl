@@ -1,0 +1,98 @@
+{
+  "name": "dat.assink2016",
+  "title": "Studies on the Association between Recidivism and Mental Health",
+  "description": "Results from 17 studies on the association between recidivism and mental health in delinquent juveniles.",
+  "r_class": ["escalc", "data.frame"],
+  "kind": "data.frame",
+  "file": "dat.assink2016.csv",
+  "nrow": 100,
+  "ncol": 8,
+  "escalc": {
+    "yi.names": ["yi"],
+    "vi.names": ["vi"],
+    "digits": null
+  },
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study id number",
+      "n_missing": 0
+    },
+    {
+      "name": "esid",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "effect size within study id number",
+      "n_missing": 0
+    },
+    {
+      "name": "id",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "row id number",
+      "n_missing": 0
+    },
+    {
+      "name": "yi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standardized mean difference",
+      "n_missing": 0,
+      "escalc_measure": "SMD"
+    },
+    {
+      "name": "vi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "corresponding sampling variance",
+      "n_missing": 0
+    },
+    {
+      "name": "pubstatus",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "published study (0 = no; 1 = yes)",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "publication year of the study (approximately mean centered)",
+      "n_missing": 0
+    },
+    {
+      "name": "deltype",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "type of delinquent behavior in which juveniles could have recidivated (either general, overt, or covert)",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["psychology", "criminology", "standardized mean differences", "multilevel models", "cluster-robust inference"],
+  "details": "The studies included in this dataset (which is a subset of the data used in Assink et al., 2015) compared the difference in recidivism between delinquent juveniles with a mental health disorder and a comparison group of juveniles without a mental health disorder. Since studies differed in the way recidivism was defined and assessed, results are given in terms of standardized mean differences, with positive values indicating a higher prevalence of recidivism in the group of juveniles with a mental health disorder.\n\nMultiple effect size estimates could be extracted from most studies (e.g., for different delinquent behaviors in which juveniles could have recidivated), necessitating the use of appropriate models/methods for the analysis. Assink and Wibbelink (2016) illustrate the use of multilevel meta-analysis models for this purpose.",
+  "source": "Assink, M., & Wibbelink, C. J. M. (2016). Fitting three-level meta-analytic models in R: A step-by-step tutorial. The Quantitative Methods for Psychology, 12(3), 154–174. https://doi.org/10.20982/tqmp.12.3.p154",
+  "source_rd": "\\source{\n   Assink, M., & Wibbelink, C. J. M. (2016). Fitting three-level meta-analytic models in R: A step-by-step tutorial. \\emph{The Quantitative Methods for Psychology}, \\bold{12}(3), 154--174. \\verb{https://doi.org/10.20982/tqmp.12.3.p154}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

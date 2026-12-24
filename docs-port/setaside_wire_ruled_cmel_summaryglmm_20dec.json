@@ -1,0 +1,79 @@
+{
+ "_note": "20 Dec 2026 (lane jl-p100-ruled): the four failing cases of the record glmm_methods_fresh (the dat.bcg CM.EL fit read through predict, print, summary and vcov) for the name SummaryGlmm, which that record also covers (the name is kept in SummaryGlmm_fresh; glmm_methods_fresh counts as its second record and the weakest label wins). The same four cases of the same record are already wired for print_rma_glmm in the pinned setaside_wire.json (rules R4, R2, R2, R4; notes of predict and vcov as replaced by setaside_note_overrides_c.json); each entry here is a copy of that wired entry: same case, rule, evidence and printed note. No new decision: the CM.EL rulings of 16 and 18 Dec 2026 and the wiring already published for print_rma_glmm. Closed list: exactly these four entries, for SummaryGlmm / glmm_methods_fresh only. NOT READ BY gen.jl at jl-merge-g2-20dec: the integrator must add it to the reader (lane notes).",
+ "copied_from": {
+  "file": "setaside_wire.json",
+  "name": "print_rma_glmm",
+  "record": "glmm_methods_fresh",
+  "note_overrides": "setaside_note_overrides_c.json"
+ },
+ "additions": {
+  "SummaryGlmm": {
+   "cases": {
+    "glmm_methods_fresh": [
+     {
+      "case": "G_CM.EL/predict",
+      "rule": "R4",
+      "evidence": [
+       "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json"
+      ],
+      "note": "8 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). The evidence was measured with the port's standard error at 0.1800723; the port now gives 0.1800722, which still lies inside the spread of R over the counting settings (R default 0.1800660, spread 3.1e-5)."
+     },
+     {
+      "case": "G_CM.EL/print",
+      "rule": "R2",
+      "evidence": [
+       "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json",
+       "records/evidence-14dec/jl-glmm-14dec/cmel2/log-cmel-wld.txt",
+       "records/evidence-14dec/jl-glmm-14dec/cmel2/cmel-wld.R",
+       "records/evidence-14dec/jl-glmm-14dec/cmel3/cmel-elements.json",
+       "records/evidence-14dec/jl-glmm-14dec/cmel3/port-elements-v6.json",
+       "records/evidence-14dec/jl-glmm-14dec/cmel3/analyse-cmel-elements.py"
+      ],
+      "note": "The Wald statistic line (163.0895 against R's 268.4537) is an artefact of R's default numDeriv Hessian (r = 16): the same R call with r = 4, 6, 8, 10, 12 gives 163.09, 163.10, 163.27, 164.65, 184.03, and the exact information (Fisher's noncentral hypergeometric law, summed exactly) gives 163.08944; the port gives 163.08948. The z-value line (-4.1862 against -4.1863) is r = 16 noise as well: R's own value with r = 4..12 is -4.186158 to -4.186159, the port's -4.186156 (inside kind B)."
+     },
+     {
+      "case": "G_CM.EL/summary",
+      "rule": "R2",
+      "evidence": [
+       "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json",
+       "records/evidence-14dec/jl-glmm-14dec/cmel2/log-cmel-wld.txt",
+       "records/evidence-14dec/jl-glmm-14dec/cmel2/cmel-wld.R",
+       "records/evidence-14dec/jl-glmm-14dec/cmel3/cmel-elements.json",
+       "records/evidence-14dec/jl-glmm-14dec/cmel3/port-elements-v6.json",
+       "records/evidence-14dec/jl-glmm-14dec/cmel3/analyse-cmel-elements.py"
+      ],
+      "note": "The Wald statistic line (163.0895 against R's 268.4537) is an artefact of R's default numDeriv Hessian (r = 16): the same R call with r = 4, 6, 8, 10, 12 gives 163.09, 163.10, 163.27, 164.65, 184.03, and the exact information (Fisher's noncentral hypergeometric law, summed exactly) gives 163.08944; the port gives 163.08948. The z-value line (-4.1862 against -4.1863) is r = 16 noise as well: R's own value with r = 4..12 is -4.186158 to -4.186159, the port's -4.186156 (inside kind B)."
+     },
+     {
+      "case": "G_CM.EL/vcov",
+      "rule": "R4",
+      "evidence": [
+       "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-elements.tsv",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/an-mh-v6-cases.json",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/dump-mh-v6.json",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-default.json",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-bobyqa-tight.json",
+       "records/evidence-14dec/jl-glmm-14dec/r4full/oracle-mh-glmm-R-NM-tight.json"
+      ],
+      "note": "1 failing element(s); every one has a spread of R over the counting settings (R default, bobyqa tight, Nelder-Mead tight; no non-convergence warning) larger than the gap to R's default and the port's value lies in [min, max] (per-element table in an-mh-v6-elements.tsv). The evidence was measured with the port's standard error at 0.1800723; the port now gives 0.1800722, which still lies inside the spread of R over the counting settings (R default 0.1800660, spread 3.1e-5)."
+     }
+    ]
+   }
+  }
+ }
+}

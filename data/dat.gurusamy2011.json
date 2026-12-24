@@ -1,0 +1,60 @@
+{
+  "name": "dat.gurusamy2011",
+  "title": "Studies on Interventions to Reduce Mortality after Liver Transplantation",
+  "description": "Results from 14 trials examining the mortality risk of interventions for decreasing blood loss and blood transfusion requirements during liver transplantation.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.gurusamy2011.csv",
+  "nrow": 29,
+  "ncol": 4,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study information",
+      "n_missing": 0
+    },
+    {
+      "name": "treatment",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "treatment",
+      "n_missing": 0
+    },
+    {
+      "name": "death",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "mortality at 60 days post-transplantation",
+      "n_missing": 0
+    },
+    {
+      "name": "n",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of individuals",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "odds ratios", "network meta-analysis", "Mantel-Haenszel method"],
+  "details": "This network meta-analysis compared the effectiveness of seven interventions for decreasing blood loss and blood transfusion requirements during liver transplantation (Gurusamy et al., 2011).\n\nFourteen studies reported mortality at 60 days, in 1,002 patients. Forty-five deaths were reported across all studies (4.5%). Six studies observed deaths in all treatment arms while three studies did not observe any deaths.\n\nThis dataset was used in Efthimiou et al. (2019) to introduce the Mantel-Haenszel method for network meta-analysis.\n\nOne of the treatments (solvent detergent plasma) was only included in one study with zero events in both treatment arms; this study was excluded from all network meta-analyses. In addition, no death was observed in the antithrombin III arm of the only study evaluating this treatment which was excluded from the Mantel-Haenszel network meta-analysis.",
+  "source": "Gurusamy, K. S., Pissanou, T., Pikhart, H., Vaughan, J., Burroughs, A. K., & Davidson, B. R. (2011). Methods to decrease blood loss and transfusion requirements for liver transplantation. Cochrane Database of Systematic Reviews, 12, CD009052. https://doi.org/10.1002/14651858.CD009052.pub2",
+  "source_rd": "\\source{\n   Gurusamy, K. S., Pissanou, T., Pikhart, H., Vaughan, J., Burroughs, A. K., & Davidson, B. R. (2011). Methods to decrease blood loss and transfusion requirements for liver transplantation. \\emph{Cochrane Database of Systematic Reviews}, \\bold{12}, CD009052. \\verb{https://doi.org/10.1002/14651858.CD009052.pub2}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

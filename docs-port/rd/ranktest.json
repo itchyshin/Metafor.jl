@@ -1,0 +1,127 @@
+{
+ "topic": "ranktest",
+ "title": "Rank Correlation Test for Funnel Plot Asymmetry",
+ "r_functions": [
+  "ranktest"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "ranktest",
+    "r_name": "ranktest",
+    "signature": "ranktest(x; vi=nothing, sei=nothing, exact=true)"
+   }
+  ]
+ },
+ "description": "Function that performs the rank correlation test of funnel plot asymmetry.",
+ "usage": [
+  "ranktest(x; vi=nothing, sei=nothing, exact=true)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "a vector with the effect size estimates or an object of class \"rma\".",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "vi",
+   "native_name": "vi",
+   "default": "nothing",
+   "description": "vector with the corresponding sampling variances. Ignored if x is an object of class \"rma\".",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "sei",
+   "native_name": "sei",
+   "default": "nothing",
+   "description": "vector with the corresponding standard errors (note: only one of the two, vi or sei, needs to be specified).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "subset",
+   "native_name": null,
+   "default": null,
+   "description": "optional (logical or numeric) vector to specify the subset of studies that should be included in the test. Ignored if x is an object of class \"rma\".",
+   "availability": "not available yet",
+   "note": "Not available in Julia yet: select the studies before the call (e.g., ranktest(yi[mask]; vi=vi[mask]))."
+  },
+  {
+   "r_name": "data",
+   "native_name": null,
+   "default": null,
+   "description": "optional data frame containing the variables given to the arguments above.",
+   "availability": "not available yet",
+   "note": "Not available in Julia yet: pass the columns themselves (e.g., ranktest(dat.yi; vi=dat.vi))."
+  },
+  {
+   "r_name": "digits",
+   "native_name": null,
+   "default": null,
+   "description": "optional integer to specify the number of decimal places to which the printed results should be rounded.",
+   "availability": "not available yet",
+   "note": "Not available in ranktest yet; give digits to rtext_ranktest when printing instead."
+  },
+  {
+   "r_name": "...",
+   "native_name": "exact",
+   "default": "nothing",
+   "description": "other arguments.",
+   "availability": "available",
+   "note": "R's exact option is an explicit keyword."
+  },
+  {
+   "r_name": null,
+   "native_name": "exact",
+   "default": "true",
+   "description": "Use the exact p-value of Kendall's test when there are no ties (R reads this option from ...).",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "This function runs the rank correlation test of Begg and Mazumdar (1994). The test examines whether there is a correlation between the effect size estimates and their sampling variances. A high correlation points to an asymmetric funnel plot, which can result from publication bias.",
+  "Argument x takes either a vector of effect size estimates or an object of class \"rma\". A vector must be accompanied by the matching sampling variances (via vi) or standard errors (via sei). A model object given to x has to be a model that has no moderators (i.e., an equal-effects or a random-effects model)."
+ ],
+ "value": {
+  "summary": "An object of class \"ranktest\" (a result with entries). The results are formatted and printed with rtext_ranktest.",
+  "fields": [
+   {
+    "r_name": "tau",
+    "native_name": "tau",
+    "description": "the estimated value of Kendall's tau rank correlation coefficient."
+   },
+   {
+    "r_name": "pval",
+    "native_name": "pval",
+    "description": "the corresponding p-value for the test that the true tau value is equal to zero."
+   }
+  ]
+ },
+ "sections": [],
+ "note": [
+  "The method does not depend on the model fitted. Therefore, regardless of the model passed to the function, the results of the rank test will always be the same. See regtest for tests of funnel plot asymmetry that are based on regression models and model dependent.",
+  "The function computes Kendall's rank correlation test (as R's cor.test with method=\"kendall\"). If possible, an exact p-value is provided; otherwise, a large-sample approximation is used."
+ ],
+ "references": [
+  "Begg, C. B., & Mazumdar, M. (1994). Operating characteristics of a rank correlation test for publication bias. Biometrics, 50(4), 1088--1101. https://doi.org/10.2307/2533446",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "regtest",
+  "trimfill",
+  "tes",
+  "fsn",
+  "selmodel",
+  "rtext_ranktest"
+ ],
+ "examples": {
+  "file": "examples/rd/ranktest.jl",
+  "note": "The examples of the R help page, translated to Julia."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

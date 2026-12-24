@@ -1,0 +1,279 @@
+{
+ "topic": "addpoly.default",
+ "title": "Add Polygons to Forest Plots (Default Method)",
+ "r_functions": [
+  "addpoly.default"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "addpoly_default",
+    "r_name": "addpoly.default",
+    "signature": "addpoly_default(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=nothing, ci_ub=nothing, pi_lb=nothing, pi_ub=nothing, rows=-1, level=nothing, annotate=nothing, predstyle=nothing, predlim=nothing, digits=nothing, width=nothing, mlab=nothing, transf=nothing, atransf=nothing, targs=nothing, efac=nothing, col=nothing, border=nothing, lty=nothing, cex=nothing, constarea::Bool=false, lcol=nothing, rowadj=nothing, annosym=nothing, textpos=nothing, alim=nothing, olim=nothing, pi_se=nothing, pi_dist=\"norm\", pi_ddf=Inf, pi_level=nothing, rec=nothing, kwargs...)"
+   },
+   {
+    "native_name": "addpoly",
+    "r_name": "addpoly",
+    "signature": "addpoly(x::AbstractVector; kw...) / addpoly(x::Real; kw...)"
+   }
+  ]
+ },
+ "description": "Function that adds polygons, one or several, to a forest plot.",
+ "usage": [
+  "addpoly_default(x; vi=nothing, sei=nothing, ci_lb=nothing, ci_ub=nothing, pi_lb=nothing, pi_ub=nothing, rows=-1, level=nothing, annotate=nothing, predstyle=nothing, predlim=nothing, digits=nothing, width=nothing, mlab=nothing, transf=nothing, atransf=nothing, targs=nothing, efac=nothing, col=nothing, border=nothing, lty=nothing, cex=nothing, constarea=false, rec=fo.rec)",
+  "addpoly(x; sei=..., rec=fo.rec)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "",
+   "description": "vector with the values at which the polygons should be drawn.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "vi",
+   "native_name": "vi",
+   "default": "nothing",
+   "description": "vector with the corresponding variances.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "sei",
+   "native_name": "sei",
+   "default": "nothing",
+   "description": "vector with the corresponding standard errors (note: only one of the two, vi or sei, needs to be specified).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ci.lb",
+   "native_name": "ci_lb",
+   "default": "nothing",
+   "description": "vector with the corresponding lower confidence interval bounds. Not needed if vi or sei is specified. See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ci.ub",
+   "native_name": "ci_ub",
+   "default": "nothing",
+   "description": "vector with the corresponding upper confidence interval bounds. Not needed if vi or sei is specified. See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "pi.lb",
+   "native_name": "pi_lb",
+   "default": "nothing",
+   "description": "optional vector with the corresponding lower prediction interval bounds.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "pi.ub",
+   "native_name": "pi_ub",
+   "default": "nothing",
+   "description": "optional vector with the corresponding upper prediction interval bounds.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "rows",
+   "native_name": "rows",
+   "default": "-1",
+   "description": "vector to specify the rows (or more generally, the positions) for plotting the polygons (default is -1). Can also be a single value to specify the row of the first polygon (the remaining polygons are then plotted below this starting row). When predstyle is not \"line\", can also be a vector of two numbers, the first for the position of the polygon, the second for the position of the prediction interval/distribution.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "level",
+   "native_name": "level",
+   "default": "nothing",
+   "description": "optional numeric value between 0 and 100 to specify the confidence interval level (see misc-options for details).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "annotate",
+   "native_name": "annotate",
+   "default": "nothing",
+   "description": "optional logical to specify whether annotations should be added to the plot for the polygons that are drawn.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "predstyle",
+   "native_name": "predstyle",
+   "default": "nothing",
+   "description": "string to specify the style of the prediction interval (either \"line\" (the default when nothing), \"line2\", \"polygon\", \"bar\", \"shade\", or \"dist\"; the last three only when adding a single polygon). Can be abbreviated.",
+   "availability": "available",
+   "note": "predstyle=\"dist\" is not available in Julia yet; predstyle=\"shade\" with a transf other than exp is not available yet either."
+  },
+  {
+   "r_name": "predlim",
+   "native_name": "predlim",
+   "default": "nothing",
+   "description": "optional argument to specify the limits of the predictive distribution when predstyle=\"dist\".",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "optional integer to specify the number of decimal places to which the annotations should be rounded.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "width",
+   "native_name": "width",
+   "default": "nothing",
+   "description": "optional integer to manually adjust the width of the columns for the annotations.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "mlab",
+   "native_name": "mlab",
+   "default": "nothing",
+   "description": "optional vector of strings of the same length as x giving labels for the polygons that are drawn.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "transf",
+   "native_name": "transf",
+   "default": "nothing",
+   "description": "optional argument to specify a function to transform the x values and confidence interval bounds (e.g., transf=exp; see also transf).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "atransf",
+   "native_name": "atransf",
+   "default": "nothing",
+   "description": "optional argument to specify a function to transform the annotations (e.g., atransf=exp; see also transf).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "targs",
+   "native_name": "targs",
+   "default": "nothing",
+   "description": "optional arguments needed by the function specified via transf or atransf.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "efac",
+   "native_name": "efac",
+   "default": "nothing",
+   "description": "optional vertical expansion factor for the polygons.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "col",
+   "native_name": "col",
+   "default": "nothing",
+   "description": "optional string to specify the color of the polygons.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "border",
+   "native_name": "border",
+   "default": "nothing",
+   "description": "optional string to specify the border color of the polygons.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "lty",
+   "native_name": "lty",
+   "default": "nothing",
+   "description": "optional argument to specify the line type for the prediction interval.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "fonts",
+   "native_name": "fonts",
+   "default": "",
+   "description": "optional string to specify the font for the labels and annotations.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "cex",
+   "native_name": "cex",
+   "default": "nothing",
+   "description": "optional symbol expansion factor.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "constarea",
+   "native_name": "constarea",
+   "default": "false",
+   "description": "logical to specify whether the height of the polygons (when adding multiple) should be adjusted so that the area of the polygons is constant (the default is false).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "lcol, rowadj, annosym, textpos, alim, olim, kwargs...",
+   "default": "",
+   "description": "other arguments. In Julia these are keywords of their own: lcol (color of the prediction interval line), rowadj, annosym, textpos, alim, and olim; when not given, they are taken from the last forest plot. Other keywords are ignored.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "pi_se, pi_dist, pi_ddf, pi_level",
+   "default": "nothing, \"norm\", Inf, nothing",
+   "description": "standard error, distribution (\"norm\" or \"t\"), degrees of freedom and level of the prediction interval; these stand for the attributes R attaches to pi.lb and are needed by predstyle=\"shade\" only.",
+   "availability": "available",
+   "note": "Julia-only arguments."
+  },
+  {
+   "r_name": null,
+   "native_name": "rec",
+   "default": "nothing",
+   "description": "rec is the recorder of the forest plot to which the polygons are added (for example forest_trace(...).rec); a new recorder is used when nothing. Returns (trace, rec).",
+   "availability": "available",
+   "note": "Julia-only argument."
+  }
+ ],
+ "details": [
+  "Polygons can be added with this function to a forest plot that already exists, created with the forest() function (forest_trace() returns the recorder that addpoly_default() draws into). Pooled estimates from a model with moderators are one example of what can be added this way (see 'Examples').",
+  "To use the function, the values at which the polygons are drawn must be given in argument x. They must be accompanied by either their variances (argument vi) or their standard errors (argument sei). Alternatively, give these values together with the bounds of their confidence intervals (arguments ci_lb and ci_ub). Optionally, prediction interval bounds can be supplied as well, via the pi_lb and pi_ub arguments. If they are supplied, they are drawn by default as lines around the summary polygons. When only a single polygon is added to the plot, the predstyle argument changes the way in which the prediction interval is shown (see forest_rma for details).",
+  "Arguments level, annotate, digits, width, transf, atransf, targs, efac, fonts, cex, annosym, and textpos automatically take the values used for creating the forest plot, unless they are specified.",
+  "addpoly() is the generic. It dispatches to addpoly_rma() for a fitted model, and to addpoly_default() for a vector or one number."
+ ],
+ "value": {
+  "summary": "A NamedTuple (trace, rec): the recorded graphics calls and the recorder. In R the function is called for its side effect of drawing.",
+  "fields": []
+ },
+ "sections": [],
+ "note": [],
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "forest",
+  "forest_trace",
+  "addpoly_rma",
+  "addpoly_predict",
+  "predict"
+ ],
+ "examples": {
+  "file": "examples/rd/addpoly.default.jl",
+  "note": "Translation of the examples of the R help page."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

@@ -1,0 +1,30 @@
+{
+ "_note": "20 Dec 2026 (lane jl-merge-p100): one stale noise entry, rma/MV_long_two of Rma / Rma_fresh. The case matches R in the rerun of 20 Dec 2026 (records/p100/rerun/l2-objects) and already matched in the published run of 17 Dec 2026; lane jl-p100-ruled found that this entry filled the place of the unwired failing case rma/S_ex14_hn in the count of wired entries. Read by gen.jl (merge p100) after the two removals files of lane jl-p100-a. Also one noise entry of a record with no unmatched case (as_data_frame_confint / adf/CI_Mv_s1), found by the wire set check of this merge.",
+ "removals": {
+  "Rma": {
+   "reason": "The case matches R in the rerun of 20 Dec 2026 on local commit 5fedd0e0 (jl-merge-g2-20dec; stored R results, runner and comparison script unchanged; largest relative gap 2.3e-15), and it already matched in the run of 17 Dec 2026 that the published record rests on. The entry is stale.",
+   "evidence": [
+    "records/setaside-evidence-p100/removals-jm/evidence-mv-long-two.tsv",
+    "records/evidence-14dec/jl-rmauni-14dec/objects/head/evidence-Rma-head.tsv"
+   ],
+   "cases": {
+    "Rma_fresh": [
+     "rma/MV_long_two"
+    ]
+   },
+   "summary_note": "The case rma/MV_long_two, listed here earlier, matches R (rerun of 20 December 2026) and is no longer set aside."
+  },
+  "as_data_frame_confint": {
+   "reason": "The record has no unmatched case: the case matches R in the rerun of 20 Dec 2026 on local commit 5fedd0e0 (jl-merge-g2-20dec; stored R results, runner and comparison script unchanged), as it did in the published run. The entry is stale and enters no label.",
+   "evidence": [
+    "records/setaside-evidence-p100/removals-jm/evidence-stale-zero-unmatched.tsv"
+   ],
+   "cases": {
+    "as_data_frame_confint_coercion_fresh": [
+     "adf/CI_Mv_s1"
+    ]
+   },
+   "summary_note": "The case adf/CI_Mv_s1, listed here earlier, matches R (rerun of 20 December 2026) and is no longer set aside."
+  }
+ }
+}

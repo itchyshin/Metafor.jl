@@ -1,0 +1,173 @@
+{
+ "topic": "leave1out",
+ "title": "Leave-One-Out Diagnostics for 'rma' Objects",
+ "r_functions": [
+  "leave1out",
+  "leave1out.rma.uni",
+  "leave1out.rma.mh",
+  "leave1out.rma.peto"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "leave1out",
+    "r_name": "leave1out.rma.uni / .rma.mh / .rma.peto",
+    "signature": "leave1out(x::Rma; cluster=nothing, transf=nothing, targs=nothing, digits=nothing, na_action=\"na.omit\")"
+   }
+  ]
+ },
+ "description": "Functions that perform a 'leave-one-out analysis': the specified model is fitted again and again, each time with one study (or cluster level) left out.",
+ "usage": [
+  "leave1out(x::Rma; cluster=nothing, transf=nothing, targs=nothing, digits=nothing, na_action=\"na.omit\")"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "A fitted model: the result of rma_uni (equal- or random-effects model, no moderators), rma_mh or rma_peto.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "cluster",
+   "native_name": "cluster",
+   "default": "nothing",
+   "description": "Optional vector to specify a clustering variable.",
+   "availability": "available",
+   "note": "Available for rma_uni fits; not available yet for rma_mh and rma_peto fits, where only one study at a time can be left out."
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "Optional integer: number of decimal places to which the printed results are rounded. If unspecified, the value stored in the model is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "transf",
+   "native_name": "transf",
+   "default": "nothing",
+   "description": "Optional function to transform the estimates and interval bounds (e.g., transf=exp; see also the transf_* functions). If unspecified, no transformation is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "targs",
+   "native_name": "targs",
+   "default": "nothing",
+   "description": "Optional arguments needed by the function given to transf.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "progbar",
+   "native_name": "progbar",
+   "default": "false",
+   "description": "Logical: whether a progress bar should be shown.",
+   "availability": "available",
+   "note": "Accepted: the models are fitted one after another and the result is the same as without it; no progress bar is drawn (progbar = true is accepted and ignored)."
+  },
+  {
+   "r_name": "...",
+   "native_name": "",
+   "default": null,
+   "description": "Other arguments.",
+   "availability": "not available yet",
+   "note": "No further arguments are accepted."
+  },
+  {
+   "r_name": "",
+   "native_name": "na_action",
+   "default": "\"na.omit\"",
+   "description": "Native argument: how studies with missing values are handled (\"na.omit\", \"na.exclude\", \"na.pass\" or \"na.fail\"), replacing R's global na.action option.",
+   "availability": "available",
+   "note": "Python and Julia only."
+  }
+ ],
+ "details": [
+  "A leave-one-out analysis fits the same model over and over, omitting a different study each time. This shows how strongly each single study influences the results, such as the pooled estimate and the amount of heterogeneity. A cluster variable can also be specified, and each cluster level is then omitted in turn.",
+  "For rma_uni fits, the model passed via x has to be one without moderators, i.e., an equal- or a random-effects model."
+ ],
+ "value": {
+  "summary": "For rma_uni fits, a result object with the fields below as properties (e.g., l.ci_lb); for rma_mh and rma_peto fits, a Leave1outRma object (a ListRma, R class \"list.rma\") with the same fields. It prints like R; as_data_frame turns it into a data frame. When the model was fitted with test=\"t\", \"knha\", \"hksj\" or \"adhoc\", zval is called tval.",
+  "fields": [
+   {
+    "r_name": "estimate",
+    "native_name": "estimate",
+    "description": "Pooled estimates."
+   },
+   {
+    "r_name": "se",
+    "native_name": "se",
+    "description": "Corresponding standard errors."
+   },
+   {
+    "r_name": "zval",
+    "native_name": "zval",
+    "description": "Corresponding test statistics."
+   },
+   {
+    "r_name": "pval",
+    "native_name": "pval",
+    "description": "Corresponding p-values."
+   },
+   {
+    "r_name": "ci.lb",
+    "native_name": "ci_lb",
+    "description": "Lower bounds of the confidence intervals."
+   },
+   {
+    "r_name": "ci.ub",
+    "native_name": "ci_ub",
+    "description": "Upper bounds of the confidence intervals."
+   },
+   {
+    "r_name": "Q",
+    "native_name": "Q",
+    "description": "Test statistics for the test of heterogeneity."
+   },
+   {
+    "r_name": "Qp",
+    "native_name": "Qp",
+    "description": "Corresponding p-values."
+   },
+   {
+    "r_name": "tau2",
+    "native_name": "tau2",
+    "description": "Estimated amounts of heterogeneity (only for random-effects models)."
+   },
+   {
+    "r_name": "I2",
+    "native_name": "I2",
+    "description": "Values of $I^2$."
+   },
+   {
+    "r_name": "H2",
+    "native_name": "H2",
+    "description": "Values of $H^2$."
+   }
+  ]
+ },
+ "sections": [],
+ "note": [
+  "When using the transf option, the transformation is applied to the estimated coefficients and the corresponding interval bounds. The standard errors are then set to NaN (R: NA) and are omitted from the printed output.",
+  "The variable specified via cluster is assumed to be of the same length as the data originally passed to the model fitting function (and if the data argument was used in the original model fit, then the variable will be searched for within this data frame first). Any subsetting and removal of studies with missing values that was applied during the model fitting is also automatically applied to the variable specified via the cluster argument."
+ ],
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03",
+  "Viechtbauer, W. (2021). Model checking in meta-analysis. In C. H. Schmid, T. Stijnen, & I. R. White (Eds.), Handbook of meta-analysis (pp. 219--254). Boca Raton, FL: CRC Press. https://doi.org/10.1201/9781315119403",
+  "Viechtbauer, W., & Cheung, M. W.-L. (2010). Outlier and influence diagnostics for meta-analysis. Research Synthesis Methods, 1(2), 112--125. https://doi.org/10.1002/jrsm.11"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mh",
+  "rma_peto"
+ ],
+ "examples": {
+  "file": "examples/rd/leave1out.jl",
+  "note": "The R examples of this help page, translated line by line."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

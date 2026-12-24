@@ -1,0 +1,19 @@
+{
+ "_note": "20 Dec 2026 (lane jl-p100-a): stale noise entries. Not read by gen.jl until an integrator adds the reader and the pin.",
+ "removals": {
+  "Rma": {
+   "reason": "In the rerun of 20 Dec 2026 on local commit 5fedd0e0 (jl-merge-g2-20dec; stored R results, runner and comparison script unchanged) the cases below match R within the tolerance of the record. The entries are stale.",
+   "evidence": [
+    "records/setaside-evidence-p100/removals/evidence-removed-cases.tsv"
+   ],
+   "cases": {
+    "Rma_fresh": [
+     "rma/S_hn_less",
+     "rma/S_k3_hn",
+     "rma/S_negexp"
+    ]
+   },
+   "summary_note": "Some cases listed here earlier match R in the rerun of 20 December 2026 and are no longer set aside."
+  }
+ }
+}

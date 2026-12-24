@@ -1,0 +1,170 @@
+R R version 4.6.0 (2026-04-24)  metafor 5.3.4 
+
+======== 1. formula.rma on rma.mh: case formula/MH_bcg_OR-scale-error (lane jl-update-simulate-allclasses-r2-j24) ========
+class(x) = rma.mh rma 
+is.null(x$model) = TRUE    x$model = NULL    names(x) include 'model':  FALSE 
+x$model != "rma.ls"  evaluates to: logical(0)
+formula.rma source (the line that fails):
+  src line   6:     if (type == "scale" && x$model != "rma.ls") 
+formula(rma.mh, type='scale')                  R ERROR: 'missing value where TRUE/FALSE needed'   [raised in: if (type == "scale" && x$model != "rma.ls") stop(mstyle$stop("Can only use type='scale' fo] 
+formula(rma.mh, type='mods')                   R: NO ERROR -> returns NULL
+formula(rma.uni, type='scale')  [designed stop] R ERROR: 'Can only use type='scale' for location-scale models.'   [raised in: formula.rma(ur, type = "scale")] 
+rma.peto: is.null(x$model) = TRUE 
+formula(rma.peto, type='scale')                R ERROR: 'missing value where TRUE/FALSE needed'   [raised in: if (type == "scale" && x$model != "rma.ls") stop(mstyle$stop("Can only use type='scale' fo] 
+formula(rma.ls, type='scale') = ~ablat
+<environment: 0x7570401380>
+
+======== 2. to.wide, balanced 3- and 4-arm studies: cases tw-875 ... tw-904 (lane jl-helpers-reshape-j24) and MatrixColumn/*/stop (lane jl-w2-escalc-frame-containers-r3-fix1-j24) ========
+to.wide source (comp and design vectors):
+  src line 117:     comp <- unlist(sapply(split(grps, study), restruct))
+  src line 126:     design <- unlist(sapply(split(grps, study), restruct))
+tw-875 / tw-876                                R ERROR: 'replacement has 2 rows, data has 6'   [raised in: `[[<-.data.frame`(`*tmp*`, var.names[2], value = structure(c("y-x",  "z-x", "y-x", "z-x", ] 
+tw-878 (minlen=1)                              R ERROR: 'replacement has 2 rows, data has 6'   [raised in: `[[<-.data.frame`(`*tmp*`, var.names[2], value = structure(c("y-x",  "z-x", "y-x", "z-x", ] 
+tw-879 (postfix)                               R ERROR: 'replacement has 2 rows, data has 6'   [raised in: `[[<-.data.frame`(`*tmp*`, var.names[2], value = structure(c("y-x",  "z-x", "y-x", "z-x", ] 
+tw-903 (ref=z)                                 R ERROR: 'replacement has 2 rows, data has 6'   [raised in: `[[<-.data.frame`(`*tmp*`, var.names[2], value = structure(c("x-z",  "y-z", "x-z", "y-z", ] 
+tw-895 / tw-896 (long7)                        R ERROR: 'replacement has 3 rows, data has 6'   [raised in: `[[<-.data.frame`(`*tmp*`, var.names[2], value = structure(c("b-a",  "c-a", "d-a", "b-a", ] 
+tw-898 (long7 minlen=1)                        R ERROR: 'replacement has 3 rows, data has 6'   [raised in: `[[<-.data.frame`(`*tmp*`, var.names[2], value = structure(c("b-a",  "c-a", "d-a", "b-a", ] 
+tw-899 (long7 postfix)                         R ERROR: 'replacement has 3 rows, data has 6'   [raised in: `[[<-.data.frame`(`*tmp*`, var.names[2], value = structure(c("b-a",  "c-a", "d-a", "b-a", ] 
+tw-904 (long7 ref=c minlen=1)                  R ERROR: 'replacement has 3 rows, data has 6'   [raised in: `[[<-.data.frame`(`*tmp*`, var.names[2], value = structure(c("a-c",  "b-c", "d-c", "a-c", ] 
+MatrixColumn/long3/stop                        R ERROR: 'replacement has 2 rows, data has 6'   [raised in: `[[<-.data.frame`(`*tmp*`, var.names[2], value = structure(c("B-A",  "C-A", "B-A", "C-A", ] 
+MatrixColumn/long3-ref/stop                    R ERROR: 'replacement has 2 rows, data has 6'   [raised in: `[[<-.data.frame`(`*tmp*`, var.names[2], value = structure(c("A-C",  "B-C", "A-C", "B-C", ] 
+MatrixColumn/long3-noid/stop                   R ERROR: 'replacement has 2 rows, data has 6'   [raised in: `[[<-.data.frame`(`*tmp*`, var.names[2], value = structure(c("B-A",  "C-A", "B-A", "C-A", ] 
+MatrixColumn/long3-varnames/stop               R ERROR: 'replacement has 2 rows, data has 6'   [raised in: `[[<-.data.frame`(`*tmp*`, var.names[2], value = structure(c("B-A",  "C-A", "B-A", "C-A", ] 
+MatrixColumn/long4/stop                        R ERROR: 'replacement has 3 rows, data has 6'   [raised in: `[[<-.data.frame`(`*tmp*`, var.names[2], value = structure(c("lo-hi",  "mi-hi", "pl-hi", "] 
+MatrixColumn/long4-minlen/stop                 R ERROR: 'replacement has 3 rows, data has 6'   [raised in: `[[<-.data.frame`(`*tmp*`, var.names[2], value = structure(c("high-plac",  "low-plac", "mi] 
+
+-- why it is a fault, not a designed stop: the failure is in the data-frame assignment `dat[[var.names[2]]] <- comp`, `comp` being a MATRIX because sapply() simplifies
+   equal-length results, whereas unlist() was meant to give a vector.  The same call works as soon as the studies do not all have the same number of arms:
+  study trt.1 ai.1 n.1 trt.2 ai.2 n.2 id comp design
+1     1     B    7  52     A    5  50  1  B-A  B-C-A
+2     1     C    9  49     A    5  50  2  C-A  B-C-A
+3     2     B    4  31     A    3  30  3  B-A  B-C-A
+4     2     C    8  33     A    3  30  4  C-A  B-C-A
+5     3     B   12  81     A   10  80  5  B-A  B-C-A
+6     3     C    6  79     A   10  80  6  C-A  B-C-A
+7     4     B    2  12     A    1  10  7  B-A    B-A
+class of sapply result for equal arms: [1] "matrix" "array" 
+and addcomp = FALSE, adddesign = FALSE avoid the failing assignments (design has the same defect):
+[1] TRUE
+single study with 3 arms (sapply gives a 2 x 1 matrix; R keeps a matrix column; this is the MatrixColumn behaviour that the port copies):
+ chr [1:2, 1] "B-A" "C-A"
+ - attr(*, "dimnames")=List of 2
+  ..$ : NULL
+  ..$ : chr "1"
+
+======== 3. cooks.distance / influence under options(na.action = 'na.fail'): influence-cooks.distance-u_bcgna-193, influence-influence-u_bcgna-195, influence-influence-u_bcg_reml-209 (lane jl-influence-bias-j24) ========
+Warning message:
+1 study with NAs omitted from model fitting. 
+influence.rma.uni source (every assignment of `out`):
+  src line 144:         out <- list(rstudent = inf$rstudent[x$not.na], dffits = inf$dffits[x$not.na], 
+  src line 150:         out <- list(inf = out)
+  src line 154:         out <- c(out, list(ids = x$ids[x$not.na], not.na = x$not.na[x$not.na], 
+  src line 158:         out <- list(rstudent = inf$rstudent, dffits = inf$dffits, 
+  src line 163:         out <- list(inf = out)
+  src line 166:         out <- c(out, list(ids = x$ids, not.na = x$not.na, is.infl = is.infl))
+  src line 168:     out <- c(out, list(tau2 = x$tau2, QE = x$QE, k = x$k, p = x$p, 
+  src line 177:         out <- out$inf$cook.d
+  src line 180:         out <- out$dfbs
+  src line 195:         out <- list(resid = resid.f, se = seresid.f, z = stresid.f, 
+  -> `out` is assigned only under `na.act == "na.omit"` and `na.act == "na.exclude" || "na.pass"`; with na.fail no branch assigns it, and the following
+     `out <- c(out, ...)` / `out$inf` uses an object that does not exist.
+cooks.distance(u_bcgna) na.fail  [id 193]      R ERROR: 'object 'out' not found'   [raised in: influence.rma.uni(model, progbar = progbar, measure = "cooks.distance",      ...)] 
+influence(u_bcgna) na.fail  [id 195]           R ERROR: 'object 'out' not found'   [raised in: influence.rma.uni(xna)] 
+influence(u_bcg_reml) na.fail, NO missing data [id 209] R ERROR: 'object 'out' not found'   [raised in: influence.rma.uni(xr)] 
+cooks.distance(u_bcg_reml) na.fail, NO missing data R ERROR: 'object 'out' not found'   [raised in: influence.rma.uni(model, progbar = progbar, measure = "cooks.distance",      ...)] 
+rstandard(u_bcg_reml) na.fail, NO missing data (other function) R ERROR: 'object 'out' not found'   [raised in: NULL] 
+influence(u_bcg_reml) under na.omit    : works
+influence(u_bcg_reml) under na.exclude : works
+influence(u_bcg_reml) under na.pass    : works
+Note: the port's message for na.fail WITH missing values ('Missing values in results.') is the text R itself uses in rstandard/model.matrix:
+rstandard(u_bcgna) na.fail, WITH missing values R ERROR: 'Missing values in results.'   [raised in: rstandard.rma.uni(xna)] 
+
+======== 4. permutest, no intercept and one covariate: U_noint/permutest-it, U_noint/permutest-print (lane jl-fits-j24) ========
+permutest.rma.uni source (root cause: line 41 builds X by indexing a data frame WITHOUT drop = FALSE, so a one-column X becomes a vector; the failing use is line 252):
+  src line  41:         X <- as.data.frame(x$X)[do.call(order, as.data.frame(x$X)), 
+  src line 252:                   mods = cbind(X[sample(x$k), ]), intercept = FALSE, 
+fit: p = 1  int.incl = FALSE  ncol(X) = 1 
+permutest(~ ablat - 1, iter=300)  [U_noint/permutest-it] R ERROR: 'incorrect number of dimensions'   [raised in: X[sample(x$k), ]] 
+print(permutest(~ ablat - 1, iter=300))  [U_noint/permutest-print] R ERROR: 'incorrect number of dimensions'   [raised in: X[sample(x$k), ]] 
+permutest(~ ablat + year - 1)   (two columns)  R: NO ERROR 
+permutest(~ ablat)  (intercept + one covariate) R: NO ERROR 
+permutest(intercept only)                      R: NO ERROR 
+permutest(~ ablat - 1, exact = FALSE, iter=50) default branch R ERROR: 'incorrect number of dimensions'   [raised in: X[sample(x$k), ]] 
+
+======== 5. model.matrix.rma on rma.mh / rma.peto with an NA in ai: model_matrix/{MH,PE}_bcgna-{default,na.omit} (lane jl-update-simulate-allclasses-r2-j24) ========
+model.matrix.rma source (na.omit branch):
+  src line  10:         out <- object$X
+  src line  12:         out <- object$X.f
+Warning messages:
+1: 1 study with NAs omitted from model fitting. 
+2: Some yi/vi values are NA. 
+Warning messages:
+1: 1 study with NAs omitted from model fitting. 
+2: Some yi/vi values are NA. 
+Warning message:
+2 studies with NAs omitted from model fitting. 
+rma.mh     k = 12  k.f = 13  nrow(X) = 13  nrow(X.f) = 13  length(not.na) = 13  sum(not.na) = 12  length(yi) = 12  model.matrix() rows = 13
+rma.peto   k = 12  k.f = 13  nrow(X) = 13  nrow(X.f) = 13  length(not.na) = 13  sum(not.na) = 12  length(yi) = 12  model.matrix() rows = 13
+rma.uni    k = 11  k.f = 13  nrow(X) = 11  nrow(X.f) = 13  length(not.na) = 13  sum(not.na) = 11  length(yi) = 11  model.matrix() rows = 11
+fields of the fitted objects whose name starts with 'X':  rma.mh: X.f   rma.peto: X.f   rma.uni: X X.f 
+'X' %in% names(rma.mh) = FALSE    identical(mhn$X, mhn$X.f) = TRUE    (so object$X in model.matrix.rma partial-matches the unfiltered X.f)
+rma.mh source: the only design-matrix object built is X.f <- cbind(rep(1, k.f)) (k.f = rows before NA removal); no X is ever created:
+  src line 558:     X.f <- cbind(rep(1, k.f))
+  -> for rma.uni X has k rows (X.f has k.f rows); for rma.mh / rma.peto X still has the k.f = 13 rows although only k = 12 studies are fitted: X is not subset to not.na.
+model.matrix(rma.mh): dim =[1] 13  1
+model.matrix(rma.peto): dim =[1] 13  1
+with options(na.action='na.omit') explicitly: [1] 13  1
+rma.mh, no NA (bcg): rows =[1] 13
+The R fit itself used 12 studies: x$k =[1] 12
+   x$yi length =[1] 12
+   residuals(x) length =[1] 12
+
+======== 6. print(regtest(..., model='lm')) with k = 2: rtext_regtest/k2-vec-lm (lane jl-bias-infl-prints-r2-fix1-j23) ========
+print.regtest source (the flag argument):
+  src line  48:             format = 2, digits = digits, flag = ifelse(!is.null(x$est) && 
+  src line  53:             pname = "p", format = 2, digits = digits, flag = ifelse(!is.null(x$est) && 
+Warning messages:
+1: In qt(level/2, df = ddf, lower.tail = FALSE) : NaNs produced
+2: In qt(level/2, df = ddf, lower.tail = FALSE) : NaNs produced
+regtest object: zval =[1] NaN
+ est =[1] -0.1
+ ddf =[1] 0
+ pval =[1] NaN
+sign(zval) != sign(est) evaluates to: [1] NA
+--- R's own printed text, then the error:
+
+Regression Test for Funnel Plot Asymmetry
+
+Model:     weighted regression with multiplicative dispersion
+Predictor: standard error
+
+Test for Funnel Plot Asymmetry: t = NA, df = 0, p = NA
+Limit Estimate (as sei -> 0):   
+print() returned:  ERROR 'flag' should contain only characters from [0+- #'I] 
+k = 3 lm: prints without error -> TRUE 
+
+sessionInfo:
+R version 4.6.0 (2026-04-24)
+Platform: aarch64-apple-darwin23
+Running under: macOS 27.2.1
+
+Matrix products: default
+BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] en_AU/en_AU/en_AU/C/en_AU/en_AU
+
+time zone: America/Edmonton
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] metafor_5.3-4       numDeriv_2016.8-1.1 metadat_1.6-0      
+[4] Matrix_1.7-5       
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.0 tools_4.6.0    mathjaxr_2.0-0 nlme_3.1-169   grid_4.6.0    
+[6] digest_0.6.39  lattice_0.22-9

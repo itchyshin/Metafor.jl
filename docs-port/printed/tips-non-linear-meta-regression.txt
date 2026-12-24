@@ -1,0 +1,188 @@
+#MIXED
+# fit_lin
+
+
+Mixed-Effects Model (k = 80; tau^2 estimator: ML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0107 (SE = 0.0042)
+tau (square root of estimated tau^2 value):             0.1036
+I^2 (residual heterogeneity / unaccounted variability): 41.87%
+H^2 (unaccounted variability / sampling variability):   1.72
+R^2 (amount of heterogeneity accounted for):            45.47%
+
+Test for Residual Heterogeneity:
+QE(df = 78) = 136.6657, p-val < .0001
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 23.1941, p-val < .0001
+
+Model Results:
+
+         estimate      se     zval    pval   ci.lb   ci.ub      
+intrcpt    0.5247  0.0404  12.9754  <.0001  0.4455  0.6040  *** 
+mods       0.0172  0.0036   4.8160  <.0001  0.0102  0.0241  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_quad
+
+
+Mixed-Effects Model (k = 80; tau^2 estimator: ML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0084 (SE = 0.0037)
+tau (square root of estimated tau^2 value):             0.0919
+I^2 (residual heterogeneity / unaccounted variability): 36.11%
+H^2 (unaccounted variability / sampling variability):   1.57
+R^2 (amount of heterogeneity accounted for):            57.06%
+
+Test for Residual Heterogeneity:
+QE(df = 77) = 124.3315, p-val = 0.0005
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 33.6603, p-val < .0001
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt    0.3679  0.0682   5.3911  <.0001   0.2342   0.5017  *** 
+X1         0.0576  0.0149   3.8639  0.0001   0.0284   0.0868  *** 
+X2        -0.0019  0.0007  -2.7747  0.0055  -0.0033  -0.0006   ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_cub
+
+
+Mixed-Effects Model (k = 80; tau^2 estimator: ML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0084 (SE = 0.0037)
+tau (square root of estimated tau^2 value):             0.0914
+I^2 (residual heterogeneity / unaccounted variability): 35.84%
+H^2 (unaccounted variability / sampling variability):   1.56
+R^2 (amount of heterogeneity accounted for):            57.52%
+
+Test for Residual Heterogeneity:
+QE(df = 76) = 122.8848, p-val = 0.0005
+
+Test of Moderators (coefficients 2:4):
+QM(df = 3) = 35.3805, p-val < .0001
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt    0.2529  0.1143   2.2130  0.0269   0.0289  0.4769  * 
+X1         0.1098  0.0443   2.4803  0.0131   0.0230  0.1965  * 
+X2        -0.0079  0.0048  -1.6434  0.1003  -0.0173  0.0015    
+X3         0.0002  0.0002   1.2527  0.2103  -0.0001  0.0005    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_rcs
+
+
+Mixed-Effects Model (k = 80; tau^2 estimator: ML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0085 (SE = 0.0037)
+tau (square root of estimated tau^2 value):             0.0923
+I^2 (residual heterogeneity / unaccounted variability): 36.23%
+H^2 (unaccounted variability / sampling variability):   1.57
+R^2 (amount of heterogeneity accounted for):            56.73%
+
+Test for Residual Heterogeneity:
+QE(df = 76) = 123.7832, p-val = 0.0004
+
+Test of Moderators (coefficients 2:4):
+QM(df = 3) = 34.4704, p-val < .0001
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb   ci.ub      
+intrcpt    0.3414  0.0787   4.3400  <.0001   0.1872  0.4956  *** 
+X1         0.0569  0.0167   3.4102  0.0006   0.0242  0.0895  *** 
+X2        -0.0998  0.0575  -1.7365  0.0825  -0.2124  0.0128    . 
+X3         0.2316  0.1747   1.3255  0.1850  -0.1108  0.5740      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# wald_rcs
+
+
+Test of Moderators (coefficients 3:4):
+QM(df = 2) = 8.5961, p-val = 0.0136
+
+
+
+# lrt_rcs
+
+
+        df      AIC      BIC     AICc  logLik    LRT   pval       QE  tau^2 
+Full     5 -55.1294 -43.2193 -54.3186 32.5647               123.7832 0.0085 
+Reduced  3 -50.8393 -43.6932 -50.5235 28.4196 8.2901 0.0158 136.6657 0.0107 
+             R^2 
+Full             
+Reduced 20.6537% 
+
+
+
+# lrt_cub
+
+
+        df      AIC      BIC     AICc  logLik    LRT   pval       QE  tau^2 
+Full     5 -55.7814 -43.8712 -54.9706 32.8907               122.8848 0.0084 
+Reduced  3 -50.8393 -43.6932 -50.5235 28.4196 8.9421 0.0114 136.6657 0.0107 
+             R^2 
+Full             
+Reduced 22.0911% 
+
+
+
+# fs
+
+                 1         2         3         4
+logLik    28.41964  32.10638  32.89069  32.56470
+deviance 122.15835 114.78485 113.21624 113.86821
+AIC      -50.83927 -56.21276 -55.78138 -55.12941
+BIC      -43.69319 -46.68466 -43.87125 -43.21928
+AICc     -50.52348 -55.67943 -54.97057 -54.31860
+
+
+# out_lin
+
+
+   pred     se  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.9536 0.0562 0.8434 1.0639 0.7226 1.1846 
+
+
+
+# out_cub
+
+
+   pred     se  ci.lb  ci.ub  pi.lb  pi.ub 
+ 1.0463 0.3878 0.2862 1.8064 0.2653 1.8272 
+
+
+
+# out_rcs
+
+
+   pred     se  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.8473 0.1430 0.5671 1.1275 0.5139 1.1808 
+
+
+
+#NOTES
+show of pred_lin left out: 3590 characters
+show of pred_cub left out: 3590 characters
+show of pred_rcs left out: 3590 characters

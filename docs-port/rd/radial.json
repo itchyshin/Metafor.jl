@@ -1,0 +1,294 @@
+{
+ "topic": "radial",
+ "title": "Radial Plots for 'rma' Objects",
+ "r_functions": [
+  "radial",
+  "radial.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "radial",
+    "r_name": "radial.rma",
+    "signature": "radial(x::Union{RmaUni,RmaMh,RmaPeto}; center::Bool=false, xlim=nothing, zlim=nothing, xlab=nothing, zlab=nothing, atz=nothing, aty=nothing, steps::Int=7, level=nothing, digits=2, transf=nothing, targs=nothing, pch=21, col=nothing, bg=nothing, back=nothing, arc_res=100, cex=nothing, cex_lab=nothing, cex_axis=nothing, slab=nothing, draw::Bool=true, file=nothing, rec=nothing, par_cex::Real=1.0)"
+   }
+  ]
+ },
+ "description": "Function that produces radial plots for meta-analytic models that have been fitted (in R, objects of class `\"rma\"`).",
+ "usage": [
+  "radial(x::Union{RmaUni,RmaMh,RmaPeto}; center::Bool=false, xlim=nothing, zlim=nothing, xlab=nothing, zlab=nothing, atz=nothing, aty=nothing, steps::Int=7, level=nothing, digits=2, transf=nothing, targs=nothing, pch=21, col=nothing, bg=nothing, back=nothing, arc_res=100, cex=nothing, cex_lab=nothing, cex_axis=nothing, slab=nothing, draw::Bool=true, file=nothing, rec=nothing, par_cex::Real=1.0)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "(required)",
+   "description": "a fitted model object.",
+   "availability": "available",
+   "note": "Julia: an `RmaUni`, `RmaMh` or `RmaPeto` fit (from `rma`, `rma_mh` or `rma_peto`)."
+  },
+  {
+   "r_name": "center",
+   "native_name": "center",
+   "default": "false",
+   "description": "logical to specify whether the plot should be centered horizontally at the pooled estimate (the default is `false`).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "xlim",
+   "native_name": "xlim",
+   "default": "nothing",
+   "description": "x-axis limits. If unspecified, the function sets the x-axis limits to some sensible values.",
+   "availability": "available",
+   "note": "Julia: a pair of numbers."
+  },
+  {
+   "r_name": "zlim",
+   "native_name": "zlim",
+   "default": "nothing",
+   "description": "z-axis limits. If unspecified, the function sets the z-axis limits to some sensible values (note that the z-axis limits are the actual vertical limit of the plotting region).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "xlab",
+   "native_name": "xlab",
+   "default": "nothing",
+   "description": "title for the x-axis. If unspecified, the function sets an appropriate axis title.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "zlab",
+   "native_name": "zlab",
+   "default": "nothing",
+   "description": "title for the z-axis. If unspecified, the function sets an appropriate axis title.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "atz",
+   "native_name": "atz",
+   "default": "nothing",
+   "description": "position for the z-axis tick marks and labels. If unspecified, these values are set by the function.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "aty",
+   "native_name": "aty",
+   "default": "nothing",
+   "description": "position for the y-axis tick marks and labels. If unspecified, these values are set by the function.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "steps",
+   "native_name": "steps",
+   "default": "7",
+   "description": "the number of tick marks for the y-axis (the default is 7). Ignored when argument `aty` is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "level",
+   "native_name": "level",
+   "default": "nothing",
+   "description": "numeric value between 0 and 100 to specify the level of the z-axis error region. The default is to take the value from the object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "2",
+   "description": "integer to specify the number of decimal places to which the tick mark labels of the y-axis should be rounded (the default is 2).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "transf",
+   "native_name": "transf",
+   "default": "nothing",
+   "description": "argument to specify a function to transform the y-axis labels (e.g., `transf=exp`; see also `transf`). If unspecified, no transformation is used.",
+   "availability": "available",
+   "note": "Julia: a Julia function applied to each label value."
+  },
+  {
+   "r_name": "targs",
+   "native_name": "targs",
+   "default": "nothing",
+   "description": "optional arguments needed by the function specified via `transf`.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "pch",
+   "native_name": "pch",
+   "default": "21",
+   "description": "plotting symbol. By default, an open circle is used.",
+   "availability": "available",
+   "note": "Julia: R's symbol codes are used and translated to marker shapes when drawing."
+  },
+  {
+   "r_name": "col",
+   "native_name": "col",
+   "default": "nothing",
+   "description": "character string to specify the (border) color of the points.",
+   "availability": "available",
+   "note": "Julia: the default is black."
+  },
+  {
+   "r_name": "bg",
+   "native_name": "bg",
+   "default": "nothing",
+   "description": "character string to specify the background color of open plot symbols.",
+   "availability": "available",
+   "note": "Julia: the default is a shade of gray."
+  },
+  {
+   "r_name": "back",
+   "native_name": "back",
+   "default": "nothing",
+   "description": "character string to specify the background color of the z-axis error region. If unspecified, a shade of gray is used. Set to `NA` to suppress shading of the region.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "arc.res",
+   "native_name": "arc_res",
+   "default": "100",
+   "description": "integer to specify the number of line segments (i.e., the resolution) when drawing the y-axis and confidence interval arcs (the default is 100).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "cex",
+   "native_name": "cex",
+   "default": "nothing",
+   "description": "symbol expansion factor.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "cex.lab",
+   "native_name": "cex_lab",
+   "default": "nothing",
+   "description": "character expansion factor for axis labels.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "cex.axis",
+   "native_name": "cex_axis",
+   "default": "nothing",
+   "description": "character expansion factor for axis annotations.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "(none)",
+   "default": "",
+   "description": "other arguments.",
+   "availability": "available",
+   "note": "Julia: there are no further graphical arguments; the Julia-specific arguments are listed below."
+  },
+  {
+   "r_name": "(none)",
+   "native_name": "slab",
+   "default": "nothing",
+   "description": "Julia-specific: study labels for `RmaMh` and `RmaPeto` fits, which do not store them.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "(none)",
+   "native_name": "draw",
+   "default": "true",
+   "description": "Julia-specific: whether to draw the plot (with CairoMakie). With `draw=false`, only the coordinates and the recorded drawing steps are returned.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "(none)",
+   "native_name": "file",
+   "default": "nothing",
+   "description": "Julia-specific: a file name to save the drawn figure to.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "(none)",
+   "native_name": "rec",
+   "default": "nothing",
+   "description": "Julia-specific: an existing recorder of drawing steps to append to (for advanced use).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "(none)",
+   "native_name": "par_cex",
+   "default": "1.0",
+   "description": "Julia-specific: the base character expansion of the plotting device (R's `par(\"cex\")`).",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "Galbraith (1988a, 1988b, 1994) introduced radial plots, which are also called Galbraith plots, as a way of plotting estimates that differ in precision. In meta-analyses they make an attractive alternative to forest plots, particularly with a large number of effect size estimates, since the forest plot would then be very large.",
+  "For an equal-effects model, the horizontal axis of the plot carries the inverse of the standard errors (i.e., $1/\\sqrt{v_i}$, where $v_i$ is the sampling variance of the estimates), and the vertical axis carries the effect size estimates standardized by their standard errors (i.e., $y_i/\\sqrt{v_i}$). The vertical axis holds standardized values, so this function calls it the z-axis. An arc is drawn on the right hand side of the plot, called the y-axis in this function, that corresponds to the estimates. Projecting a line from (0,0) through a point in the plot onto this arc gives the estimate value for that point.",
+  "For a random-effects model, the horizontal axis uses $1/\\sqrt{v_i + \\tau^2}$, where $\\tau^2$ is the amount of heterogeneity as estimated from the model. To obtain standardized values of the effect size estimates, the z-axis then uses $y_i/\\sqrt{v_i + \\tau^2}$.",
+  "A second arc, smaller and inner, is drawn on the right hand side. Its middle shows the pooled estimate and its ends show the confidence interval of that estimate.",
+  "The z-axis error region is the shaded region of the plot. With `level=95` (or if that was the `level` used when the model was fitted), it corresponds to z-axis values of $\\pm 1.96$. If the assumptions of the equal/random-effects models hold, approximately 95% of the points should lie within this region.",
+  "With `center=true`, the y-axis values are centered around the pooled estimate, so the plot ends up horizontally centered on the pooled estimate.",
+  "When the z-axis label on the left sits too close to the actual z-axis and/or the arc on the right is clipped, increase the margins on the right and/or left of the plot.",
+  "Models that contain moderators cannot be shown in a radial plot."
+ ],
+ "value": {
+  "summary": "A NamedTuple with the components below, plus `trace` (the recorded drawing steps) and `fig` (the figure when `draw=true`). In R, the data frame is returned invisibly.",
+  "fields": [
+   {
+    "r_name": "x",
+    "native_name": "x",
+    "description": "the x-axis coordinates of the points that were plotted."
+   },
+   {
+    "r_name": "y",
+    "native_name": "y",
+    "description": "the y-axis coordinates of the points that were plotted."
+   },
+   {
+    "r_name": "ids",
+    "native_name": "ids",
+    "description": "the study id numbers."
+   },
+   {
+    "r_name": "slab",
+    "native_name": "slab",
+    "description": "the study labels."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "In Julia, `radial` is defined for `RmaUni`, `RmaMh` and `RmaPeto` fits only.",
+ "references": [
+  "Galbraith, R. F. (1988a). Graphical display of estimates having differing standard errors. Technometrics, 30(3), 271-281. https://doi.org/10.1080/00401706.1988.10488400",
+  "Galbraith, R. F. (1988b). A note on graphical presentation of estimated odds ratios from several clinical trials. Statistics in Medicine, 7(8), 889-894. https://doi.org/10.1002/sim.4780070807",
+  "Galbraith, R. F (1994). Some applications of radial plots. Journal of the American Statistical Association, 89(428), 1232-1242. https://doi.org/10.1080/01621459.1994.10476864",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mh",
+  "rma_peto",
+  "rma_glmm",
+  "rma_mv"
+ ],
+ "examples": {
+  "file": "examples/rd/radial.jl",
+  "note": "Each example of the R help page is run in Julia, in the same order: log risk ratios for the BCG vaccine data, a radial plot of an equal-effects model, the log risk ratio of the 4th study (the slope of the line from (0,0) through that point), a radial plot of the random-effects model, the centered version (`center=true`), and risk ratios on the y-axis arc (`transf=exp`). R's `abline()` call has no counterpart in the script."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

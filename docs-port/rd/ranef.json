@@ -1,0 +1,170 @@
+{
+ "topic": "ranef",
+ "title": "Best Linear Unbiased Predictions for 'rma.uni' and 'rma.mv' Objects",
+ "r_functions": [
+  "ranef",
+  "ranef.rma.uni",
+  "ranef.rma.mv"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "ranef",
+    "r_name": "ranef.rma.uni",
+    "signature": "ranef(x::Rma; level=nothing, transf=nothing, targs=nothing, digits=nothing, na_action=\"na.omit\")"
+   },
+   {
+    "native_name": "ranef",
+    "r_name": "ranef.rma.mv",
+    "signature": "ranef(x::RmaMv; level=nothing, digits=nothing, transf=nothing, targs=nothing, verbose=false, expand=false, vcov=false, na_action=\"na.omit\")"
+   }
+  ]
+ },
+ "description": "Functions that compute BLUPs (best linear unbiased predictions) for the random effects of objects of class \"rma.uni\" and \"rma.mv\". Standard errors and the bounds of prediction intervals are provided too.",
+ "usage": [
+  "ranef(x::Rma; level=nothing, transf=nothing, targs=nothing, digits=nothing, na_action=\"na.omit\")",
+  "ranef(x::RmaMv; level=nothing, digits=nothing, transf=nothing, targs=nothing, verbose=false, expand=false, vcov=false, na_action=\"na.omit\")"
+ ],
+ "arguments": [
+  {
+   "r_name": "object",
+   "native_name": "x",
+   "default": null,
+   "description": "an object of class \"rma.uni\" or \"rma.mv\".",
+   "availability": "available",
+   "note": "An RmaUni or RmaMv object (dispatch on the type)."
+  },
+  {
+   "r_name": "level",
+   "native_name": "level",
+   "default": "nothing",
+   "description": "numeric value between 0 and 100 to specify the prediction interval level. If unspecified, the default is to take the value from the object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "transf",
+   "native_name": "transf",
+   "default": "nothing",
+   "description": "optional argument to specify a function to transform the predicted values and interval bounds (e.g., transf=exp). If unspecified, no transformation is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "targs",
+   "native_name": "targs",
+   "default": "nothing",
+   "description": "optional arguments needed by the function specified under transf.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "verbose",
+   "native_name": "verbose",
+   "default": "false",
+   "description": "logical to specify whether output should be generated on the progress of the computations (the default is false).",
+   "availability": "available",
+   "note": "rma.mv only."
+  },
+  {
+   "r_name": "...",
+   "native_name": "(none)",
+   "default": "nothing",
+   "description": "other arguments.",
+   "availability": "available",
+   "note": "Only the explicit arguments listed here are accepted."
+  },
+  {
+   "r_name": null,
+   "native_name": "expand",
+   "default": "false",
+   "description": "rma.mv only: R's expand option (read from ...), which expands the predictions for the inner levels of '~ inner | outer' terms.",
+   "availability": "available",
+   "note": "Julia only explicit argument."
+  },
+  {
+   "r_name": null,
+   "native_name": "vcov",
+   "default": "false",
+   "description": "rma.mv only: R's vcov option (read from ...); also return the variance-covariance matrices of the predictions.",
+   "availability": "available",
+   "note": "Julia only explicit argument."
+  },
+  {
+   "r_name": null,
+   "native_name": "na_action",
+   "default": "\"na.omit\"",
+   "description": "How missing values are handled; stands in for R's global option na.action.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [],
+ "value": {
+  "summary": "For objects of class \"rma.uni\", an object of class \"list.rma\" (RmaList). The object is formatted and printed with the print function; to format the results as a data frame, use as_data_frame_list_rma. For objects of class \"rma.mv\", a list of data frames with the same components (an RmaList keyed by term), one per random-effects term, named like R's list (e.g., \"study\", \"study/esid\", \"~outcome | study\"); the prediction column is named intrcpt.",
+  "fields": [
+   {
+    "r_name": "pred",
+    "native_name": "pred",
+    "description": "predicted values."
+   },
+   {
+    "r_name": "se",
+    "native_name": "se",
+    "description": "corresponding standard errors."
+   },
+   {
+    "r_name": "pi.lb",
+    "native_name": "pi_lb",
+    "description": "lower bound of the prediction intervals."
+   },
+   {
+    "r_name": "pi.ub",
+    "native_name": "pi_ub",
+    "description": "upper bound of the prediction intervals."
+   },
+   {
+    "r_name": "...",
+    "native_name": "slab, transf",
+    "description": "some additional elements/values."
+   }
+  ]
+ },
+ "sections": [],
+ "note": [
+  "For best linear unbiased predictions that combine the fitted values based on the fixed effects and the estimated contributions of the random effects, see blup.",
+  "For predicted/fitted values that are based only on the fixed effects of the model, see fitted and predict.",
+  "Equal-effects models do not contain random study effects. The BLUPs for these models will therefore be 0.",
+  "When using the transf argument, the transformation is applied to the predicted values and the corresponding interval bounds. The standard errors are then set equal to missing (NaN) and are omitted from the printed output.",
+  "By default, a standard normal distribution is used to construct the prediction intervals. When the model was fitted with test=\"t\", test=\"knha\", test=\"hksj\", or test=\"adhoc\", then a t-distribution with k-p degrees of freedom is used.",
+  "To be precise, it should be noted that the function actually computes empirical BLUPs (eBLUPs), since the predicted values are a function of the estimated variance component(s).",
+  "For rma.mv fits with '~ inner | outer' terms, the predictions need the data of the fit; use a fit made by the influence-diagnostics refit for those terms."
+ ],
+ "references": [
+  "Kackar, R. N., & Harville, D. A. (1981). Unbiasedness of two-stage estimation and prediction procedures for mixed linear models. Communications in Statistics, Theory and Methods, 10(13), 1249--1261. https://doi.org/10.1080/03610928108828108",
+  "Raudenbush, S. W., & Bryk, A. S. (1985). Empirical Bayes meta-analysis. Journal of Educational Statistics, 10(2), 75--98. https://doi.org/10.3102/10769986010002075",
+  "Robinson, G. K. (1991). That BLUP is a good thing: The estimation of random effects. Statistical Science, 6(1), 15--32. https://doi.org/10.1214/ss/1177011926",
+  "Searle, S. R., Casella, G., & McCulloch, C. E. (1992). Variance components. Hoboken, NJ: Wiley.",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mv",
+  "predict",
+  "fitted",
+  "blup"
+ ],
+ "examples": {
+  "file": "examples/rd/ranef.jl",
+  "note": "The examples of the R help page, translated to Julia."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

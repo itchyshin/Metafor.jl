@@ -1,0 +1,40 @@
+in001	std	~ x %in% cat	
+in002	std	~ cat %in% cat2	
+in003	std	~ x + z %in% cat	
+in004	std	~ x %in% z	
+in005	std	~ x*z %in% cat	
+in006	std	~ cat %in% x	
+in007	std	~ (x + z) %in% cat	
+in008	std	~ x %in% cat + z	
+in009	std	~ x %in% cat %in% cat2	
+in011	std	~ cat %in% cat	
+in012	std	~ x %in% x	
+in013	std	~ 0 + cat %in% cat2	
+in014	std	~ x:z %in% cat	
+in015	std	~ x/z %in% cat	
+in016	std	~ x %in% cat:z	
+in017	std	~ x^2 %in% cat	
+in018	std	~ log(x) %in% cat	
+in019	std	~ cat %in% factor(cat2)	
+in020	std	~ z + x %in% (cat)	
+in022	std	~ x + cat %in% cat2 + z	
+in023	std	~ x %in% cat*z	
+in024	std	~ cat %in% cat2 - 1	
+in025	std	~ x%in%cat	
+in026	std	~ cat + x %in% cat	
+in027	std	~ x %in%	
+in031	std	~ x %in% (cat + z)	
+in032	std	~ x %in% (cat + cat2)	
+in033	std	~ (x + z) %in% (cat + cat2)	
+in034	std	~ x %in% 1	
+in035	std	~ x:cat + x %in% cat	
+in036	std	~ x %in% cat + x:cat	
+in037	std	~ x %in% (cat - cat)	
+in038	std	~ x %in% (z - 1)	
+in039	std	~ cat %in% (cat2 + 0)	
+in040	std	~ x + z %in% cat %in% cat2	
+in041	std	~ x %in% (z:cat)	
+in042	std	~ -x %in% z	
+in043	std	~ x %in% -z	
+in044	std	~ x %in% cat^2	
+in045	std	~ (x + z)^2 %in% cat	

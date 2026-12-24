@@ -1,0 +1,84 @@
+{
+  "name": "dat.begg1989",
+  "title": "Studies on Bone-Marrow Transplantation versus Chemotherapy for the Treatment of Leukemia",
+  "description": "Results from controlled and uncontrolled studies on the effectiveness of allogeneic bone-marrow transplantation (BMT) and conventional chemotherapy (CMO) in the treatment of acute nonlymphocytic leukemia.",
+  "r_class": ["escalc", "data.frame"],
+  "kind": "data.frame",
+  "file": "dat.begg1989.csv",
+  "nrow": 20,
+  "ncol": 6,
+  "escalc": {
+    "yi.names": ["yi"],
+    "vi.names": ["vi"],
+    "digits": [
+      4
+    ]
+  },
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study number",
+      "n_missing": 0
+    },
+    {
+      "name": "trt",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "treatment (BMT or CMO)",
+      "n_missing": 0
+    },
+    {
+      "name": "arms",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of arms in the study (1 = uncontrolled studies; 2 = controlled studies)",
+      "n_missing": 0
+    },
+    {
+      "name": "yi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "2-year disease-free survival rates",
+      "n_missing": 0,
+      "escalc_measure": "PR"
+    },
+    {
+      "name": "sei",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "corresponding standard errors",
+      "n_missing": 0
+    },
+    {
+      "name": "vi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "corresponding sampling variances",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "oncology", "single-arm studies", "multilevel models"],
+  "details": "The dataset includes the results from controlled and uncontrolled studies on the 2-year disease-free survival rate in patients with acute nonlymphocytic leukemia receiving either allogeneic bone-marrow transplantation (BMT) or conventional chemotherapy (CMO). In the controlled (two-arm) studies (studies 1-4), a cohort of patients in complete remission and potentially eligible for BMT was assembled, and those who consented and for whom a donor could be found received BMT, with the remaining patients used as controls (receiving CMO). In the uncontrolled (one-arm) studies (studies 5-16), only a single group was studied, receiving either BMT or CMO.\n\nThe data in this dataset were obtained from Table 1 in Begg and Pilote (1991, p. 902).",
+  "source": "Begg, C. B., & Pilote, L. (1991). A model for incorporating historical controls into a meta-analysis. Biometrics, 47(3), 899–906. https://doi.org/10.2307/2532647",
+  "source_rd": "\\source{\n   Begg, C. B., & Pilote, L. (1991). A model for incorporating historical controls into a meta-analysis. \\emph{Biometrics}, \\bold{47}(3), 899--906. \\verb{https://doi.org/10.2307/2532647}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

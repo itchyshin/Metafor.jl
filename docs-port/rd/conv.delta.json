@@ -1,0 +1,146 @@
+{
+ "topic": "conv.delta",
+ "title": "Transform Estimates and their Sampling Variances using the Delta Method",
+ "r_functions": [
+  "conv.delta"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "conv_delta",
+    "r_name": "conv.delta",
+    "signature": "conv_delta(; yi=nothing, vi=nothing, ni=nothing, data=nothing, include=nothing, transf=nothing, var_names=nothing, append::Bool=true, replace=\"ifna\", vi_expr=nothing, kwargs...)"
+   }
+  ]
+ },
+ "description": "Function that transforms estimates and their sampling variances with the delta method.",
+ "usage": [
+  "conv_delta(; yi=nothing, vi=nothing, ni=nothing, data=nothing, include=nothing, transf=nothing, var_names=nothing, append::Bool=true, replace=\"ifna\", vi_expr=nothing, kwargs...)"
+ ],
+ "arguments": [
+  {
+   "r_name": "yi",
+   "native_name": "yi",
+   "default": "nothing",
+   "description": "Vector with the effect size estimates; a Vector, or a column name (Symbol or String) in data.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "vi",
+   "native_name": "vi",
+   "default": "nothing",
+   "description": "Vector with the corresponding sampling variances.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ni",
+   "native_name": "ni",
+   "default": "nothing",
+   "description": "Vector with the total sample sizes of the studies.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "data",
+   "native_name": "data",
+   "default": "nothing",
+   "description": "Optional data containing the variables given to the arguments above: a HelperFrame (the data-frame type used by the conv_* functions) or a Dict of columns.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "include",
+   "native_name": "include",
+   "default": "nothing",
+   "description": "Optional (logical or numeric) vector to specify the subset of studies for which the transformation should be carried out.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "transf",
+   "native_name": "transf",
+   "default": "nothing",
+   "description": "A function which should be used for the transformation (e.g., transf_logit; a Julia function f(x; kw...) or an RFun).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "var.names",
+   "native_name": "var_names",
+   "default": "nothing",
+   "description": "Vector with two names: the name of the variable for the transformed estimates and the name of the variable for the corresponding sampling variances (if data is an escalc object, the names are taken from the object; otherwise the defaults are \"yi\" and \"vi\").",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "append",
+   "native_name": "append",
+   "default": "true",
+   "description": "Logical: whether the data given via data should be returned together with the estimated values.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "replace",
+   "native_name": "replace",
+   "default": "\"ifna\"",
+   "description": "Character string or logical to specify how values in var_names should be replaced (only relevant when using data and if variables in var_names already exist in the data). See Value.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "kwargs...",
+   "default": null,
+   "description": "Other arguments for the transformation function (e.g., n1i and n2i for transf_dtorpb). Each may be a scalar, a vector or a column name in data.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "",
+   "native_name": "vi_expr",
+   "default": "nothing",
+   "description": "Native argument: the source text of the vi argument. R inspects this text and warns when the name sounds like standard errors rather than sampling variances; Julia cannot see the expression, so it can be supplied here.",
+   "availability": "available",
+   "note": "Julia only."
+  }
+ ],
+ "details": [
+  "Many effect size measures can be computed with the escalc function. Sometimes one type of measure must be converted to another. The present function offers a general way to do that, based on the delta method (e.g., van der Vaart, 1998). In brief, the method works as follows.",
+  "Let $y_i$ be the effect size estimate of one study and $v_i$ its sampling variance. The transformed estimate is $f(y_i)$, where $f(\\cdot)$ is the function passed through transf. The transformed estimate has sampling variance $v_i \\times f'(y_i)^2$, with $f'(y_i)$ standing for the derivative of $f(\\cdot)$ at $y_i$. The function obtains this derivative numerically, by Richardson extrapolation, the way grad from the R package numDeriv does.",
+  "The function given via transf must take the effect size estimates as its first argument. Further arguments are allowed and can be passed as keyword arguments. Their names must not match any argument of the numerical derivative routine (func, method, side), and an error is raised when such a clash is detected. Extra keyword arguments (and ni) are forwarded to transf only if they are keyword arguments of it.",
+  "Optionally, the total sample sizes of the studies can be supplied through the ni argument. This information is not needed for the calculations in the present function, but other functions in the package may make use of it. An example is funnel with an yaxis option that shows the sample sizes (or a transformation of them) on the y-axis."
+ ],
+ "value": {
+  "summary": "If data was not specified or append=false, a HelperFrame with two variables called var_names[1] (by default \"yi\") and var_names[2] (by default \"vi\") with the transformed estimates and the corresponding sampling variances (computed as described above).\n\nIf data was specified and append=true, then the original data are returned. If var_names[1] is a variable in data and replace=\"ifna\" (or replace=false), then only missing values in this variable are replaced with the transformed estimates (where possible) and otherwise a new variable called var_names[1] is added. Similarly, if var_names[2] is a variable in data and replace=\"ifna\" (or replace=false), then only missing values in this variable are replaced with the sampling variances calculated as described above (where possible) and otherwise a new variable called var_names[2] is added.\n\nIf replace=\"all\" (or replace=true), then all values in var_names[1] and var_names[2] are replaced, even for cases where the value is not missing. However, non-missing values are never replaced with missing values. To also allow this (i.e., to completely replace all values), use replace=\"complete\".",
+  "fields": [
+   {
+    "r_name": "yi",
+    "native_name": "yi",
+    "description": "The transformed estimates (named by var_names[1])."
+   },
+   {
+    "r_name": "vi",
+    "native_name": "vi",
+    "description": "Their sampling variances (named by var_names[2])."
+   }
+  ]
+ },
+ "sections": [],
+ "note": null,
+ "references": [
+  "van der Vaart, A. W. (1998). Asymptotic statistics. Cambridge, UK: Cambridge University Press.",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "escalc",
+  "deltamethod"
+ ],
+ "examples": {
+  "file": "examples/rd/conv.delta.jl",
+  "note": "The R examples of this help page, translated line by line."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

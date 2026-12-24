@@ -1,0 +1,84 @@
+{
+  "name": "dat.hasselblad1998",
+  "title": "Studies on the Effectiveness of Counseling for Smoking Cessation",
+  "description": "Results from 24 studies on the effectiveness of various counseling types for smoking cessation.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.hasselblad1998.csv",
+  "nrow": 50,
+  "ncol": 7,
+  "columns": [
+    {
+      "name": "id",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "id number for each treatment arm",
+      "n_missing": 0
+    },
+    {
+      "name": "study",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study id number",
+      "n_missing": 0
+    },
+    {
+      "name": "authors",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study author(s)",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "trt",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "intervention group",
+      "n_missing": 0
+    },
+    {
+      "name": "xi",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of individuals abstinent",
+      "n_missing": 0
+    },
+    {
+      "name": "ni",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of individuals in group",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "psychology", "smoking", "odds ratios", "network meta-analysis"],
+  "details": "The dataset includes the results from 24 studies on the effectiveness of various counseling types for smoking cessation (i.e., self-help, individual counseling, group counseling, and no contact). The dataset indicates the total number of individuals within each study arm and the number that were abstinent from 6 to 12 months. The majority of the studies compared two interventions types against each other, while 2 studies compared three types against each other simultaneously.\n\nThe data can be used for a 'network meta-analysis' (also called a 'mixed treatment comparison'). The code below shows how such an analysis can be conducted using an arm-based and a contrast-based model (see Salanti et al., 2008, for more details).",
+  "source": "Hasselblad, V. (1998). Meta-analysis of multitreatment studies. Medical Decision Making, 18(1), 37–43. https://doi.org/10.1177/0272989X9801800110",
+  "source_rd": "\\source{\n   Hasselblad, V. (1998). Meta-analysis of multitreatment studies. \\emph{Medical Decision Making}, \\bold{18}(1), 37--43. \\verb{https://doi.org/10.1177/0272989X9801800110}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

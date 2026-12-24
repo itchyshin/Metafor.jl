@@ -1,0 +1,386 @@
+{
+  "name": "dat.lim2014",
+  "title": "Studies on the Association Between Maternal Size, Offspring Size, and Number of Offsprings",
+  "description": "Results from studies examining the association between maternal size, offspring size, and number of offsprings.",
+  "r_class": ["list"],
+  "kind": "list",
+  "format_note": "The object is a list containing data frames m_o_size, m_o_fecundity, o_o_unadj, and o_o_adj that contain the following columns and the corresponding phylogenetic trees called m_o_size_tree, m_o_fecundity_tree, o_o_unadj_tree, and o_o_adj_tree:",
+  "list_note": "The R object is a list of 8 elements (m_o_size, m_o_fecundity, o_o_unadj, o_o_adj, m_o_size_tree, m_o_fecundity_tree, o_o_unadj_tree, o_o_adj_tree). Each element is stored in its own file named <dataset>.<element>.<ext>: data frames and numeric vectors as CSV, matrices as CSV with row names in the first column and column names in the header, phylogenetic trees (class phylo) as Newick (.nwk). In R the object is accessed as dat.lim2014$<element>.",
+  "elements": [
+    {
+      "name": "m_o_size",
+      "r_class": ["data.frame"],
+      "kind": "data.frame",
+      "file": "dat.lim2014.m_o_size.csv",
+      "nrow": 357,
+      "ncol": 9,
+      "columns": [
+        {
+          "name": "article",
+          "r_class": "integer",
+          "csv_type": "integer",
+          "rd_type": "numeric",
+          "description": "article id",
+          "n_missing": 0
+        },
+        {
+          "name": "author",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "study author(s)",
+          "n_missing": 0
+        },
+        {
+          "name": "year",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "numeric",
+          "description": "publication year",
+          "n_missing": 3
+        },
+        {
+          "name": "species",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "species",
+          "n_missing": 0
+        },
+        {
+          "name": "amniotes",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "whether the species was amniotic",
+          "n_missing": 0
+        },
+        {
+          "name": "environment",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "whether the species were wild or captive",
+          "n_missing": 0
+        },
+        {
+          "name": "reprounit",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "whether the data were based on lifetime reproductive output or a single reproductive event (only in m_o_size and m_o_fecundity)",
+          "n_missing": 0
+        },
+        {
+          "name": "ri",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "correlation coefficient",
+          "n_missing": 0
+        },
+        {
+          "name": "ni",
+          "r_class": "integer",
+          "csv_type": "integer",
+          "rd_type": "numeric",
+          "description": "sample size",
+          "n_missing": 0
+        }
+      ]
+    },
+    {
+      "name": "m_o_fecundity",
+      "r_class": ["data.frame"],
+      "kind": "data.frame",
+      "file": "dat.lim2014.m_o_fecundity.csv",
+      "nrow": 517,
+      "ncol": 9,
+      "columns": [
+        {
+          "name": "article",
+          "r_class": "integer",
+          "csv_type": "integer",
+          "rd_type": "numeric",
+          "description": "article id",
+          "n_missing": 0
+        },
+        {
+          "name": "author",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "study author(s)",
+          "n_missing": 0
+        },
+        {
+          "name": "year",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "numeric",
+          "description": "publication year",
+          "n_missing": 1
+        },
+        {
+          "name": "species",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "species",
+          "n_missing": 0
+        },
+        {
+          "name": "amniotes",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "whether the species was amniotic",
+          "n_missing": 0
+        },
+        {
+          "name": "environment",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "whether the species were wild or captive",
+          "n_missing": 0
+        },
+        {
+          "name": "reprounit",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "whether the data were based on lifetime reproductive output or a single reproductive event (only in m_o_size and m_o_fecundity)",
+          "n_missing": 0
+        },
+        {
+          "name": "ri",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "correlation coefficient",
+          "n_missing": 0
+        },
+        {
+          "name": "ni",
+          "r_class": "integer",
+          "csv_type": "integer",
+          "rd_type": "numeric",
+          "description": "sample size",
+          "n_missing": 0
+        }
+      ]
+    },
+    {
+      "name": "o_o_unadj",
+      "r_class": ["data.frame"],
+      "kind": "data.frame",
+      "file": "dat.lim2014.o_o_unadj.csv",
+      "nrow": 170,
+      "ncol": 8,
+      "columns": [
+        {
+          "name": "article",
+          "r_class": "integer",
+          "csv_type": "integer",
+          "rd_type": "numeric",
+          "description": "article id",
+          "n_missing": 0
+        },
+        {
+          "name": "author",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "study author(s)",
+          "n_missing": 0
+        },
+        {
+          "name": "year",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "numeric",
+          "description": "publication year",
+          "n_missing": 1
+        },
+        {
+          "name": "species",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "species",
+          "n_missing": 0
+        },
+        {
+          "name": "amniotes",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "whether the species was amniotic",
+          "n_missing": 0
+        },
+        {
+          "name": "environment",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "whether the species were wild or captive",
+          "n_missing": 0
+        },
+        {
+          "name": "ri",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "correlation coefficient",
+          "n_missing": 0
+        },
+        {
+          "name": "ni",
+          "r_class": "integer",
+          "csv_type": "integer",
+          "rd_type": "numeric",
+          "description": "sample size",
+          "n_missing": 0
+        }
+      ]
+    },
+    {
+      "name": "o_o_adj",
+      "r_class": ["data.frame"],
+      "kind": "data.frame",
+      "file": "dat.lim2014.o_o_adj.csv",
+      "nrow": 185,
+      "ncol": 8,
+      "columns": [
+        {
+          "name": "article",
+          "r_class": "integer",
+          "csv_type": "integer",
+          "rd_type": "numeric",
+          "description": "article id",
+          "n_missing": 0
+        },
+        {
+          "name": "author",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "study author(s)",
+          "n_missing": 0
+        },
+        {
+          "name": "year",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "numeric",
+          "description": "publication year",
+          "n_missing": 1
+        },
+        {
+          "name": "species",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "species",
+          "n_missing": 0
+        },
+        {
+          "name": "amniotes",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "whether the species was amniotic",
+          "n_missing": 0
+        },
+        {
+          "name": "environment",
+          "r_class": "character",
+          "csv_type": "string",
+          "rd_type": "character",
+          "description": "whether the species were wild or captive",
+          "n_missing": 0
+        },
+        {
+          "name": "ri",
+          "r_class": "numeric",
+          "csv_type": "double",
+          "rd_type": "numeric",
+          "description": "correlation coefficient",
+          "n_missing": 0
+        },
+        {
+          "name": "ni",
+          "r_class": "integer",
+          "csv_type": "integer",
+          "rd_type": "numeric",
+          "description": "sample size",
+          "n_missing": 0
+        }
+      ]
+    },
+    {
+      "name": "m_o_size_tree",
+      "r_class": ["phylo"],
+      "kind": "phylo",
+      "file": "dat.lim2014.m_o_size_tree.nwk",
+      "format": "Newick (ape::write.tree)",
+      "n_tips": 231,
+      "n_nodes": 230,
+      "has_branch_lengths": false,
+      "rooted": true,
+      "ultrametric": null
+    },
+    {
+      "name": "m_o_fecundity_tree",
+      "r_class": ["phylo"],
+      "kind": "phylo",
+      "file": "dat.lim2014.m_o_fecundity_tree.nwk",
+      "format": "Newick (ape::write.tree)",
+      "n_tips": 315,
+      "n_nodes": 311,
+      "has_branch_lengths": false,
+      "rooted": true,
+      "ultrametric": null
+    },
+    {
+      "name": "o_o_unadj_tree",
+      "r_class": ["phylo"],
+      "kind": "phylo",
+      "file": "dat.lim2014.o_o_unadj_tree.nwk",
+      "format": "Newick (ape::write.tree)",
+      "n_tips": 120,
+      "n_nodes": 119,
+      "has_branch_lengths": false,
+      "rooted": true,
+      "ultrametric": null
+    },
+    {
+      "name": "o_o_adj_tree",
+      "r_class": ["phylo"],
+      "kind": "phylo",
+      "file": "dat.lim2014.o_o_adj_tree.nwk",
+      "format": "Newick (ape::write.tree)",
+      "n_tips": 98,
+      "n_nodes": 97,
+      "has_branch_lengths": false,
+      "rooted": true,
+      "ultrametric": null
+    }
+  ],
+  "concepts": ["ecology", "evolution", "correlation coefficients", "multilevel models", "phylogeny"],
+  "details": "The object dat.lim2014 includes 4 datasets:\nm_o_size | on the correlation between maternal size and offspring size\nm_o_fecundity | on the correlation between maternal size and number of offsprings\no_o_unadj | on the correlation between offspring size and number of offsprings\no_o_adj | on the correlation between offspring size and number of offsprings adjusted for maternal size\nObjects m_o_size_tree, m_o_fecundity_tree, o_o_unadj_tree, and o_o_adj_tree are the corresponding phylogenetic trees for the species included in each of these datasets.",
+  "source": "Lim, J. N., Senior, A. M., & Nakagawa, S. (2014). Heterogeneity in individual quality and reproductive trade-offs within species. Evolution, 68(8), 2306–2318. https://doi.org/10.1111/evo.12446",
+  "source_rd": "\\source{\n   Lim, J. N., Senior, A. M., & Nakagawa, S. (2014). Heterogeneity in individual quality and reproductive trade-offs within species. \\emph{Evolution}, \\bold{68}(8), 2306--2318. \\verb{https://doi.org/10.1111/evo.12446}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "name": "dat.baskerville2012",
+  "title": "Studies on the Effectiveness of Practice Facilitation Interventions",
+  "description": "Results from 23 studies on the effectiveness of practice facilitation interventions within the primary care practice setting.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.baskerville2012.csv",
+  "nrow": 23,
+  "ncol": 18,
+  "columns": [
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study author(s)",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "score",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "quality score (0 to 12 scale)",
+      "n_missing": 0
+    },
+    {
+      "name": "design",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study design (cct = controlled clinical trial, rct = randomized clinical trial, crct = cluster randomized clinical trial)",
+      "n_missing": 0
+    },
+    {
+      "name": "alloconc",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "allocation concealed (0 = no, 1 = yes)",
+      "n_missing": 0
+    },
+    {
+      "name": "blind",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "single- or double-blind study (0 = no, 1 = yes)",
+      "n_missing": 0
+    },
+    {
+      "name": "itt",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "intention to treat analysis (0 = no, 1 = yes)",
+      "n_missing": 0
+    },
+    {
+      "name": "fumonths",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "follow-up months",
+      "n_missing": 0
+    },
+    {
+      "name": "retention",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "retention (in percent)",
+      "n_missing": 1
+    },
+    {
+      "name": "country",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "country where study was conducted",
+      "n_missing": 0
+    },
+    {
+      "name": "outcomes",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of outcomes assessed",
+      "n_missing": 0
+    },
+    {
+      "name": "duration",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "duration of intervention",
+      "n_missing": 0
+    },
+    {
+      "name": "pperf",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "practices per facilitator",
+      "n_missing": 2
+    },
+    {
+      "name": "meetings",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "(average) number of meetings",
+      "n_missing": 0
+    },
+    {
+      "name": "hours",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "(average) hours per meeting",
+      "n_missing": 0
+    },
+    {
+      "name": "tailor",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "intervention tailored to the context and needs of the practice (0 = no, 1 = yes)",
+      "n_missing": 0
+    },
+    {
+      "name": "smd",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standardized mean difference",
+      "n_missing": 0
+    },
+    {
+      "name": "se",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "corresponding standard error",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "primary care", "standardized mean differences", "publication bias", "meta-regression"],
+  "details": "Baskerville et al. (2012) describe outreach or practice facilitation as a \"multifaceted approach that involves skilled individuals who enable others, through a range of intervention components and approaches, to address the challenges in implementing evidence-based care guidelines within the primary care setting\". The studies included in this dataset examined the effectiveness of practice facilitation interventions for improving some relevant evidence-based practice behavior. The effect was quantified in terms of a standardized mean difference, comparing the change (from pre- to post-intervention) in the intervention versus the comparison group (or the difference from baseline in prospective cohort studies).",
+  "source": "Baskerville, N. B., Liddy, C., & Hogg, W. (2012). Systematic review and meta-analysis of practice facilitation within primary care settings. Annals of Family Medicine, 10(1), 63–74. https://doi.org/10.1370/afm.1312",
+  "source_rd": "\\source{\n   Baskerville, N. B., Liddy, C., & Hogg, W. (2012). Systematic review and meta-analysis of practice facilitation within primary care settings. \\emph{Annals of Family Medicine}, \\bold{10}(1), 63--74. \\verb{https://doi.org/10.1370/afm.1312}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

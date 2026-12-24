@@ -1,0 +1,266 @@
+{
+ "topic": "vif",
+ "title": "Variance Inflation Factors for 'rma' Objects",
+ "r_functions": [
+  "vif",
+  "vif.rma",
+  "print.vif.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "vif",
+    "r_name": "vif.rma",
+    "signature": "vif(x; btt=nothing, att=nothing, table=false, reestimate=false, sim=false, fixed=false, intercept=false, digits=nothing)"
+   },
+   {
+    "native_name": "rtext_vif",
+    "r_name": "print.vif.rma",
+    "signature": "rtext_vif(x; digits=nothing, num::Bool=false)"
+   }
+  ]
+ },
+ "description": "Calculates variance inflation factors (VIFs), including generalized ones, for fitted models.",
+ "usage": [
+  "vif(x; btt=nothing, att=nothing, table=false, reestimate=false, sim=false, fixed=false, intercept=false, digits=nothing)",
+  "rtext_vif(x; digits=nothing, num::Bool=false)",
+  "vif(res; btt=3:4)",
+  "vif(res; btt=\"alloc\")",
+  "print(rtext_vif(vif(res)))"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "A fitted model (from rma / rma_uni, rma_glmm or rma_mv) for vif, or the result of vif for rtext_vif.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "btt",
+   "native_name": "btt",
+   "default": "nothing",
+   "description": "Optional vector of indices (or a list of such vectors) to specify a set of coefficients for which a generalized variance inflation factor (GVIF) should be computed. Can also be a string to search for in the coefficient names (regular expression).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "att",
+   "native_name": "att",
+   "default": "nothing",
+   "description": "Optional vector of indices (or a list of such vectors) to specify a set of scale coefficients for which a GVIF should be computed. Can also be a string to search for. Only relevant for location-scale models (see rma_uni).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "table",
+   "native_name": "table",
+   "default": "false",
+   "description": "Whether the VIFs should be added to the model coefficient table. Only relevant when btt (or att) is not specified.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "reestimate",
+   "native_name": "reestimate",
+   "default": "false",
+   "description": "Whether the model should be re-estimated when removing moderator variables from the model for computing a (G)VIF.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "sim",
+   "native_name": "sim",
+   "default": "false",
+   "description": "Set to true (1000 draws) or to a number of draws to simulate each (G)VIF under no relation among the predictors, by reshuffling the rows of the model matrix.",
+   "availability": "available",
+   "note": "sim=true simulates 1000 values, an integer of 2 or more that many. The result then also gives, for each term, the share of simulated values below the observed one (prop)."
+  },
+  {
+   "r_name": "progbar",
+   "native_name": "progbar",
+   "default": null,
+   "description": "Whether a progress bar should be shown when sim=true.",
+   "availability": "accepted, no effect",
+   "note": "Accepted so that calls written for R still run; no progress bar is drawn."
+  },
+  {
+   "r_name": "seed",
+   "native_name": "seed",
+   "default": null,
+   "description": "Integer seed for the draws made when sim is used.",
+   "availability": "available",
+   "note": "With the same seed the simulated values are the ones R gives (checked for seed=1234)."
+  },
+  {
+   "r_name": "parallel",
+   "native_name": "parallel",
+   "default": "\"no\"",
+   "description": "String to specify whether parallel processing should be used (\"no\", \"snow\" or \"multicore\"); only used with sim.",
+   "availability": "accepted, no effect",
+   "note": "Accepted; the refits run one after the other."
+  },
+  {
+   "r_name": "ncpus",
+   "native_name": "ncpus",
+   "default": "1",
+   "description": "Number of processes to use in the parallel processing.",
+   "availability": "accepted, no effect",
+   "note": "Accepted; has no effect, because the refits run one after the other."
+  },
+  {
+   "r_name": "cl",
+   "native_name": "cl",
+   "default": null,
+   "description": "Optional cluster to use if parallel=\"snow\".",
+   "availability": "accepted, no effect",
+   "note": "Accepted; has no effect, because the refits run one after the other."
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "Optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the value is taken from the object (for rtext_vif, the value stored by vif is used).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "Other arguments.",
+   "availability": "not available yet",
+   "note": "Julia takes no extra keywords here; the two that R accepts through its dots, fixed and intercept, are explicit keywords (below)."
+  },
+  {
+   "r_name": null,
+   "native_name": "fixed",
+   "default": "false",
+   "description": "If true, a string given to btt/att is matched literally instead of as a regular expression. (R accepts this through its dots.)",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "intercept",
+   "default": "false",
+   "description": "If true, the intercept is treated like the other coefficients (by default the intercept is left out of the VIF computations). (R accepts this through its dots.)",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "num",
+   "default": "false",
+   "description": "Printing only (rtext_vif): whether to number the rows of the printed table. (R accepts this through the dots of its print method.)",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "VIFs, including generalized ones, are computed by this function for meta-regression models. The model passed via x therefore needs to contain moderator variables, and to be useful it needs more than one, since with only one moderator the VIF always equals 1.",
+  {
+   "heading": "VIFs for Individual Coefficients",
+   "paragraphs": [
+    "Without a btt specification, VIFs are computed by default for each individual model coefficient.",
+    "Take the $j$th coefficient of a given meta-regression model. Its estimate is $b_j$ and its variance is $\\text{Var}[b_j]$, which can be read from the diagonal of the matrix returned by vcov. Now imagine the other moderator variables were left out of the model. The same coefficient would then have estimate $b'_j$ and variance $\\text{Var}[b'_j]$. The VIF of the coefficient is $\\text{VIF}[b_j] = \\text{Var}[b_j] / \\text{Var}[b'_j]$. It shows how much the estimated coefficient's variance is inflated by possible collinearity between the $j$th moderator and the remaining moderators of the model. The SIF (standard error inflation factor) belonging to a VIF is its square root."
+   ]
+  },
+  {
+   "heading": "GVIFs for Sets of Coefficients",
+   "paragraphs": [
+    "A model may contain factors (coded as several dummy variables) or other groups of moderators that belong together, such as polynomials or cubic splines. For such a set, one may want to know how strongly collinearity with the remaining moderators jointly affects the variance of all its coefficients. A generalized variance inflation factor (GVIF) (Fox & Monette, 1992) answers this, and it is obtained with btt set to the indices of that set's coefficients. A GVIF's square root shows how much the confidence ellipse/(hyper)ellipsoid of the set of coefficients is inflated by collinearity. SIFs are based on single coefficients, and to make the GVIF comparable to them directly, the function reports the GSIF (generalized standard error inflation factor), which is the GVIF raised to the power $1/(2m)$, with $m$ standing for the size of the set. A list of indices/strings can also be given, and GVIFs/GSIFs are then computed for every list element. See Examples.",
+    "In an analogous way for location-scale models fitted with rma_uni, the att argument serves to list, by their indices, the scale coefficients whose GVIF should be calculated."
+   ]
+  },
+  {
+   "heading": "Re-Estimating the Model",
+   "paragraphs": [
+    "The standard computation of a coefficient's VIF (or of a GVIF for a set) relies on some linear algebra, which makes it unnecessary to refit the model after dropping the other moderators. This is much faster. It assumes, though, that the other moderators have no influence on any other part of the model. The amount of residual heterogeneity is the main example, and in more complex models, such as those fitted with rma_mv, any variance/correlation components are another.",
+    "Setting reestimate=true computes each (G)VIF more accurately, but more slowly. The model is then refitted, so that what removing the other moderators does to every aspect of the model is accounted for. If refitting fails, the matching (G)VIF is then missing."
+   ]
+  },
+  {
+   "heading": "Interpreting the Size of (G)VIFs",
+   "paragraphs": [
+    "A large (G)VIF indicates that multicollinearity among the moderators harms the precision of the estimate of a coefficient, or of a set of coefficients in the case of a GVIF. No specific cutoff exists to decide whether a (G)VIF counts as 'large'. Common rules of thumb propose 5 or 10, but cutoffs of this kind are essentially arbitrary."
+   ]
+  },
+  {
+   "heading": "Simulating the Distribution of (G)VIFs Under Independence",
+   "paragraphs": [
+    "R offers a more principled approach: build up the distribution of a (G)VIF by simulation under independence, and judge the observed value by how extreme it is within that distribution. To simulate it, the model matrix's columns are randomly reshuffled, so that no dependence remains among the moderators, and the (G)VIF is recomputed. This is repeated 1000 times by default (another integer can be given via sim). If the model was specified through a formula in mods and the data through data, each data column is permuted and the formula is then evaluated inside the permuted data. Derived terms (interactions, polynomials, splines) and factor/character variables then come out right, so this approach is the recommended one. Where a model matrix was passed straight to mods, the columns get reshuffled as they are. This cannot respect relationships that are inherent to the variables (an interaction term, for instance, should not be reshuffled on its own). The function then computes the proportion of simulated values below the observed (G)VIF, and a proportion near 1 marks an extreme observed value. The same principle underlies Horn's (1965) parallel analysis, used to decide how many components or factors to keep in a principal component or factor analysis.",
+    "Julia does not offer this simulation approach yet."
+   ]
+  }
+ ],
+ "value": {
+  "summary": "An object of class \"vif.rma\" in R; here a Dict{String,Any} keyed by R's element names. Print it with print(rtext_vif(v)). When x is a location-scale model and (G)VIFs can be computed for both the location and the scale coefficients, the Dict has the keys \"beta\" and \"alpha\", each a Dict as described here.",
+  "fields": [
+   {
+    "r_name": "vif",
+    "native_name": "v[\"vif\"]",
+    "description": "Vector of Dicts (one per coefficient or set) with \"coefs\", \"coefname\", \"m\", \"vif\", \"sif\" and \"spec\": the (G)VIFs, (G)SIFs and some additional information."
+   },
+   {
+    "r_name": "vifs",
+    "native_name": "v[\"vifs\"]",
+    "description": "Vector with the (G)VIFs."
+   },
+   {
+    "r_name": "table",
+    "native_name": "v[\"table\"]",
+    "description": "The model coefficient table (only when table=true); it holds the estimates and standard errors."
+   },
+   {
+    "r_name": "sim",
+    "native_name": null,
+    "description": "Matrix with the simulated (G)VIF values (only when sim=TRUE). Not available in Julia yet."
+   },
+   {
+    "r_name": "prop",
+    "native_name": null,
+    "description": "Proportions of simulated values smaller than the observed (G)VIFs (only when sim=TRUE). Not available in Julia yet."
+   },
+   {
+    "r_name": "...",
+    "native_name": "other keys",
+    "description": "Some additional elements."
+   }
+  ]
+ },
+ "sections": [],
+ "note": [
+  "The simulation (sim) cannot be used when the fitted model had redundant predictors that were dropped. Take the redundant terms out of the model first, then call the function.",
+  "With sim=true the model is refitted 1000 times by default. If reestimate=true is set as well, that count is multiplied by the number of (G)VIFs the function computes. The two together are therefore costly, above all for models that are slow to fit.",
+  "A refit that fails leaves a missing value among the simulated (G)VIFs. After reshuffling, the model matrix can also contain redundancies, so that one or more coefficients cannot be estimated; the simulated value is then Inf, which is the value a (G)VIF approaches under perfect multicollinearity.",
+  "R can hand the refits to several worker processes on a machine with more than one core (parallel=\"snow\" or parallel=\"multicore\", with ncpus above 1; it uses the parallel package for this, and \"multicore\" works on Unix-like systems only). In Julia the keywords parallel, ncpus and cl are accepted so that calls written for R still run, but they have no effect: the refits run one after the other. With the same seed, the simulated values are the ones R gives."
+ ],
+ "references": [
+  "Belsley, D. A., Kuh, E., & Welsch, R. E. (1980). Regression diagnostics. New York: Wiley.",
+  "Fox, J., & Monette, G. (1992). Generalized collinearity diagnostics. Journal of the American Statistical Association, 87(417), 178-183. https://doi.org/10.2307/2290467",
+  "Horn, J. L. (1965). A rationale and test for the number of factors in factor analysis. Psychometrika, 30(2), 179-185. https://doi.org/10.1007/BF02289447",
+  "Stewart, G. W. (1987). Collinearity and least squares regression. Statistical Science, 2(1), 68-84. https://doi.org/10.1214/ss/1177013439",
+  "Wax, Y. (1992). Collinearity diagnosis for a relative risk regression-analysis: An application to assessment of diet cancer relationship in epidemiologic studies. Statistics in Medicine, 11(10), 1273-1287. https://doi.org/10.1002/sim.4780111003",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03",
+  "Viechtbauer, W., & López-López, J. A. (2022). Location-scale models for meta-analysis. Research Synthesis Methods. 13(6), 697-715. https://doi.org/10.1002/jrsm.1562"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_glmm",
+  "rma_mv",
+  "plot_vif"
+ ],
+ "examples": {
+  "file": "examples/rd/vif.jl",
+  "note": "The R examples translated line by line. The calls with sim=true are in R's not-run block; with seed=1234 the simulated values are the ones R gives.",
+  "not_run": [
+   "vif(res; sim=true, seed=1234)",
+   "vifs = vif(res; sim=true, seed=1234)\nvifs\nplot_vif(vifs; lwd=[2, 2], breaks=1:0.0015:2, xlim=(1, 1.08))",
+   "vif(res; btt=[2, 3:4, 5], sim=true, seed=1234)"
+  ],
+  "not_run_note": "Julia translation of R's not-run code. It is not run when this page is built."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

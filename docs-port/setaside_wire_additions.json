@@ -1,0 +1,73 @@
+{
+ "_note": "16 Dec 2026: additions to the set-aside wire. setaside_wire.json is pinned and unedited; gen.jl reads this file and appends these entries (it stops if a case is already in the wire). Rule R2 for the NA coefficient name of rma.mh and rma.peto: owner decision of 16 Dec 2026. Rule R4 for glmm_int: the rule's own recipe, applied to this case.",
+ "additions": {
+  "emmprep": {
+   "cases": {
+    "emmprep_fresh": [
+     {
+      "case": "emmprep/glmm_int/args",
+      "rule": "R4",
+      "evidence": [
+       "records/setaside-evidence-16dec/emm-glmm-16dec/glmm_int-R4-r-settings.R",
+       "records/setaside-evidence-16dec/emm-glmm-16dec/glmm_int-R4-r-settings.tsv",
+       "records/setaside-evidence-16dec/emm-glmm-16dec/glmm_int-R4-analysis.txt"
+      ],
+      "note": "rma.glmm UM.FS fit (bcg, OR): Julia's coefficient -0.7450133, R's default -0.7450233. Absolute gaps between Julia and R's default: 1.0e-5 (coefficient), 2.3e-6 (vcov), 4.3e-6 (sigma). R's own lme4 end points under its default, bobyqa (tight rhoend) and Nelder_Mead (tight tolerances) settings, all converged without warning, spread over 7.1e-5 (coefficient), 7.8e-6 (vcov) and 6.6e-5 (sigma), each more than the gap in the same units, and Julia's value lies inside each spread (live R, 16 Dec 2026, evidence files)."
+     },
+     {
+      "case": "emmprep/mh_rr/args",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-16dec/emm-glmm-16dec/R2e-mh-peto-names.R",
+       "records/setaside-evidence-16dec/emm-glmm-16dec/R2e-mh-peto-names.txt"
+      ],
+      "note": "For an rma.mh or rma.peto fit R's emmprep() hands the pooled estimate to emmeans::qdrg() under the coefficient name NA (rownames(x$beta) is NULL), and the reference grid it builds has an NA coefficient and a degenerate summary (response 1, SE 0). The port names the coefficient \"(Intercept)\" and keeps the working behaviour; the estimate, its variance, df and sigma are the same numbers as R's (live R, 16 Dec 2026, evidence file). Owner decision of 16 Dec 2026: R's NA coefficient name for rma.mh and rma.peto is an R fault and is not copied."
+     },
+     {
+      "case": "emmprep/peto/args",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-16dec/emm-glmm-16dec/R2e-mh-peto-names.R",
+       "records/setaside-evidence-16dec/emm-glmm-16dec/R2e-mh-peto-names.txt"
+      ],
+      "note": "For an rma.mh or rma.peto fit R's emmprep() hands the pooled estimate to emmeans::qdrg() under the coefficient name NA (rownames(x$beta) is NULL), and the reference grid it builds has an NA coefficient and a degenerate summary (response 1, SE 0). The port names the coefficient \"(Intercept)\" and keeps the working behaviour; the estimate, its variance, df and sigma are the same numbers as R's (live R, 16 Dec 2026, evidence file). Owner decision of 16 Dec 2026: R's NA coefficient name for rma.mh and rma.peto is an R fault and is not copied."
+     }
+    ]
+   }
+  },
+  "emmprep_args": {
+   "cases": {
+    "emmprep_args_fresh": [
+     {
+      "case": "emmprep_args/glmm_int",
+      "rule": "R4",
+      "evidence": [
+       "records/setaside-evidence-16dec/emm-glmm-16dec/glmm_int-R4-r-settings.R",
+       "records/setaside-evidence-16dec/emm-glmm-16dec/glmm_int-R4-r-settings.tsv",
+       "records/setaside-evidence-16dec/emm-glmm-16dec/glmm_int-R4-analysis.txt"
+      ],
+      "note": "rma.glmm UM.FS fit (bcg, OR): Julia's coefficient -0.7450133, R's default -0.7450233. Absolute gaps between Julia and R's default: 1.0e-5 (coefficient), 2.3e-6 (vcov), 4.3e-6 (sigma). R's own lme4 end points under its default, bobyqa (tight rhoend) and Nelder_Mead (tight tolerances) settings, all converged without warning, spread over 7.1e-5 (coefficient), 7.8e-6 (vcov) and 6.6e-5 (sigma), each more than the gap in the same units, and Julia's value lies inside each spread (live R, 16 Dec 2026, evidence files)."
+     },
+     {
+      "case": "emmprep_args/mh_rr",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-16dec/emm-glmm-16dec/R2e-mh-peto-names.R",
+       "records/setaside-evidence-16dec/emm-glmm-16dec/R2e-mh-peto-names.txt"
+      ],
+      "note": "For an rma.mh or rma.peto fit R's emmprep() hands the pooled estimate to emmeans::qdrg() under the coefficient name NA (rownames(x$beta) is NULL), and the reference grid it builds has an NA coefficient and a degenerate summary (response 1, SE 0). The port names the coefficient \"(Intercept)\" and keeps the working behaviour; the estimate, its variance, df and sigma are the same numbers as R's (live R, 16 Dec 2026, evidence file). Owner decision of 16 Dec 2026: R's NA coefficient name for rma.mh and rma.peto is an R fault and is not copied."
+     },
+     {
+      "case": "emmprep_args/peto",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-16dec/emm-glmm-16dec/R2e-mh-peto-names.R",
+       "records/setaside-evidence-16dec/emm-glmm-16dec/R2e-mh-peto-names.txt"
+      ],
+      "note": "For an rma.mh or rma.peto fit R's emmprep() hands the pooled estimate to emmeans::qdrg() under the coefficient name NA (rownames(x$beta) is NULL), and the reference grid it builds has an NA coefficient and a degenerate summary (response 1, SE 0). The port names the coefficient \"(Intercept)\" and keeps the working behaviour; the estimate, its variance, df and sigma are the same numbers as R's (live R, 16 Dec 2026, evidence file). Owner decision of 16 Dec 2026: R's NA coefficient name for rma.mh and rma.peto is an R fault and is not copied."
+     }
+    ]
+   }
+  }
+ }
+}

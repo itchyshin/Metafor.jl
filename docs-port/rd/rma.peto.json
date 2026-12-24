@@ -1,0 +1,270 @@
+{
+ "topic": "rma.peto",
+ "title": "Meta-Analysis via Peto's Method",
+ "r_functions": [
+  "rma.peto"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "rma_peto",
+    "r_name": "rma.peto",
+    "signature": "rma_peto(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing, data=nothing, slab=nothing, subset=nothing, add=1/2, to=\"only0\", drop00=true, level=95, verbose=false, digits=nothing, kwargs...)"
+   }
+  ]
+ },
+ "description": "Fits equal-effects models to $2 \\times 2$ table data with Peto's method. More details on these models are below and in the introduction to the metafor-package.",
+ "usage": [
+  "rma_peto(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing, data=nothing, slab=nothing, subset=nothing, add=1/2, to=\"only0\", drop00=true, level=95, verbose=false, digits=nothing)"
+ ],
+ "arguments": [
+  {
+   "r_name": "ai",
+   "native_name": "ai",
+   "default": "nothing",
+   "description": "vector with the $2 \\times 2$ table frequencies (upper left cell), or a column name of data. See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "bi",
+   "native_name": "bi",
+   "default": "nothing",
+   "description": "vector with the $2 \\times 2$ table frequencies (upper right cell). See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ci",
+   "native_name": "ci",
+   "default": "nothing",
+   "description": "vector with the $2 \\times 2$ table frequencies (lower left cell). See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "di",
+   "native_name": "di",
+   "default": "nothing",
+   "description": "vector with the $2 \\times 2$ table frequencies (lower right cell). See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "n1i",
+   "native_name": "n1i",
+   "default": "nothing",
+   "description": "vector with the group sizes or row totals (first group). See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "n2i",
+   "native_name": "n2i",
+   "default": "nothing",
+   "description": "vector with the group sizes or row totals (second group). See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "data",
+   "native_name": "data",
+   "default": "nothing",
+   "description": "optional table of columns (DataFrame, NamedTuple or Dict) containing the data supplied to the function.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "slab",
+   "native_name": "slab",
+   "default": "nothing",
+   "description": "optional vector with labels for the $k$ studies.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "subset",
+   "native_name": "subset",
+   "default": "nothing",
+   "description": "optional (logical or numeric) vector to specify the subset of studies that should be used for the analysis.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "add",
+   "native_name": "add",
+   "default": "1/2",
+   "description": "non-negative number to specify the amount to add to zero cells when calculating the effect size estimates of the individual studies. Can also be a vector of two numbers, where the first number is used in the calculation of the estimates and the second number is used when applying Peto's method. See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "to",
+   "native_name": "to",
+   "default": "\"only0\"",
+   "description": "string to specify when the values under add should be added (either \"only0\", \"all\", \"if0all\", or \"none\"). Can also be a vector of two strings, where the first string again applies when calculating the effect size estimates and the second string when applying Peto's method. See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "drop00",
+   "native_name": "drop00",
+   "default": "true",
+   "description": "logical to specify whether studies with no cases (or only cases) in both groups should be dropped when calculating the effect size estimates (the values for such studies are set to missing). Can also be a vector of two logicals, where the first applies to the calculation of the estimates and the second when applying Peto's method. See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "level",
+   "native_name": "level",
+   "default": "95",
+   "description": "numeric value between 0 and 100 to specify the confidence interval level (the default is 95; see misc-options for details).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "verbose",
+   "native_name": "verbose",
+   "default": "false",
+   "description": "logical to specify whether output should be generated on the progress of the model fitting (the default is false).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is 4. See also misc-options for further details on how to control the number of digits in the output.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "kwargs...",
+   "default": "",
+   "description": "additional arguments.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  {
+   "heading": "Specifying the Data",
+   "paragraphs": [
+    "Each study is assumed to give its data as a $2 \\times 2$ table of the form:",
+    "            outcome 1   outcome 2   total\ngroup 1     ai          bi          n1i\ngroup 2     ci          di          n2i",
+    "Here the cell frequencies are ai, bi, ci, and di, and the row totals are n1i and n2i. For example, with RCTs (randomized clinical trials) or cohort studies, group 1 may be the treatment/exposed group and group 2 the placebo/control/non-exposed group. Outcome 1 then stands for an event of interest (for instance, death), and outcome 2 for the complement of that event. Among case-control studies, group 1 may be the group of cases and group 2 the controls, with outcome 1 standing for exposure to a given risk factor, for example, and outcome 2 for non-exposure."
+   ]
+  },
+  {
+   "heading": "Peto's Method",
+   "paragraphs": [
+    "Peto (see Yusuf et al., 1985) suggested an approach for pooling data of this kind. The result is a weighted (log) odds ratio estimate under an equal-effects model. It works especially well when the event under study is rare. It should be used only if the group sizes within the studies are not too different and the effect sizes are mostly small (Greenland & Salvan, 1990, Sweeting et al., 2004, and Bradburn et al., 2007). The printed results appear in both log and raw units, which makes them easier to interpret."
+   ]
+  },
+  {
+   "heading": "Calculating Effect Size Estimates of the Individual Studies",
+   "paragraphs": [
+    "Peto's method does not need to compute log odds ratios for the separate studies. It works directly with the cell frequencies of the $2 \\times 2$ tables. Zero cells do not cause problems, apart from extreme situations, for instance if either outcome never shows up in any of the tables. A constant therefore need not be added to the cell counts when zero cells occur.",
+    "Plotting and several other functions do need the observed log odds ratios of the $k$ studies. Zero cells can cause trouble here, and adding a constant to the cell counts makes sure that all $k$ values can be computed. The add and to arguments determine which constant is added to the cell frequencies, plus the circumstances in which this happens, for the observed log odds ratios as well as for Peto's method. Likewise, drop00 controls the handling of studies in which both groups have no cases (or only cases). How add, to, and drop00 work is explained in the documentation of the escalc function. With a single value per argument (the default), that value is used when computing the observed log odds ratios, whereas Peto's method applies no adjustment to the cell counts. With two values per argument, the first applies to the observed log odds ratios, the second to Peto's method.",
+    "By default, drop00 is true, so the observed log odds ratios of studies with ai=ci=0 or bi=di=0 are set to missing. Peto's method does not explicitly drop such studies (unless the second value of drop00 is also true). In practice this is not needed, since they have no influence on the results (provided the cell counts are not adjusted when Peto's method is applied)."
+   ]
+  }
+ ],
+ "value": {
+  "summary": "An object of type RmaPeto (R class c(\"rma.peto\",\"rma\")). Components are fields with R's dots replaced by underscores (e.g., res.ci_lb).",
+  "fields": [
+   {
+    "r_name": "beta",
+    "native_name": "beta",
+    "description": "aggregated log odds ratio."
+   },
+   {
+    "r_name": "se",
+    "native_name": "se",
+    "description": "standard error of the aggregated value."
+   },
+   {
+    "r_name": "zval",
+    "native_name": "zval",
+    "description": "test statistics of the aggregated value."
+   },
+   {
+    "r_name": "pval",
+    "native_name": "pval",
+    "description": "corresponding p-value."
+   },
+   {
+    "r_name": "ci.lb",
+    "native_name": "ci_lb",
+    "description": "lower bound of the confidence interval."
+   },
+   {
+    "r_name": "ci.ub",
+    "native_name": "ci_ub",
+    "description": "upper bound of the confidence interval."
+   },
+   {
+    "r_name": "QE",
+    "native_name": "QE",
+    "description": "test statistic of the test for heterogeneity."
+   },
+   {
+    "r_name": "QEp",
+    "native_name": "QEp",
+    "description": "corresponding p-value."
+   },
+   {
+    "r_name": "k",
+    "native_name": "k",
+    "description": "number of studies included in the analysis."
+   },
+   {
+    "r_name": "yi, vi",
+    "native_name": "yi, vi",
+    "description": "the vector of individual log odds ratios and corresponding sampling variances."
+   },
+   {
+    "r_name": "fit.stats",
+    "native_name": "fit_stats",
+    "description": "the log-likelihood, deviance, AIC, BIC, and AICc values under the unrestricted and restricted likelihood."
+   },
+   {
+    "r_name": "...",
+    "native_name": "...",
+    "description": "some additional elements/values."
+   }
+  ]
+ },
+ "sections": [
+  {
+   "heading": "Methods",
+   "paragraphs": [
+    "The results of the fitted model are formatted and printed with display(res) or rtext(res). If fit statistics should also be given, use summary (or use the fitstats function to extract them).",
+    "The residuals, rstandard, and rstudent functions extract raw and standardized residuals. Leave-one-out diagnostics can be obtained with leave1out.",
+    "Forest, funnel, radial, L'Abbe, and Baujat plots can be obtained with forest, funnel, radial, labbe, and baujat. The qqnorm function provides normal QQ plots of the standardized residuals. One can also call plot_rma on the fitted model object to obtain various plots at once.",
+    "A cumulative meta-analysis (i.e., adding one observation at a time) can be obtained with cumul.",
+    "Other extractor functions include coef, vcov, se, logLik, deviance, AIC, and BIC."
+   ]
+  }
+ ],
+ "note": [],
+ "references": [
+  "Bradburn, M. J., Deeks, J. J., Berlin, J. A., & Localio, A. R. (2007). Much ado about nothing: A comparison of the performance of meta-analytical methods with rare events. Statistics in Medicine, 26(1), 53-77. https://doi.org/10.1002/sim.2528",
+  "Greenland, S., & Salvan, A. (1990). Bias in the one-step method for pooling study results. Statistics in Medicine, 9(3), 247-252. https://doi.org/10.1002/sim.4780090307",
+  "Sweeting, M. J., Sutton, A. J., & Lambert, P. C. (2004). What to add to nothing? Use and avoidance of continuity corrections in meta-analysis of sparse data. Statistics in Medicine, 23(9), 1351-1375. https://doi.org/10.1002/sim.1761",
+  "Yusuf, S., Peto, R., Lewis, J., Collins, R., & Sleight, P. (1985). Beta blockade during and after myocardial infarction: An overview of the randomized trials. Progress in Cardiovascular Disease, 27(5), 335-371. https://doi.org/10.1016/s0033-0620(85)80003-7",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_glmm",
+  "rma_mh",
+  "rma_mv"
+ ],
+ "examples": {
+  "file": "examples/rd/rma.peto.jl",
+  "note": "Translation of the examples section of the R help page."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "addpoly",
+ "title": "Add Polygons to Forest Plots",
+ "r_functions": [
+  "addpoly"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "addpoly",
+    "r_name": "addpoly",
+    "signature": "addpoly(x; kw...)"
+   }
+  ]
+ },
+ "description": "Function that adds polygons (sometimes called 'diamonds') to a forest plot. Typical uses are showing pooled estimates for subgroups of studies, or showing fitted/predicted values from models with moderators.",
+ "usage": [
+  "addpoly(res)",
+  "addpoly(predict(res; newmods=...))",
+  "addpoly([0.1, 0.3]; vi=[0.01, 0.02])"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "required",
+   "description": "either a fitted model, the result of predict, or the values at which polygons should be drawn. See 'Details'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "kw...",
+   "default": "",
+   "description": "other arguments.",
+   "availability": "available",
+   "note": "Passed on to the method chosen for x."
+  }
+ ],
+ "details": [
+  "Methods now exist for three types of situations.",
+  "First, x can be a fitted model from rma_uni, rma_mh, rma_peto, rma_glmm, or rma_mv. It must be an equal- or random-effects model, so it should have no moderators. The method for this case is addpoly_rma. It adds a polygon, usually at the bottom, to a forest plot that already exists, showing the pooled estimate from the fitted model together with its confidence interval.",
+  "Second, x can be the output of the predict function (a PredictRma). Polygons for the predicted values are then drawn. The method for this case is addpoly_predict.",
+  "Third, x can be a vector holding the positions where one or several polygons are to be drawn. The method for this case is addpoly_default.",
+  "addpoly dispatches on the type of x. Fits of type RmaUni, RmaMh and RmaPeto go to addpoly_rma, a PredictRma goes to addpoly_predict, and a number or Vector goes to addpoly_default."
+ ],
+ "value": {
+  "summary": "See the help page of the specific method.",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "addpoly_rma",
+  "addpoly_predict",
+  "addpoly_default",
+  "forest_trace"
+ ],
+ "examples": {
+  "file": null,
+  "note": "See the example scripts of the specific methods: examples/rd/addpoly.default.jl, examples/rd/addpoly.rma.jl and examples/rd/addpoly.predict.rma.jl."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "julia_only": {
+  "preddist": "A predictive distribution to draw with predstyle=\"shade\" or \"dist\", passed on to addpoly_default(): a numeric vector of draws, a pair (xs, ys), or a NamedTuple or Dict with x, y and optionally level, pi_lb, pi_ub. Needs a single estimate.",
+  "predtail": "For predstyle=\"dist\", the point at which the two tail colours switch, as a number or a string such as \"<0\"; passed on to addpoly_default()."
+ }
+}

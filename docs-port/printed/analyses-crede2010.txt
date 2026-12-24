@@ -1,0 +1,197 @@
+#AUGMENTED
+# res
+
+Random-Effects Model (k = 67; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0511 (SE = 0.0104)
+tau (square root of estimated tau^2 value):      0.2261
+I^2 (total heterogeneity / total variability):   93.83%
+H^2 (total variability / sampling variability):  16.21
+
+Test for Heterogeneity:
+Q(df = 66) = 1068.7213, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval   ci.lb   ci.ub      
+  0.4547  0.0300  15.1343  <.0001  0.3958  0.5136  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res3
+
+Multivariate Meta-Analysis Model (k = 67; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed            factor 
+sigma^2.1  0.0376  0.1939     54     no           studyid 
+sigma^2.2  0.0159  0.1259     67     no  studyid/sampleid 
+
+Test for Heterogeneity:
+Q(df = 66) = 1068.7213, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval   ci.lb   ci.ub      
+  0.4798  0.0331  14.5167  <.0001  0.4151  0.5446  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res3_nostudy
+
+Multivariate Meta-Analysis Model (k = 67; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed            factor 
+sigma^2.1  0.0000  0.0000     54    yes           studyid 
+sigma^2.2  0.0511  0.2261     67     no  studyid/sampleid 
+
+Test for Heterogeneity:
+Q(df = 66) = 1068.7213, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval   ci.lb   ci.ub      
+  0.4547  0.0300  15.1343  <.0001  0.3958  0.5136  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_hs
+
+Random-Effects Model (k = 67; tau^2 estimator: HS)
+
+tau^2 (estimated amount of total heterogeneity): 0.0208 (SE = 0.0066)
+tau (square root of estimated tau^2 value):      0.1441
+I^2 (total heterogeneity / total variability):   90.57%
+H^2 (total variability / sampling variability):  10.61
+
+Test for Heterogeneity:
+Q(df = 66) = 741.1519, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval   ci.lb   ci.ub      
+  0.4419  0.0355  12.4472  <.0001  0.3723  0.5115  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_class
+
+Multivariate Meta-Analysis Model (k = 67; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed            factor 
+sigma^2.1  0.0382  0.1954     54     no           studyid 
+sigma^2.2  0.0161  0.1268     67     no  studyid/sampleid 
+
+Test for Residual Heterogeneity:
+QE(df = 65) = 1009.6949, p-val < .0001
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 0.1700, p-val = 0.6801
+
+Model Results:
+
+              estimate      se     zval    pval    ci.lb   ci.ub      
+intrcpt         0.4732  0.0370  12.7761  <.0001   0.4006  0.5458  *** 
+classscience    0.0348  0.0843   0.4123  0.6801  -0.1305  0.2000      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_year
+
+Multivariate Meta-Analysis Model (k = 67; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed            factor 
+sigma^2.1  0.0369  0.1922     54     no           studyid 
+sigma^2.2  0.0156  0.1247     67     no  studyid/sampleid 
+
+Test for Residual Heterogeneity:
+QE(df = 65) = 1050.5282, p-val < .0001
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 1.7802, p-val = 0.1821
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb   ci.ub      
+intrcpt    0.4919  0.0340  14.4582  <.0001   0.4252  0.5586  *** 
+decade     0.0440  0.0329   1.3342  0.1821  -0.0206  0.1085      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_gpa
+
+Random-Effects Model (k = 30; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0555 (SE = 0.0165)
+tau (square root of estimated tau^2 value):      0.2356
+I^2 (total heterogeneity / total variability):   93.76%
+H^2 (total variability / sampling variability):  16.02
+
+Test for Heterogeneity:
+Q(df = 29) = 430.9743, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.3724  0.0459  8.1071  <.0001  0.2824  0.4624  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res3_gpa
+
+Multivariate Meta-Analysis Model (k = 30; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed            factor 
+sigma^2.1  0.0572  0.2392     24     no           studyid 
+sigma^2.2  0.0063  0.0796     30     no  studyid/sampleid 
+
+Test for Heterogeneity:
+Q(df = 29) = 430.9743, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.3611  0.0538  6.7103  <.0001  0.2556  0.4665  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# pooled
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4461 0.3928 0.4965 0.0221 0.7341 
+
+
+

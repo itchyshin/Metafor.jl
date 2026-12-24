@@ -1,20 +1,7 @@
 name: Build documentation
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "README.md"
-      - "COVERAGE.md"
-      - "LICENSE"
-      - "COMPATIBILITY.md"
-      - "docs/**"
-      - "examples/**"
-      - "reference/**"
-      - "src/**"
-      - "Project.toml"
-      - "Manifest.toml"
-      - ".github/workflows/docs.yml"
+  # push trigger removed (decision D0, M2): manual runs only until publication is approved
   workflow_dispatch:
 
 permissions:

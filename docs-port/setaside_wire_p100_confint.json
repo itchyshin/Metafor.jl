@@ -1,0 +1,22 @@
+{
+ "_note": "20 Dec 2026 (lane jl-p100-a, J2): one rule R1 entry, for the row 'delta' of the argument sweep of confint.rma.uni.selmodel (record argsweep_confint_fresh). The other six failing rows of that record are already set aside under R1 in setaside_wire.json. Not wired by this file alone: an integrator adds the reader and the pin.",
+ "additions": {
+  "confint": {
+   "cases": {
+    "argsweep_confint_fresh": [
+     {
+      "case": "confint.rma.uni.selmodel::delta",
+      "rule": "R1",
+      "evidence": [
+       "records/setaside-evidence-p100/confint-delta/r1-ratio-table.tsv",
+       "records/setaside-evidence-p100/confint-delta/r1-confint-delta.R",
+       "records/setaside-evidence-p100/confint-delta/r1-confint-delta-R.json",
+       "records/setaside-evidence-p100/confint-delta/julia-confint-delta.txt"
+      ],
+      "note": "confint(sel, delta=1) of the beta selection model on dat.bcg (the call of this row is the base call). One failing number, the upper limit of delta.1: Julia 3.769468 against R 3.718233 (gap 0.0512). R's own limit moves by up to 0.0574 (1.12 times the gap) over seeds 1 to 20 of a relative 1e-12 jitter of yi and vi, and is NA in seed 5. The comparison gives Julia yi and vi with 15 significant digits; with all 17 digits Julia returns R's 3.718232731732 (julia-confint-delta.txt). Measured on macOS arm64, 20 Dec 2026."
+     }
+    ]
+   }
+  }
+ }
+}

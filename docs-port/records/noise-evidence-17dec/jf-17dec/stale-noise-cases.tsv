@@ -1,0 +1,9 @@
+# 17 Dec 2026 (merge D): the three entries of noise_wire.json for update and update_rma that no longer apply. Each case failed in the earlier run of the record (old) and matches R in the rerun of 17 Dec 2026 (new), same oracle, spec and tolerances.
+# old = compare-details-earlier-run.json (sha256 e9c0381e4ac82a187b38c2cd6364d7dd61aed71b2b564a5e88930922aa4f2828), new = compare-details-rerun-17dec.json (sha256 a6970b3277403cfb5bfc48d19b351f345c8fa2708faba5c8efc7ef4c3a0fb2f4)
+name	record	case	old_outcome	old_largest_rel_gap	new_outcome	new_largest_rel_gap
+update	update_allclasses_fresh	update/MV_bcg-formula_plus	fail	6.89e-07	match	1.78e-14
+update	update_allclasses_fresh	update/MV_bcgna-formula_plus	fail	1.4e-06	match	1.2e-14
+update	update_allclasses_fresh	update/MV_bcgna_m1-formula_plus	fail	3.26e-14	match	3.93e-14
+update_rma	update_allclasses_fresh	update/MV_bcg-formula_plus	fail	6.89e-07	match	1.78e-14
+update_rma	update_allclasses_fresh	update/MV_bcgna-formula_plus	fail	1.4e-06	match	1.2e-14
+update_rma	update_allclasses_fresh	update/MV_bcgna_m1-formula_plus	fail	3.26e-14	match	3.93e-14

@@ -1,0 +1,156 @@
+#MIXED
+# fit1
+
+
+Mixed-Effects Model (k = 48; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0539 (SE = 0.0216)
+tau (square root of estimated tau^2 value):             0.2322
+I^2 (residual heterogeneity / unaccounted variability): 59.15%
+H^2 (unaccounted variability / sampling variability):   2.45
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 44) = 102.0036, p-val < .0001
+
+Test of Moderators (coefficients 2:4):
+QM(df = 3) = 5.9748, p-val = 0.1128
+
+Model Results:
+
+                estimate      se     zval    pval    ci.lb    ci.ub     
+intrcpt           0.2639  0.0898   2.9393  0.0033   0.0879   0.4399  ** 
+factor(grade)2   -0.3727  0.1705  -2.1856  0.0288  -0.7069  -0.0385   * 
+factor(grade)3    0.0248  0.1364   0.1821  0.8555  -0.2425   0.2922     
+factor(grade)4   -0.0155  0.1160  -0.1338  0.8935  -0.2429   0.2118     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+[0.26390546510120333, -0.37269264123912743, 0.024846653879698512, -0.015527196387031652] [0.0032895591279177663, 0.02884185951866302, 0.8554865900973267, 0.8935256161727047] 5.97477721657948 0.11284383747591557
+
+# an1
+
+
+Test of Moderators (coefficients 2:4):
+QM(df = 3) = 5.9748, p-val = 0.1128
+
+
+
+# an1c
+
+
+Hypothesis:                                        
+1: -factor(grade)2 + factor(grade)3 = 0 
+
+Results:
+   estimate     se   zval   pval   
+1:   0.3975 0.1777 2.2375 0.0253 * 
+
+Test of Hypothesis:
+QM(df = 1) = 5.0065, p-val = 0.0253
+
+
+
+# fit2
+
+
+Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1796 (SE = 0.1425)
+tau (square root of estimated tau^2 value):             0.4238
+I^2 (residual heterogeneity / unaccounted variability): 73.09%
+H^2 (unaccounted variability / sampling variability):   3.72
+R^2 (amount of heterogeneity accounted for):            42.67%
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 26.2030, p-val = 0.0010
+
+Test of Moderators (coefficients 2:5):
+QM(df = 4) = 9.5254, p-val = 0.0492
+
+Model Results:
+
+                 estimate       se     zval    pval     ci.lb    ci.ub    
+intrcpt          -14.4984  38.3943  -0.3776  0.7057  -89.7498  60.7531    
+year               0.0075   0.0194   0.3849  0.7003   -0.0306   0.0456    
+ablat             -0.0236   0.0132  -1.7816  0.0748   -0.0495   0.0024  . 
+allocrandom       -0.3421   0.4180  -0.8183  0.4132   -1.1613   0.4772    
+allocsystematic    0.0101   0.4467   0.0226  0.9820   -0.8654   0.8856    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+[-14.498356879337926, 0.0074806154743722875, -0.02355774641226317, -0.34206852038752955, 0.010097854744253495] [0.7057149896519789, 0.7003205416379421, 0.07481946128106326, 0.4131614979776512, 0.981965320737657] 9.525397178254831 0.04922799963546894
+
+# an2
+
+
+Test of Moderators (coefficients 2:5):
+QM(df = 4) = 9.5254, p-val = 0.0492
+
+
+
+# an2_yl
+
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 7.3333, p-val = 0.0256
+
+
+
+# an2_al
+
+
+Test of Moderators (coefficients 4:5):
+QM(df = 2) = 1.3663, p-val = 0.5050
+
+
+
+# v
+
+
+  year   ablat  allocrandom  allocsystematic 
+1.9148  1.7697       2.0858           2.0193 
+
+
+
+# v_al
+
+
+Collinearity Diagnostics (coefficients 4:5):
+GVIF = 1.2339, GSIF = 1.0540
+
+
+
+# fit_lat
+
+
+Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0764 (SE = 0.0591)
+tau (square root of estimated tau^2 value):             0.2763
+I^2 (residual heterogeneity / unaccounted variability): 68.39%
+H^2 (unaccounted variability / sampling variability):   3.16
+R^2 (amount of heterogeneity accounted for):            75.62%
+
+Test for Residual Heterogeneity:
+QE(df = 11) = 30.7331, p-val = 0.0012
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 16.3571, p-val < .0001
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt    0.2515  0.2491   1.0095  0.3127  -0.2368   0.7397      
+ablat     -0.0291  0.0072  -4.0444  <.0001  -0.0432  -0.0150  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+

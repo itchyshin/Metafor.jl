@@ -1,0 +1,92 @@
+{
+  "name": "dat.konstantopoulos2011",
+  "title": "Studies on the Effects of Modified School Calendars on Student Achievement",
+  "description": "Results from 56 studies on the effects of modified school calendars on student achievement.",
+  "r_class": ["escalc", "data.frame"],
+  "kind": "data.frame",
+  "file": "dat.konstantopoulos2011.csv",
+  "nrow": 56,
+  "ncol": 6,
+  "escalc": {
+    "yi.names": ["yi"],
+    "vi.names": ["vi"],
+    "digits": {
+      "est": 3,
+      "se": 3,
+      "test": 3,
+      "pval": 3,
+      "ci": 3,
+      "var": 3,
+      "sevar": 3,
+      "fit": 3,
+      "het": 3
+    }
+  },
+  "columns": [
+    {
+      "name": "district",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "district id number",
+      "n_missing": 0
+    },
+    {
+      "name": "school",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "school id number (within district)",
+      "n_missing": 0
+    },
+    {
+      "name": "study",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study id number",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "year of the study",
+      "n_missing": 0
+    },
+    {
+      "name": "yi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standardized mean difference",
+      "n_missing": 0,
+      "escalc_measure": "SMD"
+    },
+    {
+      "name": "vi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "corresponding sampling variance",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["education", "standardized mean differences", "multilevel models"],
+  "details": "Instead of following the more traditional school calendar with a long summer break (in addition to a short winter and spring break), some schools have switched to a modified school calendar comprising more frequent but shorter intermittent breaks (e.g., 9 weeks of school followed by 3 weeks off), while keeping the total number of days at school approximately the same. The effects of using such a modified calendar on student achievement have been examined in a number of studies and were meta-analyzed by Cooper et al. (2003).\n\nThe dataset (taken from Konstantopoulos, 2011) contains the results from 56 studies, each comparing the level of academic achievement in a group of students following a modified school calendar with that of a group of students following a more traditional school calendar. The difference between the two groups was quantified in terms of a standardized mean difference (with positive values indicating a higher mean level of achievement in the group following the modified school calendar).\n\nThe studies were conducted at various schools that were clustered within districts. The data therefore have a multilevel structure, with schools nested within districts. A multilevel meta-analysis of these data can be used to estimate and account for the amount of heterogeneity between districts and between schools within districts.",
+  "source": "Konstantopoulos, S. (2011). Fixed effects and variance components estimation in three-level meta-analysis. Research Synthesis Methods, 2(1), 61–76. https://doi.org/10.1002/jrsm.35",
+  "source_rd": "\\source{\n   Konstantopoulos, S. (2011). Fixed effects and variance components estimation in three-level meta-analysis. \\emph{Research Synthesis Methods}, \\bold{2}(1), 61--76. \\verb{https://doi.org/10.1002/jrsm.35}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

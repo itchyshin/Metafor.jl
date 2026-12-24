@@ -1,0 +1,96 @@
+#MIXED
+# fit_var
+
+
+Random-Effects Model (k = 6; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0017 (SE = 0.0155)
+tau (square root of estimated tau^2 value):      0.0414
+I^2 (total heterogeneity / total variability):   6.04%
+H^2 (total variability / sampling variability):  1.06
+
+Test for Heterogeneity:
+Q(df = 5) = 5.3712, p-val = 0.3723
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2849  0.0662  4.3059  <.0001  0.1552  0.4147  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_sei
+
+
+Random-Effects Model (k = 6; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0017 (SE = 0.0155)
+tau (square root of estimated tau^2 value):      0.0414
+I^2 (total heterogeneity / total variability):   6.04%
+H^2 (total variability / sampling variability):  1.06
+
+Test for Heterogeneity:
+Q(df = 5) = 5.3712, p-val = 0.3723
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2849  0.0662  4.3059  <.0001  0.1552  0.4147  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_sq
+
+
+Random-Effects Model (k = 6; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0017 (SE = 0.0155)
+tau (square root of estimated tau^2 value):      0.0414
+I^2 (total heterogeneity / total variability):   6.04%
+H^2 (total variability / sampling variability):  1.06
+
+Test for Heterogeneity:
+Q(df = 5) = 5.3712, p-val = 0.3723
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2849  0.0662  4.3059  <.0001  0.1552  0.4147  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_wrong
+
+
+Random-Effects Model (k = 6; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0 (SE = 0.1018)
+tau (square root of estimated tau^2 value):      0
+I^2 (total heterogeneity / total variability):   0.00%
+H^2 (total variability / sampling variability):  1.00
+
+Test for Heterogeneity:
+Q(df = 5) = 1.1119, p-val = 0.9530
+
+Model Results:
+
+estimate      se    zval    pval    ci.lb   ci.ub    
+  0.2873  0.1660  1.7309  0.0835  -0.0380  0.6125  . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+RmaUni(method=REML, k=6, p=1, tau2=0.0017, beta=[0.2849])
+
+RmaUni(method=REML, k=6, p=1, tau2=0.0, beta=[0.2873])

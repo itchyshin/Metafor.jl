@@ -1,0 +1,100 @@
+{
+  "name": "dat.lloyd2010",
+  "title": "Studies on Anti-TNF-alpha Inhibitors in Rheumatoid Arthritis",
+  "description": "Results from 16 studies evaluating anti-TNF-alpha inhibitors in patients with rheumatoid arthritis.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.lloyd2010.csv",
+  "nrow": 16,
+  "ncol": 9,
+  "columns": [
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "first author",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "mean.das",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean for outcome DAS-28",
+      "n_missing": 3
+    },
+    {
+      "name": "lower.das",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "lower limit for outcome DAS-28",
+      "n_missing": 3
+    },
+    {
+      "name": "upper.das",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "upper limit for outcome DAS-28",
+      "n_missing": 3
+    },
+    {
+      "name": "mean.haq",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean for outcome HAQ",
+      "n_missing": 8
+    },
+    {
+      "name": "lower.haq",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "lower limit for outcome HAQ",
+      "n_missing": 8
+    },
+    {
+      "name": "upper.haq",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "upper limit for outcome HAQ",
+      "n_missing": 8
+    },
+    {
+      "name": "n",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "sample size",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "rheumatology", "raw mean differences"],
+  "details": "Lloyd et al. (2010) report results of a systematic review evaluating the effectiveness of anti-TNF-alpha inhibitors in the treatment of rheumatoid arthritis. The authors conducted separate meta-analyses for HAQ and DAS-28.",
+  "source": "Lloyd, S., Bujkiewicz, S., Wailoo, A. J., Sutton, A. J., & Scott, D. (2010). The effectiveness of anti-TNF-alpha therapies when used sequentially in rheumatoid arthritis patients: A systematic review and meta-analysis. Rheumatology, 49(12), 2313–2321. https://doi.org/10.1093/rheumatology/keq169",
+  "source_rd": "\\source{\n   Lloyd, S., Bujkiewicz, S., Wailoo, A. J., Sutton, A. J., & Scott, D. (2010). The effectiveness of anti-TNF-\\eqn{\\alpha} therapies when used sequentially in rheumatoid arthritis patients: A systematic review and meta-analysis. \\emph{Rheumatology}, \\bold{49}(12), 2313--2321. \\verb{https://doi.org/10.1093/rheumatology/keq169}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

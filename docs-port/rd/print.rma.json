@@ -1,0 +1,167 @@
+{
+ "topic": "print.rma",
+ "title": "Print and Summary Methods for 'rma' Objects",
+ "r_functions": [
+  "print.rma.uni",
+  "print.rma.mh",
+  "print.rma.peto",
+  "print.rma.glmm",
+  "print.rma.mv",
+  "summary.rma",
+  "print.summary.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "show / display",
+    "r_name": "print.rma.uni, print.rma.mh, print.rma.peto",
+    "signature": "Base.show(io::IO, ::MIME\"text/plain\", x::RmaUni)"
+   },
+   {
+    "native_name": "rtext",
+    "r_name": "print.rma.uni, print.rma.mh, print.rma.peto, print.summary.rma",
+    "signature": "rtext(x; digits=nothing, showfit::Bool=false, signif_stars::Bool=true, signif_legend=nothing, num::Bool=false)"
+   },
+   {
+    "native_name": "rtext_mv",
+    "r_name": "print.rma.mv",
+    "signature": "rtext_mv(x::RmaMv; digits=nothing, showfit::Bool=false, signif_stars::Bool=true, signif_legend=nothing, num::Bool=false, legend=nothing, Rfix=nothing, formulas=nothing)"
+   },
+   {
+    "native_name": "print_rma_glmm",
+    "r_name": "print.rma.glmm",
+    "signature": "print_rma_glmm(io::IO, x::RmaGlmm; digits=nothing, showfit::Bool=false, signif_stars::Bool=true, signif_legend::Bool=signif_stars, num::Bool=false)"
+   },
+   {
+    "native_name": "summary",
+    "r_name": "summary.rma",
+    "signature": "summary(x)  # returns SummaryRma, SummaryRmaX or SummaryGlmm"
+   }
+  ]
+ },
+ "description": "Functions that print the fitted models from rma_uni, rma_mh, rma_peto, rma_glmm and rma_mv, and give summaries of them.",
+ "usage": [
+  "display(res)",
+  "show(stdout, MIME\"text/plain\"(), res)",
+  "print(rtext(res; digits=nothing, showfit=false, signif_stars=true, signif_legend=nothing, num=false))",
+  "display(summary(res))",
+  "print(rtext(summary(res); digits=3))",
+  "print(rtext_mv(res_mv; showfit=false))",
+  "print_rma_glmm(stdout, res_glmm; showfit=false)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "A fitted model from rma_uni, rma_mh, rma_peto, rma_glmm or rma_mv, or the result of summary (for print).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "object",
+   "native_name": "x",
+   "default": null,
+   "description": "A fitted model (for summary).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "Integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the value is taken from the object.",
+   "availability": "available",
+   "note": "summary(x) itself takes no digits in Julia; give digits to rtext(summary(x); digits=...) instead."
+  },
+  {
+   "r_name": "showfit",
+   "native_name": "showfit",
+   "default": "false",
+   "description": "Whether the fit statistics and information criteria should be printed (the default is false for print and true for summary).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "signif.stars",
+   "native_name": "signif_stars",
+   "default": "true",
+   "description": "Whether p-values should be encoded visually with significance stars. In R the default comes from the show.signif.stars option (TRUE unless changed); here the default is true.",
+   "availability": "available",
+   "note": "Not accepted for rma_mh and rma_peto fits, as in R."
+  },
+  {
+   "r_name": "signif.legend",
+   "native_name": "signif_legend",
+   "default": "nothing (same as signif_stars)",
+   "description": "Whether the legend for the significance stars should be printed. Defaults to the value of signif_stars.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "Other arguments.",
+   "availability": "not available yet",
+   "note": "No extra keywords are taken; num (below) covers the one R reads from its dots."
+  },
+  {
+   "r_name": null,
+   "native_name": "num",
+   "default": "false",
+   "description": "Whether to number the rows of the coefficient table. (R accepts this through its dots.)",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "io",
+   "default": "stdout",
+   "description": "The IO stream that print_rma_glmm and show write to. rtext and rtext_mv return the text as a String instead.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "The output contains:",
+  "the log-likelihood, deviance, AIC, BIC and AICc values (shown with showfit=true, and by default in summary).",
+  "For fits of rma_uni and rma_glmm, the heterogeneity in the random/mixed-effects model, given as the estimate of $\\tau^2$ and its square root. Equal-effects models do not show it. Where possible, the (asymptotic) standard error of the $\\tau^2$ estimate is shown as well.",
+  "for rma_mv fits, a table on the variance components and correlations of the model. Each $\\sigma^2$ component is listed with its estimate, the square root of the estimate, how many values/levels it has, whether it was fixed or estimated, and the name of the grouping variable/factor. When the R argument supplied a known correlation matrix for a random effect, that is shown too. For models with a '~ inner | outer' formula term, the names of the inner and outer grouping variables/factors are given along with their numbers of values/levels. Each $\\tau^2$ component further has its estimate and square root, the number of effect size estimates observed at each level of the inner grouping variable/factor (only for struct=\"HCS\", \"DIAG\", \"HAR\" and \"UN\"), and whether it was fixed or estimated. The table ends with the estimate of $\\rho$ (for struct=\"CS\", \"AR\", \"CAR\", \"HAR\" or \"HCS\"), or with the entire estimated correlation matrix (for struct=\"UN\"), between the levels of the inner grouping variable/factor. It again shows whether each correlation was fixed or estimated, and how often each combination of levels of the inner grouping variable/factor was observed across the levels of the outer grouping variable/factor. A second '~ inner | outer' term gets the same information for the $\\gamma^2$ and $\\phi$ components.",
+  "for rma_uni fits, three statistics. $I^2$ estimates, in percent, the share of all variability among the effect size estimates (heterogeneity plus sampling variability) that is due to heterogeneity among the true effects (in a meta-regression model, the share of the unaccounted variability that is due to residual heterogeneity). $H^2$ estimates the ratio of the overall variability among the effect size estimates to the sampling variability (in a meta-regression model, the ratio of the unaccounted variability to the sampling variability). $R^2$ estimates the amount of heterogeneity accounted for by the moderators, can be regarded as a pseudo $R^2$ statistic (Raudenbush, 2009), and is given only for models with moderators. See Note for how these are computed.",
+  "For rma_glmm fits, the study level variability is shown, but only for models in which differences between studies are a random effect.",
+  "the outcome of the test for (residual) heterogeneity. Without moderators this is the usual $Q$-test for heterogeneity, and with moderators it is the $Q_E$-test for residual heterogeneity. For rma_glmm fits, both a Wald-type and a likelihood ratio test are given (see rma_glmm).",
+  "the outcome of the omnibus (Wald-type) test of the model coefficients, together with the indices of the coefficients tested. It is left out when the model has just one coefficient, for example an intercept only, as in equal- and random-effects models.",
+  "a table that lists, for each coefficient, the estimate, standard error, test statistic, p-value and confidence interval bounds.",
+  "Tarone's test for heterogeneity and the Cochran-Mantel-Haenszel test, shown only for rma_mh fits, that is, when odds ratios are analysed with the Mantel-Haenszel method.",
+  "With the crayon package, R can produce styled/coloured output, whereas here the output is always plain text."
+ ],
+ "value": {
+  "summary": "The print functions write the text and return nothing. summary returns the fitted model wrapped in an object (SummaryRma, SummaryRmaX or SummaryGlmm) that prints with the fit statistics; its fields are those of the model.",
+  "fields": []
+ },
+ "sections": [],
+ "note": "For random-effects models, the $I^2$ statistic is computed with $I^2 = 100\\% \\times \\hat{\\tau}^2 / (\\hat{\\tau}^2 + \\tilde{v})$, where $\\hat{\\tau}^2$ is the estimated value of $\\tau^2$ and $\\tilde{v} = (k-1) \\sum w_i / ((\\sum w_i)^2 - \\sum w_i^2)$, where $w_i = 1/v_i$ is the inverse of the sampling variance of the $i$th study ($\\tilde{v}$ is equation 9 in Higgins & Thompson, 2002, and can be regarded as the 'typical' within-study variance of the effect size estimates). The $H^2$ statistic is computed with $H^2 = (\\hat{\\tau}^2 + \\tilde{v}) / \\tilde{v}$. Analogous equations are used for mixed-effects models. Therefore, the values of $I^2$ and $H^2$ change with the estimator of $\\tau^2$. For random-effects models, $I^2$ and $H^2$ are often computed as $I^2 = (Q-(k-1))/Q$ and $H^2 = Q/(k-1)$, where $Q$ is the statistic of the test for heterogeneity and $k$ the number of studies. The equations used here are more general and keep $I^2$ and $H^2$ consistent with the estimated value of $\\tau^2$ (if $\\hat{\\tau}^2 = 0$, then $I^2 = 0$ and $H^2 = 1$; if $\\hat{\\tau}^2 > 0$, then $I^2 > 0$ and $H^2 > 1$). The two definitions coincide when using the DerSimonian-Laird estimator of $\\tau^2$ (the common equations are special cases of the more general ones). For the conventional definitions, use method=\"DL\" when fitting the model with rma_uni. The conventional definitions are also used automatically for equal-effects models. For mixed-effects models, the pseudo $R^2$ statistic (Raudenbush, 2009) is computed with $R^2 = (\\hat{\\tau}_{RE}^2 - \\hat{\\tau}_{ME}^2) / \\hat{\\tau}_{RE}^2$, where $\\hat{\\tau}_{RE}^2$ is the estimate of $\\tau^2$ from the random-effects model (total heterogeneity) and $\\hat{\\tau}_{ME}^2$ the estimate from the mixed-effects model (residual heterogeneity). If $\\hat{\\tau}_{RE}^2 < \\hat{\\tau}_{ME}^2$, $R^2$ is set to zero (and also if $\\hat{\\tau}_{RE}^2 = 0$). Again, $R^2$ changes with the estimator of $\\tau^2$. It is only computed when the random-effects model is nested within the mixed-effects model. The anova function can also compute $R^2$ for any two nested models. The pseudo $R^2$ may not be very accurate unless $k$ is large (López-López et al., 2014). For fixed-effects with moderators models, $R^2$ is the standard $R^2$ (coefficient of determination) based on weighted least squares; to be precise, the adjusted $R^2$ is given, since $k$ is often small in meta-analyses.",
+ "references": [
+  "Higgins, J. P. T., & Thompson, S. G. (2002). Quantifying heterogeneity in a meta-analysis. Statistics in Medicine, 21(11), 1539-1558. https://doi.org/10.1002/sim.1186",
+  "López-López, J. A., Marín-Martínez, F., Sánchez-Meca, J., Van den Noortgate, W., & Viechtbauer, W. (2014). Estimation of the predictive power of the model in mixed-effects meta-regression: A simulation study. British Journal of Mathematical and Statistical Psychology, 67(1), 30-48. https://doi.org/10.1111/bmsp.12002",
+  "Raudenbush, S. W. (2009). Analyzing effect sizes: Random effects models. In H. Cooper, L. V. Hedges, & J. C. Valentine (Eds.), The handbook of research synthesis and meta-analysis (2nd ed., pp. 295-315). New York: Russell Sage Foundation.",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mh",
+  "rma_peto",
+  "rma_glmm",
+  "rma_mv"
+ ],
+ "examples": {
+  "file": null,
+  "note": "The R help page has no examples."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "julia_only": {
+  "Rfix": "One true/false value per sigma2 term: whether that term has a known correlation matrix (R stores this in the fitted object; needed only for such models).",
+  "formulas": "The random-effects formulas of the model, used when the fitted object does not store them."
+ }
+}

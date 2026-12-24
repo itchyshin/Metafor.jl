@@ -1,0 +1,13 @@
+# api-contract name | python callable | julia callable | file
+trimfill | metafor_port.w4_bias.trimfill | Metafor (bias.jl via include)|trimfill | bias.py / bias.jl
+trimfill_rma_uni | metafor_port.w4_bias.trimfill | Metafor (bias.jl via include)|trimfill | bias.py / bias.jl
+regtest | metafor_port.w4_bias.regtest | Metafor (bias.jl via include)|regtest | bias.py / bias.jl
+ranktest | metafor_port.w4_bias.ranktest | Metafor (bias.jl via include)|ranktest | bias.py / bias.jl
+fsn | metafor_port.w4_bias.fsn | Metafor (bias.jl via include)|fsn | bias.py / bias.jl
+tes | metafor_port.w4_bias.tes | Metafor (bias.jl via include)|tes | bias.py / bias.jl
+hc | metafor_port.w4_bias.hc | Metafor (bias.jl via include)|hc | bias.py / bias.jl
+hettest | metafor_port.w4_bias.hettest | Metafor (bias.jl via include)|hettest | bias.py / bias.jl
+vif | metafor_port.w4_bias.vif | Metafor (bias.jl via include)|vif | bias.py / bias.jl
+vif_rma | metafor_port.w4_bias.vif | Metafor (bias.jl via include)|vif | bias.py / bias.jl
+as_data_frame_vif_rma | metafor_port.w4_bias.as_data_frame_vif | (not translated in Julia; vif(table=true) gives the table) | bias.py / bias.jl
+# helpers also public: RRng (R Mersenne-Twister + inversion normals), uniroot_ext

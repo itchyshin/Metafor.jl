@@ -1,0 +1,803 @@
+{
+ "topic": "rma.uni",
+ "title": "Meta-Analysis via Linear (Mixed-Effects) Models",
+ "r_functions": [
+  "rma.uni",
+  "rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "rma_uni",
+    "r_name": "rma.uni",
+    "signature": "rma_uni(yi=nothing, vi=nothing; sei=nothing, weights=nothing, mods=nothing, scale=nothing, data=nothing, slab=nothing, subset=nothing, method=\"REML\", weighted::Bool=true, test=\"z\", level=95, btt=nothing, att=nothing, tau2=nothing, intercept::Bool=true, control=nothing, verbose=false, knha=nothing, dfs=nothing, skipr2::Bool=false, i2def=\"1\", r2def=\"1\", link=\"log\", measure=\"GEN\", optbeta::Bool=false, randhet::Bool=false, alpha=nothing, skiphes::Bool=false, digits=nothing, kwargs...)"
+   },
+   {
+    "native_name": "rma",
+    "r_name": "rma",
+    "signature": "const rma = rma_uni (alias)"
+   }
+  ]
+ },
+ "description": "Fits equal-, fixed-, and random-effects meta-analytic models, along with (mixed-effects) meta-regression models, in a linear (mixed-effects) model framework. The sections below and the metafor introduction page give further details on these models.",
+ "usage": [
+  "rma_uni(yi, vi; sei=nothing, weights=nothing, mods=nothing, scale=nothing, data=nothing, slab=nothing, subset=nothing, method=\"REML\", weighted=true, test=\"z\", level=95, btt=nothing, att=nothing, tau2=nothing, intercept=true, control=nothing, verbose=false, measure=\"GEN\", digits=nothing, kwargs...)",
+  "rma(dat.yi, dat.vi; method=\"REML\")",
+  "rma(; measure=\"RR\", ai=dat.tpos, bi=dat.tneg, ci=dat.cpos, di=dat.cneg)"
+ ],
+ "arguments": [
+  {
+   "r_name": "yi",
+   "native_name": "yi",
+   "default": "nothing",
+   "description": "Vector of length $k$ with the effect size estimates. See 'Details'.",
+   "availability": "available",
+   "note": "A Vector (missing values allowed) or an Escalc result (which also supplies vi and measure); first positional argument."
+  },
+  {
+   "r_name": "vi",
+   "native_name": "vi",
+   "default": "nothing",
+   "description": "Vector of length $k$ with the corresponding sampling variances. See 'Details'.",
+   "availability": "available",
+   "note": "A Vector; second positional argument."
+  },
+  {
+   "r_name": "sei",
+   "native_name": "sei",
+   "default": "nothing",
+   "description": "Vector of length $k$ with the corresponding standard errors (only relevant when not using vi). See 'Details'.",
+   "availability": "available",
+   "note": "Keyword argument; a Vector."
+  },
+  {
+   "r_name": "weights",
+   "native_name": "weights",
+   "default": "nothing",
+   "description": "Optional argument to specify a vector of length $k$ with user-defined weights. See 'Details'.",
+   "availability": "available",
+   "note": "Keyword argument; a Vector."
+  },
+  {
+   "r_name": "ai",
+   "native_name": "ai",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "bi",
+   "native_name": "bi",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "ci",
+   "native_name": "ci",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "di",
+   "native_name": "di",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "n1i",
+   "native_name": "n1i",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "n2i",
+   "native_name": "n2i",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "x1i",
+   "native_name": "x1i",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "x2i",
+   "native_name": "x2i",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "t1i",
+   "native_name": "t1i",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "t2i",
+   "native_name": "t2i",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "m1i",
+   "native_name": "m1i",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "m2i",
+   "native_name": "m2i",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "sd1i",
+   "native_name": "sd1i",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "sd2i",
+   "native_name": "sd2i",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "xi",
+   "native_name": "xi",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "mi",
+   "native_name": "mi",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "ri",
+   "native_name": "ri",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "ti",
+   "native_name": "ti",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "fi",
+   "native_name": "fi",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "pi",
+   "native_name": "pi",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "sdi",
+   "native_name": "sdi",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "r2i",
+   "native_name": "r2i",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "mini",
+   "native_name": "mini",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "maxi",
+   "native_name": "maxi",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "ni",
+   "native_name": "ni",
+   "default": "not set",
+   "description": "See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc() when yi, vi and sei are not given; give the values as a Vector (column Symbols are not looked up in data here)."
+  },
+  {
+   "r_name": "mods",
+   "native_name": "mods",
+   "default": "nothing",
+   "description": "Optional argument to include one or more moderators in the model. A single moderator can be given as a vector of length $k$ specifying the values of the moderator. Multiple moderators are specified by giving a matrix with $k$ rows and as many columns as there are moderator variables. Alternatively, a model formula can be used to specify the model. See 'Details'.",
+   "availability": "available",
+   "note": "A Vector, a Matrix, a NamedTuple of numeric columns, or a formula string such as \"~ ablat + alloc\" evaluated against data."
+  },
+  {
+   "r_name": "scale",
+   "native_name": "scale",
+   "default": "nothing",
+   "description": "Optional argument to include one or more predictors for the scale part in a location-scale model. See 'Details'.",
+   "availability": "available",
+   "note": "Same forms as mods; giving it returns an RmaLs object."
+  },
+  {
+   "r_name": "measure",
+   "native_name": "measure",
+   "default": "\"GEN\"",
+   "description": "Character string to specify the type of data supplied to the function. See 'Details'.",
+   "availability": "available",
+   "note": "Keyword argument."
+  },
+  {
+   "r_name": "data",
+   "native_name": "data",
+   "default": "nothing",
+   "description": "Optional data frame containing the data supplied to the function.",
+   "availability": "available",
+   "note": "A NamedTuple of columns (or a table with named columns); used to evaluate formula strings in mods and scale."
+  },
+  {
+   "r_name": "slab",
+   "native_name": "slab",
+   "default": "nothing",
+   "description": "Optional vector with labels for the $k$ studies.",
+   "availability": "available",
+   "note": "A Vector of labels."
+  },
+  {
+   "r_name": "subset",
+   "native_name": "subset",
+   "default": "nothing",
+   "description": "Optional (logical or numeric) vector to specify the subset of studies that should be used for the analysis.",
+   "availability": "available",
+   "note": "A Bool mask or 1-based integer indices; negative integers exclude studies, as in R."
+  },
+  {
+   "r_name": "add",
+   "native_name": "add",
+   "default": "not set (escalc default, 1/2)",
+   "description": "See the documentation of the escalc function.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc(); only the first value is used."
+  },
+  {
+   "r_name": "to",
+   "native_name": "to",
+   "default": "not set (escalc default, \"only0\")",
+   "description": "See the documentation of the escalc function.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc()."
+  },
+  {
+   "r_name": "drop00",
+   "native_name": "drop00",
+   "default": "not set (escalc default, false)",
+   "description": "See the documentation of the escalc function.",
+   "availability": "available",
+   "note": "Passed as a keyword argument and forwarded to escalc()."
+  },
+  {
+   "r_name": "intercept",
+   "native_name": "intercept",
+   "default": "true",
+   "description": "Logical to specify whether an intercept should be added to the model (the default is TRUE). Ignored when mods is a formula.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "method",
+   "native_name": "method",
+   "default": "\"REML\"",
+   "description": "Character string to specify whether an equal- or a random-effects model should be fitted. An equal-effects model is fitted when using method=\"EE\". A random-effects model is fitted by setting method equal to one of the following: \"DL\", \"HE\" (or \"CO\"), \"HS\", \"HSk\", \"SJ\", \"ML\", \"REML\", \"EB\", \"PM\", \"GENQ\", \"PMM\", or \"GENQM\". The default is \"REML\". See 'Details'.",
+   "availability": "available",
+   "note": "A String. If a Vector is given, only its first element is used (R tries the estimators in turn)."
+  },
+  {
+   "r_name": "weighted",
+   "native_name": "weighted",
+   "default": "true",
+   "description": "Logical to specify whether weighted (default) or unweighted estimation should be used to fit the model (the default is TRUE).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "test",
+   "native_name": "test",
+   "default": "\"z\"",
+   "description": "Character string to specify how test statistics and confidence intervals for the fixed effects should be computed. By default (test=\"z\"), Wald-type tests and CIs are obtained, which are based on a standard normal distribution. When test=\"t\", a t-distribution is used instead. When test=\"knha\", the method by Knapp and Hartung (2003) is used. See 'Details'.",
+   "availability": "available",
+   "note": "Also accepts \"hksj\" (same as \"knha\") and \"adhoc\"."
+  },
+  {
+   "r_name": "level",
+   "native_name": "level",
+   "default": "95",
+   "description": "Numeric value between 0 and 100 to specify the confidence interval level (the default is 95).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "btt",
+   "native_name": "btt",
+   "default": "nothing",
+   "description": "Optional vector of indices to specify which coefficients to include in the omnibus test of moderators. Can also be a string to grep for. See 'Details'.",
+   "availability": "available",
+   "note": "1-based indices (for example 2:3) or a String matched against the coefficient names."
+  },
+  {
+   "r_name": "att",
+   "native_name": "att",
+   "default": "nothing",
+   "description": "Optional vector of indices to specify which scale coefficients to include in the omnibus test. Only relevant for location-scale models. See 'Details'.",
+   "availability": "available",
+   "note": "1-based indices or a String, as for btt."
+  },
+  {
+   "r_name": "tau2",
+   "native_name": "tau2",
+   "default": "nothing",
+   "description": "Optional numeric value to specify the amount of (residual) heterogeneity in a random- or mixed-effects model (instead of estimating it). Useful for sensitivity analyses (e.g., for plotting results as a function of $\\tau^2$). If unspecified, the value of $\\tau^2$ is estimated from the data.",
+   "availability": "available",
+   "note": "A number; ignored with a warning for location-scale models."
+  },
+  {
+   "r_name": "verbose",
+   "native_name": "verbose",
+   "default": "false",
+   "description": "Logical to specify whether output should be generated on the progress of the model fitting (the default is FALSE). Can also be an integer. Values > 1 generate more verbose output. See 'Note'.",
+   "availability": "available",
+   "note": "Accepted, but no progress output is printed yet."
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "Optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is 4.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "control",
+   "native_name": "control",
+   "default": "nothing",
+   "description": "Optional list of control values for the iterative estimation algorithms. If unspecified, default values are defined inside the function. See 'Note'.",
+   "availability": "available",
+   "note": "A NamedTuple or Dict with R's names (threshold, maxiter, tol, tau2_init, tau2_min, tau2_max, stepadj, evtol, REMLf, ll0check); dots and underscores are interchangeable; no partial matching. Optimizer choices for location-scale models are not available yet."
+  },
+  {
+   "r_name": "...",
+   "native_name": "kwargs...",
+   "default": "",
+   "description": "Additional arguments.",
+   "availability": "available",
+   "note": "Accepts the escalc data arguments above and add, to, drop00, vtype, correct, cutoff, onlyo1, addyi, addvi. Unknown names are disregarded with a warning."
+  },
+  {
+   "r_name": "knha",
+   "native_name": "knha",
+   "default": "nothing",
+   "description": "Older way to request the Knapp-Hartung method (an undocumented argument passed through ... in R).",
+   "availability": "available",
+   "note": "true sets test=\"knha\", false sets test=\"z\"."
+  },
+  {
+   "r_name": "dfs",
+   "native_name": "dfs",
+   "default": "nothing",
+   "description": "Degrees of freedom for t- and F-tests (passed through ... in R).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "skipr2",
+   "native_name": "skipr2",
+   "default": "false",
+   "description": "Skip the computation of the pseudo $R^2$ (passed through ... in R).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "i2def",
+   "native_name": "i2def",
+   "default": "\"1\"",
+   "description": "Definition used for $I^2$ (passed through ... in R).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "r2def",
+   "native_name": "r2def",
+   "default": "\"1\"",
+   "description": "Definition used for the pseudo $R^2$ (passed through ... in R).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "link",
+   "native_name": "link",
+   "default": "\"log\"",
+   "description": "Link function for the scale part of a location-scale model (\"log\" or \"identity\").",
+   "availability": "available",
+   "note": "link=\"identity\" is not available in Julia yet and raises an error."
+  },
+  {
+   "r_name": "optbeta",
+   "native_name": "optbeta",
+   "default": "false",
+   "description": "Optimize over the location coefficients as well in location-scale models (passed through ... in R).",
+   "availability": "partly available",
+   "note": "Without a scale formula the argument is ignored with a warning, as in R. For a location-scale model, true raises a not-implemented error."
+  },
+  {
+   "r_name": "randhet",
+   "native_name": "randhet",
+   "default": "false",
+   "description": "Random heterogeneity option of location-scale models (passed through ... in R).",
+   "availability": "partly available",
+   "note": "Without a scale formula the argument is ignored with a warning, as in R. For a location-scale model, true raises a not-implemented error."
+  },
+  {
+   "r_name": "alpha",
+   "native_name": "alpha",
+   "default": "nothing",
+   "description": "Fixed values for the scale coefficients (passed through ... in R).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "skiphes",
+   "native_name": "skiphes",
+   "default": "false",
+   "description": "Skip the Hessian computation for location-scale models (passed through ... in R).",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  {
+   "heading": "Specifying the Data",
+   "paragraphs": [
+    "The function handles the commonly used effect size measures in meta-analysis: raw correlation coefficients, correlation coefficients after Fisher's r-to-z transformation, risk differences, log odds ratios, log risk ratios, mean differences, standardized mean differences, or log transformed ratios of means. More generally, it accepts any set of estimates, with sampling variances, that one wishes to analyze. Pass the estimates through yi and their sampling variances through vi. Standard errors (the square roots of the sampling variances) can be given through the sei argument in place of vi. To compute many different effect size measures, along with their sampling variances, from summary statistics, use the escalc function. Suppose the estimates were calculated in other software and are of a type implemented in escalc. Then the measure argument can state what they represent, which helps because plots drawn from the model object then use the correct axis labels.",
+    "The function's second argument is meant for the estimates' sampling variances, not for their standard errors. Say the standard errors are stored in a variable named 'stderrs'. Then writing rma(dat.yi, dat.stderrs) hands the standard errors to the argument that expects sampling variances, and the results would be wrong. Either rma(dat.yi; sei=dat.stderrs) or rma(dat.yi, dat.stderrs .^ 2) gives correct results.",
+    "The function can also compute the chosen effect size measure and its sampling variances itself, if it is given the required data. The escalc function lists the measures currently implemented and the data and arguments each one needs. Set the measure argument to the measure wanted."
+   ]
+  },
+  {
+   "heading": "Specifying the Model",
+   "paragraphs": [
+    "Equal-, fixed-, and random-effects models can be fitted with the function, and so can (mixed-effects) meta-regression models with one or several moderators. The introductory metafor help page describes in detail how these models differ.",
+    "With the effect size estimates and sampling variances passed via yi and vi, rma(dat.yi, dat.vi; method=\"EE\") fits an equal-effects model. Using method=\"FE\" gives a fixed-effects model. The two models are interpreted differently even though the results are identical. By default, estimation is weighted with inverse-variance weights. Custom weights go in the weights argument. Setting weighted=false gives unweighted estimation, which amounts to setting all weights to the same constant.",
+    "A random-effects model uses the same call, with the method argument set to one of the estimators of the amount of heterogeneity. The choices are as follows. method=\"DL\" gives the DerSimonian-Laird estimator (DerSimonian & Laird, 1986; Raudenbush, 2009). method=\"HE\" gives the Hedges estimator (Cochran, 1954; Hedges, 1983, 1992). method=\"HS\" gives the Hunter-Schmidt estimator (Hunter & Schmidt, 1990; Viechtbauer et al., 2015). method=\"HSk\" gives the Hunter-Schmidt estimator with a small sample-size correction (Brannick et al., 2019). method=\"SJ\" gives the Sidik-Jonkman estimator (Sidik & Jonkman, 2005b, 2007). method=\"ML\" gives the maximum likelihood estimator (Hardy & Thompson, 1996; Raudenbush, 2009). method=\"REML\" gives the restricted maximum likelihood estimator (Viechtbauer, 2005; Raudenbush, 2009). method=\"EB\" gives the empirical Bayes estimator (Morris, 1983; Berkey et al. 1995). method=\"PM\" gives the Paule-Mandel estimator (Paule & Mandel, 1982; Viechtbauer et al., 2015). method=\"GENQ\" gives the generalized Q-statistic estimator (DerSimonian & Kacker, 2007; Jackson et al., 2014). method=\"PMM\" gives the median-unbiased Paule-Mandel estimator (Viechtbauer, 2021). method=\"GENQM\" gives the median-unbiased generalized Q-statistic estimator (Viechtbauer, 2021).",
+    "Brannick et al. (2019), DerSimonian and Kacker (2007), Raudenbush (2009), Veroniki et al. (2016), Viechtbauer (2005), and Viechtbauer et al. (2015) describe the various estimators. The Hedges estimator also goes by the names 'variance component estimator' and 'Cochran estimator', so method=\"VC\" or method=\"CO\" selects it as well. The Sidik-Jonkman estimator is also known as the 'model error variance estimator'. In fact, the empirical Bayes estimator is identical to the Paule-Mandel estimator (Viechtbauer et al., 2015). A general method-of-moments estimator (DerSimonian & Kacker, 2007) underlies the generalized Q-statistic estimator, and it needs weights as input. Equal weights give the HE estimator and inverse sampling variance weights give the DL estimator, so both are special cases of it. The two median-unbiased estimators are variants of the generalized Q-statistic and Paule-Mandel estimators. They do not equate the respective estimating equations to their expected values. Instead, each equation is equated to the median of its theoretical distribution (Viechtbauer, 2021).",
+    "Moderators enter the model through the mods argument, one or several at a time. A single moderator is given as a vector, either row or column, of length $k$ that holds the moderator values. Several moderators are given as a model matrix with $k$ rows (i.e., $X$) and one column for each moderator variable. An example is mods=hcat(mod1, mod2, mod3), where mod1, mod2, and mod3 name three moderator variables. Unless intercept=false, an intercept column is automatically included in the model matrix by default.",
+    "Standard formula syntax is an alternative way to specify the model. Then mods must be a one-sided formula, written as mods=\"~ model\", for example mods=\"~ mod1 + mod2 + mod3\". This makes it easy to include interactions, polynomial terms, and factors. With a formula in mods, the intercept argument has no effect, and the formula itself decides whether the intercept is present. For instance, mods=\"~ 0 + mod1 + mod2 + mod3\" or mods=\"~ mod1 + mod2 + mod3 - 1\" removes the intercept.",
+    "The moderators can also be placed in a formula passed as the yi argument (e.g., rma(yi ~ mod1 + mod2 + mod3, vi) in R). Julia takes the formula as a string, and it finds the variables in data (e.g., rma(\"yi ~ mod1 + mod2 + mod3\", vi; data=dat))."
+   ]
+  },
+  {
+   "heading": "Omnibus Test of Moderators",
+   "paragraphs": [
+    "A model with moderators gets an omnibus test covering all its coefficients. The intercept, which is the first coefficient, is left out when the model contains one. Without an intercept, the test covers all coefficients, the first included. One can also pick the coefficients to test by supplying their indices through btt ('betas to test'), which tests $H_0: \\beta_{j \\in btt} = 0$, with $\\beta_{j \\in btt}$ standing for the coefficients being tested. For instance, btt=[3, 4] restricts the test to coefficients three and four (the intercept, if present, is the first coefficient, and indices start at 1, as in R). A string can be given to btt instead of coefficient numbers. All coefficients whose names match the string are then tested. This omnibus test is known as the $Q_M$-test. Its asymptotic null distribution is chi-square, with $m$ degrees of freedom, where $m$ is the number of coefficients tested. The null hypothesis states that the true values of all tested coefficients equal 0."
+   ]
+  },
+  {
+   "heading": "Categorical Moderators",
+   "paragraphs": [
+    "Categorical moderators are handled like categorical variables in linear models: they enter via the mods argument after suitable (dummy) coding. One option is to do the dummy coding by hand. The other is to use a model formula with factor(), which does the coding automatically (a model formula converts string/character variables to factors on its own). Both approaches are illustrated in the example script."
+   ]
+  },
+  {
+   "heading": "Tests and Confidence Intervals",
+   "paragraphs": [
+    "By default, tests of single coefficients (and their confidence intervals) rely on a standard normal distribution, whereas the omnibus test uses a chi-square distribution (see above). Setting test=\"t\" changes this: single-coefficient tests and the confidence intervals then follow a t-distribution on $k-p$ degrees of freedom, and the omnibus test follows an F-distribution on $m$ and $k-p$ degrees of freedom. In these formulas, $k$ is the total number of estimates in the analysis, and $p$ counts all model coefficients, the intercept included when there is one. Setting test=\"knha\" (equivalently, test=\"hksj\") applies the method of Hartung (1999), Sidik and Jonkman (2002), and Knapp and Hartung (2003). This method is called the Knapp-Hartung method or the Hartung-Knapp-Sidik-Jonkman method. It adjusts the coefficients' standard errors to reflect the uncertainty about how large the (residual) heterogeneity is, and it uses t- and F-distributions as just described. Both options thus replace the normal and chi-square distributions. With test=\"adhoc\", the Knapp-Hartung method is used with one restriction: the adjusted standard errors can never fall below the unadjusted ones (see Jackson et al., 2017, section 4.3)."
+   ]
+  },
+  {
+   "heading": "Test for (Residual) Heterogeneity",
+   "paragraphs": [
+    "The function automatically carries out a test for (residual) heterogeneity. In a model without moderators, this is Cochran's $Q$-test (Cochran, 1954). It asks whether the estimates vary more than sampling variability alone would produce, and a significant result points to heterogeneous true effects. In a model with moderators, the test is instead the $Q_E$-test of residual heterogeneity. Here the question is whether the variability left unexplained by the included moderators exceeds what sampling variability alone would produce."
+   ]
+  },
+  {
+   "heading": "Location-Scale Models",
+   "paragraphs": [
+    "The function can also fit 'location-scale models' (Viechtbauer & López-López, 2022). These models allow predictors both for the magnitude of the mean true effect (the 'location') and for the degree of heterogeneity among the true effects (the 'scale'). The model has the form $y_i = \\beta_0 + \\beta_1 x_{i1} + \\beta_2 x_{i2} + \\ldots + \\beta_{p'} x_{ip'} + u_i + \\varepsilon_i$, $u_i \\sim N(0, \\tau_i^2)$, $\\varepsilon_i \\sim N(0, v_i)$, $\\log(\\tau_i^2) = \\alpha_0 + \\alpha_1 z_{i1} + \\alpha_2 z_{i2} + \\ldots + \\alpha_{q'} z_{iq'}$. Here $x_{i1}, \\ldots, x_{ip'}$ hold the values taken by the $p'$ predictors that could influence the magnitude of the mean true effect (with $p = p' + 1$ location coefficients in all, counting the intercept $\\beta_0$), and $z_{i1}, \\ldots, z_{iq'}$ hold the entries for the $q'$ scale variables that could influence the degree of heterogeneity among the true effects (with $q = q' + 1$ scale coefficients in all, counting the intercept $\\alpha_0$). Location variables are given through mods as described above (e.g., mods=\"~ mod1 + mod2 + mod3\"). Scale variables are given through the scale argument (e.g., scale=\"~ var1 + var2 + var3\"). The link between the heterogeneity and the scale variables is a log link, which guarantees that $\\tau_i^2$ is non-negative. R also has an undocumented argument link=\"identity\" for an identity link. It is more likely to cause estimation problems, though, and Julia does not offer it yet. Location and scale coefficients are estimated by maximum likelihood (method=\"ML\") or restricted maximum likelihood (method=\"REML\"). The scale coefficients get an omnibus test as well, conducted as described above, with the att argument choosing which scale coefficients to include."
+   ]
+  }
+ ],
+ "value": {
+  "summary": "An RmaUni struct (R class c(\"rma.uni\",\"rma\")); for location-scale models an RmaLs struct (R class c(\"rma.ls\",\"rma.uni\",\"rma\")), which also gives access to all RmaUni fields. Field names use R's names with '.' replaced by '_' (res.ci_lb). Methods: the fitted model prints like R's print.rma.uni; summary() adds fit statistics (or use fitstats). anova gives full versus reduced model comparisons and Wald-type tests; permutest gives permutation tests; robust gives cluster-robust tests. predict and fitted give predicted values; blup and ranef give best linear unbiased predictions. residuals, rstandard and rstudent give residuals; influence and leave1out give case diagnostics; vif gives variance inflation factors. confint gives a confidence interval for $\\tau^2$ (and for scale coefficients of location-scale models). forest, funnel, radial, labbe, baujat, qqnorm, profile, regplot and plot draw the usual plots. ranktest, regtest, trimfill, hc, tes, fsn and selmodel address publication bias; cumul gives a cumulative meta-analysis. Other extractors: coef, vcov, se, fitstats (logLik, deviance, AIC, BIC), hatvalues and weights.",
+  "fields": [
+   {
+    "r_name": "beta",
+    "native_name": "beta",
+    "description": "estimated coefficients of the model."
+   },
+   {
+    "r_name": "se",
+    "native_name": "se",
+    "description": "standard errors of the coefficients."
+   },
+   {
+    "r_name": "zval",
+    "native_name": "zval",
+    "description": "test statistics of the coefficients."
+   },
+   {
+    "r_name": "pval",
+    "native_name": "pval",
+    "description": "corresponding p-values."
+   },
+   {
+    "r_name": "ci.lb",
+    "native_name": "ci_lb",
+    "description": "lower bound of the confidence intervals for the coefficients."
+   },
+   {
+    "r_name": "ci.ub",
+    "native_name": "ci_ub",
+    "description": "upper bound of the confidence intervals for the coefficients."
+   },
+   {
+    "r_name": "vb",
+    "native_name": "vb",
+    "description": "variance-covariance matrix of the estimated coefficients."
+   },
+   {
+    "r_name": "tau2",
+    "native_name": "tau2",
+    "description": "estimated amount of (residual) heterogeneity. Always 0 when method=\"EE\"."
+   },
+   {
+    "r_name": "se.tau2",
+    "native_name": "se_tau2",
+    "description": "standard error of the estimated amount of (residual) heterogeneity."
+   },
+   {
+    "r_name": "k",
+    "native_name": "k",
+    "description": "number of studies included in the analysis."
+   },
+   {
+    "r_name": "p",
+    "native_name": "p",
+    "description": "number of coefficients in the model (including the intercept)."
+   },
+   {
+    "r_name": "m",
+    "native_name": "m",
+    "description": "number of coefficients included in the omnibus test of moderators."
+   },
+   {
+    "r_name": "QE",
+    "native_name": "QE",
+    "description": "test statistic of the test for (residual) heterogeneity."
+   },
+   {
+    "r_name": "QEp",
+    "native_name": "QEp",
+    "description": "corresponding p-value."
+   },
+   {
+    "r_name": "QM",
+    "native_name": "QM",
+    "description": "test statistic of the omnibus test of moderators."
+   },
+   {
+    "r_name": "QMp",
+    "native_name": "QMp",
+    "description": "corresponding p-value."
+   },
+   {
+    "r_name": "I2",
+    "native_name": "I2",
+    "description": "value of $I^2$. See print for more details."
+   },
+   {
+    "r_name": "H2",
+    "native_name": "H2",
+    "description": "value of $H^2$. See print for more details."
+   },
+   {
+    "r_name": "R2",
+    "native_name": "R2",
+    "description": "value of $R^2$. See print for more details."
+   },
+   {
+    "r_name": "int.only",
+    "native_name": "int_only",
+    "description": "logical that indicates whether the model is an intercept-only model."
+   },
+   {
+    "r_name": "yi, vi, X",
+    "native_name": "yi, vi, X",
+    "description": "the vector of estimates, the corresponding sampling variances, and the model matrix."
+   },
+   {
+    "r_name": "fit.stats",
+    "native_name": "fit_stats",
+    "description": "the log-likelihood, deviance, AIC, BIC, and AICc values under the unrestricted and restricted likelihood."
+   },
+   {
+    "r_name": "...",
+    "native_name": "...",
+    "description": "some additional elements/values."
+   },
+   {
+    "r_name": "alpha",
+    "native_name": "alpha",
+    "description": "(location-scale models) estimated scale coefficients of the model."
+   },
+   {
+    "r_name": "se.alpha",
+    "native_name": "se_alpha",
+    "description": "(location-scale models) standard errors of the coefficients."
+   },
+   {
+    "r_name": "zval.alpha",
+    "native_name": "zval_alpha",
+    "description": "(location-scale models) test statistics of the coefficients."
+   },
+   {
+    "r_name": "pval.alpha",
+    "native_name": "pval_alpha",
+    "description": "(location-scale models) corresponding p-values."
+   },
+   {
+    "r_name": "ci.lb.alpha",
+    "native_name": "ci_lb_alpha",
+    "description": "(location-scale models) lower bound of the confidence intervals for the coefficients."
+   },
+   {
+    "r_name": "ci.ub.alpha",
+    "native_name": "ci_ub_alpha",
+    "description": "(location-scale models) upper bound of the confidence intervals for the coefficients."
+   },
+   {
+    "r_name": "va",
+    "native_name": "va",
+    "description": "(location-scale models) variance-covariance matrix of the estimated coefficients."
+   },
+   {
+    "r_name": "tau2",
+    "native_name": "tau2",
+    "description": "(location-scale models) as above, but now a vector of values."
+   },
+   {
+    "r_name": "q",
+    "native_name": "q",
+    "description": "(location-scale models) number of scale coefficients in the model (including the intercept)."
+   },
+   {
+    "r_name": "QS",
+    "native_name": "QS",
+    "description": "(location-scale models) test statistic of the omnibus test of the scale coefficients."
+   },
+   {
+    "r_name": "QSp",
+    "native_name": "QSp",
+    "description": "(location-scale models) corresponding p-value."
+   },
+   {
+    "r_name": "...",
+    "native_name": "...",
+    "description": "(location-scale models) some additional elements/values."
+   }
+  ]
+ },
+ "sections": [
+  {
+   "heading": "Methods",
+   "paragraphs": [
+    "The results of the fitted model are formatted and printed with the `print` function. If fit statistics should also be given, use `summary` (or use the `fitstats` function to extract them). Full versus reduced model comparisons in terms of fit statistics and likelihood ratio tests can be obtained with `anova`. Wald-type tests for sets of model coefficients or linear combinations thereof can be obtained with the same function. Permutation tests for the model coefficient(s) can be obtained with `permutest`. Tests and confidence intervals based on (cluster) robust methods can be obtained with `robust`.",
+    "Predicted/fitted values can be obtained with `predict` and `fitted`. For best linear unbiased predictions, see `blup` and `ranef`.",
+    "The `residuals`, `rstandard`, and `rstudent` functions extract raw and standardized residuals. Additional model diagnostics (e.g., to determine influential studies) can be obtained with the `influence` function. For models without moderators, leave-one-out diagnostics can also be obtained with `leave1out`. For models with moderators, variance inflation factors can be obtained with `vif`.",
+    "A confidence interval for the amount of (residual) heterogeneity in the random/mixed-effects model can be obtained with `confint`. For location-scale models, `confint` can provide confidence intervals for the scale coefficients.",
+    "Forest, funnel, radial, L'Abbé, and Baujat plots can be obtained with `forest`, `funnel`, `radial`, `labbe`, and `baujat` (radial and L'Abbé plots only for models without moderators). The `qqnorm` function provides normal QQ plots of the standardized residuals. One can also call `plot` on the fitted model object to obtain various plots at once. For random/mixed-effects models, the `profile` function can be used to obtain a plot of the (restricted) log-likelihood as a function of $\\tau^2$. For location-scale models, `profile` draws analogous plots based on the scale coefficients. For models with moderators, `regplot` draws scatter plots / bubble plots, showing the (marginal) relationship between the estimates and a selected moderator from the model.",
+    "Tests for funnel plot asymmetry (which may be indicative of publication bias) can be obtained with `ranktest` and `regtest`. For models without moderators, the `trimfill` method can be used to carry out a trim and fill analysis and `hc` provides a random-effects model analysis that is more robust to publication bias (based on the method by Henmi & Copas, 2010). The test of 'excess significance' can be carried out with the `tes` function. The fail-safe N (based on a file drawer analysis) can be computed using `fsn`. Selection models can be fitted with the `selmodel` function.",
+    "For models without moderators, a cumulative meta-analysis (i.e., adding one observation at a time) can be obtained with `cumul`.",
+    "Other extractor functions include `coef`, `vcov`, `se`, `logLik`, `deviance`, `AIC`, `BIC`, `hatvalues`, and `weights`."
+   ],
+   "source": "R text of the pinned Rd (R function names kept)"
+  }
+ ],
+ "note": "While the HS, HSk, HE, DL, SJ, and GENQ estimators of $\\tau^2$ are based on closed-form solutions, the ML, REML, and EB estimators must be obtained iteratively. For this, the function makes use of the Fisher scoring algorithm, which is robust to poor starting values and usually converges quickly (Harville, 1977; Jennrich & Sampson, 1976). By default, the starting value is set equal to the value of the Hedges (HE) estimator and the algorithm terminates when the change in the estimated value of $\\tau^2$ is smaller than $10^{-5}$ from one iteration to the next. The maximum number of iterations is 100 by default (which should be sufficient in most cases).\n\nA different starting value, threshold, and maximum number of iterations can be specified via the control argument by setting control=(tau2_init=value, threshold=value, maxiter=value). The step length of the Fisher scoring algorithm can also be adjusted by a desired factor with control=(stepadj=value,) (values below 1 will reduce the step length). If the estimate jumps around erratically (or cycles through a few values), decreasing the step length (and increasing the maximum number of iterations) can often help with convergence (e.g., control=(stepadj=0.5, maxiter=1000)).\n\nThe PM, PMM, and GENQM estimators also involve iterative root-finding algorithms. By default, the desired accuracy (tol) is set equal to the machine epsilon raised to the power 0.25 and the maximum number of iterations (maxiter) to 100 (as above). The upper bound of the interval searched (tau2.max) is set to the larger of 100 and 10*mad(yi)^2 (i.e., 10 times the squared median absolute deviation of the estimates). These values can be adjusted with control=(tol=value, maxiter=value, tau2_max=value).\n\nAll of the heterogeneity estimators except SJ can in principle yield negative estimates for the amount of (residual) heterogeneity. However, negative estimates of $\\tau^2$ are outside of the parameter space. For the HS, HSk, HE, DL, and GENQ estimators, negative estimates are therefore truncated to zero. For the ML, REML, and EB estimators, the Fisher scoring algorithm makes use of step halving (Jennrich & Sampson, 1976) to guarantee a non-negative estimate. Finally, for the PM, PMM, and GENQM estimators, the lower bound of the interval searched is set to zero by default. For those brave enough to step into risky territory, there is the option to set the lower bound for all these estimators to some other value besides zero (even a negative one) with control=(tau2_min=value,), but the lowest value permitted is -min(vi) (to ensure that the marginal variances are always non-negative).\n\nThe Hunter-Schmidt estimator for the amount of heterogeneity is defined in Hunter and Schmidt (1990) only in the context of the random-effects model when analyzing correlation coefficients. A general version of this estimator for random- and mixed-effects models not specific to any particular effect size measure is described in Viechtbauer (2005) and Viechtbauer et al. (2015) and is implemented here.\n\nThe Sidik-Jonkman estimator starts with a crude estimate of $\\tau^2$, which is then updated as described in Sidik and Jonkman (2005b, 2007). If, instead of the crude estimate, one wants to use a better a priori estimate, one can do so by passing this value via control=(tau2_init=value,).\n\nIn R, one can also specify a vector of estimators via the method argument (e.g., method=c(\"REML\",\"DL\")), and the estimators are then applied in turn until one converges. In Julia, only the first element of such a vector is used at present.\n\nEstimates with non-positive sampling variances are problematic. If a sampling variance is equal to zero, then its weight will be $1/0$ for equal-effects models when using weighted estimation. Switching to unweighted estimation is a possible solution then. For random/mixed-effects models, some estimators of $\\tau^2$ are undefined when there is at least one sampling variance equal to zero. Other estimators may work, but it may still be necessary to switch to unweighted model fitting, especially when the estimate of $\\tau^2$ converges to zero.\n\nWhen including moderators in the model, it is possible that the model matrix is not of full rank (i.e., there is a linear relationship between the moderator variables included in the model). The function automatically tries to reduce the model matrix to full rank by removing redundant predictors, but if this fails the model cannot be fitted and an error will be issued. Deleting (redundant) moderator variables from the model as needed should solve this problem.\n\nSome general words of caution about the assumptions underlying the models: (1) The sampling variances (i.e., the vi values) are treated as if they are known constants, even though in practice they are usually estimates themselves. This implies that the distributions of the test statistics and corresponding confidence intervals are only exact and have nominal coverage when the within-study sample sizes are large (i.e., when the error in the sampling variance estimates is small). Certain effect size measures (e.g., the arcsine square root transformed risk difference and Fisher's r-to-z transformed correlation coefficient) are based on variance stabilizing transformations that also help to make the assumption of known sampling variances much more reasonable. (2) When fitting a mixed/random-effects model, $\\tau^2$ is estimated and then treated as a known constant thereafter. This ignores the uncertainty in the estimate of $\\tau^2$. As a consequence, the standard errors of the parameter estimates tend to be too small, yielding test statistics that are too large and confidence intervals that are not wide enough. The Knapp and Hartung (2003) adjustment (i.e., using test=\"knha\") can be used to counter this problem, yielding test statistics and confidence intervals whose properties are closer to nominal. (3) Most effect size measures do not have exactly normal sampling distributions as assumed under the various models. However, the normal approximation usually becomes more accurate for most measures as the within-study sample sizes increase. Therefore, sufficiently large within-study sample sizes are (usually) needed to be certain that the tests and confidence intervals have nominal levels/coverage. Again, certain measures (e.g., Fisher's r-to-z transformed correlation coefficient) may be preferable from this perspective as well.\n\nFor location-scale models, model fitting is done via numerical optimization over the model parameters. In R, nlminb() is used by default and many other optimizers can be chosen via control (e.g., optim methods, minqa, nloptr, nlm, dfoptim, ucminf, lbfgsb3c, subplex, BBoptim, Rcgmin, Rvmmin, optimParallel; constrOptim, solnp or alabama when link=\"identity\"). In Julia, a built-in optimizer is used; the choice of optimizer, hessianCtrl and hesspack are not available in Julia yet.\n\nUnder certain circumstances (e.g., when the amount of heterogeneity is very small for certain combinations of values for the scale variables and scale coefficients), the values of the scale coefficients may try to drift towards minus or plus infinity, which can lead to problems with the optimization. One can impose constraints on the scale coefficients via control=(alpha_min=minval, alpha_max=maxval) where minval and maxval are either scalars or vectors of the appropriate length.\n\nFinally, for location-scale models, the standard errors of the scale coefficients are obtained by inverting the Hessian, which is numerically approximated. This may fail, leading to missing values for the standard errors and hence test statistics, p-values, and confidence interval bounds. Even if the Hessian can be approximated and inverted, the standard errors may be unreasonably large when the likelihood surface is very flat around the estimated scale coefficients. This is more likely to happen when $k$ is small and when the amount of heterogeneity is very small under some conditions as defined by the scale coefficients/variables. Setting constraints on the scale coefficients as described above can also help to mitigate this issue.",
+ "references": [
+  "Berkey, C. S., Hoaglin, D. C., Mosteller, F., & Colditz, G. A. (1995). A random-effects regression model for meta-analysis. Statistics in Medicine, 14(4), 395-411. https://doi.org/10.1002/sim.4780140406",
+  "Brannick, M. T., Potter, S. M., Benitez, B., & Morris, S. B. (2019). Bias and precision of alternate estimators in meta-analysis: Benefits of blending Schmidt-Hunter and Hedges approaches. Organizational Research Methods, 22(2), 490-514. https://doi.org/10.1177/1094428117741966",
+  "Cochran, W. G. (1954). The combination of estimates from different experiments. Biometrics, 10(1), 101-129. https://doi.org/10.2307/3001666",
+  "DerSimonian, R., & Laird, N. (1986). Meta-analysis in clinical trials. Controlled Clinical Trials, 7(3), 177-188. https://doi.org/10.1016/0197-2456(86)90046-2",
+  "DerSimonian, R., & Kacker, R. (2007). Random-effects model for meta-analysis of clinical trials: An update. Contemporary Clinical Trials, 28(2), 105-114. https://doi.org/10.1016/j.cct.2006.04.004",
+  "Hardy, R. J. & Thompson, S. G. (1996). A likelihood approach to meta-analysis with random effects. Statistics in Medicine, 15(6), 619-629. https://doi.org/10.1002/(SICI)1097-0258(19960330)15:6<619::AID-SIM188>3.0.CO;2-A",
+  "Hartung, J. (1999). An alternative method for meta-analysis. Biometrical Journal, 41(8), 901-916. https://doi.org/10.1002/(SICI)1521-4036(199912)41:8<901::AID-BIMJ901>3.0.CO;2-W",
+  "Harville, D. A. (1977). Maximum likelihood approaches to variance component estimation and to related problems. Journal of the American Statistical Association, 72(358), 320-338. https://doi.org/10.2307/2286796",
+  "Hedges, L. V. (1983). A random effects model for effect sizes. Psychological Bulletin, 93(2), 388-395. https://doi.org/10.1037/0033-2909.93.2.388",
+  "Hedges, L. V. (1992). Meta-analysis. Journal of Educational Statistics, 17(4), 279-296. https://doi.org/10.3102/10769986017004279",
+  "Hedges, L. V., & Olkin, I. (1985). Statistical methods for meta-analysis. San Diego, CA: Academic Press.",
+  "Henmi, M., & Copas, J. B. (2010). Confidence intervals for random effects meta-analysis and robustness to publication bias. Statistics in Medicine, 29(29), 2969-2983. https://doi.org/10.1002/sim.4029",
+  "Hunter, J. E., & Schmidt, F. L. (1990). Methods of meta-analysis: Correcting error and bias in research findings. Thousand Oaks, CA: Sage.",
+  "Jackson, D., Turner, R., Rhodes, K. & Viechtbauer, W. (2014). Methods for calculating confidence and credible intervals for the residual between-study variance in random effects meta-regression models. BMC Medical Research Methodology, 14, 103. https://doi.org/10.1186/1471-2288-14-103",
+  "Jackson, D., Law, M., Rücker, G., & Schwarzer, G. (2017). The Hartung-Knapp modification for random-effects meta-analysis: A useful refinement but are there any residual concerns? Statistics in Medicine, 36(25), 3923-3934. https://doi.org/10.1002/sim.7411",
+  "Jennrich, R. I., & Sampson, P. F. (1976). Newton-Raphson and related algorithms for maximum likelihood variance component estimation. Technometrics, 18(1), 11-17. https://doi.org/10.2307/1267911",
+  "Knapp, G., & Hartung, J. (2003). Improved tests for a random effects meta-regression with a single covariate. Statistics in Medicine, 22(17), 2693-2710. https://doi.org/10.1002/sim.1482",
+  "Morris, C. N. (1983). Parametric empirical Bayes inference: Theory and applications. Journal of the American Statistical Association, 78(381), 47-55. https://doi.org/10.2307/2287098",
+  "Paule, R. C., & Mandel, J. (1982). Consensus values and weighting factors. Journal of Research of the National Bureau of Standards, 87(5), 377-385. https://doi.org/10.6028/jres.087.022",
+  "Raudenbush, S. W. (2009). Analyzing effect sizes: Random effects models. In H. Cooper, L. V. Hedges, & J. C. Valentine (Eds.), The handbook of research synthesis and meta-analysis (2nd ed., pp. 295-315). New York: Russell Sage Foundation.",
+  "Sidik, K. & Jonkman, J. N. (2002). A simple confidence interval for meta-analysis. Statistics in Medicine, 21(21), 3153-3159. https://doi.org/10.1002/sim.1262",
+  "Sidik, K., & Jonkman, J. N. (2005a). A note on variance estimation in random effects meta-regression. Journal of Biopharmaceutical Statistics, 15(5), 823-838. https://doi.org/10.1081/BIP-200067915",
+  "Sidik, K., & Jonkman, J. N. (2005b). Simple heterogeneity variance estimation for meta-analysis. Journal of the Royal Statistical Society, Series C, 54(2), 367-384. https://doi.org/10.1111/j.1467-9876.2005.00489.x",
+  "Sidik, K., & Jonkman, J. N. (2007). A comparison of heterogeneity variance estimators in combining results of studies. Statistics in Medicine, 26(9), 1964-1981. https://doi.org/10.1002/sim.2688",
+  "Veroniki, A. A., Jackson, D., Viechtbauer, W., Bender, R., Bowden, J., Knapp, G., Kuss, O., Higgins, J. P., Langan, D., & Salanti, G. (2016). Methods to estimate the between-study variance and its uncertainty in meta-analysis. Research Synthesis Methods, 7(1), 55-79. https://doi.org/10.1002/jrsm.1164",
+  "Viechtbauer, W. (2005). Bias and efficiency of meta-analytic variance estimators in the random-effects model. Journal of Educational and Behavioral Statistics, 30(3), 261-293. https://doi.org/10.3102/10769986030003261",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03",
+  "Viechtbauer, W. (2021). Median-unbiased estimators for the amount of heterogeneity in meta-analysis. European Congress of Methodology, Valencia, Spain. https://www.wvbauer.com/lib/exe/fetch.php/talks:2021_viechtbauer_eam_median_tau2.pdf",
+  "Viechtbauer, W., & López-López, J. A. (2022). Location-scale models for meta-analysis. Research Synthesis Methods. 13(6), 697-715. https://doi.org/10.1002/jrsm.1562",
+  "Viechtbauer, W., López-López, J. A., Sánchez-Meca, J., & Marín-Martínez, F. (2015). A comparison of procedures to test for moderators in mixed-effects meta-regression models. Psychological Methods, 20(3), 360-374. https://doi.org/10.1037/met0000023"
+ ],
+ "see_also": [
+  "rma_mh",
+  "rma_peto",
+  "rma_glmm",
+  "rma_mv",
+  "escalc"
+ ],
+ "examples": {
+  "file": "examples/rd/rma.uni.jl",
+  "note": "yi, vi and the escalc data arguments are passed as vectors; data is used for formula strings in mods and scale."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

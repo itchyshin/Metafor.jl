@@ -1,0 +1,81 @@
+{
+ "topic": "weights.rma",
+ "title": "Compute Weights for 'rma' Objects",
+ "r_functions": [
+  "weights.rma.uni",
+  "weights.rma.mh",
+  "weights.rma.peto",
+  "weights.rma.glmm",
+  "weights.rma.mv"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "weights",
+    "r_name": "weights.rma.uni / weights.rma.mh / weights.rma.peto / weights.rma.mv",
+    "signature": "weights(x::Rma; type=\"diagonal\", na_action=\"na.omit\"); weights(x::RmaMv; type=\"diagonal\", na_action=\"na.omit\")"
+   }
+  ]
+ },
+ "description": "Functions that compute the weights the estimates receive during model fitting, for fits of rma_uni, rma_mh, rma_peto, and rma_mv.",
+ "usage": [
+  "weights(x; type=\"diagonal\", na_action=\"na.omit\")"
+ ],
+ "arguments": [
+  {
+   "r_name": "object",
+   "native_name": "x",
+   "default": null,
+   "description": "a fitted model: an RmaUni, RmaMh, RmaPeto or RmaMv object. The method is not (yet) implemented for RmaGlmm objects (an error is thrown).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "type",
+   "native_name": "type",
+   "default": "\"diagonal\"",
+   "description": "character string to specify whether to return only the diagonal of the weight matrix (\"diagonal\") or the entire weight matrix (\"matrix\"). For rma_mv fits, this can also be \"rowsum\" for 'row-sum weights' (for intercept-only models).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "other arguments.",
+   "availability": "not available yet",
+   "note": "Julia has no other arguments here; na_action is explicit."
+  },
+  {
+   "r_name": null,
+   "native_name": "na_action",
+   "default": "\"na.omit\"",
+   "description": "how studies with missing values are handled: \"na.omit\", \"na.exclude\" (pads the result with missing values for the omitted studies), \"na.pass\" or \"na.fail\". This replaces R's global option getOption(\"na.action\").",
+   "availability": "available",
+   "note": "Julia only."
+  }
+ ],
+ "details": [],
+ "value": {
+  "summary": "Either a vector with the diagonal elements of the weight matrix or the entire weight matrix. When only the diagonal elements are returned, they are given in % (and they add up to 100%).\n\nWhen the entire weight matrix is requested, this is always a diagonal matrix for rma_uni, rma_mh and rma_peto fits.\n\nFor rma_mv fits, the structure of the weight matrix depends on the model fitted (i.e., the random effects included and the variance-covariance matrix of the sampling errors) but is often more complex and not just diagonal.\n\nFor intercept-only rma_mv models, one can also take the sum over the rows in the weight matrix, which are actually the weights assigned to the estimates when estimating the model intercept. These weights can be obtained with type=\"rowsum\" (as with type=\"diagonal\", they are also given in %). See https://www.metafor-project.org/doku.php/tips:weights_in_rma.mv_models for a discussion of this.",
+  "fields": []
+ },
+ "sections": [],
+ "note": null,
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03",
+  "Viechtbauer, W. (2021). Model checking in meta-analysis. In C. H. Schmid, T. Stijnen, & I. R. White (Eds.), Handbook of meta-analysis (pp. 219–254). Boca Raton, FL: CRC Press. https://doi.org/10.1201/9781315119403"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mh",
+  "rma_peto",
+  "rma_mv",
+  "influence"
+ ],
+ "examples": {
+  "file": "examples/rd/weights.rma.jl",
+  "note": "The examples of the R help page, translated line by line."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

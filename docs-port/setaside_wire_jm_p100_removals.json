@@ -1,0 +1,32 @@
+{
+ "_note": "20 Dec 2026 (lane jl-merge-p100): stale set-aside entries of records with no unmatched case (found by the wire set check of this merge). Read by gen.jl (merge p100) with the removals of lane jl-p100-a.",
+ "removals": {
+  "SummaryRmaMv": {
+   "reason": "The record has no unmatched case: the case matches R in the rerun of 20 Dec 2026 on local commit 5fedd0e0 (jl-merge-g2-20dec; stored R results, runner and comparison script unchanged), as it did in the published run. The entry is stale and enters no label.",
+   "evidence": [
+    "records/setaside-evidence-p100/removals-jm/evidence-stale-zero-unmatched.tsv",
+    "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-SummaryRmaMv.tsv"
+   ],
+   "cases": {
+    "SummaryRmaMv_fresh": [
+     "summary/MV_long_two"
+    ]
+   }
+  },
+  "confint_rma_mv": {
+   "reason": "The record has no unmatched case: the case matches R in the rerun of 20 Dec 2026 on local commit 5fedd0e0 (jl-merge-g2-20dec; stored R results, runner and comparison script unchanged), as it did in the published run. The entry is stale and enters no label.",
+   "evidence": [
+    "records/setaside-evidence-p100/removals-jm/evidence-stale-zero-unmatched.tsv",
+    "records/setaside-evidence-12dec/jl-setaside-R1-13dec/evidence-confint_rma_mv.tsv"
+   ],
+   "cases": {
+    "confint_rma_mv_objects_fresh": [
+     "cmv/MV_ber_un-all",
+     "cmv/MV_ber_un-r1",
+     "cmv/MV_ber_un_ml-r1",
+     "cmv/MV_long_two-t1"
+    ]
+   }
+  }
+ }
+}

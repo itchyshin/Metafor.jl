@@ -1,0 +1,124 @@
+{
+  "name": "dat.bakdash2021",
+  "title": "Dataset on Situation Awareness and Task Performance Associations",
+  "description": "Results from 77 papers with 678 effects evaluating associations among measures of situation awareness and task performance.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.bakdash2021.csv",
+  "nrow": 678,
+  "ncol": 12,
+  "columns": [
+    {
+      "name": "Author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "paper author(s)",
+      "n_missing": 0
+    },
+    {
+      "name": "Year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "year of paper publication",
+      "n_missing": 0
+    },
+    {
+      "name": "Title",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "title of paper",
+      "n_missing": 0
+    },
+    {
+      "name": "DOI",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "digital object identifier (DOI)",
+      "n_missing": 159
+    },
+    {
+      "name": "DTIC.link",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "permanent link for Defense Technical Information Collection (DITC) reports; see: https://www.dtic.mil",
+      "n_missing": 501
+    },
+    {
+      "name": "SA.measure.type",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "type of SA measure",
+      "n_missing": 0
+    },
+    {
+      "name": "Sample.size",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "reported sample size",
+      "n_missing": 0
+    },
+    {
+      "name": "Sample.size.stats",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "reported sample size based on reported statistics (this reflects excluded participants)",
+      "n_missing": 0
+    },
+    {
+      "name": "es.z",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "z-transformed correlation coefficient; includes ghost results (disclosed and undisclosed non-significant effects not reported in detail) imputed using the draw method described in Bakdash et al. (2021a)",
+      "n_missing": 0
+    },
+    {
+      "name": "vi.z",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "variance for z-transformed correlation (calculated using Sample.size.stats, not Sample.size)",
+      "n_missing": 0
+    },
+    {
+      "name": "SampleID",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "unique identifier for each experiment/study",
+      "n_missing": 0
+    },
+    {
+      "name": "Outcome",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "unique value for each effect size",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["psychology", "human factors", "engineering", "correlation coefficients", "multilevel models", "multivariate models", "cluster-robust inference"],
+  "details": "The dataset contains behavioral experiments from 77 papers/79 studies with a total of 678 effects, evaluating associations among measures of situation awareness (\"knowing what is going on\") and task performance. Examples of situation awareness include knowledge of current vehicle speed in a simulated driving task and location and heading of aircraft in a simulated air traffic control task. Corresponding examples of task performance include \"the number of collisions in a simulated driving task\" and \"subject matter expert rating of conflict management in a simulated air control task\" (Bakdash et al. 2021a, p. 2). This dataset and the 'Examples' are a highly simplified version of the data and code in Bakdash et al. (2021b; 2021c). The journal article by Bakdash et al. (2021a) describes the systematic review and meta-analysis in detail.\n\nThis dataset is used to illustrate multilevel multivariate meta-analytic models for the overall pooled effect and pooled effects by situation awareness measure. We also adjust meta-analytic models using cluster-robust variance estimation / cluster-robust inference with the robust function in metafor. Results are shown graphically in a customized forest plot with a prediction interval (estimated plausible range of individual effects). Last, we create a table summarizing the estimated meta-analytic heterogeneity parameters.\n\nThe meta-analytic results show most pooled effect sizes in the positive medium range or less. There was also substantial meta-analytic heterogeneity (estimated systematic variance in true effects), nearing the magnitude of the overall pooled effect. We interpret the meta-analytic results as situation awareness typically having limited validity for task performance (i.e., good situation awareness does not tend to have strong probabilistic links with good performance and vice-versa). More formally, measures of situation awareness do not generally and meaningfully capture cognitive processes and other relevant factors underlying task performance.\n\nRun-Time:\n\nThe code run-time can be greatly sped-up using a linear algebra library with R that makes use of multiple CPU cores. See: https://www.metafor-project.org/doku.php/tips:speeding_up_model_fitting. To measure the run-time, uncomment these three lines: start.time <- Sys.time(), end.time <- Sys.time(), and end.time - start.time. Run-times on Windows 10 x64 with the Intel Math Kernel Library are:\n| CPU | Run-Time (Minutes)\n| i7-11850H | 2.49\n| i7-4770 | 5.38",
+  "source": "Bakdash, J. Z., Marusich, L. R., Cox, K. R., Geuss, M. N., Zaroukian, E. G., & Morris, K. M. (2021b). The validity of situation awareness for performance: A meta-analysis (Code Ocean Capsule). https://doi.org/10.24433/CO.1682542.v4\n\nBakdash, J. Z., Marusich, L. R., Cox, K. R., Geuss, M. N., Zaroukian, E. G., & Morris, K. M. (2021c). The validity of situation awareness for performance: A meta-analysis (Systematic Review, Data, and Code). https://doi.org/10.17605/OSF.IO/4K7ZV",
+  "source_rd": "\\source{\n   Bakdash, J. Z., Marusich, L. R., Cox, K. R., Geuss, M. N., Zaroukian, E. G., & Morris, K. M. (2021b). The validity of situation awareness for performance: A meta-analysis (Code Ocean Capsule). \\verb{https://doi.org/10.24433/CO.1682542.v4}\n\n   Bakdash, J. Z., Marusich, L. R., Cox, K. R., Geuss, M. N., Zaroukian, E. G., & Morris, K. M. (2021c). The validity of situation awareness for performance: A meta-analysis (Systematic Review, Data, and Code). \\verb{https://doi.org/10.17605/OSF.IO/4K7ZV}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

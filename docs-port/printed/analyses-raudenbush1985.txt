@@ -1,0 +1,64 @@
+#AUGMENTED
+[0.08370823528264279] 0.018826348055841883
+[0.1941601331022608, -0.015743025540077827] 7.509448772821592 40.63339856899366
+[0.1941601331022608, 0.13118803094194947, 0.036729877701482526, -0.12070037769929574] [-0.04739910848317125, -0.09855869508411433, -0.1913920979916047, -0.38731847289505733] [0.43571937468769284, 0.36093475696801325, 0.26485185339456974, 0.14591771749646582]
+[0.054337419381520806, 0.10060912856110345, -0.006425260606143041] [0.1072957932815174, -0.048998119404693515, -0.11498014668282383]
+# fit
+
+Random-Effects Model (k = 19; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0188 (SE = 0.0155)
+tau (square root of estimated tau^2 value):      0.1372
+I^2 (total heterogeneity / total variability):   41.86%
+H^2 (total variability / sampling variability):  1.72
+
+Test for Heterogeneity:
+Q(df = 18) = 35.8295, p-val = 0.0074
+
+Model Results:
+
+estimate      se    zval    pval    ci.lb   ci.ub    
+  0.0837  0.0516  1.6208  0.1051  -0.0175  0.1849    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_w
+
+Mixed-Effects Model (k = 19; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0112 (SE = 0.0128)
+tau (square root of estimated tau^2 value):             0.1057
+I^2 (residual heterogeneity / unaccounted variability): 29.40%
+H^2 (unaccounted variability / sampling variability):   1.42
+R^2 (amount of heterogeneity accounted for):            40.63%
+
+Test for Residual Heterogeneity:
+QE(df = 17) = 27.6730, p-val = 0.0489
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 7.5094, p-val = 0.0061
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb    ci.ub     
+intrcpt    0.1942  0.0633   3.0649  0.0022   0.0700   0.3183  ** 
+mods      -0.0157  0.0057  -2.7403  0.0061  -0.0270  -0.0045  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# pr
+
+     pred     se   ci.lb  ci.ub   pi.lb  pi.ub 
+1  0.1942 0.0633  0.0700 0.3183 -0.0474 0.4357 
+2  0.1312 0.0506  0.0319 0.2304 -0.0986 0.3609 
+3  0.0367 0.0487 -0.0587 0.1322 -0.1914 0.2649 
+4 -0.1207 0.0856 -0.2885 0.0471 -0.3873 0.1459 
+
+
+

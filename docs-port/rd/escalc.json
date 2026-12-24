@@ -1,0 +1,812 @@
+{
+ "topic": "escalc",
+ "title": "Calculate Effect Sizes and Outcome Measures",
+ "r_functions": [
+  "escalc"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "escalc",
+    "r_name": "escalc",
+    "signature": "escalc(measure=nothing; yi=nothing, vi=nothing, sei=nothing, data=nothing, slab=nothing, flip=nothing, subset=nothing, include=nothing, add=nothing, to=\"only0\", drop00=false, vtype=\"LS\", correct=true, cutoff=nothing, var_names=[\"yi\", \"vi\"], add_measure=false, append=true, replace=true, digits=nothing, addyi=nothing, addvi=nothing, onlyo1=nothing, kwargs...)"
+   }
+  ]
+ },
+ "description": "Computes a wide range of effect sizes or outcome measures that meta-analyses often rely on, along with the sampling variances that belong to them.",
+ "usage": [
+  "escalc(measure=nothing; yi=nothing, vi=nothing, sei=nothing, data=nothing, slab=nothing, flip=nothing, subset=nothing, include=nothing, add=nothing, to=\"only0\", drop00=false, vtype=\"LS\", correct=true, cutoff=nothing, var_names=[\"yi\", \"vi\"], add_measure=false, append=true, replace=true, digits=nothing, addyi=nothing, addvi=nothing, onlyo1=nothing, kwargs...)"
+ ],
+ "arguments": [
+  {
+   "r_name": "measure",
+   "native_name": "measure",
+   "default": "nothing",
+   "description": "a character string to specify which effect size or outcome measure should be calculated (e.g., `\"SMD\"`, `\"ZCOR\"`, `\"OR\"`). See 'Details' for possible options and how the data needed to compute the selected effect size or outcome measure should then be specified (i.e., which of the following arguments need to be used).",
+   "availability": "available",
+   "note": "Julia: `measure` is the first positional argument; all other arguments are keywords. If `measure` is `nothing` and `yi` is given, `\"GEN\"` is assumed."
+  },
+  {
+   "r_name": "ai",
+   "native_name": "ai",
+   "default": "nothing",
+   "description": "vector with the 2 × 2 table frequencies (upper left cell).",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "bi",
+   "native_name": "bi",
+   "default": "nothing",
+   "description": "vector with the 2 × 2 table frequencies (upper right cell).",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "ci",
+   "native_name": "ci",
+   "default": "nothing",
+   "description": "vector with the 2 × 2 table frequencies (lower left cell).",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "di",
+   "native_name": "di",
+   "default": "nothing",
+   "description": "vector with the 2 × 2 table frequencies (lower right cell).",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "n1i",
+   "native_name": "n1i",
+   "default": "nothing",
+   "description": "vector with the group sizes or row totals (first group/row).",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "n2i",
+   "native_name": "n2i",
+   "default": "nothing",
+   "description": "vector with the group sizes or row totals (second group/row).",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "x1i",
+   "native_name": "x1i",
+   "default": "nothing",
+   "description": "vector with the number of events (first group).",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "x2i",
+   "native_name": "x2i",
+   "default": "nothing",
+   "description": "vector with the number of events (second group).",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "t1i",
+   "native_name": "t1i",
+   "default": "nothing",
+   "description": "vector with the total person-times (first group).",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "t2i",
+   "native_name": "t2i",
+   "default": "nothing",
+   "description": "vector with the total person-times (second group).",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "m1i",
+   "native_name": "m1i",
+   "default": "nothing",
+   "description": "vector with the means (first group or time point).",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "m2i",
+   "native_name": "m2i",
+   "default": "nothing",
+   "description": "vector with the means (second group or time point).",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "sd1i",
+   "native_name": "sd1i",
+   "default": "nothing",
+   "description": "vector with the standard deviations (first group or time point).",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "sd2i",
+   "native_name": "sd2i",
+   "default": "nothing",
+   "description": "vector with the standard deviations (second group or time point).",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "xi",
+   "native_name": "xi",
+   "default": "nothing",
+   "description": "vector with the frequencies of the event of interest.",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "mi",
+   "native_name": "mi",
+   "default": "nothing",
+   "description": "vector with the frequencies of the complement of the event of interest or the group means.",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "ri",
+   "native_name": "ri",
+   "default": "nothing",
+   "description": "vector with the raw correlation coefficients.",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "ti",
+   "native_name": "ti",
+   "default": "nothing",
+   "description": "vector with the total person-times or t-test statistics.",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "fi",
+   "native_name": "fi",
+   "default": "nothing",
+   "description": "vector with the F-test statistics.",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "pi",
+   "native_name": "pi",
+   "default": "nothing",
+   "description": "vector with the (signed) p-values.",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "sdi",
+   "native_name": "sdi",
+   "default": "nothing",
+   "description": "vector with the standard deviations.",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "r2i",
+   "native_name": "r2i",
+   "default": "nothing",
+   "description": "vector with the $R^2$ values.",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "mini",
+   "native_name": "mini",
+   "default": "nothing",
+   "description": "vector with the minimum values.",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "maxi",
+   "native_name": "maxi",
+   "default": "nothing",
+   "description": "vector with the maximum values.",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "ni",
+   "native_name": "ni",
+   "default": "nothing",
+   "description": "vector with the sample/group sizes.",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`. Julia: passed as a keyword argument (for example `ai=...`); it is collected through `kwargs...` and has no declared default."
+  },
+  {
+   "r_name": "yi",
+   "native_name": "yi",
+   "default": "nothing",
+   "description": "vector with the effect size estimates.",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`."
+  },
+  {
+   "r_name": "vi",
+   "native_name": "vi",
+   "default": "nothing",
+   "description": "vector with the corresponding sampling variances.",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`."
+  },
+  {
+   "r_name": "sei",
+   "native_name": "sei",
+   "default": "nothing",
+   "description": "vector with the corresponding standard errors.",
+   "availability": "available",
+   "note": "Julia: a Vector (elements may be `missing`), or a Symbol naming a column of `data`."
+  },
+  {
+   "r_name": "data",
+   "native_name": "data",
+   "default": "nothing",
+   "description": "optional data frame containing the variables given to the arguments above.",
+   "availability": "available",
+   "note": "Julia: a NamedTuple or Dict of columns, an EsFrame, or an Escalc object. Arguments given as Symbols are looked up as column names of `data`. A DataFrame can be passed after conversion to a NamedTuple, for example `(; pairs(eachcol(df))...)`."
+  },
+  {
+   "r_name": "slab",
+   "native_name": "slab",
+   "default": "nothing",
+   "description": "optional vector with labels for the studies.",
+   "availability": "available",
+   "note": "Julia: a Vector, or a Symbol naming a column of `data`."
+  },
+  {
+   "r_name": "flip",
+   "native_name": "flip",
+   "default": "nothing",
+   "description": "optional logical to indicate whether to flip the sign of the estimates. Can also be a vector. Can also be a numeric vector to specify a multiplier.",
+   "availability": "available",
+   "note": "Julia: true/false, a Vector of Bools or multipliers, or a Symbol naming a column of `data`."
+  },
+  {
+   "r_name": "subset",
+   "native_name": "subset",
+   "default": "nothing",
+   "description": "optional (logical or numeric) vector to specify the subset of studies that will be included in the data frame returned by the function.",
+   "availability": "available",
+   "note": "Julia: an integer vector or range (1-based, negative values exclude studies) or a Bool vector of length k."
+  },
+  {
+   "r_name": "include",
+   "native_name": "include",
+   "default": "nothing",
+   "description": "optional (logical or numeric) vector to specify the subset of studies for which the measure should be calculated. See the 'Value' section for more details.",
+   "availability": "available",
+   "note": "Julia: an integer vector or range (1-based) or a Bool vector of length k."
+  },
+  {
+   "r_name": "add",
+   "native_name": "add",
+   "default": "nothing",
+   "description": "a non-negative number to specify the amount to add to zero cells, counts, or frequencies. See 'Details' and 'Note'.",
+   "availability": "available",
+   "note": "Julia: the default `nothing` means 1/2, or 0 for the measures listed in 'Note'."
+  },
+  {
+   "r_name": "to",
+   "native_name": "to",
+   "default": "\"only0\"",
+   "description": "a character string to specify when the values under `add` should be added (either `\"all\"`, `\"only0\"`, `\"if0all\"`, or `\"none\"`). See 'Details'.",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": "drop00",
+   "native_name": "drop00",
+   "default": "false",
+   "description": "logical to specify whether studies with no cases/events (or only cases) in both groups should be dropped when calculating the estimates. See 'Details'.",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": "vtype",
+   "native_name": "vtype",
+   "default": "\"LS\"",
+   "description": "a character string to specify the type of sampling variances to calculate. Can also be a vector. See 'Details'.",
+   "availability": "available",
+   "note": "Julia: a String, or a Vector of Strings with one entry per study."
+  },
+  {
+   "r_name": "correct",
+   "native_name": "correct",
+   "default": "true",
+   "description": "logical to specify whether a bias correction should be applied to the estimates (the default is `true`).",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": "cutoff",
+   "native_name": "cutoff",
+   "default": "nothing",
+   "description": "optional numeric value to adjust the cutoff for flagging large estimates. See 'Details'.",
+   "availability": "available",
+   "note": "Julia: `nothing` (the default) uses the cutoff 2 for the SMD measures; `cutoff=missing` (or `NaN`) skips the check."
+  },
+  {
+   "r_name": "var.names",
+   "native_name": "var_names",
+   "default": "[\"yi\", \"vi\"]",
+   "description": "character vector with two elements to specify the name of the variable for the estimates and the name of the variable for the corresponding sampling variances (the defaults are `\"yi\"` and `\"vi\"`).",
+   "availability": "available",
+   "note": "Julia: a Vector of Strings."
+  },
+  {
+   "r_name": "add.measure",
+   "native_name": "add_measure",
+   "default": "false",
+   "description": "logical to specify whether a variable should be added to the data frame (with default name `\"measure\"`) that indicates the type of measure computed. When using this option, `var_names` can have a third element to change this variable name.",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": "append",
+   "native_name": "append",
+   "default": "true",
+   "description": "logical to specify whether the data frame provided via the `data` argument should be returned together with the estimates and corresponding sampling variances (the default is `true`).",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": "replace",
+   "native_name": "replace",
+   "default": "true",
+   "description": "logical to specify whether existing values for `yi` and `vi` in the data frame should be replaced. Only relevant when `append=true` and the data frame already contains the `yi` and `vi` variables. If `replace=true` (the default), all of the existing values will be overwritten. If `replace=false`, only `missing` values will be replaced. See the 'Value' section for more details.",
+   "availability": "available",
+   "note": null
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is 4. Note that the values are stored without rounding in the returned object. See also misc-options for further details on how to control the number of digits in the output.",
+   "availability": "available",
+   "note": "Julia: an integer, or a Dict or NamedTuple of digits for the different parts of the output, as in R."
+  },
+  {
+   "r_name": "...",
+   "native_name": "kwargs...",
+   "default": null,
+   "description": "other arguments.",
+   "availability": "available",
+   "note": "Julia: further keywords are collected in `kwargs...`; the column arguments (`ai` to `ni`) arrive this way. Unknown keywords are ignored with a warning, and `formula` or `weights` raise an error because the formula interface has been removed."
+  },
+  {
+   "r_name": "onlyo1",
+   "native_name": "onlyo1",
+   "default": "nothing",
+   "description": "logical to specify whether, for the 2 × 2 table measures, the value of `add` should be added only to the cells `ai` and `ci` (i.e., the cells for outcome 1). The default is false.",
+   "availability": "available",
+   "note": "In R this argument is accepted through `...` and is not listed on the help page; here it is a keyword argument, and nothing means false."
+  },
+  {
+   "r_name": "addyi",
+   "native_name": "addyi",
+   "default": "nothing",
+   "description": "logical to specify whether the adjustment via `add` should be used when computing the estimates of the 2 × 2 table, event count and proportion measures. The default is true.",
+   "availability": "available",
+   "note": "In R this argument is accepted through `...` and is not listed on the help page; here it is a keyword argument, and nothing means true."
+  },
+  {
+   "r_name": "addvi",
+   "native_name": "addvi",
+   "default": "nothing",
+   "description": "logical to specify whether the adjustment via `add` should be used when computing the sampling variances of the 2 × 2 table, event count and proportion measures. The default is true.",
+   "availability": "available",
+   "note": "In R this argument is accepted through `...` and is not listed on the help page; here it is a keyword argument, and nothing means true."
+  }
+ ],
+ "details": [
+  "The relevant results of every study have to be turned into numbers that can be pooled and compared before a meta-analysis is possible. Which effect size or 'outcome measure' is appropriate depends on (a) what the meta-analysis is meant to achieve, (b) which designs and types of studies it includes, and (c) what information those studies report. The `escalc` function computes any of the measures described below.",
+  "The measure to be calculated is chosen with `measure`, which is a character string (the available options are listed further below). Arguments `ai` through `ni` carry the information that the chosen measure is calculated from, and which of them are required depends on the measure chosen. Variables can also be taken from `data`, which can be given as an Escalc, EsFrame, Dict or NamedTuple object. The arguments then name the variables as Symbols, e.g. `ai=:tpos`. Zero values among the counts or frequencies sometimes call for special treatment, and `add`, `to`, and `drop00` may be needed then (see below). Finally, `vtype` decides how the sampling variances are computed (this is also explained below).",
+  "The measures available in `escalc` can be sorted into groups, which gives some structure to the list. A measure can be used to:",
+  "(1) contrast two independent (either experimentally created or naturally occurring) groups,\n(2) describe the direction and strength of the association between two variables,\n(3) summarize some characteristic or attribute of individual groups, or\n(4) quantify change within a single group or the difference between two matched/paired samples.",
+  "Where it makes sense, the measures can be subdivided again by the nature of whatever the individual studies assessed (a characteristic, response, or dependent variable). This variable is:",
+  "(a) a quantitative variable (e.g., amount of depression as assessed by a rating scale),\n(b) a dichotomous (binary) variable (e.g., remission versus no remission),\n(c) a count of events per time unit (e.g., number of migraines per year), or\n(d) a mix of the types above.",
+  "These number and letter codes (also combined) serve as labels below, so that a measure suited to a given meta-analysis is quick to find. Searching for `(1b)`, for example, locates measures for the difference between two groups on a dichotomous variable, and searching for `(2a)` locates measures that quantify how two quantitative variables are associated.",
+  {
+   "heading": "(1) Measures for Two-Group Comparisons",
+   "level": 2,
+   "paragraphs": [
+    "Many meta-analyses pool studies that compare two groups. Researchers may form the groups themselves (e.g., treatment and control groups produced by random assignment), or the groups may exist in nature. Examples of natural groups are men and women, employees under high versus low stress, people, animals or plants that were exposed to an environmental risk factor versus ones that were not, and patients versus controls."
+   ]
+  },
+  {
+   "heading": "(1a) Measures for Quantitative Variables",
+   "level": 3,
+   "paragraphs": [
+    "Studies that measure the response or dependent variable on a quantitative scale usually give descriptive statistics for each group, typically the mean and the standard deviation of the observations. Some studies instead report the median, the minimum and maximum, and the quartiles. `conv_fivenum` can be used to turn such statistics into estimates of the means and standard deviations. A study comparing two groups on a variable of this kind has the following data layout:",
+    "| | mean | standard deviation | group size |\n|---|---|---|---|\n| group 1 | `m1i` | `sd1i` | `n1i` |\n| group 2 | `m2i` | `sd2i` | `n2i` |",
+    "Here `m1i` and `m2i` are the observed group means, `sd1i` and `sd2i` the observed standard deviations, and `n1i` and `n2i` the numbers of individuals in the two groups.",
+    "**Measures for Differences in Central Tendency**",
+    "Often the main question is how the central tendency of the two groups differs. Three measures suit this question in meta-analyses of such studies: the standardized mean difference, the ratio of means on the log scale (the so-called log 'response ratio'), and the raw mean difference.",
+    "These are the values that `measure` accepts:",
+    "- `\"MD\"` for the *raw mean difference* (e.g., Borenstein, 2009),\n- `\"SMD\"` for the *standardized mean difference* (Hedges, 1981),\n- `\"SMDH\"` for the *standardized mean difference* with heteroscedastic population variances in the two groups (Bonett, 2008, 2009),\n- `\"SMD1\"` for the *standardized mean difference* where the mean difference is divided by the standard deviation of the second group (and `\"SMD1H\"` for the same but with heteroscedastic population variances),\n- `\"ROM\"` for the *log transformed ratio of means* (Hedges et al., 1999; Lajeunesse, 2011),\n- `\"POMPMD\"` for the *difference of POMP means*.",
+    "The raw mean difference equals $(\\text{m1i}-\\text{m2i})$ and the standardized mean difference equals $(\\text{m1i}-\\text{m2i})/\\text{sdi}$. With `measure=\"SMD\"`, $\\text{sdi} = \\sqrt{\\frac{(\\text{n1i}-1)\\text{sd1i}^2 + (\\text{n2i}-1)\\text{sd2i}^2}{\\text{n1i}+\\text{n2i}-2}}$ pools the standard deviations of the two groups (this assumes homoscedastic population variances). With `measure=\"SMDH\"`, $\\text{sdi} = \\sqrt{\\frac{\\text{sd1i}^2 + \\text{sd2i}^2}{2}}$ takes the square root of the mean variance of the two groups, which allows heteroscedastic population variances. With `measure=\"SMD1\"` and `measure=\"SMD1H\"`, $\\text{sdi} = \\text{sd2i}$ (for `measure=\"SMD1\"`, only `sd2i` has to be given and `sd1i` is ignored).",
+    "With `measure=\"SMD\"`, the function corrects automatically for the positive bias of the standardized mean difference (that is, of a Cohen's d value), so the result is Hedges' g (Hedges, 1981). The analogous correction applies to `measure=\"SMDH\"` (Bonett, 2009), `measure=\"SMD1\"` (Hedges, 1981), and `measure=\"SMD1H\"`. Setting `correct=false` turns these corrections off.",
+    "With `measure=\"ROM\"`, the function works with the log of the ratio of means, $\\log(\\text{m1i}/\\text{m2i})$. Taking the log makes the measure symmetric around 0 and brings its sampling distribution closer to normality. As a consequence, the measure is undefined if `m1i` and `m2i` have opposite signs. (It is in fact meant for ratio scale measurements, for which both means ought to be positive anyway.) Unless `correct=false`, a bias correction is applied to this measure too (Lajeunesse, 2015, equation 8).",
+    "With `measure=\"POMPMD\"`, the arguments `mini` and `maxi` must supply the lowest and highest values that the measurements can theoretically take (not the observed ones!). Both group means are converted with them into percent of maximum possible (POMP) means (Cohen et al. 1999), and these are then handled as described for `measure=\"MD\"`.",
+    "In some studies, the means and standard deviations may simply not be provided. For those, `measure=\"SMD\"` can recover the standardized mean differences from other inputs. Cohen's d values (standardized mean differences) that studies report directly can be given via `di`. Use `ri` for point-biserial correlations, i.e., correlations between the quantitative response/dependent variable and the group dummy variable. For t-statistics of an independent samples (Student's) t-test, use `ti`. The standardized mean differences then take on the sign that these inputs have. If just the two-sided p-values of the t-tests are available, `pi` accepts them, and they are converted to t-statistics and then to standardized mean differences. A two-sided p-value cannot tell whether the test statistic is positive or negative, and therefore cannot tell this about the standardized mean difference either. For this reason, p-values may be entered with a negative sign, and that sign is then given to the results (e.g., `escalc(\"SMD\"; pi=-0.018, n1i=20, n2i=20)` gives `-0.7664`, a negative standardized mean difference). The tips page [here](https://www.metafor-project.org/doku.php/tips:assembling_data_smd) illustrates the use of `di`, `ti`, and `pi` in more detail.",
+    "For `measure=\"MD\"`, `vtype` accepts `\"LS\"` (the default) and `\"HO\"`. `\"LS\"` does not assume homoscedasticity when computing the sampling variances, i.e., it lets the real variances of the measurements differ between group 1 and group 2 inside each study. `\"HO\"` assumes they are equal (equations 12.5 and 12.3 in Borenstein, 2009, respectively). For `measure=\"SMD\"`, six values of `vtype` are available. `vtype=\"LS\"` (the default) is the usual large-sample approximation (equation 8 in Hedges, 1982). `vtype=\"LS2\"` follows Borenstein (2009; equation 12.17). `vtype=\"LS3\"` does what Revman does (equation 14 in Lin & Aloe, 2020). `vtype=\"UB\"` returns unbiased estimates of the sampling variances (equation 9 in Hedges, 1983). `vtype=\"AV\"` applies the usual large-sample approximation, but with the equation fed the Hedges' g values, averaged with sample sizes as weights. `vtype=\"H0\"` computes the sampling variances assuming the null hypothesis holds, i.e., that all true standardized mean differences are zero. The same values work for `measure=\"SMD1\"`. For `measure=\"ROM\"`, five values are available. `vtype=\"LS\"` (the default) is the usual large-sample approximation (equation 1 in Hedges et al., 1999). `vtype=\"HO\"` assumes homoscedasticity (the unnumbered equation after equation 1 in Hedges et al., 1999). `vtype=\"LS2\"` is based on the second-order Taylor expansion (equation 9 in Lajeunesse, 2015). `vtype=\"AV\"` assumes that the coefficient of variation is homoscedastic within each group across studies, and `vtype=\"AVHO\"` assumes it for both groups across studies. Nakagawa et al. (2023) give details on these last two options and on their advantages.",
+    "Example data for this type of measure are in the datasets `dat.normand1999`, `dat.curtis1998`, and `dat.gibson2002`.",
+    "**Measures for Variability Differences**",
+    "Groups may differ in their variability as well. Comparing the standard deviations of the groups via their log transformed ratio (the 'variability ratio') addresses this (Nakagawa et al., 2015). When differences in mean levels should also be accounted for, the coefficients of variation of the groups can be compared through their log transformed ratio (the 'coefficient of variation ratio'), which is an option as well (Nakagawa et al., 2015). Here `measure` can be set to:",
+    "- `\"VR\"` for the *log transformed variability ratio*,\n- `\"CVR\"` for the *log transformed coefficient of variation ratio*.",
+    "`\"VR\"` is computed as $\\log(\\text{sd1i}/\\text{sd2i})$, so only `sd1i`, `sd2i`, `n1i`, and `n2i` are needed (`m1i` and `m2i` play no role). `\"CVR\"` is computed as $\\log\\left(\\left(\\text{sd1i}/\\text{m1i}\\right) \\middle/ \\left(\\text{sd2i}/\\text{m2i}\\right) \\right)$. Both measures receive a bias correction (Senior et al., 2020, equations 5 and 6) unless `correct=false`. With `vtype=\"LS\"` (the default), the sampling variances come from equations 11 and 13 of Senior et al. (2020) for `\"VR\"` and `\"CVR\"`, respectively. With `vtype=\"LS2\"`, equations 15 and 16 are used instead, which rest on second-order Taylor expansions (with a slight correction: the third and sixth term are multiplied by 1/2).",
+    "**Measures for Stochastic Superiority**",
+    "The 'common language effect size' (CLES) (McGraw & Wong, 1992) offers another way to express the difference between two groups. It estimates $P(X > Y)$, i.e., how likely a person drawn at random from the first group is to have a higher response value than a person drawn at random from the second group. When $X$ and $Y$ may tie, the measure is defined as $P(X > Y) + \\frac{1}{2} P(X = Y)$. The same quantity is the AUC (area under the curve) of a receiver operating characteristic (ROC) curve, for example when evaluating a diagnostic test or, more generally, a binary classifier, and it is the 'concordance probability' (or c-statistic). It is also directly related to the $U$ statistic that the Mann-Whitney U test uses ($\\text{CLES} = U / (n_1 \\times n_2)$).",
+    "When CLES/AUC values are available together with their sampling variances (or standard errors), they can be meta-analyzed directly, for example with `rma_uni`. In practice, however, studies are likely to give just a CLES/AUC value together with group sizes. For that situation, give the values via `ai` and the group sizes via `n1i` and `n2i`, and set `measure=\"CLES\"` (or equivalently `measure=\"AUC\"`). `vtype=\"LS\"` (the default) yields sampling variances as in Newcombe (2006) (method 4), where `(n1i-1)(n2i-1)` is used in the denominator, as Cho et al. (2019) suggested. With `vtype=\"LS2\"`, they are computed as in Hanley and McNeil (1982; equations 1 and 2), again with `(n1i-1)(n2i-1)` in the denominator. Should the proportion of tied values happen to be known (an unlikely case), it can be passed via `mi`, and the adjustment described by Cho et al. (2019) is then applied too.",
+    "Assuming normal data in each group (the so-called binormal model), means and standard deviations are enough to estimate the CLES/AUC values. Use `measure=\"CLESN\"` (or equivalently `measure=\"AUCN\"`), with the means in `m1i` and `m2i`, the standard deviations in `sd1i` and `sd2i`, and the group sizes in `n1i` and `n2i`. With `vtype=\"LS\"` (the default), the sampling variances come from the large-sample approximation derived with the delta method (equation 3 and equation 4 in Goddard & Hinberg, 1990, with `n1i-1` and `n2i-1` in the denominators). Equation 3 needs a correction, because the plus sign before the last term in braces ought to be a multiplication sign. Neither the CLES/AUC values nor their sampling variances rely on equal variances in the two groups. With `vtype=\"HO\"`, in contrast, equal variances are assumed, which affects how the CLES/AUC values are calculated too. As with `measure=\"SMD\"`, standardized mean differences can be given via `di`, t-statistics of an independent samples t-test via `ti`, and/or signed two-sided p-values of the t-tests via `pi`. Each of them can be turned into a CLES/AUC value (which automatically assumes homoscedasticity). Binormal model CLES/AUC values can be specified directly via `ai` as well. Unless the matching `sd1i` and `sd2i` values are also given, homoscedasticity is then assumed for the sampling variances."
+   ]
+  },
+  {
+   "heading": "(1b) Measures for Dichotomous Variables",
+   "level": 3,
+   "paragraphs": [
+    "Fields like the health and medical sciences often deal with a dichotomous (binary) response variable in the individual studies. In that case, the data of a study comparing two groups can be presented in the form of a 2 × 2 table, for example:",
+    "| | outcome 1 | outcome 2 | total |\n|---|---|---|---|\n| group 1 | `ai` | `bi` | `n1i` |\n| group 2 | `ci` | `di` | `n2i` |",
+    "Here `ai`, `bi`, `ci`, and `di` are the cell counts (the numbers of individuals in each category), and `n1i` and `n2i` are the group sizes, i.e., the row totals.",
+    "In randomized clinical trials, for instance, groups 1 and 2 could be the treatment group and the placebo/control group, outcome 1 could be an event of interest, such as death, complications, or no improvement while on the treatment, and outcome 2 the absence of that event. Cohort studies might compare people who practice a behavior that may be harmful (e.g., smoking) with people who do not, and outcome 1 might be the onset of a certain disease, for example lung cancer, during follow-up. Case-control studies compare those who have the disease (i.e., cases) with those free of it (i.e., controls), and outcome 1 might be, say, past exposure to an environmental risk factor, with outcome 2 being non-exposure. Across all these examples, the row totals (the group sizes) are fixed by design through stratified sampling.",
+    "Studies that report 2 × 2 tables can be meta-analyzed with several different measures, among them the risk difference after arcsine square root transformation, the risk difference, the odds ratio, and the relative risk (also called the risk ratio) (e.g., Fleiss & Berlin, 2009, Rücker et al., 2009). The cell frequencies are the input for each of these measures, and they are supplied via `ai`, `bi`, `ci`, and `di` (or alternatively through `ai`, `ci`, `n1i`, and `n2i`).",
+    "These are the values that `measure` accepts:",
+    "- `\"RR\"` for the *log risk ratio*,\n- `\"OR\"` for the *log odds ratio*,\n- `\"RD\"` for the *risk difference*,\n- `\"AS\"` for the *arcsine square root transformed risk difference* (Rücker et al., 2009),\n- `\"PETO\"` for the *log odds ratio* estimated with Peto's method (Yusuf et al., 1985).",
+    "Define $\\text{p1i} = \\text{ai}/\\text{n1i}$ and $\\text{p2i} = \\text{ci}/\\text{n2i}$ as the proportions with outcome 1 in groups 1 and 2. The log risk ratio then equals $\\log(\\text{p1i}/\\text{p2i})$ and the log odds ratio equals $\\log\\left(\\left(\\frac{\\text{p1i}}{1-\\text{p1i}}\\right) \\middle/ \\left(\\frac{\\text{p2i}}{1-\\text{p2i}}\\right) \\right)$. The risk difference is $\\text{p1i}-\\text{p2i}$, and the risk difference after arcsine square root transformation is $\\text{asin}(\\sqrt{\\text{p1i}})-\\text{asin}(\\sqrt{\\text{p2i}})$. For `measure=\"PETO\"`, the log odds ratio is computed as in Yusuf et al. (1985). The log is taken for the risk ratio and for the odds ratio, which gives them symmetry around 0 and sampling distributions that come closer to normality. Cohen's h (Cohen, 1988) equals twice the risk difference after arcsine square root transformation. A positive value on any of these measures means that outcome 1 occurs in a larger proportion of group 1 than of group 2.",
+    "Zero counts in the cells cause difficulties, above all for the odds ratio and the risk ratio. A frequently used remedy is to put a small constant into every cell of the affected 2 × 2 tables. If `to=\"only0\"` (the default), the amount `add` (by default `1/2`, but see 'Note') goes into each cell of the 2 × 2 tables in which at least one cell is 0. If `to=\"all\"`, all 2 × 2 tables get `add` in every cell. If `to=\"if0all\"`, every cell of all tables receives `add` as well, but only when at least one table has a zero cell. With `to=\"none\"` or `add=0`, the result is identical: the observed table frequencies are not adjusted. This can produce a division by zero for some measures and data, and the resulting value is then recoded to `missing`. Studies with `ai=ci=0` or `bi=di=0` may also be seen as carrying no information on how large the effect is, and it has sometimes been recommended to drop them (Higgins et al., 2019). Use `drop00=true` for this. The values of such studies are then set to `missing` (i.e., missing).",
+    "Example data for this type of measure are in the datasets `dat.bcg`, `dat.collins1985a`, `dat.collins1985b`, `dat.egger2001`, `dat.hine1989`, `dat.laopaiboon2015`, `dat.lee2004`, `dat.li2007`, `dat.linde2005`, `dat.nielweise2007`, and `dat.yusuf1985`.",
+    "When a study gives no 2 × 2 table (and none can be reconstructed, for example with `conv_2x2`) but does report the odds ratio with its confidence interval, these values can easily be turned into a log odds ratio and its sampling variance, so that the study can be combined with those that provide 2 × 2 data. See `conv_wald` and [here](https://www.metafor-project.org/doku.php/tips:assembling_data_or) for an illustration and discussion."
+   ]
+  },
+  {
+   "heading": "(1c) Measures for Event Counts",
+   "level": 3,
+   "paragraphs": [
+    "Studies in medicine and epidemiology that contrast two groups, for instance treated versus untreated patients or exposed versus unexposed individuals, sometimes give results as event counts, which tell how many events, for instance strokes or myocardial infarctions, occurred in a given period. This kind of data is also called 'person-time data'. Assume the data are reported in this form:",
+    "| | number of events | total person-time |\n|---|---|---|\n| group 1 | `x1i` | `t1i` |\n| group 2 | `x2i` | `t2i` |",
+    "`x1i` gives the count of events in the first group and `x2i` the count in the second group. `t1i` and `t2i` give the total person-times at risk in those groups. Person-time is often counted in years, which means `t1i` and `t2i` hold the years of follow-up, summed over each group.",
+    "This type of data differs in a basic way from that of the previous section. Groups of equal size can have different total follow-up times, and individuals can have the event under study more than once. Measures other than those described in the previous section therefore have to be considered for data reported in this format. They include the incidence rate difference, the incidence rate ratio, and the square root transformed incidence rate difference (Bagos & Nikolopoulos, 2009; Rothman et al., 2008). For all of these measures, the total numbers of events are passed through `x1i` and `x2i`, and the corresponding person-time values through `t1i` and `t2i`.",
+    "These are the values that `measure` accepts:",
+    "- `\"IRR\"` for the *log incidence rate ratio*,\n- `\"IRD\"` for the *incidence rate difference*,\n- `\"IRSD\"` for the *square root transformed incidence rate difference*.",
+    "Let $\\text{ir1i} = \\text{x1i}/\\text{t1i}$ and $\\text{ir2i} = \\text{x2i}/\\text{t2i}$ be the observed incidence rates of the groups. The log incidence rate ratio then equals $\\log(\\text{ir1i}/\\text{ir2i})$, the incidence rate difference equals $\\text{ir1i}-\\text{ir2i}$, and $\\sqrt{\\text{ir1i}}-\\sqrt{\\text{ir2i}}$ gives the incidence rate difference after square root transformation. Since the incidence rate ratio is log transformed, this measure is symmetric around 0, and its sampling distribution is closer to normality.",
+    "Studies in which one or both groups have no events can be troublesome, in particular for the incidence rate ratio. A frequently used remedy is a small constant that is added to the event counts. With `to=\"only0\"` (the default), the constant `add` (by default `1/2`, but see 'Note') goes into `x1i` and `x2i` for those studies only that show zero events in at least one group. With `to=\"all\"`, `add` goes into `x1i` and `x2i` for every study. With `to=\"if0all\"`, it goes into `x1i` and `x2i` for every study as well, but only if any study has a zero count in at least one group. With `to=\"none\"` or `add=0`, the event counts stay as observed. For some measures and data, a division by zero can follow, and `missing` then replaces the result. Like 2 × 2 table data, such data can contain studies with `x1i=x2i=0`, which may be seen as carrying no information about the effect size, and dropping them has at times been recommended. Set `drop00=true` to do so, and the values of such studies become `missing`.",
+    "Example data for this type of measure are in the datasets `dat.hart1999` and `dat.nielweise2008`."
+   ]
+  },
+  {
+   "heading": "(1d) Transforming SMDs to ORs and Vice-Versa",
+   "level": 3,
+   "paragraphs": [
+    "Some meta-analyses include studies that compare two groups on a quantitative response (case 1a above) together with studies that compare the same groups on a dichotomous outcome (case 2b above). Combining both kinds of study in a single analysis calls for the same measure to be computed in all studies.",
+    "Standardized mean differences can be transformed into log odds ratios for this purpose (e.g., Cox & Snell, 1989, Chinn, 2000, Hasselblad & Hedges, 1995, and Sánchez-Meca et al., 2003). The data are specified as under (1a), and `measure` takes these options:",
+    "- `\"D2ORN\"` for the *transformed standardized mean difference* assuming normal distributions,\n- `\"D2ORL\"` for the *transformed standardized mean difference* assuming logistic distributions.",
+    "Each transformation yields an estimated log odds ratio. The first one assumes that the responses in each group are normally distributed, whereas the second one assumes that they follow logistic distributions.",
+    "Conversely, the standardized mean difference can be estimated from 2 × 2 table data when the dichotomous outcome is assumed to be a dichotomized version of an underlying quantitative response scale. Two routes exist, the probit transformed risk difference and a transformation of the odds ratio (e.g., Cox & Snell, 1989, Chinn, 2000, Hasselblad & Hedges, 1995, and Sánchez-Meca et al., 2003). Here the data are specified as under (1b), and the `measure` options are:",
+    "- `\"PBIT\"` for the *probit transformed risk difference*,\n- `\"OR2DN\"` for the *transformed odds ratio* assuming normal distributions,\n- `\"OR2DL\"` for the *transformed odds ratio* assuming logistic distributions.",
+    "All three transformations estimate the standardized mean difference. For the first two, the underlying quantitative responses are assumed to be normally distributed. For the third, they are assumed to follow a logistic distribution.",
+    "The dataset `dat.gibson2002` shows how standardized mean differences can be analyzed together with probit transformed risk differences."
+   ]
+  },
+  {
+   "heading": "(2) Measures for Variable Association",
+   "level": 2,
+   "paragraphs": [
+    "Meta-analyses frequently synthesize studies on how two variables are associated, in direction and strength, when the variables were measured at the same time and/or were not manipulated by experimenters. A range of measures that may fit such a meta-analysis is discussed in this section. Which measure applies depends on the variable types: both quantitative, both dichotomous, or one of each (mixed types)."
+   ]
+  },
+  {
+   "heading": "(2a) Measures for Two Quantitative Variables",
+   "level": 3,
+   "paragraphs": [
+    "Because it captures the direction and strength of a (linear) association between two quantitative variables, the correlation coefficient (Pearson or product-moment) is used often in meta-analyses. Two alternatives exist: a bias-corrected version of it and Fisher's r-to-z transformed version.",
+    "All of these measures require `ri`, the vector of raw correlation coefficients, together with `ni`, the corresponding sample sizes. The values accepted by `measure` are:",
+    "- `\"COR\"` for the *raw correlation coefficient*,\n- `\"UCOR\"` for the *raw correlation coefficient* corrected for its slight negative bias (based on equation 2.3 in Olkin & Pratt, 1958),\n- `\"ZCOR\"` for *Fisher's r-to-z transformed correlation coefficient* (Fisher, 1921).",
+    "Some studies lack the correlation coefficient but report t-statistics (i.e., $t_i = r_i \\sqrt{n_i - 2} / \\sqrt{1 - r_i^2}$, for the standard test of $\\text{H}_0{:}\\; \\rho_i = 0$). These can be given via `ti`, and the function transforms them into correlation coefficients (the correlations take the sign of the t-statistics). If only the two-sided p-values of the t-tests are known, they can be given via `pi`. A two-sided p-value lacks any information on the direction of the test statistic and thus also on the direction of the correlation. To resolve this, the p-values may be given a negative sign where needed, and that sign is carried over to the correlation coefficients (e.g., `escalc(\"COR\"; pi=-0.07, ni=30)` yields a negative correlation of `-0.3354`).",
+    "For `measure=\"COR\"` and `measure=\"UCOR\"`, the default `vtype=\"LS\"` applies the usual large-sample approximation to obtain the sampling variances, by substituting the (bias-corrected) correlation coefficients into equation 12.27 in Borenstein, 2009. With `vtype=\"AV\"`, the same approximation is used, but with the (bias-corrected) coefficients replaced by their mean, weighted by sample size. `vtype=\"H0\"` is also available for `measure=\"COR\"`, giving sampling variances calculated for the case where the null hypothesis, i.e., all true correlations being zero, holds. `vtype=\"UB\"` is also available for `measure=\"UCOR\"` and yields unbiased estimates of the sampling variances (see Hedges, 1989, but using the exact equation instead of the approximation).",
+    "Example data for this type of measure are in the datasets `dat.mcdaniel1994` and `dat.molloy2014`.",
+    "See also `rcalc` for meta-analyses with multiple (dependent) correlation coefficients taken from the same sample."
+   ]
+  },
+  {
+   "heading": "(2b) Measures for Two Dichotomous Variables",
+   "level": 3,
+   "paragraphs": [
+    "A meta-analysis that examines how two dichotomous variables are related can again present each study's data as a 2 × 2 table. Here, though, nothing may clearly separate the variable that defines the groups from the outcome. In addition, the table can come from cross-sectional (i.e., multinomial) sampling, in which the design of the study leaves all margins free except the total sample size.",
+    "To be specific, suppose the data of interest from a single study have the following form:",
+    "| | variable 2, outcome + | variable 2, outcome - | total |\n|---|---|---|---|\n| variable 1, outcome + | `ai` | `bi` | `n1i` |\n| variable 1, outcome - | `ci` | `di` | `n2i` |",
+    "`ai`, `bi`, `ci`, and `di` are the cell counts (the number of individuals in each category), and `n1i` and `n2i` are the row totals.",
+    "For 2 × 2 table data, two commonly used measures of association are the odds ratio and the phi coefficient (e.g., Fleiss & Berlin, 2009). The odds ratio is especially advantageous since values from stratified sampling (described earlier) are directly comparable to it. Yule's Q and Yule's Y (Yule, 1912) can describe association in these tables as well, though meta-analyses do not typically use them. Finally, the tetrachoric correlation coefficient (Pearson, 1900; Kirk, 1973) estimates the correlation between two quantitative variables, on the assumption that the two dichotomous variables result from dichotomizing two underlying quantitative variables, which follow a bivariate normal distribution.",
+    "Every one of these measures needs the cell frequencies, which are passed through the arguments `ai`, `bi`, `ci`, and `di` (alternatively, the arguments `ai`, `ci`, `n1i`, and `n2i` can be used). The values accepted by `measure` are:",
+    "- `\"OR\"` for the *log odds ratio*,\n- `\"PHI\"` for the *phi coefficient*,\n- `\"YUQ\"` for *Yule's Q* (Yule, 1912),\n- `\"YUY\"` for *Yule's Y* (Yule, 1912),\n- `\"RTET\"` for the *tetrachoric correlation coefficient*.",
+    "Fisher's r-to-z transformation can be applied to these measures too, via `\"ZPHI\"` and `\"ZTET\"`. That helps if these measures must be pooled with correlation coefficients of other kinds that were also r-to-z transformed. Keep in mind, though, that for these measures the r-to-z transformation does *not* stabilize the variance.",
+    "Zero counts in one or more cells of a table are dealt with as described earlier. For `measure=\"PHI\"`, `vtype` must indicate whether the data of the studies came from stratified sampling (`vtype=\"ST\"`) or from cross-sectional sampling, also called multinomial (`vtype=\"CS\"`). If the sampling scheme differed between studies, an entire vector can be passed as `vtype`. `vtype=\"LS\"` is handled like `vtype=\"CS\"`.",
+    "Example data for this type of measure are in the dataset `dat.bourassa1996`."
+   ]
+  },
+  {
+   "heading": "(2d) Measures for Mixed Variable Types",
+   "level": 3,
+   "paragraphs": [
+    "Another group of measures covers the relationship between a dichotomous variable and a variable that captures some quantitative characteristic. Authors will then probably report summary statistics again, e.g., means and standard deviations of the measurements in each of the two groups that the dichotomous variable defines. From this information, the point-biserial correlation coefficient (Tate, 1954) can be computed to measure the association between the two variables. Suppose the dichotomous variable is in fact a dichotomized version of an underlying quantitative response, under the assumption that both variables have a bivariate normal distribution. The biserial correlation coefficient (Pearson, 1909; Soper, 1914; Jacobs & Viechtbauer, 2017) can then estimate the correlation between them.",
+    "Once more, `m1i` and `m2i` have to be given for the group means, `sd1i` and `sd2i` for the standard deviations found in the data, and `n1i` and `n2i` for the group sizes (how many individuals each group holds). The values accepted by `measure` are:",
+    "- `\"RPB\"` for the *point-biserial correlation coefficient*,\n- `\"RBIS\"` for the *biserial correlation coefficient*.",
+    "Fisher's r-to-z transformation can be applied with `\"ZPB\"` and `\"ZBIS\"` as well. That helps if these measures must be pooled with correlation coefficients of other kinds that were also r-to-z transformed. Keep in mind, though, that for these measures the r-to-z transformation does *not* stabilize the variance.",
+    "For studies lacking means and standard deviations, other inputs work: `di` for Cohen's d values (standardized mean differences), `ri` for point-biserial correlations, `ti` for t-statistics of an independent samples t-test, and `pi` for signed p-values of that test, as explained earlier under (1a). Given the group sizes, each of these is enough to calculate the (point-)biserial correlation coefficients.",
+    "For `measure=\"RPB\"`, `vtype` must indicate whether the data of the studies came from stratified sampling (`vtype=\"ST\"`) or from cross-sectional sampling, also called multinomial (`vtype=\"CS\"`). An entire vector can be given for `vtype` if the sampling scheme differed between studies. `vtype=\"LS\"` is handled like `vtype=\"ST\"`."
+   ]
+  },
+  {
+   "heading": "(3) Measures for Individual Groups",
+   "level": 2,
+   "paragraphs": [
+    "This section describes measures that can be useful when a meta-analysis aims to bring together the results of studies that each describe some property of individual groups. As before, which measures apply depends on whether the characteristic assessed is a dichotomous variable, a quantitative one, or an event count."
+   ]
+  },
+  {
+   "heading": "(3a) Measures for Quantitative Variables",
+   "level": 3,
+   "paragraphs": [
+    "Some meta-analyses characterize individual groups by a response, characteristic, or dependent variable that the individual studies measured on a quantitative scale. Most simply, each study reports a raw mean for each group, and this mean is the estimate of interest. For this, `mi` (observed means), `sdi` (observed standard deviations), and `ni` (sample sizes) have to be given. The 'single-group standardized mean', which divides the mean by the standard deviation, can be computed as well (subtracting a fixed constant from each mean first turns it into the 'single-group standardized mean difference'). Means can also be changed into percent of possible maximum (POMP) means (Cohen et al., 1999), for which `mini` and `maxi` must supply the lowest and highest values the measurements can theoretically take (not the observed ones!).",
+    "When the variability of the measurements is the only concern, the log transformed standard deviation is a useful measure (Nakagawa et al., 2015; Raudenbush & Bryk, 1987), and only `sdi` and `ni` need to be specified for it. Where the measurements are on a ratio scale, the coefficient of variation or the mean, each on the log scale, can be of interest too (Nakagawa et al., 2015).",
+    "The following values are accepted by `measure`:",
+    "- `\"MN\"` for the *raw mean*,\n- `\"SMN\"` for the *single-group standardized mean (difference)*,\n- `\"POMPMN\"` for the *POMP mean*,\n- `\"MNLN\"` for the *log transformed mean*,\n- `\"SDLN\"` for the *log transformed standard deviation*,\n- `\"CVLN\"` for the *log transformed coefficient of variation*.",
+    "In `sdi`, put the spread (standard deviation) of the values observed for the response variable (the characteristic or dependent variable assessed), never the means' standard errors. The sampling variances for `measure=\"CVLN\"` follow equation 27 in Nakagawa et al. (2015) except for the '$-2 \\rho \\ldots$' term, which is dropped because mean and variance (and transformations of them) are independent for the normally distributed data assumed here."
+   ]
+  },
+  {
+   "heading": "(3b) Measures for Dichotomous Variables",
+   "level": 3,
+   "paragraphs": [
+    "A meta-analysis can also pool studies that give data on individual groups for a dichotomous dependent variable. For these, `xi` is the number of individuals in a study who experience the event of interest, and `ni` is the total number of individuals in that study. If `mi` is given in place of `ni`, it holds the number of individuals who are free of the event of interest (`mi=ni-xi`). `measure` accepts the following:",
+    "- `\"PR\"` for the *raw proportion*,\n- `\"PLN\"` for the *log transformed proportion*,\n- `\"PLO\"` for the *logit transformed proportion* (i.e., log odds),\n- `\"PRZ\"` for the *probit transformed proportion*,\n- `\"PAS\"` for the *arcsine square root transformed proportion* (i.e., the angular transformation),\n- `\"PFT\"` for the *Freeman-Tukey double arcsine transformed proportion* (Freeman & Tukey, 1950).",
+    "Schwarzer et al. (2019) and Röver and Friede (2022) explain why double arcsine transformed proportions are not recommended when conducting a meta-analysis.",
+    "Zero entries in cells can cause difficulties for some measures. If `to=\"only0\"` (the default), `add` (by default `1/2`, but see 'Note') goes into `xi` and `mi`, though only in studies where `xi` or `mi` equals 0. If `to=\"all\"`, `add` is added to `xi` and `mi` in every study. If `to=\"if0all\"`, `add` is likewise added in every study, but only if some study has a zero for `xi` or `mi`. With `to=\"none\"` or `add=0`, the observed values are not adjusted in any way. For some measures and data this can cause a division by zero, in which case `missing` is recorded as the result.",
+    "Example data for this type of measure are in the datasets `dat.pritz1997`, `dat.debruin2009`, `dat.hannum2020`, and `dat.crisafulli2020`."
+   ]
+  },
+  {
+   "heading": "(3c) Measures for Event Counts",
+   "level": 3,
+   "paragraphs": [
+    "Individual groups can be characterized by a number of measures if the quantity assessed as the dependent variable is an event count. These measures take `xi`, the count of events that happened, and `ti`, the total person-time at risk, as input. The values accepted by `measure` are:",
+    "- `\"IR\"` for the *raw incidence rate*,\n- `\"IRLN\"` for the *log transformed incidence rate*,\n- `\"IRS\"` for the *square root transformed incidence rate*,\n- `\"IRFT\"` for the *Freeman-Tukey transformed incidence rate* (Freeman & Tukey, 1950).",
+    "`\"IR\"` and `\"IRLN\"` can serve for meta-analyses of standardized incidence ratios (SIRs) as well. A SIR is the number of observed events over the number expected, so `xi` and `ti` then hold the observed and expected event counts of each study. A SIR is not symmetric around 1, so the log transformed SIR (measure `\"IRLN\"`), which is symmetric around 0, is usually the more appropriate choice for meta-analysis.",
+    "Studies with no events may cause trouble, the log transformed incidence rate being affected most. A common solution is to add a small constant to the event count. If `to=\"only0\"` (the default), `add` (by default `1/2`, but see 'Note') goes into `xi`, though only in studies without events. If `to=\"all\"`, `add` is added to `xi` in each study. If `to=\"if0all\"`, it is added to `xi` in each study too, but only if at least one study has no events. With `to=\"none\"` or `add=0`, no adjustment is made to the observed event counts. For certain measures and data, division by zero may result, and the value is then recoded to `missing`."
+   ]
+  },
+  {
+   "heading": "(4) Measures for Change or Matched Pairs",
+   "level": 2,
+   "paragraphs": [
+    "A meta-analysis can be concerned with how much individual groups change (e.g., under two different treatments, or before versus after a treatment), or with studies that use matched pairs designs."
+   ]
+  },
+  {
+   "heading": "(4a) Measures for Quantitative Variables",
+   "level": 3,
+   "paragraphs": [
+    "When the individual studies measure the response or dependent variable on a quantitative scale, possible measures are the raw mean change, its standardized versions, the area under the curve (the common language effect size), and the log response ratio (the ratio of means after a log transformation) (Becker, 1988, Gibbons et al., 1993, Lajeunesse, 2011, Morris, 2000). The inputs are `m1i` and `m2i` for the means observed on the two measurement occasions, `sd1i` and `sd2i` for the matching observed standard deviations, `ri` for the correlation of the measurements across the two occasions, and `ni` for the sample size. The `measure` options are:",
+    "- `\"MC\"` for the *raw mean change*,\n- `\"SMCC\"` for the *standardized mean change* using change score standardization (Gibbons et al., 1993),\n- `\"SMCR\"` for the *standardized mean change* using raw score standardization (Becker, 1988),\n- `\"SMCRH\"` for the *standardized mean change* using raw score standardization with heteroscedastic population variances at the two measurement occasions (Bonett, 2008),\n- `\"SMCRP\"` for the *standardized mean change* using raw score standardization with pooled standard deviations (Cousineau, 2020),\n- `\"SMCRPH\"` for the *standardized mean change* using raw score standardization with pooled standard deviations and heteroscedastic population variances at the two measurement occasions (Bonett, 2008),\n- `\"CLESCN\"` (or `\"AUCCN\"`) for the *common language effect size* (area under the curve) based on a bivariate normal model for dependent samples,\n- `\"ROMC\"` for the *log transformed ratio of means* (Lajeunesse, 2011),\n- `\"POMPMC\"` for the *POMP mean change*.",
+    "The raw mean change equals $\\text{m1i}-\\text{m2i}$, and the standardized mean change equals $(\\text{m1i}-\\text{m2i})/\\text{sdi}$. With `measure=\"SMCC\"`, $\\text{sdi} = \\sqrt{\\text{sd1i}^2 + \\text{sd2i}^2 - 2\\times\\text{ri}\\times\\text{sd1i}\\times\\text{sd2i}}$ gives the standard deviation computed over the change scores. With `measure=\"SMCR\"` and `measure=\"SMCRH\"`, $\\text{sdi} = \\text{sd1i}$. With `measure=\"SMCRP\"` and `measure=\"SMCRPH\"`, $\\text{sdi} = \\sqrt{\\frac{\\text{sd1i}^2 + \\text{sd2i}^2}{2}}$ takes the square root of the mean variance. Morris and DeShon (2002) discuss the difference between the `\"SMCC\"` and `\"SMCR\"` change score measures thoroughly. The ratio of means on the log scale equals $\\log(\\text{m1i}/\\text{m2i})$. Unless `correct=false`, bias corrections apply to measures `\"SMCC\"`, `\"SMCR\"`, `\"SMCRH\"`, `\"SMCRP\"`, `\"SMCRPH\"`, and `\"ROMC\"`. Matched pairs designs can use all of these measures too, with subscripts 1 and 2 standing for the first and second group formed by the matching.",
+    "In practice, the information available from individual studies is often mixed. If `m1i` and `m2i` are unknown but a study reports the raw mean change itself, set `m1i` to that value and `m2i` to 0 (check that the study computed the raw mean change as `m1i-m2i`, not the reverse). Similarly for measures `\"MC\"` and `\"SMCC\"`: when `sd1i`, `sd2i`, and `ri` are missing but the study states the standard deviation computed over the change scores, set `sd1i` to it and set both `sd2i` and `ri` to 0. Measure `\"SMCR\"` in fact does not need `sd2i`, because it standardizes by `sd1i` only (Becker, 1988; Morris, 2000). `sd1i` is normally the pre-test standard deviation, and to standardize with the post-test one instead, `sd1i` must be set to it. For `measure=\"SMCC\"`, one can also give standardized mean change values directly via `di`. A paired samples t-test supplies t-statistics for `ti`, and the corresponding two-sided p-values via `pi`, and both are converted to standardized mean change values by the function. P-values may carry a negative sign, and the standardized mean change values then take over that sign (e.g., `escalc(\"SMCC\"; pi=-0.018, ni=50)` gives `-0.3408`, which is negative).",
+    "With `measure=\"POMPMC\"`, the minimum and maximum values the measurements can theoretically take (not the observed ones!) must be supplied through `mini` and `maxi`. They are used to convert the means into percent of maximum possible (POMP) means (Cohen et al. 1999), which are then treated as described for `measure=\"MC\"`.",
+    "Differences in how variable the measurements are at the two occasions (or in the two matched groups) may also be of interest. The 'variability ratio', which is the ratio of the two standard deviations on the log scale, is suitable here (Senior et al., 2020). Differences in mean levels can be taken into account too, with the 'coefficient of variation ratio', i.e., the ratio of the groups' coefficients of variation on the log scale (Senior et al., 2020). The `measure` options are:",
+    "- `\"VRC\"` for the *log transformed variability ratio*,\n- `\"CVRC\"` for the *log transformed coefficient of variation ratio*.",
+    "Measure `\"VRC\"` gets a bias correction unless `correct=false`. For `vtype=\"LS\"` (the default), the sampling variances of `\"VRC\"` and `\"CVRC\"` are computed with equations 21 and 23 from Senior et al. (2020), respectively. With `vtype=\"LS2\"`, the equations that rest on second-order Taylor expansions replace them. Equations 22 and 24 from the same paper are incorrect and thus not used. The correct equations were rederived."
+   ]
+  },
+  {
+   "heading": "(4b) Measures for Dichotomous Variables",
+   "level": 3,
+   "paragraphs": [
+    "The data of a study that looks at change in a dichotomous variable form a paired 2 × 2 table of this kind:",
+    "| | trt 2 outcome 1 | trt 2 outcome 2 |\n|---|---|---|\n| trt 1 outcome 1 | `ai` | `bi` |\n| trt 1 outcome 2 | `ci` | `di` |",
+    "`ai`, `bi`, `ci`, and `di` are the cell frequencies. 'trt1' and 'trt2' can refer to matched pairs of subjects or to just one group of subjects, and they might also stand for two time points (for instance before versus after a treatment). In every case, one can derive from the study's data a marginal table:",
+    "| | outcome 1 | outcome 2 |\n|---|---|---|\n| trt 1 | `ai+bi` | `ci+di` |\n| trt 2 | `ai+ci` | `bi+di` |",
+    "This has the same form as the 2 × 2 table of a study that compares two independent groups.",
+    "The following values of the `measure` argument compute estimates that are based on the marginal table:",
+    "- `\"MPRR\"` for the matched pairs *marginal log risk ratio*,\n- `\"MPOR\"` for the matched pairs *marginal log odds ratio*,\n- `\"MPRD\"` for the matched pairs *marginal risk difference*.",
+    "Discussions of these measures can be found in Becker and Balagtas (1993), Curtin et al. (2002), Elbourne et al. (2002), Fagerland et al. (2014), May and Johnson (1997), Newcombe (1998), Stedman et al. (2011), and Zou (2007).",
+    "The following values of the `measure` argument compute estimates that are based on the paired table:",
+    "- `\"MPORC\"` for the *conditional log odds ratio*,\n- `\"MPPETO\"` for the *conditional log odds ratio* estimated with Peto's method.",
+    "Discussions of these measures are found in Curtin et al. (2002) and Zou (2007).",
+    "When only marginal tables are at hand, one may compute marginal log odds ratios directly from them. The sampling variances can then only be computed correctly if the correlations (phi coefficients) of the paired tables are known (or 'guestimated'). For this approach, use `measure=\"MPORM\"` and give the correlations via `ri`. As an alternative to `ri`, `pi` can give the proportions (or 'guestimates' of them) of individuals (or pairs) who showed the outcome of interest under both treatments, which is the 'outcome1' cell of the paired 2 × 2 table (`pi=ai/(ai+bi+ci+di)`). The function back-calculates the correlation coefficients from these proportions and then uses them to compute correct sampling variances. Marginal tables restrict the possible values of `ri` and `pi`. A table for which a specified `ri` or `pi` is not feasible gets a sampling variance of `missing`."
+   ]
+  },
+  {
+   "heading": "(5) Other Measures for Meta-Analyses",
+   "level": 2,
+   "paragraphs": [
+    "Some further measures are used in meta-analyses but do not fall directly into any of the categories above. They are described in this section."
+   ]
+  },
+  {
+   "heading": "Cronbach's alpha and Transformations Thereof",
+   "level": 3,
+   "paragraphs": [
+    "Cronbach's alpha values from several studies can be aggregated too, using meta-analytic methods. This is usually called a 'reliability generalization meta-analysis' (Vacha-Haase, 1998). `ai` takes the observed alpha values, `mi` the count of items/replications/parts that make up the measurement instrument, and `ni` the sample sizes. Either the raw alpha values or transformations of them can be analyzed (Bonett, 2002, 2010; Hakstian & Whalen, 1976). The `measure` options are:",
+    "- `\"ARAW\"` for *raw alpha* values,\n- `\"AHW\"` for *transformed alpha values* (Hakstian & Whalen, 1976),\n- `\"ABT\"` for *transformed alpha values* (Bonett, 2002).",
+    "The transformations implemented here differ slightly from those described by Hakstian and Whalen (1976) and Bonett (2002). For `\"AHW\"`, the transformation $1-(1-\\text{ai})^{1/3}$ is used, and for `\"ABT\"`, the transformation $-\\log(1-\\text{ai})$ is used. Both choices make the transformed values monotonically increasing functions of $\\text{ai}$.",
+    "Example data for this type of measure are in the dataset `dat.bonett2010`."
+   ]
+  },
+  {
+   "heading": "Partial and Semi-Partial Correlations",
+   "level": 3,
+   "paragraphs": [
+    "Aloe and Becker (2012), Aloe and Thompson (2013), and Aloe (2014) describe how partial and semi-partial correlation coefficients can be used to meta-analyze the results of regression models, the target being a regression coefficient shared by all studies. Computing these measures requires the following inputs: `ti`, the t-test statistics of the 'focal' coefficient that is of interest, `ni`, the sample sizes, `mi`, the number of predictors per regression model in total (the focal predictor is counted, the intercept is not), and `r2i`, the $R^2$ values of the regression models (these are needed only when `measure=\"SPCOR\"` or `measure=\"ZSPCOR\"`). The `measure` options are:",
+    "- `\"PCOR\"` for the *partial correlation coefficient*,\n- `\"ZPCOR\"` for *Fisher's r-to-z transformed partial correlation coefficient*,\n- `\"SPCOR\"` for the *semi-partial correlation coefficient*,\n- `\"ZSPCOR\"` for *Fisher's r-to-z transformed semi-partial correlation coefficient*.",
+    "The sign of each (semi-)partial correlation coefficient is determined by the sign of the corresponding value passed via `ti`. Fisher's transformation is available for both measures, but only for the partial correlation coefficients does it stabilize the variance.",
+    "If the t-test statistic of the coefficient of interest is unavailable for some studies while its two-sided p-value is known, `pi` takes the p-value. A two-sided p-value does not reveal whether the test statistic was positive or negative, and so the direction of the correlation stays unknown as well. Negative p-values are therefore allowed, and their sign is passed on to the correlation coefficients (e.g., `escalc(\"PCOR\"; pi=-0.07, mi=5, ni=30)` gives `-0.3610`, a negative partial correlation).",
+    "Where studies happen to report (semi-)partial correlations directly (a rare case), these can be given via `ri`. This can be useful when, for example, partial eta squared ($\\eta^2_p$) of the regression coefficient of interest happens to be available, as its square root has the same magnitude as the partial correlation (the correct sign must still be reconstructed from other information).",
+    "Example data for this type of measure are in the dataset `dat.aloe2013`."
+   ]
+  },
+  {
+   "heading": "Coefficients of Determination",
+   "level": 3,
+   "paragraphs": [
+    "Coefficients of determination ($R^2$ values / R-squared values) can in principle be meta-analyzed as well when they come from several linear regression models (see the caveat mentioned below). The needed inputs are `r2i`, the $R^2$ values of the regression models, `ni`, the study sample sizes, and `mi`, the number of predictors in each regression model (the intercept is not counted). The `measure` options are:",
+    "- `\"R2\"` for the *raw coefficient of determination* with predictor values treated as random,\n- `\"ZR2\"` for the corresponding *r-to-z transformed coefficient of determination*,\n- `\"R2F\"` for the *raw coefficient of determination* with predictor values treated as fixed,\n- `\"ZR2F\"` for the corresponding *r-to-z transformed coefficient of determination*.",
+    "Where $R^2$ values are missing for some studies and the F-statistics of the omnibus test for the regression coefficients are available instead, the F-statistics can be given via `fi`, and the function turns them into the corresponding $R^2$ values. When only the p-values of the F-tests are known, they can be given via `pi`, from which the F-statistics and in turn the $R^2$ values are derived.",
+    "For `measure=\"R2\"`, the sampling variances can be computed with `vtype=\"LS\"` (the default), the large-sample approximation of equation 27.88 in Kendall and Stuart (1979), or with `vtype=\"LS2\"`, the large-sample approximation of equation 27.87. `vtype=\"AV\"` and `vtype=\"AV2\"` use the same approximations but insert the average of the $R^2$ values, weighted by sample size, into the equations. For `measure=\"ZR2\"`, the variance-stabilizing transformation $\\frac{1}{2} \\log\\left(\\frac{1+\\sqrt{\\text{r2i}}}{1-\\sqrt{\\text{r2i}}}\\right)$ is used (see Olkin & Finn, 1995, but with the additional $\\frac{1}{2}$ factor), with $1/\\text{ni}$ as the large-sample approximation of the sampling variances. The equations for these measures were derived on the assumption that each study sampled the outcome and the predictors jointly from a multivariate normal distribution ('random-X regression', as it is sometimes called), and that sample sizes are large in all studies. They also assume that the true $R^2$ values are non-zero.",
+    "Measures `\"R2F\"` and `\"ZR2F\"` cover the case of fixed predictor values (which is sometimes called 'fixed-X regression'). In this case, the sampling variances of the $R^2$ values are computed from the known link of the non-centrality parameter (a function of the true $R^2$) with the non-central F-distribution. Here, the r-to-z transformation does *not* stabilize the variance.",
+    "Observed $R^2$ values cannot be negative, so they have no way of cancelling each other out, and the pooled estimate is therefore guaranteed to be positive. Hence $R^2$ values cannot be meta-analyzed to find out whether the pooled estimate differs from zero (by construction, it does provided that enough studies are included)."
+   ]
+  },
+  {
+   "heading": "Relative Excess Heterozygosity",
+   "level": 3,
+   "paragraphs": [
+    "Ziegler et al. (2011) describe meta-analytic methods for investigating departures from the Hardy-Weinberg equilibrium across several studies. The measure that they propose for such a meta-analysis is the relative excess heterozygosity (REH), which is computed by setting `measure=\"REH\"`. The inputs are `ai`, the number of homozygous dominant individuals, `bi`, the count with heterozygous alleles, and `ci`, the count with homozygous recessives alleles.",
+    "The log of the REH values is taken, which makes the measure symmetric around 0 and brings its sampling distribution closer to normality.",
+    "Example data for this type of measure are in the dataset `dat.frank2008`."
+   ]
+  },
+  {
+   "heading": "(6) Converting a Data Frame to an 'escalc' Object",
+   "level": 2,
+   "paragraphs": [
+    "The function also converts a regular data set (a NamedTuple or Dict of columns) into an Escalc object. For this, `measure` is set to one of the measures described earlier (or to `measure=\"GEN\"` for generic estimates that are not further specified), pass the estimates via `yi`, and pass either the corresponding sampling variances via `vi` or the standard errors via `sei`."
+   ]
+  },
+  {
+   "heading": "Flagging Large Estimates",
+   "level": 2,
+   "paragraphs": [
+    "Several of the measures above trigger a check in the function that looks for unusually large computed estimates. One or more such values can result from data extraction or reporting errors, which would justify checking the input values once more.",
+    "Currently, the check covers standardized mean differences (measure `\"SMD\"`) and their variants. A frequent error with such measures is entering means' standard errors where the standard deviations should go. Before the bias correction, a standardized mean difference is $d = (\\text{m1i}-\\text{m2i})/\\text{sdi}$, with $\\text{sdi} = \\sqrt{\\frac{(\\text{n1i}-1)\\text{sd1i}^2 + (\\text{n2i}-1)\\text{sd2i}^2}{\\text{n1i}+\\text{n2i}-2}}$ the pooled standard deviation, and `sd1i` and `sd2i` the group-specific standard deviations (details are in section (1a) above). With standard errors of the means substituted for the standard deviations, `sdi` comes out too small (because a standard error of a mean equals the standard deviation over the sample size's square root), and the computed $d$ comes out too large. An excessively large $d$ can therefore signal such a mistake. All meta-analytic results that rest on such a value are invalid, so the function tests whether the absolute value of any calculated standardized mean difference exceeds 2. This cutoff is somewhat arbitrary, but the `cutoff` argument can change it. `cutoff=missing` skips the check. To spare users annoyance from false positives, the check runs only once per session for any given set of estimates."
+   ]
+  },
+  {
+   "heading": "Other Arguments",
+   "level": 2,
+   "paragraphs": [
+    "The `slab` argument gives (study) labels to the estimates. Other functions receive these labels and use them as needed (e.g., to label estimates in a forest plot). Missing values (`missing`) are not allowed in the labels.",
+    "With `flip` set to `true`, the sign of the estimates is reversed. A logical vector works too and marks the studies whose sign is to be reversed. A numeric vector is also possible and gives a multiplier for each estimate, with the corresponding sampling variances adjusted to match.",
+    "`subset` picks the studies that will appear in the data frame that the function returns. `include` works differently: it merely chooses the studies for which the measure is computed, which helps if the measure is not wanted for every study."
+   ]
+  }
+ ],
+ "value": {
+  "summary": "An object of type `Escalc` (the Julia counterpart of R's `c(\"escalc\",\"data.frame\")` object). Its fields are `measure`, `yi`, `vi` and `frame`, where `frame` is an `EsFrame` holding all columns of the returned data set (index it by column name, e.g. `es[\"yi\"]` or `es[:yi]`). If a data set was specified via the `data` argument and `append=true`, then the columns `yi` and `vi` are appended to the columns of this data set. Note that the `var_names` argument actually specifies the names of these two columns (`\"yi\"` and `\"vi\"` are the defaults). If the data set already contains two columns with names as specified by the `var_names` argument, the values for these two columns will be overwritten when `replace=true` (which is the default). By setting `replace=false`, only values that are `missing` will be replaced. The `yi` column also carries the sample sizes (`ni`), the study labels (`slab`) and the `measure` as attributes. The object is formatted and printed with the `print_escalc` function (or `show`). The `summary` function can be used to obtain confidence intervals around the estimates. See `rbind`, `cbind` and `rsubset` for some additional method functions for `Escalc` objects. With the `aggregate` function, one can aggregate multiple estimates belonging to the same study (or some other clustering variable) into a single combined estimate.",
+  "fields": [
+   {
+    "r_name": "yi",
+    "native_name": "yi",
+    "description": "vector with the estimates (field `es.yi`; column name set by `var_names[1]`)."
+   },
+   {
+    "r_name": "vi",
+    "native_name": "vi",
+    "description": "vector with the corresponding sampling variances (field `es.vi`; column name set by `var_names[2]`)."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "The variable names specified under `var_names` should be syntactically valid variable names. If necessary, they are adjusted so that they are.\n\nAlthough the default value for `add` is `1/2`, for certain measures the use of such a bias correction makes little sense and for these measures, the function internally sets `add=0`. This applies to the following measures: `\"AS\"`, `\"PHI\"`, `\"ZPHI\"`, `\"RTET\"`, `\"ZTET\"`, `\"IRSD\"`, `\"PAS\"`, `\"PFT\"`, `\"IRS\"`, and `\"IRFT\"`. One can still force the use of the bias correction by explicitly setting the `add` argument to some non-zero value when calling the function.",
+ "references": [
+  "Aloe, A. M. (2014). An empirical investigation of partial effect sizes in meta-analysis of correlational data. Journal of General Psychology, 141(1), 47–64. https://doi.org/10.1080/00221309.2013.853021",
+  "Aloe, A. M., & Becker, B. J. (2012). An effect size for regression predictors in meta-analysis. Journal of Educational and Behavioral Statistics, 37(2), 278–297. https://doi.org/10.3102/1076998610396901",
+  "Aloe, A. M., & Thompson, C. G. (2013). The synthesis of partial effect sizes. Journal of the Society for Social Work and Research, 4(4), 390–405. https://doi.org/10.5243/jsswr.2013.24",
+  "Bagos, P. G., & Nikolopoulos, G. K. (2009). Mixed-effects Poisson regression models for meta-analysis of follow-up studies with constant or varying durations. The International Journal of Biostatistics, 5(1). https://doi.org/10.2202/1557-4679.1168",
+  "Becker, B. J. (1988). Synthesizing standardized mean-change measures. British Journal of Mathematical and Statistical Psychology, 41(2), 257–278. https://doi.org/10.1111/j.2044-8317.1988.tb00901.x",
+  "Becker, M. P., & Balagtas, C. C. (1993). Marginal modeling of binary cross-over data. Biometrics, 49(4), 997–1009. https://doi.org/10.2307/2532242",
+  "Bonett, D. G. (2002). Sample size requirements for testing and estimating coefficient alpha. Journal of Educational and Behavioral Statistics, 27(4), 335–340. https://doi.org/10.3102/10769986027004335",
+  "Bonett, D. G. (2008). Confidence intervals for standardized linear contrasts of means. Psychological Methods, 13(2), 99–109. https://doi.org/10.1037/1082-989X.13.2.99",
+  "Bonett, D. G. (2009). Meta-analytic interval estimation for standardized and unstandardized mean differences. Psychological Methods, 14(3), 225–238. https://doi.org/10.1037/a0016619",
+  "Bonett, D. G. (2010). Varying coefficient meta-analytic methods for alpha reliability. Psychological Methods, 15(4), 368–385. https://doi.org/10.1037/a0020142",
+  "Borenstein, M. (2009). Effect sizes for continuous data. In H. Cooper, L. V. Hedges, & J. C. Valentine (Eds.), The handbook of research synthesis and meta-analysis (2nd ed., pp. 221–235). New York: Russell Sage Foundation.",
+  "Chinn, S. (2000). A simple method for converting an odds ratio to effect size for use in meta-analysis. Statistics in Medicine, 19(22), 3127–3131. https://doi.org/10.1002/1097-0258(20001130)19:22<3127::aid-sim784>3.0.co;2-m",
+  "Cho, H., Matthews, G. J., & Harel, O. (2019). Confidence intervals for the area under the receiver operating characteristic curve in the presence of ignorable missing data. International Statistical Review, 87(1), 152–177. https://doi.org/10.1111/insr.12277",
+  "Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Hillsdale, NJ: Lawrence Erlbaum Associates.",
+  "Cohen, P., Cohen, J., Aiken, L. S., & West, S. G. (1999). The problem of units and the circumstance for POMP. Multivariate Behavioral Research, 34(3), 315–346. https://doi.org/10.1207/S15327906MBR3403_2",
+  "Cousineau, D. (2020). Approximating the distribution of Cohen's d_p in within-subject designs. The Quantitative Methods for Psychology, 16(4), 418–421. https://doi.org/10.20982/tqmp.16.4.p418",
+  "Cox, D. R., & Snell, E. J. (1989). Analysis of binary data (2nd ed.). London: Chapman & Hall.",
+  "Curtin, F., Elbourne, D., & Altman, D. G. (2002). Meta-analysis combining parallel and cross-over clinical trials. II: Binary outcomes. Statistics in Medicine, 21(15), 2145–2159. https://doi.org/10.1002/sim.1206",
+  "Elbourne, D. R., Altman, D. G., Higgins, J. P. T., Curtin, F., Worthington, H. V., & Vail, A. (2002). Meta-analyses involving cross-over trials: Methodological issues. International Journal of Epidemiology, 31(1), 140–149. https://doi.org/10.1093/ije/31.1.140",
+  "Fagerland, M. W., Lydersen, S., & Laake, P. (2014). Recommended tests and confidence intervals for paired binomial proportions. Statistics in Medicine, 33(16), 2850–2875. https://doi.org/10.1002/sim.6148",
+  "Fisher, R. A. (1921). On the \"probable error\" of a coefficient of correlation deduced from a small sample. Metron, 1, 1–32. https://hdl.handle.net/2440/15169",
+  "Fleiss, J. L., & Berlin, J. (2009). Effect sizes for dichotomous data. In H. Cooper, L. V. Hedges, & J. C. Valentine (Eds.), The handbook of research synthesis and meta-analysis (2nd ed., pp. 237–253). New York: Russell Sage Foundation.",
+  "Freeman, M. F., & Tukey, J. W. (1950). Transformations related to the angular and the square root. Annals of Mathematical Statistics, 21(4), 607–611. https://doi.org/10.1214/aoms/1177729756",
+  "Gibbons, R. D., Hedeker, D. R., & Davis, J. M. (1993). Estimation of effect size from a series of experiments involving paired comparisons. Journal of Educational Statistics, 18(3), 271–279. https://doi.org/10.3102/10769986018003271",
+  "Goddard, M. J., & Hinberg, I. (1990). Receiver operator characteristic (ROC) curves and non‐normal data: An empirical study. Statistics in Medicine, 9(3), 325–337. https://doi.org/10.1002/sim.4780090315",
+  "Hakstian, A. R., & Whalen, T. E. (1976). A k-sample significance test for independent alpha coefficients. Psychometrika, 41(2), 219–231. https://doi.org/10.1007/BF02291840",
+  "Hanley, J. A., & McNeil, B. J. (1982). The meaning and use of the area under a receiver operating characteristic (ROC) curve. Radiology, 143(1), 29–36. https://doi.org/10.1148/radiology.143.1.7063747",
+  "Hasselblad, V., & Hedges, L. V. (1995). Meta-analysis of screening and diagnostic tests. Psychological Bulletin, 117(1), 167–178. https://doi.org/10.1037/0033-2909.117.1.167",
+  "Hedges, L. V. (1981). Distribution theory for Glass's estimator of effect size and related estimators. Journal of Educational Statistics, 6(2), 107–128. https://doi.org/10.3102/10769986006002107",
+  "Hedges, L. V. (1982). Estimation of effect size from a series of independent experiments. Psychological Bulletin, 92(2), 490–499. https://doi.org/10.1037/0033-2909.92.2.490",
+  "Hedges, L. V. (1983). A random effects model for effect sizes. Psychological Bulletin, 93(2), 388–395. https://doi.org/10.1037/0033-2909.93.2.388",
+  "Hedges, L. V. (1989). An unbiased correction for sampling error in validity generalization studies. Journal of Applied Psychology, 74(3), 469–477. https://doi.org/10.1037/0021-9010.74.3.469",
+  "Hedges, L. V., Gurevitch, J., & Curtis, P. S. (1999). The meta-analysis of response ratios in experimental ecology. Ecology, 80(4), 1150–1156. https://doi.org/10.1890/0012-9658(1999)080[1150:TMAORR]2.0.CO;2",
+  "Higgins, J. P. T., Thomas, J., Chandler, J., Cumpston, M., Li, T., Page, M. J., & Welch, V. A. (Eds.) (2019). Cochrane handbook for systematic reviews of interventions (2nd ed.). Chichester, UK: Wiley. https://training.cochrane.org/handbook",
+  "Jacobs, P., & Viechtbauer, W. (2017). Estimation of the biserial correlation and its sampling variance for use in meta-analysis. Research Synthesis Methods, 8(2), 161–180. https://doi.org/10.1002/jrsm.1218",
+  "Kendall, M., & Stuart, A. (1979). Kendall's advanced theory of statistics, Vol. 2: Inference and relationship (4th ed.). New York: Macmillan.",
+  "Kirk, D. B. (1973). On the numerical approximation of the bivariate normal (tetrachoric) correlation coefficient. Psychometrika, 38(2), 259–268. https://doi.org/10.1007/BF02291118",
+  "Lajeunesse, M. J. (2011). On the meta-analysis of response ratios for studies with correlated and multi-group designs. Ecology, 92(11), 2049–2055. https://doi.org/10.1890/11-0423.1",
+  "Lajeunesse, M. J. (2015). Bias and correction for the log response ratio in ecological meta-analysis. Ecology, 96(8), 2056–2063. https://doi.org/10.1890/14-2402.1",
+  "Lin, L., & Aloe, A. M. (2020). Evaluation of various estimators for standardized mean difference in meta‐analysis. Statistics in Medicine, 40(2), 403–426. https://doi.org/10.1002/sim.8781",
+  "May, W. L., & Johnson, W. D. (1997). Confidence intervals for differences in correlated binary proportions. Statistics in Medicine, 16(18), 2127–2136. https://doi.org/10.1002/(SICI)1097-0258(19970930)16:18<2127::AID-SIM633>3.0.CO;2-W",
+  "McGraw, K. O., & Wong, S. P. (1992). A common language effect size statistic. Psychological Bulletin, 111(2), 361–365. https://doi.org/10.1037/0033-2909.111.2.361",
+  "Morris, S. B. (2000). Distribution of the standardized mean change effect size for meta-analysis on repeated measures. British Journal of Mathematical and Statistical Psychology, 53(1), 17–29. https://doi.org/10.1348/000711000159150",
+  "Morris, S. B., & DeShon, R. P. (2002). Combining effect size estimates in meta-analysis with repeated measures and independent-groups designs. Psychological Methods, 7(1), 105–125. https://doi.org/10.1037/1082-989x.7.1.105",
+  "Nakagawa, S., Poulin, R., Mengersen, K., Reinhold, K., Engqvist, L., Lagisz, M., & Senior, A. M. (2015). Meta-analysis of variation: Ecological and evolutionary applications and beyond. Methods in Ecology and Evolution, 6(2), 143–152. https://doi.org/10.1111/2041-210x.12309",
+  "Nakagawa, S., Noble, D. W. A., Lagisz, M., Spake, R., Viechtbauer, W., & Senior, A. M. (2023). A robust and readily implementable method for the meta-analysis of response ratios with and without missing standard deviations. Ecology Letters, 26(2), 232–244. https://doi.org/10.1111/ele.14144",
+  "Newcombe, R. G. (1998). Improved confidence intervals for the difference between binomial proportions based on paired data. Statistics in Medicine, 17(22), 2635–2650. https://doi.org/10.1002/(SICI)1097-0258(19981130)17:22<2635::AID-SIM954>3.0.CO;2-C",
+  "Newcombe, R. G. (2006). Confidence intervals for an effect size measure based on the Mann-Whitney statistic. Part 2: Asymptotic methods and evaluation. Statistics in Medicine, 25(4), 559–573. https://doi.org/10.1002/sim.2324",
+  "Olkin, I., & Finn, J. D. (1995). Correlations redux. Psychological Bulletin, 118(1), 155–164. https://doi.org/10.1037/0033-2909.118.1.155",
+  "Olkin, I., & Pratt, J. W. (1958). Unbiased estimation of certain correlation coefficients. Annals of Mathematical Statistics, 29(1), 201–211. https://doi.org/10.1214/aoms/1177706717",
+  "Pearson, K. (1900). Mathematical contributions to the theory of evolution. VII. On the correlation of characters not quantitatively measurable. Philosophical Transactions of the Royal Society of London, Series A, 195, 1–47. https://doi.org/10.1098/rsta.1900.0022",
+  "Pearson, K. (1909). On a new method of determining correlation between a measured character A, and a character B, of which only the percentage of cases wherein B exceeds (or falls short of) a given intensity is recorded for each grade of A. Biometrika, 7(1/2), 96–105. https://doi.org/10.1093/biomet/7.1-2.96",
+  "Raudenbush, S. W., & Bryk, A. S. (1987). Examining correlates of diversity. Journal of Educational Statistics, 12(3), 241–269. https://doi.org/10.3102/10769986012003241",
+  "Rothman, K. J., Greenland, S., & Lash, T. L. (2008). Modern epidemiology (3rd ed.). Philadelphia: Lippincott Williams & Wilkins.",
+  "Röver, C., & Friede, T. (2022). Double arcsine transform not appropriate for meta‐analysis. Research Synthesis Methods, 13(5), 645–648. https://doi.org/10.1002/jrsm.1591",
+  "Rücker, G., Schwarzer, G., Carpenter, J., & Olkin, I. (2009). Why add anything to nothing? The arcsine difference as a measure of treatment effect in meta-analysis with zero cells. Statistics in Medicine, 28(5), 721–738. https://doi.org/10.1002/sim.3511",
+  "Sánchez-Meca, J., Marín-Martínez, F., & Chacón-Moscoso, S. (2003). Effect-size indices for dichotomized outcomes in meta-analysis. Psychological Methods, 8(4), 448–467. https://doi.org/10.1037/1082-989X.8.4.448",
+  "Schwarzer, G., Chemaitelly, H., Abu-Raddad, L. J., & Rücker, G. (2019). Seriously misleading results using inverse of Freeman-Tukey double arcsine transformation in meta-analysis of single proportions. Research Synthesis Methods, 10(3), 476–483. https://doi.org/10.1002/jrsm.1348",
+  "Senior, A. M., Viechtbauer, W., & Nakagawa, S. (2020). Revisiting and expanding the meta-analysis of variation: The log coefficient of variation ratio. Research Synthesis Methods, 11(4), 553–567. https://doi.org/10.1002/jrsm.1423",
+  "Soper, H. E. (1914). On the probable error of the bi-serial expression for the correlation coefficient. Biometrika, 10(2/3), 384–390. https://doi.org/10.1093/biomet/10.2-3.384",
+  "Stedman, M. R., Curtin, F., Elbourne, D. R., Kesselheim, A. S., & Brookhart, M. A. (2011). Meta-analyses involving cross-over trials: Methodological issues. International Journal of Epidemiology, 40(6), 1732–1734. https://doi.org/10.1093/ije/dyp345",
+  "Tate, R. F. (1954). Correlation between a discrete and a continuous variable: Point-biserial correlation. Annals of Mathematical Statistics, 25(3), 603–607. https://doi.org/10.1214/aoms/1177728730",
+  "Vacha-Haase, T. (1998). Reliability generalization: Exploring variance in measurement error affecting score reliability across studies. Educational and Psychological Measurement, 58(1), 6–20. https://doi.org/10.1177/0013164498058001002",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03",
+  "Yule, G. U. (1912). On the methods of measuring association between two attributes. Journal of the Royal Statistical Society, 75(6), 579–652. https://doi.org/10.2307/2340126",
+  "Yusuf, S., Peto, R., Lewis, J., Collins, R., & Sleight, P. (1985). Beta blockade during and after myocardial infarction: An overview of the randomized trials. Progress in Cardiovascular Disease, 27(5), 335–371. https://doi.org/10.1016/s0033-0620(85)80003-7",
+  "Ziegler, A., Steen, K. V. & Wellek, S. (2011). Investigating Hardy-Weinberg equilibrium in case-control or cohort studies or meta-analysis. Breast Cancer Research and Treatment, 128(1), 197–201. https://doi.org/10.1007/s10549-010-1295-z",
+  "Zou, G. Y. (2007). One relative risk versus two odds ratios: Implications for meta-analyses involving paired and unpaired binary data. Clinical Trials, 4(1), 25–31. https://doi.org/10.1177/1740774506075667"
+ ],
+ "see_also": [
+  "print_escalc",
+  "summary",
+  "aggregate",
+  "conv_2x2",
+  "conv_fivenum",
+  "conv_wald",
+  "conv_delta",
+  "vcalc",
+  "rcalc",
+  "rma_uni",
+  "rma_mv",
+  "rma_mh",
+  "rma_peto",
+  "rma_glmm"
+ ],
+ "examples": {
+  "file": "examples/rd/escalc.jl",
+  "note": "Each example of the R help page is run in Julia, in the same order (BCG vaccine data with log risk ratios; replace=false; subset versus include; var_names; slab; converting a regular data set with yi and vi to an Escalc object)."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

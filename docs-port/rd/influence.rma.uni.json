@@ -1,0 +1,193 @@
+{
+ "topic": "influence.rma.uni",
+ "title": "Model Diagnostics for 'rma.uni' Objects",
+ "r_functions": [
+  "influence.rma.uni",
+  "print.infl.rma.uni",
+  "cooks.distance.rma.uni",
+  "dfbetas.rma.uni",
+  "hatvalues.rma.uni"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "influence",
+    "r_name": "influence.rma.uni",
+    "signature": "influence(x; btt=nothing, digits=nothing, na_action=\"na.omit\", measure=\"all\")"
+   },
+   {
+    "native_name": "rtext_infl",
+    "r_name": "print.infl.rma.uni",
+    "signature": "rtext_infl(x; digits=nothing, infonly=false)"
+   },
+   {
+    "native_name": "cooks_distance",
+    "r_name": "cooks.distance.rma.uni",
+    "signature": "cooks_distance(x; btt=nothing, na_action=\"na.omit\")"
+   },
+   {
+    "native_name": "dfbetas",
+    "r_name": "dfbetas.rma.uni",
+    "signature": "dfbetas(x; na_action=\"na.omit\")"
+   },
+   {
+    "native_name": "hatvalues",
+    "r_name": "hatvalues.rma.uni",
+    "signature": "hatvalues(x; type=\"diagonal\", na_action=\"na.omit\")"
+   }
+  ]
+ },
+ "description": "Functions that compute outlier and influential study diagnostics for models fitted with rma_uni. Some of the diagnostics show what happens to the fit of the model, or to the fitted/residual values, when each study in turn is deleted. Documentation for rma_mv fits is found under influence.rma.mv.",
+ "usage": [
+  "inf = influence(x; digits=nothing)",
+  "print(rtext_infl(inf; digits=nothing, infonly=false))",
+  "cooks_distance(x)",
+  "dfbetas(x)",
+  "hatvalues(x; type=\"diagonal\")"
+ ],
+ "arguments": [
+  {
+   "r_name": "model",
+   "native_name": "x",
+   "default": null,
+   "description": "a fitted model from rma_uni (RmaUni).",
+   "availability": "available",
+   "note": "R calls this argument model; here it is the first positional argument x."
+  },
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "the result of influence() (for rtext_infl).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "progbar",
+   "native_name": null,
+   "default": "false",
+   "description": "logical to specify whether a progress bar should be shown.",
+   "availability": "available",
+   "note": "Accepted by influence(), rstudent(), cooks_distance() and dfbetas() of rma_uni fits (passed on as a keyword argument): the models are fitted one after another and the result is the same as without it; no progress bar is drawn (progbar = true is accepted and ignored)."
+  },
+  {
+   "r_name": "infonly",
+   "native_name": "infonly",
+   "default": "false",
+   "description": "logical to specify whether only the influential cases should be printed.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "type",
+   "native_name": "type",
+   "default": "\"diagonal\"",
+   "description": "character string to specify whether only the diagonal of the hat matrix (\"diagonal\") or the entire hat matrix (\"matrix\") should be returned (for hatvalues).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "other arguments.",
+   "availability": "not available yet",
+   "note": "Extra arguments are not accepted in Julia."
+  },
+  {
+   "r_name": null,
+   "native_name": "btt",
+   "default": "nothing",
+   "description": "which model coefficients are used when computing Cook's distance and the covariance ratio (influence and cooks_distance). If not given, all coefficients are used.",
+   "availability": "available",
+   "note": "Argument not in the R usage of this help page."
+  },
+  {
+   "r_name": null,
+   "native_name": "na_action",
+   "default": "\"na.omit\"",
+   "description": "how to handle studies with missing values: \"na.omit\", \"na.exclude\", \"na.pass\" or \"na.fail\" (R takes this from options(na.action)).",
+   "availability": "available",
+   "note": "Argument not in the R usage of this help page."
+  },
+  {
+   "r_name": null,
+   "native_name": "measure",
+   "default": "\"all\"",
+   "description": "\"all\" returns the full result; \"rstudent\", \"cooks.distance\" or \"dfbetas\" return only that diagnostic (this is how rstudent, cooks_distance and dfbetas call influence).",
+   "availability": "available",
+   "note": "Argument not in the R usage of this help page."
+  },
+  {
+   "r_name": null,
+   "native_name": "cluster, reestimate",
+   "default": "nothing, true",
+   "description": "accepted by cooks_distance and dfbetas for rma_mv fits only (see influence.rma.mv); not accepted for rma_uni fits.",
+   "availability": "available",
+   "note": "Arguments not in the R usage of this help page."
+  }
+ ],
+ "details": [
+  "Below, a 'case' means a row of the dataset that was used to fit the model (usually the same thing as a 'study').",
+  "For each case, the influence function computes these leave-one-out diagnostics: the DFFITS value, the externally standardized residual, the covariance ratio, Cook's distance, the leave-one-out versions of the amount of (residual) heterogeneity and of the test statistic for (residual) heterogeneity, and the DFBETAS value(s).",
+  "The function additionally reports the weights (in %) that the estimates received in the model fitting, and the diagonal of the hat matrix. Apart from scaling, hat values and weights are identical for models without moderators, but they differ when moderators are included.",
+  "Details on externally standardized residuals are given under rstudent.",
+  "In essence, the DFFITS value states the number of standard deviations by which, for the i-th case, the predicted value changes once that case is removed from the model fitting.",
+  "Cook's distance is interpretable as the Mahalanobis distance between two versions of the whole set of predicted values: one with the i-th case included in the model fitting and one with it excluded.",
+  "The covariance ratio compares two determinants of variance-covariance matrices of the parameter estimates. The numerator comes from the data after removal of the i-th case, and the denominator from the full dataset. A value under 1 therefore indicates that removing the i-th case gives estimates of the model coefficients that are more precise.",
+  "The estimate of τ² obtained after leaving out the i-th case is the leave-one-out (residual) heterogeneity amount, which is always 0 for equal-effects models.",
+  "Likewise, the leave-one-out test statistic for (residual) heterogeneity equals the test statistic that the test for (residual) heterogeneity yields when it is calculated from the data without the i-th case.",
+  "Finally, the DFBETAS value(s) roughly give the number of standard deviations by which the estimated coefficient(s) move(s) when the i-th case is excluded from the model fitting.",
+  "A case can be regarded as 'influential' when at least one of these conditions is met. The absolute DFFITS value exceeds $3 \\times \\sqrt{p/(k-p)}$, with p counting the model coefficients and k the cases. Cook's distance cuts off an area in the lower tail of the chi-square distribution having p degrees of freedom, and that area exceeds 50%. The hat value exceeds $3 \\times (p/k)$. Any DFBETAS value exceeds 1.",
+  "Cases that count as influential on any of these measures get an asterisk. The cut-offs used are somewhat arbitrary, so substantively informed judgment should always guide the assessment of how much each case influences the results."
+ ],
+ "value": {
+  "summary": "influence returns an influence result object (R class \"infl.rma.uni\") with the components below as properties; rtext_infl returns the printed text. cooks_distance returns a Vector with one Cook's distance per study, dfbetas the DFBETAS values per coefficient, and hatvalues a Vector (or the hat matrix for type=\"matrix\"). The results are plotted with plot_infl.",
+  "fields": [
+   {
+    "r_name": "inf",
+    "native_name": "inf",
+    "description": "the externally standardized residuals (rstudent), DFFITS values (dffits), Cook's distances (cook_d), covariance ratios (cov_r), leave-one-out τ² estimates (tau2_del), leave-one-out (residual) heterogeneity test statistics (QE_del), hat values (hat), weights (weight), and an indicator whether a case is influential (inf), plus slab."
+   },
+   {
+    "r_name": "dfbs",
+    "native_name": "dfbs",
+    "description": "the DFBETAS values (one element per coefficient), plus slab."
+   },
+   {
+    "r_name": "...",
+    "native_name": "ids, not_na, is_infl, tau2, QE, k, p, m, digits",
+    "description": "some additional elements/values."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "Leave-one-out diagnostics are calculated by refitting the model k times. Depending on how large k is, it may take a few moments to finish the calculations. There are shortcuts for calculating at least some of these values without refitting the model each time, but these are currently not implemented (and may not exist for all of the leave-one-out diagnostics calculated by the function).\n\nIt may not be possible to fit the model after deletion of the i-th case from the dataset. This will result in missing (NaN) values for that case.\n\nCertain relationships between the leave-one-out diagnostics and the (internally or externally) standardized residuals (Belsley, Kuh, & Welsch, 1980; Cook & Weisberg, 1982) no longer hold for meta-analytic models. Maybe there are other relationships. These remain to be determined.",
+ "references": [
+  "Belsley, D. A., Kuh, E., & Welsch, R. E. (1980). Regression diagnostics. New York: Wiley.",
+  "Cook, R. D., & Weisberg, S. (1982). Residuals and influence in regression. London: Chapman and Hall.",
+  "Hedges, L. V., & Olkin, I. (1985). Statistical methods for meta-analysis. San Diego, CA: Academic Press.",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03",
+  "Viechtbauer, W. (2021). Model checking in meta-analysis. In C. H. Schmid, T. Stijnen, & I. R. White (Eds.), Handbook of meta-analysis (pp. 219–254). Boca Raton, FL: CRC Press. https://doi.org/10.1201/9781315119403",
+  "Viechtbauer, W., & Cheung, M. W.-L. (2010). Outlier and influence diagnostics for meta-analysis. Research Synthesis Methods, 1(2), 112–125. https://doi.org/10.1002/jrsm.11"
+ ],
+ "see_also": [
+  "plot_infl",
+  "rstudent",
+  "weights",
+  "influence.rma.mv"
+ ],
+ "examples": {
+  "file": "examples/rd/influence.rma.uni.jl",
+  "note": "Leave-one-out diagnostics, Cook's distances, DFBETAS and hat values for a meta-regression of the BCG data on ablat and year."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

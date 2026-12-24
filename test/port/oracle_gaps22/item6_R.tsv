@@ -1,0 +1,35 @@
+G601	ok	24	2	intrcpt|log1p(w)	0x1.3a54e19a69636p-5,0x1.03e4dcfe0bd3cp-3	0x1.25f9f16a704a4p-2,0x1.fe0e4f1927bb1p-3	-0x1.c31e4f0082ec8p+3		
+G602	ok	24	2	intrcpt|log1p(c)	-0x1.9144e8c97b0c1p-3,0x1.9e952c616229cp-2	0x1.8498743990a6dp-3,0x1.717c1f8e2a194p-3	-0x1.83e39e14749b1p+3		
+G603	ok	21	2	intrcpt|sin(x)	0x1.52080dafa0886p-3,0x1.434b3a1bd302dp-3	0x1.9d18b12fb0c83p-4,0x1.3382c5cc4b7a8p-3	-0x1.7a3d7c286b6bep+3		 W:3 studies with NAs omitted from model fitting.
+G604	ok	23	2	intrcpt|cos(z)	0x1.10d6bb77f367ep-4,0x1.c7e5ec3a5f0d2p-3	0x1.02e52024cc8cp-3,0x1.ad87bfb328bfp-3	-0x1.94f2c97a325bp+3		 W:1 study with NAs omitted from model fitting.
+G605	ok	23	2	intrcpt|tanh(z)	0x1.3d6511b39abf8p-3,0x1.0b461d99847adp-3	0x1.6b660799715cbp-4,0x1.e7dc02e37c0c9p-4	-0x1.9765cee021c4cp+3		 W:1 study with NAs omitted from model fitting.
+G606	ok	21	2	intrcpt|floor(x)	0x1.2595637654f0ap-2,-0x1.89a0b4b7301ccp-5	0x1.7b78ba3471298p-3,0x1.0b59a51b00eep-4	-0x1.845ad5e770b16p+3		 W:3 studies with NAs omitted from model fitting.
+G607	ok	23	2	intrcpt|ceiling(z)	0x1.0bd97b4fb6651p-3,0x1.f4e7f50bb4f29p-5	0x1.9635b6e033337p-4,0x1.51354ec9d84a2p-4	-0x1.9d9e5102afdbep+3		 W:1 study with NAs omitted from model fitting.
+G608	ok	21	2	intrcpt|round(x)	0x1.114b86b02df68p-2,-0x1.2a7a838a38855p-5	0x1.9eb3d38544b3fp-3,0x1.1568a82ad27eap-4	-0x1.8910502ef918ap+3		 W:3 studies with NAs omitted from model fitting.
+G609	ok	24	2	intrcpt|round(w)	0x1.0379979c441a8p-3,0x1.6fa42b6e54c0cp-6	0x1.9c8e3432e3c01p-3,0x1.48d64b09e5028p-4	-0x1.c6bd7846a6b28p+3		
+G610	ok	20	2	intrcpt|I(sin(x) + cos(z))	0x1.193d7c9d048aep-4,0x1.b8bfbecfadeep-3	0x1.b92d6797db2p-4,0x1.fcc2ba9eb46a2p-4	-0x1.3d457ffd8ac64p+3		 W:4 studies with NAs omitted from model fitting.
+G611	ok	23	3	intrcpt|log1p(w)|sin(z)	0x1.e315aaddfa585p-4,0x1.119b54bf3978fp-5,0x1.f9e2a12c6afefp-4	0x1.19cfb845b3e79p-2,0x1.f2fc44a93d0a1p-3,0x1.d704f3f044afcp-4	-0x1.91cb0496380fcp+3		 W:1 study with NAs omitted from model fitting.
+G612	ok	23	5	intrcpt|floor(w):cata|floor(w):catb|floor(w):catc|floor(w):catd	0x1.ef2aa485fc262p-4,0x1.24b79f1ac2f7p-3,0x1.94010b20a5505p-4,0x1.9ac789bae464cp-5,-0x1.eb84b5cb1a4ddp-4	0x1.4635c5ee29a95p-3,0x1.0a09c84c45b2p-3,0x1.9d548bf7c260cp-4,0x1.7148e772a9a6dp-4,0x1.ba2fd7a9dc32fp-4	-0x1.689b7517ccc55p+3		 W:1 study with NAs omitted from model fitting.
+G613	ok	20	4	intrcpt|tanh(x)|z|tanh(x):z	0x1.765062e42d95p-2,-0x1.f34a78bc17215p-3,0x1.be3c4b61a2971p-2,-0x1.c0234786c24c4p-2	0x1.35e7c0f01f588p-1,0x1.5c31bc4d35489p-1,0x1.47852b0e8b852p-1,0x1.63d170bb12d9cp-1	-0x1.5bb9d1e6761b2p+3		 W:4 studies with NAs omitted from model fitting.
+G614	err								2 arguments passed to 'sin' which requires 1
+G615	err								0 arguments passed to 'floor' which requires 1
+G616	ok	24	2	intrcpt|round(t/2)	0x1.683278f0e2dbcp-3,0x1.e03f21072032ep-7	0x1.85812b0a4ac14p-4,0x1.0297f0198b43p-3	-0x1.c9a3034aa28d2p+3		
+G617	ok	24	2	intrcpt|round(w * 2)	0x1.c2360319bc5afp-4,0x1.ef61c7e4181e8p-7	0x1.a1870acbafbe6p-3,0x1.50885fdc94223p-5	-0x1.c5e38395a4261p+3		
+G618	ok	24	2	intrcpt|round(c * 2)	-0x1.033e885fdb2d4p-4,0x1.1c6b18f4f22ddp-4	0x1.3db272c244efp-3,0x1.2a6b273f6dfeap-5	-0x1.94fa248dd1e0fp+3		
+G619	ok	24	2	intrcpt|ceiling(t)	0x1.5e4ce0cac75edp-3,0x1.94c6dbd0cf845p-6	0x1.8afd87c218c31p-4,0x1.15f050c648ddp-4	-0x1.c8901e5dbbccap+3		
+G620	ok	24	2	intrcpt|floor(t)	0x1.6fee83ac06ffap-3,0x1.ca3874a42ff6bp-8	0x1.9b56d1e47749cp-4,0x1.30c2e958d6163p-4	-0x1.c8e3e09ca2e42p+3		
+G621	ok	23	2	intrcpt|round(z)	0x1.43f33297f5d12p-3,0x1.4eb5324183f1dp-5	0x1.7c1121f49a6ebp-4,0x1.23dfe7a99f2b1p-4	-0x1.a1b04848edc2cp+3		 W:1 study with NAs omitted from model fitting.
+G622	ok	23	2	intrcpt|I(round(z/2))	0x1.463c950449efdp-3,0x1.ddea94510dd26p-5	0x1.82b78feb6144ap-4,0x1.1e3bfd24b086ap-3	-0x1.a32db06e8bb3dp+3		 W:1 study with NAs omitted from model fitting.
+G623	ok	24	2	intrcpt|tanh(t)	0x1.6ec0500622f0ep-3,0x1.3d87fbbd1b229p-5	0x1.84e801a8422fbp-4,0x1.ead353b63bd9ep-4	-0x1.c72eb8dbd1fa6p+3		
+G624	ok	24	3	intrcpt|cos(t)|sin(t)	0x1.b315644d5530ap-3,-0x1.c3d9c18dc72ffp-4,0x1.5407e765543f3p-5	0x1.dae6f0d0bf4c7p-4,0x1.bb2a2fab85bf9p-3,0x1.d4cdcf3bb6f27p-4	-0x1.be82cbf2fc5f9p+3		
+G625	ok	24	2	intrcpt|sin(w)	0x1.bc3b647c629a7p-3,-0x1.9f7a842214814p-4	0x1.d99b5b11f621cp-4,0x1.4fb6671d5b66ep-3	-0x1.c1a3a2aae083cp+3		
+G626	ok	24	3	intrcpt|poly(sin(w), 2)1|poly(sin(w), 2)2	0x1.679f3ba6d1d1p-3,-0x1.3c942aab5ed64p-2,0x1.be65518813e5bp-3	0x1.8e51278bf89b7p-4,0x1.e53977dd39e2dp-2,0x1.ef66b4253eaa6p-2	-0x1.b86d43e426e14p+3		
+G627	ok	24	2	intrcpt|I(floor(w) + ceiling(c))	-0x1.d370b1d9b9e98p-3,0x1.aaa5c22d7048bp-4	0x1.2592998e25affp-2,0x1.1cfe2d4a0bf9ap-4	-0x1.a1ae85ea34336p+3		
+G628	ok	24	1	cos(w)	-0x1.bd56f15d94ed9p-4	0x1.0b934836fbb28p-3	-0x1.fb68547a69287p+3		
+G629	ok	24	2	intrcpt|I(tanh(w * 5))	-0x1.4d657e71c3305p+1,0x1.65a6116bd307bp+1	0x1.e4f8b98c860b9p+1,0x1.e6dc6a06d1c4ep+1	-0x1.b837aaa20f0b4p+3		
+G630	ok	24	2	intrcpt|round(mean)	0x1.40ddf6a55c609p-3,-0x1.52ce1e1a16bb5p-4	0x1.774e3dc0ee1b7p-4,0x1.2b1fc3524e4b2p-4	-0x1.b7fb7c4c89d05p+3		
+G631	ok	24	2	intrcpt|floor(mean)	0x1.3d2a9e642ccb3p-3,-0x1.225c84765c7a1p-5	0x1.b4d94d55a17adp-4,0x1.4f7c468c67416p-4	-0x1.c5474ffdd5af3p+3		
+G632	ok	24	2	intrcpt|ceiling(mean)	0x1.71b73366953dcp-3,-0x1.6c692039fcf1dp-6	0x1.844f8b48a9db2p-4,0x1.82131c3f5b8ap-4	-0x1.c63d0e72d7d42p+3		
+G633	ok	23	2	intrcpt|log1p(abs(z))	0x1.9e129a303184bp-2,-0x1.6d8d006b69ea8p-2	0x1.00d8c9f143766p-2,0x1.58618f1583898p-2	-0x1.951ee77900298p+3		 W:1 study with NAs omitted from model fitting.
+G634	err								argument "x" is missing, with no default
+G635	err								unused argument (2)

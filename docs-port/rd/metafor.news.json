@@ -1,0 +1,38 @@
+{
+ "topic": "metafor.news",
+ "title": "Read News File of the Metafor Package",
+ "r_functions": [
+  "metafor.news"
+ ],
+ "native": {
+  "functions": []
+ },
+ "description": "Function for reading the NEWS file that belongs to the metafor R package.",
+ "usage": [
+  "metafor.news()  # R only; no Julia function yet"
+ ],
+ "arguments": [],
+ "details": [
+  "In R, the function merely wraps news(package=\"metafor\"), which parses the package's NEWS file and displays it.",
+  "Julia has no function for this so far. To read the R package's NEWS file, use metafor.news() in R."
+ ],
+ "value": {
+  "summary": "In R, the parsed NEWS entries are displayed.",
+  "fields": []
+ },
+ "sections": [],
+ "note": "Not available in Julia yet.",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [],
+ "examples": {
+  "file": "examples/rd/metafor.news.jl",
+  "note": "The R examples of this help page, translated line by line.",
+  "not_run": [
+   "# metafor.news() opens R's NEWS file of the package; the Julia package has no such function.\n# The R NEWS file is shown on this site under News."
+  ],
+  "not_run_note": "Julia translation of R's \\dontrun code; not run when the examples are run, and not compared with R."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

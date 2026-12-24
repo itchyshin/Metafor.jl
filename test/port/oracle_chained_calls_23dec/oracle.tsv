@@ -1,0 +1,129 @@
+cd.beta	0.796751999417904
+cd.se	0.0423373154291041
+cd.slab	Giannotta et al.|Haraguchi and Ebina|Swift and Solomon|Kassell et al.|Tanabe et al.|Awad et al.|Finn et al.|Hadeishi et al.|Otsubo et al.|Muizelaar and Becker|Rosenstein et al.|Levy et al.|Shimoda et al.|Solomon et al.
+cd.measure	GEN
+cd.regni	-1.06065517439629
+cd.sum.zi	16.4924225024706|7.74596669241483|2.82842712474619|12.8944432476422|15.1986841535707|7.85905247993376|13.490737563232|18.02775637732|6.8901149635203|4.47213595499958|5.47722557505166|9.09945053286186|19.8595065396903|3.87298334620742
+cd.names	study|authors|xi|ni|yi|vi
+cdvec.beta	0.796751999417904
+cdvec.se	0.0423373154291041
+cdvec.slab	Giannotta et al.|Haraguchi and Ebina|Swift and Solomon|Kassell et al.|Tanabe et al.|Awad et al.|Finn et al.|Hadeishi et al.|Otsubo et al.|Muizelaar and Becker|Rosenstein et al.|Levy et al.|Shimoda et al.|Solomon et al.
+cdvec.measure	GEN
+cdvec.regni	-1.06065517439629
+cv.regni	-0.424056946238218
+co.beta	-0.745177771837063
+co.se	0.186027915414979
+co.slab	1|2|3|4|5|6|7|8|9|10|11|12|13
+co.measure	OR
+co.regni	2.1160383364295
+setna.slab	Aronson|Ferguson & Simes|Rosenthal et al.1|Hart & Sutherland|Frimodt-Moller et al|Stein & Aronson|Vandiviere et al|TPT Madras|Coetzee & Berjak|Rosenthal et al.2|Comstock et al.1|Comstock & Webster|Comstock et al.2
+setna.regni	2.11963546871706
+cw.beta	-0.250474779440893
+cw.se	0.246687733022399
+cw.slab	1|2|3
+cw.measure	GEN
+cw.regni	2.31874431661547
+cw.sum.pval	0.00758557742389774|0.352095806318589|0.507889765123349
+c2.yi	0.847297860387204|0.405465108108164
+c5.vi	0.515711009709332|0.195414245157036
+long.names	study|source|n1i|m1i|sd1i|n2i|m2i|sd2i|study|group|mean|sd|n
+long.enames	study|source|n1i|m1i|sd1i|n2i|m2i|sd2i|study.1|group|mean|sd|n|yi|vi
+long.yi	55|75|27|29|64|119|66|137|14|18|19|18|52|41|21|31|30|23
+long.beta	43.2155999927755|-3.43338987334471
+wide.cnames	study|comment|treatment.1|ni.1|mi.1|sdi.1|treatment.2|ni.2|mi.2|sdi.2|id|comp|design|yi|vi|acarbose|benfluorex|metformin|miglitol|pioglitazone|rosiglitazone|sitagliptin|sulfonylurea|vildagliptin|placebo
+wide.V	0.0140158384879725|0|0|0|0|0|0|0.0102786407843446|0|0|0|0|0|0|0.0204965517241379|0|0|0|0|0|0|0.0205842452844091|0|0|0|0|0|0|0.0199981902868567|0|0|0|0|0|0|0.0335079365079365
+wide.fit	-0.975332284393091|0.356882757265157|0.290645440202272|0.388123322819596
+cbind.beta	-0.714532348365101
+novi	Cannot find the object/variable ('yi') specified for the 'yi' argument.
+smd	One or more SMD values are unusually large (i.e., abs(yi) > 2). Maybe SEs were used in place of SDs to compute them?
+sub.pred	|                    pred  ci.lb  ci.ub  pi.lb  pi.ub |Aronson           0.3574 0.2714 0.4705 0.1947 0.6560 |Rosenthal et al.1 0.3788 0.2927 0.4901 0.2079 0.6900 |
+sub.cumul	|                     k estimate   se  zval pval ci.lb ci.ub     Q   Qp tau2 |Aronson              1    -0.89 0.57 -1.56 0.12 -2.01  0.23  0.00 1.00 0.00 |Rosenthal et al.1    3    -1.33 0.31 -4.33 0.00 -1.93 -0.73  0.93 0.63 0.00 |Frimodt-Moller et al 5    -1.06 0.30 -3.52 0.00 -1.65 -0.47 22.47 0.00 0.30 |                        I2   H2 |Aronson               0.00 1.00 |Rosenthal et al.1     0.00 1.00 |Frimodt-Moller et al 76.51 4.26 |
+sub.l1o.mh	|   estimate   se   zval pval ci.lb ci.ub      Q   Qp    I2    H2 |-1    -0.47 0.04 -11.46 0.00 -0.55 -0.39 163.23 0.00 93.26 14.84 |-2    -0.46 0.04 -11.16 0.00 -0.54 -0.38 156.50 0.00 92.97 14.23 |
+slab.num	1|2|3|4|5
+slab.dbl	1.5|2.5|3.5|4.5|5.5|6.5|7.5|8.5|9.5|10.5|11.5|12.5|13.5
+round	1.235|0|0|2.346|3.5
+matreg.beta	0.266666666666667|0.0666666666666667
+matreg.names	a|b
+na.omit.mh	no error
+na.omit.peto	no error
+na.omit.forest.rows	1|2|3|4|5|6|7|8|9|10|11|12
+na.omit.forest.ylim	-2|15
+na.omit.forest.mh.rows	1|2|3|4|5|6|7|8|9|10|11|12
+na.omit.forest.def.rows	1|2|3|4|5|6|7|8|9|10|11|12
+na.exclude.mh	no error
+na.exclude.peto	no error
+na.exclude.forest.rows	1|2|3|4|5|6|7|8|9|10|11|12|13
+na.exclude.forest.ylim	-2|16
+na.exclude.forest.mh.rows	1|2|3|4|5|6|7|8|9|10|11|12|13
+na.exclude.forest.def.rows	1|2|3|4|5|6|7|8|9|10|11|12|13
+na.pass.mh	no error
+na.pass.peto	no error
+na.pass.forest.rows	1|2|3|4|5|6|7|8|9|10|11|12|13
+na.pass.forest.ylim	-2|16
+na.pass.forest.mh.rows	1|2|3|4|5|6|7|8|9|10|11|12|13
+na.pass.forest.def.rows	1|2|3|4|5|6|7|8|9|10|11|12|13
+na.fail.mh	Missing values in tables.
+na.fail.peto	Missing values in tables.
+na.fail.forest.err	Missing values in results.
+na.fail.forest.mh.err	Missing values in results.
+na.fail.forest.def.err	Missing values in results.
+profile	At least one profiled log-likelihood value is larger than the log-likelihood of the fitted model.
+baujat.IRR.x	0.538102019385029|0.420663117122987|3.65760501917758|0.0516579826017886|0.232349865584845|1.84116321156759|2.42901814548133|0.565413265483455|0.129229820057628
+baujat.IRR.y	0.0883316656736812|0.0627275362619727|0.653702625088512|0.00766311482842156|0.00388931629941615|0.168403515921601|0.863876670729956|0.0506248044580716|0.0053380556916674
+baujat.IRD.x	0.0669418411113507|0.0388598919965327|0.00886565916934112|0.441710402630427|0.22776083136185|3.56612597599821|2.49401761069452|1.10376587687277|0.00514018800081255
+baujat.IRD.y	0.0107204615327858|0.00576705666408389|0.00150854264859228|0.0658146203218957|0.00379830450863952|0.230885838442635|0.867749185819534|0.100625020775484|0.000207267951396615
+qq.all.na	y is empty or has only NAs
+qq.ls	-0.194028142423926|-0.869423773288886|-0.395725295814487|-1.76882503851871|0.615141104595973|0|-1.19837970230692|1.76882503851871|0.194028142423926|-0.615141104595973|0.395725295814487|1.19837970230692|0.869423773288886
+qq.ls.y	-0.223146061296419|-1.26331319679966|-0.758258042823036|-1.32616730499428|0.862516049792661|-0.13154134591527|-1.27402277619469|1.35994348072631|0.423666645380477|-1.10313000387346|0.69355254092115|1.28790129896768|1.17650204718155
+C01.se	0.0844579954344965
+C01.ddf	9.8631562333169
+C01b.se	19.9189283787653|0.0100034240780948
+C01b.QM	0.28196094523504
+C01b.QMp	0.622330779182091
+C12.beta	-0.712975300147438
+C12.delta	0.0305672197326799
+C12.tau2	0.279099902894128
+C17	1|11
+vif.sel	2.2489970207567|2.2489970207567
+simple.pi	-0.42822138571907|0.797647713063368
+simple.pi.se	0.312727455313449
+simple.mod.pi.se	0.323907017905898
+simple.mod.new	0.323907017905898
+int.names	pred|se|ci.lb|ci.ub|slab|digits|method|transf|pred.type|pi.dist|pi.se
+int.print	|   pred  ci.lb  ci.ub | 0.5724 0.4024 0.8142 |
+int.mv.names	pred|se|ci.lb|ci.ub|slab|digits|method|transf|pred.type|pi.dist|pi.se
+int.mv	1.08840482787578|0.922181341746318|1.28459015132533
+no.sel.leave1out	Method not available for objects of class "rma.uni.selmodel".
+no.sel.cumul	Method not available for objects of class "rma.uni.selmodel".
+no.sel.influence	Method not available for objects of class "rma.uni.selmodel".
+no.sel.dfbetas	Method not available for objects of class "rma.uni.selmodel".
+no.sel.rstandard	Method not available for objects of class "rma.uni.selmodel".
+no.sel.rstudent	Method not available for objects of class "rma.uni.selmodel".
+no.sel.cooks.distance	Method not available for objects of class "rma.uni.selmodel".
+no.sel.hatvalues	Method not available for objects of class "rma.uni.selmodel".
+no.sel.weights	Method not available for objects of class "rma.uni.selmodel".
+no.sel.blup	Method not available for objects of class "rma.uni.selmodel".
+no.sel.ranef	Method not available for objects of class "rma.uni.selmodel".
+no.sel.permutest	Method not available for objects of class "rma.uni.selmodel".
+no.sel.baujat	Method not available for objects of class "rma.uni.selmodel".
+no.sel.radial	Method not available for objects of class "rma.uni.selmodel".
+no.sel.qqnorm	Method not available for objects of class "rma.uni.selmodel".
+no.sel.trimfill	Method not available for objects of class "rma.uni.selmodel".
+no.sel.hc	Method not available for objects of class "rma.uni.selmodel".
+no.sel.gosh	Method not available for objects of class "rma.uni.selmodel".
+no.sel.labbe	Method not available for objects of class "rma.uni.selmodel".
+no.ls.baujat	Method not available for objects of class "rma.ls".
+no.ls.radial	Method not available for objects of class "rma.ls".
+no.ls.labbe	Method not available for objects of class "rma.ls".
+no.ls.plot	Method not available for objects of class "rma.ls".
+no.ls.selmodel	Method not available for objects of class "rma.ls".
+no.mh.regplot	Method not available for objects of class "rma.mh".
+no.peto.regplot	Method not available for objects of class "rma.peto".
+no.selm.funnel	Method not available for objects of class "rma.uni.selmodel".
+no.sel.res	Method not available for objects of class "rma.uni.selmodel".
+no.sel.vcov	Method not available for objects of class "rma.uni.selmodel".
+no.mh.vcov	no applicable method for 'hatvalues' applied to an object of class "c('rma.mh', 'rma')"
+no.robmv.res	Method not available for objects of class "robust.rma".
+no.anova.classes	Class of 'object' must be the same as class of 'object2'.
+C04	Cannot use method when saddlepoint correction was used.
+acc.permutest	incorrect number of dimensions

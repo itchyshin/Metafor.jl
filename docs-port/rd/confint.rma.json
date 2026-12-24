@@ -1,0 +1,288 @@
+{
+ "topic": "confint.rma",
+ "title": "Confidence Intervals for 'rma' Objects",
+ "r_functions": [
+  "confint.rma.uni",
+  "confint.rma.mh",
+  "confint.rma.peto",
+  "confint.rma.glmm",
+  "confint.rma.mv",
+  "confint.rma.uni.selmodel",
+  "confint.rma.ls"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "confint",
+    "r_name": "confint.rma.uni / confint.rma.mh / confint.rma.peto / confint.rma.ls",
+    "signature": "confint(x::Rma; level=nothing, fixed=false, random=true, control=nothing, type=nothing, parm=nothing, transf=nothing, targs=nothing, xlim=nothing, digits=nothing, verbose=false, alpha=nothing, kwargs...)"
+   },
+   {
+    "native_name": "confint_rma_mv",
+    "r_name": "confint.rma.mv",
+    "signature": "confint_rma_mv(x::RmaMv; refit, parm=nothing, level=nothing, fixed=false, sigma2=nothing, tau2=nothing, rho=nothing, gamma2=nothing, phi=nothing, digits=nothing, transf=nothing, targs=nothing, verbose=false, control=nothing, xlim=nothing, extint=false, time=false)"
+   },
+   {
+    "native_name": "confint_selmodel",
+    "r_name": "confint.rma.uni.selmodel",
+    "signature": "confint_selmodel(f::RmaUniSelmodel; parm=nothing, level=nothing, fixed=false, tau2=nothing, delta=nothing, digits=nothing, transf=nothing, targs=nothing, verbose=false, control=nothing, xlim=nothing, extint=false)"
+   }
+  ]
+ },
+ "description": "Functions that calculate confidence intervals for the coefficients, the variance components, and other parameters of meta-analytic models.",
+ "usage": [
+  "confint(x; level=nothing, fixed=false, random=true, type=nothing, digits=nothing, transf=nothing, targs=nothing, verbose=false, control=nothing)",
+  "confint(x; level=nothing, digits=nothing, transf=nothing, targs=nothing)  # rma_mh / rma_peto fits",
+  "confint_rma_mv(x; refit, level=nothing, fixed=false, sigma2=nothing, tau2=nothing, rho=nothing, gamma2=nothing, phi=nothing, digits=nothing, transf=nothing, targs=nothing, verbose=false, control=nothing)",
+  "confint_selmodel(f; level=nothing, fixed=false, tau2=nothing, delta=nothing, digits=nothing, transf=nothing, targs=nothing, verbose=false, control=nothing)",
+  "confint(x; level=nothing, fixed=false, alpha=nothing, transf=nothing, targs=nothing, verbose=false, control=nothing)  # location-scale fits"
+ ],
+ "arguments": [
+  {
+   "r_name": "object",
+   "native_name": "x (confint, confint_rma_mv); f (confint_selmodel)",
+   "default": null,
+   "description": "a fitted model: an RmaUni, RmaMh, RmaPeto or RmaLs object for confint, an RmaMv object for confint_rma_mv, or an RmaUniSelmodel object for confint_selmodel. The method is not (yet) implemented for RmaGlmm objects (an error is thrown).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "parm",
+   "native_name": "parm",
+   "default": "nothing",
+   "description": "this argument is here for compatibility with the generic confint function, but is (currently) ignored (a warning is issued when it is set).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "fixed",
+   "native_name": "fixed",
+   "default": "false",
+   "description": "logical to specify whether confidence intervals for the model coefficients should be returned.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "random",
+   "native_name": "random",
+   "default": "true",
+   "description": "logical to specify whether a confidence interval for the amount of (residual) heterogeneity should be returned (rma_uni fits).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "type",
+   "native_name": "type",
+   "default": "nothing",
+   "description": "optional character string to specify the method for computing the confidence interval for the amount of (residual) heterogeneity (either \"QP\", \"GENQ\", \"PL\", or \"HT\"; lower case also works). The values \"wald\", \"wald.log\" and \"wald.sqrt\" are also accepted.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "sigma2",
+   "native_name": "sigma2",
+   "default": "nothing",
+   "description": "integer to specify for which $\\sigma^2$ parameter a confidence interval should be obtained (confint_rma_mv).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "tau2",
+   "native_name": "tau2",
+   "default": "nothing",
+   "description": "integer to specify for which $\\tau^2$ parameter a confidence interval should be obtained (confint_rma_mv); for confint_selmodel, true requests the interval for $\\tau^2$ only.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "rho",
+   "native_name": "rho",
+   "default": "nothing",
+   "description": "integer to specify for which $\\rho$ parameter the confidence interval should be obtained (confint_rma_mv).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "gamma2",
+   "native_name": "gamma2",
+   "default": "nothing",
+   "description": "integer to specify for which $\\gamma^2$ parameter a confidence interval should be obtained (confint_rma_mv).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "phi",
+   "native_name": "phi",
+   "default": "nothing",
+   "description": "integer to specify for which $\\phi$ parameter a confidence interval should be obtained (confint_rma_mv).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "delta",
+   "native_name": "delta",
+   "default": "nothing",
+   "description": "integer to specify for which $\\delta$ parameter a confidence interval should be obtained (confint_selmodel).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "alpha",
+   "native_name": "alpha",
+   "default": "nothing",
+   "description": "integer to specify for which $\\alpha$ parameter a confidence interval should be obtained (location-scale fits, through confint).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "level",
+   "native_name": "level",
+   "default": "nothing",
+   "description": "numeric value between 0 and 100 to specify the confidence interval level. If unspecified, the default is to take the value from the object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "optional integer to specify the number of decimal places to which the results should be rounded. If unspecified, the default is to take the value from the object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "transf",
+   "native_name": "transf",
+   "default": "nothing",
+   "description": "optional argument to specify a function to transform the model coefficients and interval bounds (e.g., transf=exp). If unspecified, no transformation is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "targs",
+   "native_name": "targs",
+   "default": "nothing",
+   "description": "optional arguments needed by the function specified under transf.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "verbose",
+   "native_name": "verbose",
+   "default": "false",
+   "description": "logical to specify whether output should be generated on the progress of the iterative algorithms used to obtain the confidence intervals. See Details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "control",
+   "native_name": "control",
+   "default": "nothing",
+   "description": "control values for the iterative algorithms (a NamedTuple or Dict). If unspecified, default values are used. See Note.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "kwargs...",
+   "default": null,
+   "description": "other arguments passed on for location-scale fits.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "refit",
+   "default": null,
+   "description": "required keyword for confint_rma_mv: a function refit(; sigma2, tau2, rho, gamma2, phi) that refits the model with the given component values held fixed (NaN means the value is estimated). It is used to compute the profile likelihood.",
+   "availability": "available",
+   "note": "Julia only."
+  },
+  {
+   "r_name": null,
+   "native_name": "xlim",
+   "default": "nothing",
+   "description": "optional two-element vector with the interval to be searched for the confidence interval bounds (for $\\tau^2$ in rma_uni fits, or for the profiled component).",
+   "availability": "available",
+   "note": "Julia only; R accepts it through '...'."
+  },
+  {
+   "r_name": null,
+   "native_name": "extint",
+   "default": "false",
+   "description": "for confint_rma_mv and confint_selmodel: whether the search interval may be extended automatically when a bound is not found.",
+   "availability": "available",
+   "note": "Julia only; R accepts it through '...'."
+  },
+  {
+   "r_name": null,
+   "native_name": "time",
+   "default": "false",
+   "description": "for confint_rma_mv: whether to report the time taken.",
+   "availability": "available",
+   "note": "Julia only; R accepts it through '...'."
+  }
+ ],
+ "details": [
+  "Setting fixed=true returns confidence intervals for the coefficients of the model. They are simply the usual Wald-type intervals, which the printed fitted object also displays.",
+  "For models fitted with rma_uni, setting random=true (the default) yields an interval for the (residual) heterogeneity, i.e., $\\tau^2$. It is found iteratively, either by the Q-profile method or by the generalized Q-statistic method (Hartung and Knapp, 2005; Viechtbauer, 2007; Jackson, 2013; Jackson et al., 2014). The generalized Q-statistic method is used automatically for models fitted with method=\"GENQ\" or method=\"GENQM\", and the Q-profile method in all other cases. Both give an exact confidence interval for $\\tau^2$ in random- and mixed-effects models. For easier interpretation, the square roots of the interval bounds are returned as well. Confidence intervals for $I^2$ and $H^2$ are provided too (Higgins & Thompson, 2002). $I^2$ and $H^2$ are monotonic transformations of $\\tau^2$, so their confidence intervals are exact as well. Setting type=\"PL\" gives a profile likelihood confidence interval for $\\tau^2$ (with corresponding CIs for $I^2$ and $H^2$). It fits better with ML/REML estimation, but it is not exact (see Note). For models without moderators (i.e., random-effects models), type=\"HT\" is also possible. It applies the 'test-based method' (method III in Higgins & Thompson, 2002) to build confidence intervals for $\\tau^2$, $I^2$, and $H^2$ (see also Borenstein et al., 2009, chapter 16). This method, however, tends to give confidence intervals that are too narrow when the amount of heterogeneity is large.",
+  "For rma_mv models (use confint_rma_mv), the default is to compute confidence intervals for every variance and correlation component of the model. To restrict this to one variance/correlation parameter, use one of the sigma2, tau2, rho, gamma2, or phi arguments, of which only one can be used at a time. The parameter is selected by a single integer giving its number. Profile likelihood confidence intervals are provided for these parameters. Inspecting the corresponding profile likelihood plots (via the profile function) is a good idea, to make sure the bounds make sense.",
+  "For selection models from the selmodel function (use confint_selmodel), the default is confidence intervals for $\\tau^2$ (in models where it is an estimated parameter) and for all selection model parameters. To get an interval only for $\\tau^2$, set tau2=true. For a single selection model parameter, the delta argument takes its number. Profile likelihood confidence intervals are provided for these parameters. It is a good idea to look at the profile likelihood plots that go with them (see the profile function), so as to be sure that the bounds are sensible.",
+  "For location-scale models fitted with rma_uni, the default is confidence intervals for all scale parameters. To obtain an interval for just one scale parameter, give its number via the alpha argument. These parameters get profile likelihood confidence intervals. It is a good idea to look at the profile likelihood plots that go with them (see the profile function), so as to confirm that the bounds are sensible.",
+  "These parameters' confidence intervals are found iteratively, with a root-finding algorithm (a translation of R's uniroot function). The desired accuracy (tol) defaults to the machine epsilon raised to the power 0.25, and the maximum number of iterations (maxiter) defaults to 1000. Both can be changed via control=(tol=value, maxiter=value), though the defaults should suffice for most purposes. With verbose=true, the progress of the iterative algorithms is printed. This helps most when model fitting is slow, since finding the interval bounds can then take a considerable amount of time too.",
+  "The root-finding algorithm also needs end points for the interval that is searched for the bounds of the confidence interval. The function chooses sensible defaults for these end points. Sometimes it can only establish that a bound lies below/above a certain limit, and the output then marks this with < or > signs. It may also happen that the model cannot be fitted or does not converge, especially at the extremes of the searched interval. This gives missing (NaN) bounds and corresponding warnings. Adjusting the end points manually may then be needed (see Note).",
+  "Finally, a variance component can have a lower and an upper confidence bound that are both below zero. Both bounds then lie outside the parameter space, so the confidence interval is the null/empty set. One could alternatively read it as a confidence interval with bounds [0,0], or as a sign of 'highly/overly homogeneous' data."
+ ],
+ "value": {
+  "summary": "A Confint object with the fields fixed and random (tables with the columns estimate, ci.lb and ci.ub). When obtaining confidence intervals for multiple components, the result is an RmaList of type \"list.confint.rma\", where each element is a confint result as described above. Printing the object shows the formatted results; as_data_frame_confint (and as_data_frame_list_confint) turn the results into a data frame.",
+  "fields": [
+   {
+    "r_name": "estimate",
+    "native_name": "estimate",
+    "description": "estimate of the model coefficient, variance/correlation component, or selection model parameter."
+   },
+   {
+    "r_name": "ci.lb",
+    "native_name": "ci.lb",
+    "description": "lower bound of the confidence interval."
+   },
+   {
+    "r_name": "ci.ub",
+    "native_name": "ci.ub",
+    "description": "upper bound of the confidence interval."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "When computing a CI for $\\tau^2$ for rma_uni fits, the estimate of $\\tau^2$ will usually fall within the CI bounds provided by the Q-profile method. However, this is not guaranteed. Depending on the method used to estimate $\\tau^2$ and the width of the CI, it can happen that the CI does not actually contain the estimate. Using the empirical Bayes or Paule-Mandel estimator of $\\tau^2$ when fitting the model (i.e., using method=\"EB\" or method=\"PM\") usually ensures that the estimate of $\\tau^2$ falls within the CI (for method=\"PMM\", this is guaranteed). When method=\"GENQ\" was used to fit the model, the corresponding CI obtained via the generalized Q-statistic method also usually contains the estimate of $\\tau^2$ (for method=\"GENQM\", this is guaranteed). When using ML/REML estimation, the profile likelihood CI (obtained when setting type=\"PL\") is guaranteed to contain the estimate of $\\tau^2$.\n\nWhen computing a CI for $\\tau^2$ for rma_uni fits, the end points of the interval to be searched for the CI bounds are [0,100] (or, for the upper bound, ten times the estimate of $\\tau^2$, whichever is greater). The upper bound should be large enough for most cases, but can be adjusted with control=(tau2_max=value,) and control=(tau2_min=value,) (the latter adjusts the lower end point). You should only play around with this value if you know what you are doing.\n\nFor rma_mv fits, the function provides profile likelihood CIs for the variance/correlation parameters in the model. For variance components, the lower end point of the interval to be searched is set to 0 and the upper end point to the larger of 10 and 100 times the value of the component. For correlations, the function sets the lower end point to a sensible default depending on the type of variance structure chosen, while the upper end point is set to 1. One can adjust the lower and/or upper end points with control with keys \"vc.min\" and \"vc.max\". Also, the function adjusts the lower/upper end points when the model does not converge at these extremes (the end points are then moved closer to the estimated value of the component). The total number of tries for setting/adjusting the end points in this manner is determined via control with key \"eptries\", with the default being 10 tries.\n\nFor selection models or location-scale models, the function also sets some sensible defaults for the end points of the interval to be searched for the CI bounds (of the $\\tau^2$, $\\delta$, and $\\alpha$ parameter(s)). One can again adjust the end points and the number of retries (as described above) with control with keys \"vc.min\", \"vc.max\" and \"eptries\".\n\nThe Q-profile and generalized Q-statistic methods are both exact under the assumptions of the random- and mixed-effects models (i.e., normally distributed observed and true effects and known sampling variances). In practice, these assumptions are usually only approximately true, turning CIs for $\\tau^2$ also into approximations. Profile likelihood CIs are not exact by construction and rely on the asymptotic behavior of the likelihood ratio statistic, so they may be inaccurate in small samples, but they are inherently consistent with the use of ML/REML estimation.",
+ "references": [
+  "Borenstein, M., Hedges, L. V., Higgins, J. P. T., & Rothstein, H. (2009). Introduction to meta-analysis. Chichester, UK: Wiley.",
+  "Hardy, R. J., & Thompson, S. G. (1996). A likelihood approach to meta-analysis with random effects. Statistics in Medicine, 15(6), 619–629. https://doi.org/10.1002/(sici)1097-0258(19960330)15:6%3C619::aid-sim188%3E3.0.co;2-a",
+  "Hartung, J., & Knapp, G. (2005). On confidence intervals for the among-group variance in the one-way random effects model with unequal error variances. Journal of Statistical Planning and Inference, 127(1-2), 157–177. https://doi.org/10.1016/j.jspi.2003.09.032",
+  "Higgins, J. P. T., & Thompson, S. G. (2002). Quantifying heterogeneity in a meta-analysis. Statistics in Medicine, 21(11), 1539–1558. https://doi.org/10.1002/sim.1186",
+  "Jackson, D. (2013). Confidence intervals for the between-study variance in random effects meta-analysis using generalised Cochran heterogeneity statistics. Research Synthesis Methods, 4(3), 220–229. https://doi.org/10.1186/s12874-016-0219-y",
+  "Jackson, D., Turner, R., Rhodes, K., & Viechtbauer, W. (2014). Methods for calculating confidence and credible intervals for the residual between-study variance in random effects meta-regression models. BMC Medical Research Methodology, 14, 103. https://doi.org/10.1186/1471-2288-14-103",
+  "Viechtbauer, W. (2007). Confidence intervals for the amount of heterogeneity in meta-analysis. Statistics in Medicine, 26(1), 37–52. https://doi.org/10.1002/sim.2514",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03",
+  "Viechtbauer, W., & López-López, J. A. (2022). Location-scale models for meta-analysis. Research Synthesis Methods. 13(6), 697–715. https://doi.org/10.1002/jrsm.1562"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mh",
+  "rma_peto",
+  "rma_glmm",
+  "rma_mv",
+  "selmodel",
+  "profile"
+ ],
+ "examples": {
+  "file": "examples/rd/confint.rma.jl",
+  "note": "The examples of the R help page, translated line by line. The profile plots with profile(res; sigma2=...) and the matching confint() calls are in R's not-run block.",
+  "not_run": [
+   "# R: par(mfrow=c(2,1)) puts the two plots on one page (base R graphics, nothing to translate)\nprofile(res; sigma2=1, steps=40)   # R adds cline=TRUE (a reference line at the cutoff of the interval); this drawing option is not available here yet\nsav = confint(res; sigma2=1)\nsav\n# R: abline(v=sav$random[1,2:3], lty=\"dotted\") marks the interval bounds (base R graphics, nothing to translate)\nprofile(res; sigma2=2, steps=40)   # R adds cline=TRUE (a reference line at the cutoff of the interval); this drawing option is not available here yet\nsav = confint(res; sigma2=2)\nsav\n# R: abline(v=sav$random[1,2:3], lty=\"dotted\") marks the interval bounds (base R graphics, nothing to translate)",
+   "# R: par(mfrow=c(2,1)) puts the two plots on one page (base R graphics, nothing to translate)\nprofile(res; tau2=1, steps=40)   # R adds cline=TRUE (a reference line at the cutoff of the interval); this drawing option is not available here yet\nsav = confint(res; tau2=1)\nsav\n# R: abline(v=sav$random[1,2:3], lty=\"dotted\") marks the interval bounds (base R graphics, nothing to translate)\nprofile(res; rho=1, steps=40)   # R adds cline=TRUE (a reference line at the cutoff of the interval); this drawing option is not available here yet\nsav = confint(res; rho=1)\nsav\n# R: abline(v=sav$random[1,2:3], lty=\"dotted\") marks the interval bounds (base R graphics, nothing to translate)"
+  ],
+  "not_run_note": "Julia translation of R's not-run code. It is not run when this page is built."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

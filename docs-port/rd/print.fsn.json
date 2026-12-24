@@ -1,0 +1,67 @@
+{
+ "topic": "print.fsn",
+ "title": "Print Method for 'fsn' Objects",
+ "r_functions": [
+  "print.fsn"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "rtext_fsn",
+    "r_name": "print.fsn",
+    "signature": "rtext_fsn(x; digits=nothing)"
+   }
+  ]
+ },
+ "description": "Function that prints the results of fsn. rtext_fsn gives the text that R prints, and print(rtext_fsn(res)) writes it out.",
+ "usage": [
+  "rtext_fsn(x; digits=nothing)",
+  "print(rtext_fsn(fsn(yi; vi=vi)))"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "The result of fsn.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "Integer to specify the number of decimal places to which the printed results should be rounded (the default is to take the value from the object; the Julia result of fsn stores none, so 4 is used).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "Other arguments.",
+   "availability": "not available yet",
+   "note": "No extra arguments are taken."
+  }
+ ],
+ "details": [
+  "The printed output reports what the fail-safe N calculation found."
+ ],
+ "value": {
+  "summary": "The text as a String; nothing is printed until it is written (for example with print). R's print.fsn returns no object.",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "fsn"
+ ],
+ "examples": {
+  "file": null,
+  "note": "The R help page has no examples."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

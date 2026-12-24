@@ -1,0 +1,170 @@
+#AUGMENTED
+[-0.3379381131357793, 0.3448391673801927] 1.270198955533786 0.25972935929877616
+# un_ml
+
+Multivariate Meta-Analysis Model (k = 10; method: ML)
+
+Variance Components:
+
+outer factor: trial   (nlvls = 5)
+inner factor: outcome (nlvls = 2)
+
+            estim    sqrt  k.lvl  fixed  level 
+tau^2.1    0.0261  0.1617      5     no     AL 
+tau^2.2    0.0070  0.0837      5     no     PD 
+
+    rho.AL  rho.PD    AL  PD 
+AL       1             -   5 
+PD  0.6992       1    no   - 
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 128.2267, p-val < .0001
+
+Test of Moderators (coefficients 1:2):
+QM(df = 2) = 155.7733, p-val < .0001
+
+Model Results:
+
+           estimate      se     zval    pval    ci.lb    ci.ub      
+outcomeAL   -0.3379  0.0798  -4.2368  <.0001  -0.4943  -0.1816  *** 
+outcomePD    0.3448  0.0495   6.9721  <.0001   0.2479   0.4418  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# un_reml
+
+Multivariate Meta-Analysis Model (k = 10; method: REML)
+
+Variance Components:
+
+outer factor: trial   (nlvls = 5)
+inner factor: outcome (nlvls = 2)
+
+            estim    sqrt  k.lvl  fixed  level 
+tau^2.1    0.0327  0.1807      5     no     AL 
+tau^2.2    0.0117  0.1083      5     no     PD 
+
+    rho.AL  rho.PD    AL  PD 
+AL       1             -   5 
+PD  0.6088       1    no   - 
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 128.2267, p-val < .0001
+
+Test of Moderators (coefficients 1:2):
+QM(df = 2) = 108.8616, p-val < .0001
+
+Model Results:
+
+           estimate      se     zval    pval    ci.lb    ci.ub      
+outcomeAL   -0.3392  0.0879  -3.8589  0.0001  -0.5115  -0.1669  *** 
+outcomePD    0.3534  0.0588   6.0057  <.0001   0.2381   0.4688  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# cs_ml
+
+Multivariate Meta-Analysis Model (k = 10; method: ML)
+
+Variance Components:
+
+outer factor: trial   (nlvls = 5)
+inner factor: outcome (nlvls = 2)
+
+            estim    sqrt  fixed 
+tau^2      0.0197  0.1405     no 
+rho        0.5531             no 
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 128.2267, p-val < .0001
+
+Test of Moderators (coefficients 1:2):
+QM(df = 2) = 99.3407, p-val < .0001
+
+Model Results:
+
+           estimate      se     zval    pval    ci.lb    ci.ub      
+outcomeAL   -0.3368  0.0706  -4.7711  <.0001  -0.4752  -0.1984  *** 
+outcomePD    0.3605  0.0716   5.0352  <.0001   0.2202   0.5008  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# un_ml_year
+
+Multivariate Meta-Analysis Model (k = 10; method: ML)
+
+Variance Components:
+
+outer factor: trial   (nlvls = 5)
+inner factor: outcome (nlvls = 2)
+
+            estim    sqrt  k.lvl  fixed  level 
+tau^2.1    0.0250  0.1582      5     no     AL 
+tau^2.2    0.0080  0.0897      5     no     PD 
+
+    rho.AL  rho.PD    AL  PD 
+AL       1             -   5 
+PD  0.6587       1    no   - 
+
+Test for Residual Heterogeneity:
+QE(df = 6) = 125.7557, p-val < .0001
+
+Test of Moderators (coefficients 1:4):
+QM(df = 4) = 143.4300, p-val < .0001
+
+Model Results:
+
+           estimate      se     zval    pval    ci.lb    ci.ub      
+outcomeAL   -0.3351  0.0787  -4.2609  <.0001  -0.4893  -0.1810  *** 
+outcomePD    0.3479  0.0520   6.6937  <.0001   0.2460   0.4498  *** 
+yearc_AL    -0.0108  0.0243  -0.4451  0.6563  -0.0585   0.0369      
+yearc_PD     0.0010  0.0154   0.0631  0.9497  -0.0293   0.0312      
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# un_ml_vcalc
+
+Multivariate Meta-Analysis Model (k = 10; method: ML)
+
+Variance Components:
+
+outer factor: trial   (nlvls = 5)
+inner factor: outcome (nlvls = 2)
+
+            estim    sqrt  k.lvl  fixed  level 
+tau^2.1    0.0262  0.1618      5     no     AL 
+tau^2.2    0.0081  0.0899      5     no     PD 
+
+    rho.AL  rho.PD    AL  PD 
+AL       1             -   5 
+PD  0.5975       1    no   - 
+
+Test for Residual Heterogeneity:
+QE(df = 8) = 135.7493, p-val < .0001
+
+Test of Moderators (coefficients 1:2):
+QM(df = 2) = 136.9720, p-val < .0001
+
+Model Results:
+
+           estimate      se     zval    pval    ci.lb    ci.ub      
+outcomeAL   -0.3455  0.0799  -4.3239  <.0001  -0.5021  -0.1889  *** 
+outcomePD    0.3511  0.0519   6.7679  <.0001   0.2494   0.4528  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+

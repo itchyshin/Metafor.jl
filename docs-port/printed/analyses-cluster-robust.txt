@@ -1,0 +1,255 @@
+#AUGMENTED
+# res
+
+Multivariate Meta-Analysis Model (k = 113; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed        factor 
+sigma^2.1  0.0046  0.0676     17     no       studyid 
+sigma^2.2  0.0061  0.0779    113     no  studyid/esid 
+
+Test for Heterogeneity:
+Q(df = 112) = 469.1511, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.1025  0.0237  4.3149  <.0001  0.0559  0.1490  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# rob_cr0
+
+Multivariate Meta-Analysis Model (k = 113; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed        factor 
+sigma^2.1  0.0046  0.0676     17     no       studyid 
+sigma^2.2  0.0061  0.0779    113     no  studyid/esid 
+
+Test for Heterogeneity:
+Q(df = 112) = 469.1511, p-val < .0001
+
+Number of estimates:   113
+Number of clusters:    17
+Estimates per cluster: 2-12 (mean: 6.65, median: 7)
+
+Model Results:
+
+estimate      se¹    tval¹  df¹    pval¹   ci.lb¹   ci.ub¹      
+  0.1025  0.0230   4.4540   16   0.0004   0.0537   0.1512   *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) results based on cluster-robust inference (var-cov estimator: CR0,
+   approx t-test and confidence interval, df: residual method)
+
+
+
+# rob_cr1
+
+Multivariate Meta-Analysis Model (k = 113; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed        factor 
+sigma^2.1  0.0046  0.0676     17     no       studyid 
+sigma^2.2  0.0061  0.0779    113     no  studyid/esid 
+
+Test for Heterogeneity:
+Q(df = 112) = 469.1511, p-val < .0001
+
+Number of estimates:   113
+Number of clusters:    17
+Estimates per cluster: 2-12 (mean: 6.65, median: 7)
+
+Model Results:
+
+estimate      se¹    tval¹  df¹    pval¹   ci.lb¹   ci.ub¹      
+  0.1025  0.0237   4.3210   16   0.0005   0.0522   0.1527   *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) results based on cluster-robust inference (var-cov estimator: CR1,
+   approx t-test and confidence interval, df: residual method)
+
+
+
+# rob_cr2
+
+Multivariate Meta-Analysis Model (k = 113; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed        factor 
+sigma^2.1  0.0046  0.0676     17     no       studyid 
+sigma^2.2  0.0061  0.0779    113     no  studyid/esid 
+
+Test for Heterogeneity:
+Q(df = 112) = 469.1511, p-val < .0001
+
+Number of estimates:   113
+Number of clusters:    17
+Estimates per cluster: 2-12 (mean: 6.65, median: 7)
+
+Model Results:
+
+estimate      se¹    tval¹     df¹    pval¹   ci.lb¹   ci.ub¹      
+  0.1025  0.0237   4.3184   15.28   0.0006   0.0520   0.1529   *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) results based on cluster-robust inference (var-cov estimator: CR2,
+   approx t-test and confidence interval, df: Satterthwaite approx)
+
+
+
+# naive
+
+Random-Effects Model (k = 113; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0076 (SE = 0.0017)
+tau (square root of estimated tau^2 value):      0.0871
+I^2 (total heterogeneity / total variability):   66.86%
+H^2 (total variability / sampling variability):  3.02
+
+Test for Heterogeneity:
+Q(df = 112) = 345.4129, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval   ci.lb   ci.ub      
+  0.1156  0.0109  10.6114  <.0001  0.0943  0.1370  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# resm
+
+Multivariate Meta-Analysis Model (k = 113; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed        factor 
+sigma^2.1  0.0059  0.0770     17     no       studyid 
+sigma^2.2  0.0061  0.0781    113     no  studyid/esid 
+
+Test for Residual Heterogeneity:
+QE(df = 109) = 451.0558, p-val < .0001
+
+Test of Moderators (coefficients 2:4):
+QM(df = 3) = 0.4052, p-val = 0.9392
+
+Model Results:
+
+             estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt        0.1094  0.0534   2.0508  0.0403   0.0048  0.2140  * 
+sexmixmale    -0.0177  0.0674  -0.2634  0.7923  -0.1498  0.1143    
+sexmixmixed    0.0007  0.0678   0.0099  0.9921  -0.1323  0.1336    
+age           -0.0055  0.0107  -0.5131  0.6079  -0.0265  0.0155    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# resm_cr1
+
+Multivariate Meta-Analysis Model (k = 113; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed        factor 
+sigma^2.1  0.0059  0.0770     17     no       studyid 
+sigma^2.2  0.0061  0.0781    113     no  studyid/esid 
+
+Test for Residual Heterogeneity:
+QE(df = 109) = 451.0558, p-val < .0001
+
+Number of estimates:   113
+Number of clusters:    17
+Estimates per cluster: 2-12 (mean: 6.65, median: 7)
+
+Test of Moderators (coefficients 2:4):¹
+F(df1 = 3, df2 = 13) = 0.0602, p-val = 0.9798
+
+Model Results:
+
+             estimate      se¹     tval¹  df¹    pval¹    ci.lb¹   ci.ub¹    
+intrcpt        0.1094  0.0666    1.6427   13   0.1244   -0.0345   0.2533     
+sexmixmale    -0.0177  0.0817   -0.2172   13   0.8314   -0.1943   0.1588     
+sexmixmixed    0.0007  0.0710    0.0094   13   0.9926   -0.1527   0.1540     
+age           -0.0055  0.0210   -0.2611   13   0.7981   -0.0509   0.0399     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) results based on cluster-robust inference (var-cov estimator: CR1,
+   approx t/F-tests and confidence intervals, df: residual method)
+
+
+
+# resm_cr2
+
+Multivariate Meta-Analysis Model (k = 113; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed        factor 
+sigma^2.1  0.0059  0.0770     17     no       studyid 
+sigma^2.2  0.0061  0.0781    113     no  studyid/esid 
+
+Test for Residual Heterogeneity:
+QE(df = 109) = 451.0558, p-val < .0001
+
+Number of estimates:   113
+Number of clusters:    17
+Estimates per cluster: 2-12 (mean: 6.65, median: 7)
+
+Test of Moderators (coefficients 2:4):¹
+F(df1 = 3, df2 = 6.38) = 0.0452, p-val = 0.9861
+
+Model Results:
+
+             estimate      se¹     tval¹    df¹    pval¹    ci.lb¹   ci.ub¹    
+intrcpt        0.1094  0.0692    1.5817   2.97   0.2127   -0.1120   0.3308     
+sexmixmale    -0.0177  0.0824   -0.2153    6.2   0.8365   -0.2179   0.1824     
+sexmixmixed    0.0007  0.0733    0.0091   6.37   0.9930   -0.1763   0.1776     
+age           -0.0055  0.0213   -0.2584    5.1   0.8062   -0.0598   0.0488     
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+1) results based on cluster-robust inference (var-cov estimator: CR2,
+   approx t/F-tests and confidence intervals, df: Satterthwaite approx)
+
+
+
+# pred_cr1
+
+    pred     se   ci.lb  ci.ub   pi.lb  pi.ub 
+1 0.1094 0.0666 -0.0345 0.2533 -0.1678 0.3866 
+2 0.0917 0.0477 -0.0114 0.1948 -0.1667 0.3501 
+3 0.1101 0.0244  0.0574 0.1628 -0.1326 0.3528 
+
+
+
+# pred_cr2
+
+    pred     se   ci.lb  ci.ub   pi.lb  pi.ub 
+1 0.1094 0.0692 -0.1120 0.3308 -0.3056 0.5244 
+2 0.0917 0.0459 -0.0551 0.2385 -0.2888 0.4721 
+3 0.1101 0.0235  0.0350 0.1852 -0.2488 0.4690 
+
+
+

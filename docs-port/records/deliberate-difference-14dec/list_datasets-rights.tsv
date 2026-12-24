@@ -1,0 +1,8 @@
+item	value
+R list (data(package='metadat'))	114 datasets
+Julia port list_datasets()	110 datasets (count case: got 110, R 114)
+in R, not in the port	dat.crede2010, dat.hannum2020, dat.landenberger2005, dat.lopez2019
+in the port, not in R	none (case list_datasets/port-subset-of-R passes)
+reason	the four datasets are not bundled for rights reasons (owner decision 6, 14 Dec 2026)
+cases set aside (R5)	list_datasets/all-names, list_datasets/count
+source run	lane jl-lastnames rerun on commit c37b705 (docs-wire-jl-14dec/lastnames/rerun-step-1.log)

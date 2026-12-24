@@ -1,0 +1,1813 @@
+[
+ {
+  "r_name": "coef.rma",
+  "native_name": "coef",
+  "r_signature": "coef(object, ...)  [S3 method coef.rma; also coef.summary.rma]",
+  "native_signature": "coef(x::Rma; type=nothing)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ],
+   [
+    "... (type=)",
+    "type"
+   ]
+  ],
+  "returns_difference": "R returns a named numeric vector (names are the row names of beta); a list(beta, alpha) for location-scale models and list(beta, delta) for selection models. Julia returns an unnamed Vector{Float64}; location-scale fits give a named tuple (beta=, alpha=). The coefficient names are kept in the fitted object (coefnames), not on the vector.",
+  "behaviour_differences": [
+   "Coefficients come back without names, so look the names up in the fitted object when you print them next to the estimates.",
+   "type is an ordinary keyword argument; in R it is read from the extra arguments.",
+   "For selection-model fits only the location coefficients are returned; R also returns the delta coefficients and accepts type=\"delta\". The Julia code has no branch for delta.",
+   "The summary-object method (coef.summary.rma) exists in Julia only for the generalised linear mixed-model summary, not for other summaries."
+  ],
+  "match_with_R": "measured with gaps: group result of 1291 matched out of 1295 R cases for the result-methods group (predict, confint, anova, coef, vcov, ...); recorded gap: confint for location-scale ML/REML fits, where R stops at the edge of its search window or at another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2). The gap belongs to confint, not to this function; no result is itemised for this function.",
+  "where": "src/port/uni_methods.jl:1090",
+  "status": "confirmed",
+  "section": 9
+ },
+ {
+  "r_name": "coef.permutest.rma.uni",
+  "native_name": "coef(PermutestRmaUni)",
+  "r_signature": "coef(object, ...)  [S3 method coef.permutest.rma.uni]",
+  "native_signature": "coef(x::PermutestRmaUni; kwargs...)",
+  "argument_renames": [],
+  "returns_difference": "Returns the table of estimate, se, zval or tval, df, pval, ci.lb and ci.ub of a permutest() result, as R's coef() does for the beta table.",
+  "behaviour_differences": [
+   "Implemented."
+  ],
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_list_rma_vcovmat_container_methods_and_as_data_frame_coercions.jl",
+  "status": "confirmed",
+  "section": 9
+ },
+ {
+  "r_name": "vcov.rma",
+  "native_name": "vcov",
+  "r_signature": "vcov(object, type=\"fixed\", ...)  [S3 method vcov.rma]",
+  "native_signature": "vcov(x::Rma; type=\"fixed\", na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ],
+   [
+    "options(na.action=)",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a matrix with row and column names (study labels for obs, marginal, fitted and resid) and class vcovmat for those types; for location-scale models list(beta, alpha), for selection models list(beta, delta). Julia returns a plain Matrix{Float64} (location-scale: named tuple (beta=, alpha=)); no study labels and no vcovmat class are attached in the code.",
+  "behaviour_differences": [
+   "The handling of missing studies is chosen with the na_action keyword; R reads it from the global option na.action.",
+   "type=\"delta\" always stops with an error in Julia; R returns the delta var-cov matrix for selection models.",
+   "For selection-model fits type=\"fixed\" returns only the var-cov matrix of the location coefficients; R returns a list with the delta matrix as well.",
+   "Missing studies are filled with NaN where R fills with NA."
+  ],
+  "match_with_R": "measured with gaps: group result of 1291 matched out of 1295 R cases for the result-methods group (predict, confint, anova, coef, vcov, ...); recorded gap: confint for location-scale ML/REML fits, where R stops at the edge of its search window or at another local optimum (alpha.1 upper bound 2.3535 vs 2.3114, relative 1.8e-2). The gap belongs to confint, not to this function; no result is itemised for this function.",
+  "where": "src/port/uni_methods.jl:1106",
+  "status": "confirmed",
+  "section": 9
+ },
+ {
+  "r_name": "se.rma",
+  "native_name": "se / se_rma",
+  "r_signature": "se(object, ...)  [generic se; methods se.default, se.rma]",
+  "native_signature": "se(x::Rma; type=nothing)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "R returns a named numeric vector (list(beta, alpha) for location-scale models, list(beta, delta) for selection models). Julia returns an unnamed copy of the standard errors.",
+  "behaviour_differences": [
+   "In Julia se() is exported and works for all rma fits (se_rma is R's se.rma with its class check); independently checked on 8 fresh checks (JLFIX12-VERIFY).",
+   "The type argument of R (beta, alpha, delta) is accepted; se(type=\"alpha\") of a location-scale fit is compared with R at 1e-6."
+  ],
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_deltamethod_and_se_generics.jl",
+  "status": "confirmed",
+  "section": 9
+ },
+ {
+  "r_name": "model.matrix.rma",
+  "native_name": "model_matrix (not exported)",
+  "r_signature": "model.matrix(object, asdf=FALSE, ...)  [S3 method model.matrix.rma]",
+  "native_signature": "model_matrix(x::RmaGlmm)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ],
+   [
+    "asdf",
+    "(none)"
+   ]
+  ],
+  "returns_difference": "R returns the design matrix (or a data frame when asdf=TRUE); location-scale models give list(location, scale). Julia returns the stored matrix x.X.",
+  "behaviour_differences": [
+   "Only generalised linear mixed-model fits have this function in Julia; it is not exported (call it as Metafor.model_matrix).",
+   "There is no asdf option, and no switch for how missing studies are treated (R follows options(\"na.action\"))."
+  ],
+  "match_with_R": "not verified (no comparison recorded for this function)",
+  "where": "src/port/glmm_methods.jl:91",
+  "status": "confirmed",
+  "section": 9
+ },
+ {
+  "r_name": "formula.rma",
+  "native_name": "formula (not exported)",
+  "r_signature": "formula(x, type=\"mods\", ...)  [S3 method formula.rma]",
+  "native_signature": "formula(x::RmaGlmm)",
+  "argument_renames": [],
+  "returns_difference": "R returns a formula object chosen by type (mods, yi, scale). Julia returns the stored moderator formula (x.formula_mods) as it was stored.",
+  "behaviour_differences": [
+   "Only generalised linear mixed-model fits have this function in Julia; it is not exported (call it as Metafor.formula).",
+   "There is no type argument, so the formula of the effect sizes (yi) and of the scale model cannot be extracted this way."
+  ],
+  "match_with_R": "not verified (no comparison recorded for this function)",
+  "where": "src/port/glmm_methods.jl:90",
+  "status": "confirmed",
+  "section": 9
+ },
+ {
+  "r_name": "coef.matreg",
+  "native_name": "matreg_coef",
+  "r_signature": "coef(object, ...)  [S3 method coef.matreg]",
+  "native_signature": "matreg_coef(x::Matreg)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "R returns a numeric vector named by the rows of the coefficient table; Julia returns an unnamed copy of tab.beta (the row names are in the result's rownames).",
+  "behaviour_differences": [
+   "Call matreg_coef(fit); plain coef(fit) is meant for rma fits and does not accept a matreg result."
+  ],
+  "match_with_R": "not verified: only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised.",
+  "where": "src/port/matreg.jl:272",
+  "status": "confirmed",
+  "section": 9
+ },
+ {
+  "r_name": "vcov.matreg",
+  "native_name": "matreg_vcov",
+  "r_signature": "vcov(object, ...)  [S3 method vcov.matreg]",
+  "native_signature": "matreg_vcov(x::Matreg)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "Both return the matrix vb; in Julia it is the stored matrix itself, not a copy.",
+  "behaviour_differences": [
+   "Call matreg_vcov(fit). Because the stored matrix is returned without copying, changing the result also changes the fitted object."
+  ],
+  "match_with_R": "not verified: only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised.",
+  "where": "src/port/matreg.jl:273",
+  "status": "confirmed",
+  "section": 9
+ },
+ {
+  "r_name": "sigma.matreg",
+  "native_name": "matreg_sigma",
+  "r_signature": "sigma(object, REML=TRUE, ...)  [S3 method sigma.matreg]",
+  "native_signature": "matreg_sigma(x::Matreg; REML::Bool=true)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "R returns a number, or with a warning an invisible NULL when the model has no sigma; Julia returns a number or throws an error.",
+  "behaviour_differences": [
+   "Call matreg_sigma(fit). For models fitted without n (z-test models) R warns \"Model does not contain a 'sigma' estimate.\" and returns nothing; Julia stops with an error carrying the same text.",
+   "A negative variance gives NaN."
+  ],
+  "match_with_R": "not verified: only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised.",
+  "where": "src/port/matreg.jl:274",
+  "status": "confirmed",
+  "section": 9
+ },
+ {
+  "r_name": "logLik.matreg",
+  "native_name": "logLik",
+  "r_signature": "logLik(object, REML=FALSE, ...)  [S3 method logLik.matreg]",
+  "native_signature": "logLik(x::Matreg; REML::Bool=false)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "R returns a logLik object carrying the attributes nall, nobs and df; Julia returns a plain Float64 and the attributes are not attached.",
+  "behaviour_differences": [
+   "For models fitted without n R warns \"Cannot compute log-likelihood for this type of model object.\" and returns nothing; Julia stops with an error with the same text."
+  ],
+  "match_with_R": "not verified: only a group-level result is recorded for the result-methods group (1291 of 1295 R cases); this function is a group member that is not itemised. Evidence is recorded under the shared name logLik, not for matreg objects.",
+  "where": "src/port/matreg.jl:282",
+  "status": "confirmed",
+  "section": 9
+ },
+ {
+  "r_name": "AIC.matreg",
+  "native_name": "matreg_AIC",
+  "r_signature": "AIC(object, ..., k=2, correct=FALSE, REML=FALSE)  [S3 method AIC.matreg]",
+  "native_signature": "matreg_AIC(x::Matreg; REML::Bool=false)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "With one object both return a number. With several objects R returns a data frame (df, AIC or AICc) with row names taken from the call; Julia accepts only one object.",
+  "behaviour_differences": [
+   "Call matreg_AIC(fit). Comparing several matreg fits in one call is not available.",
+   "The arguments k and correct (small-sample AICc) are not available; the AICc value is stored in the fit-statistics table of the fitted object.",
+   "For models fitted without n R warns and returns nothing; Julia stops with an error (\"Cannot compute AIC for this type of model object.\")."
+  ],
+  "match_with_R": "not verified: only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised.",
+  "where": "src/port/matreg.jl:283",
+  "status": "confirmed",
+  "section": 9
+ },
+ {
+  "r_name": "BIC.matreg",
+  "native_name": "matreg_BIC",
+  "r_signature": "BIC(object, ..., REML=FALSE)  [S3 method BIC.matreg]",
+  "native_signature": "matreg_BIC(x::Matreg; REML::Bool=false)",
+  "argument_renames": [
+   [
+    "object",
+    "x"
+   ]
+  ],
+  "returns_difference": "With one object both return a number. With several objects R returns a data frame (df, BIC); Julia accepts only one object.",
+  "behaviour_differences": [
+   "Call matreg_BIC(fit). Comparing several matreg fits in one call is not available.",
+   "For models fitted without n R warns and returns nothing; Julia stops with an error (\"Cannot compute BIC for this type of model object.\")."
+  ],
+  "match_with_R": "not verified: only the group result for matreg objects is recorded (23 of 23 R cases at 1e-10, itemised for matreg() itself); this method is a group member that is not itemised.",
+  "where": "src/port/matreg.jl:284",
+  "status": "confirmed",
+  "section": 9
+ },
+ {
+  "r_name": "confint.matreg",
+  "native_name": "confint / matreg_confint",
+  "r_signature": "confint(object, parm, level, digits, ...)  [S3 method confint.matreg]",
+  "native_signature": "matreg_confint(x::Matreg; level=nothing, digits=nothing) -> MatregConfint",
+  "argument_renames": [],
+  "returns_difference": "Returns a MatregConfint object holding the table of estimate, ci.lb and ci.ub; it prints as R's print.confint.matreg does.",
+  "behaviour_differences": [
+   "Implemented (the matreg.jl header comment that said otherwise is out of date)."
+  ],
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_matreg_methods.jl; matreg.jl",
+  "status": "confirmed",
+  "section": 9
+ },
+ {
+  "r_name": "print.confint.matreg",
+  "native_name": "show(MatregConfint)",
+  "r_signature": "print(x, digits=x$digits, ...)  [S3 method print.confint.matreg]",
+  "native_signature": "show(io::IO, ::MIME\"text/plain\", x::MatregConfint)",
+  "argument_renames": [],
+  "returns_difference": "Showing a MatregConfint object prints R's formatted table of the intervals.",
+  "behaviour_differences": [
+   "Implemented."
+  ],
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_matreg_methods.jl",
+  "status": "confirmed",
+  "section": 9
+ },
+ {
+  "r_name": "coef.deltamethod",
+  "native_name": "coef(DeltaMethod) / coef_deltamethod",
+  "r_signature": "coef(object, ...)  [S3 method coef.deltamethod]",
+  "native_signature": "coef_deltamethod(x::DeltaMethod)",
+  "argument_renames": [],
+  "returns_difference": "Returns the estimates of a deltamethod() result.",
+  "behaviour_differences": [
+   "Implemented."
+  ],
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_deltamethod_and_se_generics.jl",
+  "status": "confirmed",
+  "section": 9
+ },
+ {
+  "r_name": "vcov.deltamethod",
+  "native_name": "vcov(DeltaMethod) / vcov_deltamethod",
+  "r_signature": "vcov(object, ...)  [S3 method vcov.deltamethod]",
+  "native_signature": "vcov_deltamethod(x::DeltaMethod)",
+  "argument_renames": [],
+  "returns_difference": "Returns the variance-covariance matrix of a deltamethod() result.",
+  "behaviour_differences": [
+   "Implemented."
+  ],
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_deltamethod_and_se_generics.jl",
+  "status": "confirmed",
+  "section": 9
+ },
+ {
+  "r_name": "getmfopt",
+  "native_name": "getmfopt",
+  "r_signature": "getmfopt(x, default=NULL)",
+  "native_signature": "getmfopt(name=nothing; default=nothing)",
+  "argument_renames": [
+   [
+    "x",
+    "name"
+   ]
+  ],
+  "returns_difference": "R returns the option value, the whole list of options (no argument), or default. Julia returns the value, a Vector of name => value pairs for the whole list, or default.",
+  "behaviour_differences": [
+   "Pass the option name as a string, getmfopt(\"space\"); R takes the name unquoted, getmfopt(space).",
+   "With no argument the whole option list is a vector of pairs, not an R list.",
+   "The options live in a variable of the Julia module, not in R's options(\"metafor\")."
+  ],
+  "match_with_R": "measured with gaps: group result for utilities (getmfopt, setmfopt, reporter, emmprep): 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented in the older record, 129 others counted elsewhere (257 R cases); recorded gaps: reporter to PDF needs pdflatex; emmprep: 34 cases not implemented in Julia.",
+  "where": "src/port/options_util.jl:21",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "setmfopt",
+  "native_name": "setmfopt",
+  "r_signature": "setmfopt(...)",
+  "native_signature": "setmfopt(; kwargs...)",
+  "argument_renames": [
+   [
+    "... (named options)",
+    "kwargs"
+   ]
+  ],
+  "returns_difference": "R stores the options with options() and returns that call's value invisibly; Julia returns nothing.",
+  "behaviour_differences": [
+   "Options are given as keywords, setmfopt(space=false, digits=3). Setting an option to nothing removes it (R: NULL).",
+   "The validity checks and their error messages follow R (for example \"'space' must be a logical.\"); as in R, the list changes only when all new options are valid.",
+   "reset_mfopt() and set_mfopt_raw() are Julia-only helpers for clearing the list or setting a non-list state, used for testing."
+  ],
+  "match_with_R": "measured with gaps: group result for utilities (getmfopt, setmfopt, reporter, emmprep): 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented in the older record, 129 others counted elsewhere (257 R cases); recorded gaps: reporter to PDF needs pdflatex; emmprep: 34 cases not implemented in Julia.",
+  "where": "src/port/options_util.jl:44",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "bldiag",
+  "native_name": "bldiag",
+  "r_signature": "bldiag(\\dots, order)",
+  "native_signature": "bldiag(mats...; order=nothing, ordered::Bool=false)",
+  "argument_renames": [
+   [
+    "...",
+    "mats..."
+   ],
+   [
+    "(none)",
+    "ordered"
+   ]
+  ],
+  "returns_difference": "R returns a matrix (class vcovmat when any input is a vcovmat); Julia returns a Matrix{Float64}, or an RArray with its vcovmat flag set in that case.",
+  "behaviour_differences": [
+   "R detects whether order was written as order(...) by looking at the code you typed; Julia cannot, so pass ordered=true when order is already the result of order(...).",
+   "Inputs can be matrices, scalars (1x1), vectors (diagonal matrices) or one list of these."
+  ],
+  "match_with_R": "measured within tolerance (group result: 978 of 978 R cases at relative tolerance 1e-10; no gaps recorded)",
+  "where": "src/port/reshape.jl:1223",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "blsplit",
+  "native_name": "blsplit",
+  "r_signature": "blsplit(x, cluster, fun, args, sort=FALSE)",
+  "native_signature": "blsplit(x; cluster=nothing, fun=nothing, args=nothing, sort::Bool=false)",
+  "argument_renames": [],
+  "returns_difference": "R returns a list named by cluster; Julia returns an RList named by cluster.",
+  "behaviour_differences": [
+   "cluster, fun, args and sort are keyword arguments in Julia (positional in R).",
+   "fun may be a function or the name of one; args are positional values and Symbol => value pairs, or a named tuple."
+  ],
+  "match_with_R": "measured within tolerance (group result: 978 of 978 R cases at relative tolerance 1e-10; no gaps recorded)",
+  "where": "src/port/reshape.jl:1325",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "cmicalc",
+  "native_name": "cmicalc",
+  "r_signature": "cmicalc(mi, method=\"exact\")",
+  "native_signature": "cmicalc(mi; correct=true)",
+  "argument_renames": [
+   [
+    "method",
+    "correct"
+   ]
+  ],
+  "returns_difference": "R returns a numeric vector with NA where mi <= 1; Julia documents NaN for NA and returns a Vector{Float64}. A single number in is wrapped into a vector.",
+  "behaviour_differences": [
+   "The argument is called correct in Julia and method in R. Julia's docstring lists true/false and \"exact\"/\"approx\"; R accepts \"exact\", \"approx\" and a logical (TRUE means exact). Whether Julia treats false exactly as R does was not checked.",
+   "Missing values are returned as NaN, not as missing."
+  ],
+  "match_with_R": "not verified (no comparison recorded for cmicalc)",
+  "where": "src/Metafor.jl:80",
+  "status": "unconfirmed",
+  "section": 10
+ },
+ {
+  "r_name": "dfround",
+  "native_name": "dfround",
+  "r_signature": "dfround(x, digits, drop0=TRUE)",
+  "native_signature": "dfround(x; digits=0, drop0=true)",
+  "argument_renames": [],
+  "returns_difference": "R returns a data frame (numeric columns rounded, or character columns when drop0=FALSE); Julia returns a HelperFrame (the package's own simple data-frame type).",
+  "behaviour_differences": [
+   "digits has the default 0 in Julia; in R it has no default and must be given.",
+   "With drop0=false a column is formatted as text with trailing zeros kept and NA/NaN/Inf padded to a common width, the same way R does it."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/fmt.jl:508",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "replmiss",
+  "native_name": "replmiss",
+  "r_signature": "replmiss(x, y, data)",
+  "native_signature": "replmiss(x, y=nothing; data=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns x with its NAs replaced; Julia returns the same kind of object (vector, list, factor, matrix or HelperFrame).",
+  "behaviour_differences": [
+   "With data, a column of data is named by a Symbol (R: an unquoted name looked up in data).",
+   "NaN is replaced like NA, as in R."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/fmt.jl:431",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "to.long",
+  "native_name": "to_long",
+  "r_signature": "to.long(measure, ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, m1i, m2i, sd1i, sd2i, xi, mi, ri, ti, sdi, ni, data, slab, subset, add=1/2, to=\"none\", drop00=FALSE, vlong=FALSE, append=TRUE, var.names)",
+  "native_signature": "to_long(measure=nothing; ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, m1i, m2i, sd1i, sd2i, xi, mi, ri, ti, sdi, ni, data, slab, subset, add=0.5, to=\"none\", drop00=false, vlong=false, append=true, var_names=nothing, na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "to.long",
+    "to_long"
+   ],
+   [
+    "var.names",
+    "var_names"
+   ],
+   [
+    "1/2 (default of add)",
+    "0.5"
+   ],
+   [
+    "(none)",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns a data frame in long format (appended to the input data when append=TRUE); Julia returns the package's own frame type, RFrame.",
+  "behaviour_differences": [
+   "Variables are passed as vectors, or as a Symbol naming a column when data= is given; R looks up unquoted names in data.",
+   "Julia stores all columns as Float64, so integer and double columns are not told apart.",
+   "Two R-internal error messages (\"unused argument\") appear in Julia as a MethodError instead; sorting follows an approximation of R's locale ordering that agreed with all reference cases.",
+   "The extra keyword na_action is Julia-only."
+  ],
+  "match_with_R": "measured within tolerance (group result: 978 of 978 R cases at relative tolerance 1e-10; no gaps recorded)",
+  "where": "src/port/reshape.jl:776",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "to.wide",
+  "native_name": "to_wide",
+  "r_signature": "to.wide(data, study, grp, ref, grpvars, postfix=c(\".1\",\".2\"), addid=TRUE, addcomp=TRUE, adddesign=TRUE, minlen=2, var.names=c(\"id\",\"comp\",\"design\"))",
+  "native_signature": "to_wide(data=nothing; study, grp, ref, grpvars, postfix=[\".1\", \".2\"], addid=true, addcomp=true, adddesign=true, minlen=2, var_names=[\"id\", \"comp\", \"design\"])",
+  "argument_renames": [
+   [
+    "to.wide",
+    "to_wide"
+   ],
+   [
+    "var.names",
+    "var_names"
+   ]
+  ],
+  "returns_difference": "R returns a data frame; Julia returns an RFrame.",
+  "behaviour_differences": [
+   "study, grp, ref and grpvars are keywords in Julia.",
+   "When every study has only one arm, R returns a list-matrix with an odd names vector; Julia reproduces this as an RList.",
+   "When grpvars is missing R stops with its own message; Julia stops with an error but the text is only checked as \"an error\".",
+   "Julia stores all columns as Float64, so integer and double columns are not told apart."
+  ],
+  "match_with_R": "measured within tolerance (group result: 978 of 978 R cases at relative tolerance 1e-10; no gaps recorded)",
+  "where": "src/port/reshape.jl:995",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "to.table",
+  "native_name": "to_table",
+  "r_signature": "to.table(measure, ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, m1i, m2i, sd1i, sd2i, xi, mi, ri, ti, sdi, ni, data, slab, subset, add=1/2, to=\"none\", drop00=FALSE, rows, cols)",
+  "native_signature": "to_table(measure=nothing; ai, bi, ci, di, n1i, n2i, x1i, x2i, t1i, t2i, m1i, m2i, sd1i, sd2i, xi, mi, ri, ti, sdi, ni, data, slab, subset, add=0.5, to=\"none\", drop00=false, rows=nothing, cols=nothing, na_action=\"na.omit\")",
+  "argument_renames": [
+   [
+    "to.table",
+    "to_table"
+   ],
+   [
+    "1/2 (default of add)",
+    "0.5"
+   ],
+   [
+    "(none)",
+    "na_action"
+   ]
+  ],
+  "returns_difference": "R returns an array with one 2x2 (or similar) table per study; Julia returns an RArray of dimension (rows, cols, studies) with dimnames.",
+  "behaviour_differences": [
+   "Variables are passed as vectors, or as a Symbol naming a column when data= is given; R looks up unquoted names in data.",
+   "Julia stores all columns as Float64, so integer and double columns are not told apart.",
+   "Two R-internal error messages (\"unused argument\") appear in Julia as a MethodError instead; sorting follows an approximation of R's locale ordering that agreed with all reference cases.",
+   "The extra keyword na_action is Julia-only."
+  ],
+  "match_with_R": "measured within tolerance (group result: 978 of 978 R cases at relative tolerance 1e-10; no gaps recorded)",
+  "where": "src/port/reshape.jl:879",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "contrmat",
+  "native_name": "contrmat",
+  "r_signature": "contrmat(data, grp1, grp2, last, shorten=FALSE, minlen=2, check=TRUE, append=TRUE)",
+  "native_signature": "contrmat(data=nothing; grp1=nothing, grp2=nothing, last=nothing, shorten=false, minlen=2, check=true, ...)",
+  "argument_renames": [],
+  "returns_difference": "Returns the contrast matrix of two group variables, as R does.",
+  "behaviour_differences": [
+   "Implemented."
+  ],
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_contrast_pair_vector_matrix_helpers.jl",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "reporter",
+  "native_name": "reporter",
+  "r_signature": "reporter(x, ...)  [method reporter.rma.uni(x, dir, filename, format=\"html_document\", open=TRUE, digits, forest, funnel, footnotes=FALSE, verbose=TRUE, ...)]",
+  "native_signature": "reporter(x; dir=nothing, filename=nothing, format=\"html_document\", open::Bool=true, digits=nothing, forest=nothing, funnel=nothing, footnotes::Bool=false, verbose::Bool=true, kwargs...)",
+  "argument_renames": [],
+  "returns_difference": "R writes a report file (html, pdf or Word, per format). Julia checks the arguments and the model, then stops with a not-implemented error: no file is written.",
+  "behaviour_differences": [
+   "The report itself (R Markdown rendering with forest and funnel plots) is not implemented. Only the argument and model checks run, with R's error messages.",
+   "Like R, only intercept-only random-effects fits of class rma.uni with test z or knha and default weights are accepted; fits from rma_glmm give R's \"no applicable method\" error."
+  ],
+  "match_with_R": "measured with gaps: group result for utilities (getmfopt, setmfopt, reporter, emmprep): 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented, 129 others counted elsewhere (257 R cases); recorded gaps: reporter to PDF needs pdflatex; emmprep: 34 cases not implemented in Julia.",
+  "where": "src/port/options_util.jl:144",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "matreg",
+  "native_name": "matreg",
+  "r_signature": "matreg(y, x, R, n, V, cov=FALSE, means, ztor=FALSE, nearpd=FALSE, level=95, digits, ...)",
+  "native_signature": "matreg(y, x=nothing; R, n=nothing, V=nothing, cov::Bool=false, means=nothing, ztor::Bool=false, nearpd::Bool=false, level::Real=95)",
+  "argument_renames": [],
+  "returns_difference": "R returns an object of class matreg with the elements tab, vb, R2, F, QM and others. Julia returns a Matreg struct with the same fields (dots become underscores, for example df_residual, sigma2_ml).",
+  "behaviour_differences": [
+   "R, n and V are keywords in Julia.",
+   "R can be a plain matrix or a named tuple (mat=..., names=[...]); y is a 1-based index, a name (R's partial matching) or a formula string.",
+   "Printing, summary, confint and predict for the result are implemented (matreg_print, matreg_summary, matreg_confint, matreg_predict).",
+   "The digits argument and the extra ... arguments of R are not accepted."
+  ],
+  "match_with_R": "measured within tolerance (23 of 23 R cases at 1e-10); print, summary, confint and predict for matreg objects are implemented and counted Done in the 1 December ledger",
+  "where": "src/port/matreg.jl:42",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "predict.matreg",
+  "native_name": "predict / matreg_predict",
+  "r_signature": "predict(object, newmods, intercept, addx=FALSE, level, adjust=FALSE, digits, transf, targs, vcov=FALSE, ...)  [S3 method predict.matreg]",
+  "native_signature": "matreg_predict(x::Matreg, newmods=nothing; intercept=nothing, addx::Bool=false, level=nothing, adjust::Bool=false, digits=nothing, ...) -> MatregPredict",
+  "argument_renames": [],
+  "returns_difference": "Returns a MatregPredict object with the predicted values and intervals; it prints as R's print.predict.matreg does.",
+  "behaviour_differences": [
+   "Implemented."
+  ],
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_matreg_methods.jl; matreg.jl",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "vec2mat",
+  "native_name": "vec2mat",
+  "r_signature": "vec2mat(x, diag=FALSE, corr=!diag, dimnames)",
+  "native_signature": "vec2mat(x; diag::Bool=false, corr::Bool=!diag, dimnames=nothing)",
+  "argument_renames": [],
+  "returns_difference": "Returns the symmetric matrix built from a vector.",
+  "behaviour_differences": [
+   "Implemented."
+  ],
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_contrast_pair_vector_matrix_helpers.jl",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "deltamethod",
+  "native_name": "deltamethod",
+  "r_signature": "deltamethod(x, vcov, fun, order=1, level, H0=0, digits)",
+  "native_signature": "deltamethod(x, vcov=nothing; fun=nothing, order=1, level=nothing, H0=0, digits=nothing) -> DeltaMethod",
+  "argument_renames": [],
+  "returns_difference": "Returns a DeltaMethod object (estimates, var-cov matrix, tests), as R's deltamethod() does.",
+  "behaviour_differences": [
+   "Compared with R's own deltamethod(), which needs the R package calculus: 17 fresh cases, orders 1 to 3, 1 to 4 parameters, vectors and three rma fits (JLFIX12-VERIFY)."
+  ],
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output). coef at most 4.5e-15, vcov at most 9.7e-10, the table at most 1.1e-8 from R's.",
+  "where": "src/port/tr_deltamethod_and_se_generics.jl",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "aggregate.escalc",
+  "native_name": "aggregate",
+  "r_signature": "aggregate(x, cluster, time, obs, V, struct=\"CS\", rho, phi, weighted=TRUE, checkpd=TRUE, fun, na.rm=TRUE, addk=FALSE, subset, select, digits, var.names, ...)  [S3 method aggregate.escalc]",
+  "native_signature": "aggregate(x0::Union{EscalcFrame,Escalc}; cluster=nothing, time=nothing, obs=nothing, V=nothing, struct_=\"CS\", rho=nothing, phi=nothing, weighted::Bool=true, checkpd::Bool=true, fun=nothing, na_rm=true, addk::Bool=false, subset=nothing, select=nothing, digits=nothing, var_names=nothing)",
+  "argument_renames": [
+   [
+    "object (x)",
+    "x0"
+   ],
+   [
+    "struct",
+    "struct_"
+   ],
+   [
+    "na.rm",
+    "na_rm"
+   ],
+   [
+    "var.names",
+    "var_names"
+   ]
+  ],
+  "returns_difference": "R returns an escalc data frame with one row per cluster; Julia returns an EscalcFrame (wrapped back into Escalc, keeping the measure, when the input was an Escalc).",
+  "behaviour_differences": [
+   "aggregate is defined by the package itself (in its escalc-method code) for its own frame types.",
+   "struct is spelled struct_ because struct is a reserved word in Julia.",
+   "Cluster, time, obs and V are keywords; names can be Symbols or strings, or plain vectors."
+  ],
+  "match_with_R": "measured within tolerance (group result for escalc-class methods: 296 pass, 0 fail, plus 1 broken test; the lead's re-run)",
+  "where": "src/port/escalc_methods.jl:891",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "metafor.news",
+  "native_name": "none",
+  "r_signature": "metafor.news()",
+  "native_signature": "none",
+  "argument_renames": [],
+  "returns_difference": "R opens the NEWS file of the installed package. Julia has no such function.",
+  "behaviour_differences": [
+   "Not implemented; the project's test notes call its result environment-dependent."
+  ],
+  "match_with_R": "not verified (not implemented)",
+  "where": "src/port/options_util.jl:7 (header comment); test/port/runtests_options_util.jl:226-227",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.rtoz",
+  "native_name": "transf_rtoz",
+  "r_signature": "transf.rtoz(xi)",
+  "native_signature": "transf_rtoz(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:398",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.ztor",
+  "native_name": "transf_ztor",
+  "r_signature": "transf.ztor(xi)",
+  "native_signature": "transf_ztor(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:399",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.logit",
+  "native_name": "transf_logit",
+  "r_signature": "transf.logit(xi)",
+  "native_signature": "transf_logit(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:402",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.ilogit",
+  "native_name": "transf_ilogit",
+  "r_signature": "transf.ilogit(xi)",
+  "native_signature": "transf_ilogit(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:403",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.probit",
+  "native_name": "transf_probit",
+  "r_signature": "transf.probit(xi)",
+  "native_signature": "transf_probit(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:404",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.iprobit",
+  "native_name": "transf_iprobit",
+  "r_signature": "transf.iprobit(xi)",
+  "native_signature": "transf_iprobit(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:405",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.arcsin",
+  "native_name": "transf_arcsin",
+  "r_signature": "transf.arcsin(xi)",
+  "native_signature": "transf_arcsin(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:406",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.iarcsin",
+  "native_name": "transf_iarcsin",
+  "r_signature": "transf.iarcsin(xi)",
+  "native_signature": "transf_iarcsin(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:407",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.pft",
+  "native_name": "transf_pft",
+  "r_signature": "transf.pft(xi, ni)",
+  "native_signature": "transf_pft(xi; ni=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (ni) is passed by name as keyword argument, for example transf_pft(x; ni=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:446",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.ipft",
+  "native_name": "transf_ipft",
+  "r_signature": "transf.ipft(xi, ni)",
+  "native_signature": "transf_ipft(xi; ni=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (ni) is passed by name as keyword argument, for example transf_ipft(x; ni=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:447",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.ipft.hm",
+  "native_name": "transf_ipft_hm",
+  "r_signature": "transf.ipft.hm(xi, targs)",
+  "native_signature": "transf_ipft_hm(xi; targs)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (targs) is passed by name as keyword argument, for example transf_ipft_hm(x; targs=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}.",
+   "Same as R: stops with an error when the sample sizes are missing from targs (\"Must specify the sample sizes via the 'targs' argument.\") and, when targs is not a list, with \"object 'ni' not found\"."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:449",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.isqrt",
+  "native_name": "transf_isqrt",
+  "r_signature": "transf.isqrt(xi)",
+  "native_signature": "transf_isqrt(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:408",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.irft",
+  "native_name": "transf_irft",
+  "r_signature": "transf.irft(xi, ti)",
+  "native_signature": "transf_irft(xi; ti=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (ti) is passed by name as keyword argument, for example transf_irft(x; ti=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:460",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.iirft",
+  "native_name": "transf_iirft",
+  "r_signature": "transf.iirft(xi, ti)",
+  "native_signature": "transf_iirft(xi; ti=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (ti) is passed by name as keyword argument, for example transf_iirft(x; ti=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:468",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.ahw",
+  "native_name": "transf_ahw",
+  "r_signature": "transf.ahw(xi)",
+  "native_signature": "transf_ahw(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:409",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.iahw",
+  "native_name": "transf_iahw",
+  "r_signature": "transf.iahw(xi)",
+  "native_signature": "transf_iahw(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:410",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.abt",
+  "native_name": "transf_abt",
+  "r_signature": "transf.abt(xi)",
+  "native_signature": "transf_abt(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:411",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.iabt",
+  "native_name": "transf_iabt",
+  "r_signature": "transf.iabt(xi)",
+  "native_signature": "transf_iabt(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:412",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.r2toz",
+  "native_name": "transf_r2toz",
+  "r_signature": "transf.r2toz(xi)",
+  "native_signature": "transf_r2toz(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:400",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.ztor2",
+  "native_name": "transf_ztor2",
+  "r_signature": "transf.ztor2(xi)",
+  "native_signature": "transf_ztor2(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:401",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.ztor.int",
+  "native_name": "transf_ztor_int",
+  "r_signature": "transf.ztor.int(xi, targs)",
+  "native_signature": "transf_ztor_int(xi; targs=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (targs) is passed by name as keyword argument, for example transf_ztor_int(x; targs=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}.",
+   "The integral is computed with a Julia translation of R's integrate() (QUADPACK); targs must carry tau2 (list, Dict or named tuple). Like R, a missing value in xi, a non-finite integrand or an integration error gives NA, and lower/upper are recycled against xi."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:639",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.exp.int",
+  "native_name": "transf_exp_int",
+  "r_signature": "transf.exp.int(xi, targs)",
+  "native_signature": "transf_exp_int(xi; targs=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (targs) is passed by name as keyword argument, for example transf_exp_int(x; targs=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}.",
+   "The integral is computed with a Julia translation of R's integrate() (QUADPACK); targs must carry tau2 (list, Dict or named tuple). Like R, a missing value in xi, a non-finite integrand or an integration error gives NA, and lower/upper are recycled against xi."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:660",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.ilogit.int",
+  "native_name": "transf_ilogit_int",
+  "r_signature": "transf.ilogit.int(xi, targs)",
+  "native_signature": "transf_ilogit_int(xi; targs=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (targs) is passed by name as keyword argument, for example transf_ilogit_int(x; targs=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}.",
+   "The integral is computed with a Julia translation of R's integrate() (QUADPACK); targs must carry tau2 (list, Dict or named tuple). Like R, a missing value in xi, a non-finite integrand or an integration error gives NA, and lower/upper are recycled against xi."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:641",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.iprobit.int",
+  "native_name": "transf_iprobit_int",
+  "r_signature": "transf.iprobit.int(xi, targs)",
+  "native_signature": "transf_iprobit_int(xi; targs=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (targs) is passed by name as keyword argument, for example transf_iprobit_int(x; targs=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}.",
+   "The integral is computed with a Julia translation of R's integrate() (QUADPACK); targs must carry tau2 (list, Dict or named tuple). Like R, a missing value in xi, a non-finite integrand or an integration error gives NA, and lower/upper are recycled against xi.",
+   "Like R, tau is not set to 0 when tau2 is tiny (the other .int functions do set it to 0)."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:643",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.iarcsin.int",
+  "native_name": "transf_iarcsin_int",
+  "r_signature": "transf.iarcsin.int(xi, targs)",
+  "native_signature": "transf_iarcsin_int(xi; targs=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (targs) is passed by name as keyword argument, for example transf_iarcsin_int(x; targs=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}.",
+   "The integral is computed with a Julia translation of R's integrate() (QUADPACK); targs must carry tau2 (list, Dict or named tuple). Like R, a missing value in xi, a non-finite integrand or an integration error gives NA, and lower/upper are recycled against xi.",
+   "Like R, the default integration bounds use the whole xi vector, so one missing value makes every bound missing.",
+   "Like R, tau is not set to 0 when tau2 is tiny (the other .int functions do set it to 0)."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:647",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.iahw.int",
+  "native_name": "transf_iahw_int",
+  "r_signature": "transf.iahw.int(xi, targs)",
+  "native_signature": "transf_iahw_int(xi; targs=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (targs) is passed by name as keyword argument, for example transf_iahw_int(x; targs=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}.",
+   "The integral is computed with a Julia translation of R's integrate() (QUADPACK); targs must carry tau2 (list, Dict or named tuple). Like R, a missing value in xi, a non-finite integrand or an integration error gives NA, and lower/upper are recycled against xi.",
+   "Like R, the default integration bounds use the whole xi vector, so one missing value makes every bound missing."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:651",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.iabt.int",
+  "native_name": "transf_iabt_int",
+  "r_signature": "transf.iabt.int(xi, targs)",
+  "native_signature": "transf_iabt_int(xi; targs=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (targs) is passed by name as keyword argument, for example transf_iabt_int(x; targs=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}.",
+   "The integral is computed with a Julia translation of R's integrate() (QUADPACK); targs must carry tau2 (list, Dict or named tuple). Like R, a missing value in xi, a non-finite integrand or an integration error gives NA, and lower/upper are recycled against xi.",
+   "Like R, the default integration bounds use the whole xi vector, so one missing value makes every bound missing."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:655",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.ztor.mode",
+  "native_name": "transf_ztor_mode",
+  "r_signature": "transf.ztor.mode(xi, targs)",
+  "native_signature": "transf_ztor_mode(xi; targs=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (targs) is passed by name as keyword argument, for example transf_ztor_mode(x; targs=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}.",
+   "The mode is found with Julia translations of R's optimize() and uniroot(). Like R, tau2 = 0 with several values in xi returns n squared values (the whole vector is transformed once per element)."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:780",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.exp.mode",
+  "native_name": "transf_exp_mode",
+  "r_signature": "transf.exp.mode(xi, targs)",
+  "native_signature": "transf_exp_mode(xi; targs=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (targs) is passed by name as keyword argument, for example transf_exp_mode(x; targs=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}.",
+   "The mode is found with Julia translations of R's optimize() and uniroot(). Like R, tau2 = 0 with several values in xi returns n squared values (the whole vector is transformed once per element)."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:679",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.ilogit.mode",
+  "native_name": "transf_ilogit_mode",
+  "r_signature": "transf.ilogit.mode(xi, targs)",
+  "native_signature": "transf_ilogit_mode(xi; targs=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (targs) is passed by name as keyword argument, for example transf_ilogit_mode(x; targs=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}.",
+   "The mode is found with Julia translations of R's optimize() and uniroot(). Like R, tau2 = 0 with several values in xi returns n squared values (the whole vector is transformed once per element)."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:804",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.iprobit.mode",
+  "native_name": "transf_iprobit_mode",
+  "r_signature": "transf.iprobit.mode(xi, targs)",
+  "native_signature": "transf_iprobit_mode(xi; targs=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (targs) is passed by name as keyword argument, for example transf_iprobit_mode(x; targs=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}.",
+   "The mode is found with Julia translations of R's optimize() and uniroot(). Like R, tau2 = 0 with several values in xi returns n squared values (the whole vector is transformed once per element)."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:787",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.iarcsin.mode",
+  "native_name": "transf_iarcsin_mode",
+  "r_signature": "transf.iarcsin.mode(xi, targs)",
+  "native_signature": "transf_iarcsin_mode(xi; targs=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (targs) is passed by name as keyword argument, for example transf_iarcsin_mode(x; targs=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}.",
+   "The mode is found with Julia translations of R's optimize() and uniroot(). Like R, tau2 = 0 with several values in xi returns n squared values (the whole vector is transformed once per element)."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:783",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.iahw.mode",
+  "native_name": "transf_iahw_mode",
+  "r_signature": "transf.iahw.mode(xi, targs)",
+  "native_signature": "transf_iahw_mode(xi; targs=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (targs) is passed by name as keyword argument, for example transf_iahw_mode(x; targs=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}.",
+   "The mode is found with Julia translations of R's optimize() and uniroot(). Like R, tau2 = 0 with several values in xi returns n squared values (the whole vector is transformed once per element)."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:790",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.iabt.mode",
+  "native_name": "transf_iabt_mode",
+  "r_signature": "transf.iabt.mode(xi, targs)",
+  "native_signature": "transf_iabt_mode(xi; targs=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (targs) is passed by name as keyword argument, for example transf_iabt_mode(x; targs=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}.",
+   "The mode is found with Julia translations of R's optimize() and uniroot(). Like R, tau2 = 0 with several values in xi returns n squared values (the whole vector is transformed once per element)."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:794",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.dtou1",
+  "native_name": "transf_dtou1",
+  "r_signature": "transf.dtou1(xi)",
+  "native_signature": "transf_dtou1(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:413",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.dtou2",
+  "native_name": "transf_dtou2",
+  "r_signature": "transf.dtou2(xi)",
+  "native_signature": "transf_dtou2(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:414",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.dtou3",
+  "native_name": "transf_dtou3",
+  "r_signature": "transf.dtou3(xi)",
+  "native_signature": "transf_dtou3(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:415",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.dtoovl",
+  "native_name": "transf_dtoovl",
+  "r_signature": "transf.dtoovl(xi)",
+  "native_signature": "transf_dtoovl(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:416",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.dtocles",
+  "native_name": "transf_dtocles",
+  "r_signature": "transf.dtocles(xi)",
+  "native_signature": "transf_dtocles(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:417",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.clestod",
+  "native_name": "transf_clestod",
+  "r_signature": "transf.clestod(xi)",
+  "native_signature": "transf_clestod(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:418",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.dtocles.int",
+  "native_name": "transf_dtocles_int",
+  "r_signature": "transf.dtocles.int(xi, targs)",
+  "native_signature": "transf_dtocles_int(xi; targs=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (targs) is passed by name as keyword argument, for example transf_dtocles_int(x; targs=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}.",
+   "The integral is computed with a Julia translation of R's integrate() (QUADPACK); targs must carry tau2 (list, Dict or named tuple). Like R, a missing value in xi, a non-finite integrand or an integration error gives NA, and lower/upper are recycled against xi."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:645",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.dtocliffd",
+  "native_name": "transf_dtocliffd",
+  "r_signature": "transf.dtocliffd(xi)",
+  "native_signature": "transf_dtocliffd(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:419",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.dtobesd",
+  "native_name": "transf_dtobesd",
+  "r_signature": "transf.dtobesd(xi)",
+  "native_signature": "transf_dtobesd(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:420",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.dtomd",
+  "native_name": "transf_dtomd",
+  "r_signature": "transf.dtomd(xi, targs)",
+  "native_signature": "transf_dtomd(xi; targs=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (targs) is passed by name as keyword argument, for example transf_dtomd(x; targs=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:473",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.dtorpb",
+  "native_name": "transf_dtorpb",
+  "r_signature": "transf.dtorpb(xi, n1i, n2i)",
+  "native_signature": "transf_dtorpb(xi; n1i=nothing, n2i=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra inputs (n1i, n2i) are passed by name as keyword arguments, for example transf_dtorpb(x; n1i=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:490",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.dtorbis",
+  "native_name": "transf_dtorbis",
+  "r_signature": "transf.dtorbis(xi, n1i, n2i)",
+  "native_signature": "transf_dtorbis(xi; n1i=nothing, n2i=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra inputs (n1i, n2i) are passed by name as keyword arguments, for example transf_dtorbis(x; n1i=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:497",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.rpbtorbis",
+  "native_name": "transf_rpbtorbis",
+  "r_signature": "transf.rpbtorbis(xi, pi)",
+  "native_signature": "transf_rpbtorbis(xi; pi=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (pi) is passed by name as keyword argument, for example transf_rpbtorbis(x; pi=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:517",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.rtorpb",
+  "native_name": "transf_rtorpb",
+  "r_signature": "transf.rtorpb(xi, pi)",
+  "native_signature": "transf_rtorpb(xi; pi=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (pi) is passed by name as keyword argument, for example transf_rtorpb(x; pi=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:523",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.rtod",
+  "native_name": "transf_rtod",
+  "r_signature": "transf.rtod(xi, n1i, n2i)",
+  "native_signature": "transf_rtod(xi; n1i=nothing, n2i=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra inputs (n1i, n2i) are passed by name as keyword arguments, for example transf_rtod(x; n1i=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:529",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.rpbtod",
+  "native_name": "transf_rpbtod",
+  "r_signature": "transf.rpbtod(xi, n1i, n2i)",
+  "native_signature": "transf_rpbtod(xi; n1i=nothing, n2i=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra inputs (n1i, n2i) are passed by name as keyword arguments, for example transf_rpbtod(x; n1i=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:544",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.lnortord",
+  "native_name": "transf_lnortord",
+  "r_signature": "transf.lnortord(xi, pc)",
+  "native_signature": "transf_lnortord(xi; pc=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (pc) is passed by name as keyword argument, for example transf_lnortord(x; pc=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:562",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.lnortorr",
+  "native_name": "transf_lnortorr",
+  "r_signature": "transf.lnortorr(xi, pc)",
+  "native_signature": "transf_lnortorr(xi; pc=nothing)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "The extra input (pc) is passed by name as keyword argument, for example transf_lnortorr(x; pc=...), not by position as in R.",
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:566",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.lnortod.norm",
+  "native_name": "transf_lnortod_norm",
+  "r_signature": "transf.lnortod.norm(xi)",
+  "native_signature": "transf_lnortod_norm(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:421",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.lnortod.logis",
+  "native_name": "transf_lnortod_logis",
+  "r_signature": "transf.lnortod.logis(xi)",
+  "native_signature": "transf_lnortod_logis(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:422",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.dtolnor.norm",
+  "native_name": "transf_dtolnor_norm",
+  "r_signature": "transf.dtolnor.norm(xi)",
+  "native_signature": "transf_dtolnor_norm(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:423",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.dtolnor.logis",
+  "native_name": "transf_dtolnor_logis",
+  "r_signature": "transf.dtolnor.logis(xi)",
+  "native_signature": "transf_dtolnor_logis(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:424",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.lnortortet.pearson",
+  "native_name": "transf_lnortortet_pearson",
+  "r_signature": "transf.lnortortet.pearson(xi)",
+  "native_signature": "transf_lnortortet_pearson(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:425",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "transf.lnortortet.digby",
+  "native_name": "transf_lnortortet_digby",
+  "r_signature": "transf.lnortortet.digby(xi)",
+  "native_signature": "transf_lnortortet_digby(xi)",
+  "argument_renames": [],
+  "returns_difference": "R returns a numeric vector (NA as NA_real_). Julia returns a Float64 for a single number and otherwise a Vector{Union{Missing,Float64}} (NA is missing; NaN stays NaN).",
+  "behaviour_differences": [
+   "Missing values are `missing` and NaN stays NaN (R: NA and NaN); an input outside the valid range gives NaN with the warning \"NaNs produced\", as in R.",
+   "A single number in gives a single number out; a vector in gives a Vector{Union{Missing,Float64}}."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/transf.jl:426",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "fmtp",
+  "native_name": "fmtp",
+  "r_signature": "fmtp(p, digits=4, pname=\"\", equal=FALSE, sep=FALSE, add0=FALSE, quote=FALSE)",
+  "native_signature": "fmtp(p; digits=4, pname=\"\", equal=false, sep=false, add0=false, quote_=false, names=nothing)",
+  "argument_renames": [
+   [
+    "quote",
+    "quote_"
+   ],
+   [
+    "(none)",
+    "names"
+   ]
+  ],
+  "returns_difference": "R returns a noquote character vector; Julia returns a FmtChar (same text, optional names).",
+  "behaviour_differences": [
+   "quote is spelled quote_ because quote is a Julia keyword.",
+   "The extra names argument sets the names of the result (a named vector given as p keeps its names).",
+   "Values of p outside 0 to 1 are clamped to 0 and 1 first, as in the reference code."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/fmt.jl:192",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "fmtp2",
+  "native_name": "fmtp2",
+  "r_signature": "fmtp2(p, cutoff=c(0.001,0.06), pname=\"p\", sep=TRUE, add0=FALSE, quote=FALSE)",
+  "native_signature": "fmtp2(p; cutoff=[0.001, 0.06], pname=\"p\", sep=true, add0=false, quote_=false, names=nothing)",
+  "argument_renames": [
+   [
+    "quote",
+    "quote_"
+   ],
+   [
+    "(none)",
+    "names"
+   ]
+  ],
+  "returns_difference": "R returns a noquote character vector; Julia returns a FmtChar.",
+  "behaviour_differences": [
+   "quote is spelled quote_ because quote is a Julia keyword.",
+   "A cutoff of length 3 is accepted: it is sorted and the first two values are used, as in R."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/fmt.jl:225",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "fmtt",
+  "native_name": "fmtt",
+  "r_signature": "fmtt(val, tname, df, df1, df2, pval, digits=4, pname=\"p-val\", format=1, sep=TRUE, quote=FALSE, call=FALSE, ...)",
+  "native_signature": "fmtt(val, tname=nothing; df=nothing, df1=nothing, df2=nothing, pval=nothing, digits=4, pname=\"p-val\", format=1, sep=true, quote_=false, call=false, flag=\"\")",
+  "argument_renames": [
+   [
+    "quote",
+    "quote_"
+   ],
+   [
+    "...",
+    "flag (only this extra argument)"
+   ]
+  ],
+  "returns_difference": "R returns a noquote character string, or with call=TRUE the text of the call; Julia returns a FmtChar of length one, or an RCall holding that text.",
+  "behaviour_differences": [
+   "quote is spelled quote_ because quote is a Julia keyword.",
+   "tname has the default nothing in Julia; leaving it out stops with R's message (argument \"tname\" is missing, with no default).",
+   "The only extra argument is flag; other extra arguments in R's ... are warned about and dropped in R (\"Extra argument(s) ... disregarded.\"); what Julia does with other keywords was not checked."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/fmt.jl:313",
+  "status": "unconfirmed",
+  "section": 10
+ },
+ {
+  "r_name": "fmtx",
+  "native_name": "fmtx",
+  "r_signature": "fmtx(x, digits=4, flag=\"\", quote=FALSE, ...)",
+  "native_signature": "fmtx(x; digits=4, flag=\"\", quote_=false, names=nothing, kwargs...)",
+  "argument_renames": [
+   [
+    "quote",
+    "quote_"
+   ],
+   [
+    "...",
+    "kwargs"
+   ],
+   [
+    "(none)",
+    "names"
+   ]
+  ],
+  "returns_difference": "R returns a noquote character vector or matrix; Julia returns a FmtChar (matrix input needs the package's HMatrix wrapper).",
+  "behaviour_differences": [
+   "quote is spelled quote_ because quote is a Julia keyword.",
+   "Matrix input is handled through the package's HMatrix wrapper (checked in the code only for that type).",
+   "fmtx(drop0ifint=TRUE) drops zeros only when digits is an R integer; the Julia code mirrors this with Int32 for an R integer."
+  ],
+  "match_with_R": "measured within tolerance (group result for transformations, converters, formatters, replmiss and dfround: 'all' according to the project's report, 1120 R cases; the lead re-ran only 2 aggregate checks and did not re-read the itemised table)",
+  "where": "src/port/fmt.jl:266",
+  "status": "unconfirmed",
+  "section": 10
+ },
+ {
+  "r_name": "emmprep",
+  "native_name": "emmprep_args (the inputs only); emmprep (stub)",
+  "r_signature": "emmprep(x, verbose=FALSE, ...)",
+  "native_signature": "emmprep_args(x::Rma; df=nothing, sigma=nothing, tran=nothing)  and  emmprep(x::RmaGlmm, args...; kwargs...)",
+  "argument_renames": [
+   [
+    "(R: argument passed to emmeans::qdrg via ...)",
+    "df, sigma, tran"
+   ]
+  ],
+  "returns_difference": "R returns an emmGrid object of the emmeans package. Julia returns a named tuple (bhat, V, names, df, sigma, tran): the inputs R passes to emmeans, but no reference grid.",
+  "behaviour_differences": [
+   "The reference grid itself (emmeans, contrasts, pairs, joint tests) is not implemented; emmprep() for a generalised linear mixed-model fit stops with a not-implemented error.",
+   "emmprep_args() returns the coefficients, their var-cov matrix with intrcpt renamed (Intercept), the degrees of freedom (Inf for test z, otherwise the smallest ddf), sigma = sqrt(tau2) (0 when NA) and the back-transformation implied by the measure.",
+   "It stops with the same error as R when coefficients were dropped as redundant."
+  ],
+  "match_with_R": "measured with gaps: group result for utilities (getmfopt, setmfopt, reporter, emmprep): 46 match, 3 last-digit differences, 28 errors reproduced, 11 checks, 40 not implemented, 129 others counted elsewhere (257 R cases); recorded gaps: reporter to PDF needs pdflatex; emmprep: 34 cases not implemented in Julia.",
+  "where": "src/port/options_util.jl:186 (emmprep_args); src/port/glmm_methods.jl:67 (emmprep stub)",
+  "status": "confirmed",
+  "section": 10
+ },
+ {
+  "r_name": "pairmat",
+  "native_name": "pairmat",
+  "r_signature": "pairmat(x, btt, btt2, ...)",
+  "native_signature": "pairmat(x=nothing; btt=nothing, btt2=nothing, fixed=false, kwargs...)",
+  "argument_renames": [],
+  "returns_difference": "Returns the matrix of pairwise comparison contrasts.",
+  "behaviour_differences": [
+   "Implemented."
+  ],
+  "match_with_R": "Done in the 1 December ledger (recounted after a check by a second person against fresh R output).",
+  "where": "src/port/tr_contrast_pair_vector_matrix_helpers.jl",
+  "status": "confirmed",
+  "section": 10
+ }
+]

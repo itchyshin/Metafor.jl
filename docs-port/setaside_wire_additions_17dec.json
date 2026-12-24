@@ -1,0 +1,178 @@
+{
+ "_note": "17 Dec 2026 (merge D): set-aside entries under the owner rulings of 17 Dec 2026. radial / radial_data_fresh / radial/gEL (R2, the CM.EL ruling of 16 Dec 2026 read for the radial plot of the same fit); labbe / labbe_lty_fresh: 8 cases with an lty of length 3 or 4 and legend = TRUE (R2, R's own legend fault); update and update_rma / update_allclasses_fresh: G_bcg_CMEL-level90 (R2, CM.EL) and LS_bcg-formula_plus_year (R1, the existing jitter rule). New file; no pinned file is edited. Pinned by sha256 in check.jl.",
+ "additions": {
+  "radial": {
+   "cases": {
+    "radial_data_fresh": [
+     {
+      "case": "radial/gEL",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-17dec/jp-17dec/radial-gEL/radial-gEL-settings.R",
+       "records/setaside-evidence-17dec/jp-17dec/radial-gEL/radial-gEL-settings.json",
+       "records/setaside-evidence-17dec/jp-17dec/radial-gEL/radial-gEL-compare.jl",
+       "records/setaside-evidence-17dec/jp-17dec/radial-gEL/radial-gEL-compare.txt"
+      ],
+      "note": "Owner ruling of 17 Dec 2026: the ruling of 16 Dec 2026 on the CM.EL default Hessian (rule R2, R's noisy default numerical Hessian is an R fault and is not copied) also covers the radial plot of the same fit. radial plot of the rma.glmm CM.EL fit gEL (dat.bcg, OR, ML, no moderators). The only failing elements are the confidence-limit lines and segments (call 13 lines y, call 14 segments y0 and y1: gap 2.8e-5, relative 1.0e-5, against rtol 1e-6); they are built from the standard error of the fit, and R takes that standard error from numDeriv's Hessian with its default r = 16, which is noise-dominated on this likelihood (live R, 17 Dec 2026: se 0.18006604 with the default, 0.18007211 with hessianCtrl r = 4, 0.18007216 with hesspack pracma; Julia 0.18007215). Beta and tau2 agree with R to 2e-11. Against R's own radial trace under r = 4 Julia matches within rtol 1e-6 (largest relative gap 2.3e-7), under pracma within 1.2e-8 (evidence: compare table). This is the same cause and the same case type as the owner ruling of 16 Dec 2026 (option B, rule R2: R's noisy default numerical Hessian is an R fault and is not copied), applied to the radial plot of the same fit."
+     }
+    ]
+   }
+  },
+  "labbe": {
+   "cases": {
+    "labbe_lty_fresh": [
+     {
+      "case": "labbe/lty3-legend-ci0pi0",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-R.R",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-R.json",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-compare.jl",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-compare.tsv"
+      ],
+      "note": "Owner ruling of 17 Dec 2026: R's legend fault in labbe is an R fault and is not copied (rule R2). Plain statement of the fault: R builds its legend with an index that is longer than its four legend vectors when lty has length 3 or 4, so in 8 of the 13 live-R calls of the evidence table (lty of length 3 or 4 with legend = TRUE) R's legend entries are shifted (for example R lists the confidence-interval entry although ci = FALSE) or a fifth entry is NA; the Julia legend differs from R's in those 8 calls for that reason and in no other graphics call. In the other 5 calls (lty of length 2, or no legend) Julia equals R. labbe with an lty of length 3 or 4 and legend = TRUE. R builds sel <- c(lty != \"blank\" & lty != 0, ci, pi) and indexes the four legend vectors with it, so for such an lty the logical index is longer than the vectors: R's legend entries shift (lty of length 3, ci = pi = FALSE: R lists the confidence-interval entry although ci is FALSE) and entries beyond the fourth are NA (ci = pi = TRUE: a fifth entry that is NA). Documented use is an lty of length 2. The Julia uses the first two values of lty and draws the entries that ci and pi ask for; the other graphics calls equal R's in every one of these calls (live R 5.3-4, 17 Dec 2026; table of R's and Julia's legend text and lty per call in the evidence file)."
+     },
+     {
+      "case": "labbe/lty3-legend-ci0pi1",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-R.R",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-R.json",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-compare.jl",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-compare.tsv"
+      ],
+      "note": "Owner ruling of 17 Dec 2026: R's legend fault in labbe is an R fault and is not copied (rule R2). Plain statement of the fault: R builds its legend with an index that is longer than its four legend vectors when lty has length 3 or 4, so in 8 of the 13 live-R calls of the evidence table (lty of length 3 or 4 with legend = TRUE) R's legend entries are shifted (for example R lists the confidence-interval entry although ci = FALSE) or a fifth entry is NA; the Julia legend differs from R's in those 8 calls for that reason and in no other graphics call. In the other 5 calls (lty of length 2, or no legend) Julia equals R. labbe with an lty of length 3 or 4 and legend = TRUE. R builds sel <- c(lty != \"blank\" & lty != 0, ci, pi) and indexes the four legend vectors with it, so for such an lty the logical index is longer than the vectors: R's legend entries shift (lty of length 3, ci = pi = FALSE: R lists the confidence-interval entry although ci is FALSE) and entries beyond the fourth are NA (ci = pi = TRUE: a fifth entry that is NA). Documented use is an lty of length 2. The Julia uses the first two values of lty and draws the entries that ci and pi ask for; the other graphics calls equal R's in every one of these calls (live R 5.3-4, 17 Dec 2026; table of R's and Julia's legend text and lty per call in the evidence file)."
+     },
+     {
+      "case": "labbe/lty3-legend-ci1pi0",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-R.R",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-R.json",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-compare.jl",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-compare.tsv"
+      ],
+      "note": "Owner ruling of 17 Dec 2026: R's legend fault in labbe is an R fault and is not copied (rule R2). Plain statement of the fault: R builds its legend with an index that is longer than its four legend vectors when lty has length 3 or 4, so in 8 of the 13 live-R calls of the evidence table (lty of length 3 or 4 with legend = TRUE) R's legend entries are shifted (for example R lists the confidence-interval entry although ci = FALSE) or a fifth entry is NA; the Julia legend differs from R's in those 8 calls for that reason and in no other graphics call. In the other 5 calls (lty of length 2, or no legend) Julia equals R. labbe with an lty of length 3 or 4 and legend = TRUE. R builds sel <- c(lty != \"blank\" & lty != 0, ci, pi) and indexes the four legend vectors with it, so for such an lty the logical index is longer than the vectors: R's legend entries shift (lty of length 3, ci = pi = FALSE: R lists the confidence-interval entry although ci is FALSE) and entries beyond the fourth are NA (ci = pi = TRUE: a fifth entry that is NA). Documented use is an lty of length 2. The Julia uses the first two values of lty and draws the entries that ci and pi ask for; the other graphics calls equal R's in every one of these calls (live R 5.3-4, 17 Dec 2026; table of R's and Julia's legend text and lty per call in the evidence file)."
+     },
+     {
+      "case": "labbe/lty3-legend-ci1pi1",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-R.R",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-R.json",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-compare.jl",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-compare.tsv"
+      ],
+      "note": "Owner ruling of 17 Dec 2026: R's legend fault in labbe is an R fault and is not copied (rule R2). Plain statement of the fault: R builds its legend with an index that is longer than its four legend vectors when lty has length 3 or 4, so in 8 of the 13 live-R calls of the evidence table (lty of length 3 or 4 with legend = TRUE) R's legend entries are shifted (for example R lists the confidence-interval entry although ci = FALSE) or a fifth entry is NA; the Julia legend differs from R's in those 8 calls for that reason and in no other graphics call. In the other 5 calls (lty of length 2, or no legend) Julia equals R. labbe with an lty of length 3 or 4 and legend = TRUE. R builds sel <- c(lty != \"blank\" & lty != 0, ci, pi) and indexes the four legend vectors with it, so for such an lty the logical index is longer than the vectors: R's legend entries shift (lty of length 3, ci = pi = FALSE: R lists the confidence-interval entry although ci is FALSE) and entries beyond the fourth are NA (ci = pi = TRUE: a fifth entry that is NA). Documented use is an lty of length 2. The Julia uses the first two values of lty and draws the entries that ci and pi ask for; the other graphics calls equal R's in every one of these calls (live R 5.3-4, 17 Dec 2026; table of R's and Julia's legend text and lty per call in the evidence file)."
+     },
+     {
+      "case": "labbe/lty4-legend-ci0pi0",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-R.R",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-R.json",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-compare.jl",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-compare.tsv"
+      ],
+      "note": "Owner ruling of 17 Dec 2026: R's legend fault in labbe is an R fault and is not copied (rule R2). Plain statement of the fault: R builds its legend with an index that is longer than its four legend vectors when lty has length 3 or 4, so in 8 of the 13 live-R calls of the evidence table (lty of length 3 or 4 with legend = TRUE) R's legend entries are shifted (for example R lists the confidence-interval entry although ci = FALSE) or a fifth entry is NA; the Julia legend differs from R's in those 8 calls for that reason and in no other graphics call. In the other 5 calls (lty of length 2, or no legend) Julia equals R. labbe with an lty of length 3 or 4 and legend = TRUE. R builds sel <- c(lty != \"blank\" & lty != 0, ci, pi) and indexes the four legend vectors with it, so for such an lty the logical index is longer than the vectors: R's legend entries shift (lty of length 3, ci = pi = FALSE: R lists the confidence-interval entry although ci is FALSE) and entries beyond the fourth are NA (ci = pi = TRUE: a fifth entry that is NA). Documented use is an lty of length 2. The Julia uses the first two values of lty and draws the entries that ci and pi ask for; the other graphics calls equal R's in every one of these calls (live R 5.3-4, 17 Dec 2026; table of R's and Julia's legend text and lty per call in the evidence file)."
+     },
+     {
+      "case": "labbe/lty4-legend-ci0pi1",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-R.R",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-R.json",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-compare.jl",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-compare.tsv"
+      ],
+      "note": "Owner ruling of 17 Dec 2026: R's legend fault in labbe is an R fault and is not copied (rule R2). Plain statement of the fault: R builds its legend with an index that is longer than its four legend vectors when lty has length 3 or 4, so in 8 of the 13 live-R calls of the evidence table (lty of length 3 or 4 with legend = TRUE) R's legend entries are shifted (for example R lists the confidence-interval entry although ci = FALSE) or a fifth entry is NA; the Julia legend differs from R's in those 8 calls for that reason and in no other graphics call. In the other 5 calls (lty of length 2, or no legend) Julia equals R. labbe with an lty of length 3 or 4 and legend = TRUE. R builds sel <- c(lty != \"blank\" & lty != 0, ci, pi) and indexes the four legend vectors with it, so for such an lty the logical index is longer than the vectors: R's legend entries shift (lty of length 3, ci = pi = FALSE: R lists the confidence-interval entry although ci is FALSE) and entries beyond the fourth are NA (ci = pi = TRUE: a fifth entry that is NA). Documented use is an lty of length 2. The Julia uses the first two values of lty and draws the entries that ci and pi ask for; the other graphics calls equal R's in every one of these calls (live R 5.3-4, 17 Dec 2026; table of R's and Julia's legend text and lty per call in the evidence file)."
+     },
+     {
+      "case": "labbe/lty4-legend-ci1pi0",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-R.R",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-R.json",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-compare.jl",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-compare.tsv"
+      ],
+      "note": "Owner ruling of 17 Dec 2026: R's legend fault in labbe is an R fault and is not copied (rule R2). Plain statement of the fault: R builds its legend with an index that is longer than its four legend vectors when lty has length 3 or 4, so in 8 of the 13 live-R calls of the evidence table (lty of length 3 or 4 with legend = TRUE) R's legend entries are shifted (for example R lists the confidence-interval entry although ci = FALSE) or a fifth entry is NA; the Julia legend differs from R's in those 8 calls for that reason and in no other graphics call. In the other 5 calls (lty of length 2, or no legend) Julia equals R. labbe with an lty of length 3 or 4 and legend = TRUE. R builds sel <- c(lty != \"blank\" & lty != 0, ci, pi) and indexes the four legend vectors with it, so for such an lty the logical index is longer than the vectors: R's legend entries shift (lty of length 3, ci = pi = FALSE: R lists the confidence-interval entry although ci is FALSE) and entries beyond the fourth are NA (ci = pi = TRUE: a fifth entry that is NA). Documented use is an lty of length 2. The Julia uses the first two values of lty and draws the entries that ci and pi ask for; the other graphics calls equal R's in every one of these calls (live R 5.3-4, 17 Dec 2026; table of R's and Julia's legend text and lty per call in the evidence file)."
+     },
+     {
+      "case": "labbe/lty4-legend-ci1pi1",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-R.R",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-R.json",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-compare.jl",
+       "records/setaside-evidence-17dec/jp-17dec/labbe-lty/labbe-lty-compare.tsv"
+      ],
+      "note": "Owner ruling of 17 Dec 2026: R's legend fault in labbe is an R fault and is not copied (rule R2). Plain statement of the fault: R builds its legend with an index that is longer than its four legend vectors when lty has length 3 or 4, so in 8 of the 13 live-R calls of the evidence table (lty of length 3 or 4 with legend = TRUE) R's legend entries are shifted (for example R lists the confidence-interval entry although ci = FALSE) or a fifth entry is NA; the Julia legend differs from R's in those 8 calls for that reason and in no other graphics call. In the other 5 calls (lty of length 2, or no legend) Julia equals R. labbe with an lty of length 3 or 4 and legend = TRUE. R builds sel <- c(lty != \"blank\" & lty != 0, ci, pi) and indexes the four legend vectors with it, so for such an lty the logical index is longer than the vectors: R's legend entries shift (lty of length 3, ci = pi = FALSE: R lists the confidence-interval entry although ci is FALSE) and entries beyond the fourth are NA (ci = pi = TRUE: a fifth entry that is NA). Documented use is an lty of length 2. The Julia uses the first two values of lty and draws the entries that ci and pi ask for; the other graphics calls equal R's in every one of these calls (live R 5.3-4, 17 Dec 2026; table of R's and Julia's legend text and lty per call in the evidence file)."
+     }
+    ]
+   }
+  },
+  "update": {
+   "cases": {
+    "update_allclasses_fresh": [
+     {
+      "case": "update/G_bcg_CMEL-level90",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-r-settings.R",
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-r-settings.json",
+       "records/setaside-evidence-16dec/glmm-names-16dec/guard-script.txt",
+       "records/setaside-evidence-16dec/cmel-16dec/guard.tsv",
+       "records/setaside-evidence-17dec/jf-17dec/analyse-r1.txt",
+       "records/setaside-evidence-17dec/jf-17dec/r1-summary.tsv"
+      ],
+      "note": "Owner ruling of 17 Dec 2026: the ruling of 16 Dec 2026 on CM.EL (rule R2, R's noisy default numerical Hessian is an R fault and is not copied) also covers this case. update(<rma.glmm CM.EL fit of dat.bcg, OR, ML>, level = 90): the same fit as G_CM.EL/fit (level does not enter the fit). beta and tau^2 agree to 1e-11; R takes the standard error and everything derived from it from numDeriv's Hessian with its default r = 16, noise-dominated on this likelihood (live R: se 0.18006604 with the default, 0.18007211 with r = 4, 0.18007216 with pracma; Julia 0.18007215). R is stable under the 1e-12 jitter (movement 0 in 20 seeds), so rule R1 does not apply; the rule is R2."
+     },
+     {
+      "case": "update/LS_bcg-formula_plus_year",
+      "rule": "R1",
+      "evidence": [
+       "records/setaside-evidence-17dec/jf-17dec/run_r_jit.R",
+       "records/setaside-evidence-17dec/jf-17dec/analyse-r1.txt",
+       "records/setaside-evidence-17dec/jf-17dec/r1-elements.tsv",
+       "records/setaside-evidence-17dec/jf-17dec/r1-summary.tsv",
+       "records/setaside-evidence-17dec/jf-17dec/ids.txt"
+      ],
+      "note": "Case update/LS_bcg-formula_plus_year (update of an rma.ls fit of dat.bcg): an rma.ls fit with scale = ~ ablat refitted by update(fit, ~ . + year), so that mods = ~ year (uncentred); Julia and R stop at different points (se 18.527115 against R 18.527161). Under rule R1 (live R 4.6.0, metafor 5.3-4, 17 Dec 2026): when yi and vi are multiplied by 1 plus a random relative 1e-12 (seeds 1 to 20; seed 0 reproduces the stored R result, checked for all six cases of the run) R's own largest movement is at least the gap between Julia and R for each of the 45 failing numbers (smallest movement over gap 1.22). The evidence files give R's value for each seed. The update call itself is not the cause: the update gives the same result as a direct rma.ls fit with the same arguments, so the case rests on the end point of the rma.ls fit. This entry is retired by the existing removal mechanism if a later change of the rma.ls fit makes the case match."
+     }
+    ]
+   }
+  },
+  "update_rma": {
+   "cases": {
+    "update_allclasses_fresh": [
+     {
+      "case": "update/G_bcg_CMEL-level90",
+      "rule": "R2",
+      "evidence": [
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-r-settings.R",
+       "records/setaside-evidence-16dec/cmel-16dec/cmel-r-settings.json",
+       "records/setaside-evidence-16dec/glmm-names-16dec/guard-script.txt",
+       "records/setaside-evidence-16dec/cmel-16dec/guard.tsv",
+       "records/setaside-evidence-17dec/jf-17dec/analyse-r1.txt",
+       "records/setaside-evidence-17dec/jf-17dec/r1-summary.tsv"
+      ],
+      "note": "Owner ruling of 17 Dec 2026: the ruling of 16 Dec 2026 on CM.EL (rule R2, R's noisy default numerical Hessian is an R fault and is not copied) also covers this case. update(<rma.glmm CM.EL fit of dat.bcg, OR, ML>, level = 90): the same fit as G_CM.EL/fit (level does not enter the fit). beta and tau^2 agree to 1e-11; R takes the standard error and everything derived from it from numDeriv's Hessian with its default r = 16, noise-dominated on this likelihood (live R: se 0.18006604 with the default, 0.18007211 with r = 4, 0.18007216 with pracma; Julia 0.18007215). R is stable under the 1e-12 jitter (movement 0 in 20 seeds), so rule R1 does not apply; the rule is R2."
+     },
+     {
+      "case": "update/LS_bcg-formula_plus_year",
+      "rule": "R1",
+      "evidence": [
+       "records/setaside-evidence-17dec/jf-17dec/run_r_jit.R",
+       "records/setaside-evidence-17dec/jf-17dec/analyse-r1.txt",
+       "records/setaside-evidence-17dec/jf-17dec/r1-elements.tsv",
+       "records/setaside-evidence-17dec/jf-17dec/r1-summary.tsv",
+       "records/setaside-evidence-17dec/jf-17dec/ids.txt"
+      ],
+      "note": "Case update/LS_bcg-formula_plus_year (update of an rma.ls fit of dat.bcg): an rma.ls fit with scale = ~ ablat refitted by update(fit, ~ . + year), so that mods = ~ year (uncentred); Julia and R stop at different points (se 18.527115 against R 18.527161). Under rule R1 (live R 4.6.0, metafor 5.3-4, 17 Dec 2026): when yi and vi are multiplied by 1 plus a random relative 1e-12 (seeds 1 to 20; seed 0 reproduces the stored R result, checked for all six cases of the run) R's own largest movement is at least the gap between Julia and R for each of the 45 failing numbers (smallest movement over gap 1.22). The evidence files give R's value for each seed. The update call itself is not the cause: the update gives the same result as a direct rma.ls fit with the same arguments, so the case rests on the end point of the rma.ls fit. This entry is retired by the existing removal mechanism if a later change of the rma.ls fit makes the case match."
+     }
+    ]
+   }
+  }
+ }
+}

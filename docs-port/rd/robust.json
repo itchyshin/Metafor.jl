@@ -1,0 +1,175 @@
+{
+ "topic": "robust",
+ "title": "Cluster-Robust Tests and Confidence Intervals for 'rma' Objects",
+ "r_functions": [
+  "robust",
+  "robust.rma.uni",
+  "robust.rma.mv"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "robust",
+    "r_name": "robust.rma.uni / robust.rma.mv",
+    "signature": "robust(x, cluster=nothing; adjust=true, clubSandwich=false, digits=nothing, kw...)"
+   }
+  ]
+ },
+ "description": "Obtains tests and confidence intervals that are cluster-robust (this approach is also called robust variance estimation) for the coefficients of models fitted via rma_uni and via rma_mv.",
+ "usage": [
+  "robust(x, cluster; adjust=true, clubSandwich=false, digits=nothing)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "a fitted model from rma_uni (RmaUni) or rma_mv (RmaMv).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "cluster",
+   "native_name": "cluster",
+   "default": "nothing",
+   "description": "vector to specify the clustering variable to use for constructing the sandwich estimator of the variance-covariance matrix, with one value per row of the original data. It is the second positional argument.",
+   "availability": "available",
+   "note": "Required; an error is raised when it is not given."
+  },
+  {
+   "r_name": "adjust",
+   "native_name": "adjust",
+   "default": "true",
+   "description": "logical to specify whether a small-sample correction should be applied to the variance-covariance matrix.",
+   "availability": "available",
+   "note": "Besides True/False (CR1/CR0), the strings \"Stata\", \"Stata1\" and \"Stata2\" are accepted, as in R."
+  },
+  {
+   "r_name": "clubSandwich",
+   "native_name": "clubSandwich",
+   "default": "false",
+   "description": "logical to specify whether the methods of the R package clubSandwich should be used to obtain the cluster-robust tests and confidence intervals.",
+   "availability": "available",
+   "note": "The clubSandwich computations (CR2 and the other estimators, Satterthwaite and HTZ tests) are carried out natively in Julia; the R package is not needed. Options vcov, coef_test, conf_test and wald_test can be passed as extra keyword arguments."
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "kw...",
+   "default": null,
+   "description": "other arguments: vcov, coef_test, conf_test and wald_test (used when clubSandwich is true) and verbose.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "cl",
+   "default": "nothing",
+   "description": "The clustering variable given by position, as in robust(res, dat.study). It is the same as the keyword cluster; give one of the two.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "The function uses a sandwich-type estimator to obtain a cluster-robust variance-covariance matrix for the model coefficients, and from it computes tests and confidence intervals for the coefficients. It is often one step in a general workflow for meta-analyses with complex dependency structures.",
+  "By default, tests of single coefficients and confidence intervals use a t-distribution (degrees of freedom: n - p), whereas the omnibus test refers to an F distribution, with m numerator and n - p denominator degrees of freedom. Here n counts the clusters, p is the overall count of model coefficients (the intercept counts if there is one), and m counts the coefficients that the omnibus test examines. The 'residual' method is the name sometimes used for this way of approximating the degrees of freedom (the denominator ones).",
+  "With the default adjust=true, the variance-covariance matrix estimate that is cluster-robust gets multiplied by n/(n - p). This small-sample adjustment tends to improve the method's performance when there are few clusters. The name 'CR1' (adjustment/estimator) is sometimes used for this, as opposed to 'CR0' when adjust=false.",
+  "A better small-sample adjustment is available with clubSandwich=true: the clubSandwich package then provides cluster-robust tests and confidence intervals through its own methods. For the model coefficients, the variance-covariance matrix is estimated with the 'bias-reduced linearization' adjustment of Bell and McCaffrey (2002), which was developed further in Tipton (2015) and Pustejovsky and Tipton (2018). The name 'CR2' (adjustment/estimator) is sometimes used for it. The t-tests use degrees of freedom estimated with a Satterthwaite approximation. F-tests refer to a Hotelling's T-squared reference distribution that is approximate, whose denominator degrees of freedom are estimated with the method of Zhang (2012, 2013), as described further in Tipton and Pustejovsky (2015)."
+ ],
+ "value": {
+  "summary": "For an RmaUni fit, a Dict keyed by R's names (\"beta\", \"se\", \"ci.lb\", ...). For an RmaMv fit, an RmaMv whose fields carry the cluster-robust results (plus a robust field with the cluster information).",
+  "fields": [
+   {
+    "r_name": "beta",
+    "native_name": "beta",
+    "description": "estimated coefficients of the model."
+   },
+   {
+    "r_name": "se",
+    "native_name": "se",
+    "description": "robust standard errors of the coefficients."
+   },
+   {
+    "r_name": "zval",
+    "native_name": "zval",
+    "description": "test statistics of the coefficients."
+   },
+   {
+    "r_name": "pval",
+    "native_name": "pval",
+    "description": "corresponding p-values."
+   },
+   {
+    "r_name": "ci.lb",
+    "native_name": "\"ci.lb\" (Dict) / ci_lb (RmaMv)",
+    "description": "lower bound of the confidence intervals for the coefficients."
+   },
+   {
+    "r_name": "ci.ub",
+    "native_name": "\"ci.ub\" (Dict) / ci_ub (RmaMv)",
+    "description": "upper bound of the confidence intervals for the coefficients."
+   },
+   {
+    "r_name": "vb",
+    "native_name": "vb",
+    "description": "robust variance-covariance matrix of the estimated coefficients."
+   },
+   {
+    "r_name": "QM",
+    "native_name": "QM",
+    "description": "test statistic of the omnibus test of moderators."
+   },
+   {
+    "r_name": "QMp",
+    "native_name": "QMp",
+    "description": "corresponding p-value."
+   },
+   {
+    "r_name": "...",
+    "native_name": "...",
+    "description": "some additional elements/values."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "The variable specified via cluster is assumed to be of the same length as the data originally passed to rma_uni or rma_mv. Any subsetting and removal of studies with missing values that was applied during the model fitting is also automatically applied to the variable specified via the cluster argument.\n\nThe idea of the robust (sandwich-type) estimator for models with unspecified heteroscedasticity can be traced back to Eicker (1967), Huber (1967), and White (1980, 1984). Hence, the method in general is often referred to as the Eicker-Huber-White method. Some small-sample improvements to the method are described by MacKinnon and White (1985). The extension to the cluster-robust estimator can be found in Froot (1989) and Williams (2000), which is also related to the GEE approach by Liang and Zeger (1986). Cameron and Miller (2015) provide an extensive overview of cluster-robust methods. Sidik and Jonkman (2005, 2006) introduced robust methods in the meta-analytic context for standard random/mixed-effects models. The use of cluster-robust methods for multivariate/multilevel meta-analytic models was introduced by Hedges, Tipton, and Johnson (2010).",
+ "references": [
+  "Bell, R. M., & McCaffry, D. F. (2002). Bias reduction in standard errors for linear regression with multi-stage samples. Survey Methodology, 28(2), 169–181. https://www150.statcan.gc.ca/n1/en/catalogue/12-001-X20020029058",
+  "Cameron, A. C., & Miller, D. L. (2015). A practitioner's guide to cluster-robust inference. Journal of Human Resources, 50(2), 317–372. https://doi.org/10.3368/jhr.50.2.317",
+  "Eicker, F. (1967). Limit theorems for regressions with unequal and dependent errors. In L. M. LeCam & J. Neyman (Eds.), Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability (pp. 59–82). Berkeley: University of California Press.",
+  "Froot, K. A. (1989). Consistent covariance matrix estimation with cross-sectional dependence and heteroskedasticity in financial data. Journal of Financial and Quantitative Analysis, 24(3), 333–355. https://doi.org/10.2307/2330815",
+  "Hedges, L. V., Tipton, E., & Johnson, M. C. (2010). Robust variance estimation in meta-regression with dependent effect size estimates. Research Synthesis Methods, 1(1), 39–65. https://doi.org/10.1002/jrsm.5",
+  "Huber, P. (1967). The behavior of maximum-likelihood estimates under nonstandard conditions. In L. M. LeCam & J. Neyman (Eds.), Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability (pp. 221–233). University of California Press.",
+  "Liang, K. Y., & Zeger, S. L. (1986). Longitudinal data analysis using generalized linear models. Biometrika, 73(1), 13–22. https://doi.org/10.1093/biomet/73.1.13",
+  "MacKinnon, J. G., & White, H. (1985). Some heteroskedasticity-consistent covariance matrix estimators with improved finite sample properties. Journal of Econometrics, 29(3), 305–325. https://doi.org/10.1016/0304-4076(85)90158-7",
+  "Pustejovsky, J. E., & Tipton, E. (2018). Small-sample methods for cluster-robust variance estimation and hypothesis testing in fixed effects models. Journal of Business & Economic Statistics, 36(4), 672–683. https://doi.org/10.1080/07350015.2016.1247004",
+  "Tipton, E. (2015). Small sample adjustments for robust variance estimation with meta-regression. Psychological Methods, 20(3), 375–393. https://doi.org/10.1037/met0000011",
+  "Tipton, E., & Pustejovsky, J. E. (2015). Small-sample adjustments for tests of moderators and model fit using robust variance estimation in meta-regression. Journal of Educational and Behavioral Statistics, 40(6), 604–634. https://doi.org/10.3102/1076998615606099",
+  "Sidik, K., & Jonkman, J. N. (2005). A note on variance estimation in random effects meta-regression. Journal of Biopharmaceutical Statistics, 15(5), 823–838. https://doi.org/10.1081/BIP-200067915",
+  "Sidik, K., & Jonkman, J. N. (2006). Robust variance estimation for random effects meta-analysis. Computational Statistics & Data Analysis, 50(12), 3681–3701. https://doi.org/10.1016/j.csda.2005.07.019",
+  "White, H. (1980). A heteroskedasticity-consistent covariance matrix estimator and a direct test for heteroskedasticity. Econometrica, 48(4), 817–838. https://doi.org/10.2307/1912934",
+  "White, H. (1984). Asymptotic theory for econometricians. Orlando, FL: Academic Press.",
+  "Williams, R. L. (2000). A note on robust variance estimation for cluster-correlated data. Biometrics, 56(2), 645–646. https://doi.org/10.1111/j.0006-341x.2000.00645.x",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03",
+  "Zhang, J.-T. (2012). An approximate Hotelling T2-test for heteroscedastic one-way MANOVA. Open Journal of Statistics, 2(1), 1–11. https://doi.org/10.4236/ojs.2012.21001",
+  "Zhang, J.-T. (2013). Tests of linear hypotheses in the ANOVA under heteroscedasticity. International Journal of Advanced Statistics and Probability, 1, 9–24. https://doi.org/10.14419/ijasp.v1i2.908"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mv",
+  "predict",
+  "anova"
+ ],
+ "examples": {
+  "file": "examples/rd/robust.jl",
+  "note": "Cluster-robust inference (CR1 and clubSandwich CR2) for dat.bangertdrowns2004, dat.konstantopoulos2011 and dat.berkey1998."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

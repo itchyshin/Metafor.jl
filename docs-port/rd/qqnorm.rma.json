@@ -1,0 +1,253 @@
+{
+ "topic": "qqnorm.rma",
+ "title": "Normal QQ Plots for 'rma' Objects",
+ "r_functions": [
+  "qqnorm.rma.uni",
+  "qqnorm.rma.mh",
+  "qqnorm.rma.peto",
+  "qqnorm.rma.glmm",
+  "qqnorm.rma.mv"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "qqnorm",
+    "r_name": "qqnorm.rma.uni",
+    "signature": "qqnorm(y::RmaUni; type=:rstandard, pch=21, col=nothing, bg=nothing, grid=false, envelope=true, level=nothing, bonferroni=false, reps=1000, smooth=true, bass=0, label=false, offset=0.3, pos=13, lty=nothing, draw=true, file=nothing)"
+   },
+   {
+    "native_name": "qqnorm",
+    "r_name": "qqnorm.rma.mh, qqnorm.rma.peto",
+    "signature": "qqnorm(y::Union{RmaMh,RmaPeto}; slab=nothing, type=:rstandard, pch=21, col=nothing, bg=nothing, grid=false, label=false, offset=0.3, pos=13, draw=true, file=nothing)"
+   },
+   {
+    "native_name": "qqnorm_rma_mv",
+    "r_name": "qqnorm.rma.mv",
+    "signature": "qqnorm_rma_mv(y; kwargs...)"
+   },
+   {
+    "native_name": "qqnorm_rma_glmm",
+    "r_name": "qqnorm.rma.glmm",
+    "signature": "qqnorm_rma_glmm(y; kwargs...)"
+   }
+  ]
+ },
+ "description": "Function for creating normal QQ plots of models fitted with rma_uni, rma_mh, and rma_peto.",
+ "usage": [
+  "qqnorm(res; grid=true, envelope=false)",
+  "qqnorm(res; envelope=false, label=3)"
+ ],
+ "arguments": [
+  {
+   "r_name": "y",
+   "native_name": "y",
+   "default": null,
+   "description": "a fitted model of type RmaUni, RmaMh, or RmaPeto. The method is not (yet) implemented for RmaGlmm or RmaMv fits.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "type",
+   "native_name": "type",
+   "default": ":rstandard",
+   "description": "Symbol (either :rstandard (default) or :rstudent) to specify whether standardized residuals or studentized deleted residuals should be used in creating the plot. See 'Details'.",
+   "availability": "available",
+   "note": "For rma_mh and rma_peto fits only the standardized residuals are available yet."
+  },
+  {
+   "r_name": "pch",
+   "native_name": "pch",
+   "default": "21",
+   "description": "plotting symbol to use for the points. By default, an open circle is used (symbol 21).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "col",
+   "native_name": "col",
+   "default": "nothing",
+   "description": "optional character string to specify the (border) color of the points.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "bg",
+   "native_name": "bg",
+   "default": "nothing",
+   "description": "optional character string to specify the background color of open plot symbols.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "grid",
+   "native_name": "grid",
+   "default": "false",
+   "description": "logical to specify whether a grid should be added to the plot (the default is false). Can also be a color name.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "envelope",
+   "native_name": "envelope",
+   "default": "true",
+   "description": "logical to specify whether a pseudo confidence envelope should be simulated and added to the plot. Can also be a color name. Only for rma_uni fits. See 'Details'.",
+   "availability": "available",
+   "note": "The envelope is simulated with the package's copy of R's random number generator. The keyword seed gives the envelope that R draws after set.seed() with the same number."
+  },
+  {
+   "r_name": "level",
+   "native_name": "level",
+   "default": "nothing",
+   "description": "numeric value between 0 and 100 to specify the level of the pseudo confidence envelope (see misc-options for details). The default is to take the value from the object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "bonferroni",
+   "native_name": "bonferroni",
+   "default": "false",
+   "description": "logical to specify whether the bounds of the envelope should be Bonferroni corrected.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "reps",
+   "native_name": "reps",
+   "default": "1000",
+   "description": "numeric value to specify the number of iterations for simulating the pseudo confidence envelope (the default is 1000).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "smooth",
+   "native_name": "smooth",
+   "default": "true",
+   "description": "logical to specify whether the results from the simulation should be smoothed (the default is true).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "bass",
+   "native_name": "bass",
+   "default": "0",
+   "description": "numeric value that controls the degree of smoothing (the default is 0).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "label",
+   "native_name": "label",
+   "default": "false",
+   "description": "argument to control the labeling of the points (the default is false). See 'Details'.",
+   "availability": "available",
+   "note": "label=\"out\" needs the envelope and therefore raises an error."
+  },
+  {
+   "r_name": "offset",
+   "native_name": "offset",
+   "default": "0.3",
+   "description": "argument to control the distance between the points and the corresponding labels.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "pos",
+   "native_name": "pos",
+   "default": "13",
+   "description": "argument to control the position of the labels.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "lty",
+   "native_name": "lty",
+   "default": "nothing",
+   "description": "optional argument to specify the line type for the diagonal line and the pseudo confidence envelope. If unspecified, the function sets this to [\"solid\", \"dotted\"] by default.",
+   "availability": "available",
+   "note": "Only for RmaUni fits."
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "",
+   "availability": "not available yet",
+   "note": "Julia has no catch-all argument here; unknown keywords raise an error."
+  },
+  {
+   "r_name": null,
+   "native_name": "slab",
+   "default": "nothing",
+   "description": "study labels for RmaMh and RmaPeto fits (used when labeling points).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "draw",
+   "default": "true",
+   "description": "if true, the figure is drawn with CairoMakie; if false, only the coordinates are returned.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "file",
+   "default": "nothing",
+   "description": "optional file name to save the figure to.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "On the horizontal axis are theoretical normal quantiles, and on the vertical axis the observed quantiles of the standardized residuals (type=:rstandard, the default) or of the residuals standardized externally (type=:rstudent). The definitions of these residual types are given under residuals.",
+  "A reference line with a slope of 1 that passes through the (0,0) point is added to the plot.",
+  "In R, for rma_uni fits, a pseudo confidence envelope can be drawn in the plot as well. It is built from quantiles of repeated sets of pseudo residuals that are simulated from the given model (see Cook & Weisberg, 1982 for details). The reps argument controls how many sets are simulated. With smooth=TRUE, the simulated bounds are smoothed using Friedman's SuperSmoother. The bass argument takes a number between 0 and 10, where higher numbers mean more smoothness. With bonferroni=TRUE, the envelope bounds are Bonferroni corrected, so the envelope can be read as a confidence region for all k residuals at once. The default is bonferroni=FALSE, however, which makes the plot more sensitive to departures from normality. The envelope is not available in Julia yet, so use envelope=false.",
+  "The label argument controls whether points in the plot are labeled (e.g., to identify outliers). With label=\"all\" (or label=true), every point is labeled. With label=\"out\", the points outside the confidence envelope are labeled (this works only for rma_uni fits in R and is not yet available here). The argument can also be a number between 1 and k, which sets the number of points to label, starting from the most extreme (for example, label=1 labels only the most extreme point, and label=3 labels the three most extreme points). The offset argument adjusts how far the labels are from their points. The pos argument gives the label position: 1 means below the points, 2 left of them, 3 above them, and 4 right of them. With 13, labels go below the points lying below the reference line, and above the others. With 24, labels go to the left of the points lying above the reference line, and to the right of the others."
+ ],
+ "value": {
+  "summary": "A NamedTuple with the coordinates, the recorded drawing calls and the figure.",
+  "fields": [
+   {
+    "r_name": "x",
+    "native_name": "x",
+    "description": "the x-axis coordinates of the points that were plotted."
+   },
+   {
+    "r_name": "y",
+    "native_name": "y",
+    "description": "the y-axis coordinates of the points that were plotted."
+   },
+   {
+    "r_name": null,
+    "native_name": "trace",
+    "description": "the recorded drawing calls."
+   },
+   {
+    "r_name": null,
+    "native_name": "fig",
+    "description": "the CairoMakie figure (nothing when draw=false)."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "The list is returned invisibly in R; here it is the return value.",
+ "references": [
+  "Cook, R. D., & Weisberg, S. (1982). Residuals and influence in regression. London: Chapman and Hall.",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03",
+  "Viechtbauer, W. (2021). Model checking in meta-analysis. In C. H. Schmid, T. Stijnen, & I. R. White (Eds.), Handbook of meta-analysis (pp. 219-254). Boca Raton, FL: CRC Press. https://doi.org/10.1201/9781315119403",
+  "Wang, M. C., & Bushman, B. J. (1998). Using the normal quantile plot to explore meta-analytic data sets. Psychological Methods, 3(1), 46-54. https://doi.org/10.1037/1082-989X.3.1.46"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mh",
+  "rma_peto",
+  "rstandard",
+  "rstudent"
+ ],
+ "examples": {
+  "file": "examples/rd/qqnorm.rma.jl",
+  "note": "The R examples translated line by line. As in R, the pseudo confidence envelope is simulated by default."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

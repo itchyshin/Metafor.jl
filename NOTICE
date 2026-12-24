@@ -1,0 +1,135 @@
+Copyright (C) Wolfgang Viechtbauer (original R package metafor)
+Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Python and Julia versions)
+Licensed under the GNU General Public License, version 2 only (GPL-2.0-only).
+
+Third-party work translated in this package
+
+src/port/nlminb_drmnf.jl is a Julia translation of the routine DRMNF and the routines it calls (DRMNG,
+DA7SST, DPARCK, DS7GRD, DD7DOG, DL7UPD, DW7ZBF, DV7DFL and the small DL7* and DV7* kernels) of the PORT
+mathematical subroutine library, and of the code around it in R's nlminb().
+  * PORT library: David M. Gay, AT&T Bell Laboratories; distributed through netlib (https://netlib.org/port/)
+    and shipped with R as src/library/stats/src/portsrc.f. Reference: Gay, D. M. (1990). Usage summary for
+    selected optimization routines. Computing Science Technical Report 153, AT&T Bell Laboratories, Murray Hill.
+  * R interface nlminb(): Douglas Bates and Deepayan Sarkar (src/library/stats/R/nlminb.R).
+  * C glue (Rf_divset, the nlminb call loop, trace output): R Core Team (src/library/stats/src/port.c).
+  * The translation was made from the sources of R 4.6.0.
+LICENCE OF THE ORIGINAL PORT CODE: UNRESOLVED. portsrc.f has no licence header, and the netlib PORT readme
+calls these routines "publicly available" without stating redistribution terms. The package owner approved
+crediting David M. Gay on 2026-11-30; the licence question itself is still open and must be settled before
+this file is distributed.
+
+src/port/optim_lbfgsb.jl (JLFIX15) is a Julia translation of R's optim(method = "L-BFGS-B"): L-BFGS-B version 2.3
+by Ciyou Zhu, Richard H. Byrd, Jorge Nocedal (with P. Lu-Chen), as translated and modified by the R Core Team in
+src/appl/lbfgsb.c of R 4.6.0 (GPL-2 or later), with the MINPACK-2 line search dcsrch/dcstep (J. J. More' and
+D. J. Thuente) and LINPACK dpofa/dtrsl (C. Moler, G. W. Stewart; dpofa as modified for R). R's lbfgsb.c states:
+"The Fortran files contained no copyright information."
+
+src/port/solnp.jl (JLFIX15) is a Julia translation of the R functions solnp() and .subnp() of the R package
+Rsolnp 2.0.1 by Alexios Galanos and Stefan Theussl (licence GPL-2), itself a translation of the MATLAB program
+SOLNP by Yinyu Ye (Stanford University).
+
+src/port/conv_blue.jl (JLFIX15) is a Julia translation of functions of the R package metaBLUE 1.0.0 by Xin Yang, Alan
+Hutson and Dongliang Wang (licence GPL-2, version 2 only): BLUE_s, Luo.mean, Wan.std. It is used by conv_fivenum(method =
+"blue") and supplies the Luo and Wan formulas that the add-on below calls.
+
+The methods "qe", "bc" and "mln" of conv_fivenum() are a Julia translation of functions of the R package estmeansd 1.0.1
+by Sean McGrath, XiaoFei Zhao, Russell Steele and Andrea Benedetti (licence GPL (>= 3)): qe.mean.sd, qe.fit,
+set.qe.fit.control, get.mean.sd, bc.mean.sd, get.location.scale.shape, find.lambda, mln.mean.sd and their helpers. This
+translation is NOT part of this package. It is the separate optional add-on addons/MetaforEstmeansd, licensed
+GPL-3.0-or-later (own Project.toml, LICENSE and NOTICE). Without the add-on these three methods stop with a message.
+
+LICENCE DECISION (the three owners, Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer, 2026-12-02)
+  * This package is licensed GPL-2.0-only (Project.toml, README.md, LICENSE and the SPDX tag of every file). Reason:
+    Rsolnp 2.0.1 and metaBLUE 1.0.0 state "License: GPL-2" in their DESCRIPTION files, which in R means version 2 only.
+    metafor's own code is GPL (>= 2), which may be combined into a work under version 2 only.
+  * GPL-3.0-or-later code (estmeansd) cannot be combined with GPL-2.0-only code in one distributed work, so the
+    estmeansd translation was split off into the add-on package MetaforEstmeansd (GPL-3.0-or-later). The two packages
+    are distributed separately; Metafor does not depend on the add-on and has no code of it. At run time the add-on
+    calls Metafor's internal functions, which a user may do on their own computer.
+  * src/port/solnp.jl, which translates Rsolnp (GPL-2 only), is tagged GPL-2.0-only.
+  * Not covered by this decision: the licence of the original PORT code (next paragraph).
+
+PORT / nlminb: src/port/nlminb_drmnf.jl was translated from R 4.6.0's own distribution of the PORT routines (portsrc.f
+and R's nlminb code). portsrc.f has no licence header of its own. Nothing more is claimed here about the licence of
+the original PORT routines; this note does not resolve that question.
+
+ADDITIONAL TRANSLATED R PACKAGES (facts added 2026-12-02; no licence label was changed by this entry)
+Read from the Julia sources on 2026-12-02. Licences are as given in DESCRIPTION files in Rlib-5.3-4 where the package is
+installed there; "as reported, not read" means the package is not installed there and the licence is taken from the
+verifier report PYGAP4-VERIFY (and for clubSandwich from the header of our own source file).
+
+  * numDeriv (Paul Gilbert, Ravi Varadhan; licence GPL-2, as reported, not read: package not installed in Rlib-5.3-4).
+    Translation of numDeriv::hessian (Richardson, genD) and numDeriv::grad (Richardson):
+    src/port/optim_s2.jl (_numderiv_hessian), src/port/glmm_cmel.jl (_glmm_numderiv_hessian), src/port/conv.jl (_numgrad).
+    GPL-2 only, like metaBLUE and Rsolnp.
+  * pracma (Hans W. Borchers; licence GPL (>= 3), as reported, not read). Translation of pracma::hessian, same order of
+    evaluation as pracma 2.4.6: src/port/selmodel.jl (_sel_pracma_hessian), src/port/glmm_cmel.jl (_glmm_pracma_hessian).
+    Both files are labelled GPL-2.0-only. Whether the code is a statement-by-statement translation or only follows the
+    textbook central-difference formulas: the source comments say "same order of evaluation as pracma"; UNRESOLVED.
+  * calculus 1.1.0 (Emanuele Guidotti; licence GPL-3, read from DESCRIPTION). Translation of D.num and hessian (step
+    sizes, Vandermonde weights): src/port/tr_deltamethod_and_se_generics.jl (_dm_gradient, _dm_hessian, _dm_dnum), used by
+    deltamethod() and by the hesspack = "calculus" choice. File labelled GPL-2.0-only.
+  * clubSandwich 0.6.x (James E. Pustejovsky; licence GPL-3 as stated in the header of our own file; DESCRIPTION not
+    read, package not installed). Translation of vcovCR, coef_test, conf_int, Wald_test (matrix_power and others):
+    src/port/robust_methods.jl, used by robust(clubSandwich = TRUE). File labelled GPL-2.0-only; its own header comment
+    was corrected on 2026-12-02 and now reads "Distributed with the package under GPL-2.0-only ... clubSandwich translations
+    ... derived from GPL-3 code: OPEN owner/adviser question".
+  * BiasedUrn 2.0.12 (Agner Fog; licence GPL-3, read from DESCRIPTION). NOT a translation as far as the Julia source shows:
+    src/port/glmm_cmel.jl evaluates the noncentral hypergeometric mass function with its own exact log-sum-exp routine, and
+    no BiasedUrn code is followed. UNRESOLVED only in the sense that nobody has compared it line by line with BiasedUrn.
+  * alabama (Ravi Varadhan; licence GPL (>= 2), as reported, not read). The Julia selection model does not translate
+    alabama. It maps optimizer = "alabama" to constrOptim.nl. This mapping does not call R's alabama package.
+
+OPEN QUESTION (owner and adviser): GPL-3 translations (calculus, clubSandwich, and pracma if it is a translation) sit inside
+a package that is labelled GPL-2.0-only. GPL-3 code cannot be combined with GPL-2.0-only code in one distributed work. This
+is the same kind of conflict that was solved for estmeansd by the add-on, and it is NOT covered by the decision of
+2026-12-02. It is open.
+
+  * BiasedUrn / stocc (BiasedUrn 2.0.12, Agner Fog; licence GPL-3, read from DESCRIPTION in Rlib-5.3-4; the stocc library
+    is named in our own comment as GPL, not read). src/port/llplot.jl (_plot_lnfac, _plot_dfnch, _plot_dnchgi) is a
+    re-implementation of BiasedUrn::dFNCHypergeo from the algorithm of its C++ source (CFishersNCHypergeometric, fnchyppr.cpp:
+    point probabilities summed outwards from the mode, stocc LnFac table and Stirling series), used by llplot(measure = "OR").
+    The source says it "follows stocc fnchyppr.cpp"; treated here as a translation of GPL-3 code; whether it is legally a
+    derived work is UNRESOLVED. (Earlier text in this NOTICE, and in glmm_cmel.jl, which uses its own exact routine, said
+    BiasedUrn is not a translation: that applies to glmm_cmel.jl only, not to llplot.jl.)
+    This is part of the OPEN owner/adviser question below.
+
+REMAINING GPL-3 TRANSLATIONS INSIDE THE GPL-2.0-only PACKAGE: calculus (tr_deltamethod_and_se_generics.jl), clubSandwich
+(robust_methods.jl), pracma-derived Hessians (selmodel.jl, glmm_cmel.jl; UNRESOLVED whether a translation) and BiasedUrn /
+stocc (llplot.jl; UNRESOLVED whether a derived work). Only estmeansd has been split off. All of these are an OPEN
+owner/adviser question.
+
+MORE TRANSLATED SOURCES (facts added 2026-12-02 from the file headers; no label changed). "As reported, not read" = package not
+installed in Rlib-5.3-4; the licence is then the one our own file header states.
+  * mvtnorm (Alan Genz, Frank Bretz, Torsten Hothorn and others; GPL-2 only as reported, not read; the Fortran mvt.f is by
+    Genz and Bretz). src/port/tetrachoric.jl translates mvtnorm::pmvnorm for the bivariate case from mvt.f (MVTDST, MVSORT,
+    MVSPCL, MVBVN, MVBVU; Drezner and Wesolowsky 1989 as modified by Genz and Ge). GPL-2 only, like numDeriv, metaBLUE and
+    Rsolnp. The terms of Genz's original Fortran are UNRESOLVED (not read).
+  * CompQuadForm 1.4.4 (P. Lafaye de Micheaux; GPL (>= 2), DESCRIPTION read). src/port/rma_uni.jl (_farebrother) translates
+    farebrother() and its C routine ruben() (Farebrother 1984, Algorithm AS 204).
+  * lme4 2.0-1 (Douglas Bates, Martin Maechler, Ben Bolker, Steve Walker; GPL (>= 2) per our header, as reported, not read).
+    src/port/glmm_lme4.jl translates or follows lme4's C++ and R code (PIRLS, deviance, Laplace and adaptive Gauss-Hermite,
+    deriv12, vcov). Its Nelder-Mead is a translation of lme4's optimizer.cpp, which is based on nldrmd.c and stop.c of NLopt
+    2.2.4 (Steven G. Johnson; Copyright (C) 2007-2011 Massachusetts Institute of Technology; MIT licence per our header, not
+    read). The MIT notice (permission notice and warranty disclaimer) is NOT reproduced here or in the file: UNRESOLVED.
+  * NLopt 2.10.1 (M. J. D. Powell, Jean-Sebastien Roy, S. G. Johnson and the NLopt contributors). For selection models,
+    src/port/nlopt_cobyla.jl translates the upstream COBYLA kernel. For multivariate models, src/port/nlopt_bobyqa.jl
+    translates upstream BOBYQA, including its stopping and scaling routines. These files carry the applicable upstream
+    notices. The R nloptr package is used to verify interoperability and is not a runtime dependency.
+  * minqa 1.2.8 (Douglas Bates, Katharine M. Mullen, John C. Nash, Ravi Varadhan; GPL-2) and M. J. D. Powell's BOBYQA
+    Fortran (January 2009; placed in the public domain by Powell, as stated in the file header): src/port/bobyqa.jl
+    translates minqa::bobyqa (BOBYQA, BOBYQB, PRELIM, TRSBOX, ALTMOV, UPDATE, and minqa's R wrapper and C++ glue).
+    Subroutine RESCUE is not translated. Stage 1 of glmer() for the UM.FS and UM.RS fits of rma_glmm uses it; the
+    other routes (CM.AL, the CM.EL start) keep the derivative-free search of glmm_lme4.jl.
+  * QUADPACK (dqagie, dqk15i, dqelg, dqpsrt) as in R's src/appl/integrate.c (R Core Team; GPL-2+ per our header, not read):
+    src/port/quadpack_qagi.jl. The licence of the original QUADPACK Fortran is UNRESOLVED (not read).
+  * Matrix::nearPD (Jens Oehlschlaegel, Martin Maechler and the Matrix authors; "GPL-2 or later" per our header; Matrix not
+    installed, as reported, not read): translated in src/port/rma_mv_extras.jl (rma_mv control nearpd). src/port/matreg.jl
+    offers matreg(nearpd = TRUE); its header names nearpd among the translated items, and what it follows is UNRESOLVED.
+  * R's own RNG and base optimisers (R Core Team; R is GPL-2 | GPL-3, GPL >= 2 per our headers): src/port/r_rng.jl
+    (Mersenne-Twister by Matsumoto and Nishimura as in RNG.c, set.seed scrambling, R_unif_index, sampling),
+    src/port/optim_s2.jl (zeroin2, Brent optimize, Nelder-Mead, and other kernels from R's C sources). The RNG.c comment
+    states only a copyright line and a request to email and cite the authors; the Julia source makes no BSD-style claim.
+    optim_mv.jl uses a stand-in (BFGS with finite differences), not a translation.
+
+GPL-2-ONLY SOURCES IN THIS PACKAGE (as recorded): numDeriv, metaBLUE, Rsolnp and mvtnorm.

@@ -1,0 +1,224 @@
+#MIXED
+# res0
+
+
+Random-Effects Model (k = 48; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0499 (SE = 0.0197)
+tau (square root of estimated tau^2 value):      0.2235
+I^2 (total heterogeneity / total variability):   58.37%
+H^2 (total variability / sampling variability):  2.40
+
+Test for Heterogeneity:
+Q(df = 47) = 107.1061, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2219  0.0460  4.8209  <.0001  0.1317  0.3122  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res1
+
+
+Mixed-Effects Model (k = 48; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0538 (SE = 0.0210)
+tau (square root of estimated tau^2 value):             0.2319
+I^2 (residual heterogeneity / unaccounted variability): 59.41%
+H^2 (unaccounted variability / sampling variability):   2.46
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 46) = 107.0874, p-val < .0001
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 0.1536, p-val = 0.6951
+
+Model Results:
+
+         estimate      se    zval    pval    ci.lb   ci.ub    
+intrcpt    0.1827  0.1140  1.6022  0.1091  -0.0408  0.4062    
+mods       0.0148  0.0377  0.3919  0.6951  -0.0591  0.0887    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res0_ml
+
+
+Random-Effects Model (k = 48; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0470 (SE = 0.0187)
+tau (square root of estimated tau^2 value):      0.2169
+I^2 (total heterogeneity / total variability):   56.92%
+H^2 (total variability / sampling variability):  2.32
+
+Test for Heterogeneity:
+Q(df = 47) = 107.1061, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.2207  0.0453  4.8746  <.0001  0.1320  0.3095  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res1_ml
+
+
+Mixed-Effects Model (k = 48; tau^2 estimator: ML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0476 (SE = 0.0189)
+tau (square root of estimated tau^2 value):             0.2182
+I^2 (residual heterogeneity / unaccounted variability): 56.45%
+H^2 (unaccounted variability / sampling variability):   2.30
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 46) = 107.0874, p-val < .0001
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 0.1401, p-val = 0.7082
+
+Model Results:
+
+         estimate      se    zval    pval    ci.lb   ci.ub    
+intrcpt    0.1836  0.1098  1.6721  0.0945  -0.0316  0.3987  . 
+mods       0.0136  0.0364  0.3743  0.7082  -0.0576  0.0849    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# lrt
+
+
+        df     AIC     BIC    AICc   logLik    LRT   pval       QE  tau^2 
+Full     3 42.3849 47.9985 42.9304 -18.1925               107.0874 0.0476 
+Reduced  2 40.5243 44.2667 40.7910 -18.2622 0.1394 0.7089 107.1061 0.0470 
+            R^2 
+Full            
+Reduced 0.0000% 
+
+
+
+# wald
+
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 0.1536, p-val = 0.6951
+
+
+
+# toy0
+
+
+Random-Effects Model (k = 8; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.1079 (SE = 0.1098)
+tau (square root of estimated tau^2 value):      0.3286
+I^2 (total heterogeneity / total variability):   54.72%
+H^2 (total variability / sampling variability):  2.21
+
+Test for Heterogeneity:
+Q(df = 7) = 14.8995, p-val = 0.0373
+
+Model Results:
+
+estimate      se    zval    pval    ci.lb   ci.ub    
+  0.2067  0.1618  1.2778  0.2013  -0.1103  0.5237    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# toy1
+
+
+Mixed-Effects Model (k = 8; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.1427 (SE = 0.1422)
+tau (square root of estimated tau^2 value):             0.3778
+I^2 (residual heterogeneity / unaccounted variability): 59.79%
+H^2 (unaccounted variability / sampling variability):   2.49
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 6) = 14.6420, p-val = 0.0232
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 0.0894, p-val = 0.7649
+
+Model Results:
+
+         estimate      se    zval    pval    ci.lb   ci.ub    
+intrcpt    0.1425  0.2495  0.5713  0.5678  -0.3464  0.6315    
+mods       0.1049  0.3509  0.2990  0.7649  -0.5827  0.7926    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# toy0_ml
+
+
+Random-Effects Model (k = 8; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0796 (SE = 0.0854)
+tau (square root of estimated tau^2 value):      0.2822
+I^2 (total heterogeneity / total variability):   47.13%
+H^2 (total variability / sampling variability):  1.89
+
+Test for Heterogeneity:
+Q(df = 7) = 14.8995, p-val = 0.0373
+
+Model Results:
+
+estimate      se    zval    pval    ci.lb   ci.ub    
+  0.2187  0.1495  1.4635  0.1433  -0.0742  0.5116    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# toy1_ml
+
+
+Mixed-Effects Model (k = 8; tau^2 estimator: ML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0775 (SE = 0.0842)
+tau (square root of estimated tau^2 value):             0.2785
+I^2 (residual heterogeneity / unaccounted variability): 44.68%
+H^2 (unaccounted variability / sampling variability):   1.81
+R^2 (amount of heterogeneity accounted for):            2.61%
+
+Test for Residual Heterogeneity:
+QE(df = 6) = 14.6420, p-val = 0.0232
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 0.1124, p-val = 0.7375
+
+Model Results:
+
+         estimate      se    zval    pval    ci.lb   ci.ub    
+intrcpt    0.1694  0.2113  0.8015  0.4228  -0.2448  0.5835    
+mods       0.0996  0.2970  0.3352  0.7375  -0.4826  0.6817    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+

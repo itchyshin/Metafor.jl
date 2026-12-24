@@ -1,0 +1,88 @@
+{
+ "topic": "print.deltamethod",
+ "title": "Print Method for 'deltamethod' Objects",
+ "r_functions": [
+  "print.deltamethod"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "print_deltamethod",
+    "r_name": "print.deltamethod",
+    "signature": "print_deltamethod(io::IO, x::DeltaMethod; digits=nothing, signif_stars=true, signif_legend=signif_stars)"
+   }
+  ]
+ },
+ "description": "Prints the results of deltamethod, which have R class \"deltamethod\".",
+ "usage": [
+  "print_deltamethod(stdout, x; digits=nothing, signif_stars=true, signif_legend=signif_stars)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "the result of deltamethod (a DeltaMethod).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is to take the value from the object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "signif.stars",
+   "native_name": "signif_stars",
+   "default": "true",
+   "description": "logical to specify whether p-values should be encoded visually with 'significance stars'.",
+   "availability": "available",
+   "note": "R takes the default from options(\"show.signif.stars\"), which is TRUE unless changed; there is no such global option here."
+  },
+  {
+   "r_name": "signif.legend",
+   "native_name": "signif_legend",
+   "default": "signif_stars",
+   "description": "logical to specify whether the legend for the 'significance stars' should be printed. Defaults to the value for signif_stars.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "other arguments.",
+   "availability": "not available yet",
+   "note": "Extra arguments are not accepted in Julia."
+  },
+  {
+   "r_name": null,
+   "native_name": "io",
+   "default": null,
+   "description": "the IO stream to write to (for example stdout). It is the first positional argument.",
+   "availability": "available",
+   "note": "Argument not in R."
+  }
+ ],
+ "details": [
+  "The output table lists the estimated coefficients along with their p-values, test statistics, standard errors, and confidence interval bounds."
+ ],
+ "value": {
+  "summary": "The function does not return an object (it writes the table).",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [],
+ "see_also": [
+  "deltamethod"
+ ],
+ "examples": {
+  "file": null,
+  "note": "The R help page has no example section; see deltamethod for examples."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

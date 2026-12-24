@@ -1,0 +1,135 @@
+{
+  "name": "dat.ishak2007",
+  "title": "Studies on Deep-Brain Stimulation in Patients with Parkinson's disease",
+  "description": "Results from 46 studies examining the effects of deep-brain stimulation on motor skills of patients with Parkinson's disease.",
+  "r_class": ["escalc", "data.frame"],
+  "kind": "data.frame",
+  "file": "dat.ishak2007.csv",
+  "nrow": 46,
+  "ncol": 11,
+  "escalc": {
+    "yi.names": ["y4i", "y3i", "y2i", "y1i"],
+    "vi.names": ["v4i", "v3i", "v2i", "v1i"],
+    "digits": {
+      "est": 1,
+      "se": 1,
+      "test": 1,
+      "pval": 2,
+      "ci": 1,
+      "var": 1,
+      "sevar": 1,
+      "fit": 1,
+      "het": 1
+    }
+  },
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "(first) author and year",
+      "n_missing": 0
+    },
+    {
+      "name": "y1i",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "observed mean difference at 3 months",
+      "n_missing": 22,
+      "escalc_measure": "MD"
+    },
+    {
+      "name": "v1i",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "sampling variance of the mean difference at 3 months",
+      "n_missing": 22
+    },
+    {
+      "name": "y2i",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "observed mean difference at 6 months",
+      "n_missing": 24,
+      "escalc_measure": "MD"
+    },
+    {
+      "name": "v2i",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "sampling variance of the mean difference at 6 months",
+      "n_missing": 24
+    },
+    {
+      "name": "y3i",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "observed mean difference at 12 months",
+      "n_missing": 21,
+      "escalc_measure": "MD"
+    },
+    {
+      "name": "v3i",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "sampling variance of the mean difference at 12 months",
+      "n_missing": 21
+    },
+    {
+      "name": "y4i",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "observed mean difference at the long-term follow-up",
+      "n_missing": 35,
+      "escalc_measure": "MD"
+    },
+    {
+      "name": "v4i",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "sampling variance of the mean difference at the long-term follow-up",
+      "n_missing": 35
+    },
+    {
+      "name": "mdur",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean disease duration (in years)",
+      "n_missing": 0
+    },
+    {
+      "name": "mbase",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean baseline UPDRS score",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "raw mean differences", "longitudinal models"],
+  "details": "Deep-brain stimulation (DBS), which is delivered through thin surgically implanted wires in specific areas of the brain and controlled by the patient, is meant to provide relief of the debilitating symptoms of Parkinson's disease. The dataset includes the results from 46 studies examining the effects of DBS of the subthalamic nucleus on motor functioning, measured with the Unified Parkinson's Disease Rating Scale (UPDRS). The effect size measure for this meta-analysis was the mean difference of the scores while the stimulator is active and the baseline scores (before implantation of the stimulator). Since lower scores on the UPDRS indicate better functioning, negative numbers indicate improvements in motor skills. Effects were generally measured at 3, 6, and 12 months after implantation of the stimulator, with some studies also including a further long-term follow-up. However, the number of measurements differed between studies - hence the missing data on some of the measurement occasions.\n\nSince the same patients were followed over time within a study, effect size estimates from multiple measurement occasions are likely to be correlated. A multivariate model accounting for the correlation in the effects can be used to meta-analyze these data. A difficulty with this approach is the lack of information about the correlation of the measurements over time in the individual studies. The approach taken by Ishak et al. (2007) was to assume an autoregressive (AR1) structure for the estimates within the individual studies. In addition, the correlation in the true effects was modeled, again using an autoregressive structure.",
+  "source": "Ishak, K. J., Platt, R. W., Joseph, L., Hanley, J. A., & Caro, J. J. (2007). Meta-analysis of longitudinal studies. Clinical Trials, 4(5), 525–539. https://doi.org/10.1177/1740774507083567",
+  "source_rd": "\\source{\n   Ishak, K. J., Platt, R. W., Joseph, L., Hanley, J. A., & Caro, J. J. (2007). Meta-analysis of longitudinal studies. \\emph{Clinical Trials}, \\bold{4}(5), 525--539. \\verb{https://doi.org/10.1177/1740774507083567}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

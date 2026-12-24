@@ -1,0 +1,341 @@
+{
+ "topic": "rma.mh",
+ "title": "Meta-Analysis via the Mantel-Haenszel Method",
+ "r_functions": [
+  "rma.mh"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "rma_mh",
+    "r_name": "rma.mh",
+    "signature": "rma_mh(; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing, x1i=nothing, x2i=nothing, t1i=nothing, t2i=nothing, measure=\"OR\", data=nothing, slab=nothing, subset=nothing, add=1/2, to=\"only0\", drop00=true, correct=true, level=95, verbose=false, digits=nothing, kwargs...)"
+   }
+  ]
+ },
+ "description": "Fits equal-effects models by the Mantel-Haenszel method, for data in the form of 2x2 tables or person-time. The sections below and the package introduction say more about these models.",
+ "usage": [
+  "rma_mh(; measure=\"OR\", ai=:tpos, bi=:tneg, ci=:cpos, di=:cneg, data=dat)",
+  "rma_mh(; measure=\"IRR\", x1i=x1, x2i=x2, t1i=t1, t2i=t2)"
+ ],
+ "arguments": [
+  {
+   "r_name": "ai",
+   "native_name": "ai",
+   "default": "nothing",
+   "description": "vector with the 2x2 table frequencies (upper left cell). See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "A column name (Symbol or String) when data is given, or a Vector."
+  },
+  {
+   "r_name": "bi",
+   "native_name": "bi",
+   "default": "nothing",
+   "description": "vector with the 2x2 table frequencies (upper right cell). See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "A column name (Symbol or String) when data is given, or a Vector."
+  },
+  {
+   "r_name": "ci",
+   "native_name": "ci",
+   "default": "nothing",
+   "description": "vector with the 2x2 table frequencies (lower left cell). See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "A column name (Symbol or String) when data is given, or a Vector."
+  },
+  {
+   "r_name": "di",
+   "native_name": "di",
+   "default": "nothing",
+   "description": "vector with the 2x2 table frequencies (lower right cell). See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "A column name (Symbol or String) when data is given, or a Vector."
+  },
+  {
+   "r_name": "n1i",
+   "native_name": "n1i",
+   "default": "nothing",
+   "description": "vector with the group sizes or row totals (first group). See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "A column name (Symbol or String) when data is given, or a Vector."
+  },
+  {
+   "r_name": "n2i",
+   "native_name": "n2i",
+   "default": "nothing",
+   "description": "vector with the group sizes or row totals (second group). See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "A column name (Symbol or String) when data is given, or a Vector."
+  },
+  {
+   "r_name": "x1i",
+   "native_name": "x1i",
+   "default": "nothing",
+   "description": "vector with the number of events (first group). See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "A column name (Symbol or String) when data is given, or a Vector."
+  },
+  {
+   "r_name": "x2i",
+   "native_name": "x2i",
+   "default": "nothing",
+   "description": "vector with the number of events (second group). See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "A column name (Symbol or String) when data is given, or a Vector."
+  },
+  {
+   "r_name": "t1i",
+   "native_name": "t1i",
+   "default": "nothing",
+   "description": "vector with the total person-times (first group). See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "A column name (Symbol or String) when data is given, or a Vector."
+  },
+  {
+   "r_name": "t2i",
+   "native_name": "t2i",
+   "default": "nothing",
+   "description": "vector with the total person-times (second group). See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": "A column name (Symbol or String) when data is given, or a Vector."
+  },
+  {
+   "r_name": "measure",
+   "native_name": "measure",
+   "default": "\"OR\"",
+   "description": "character string to specify the effect size measure to use for the meta-analysis. Possible options are \"RR\" for the (log transformed) risk ratio, \"OR\" for the (log transformed) odds ratio, \"RD\" for the risk difference, \"IRR\" for the (log transformed) incidence rate ratio, or \"IRD\" for the incidence rate difference.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "data",
+   "native_name": "data",
+   "default": "nothing",
+   "description": "optional data frame (DataFrame or NamedTuple) containing the data supplied to the function.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "slab",
+   "native_name": "slab",
+   "default": "nothing",
+   "description": "optional vector with labels for the k studies.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "subset",
+   "native_name": "subset",
+   "default": "nothing",
+   "description": "optional (logical or numeric) vector to specify the subset of studies that should be used for the analysis.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "add",
+   "native_name": "add",
+   "default": "1/2",
+   "description": "non-negative number to specify the amount to add to zero cells or even counts when calculating the effect size estimates of the individual studies. Can also be a vector of two numbers, where the first number is used in the calculation of the estimates and the second number is used when applying the Mantel-Haenszel method. See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "to",
+   "native_name": "to",
+   "default": "\"only0\"",
+   "description": "character string to specify when the values under add should be added (either \"only0\", \"all\", \"if0all\", or \"none\"). Can also be a vector of two strings, where the first string again applies when calculating the estimates and the second string when applying the Mantel-Haenszel method. See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "drop00",
+   "native_name": "drop00",
+   "default": "true",
+   "description": "logical to specify whether studies with no cases/events (or only cases) in both groups should be dropped when calculating the effect size estimates (the values for such studies are set to missing). Can also be a vector of two logicals, where the first applies to the calculation of the estimates and the second when applying the Mantel-Haenszel method. See below and the documentation of the escalc function for more details.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "correct",
+   "native_name": "correct",
+   "default": "true",
+   "description": "logical to specify whether to apply a continuity correction when computing the Cochran-Mantel-Haenszel test statistic.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "level",
+   "native_name": "level",
+   "default": "95",
+   "description": "numeric value between 0 and 100 to specify the confidence interval level (the default is 95).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "verbose",
+   "native_name": "verbose",
+   "default": "false",
+   "description": "logical to specify whether output should be generated on the progress of the model fitting (the default is false).",
+   "availability": "available",
+   "note": "Accepted for compatibility; no progress messages are printed."
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "optional integer to specify the number of decimal places to which the printed results should be rounded. If unspecified, the default is 4.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "kwargs...",
+   "default": "",
+   "description": "additional arguments.",
+   "availability": "available",
+   "note": "Accepts onlyo1 (default false), addyi (default true) and addvi (default true), passed to the computation of the individual estimates, as in escalc."
+  }
+ ],
+ "details": [
+  {
+   "heading": "Specifying the Data",
+   "paragraphs": [
+    "If the effect size measure is the risk ratio (measure=\"RR\"), the odds ratio (measure=\"OR\"), or the risk difference (measure=\"RD\"), each study is expected to supply a 2x2 table. Group 1 contributes ai with outcome 1, bi with outcome 2 and a total of n1i. Group 2 contributes ci with outcome 1, di with outcome 2 and a total of n2i.",
+    "ai, bi, ci, and di are the cell frequencies, and n1i and n2i are the row totals. Take cohort studies or randomized clinical trials (RCTs) as an example. Group 1 and group 2 can stand for the treatment/exposed and the placebo/control/non-exposed group, respectively. Outcome 1 is then a particular event of interest (for instance death) and outcome 2 is its complement. For case-control studies, the cases can form group 1 and the controls group 2, and outcome 1 can be, say, exposure to a risk factor, with outcome 2 being non-exposure. These effect size measures require the cell frequencies through the arguments ai, bi, ci, and di (or alternatively through ai, ci, n1i, and n2i).",
+    "If the measure is instead the incidence rate ratio (measure=\"IRR\") or the incidence rate difference (measure=\"IRD\"), each study is expected to supply a table in this form. Group 1 reports x1i events and person-time t1i, and group 2 reports x2i events and person-time t2i. x1i and x2i count the events in group one and group two, respectively, and t1i and t2i are the matching total person-times at risk."
+   ]
+  },
+  {
+   "heading": "Mantel-Haenszel Method",
+   "paragraphs": [
+    "Mantel and Haenszel (1959) proposed a way to aggregate data of these kinds, and various authors later extended it (see references). Under an equal-effects model, the Mantel-Haenszel method gives a weighted estimate. It works particularly well when many studies with small sample sizes are aggregated (the sparse data case, also known as the increasing strata case).",
+    "For odds ratios, the Cochran-Mantel-Haenszel (CMH) test (Cochran, 1954; Mantel & Haenszel, 1959) and Tarone's test for heterogeneity (Tarone, 1985) are provided as well. The CMH test statistic is by default computed with the continuity correction, which correct=false switches off. For incidence rate ratios, the Mantel-Haenszel (MH) test for person-time data (Rothman et al., 2008) is provided too, and again the correct argument decides whether the continuity correction is used. For risk ratios, odds ratios, and incidence rate ratios, the printed results appear on both the log scale and the raw scale (which makes them easier to interpret)."
+   ]
+  },
+  {
+   "heading": "Calculating Effect Size Estimates of the Individual Studies",
+   "paragraphs": [
+    "The Mantel-Haenszel method does not itself need effect size estimates for each separate study (e.g., the k observed log odds ratios). It works directly with the cell/event counts. Zero cells/events cause no trouble, except in extreme cases, for instance if an outcome never occurs in any of the 2x2 tables, or if one group has no events in any table. So there is no reason at all to add a constant to the counts when zero cells/events occur.",
+    "Plotting and several other functions do need the effect size estimates of the k studies, though. Zero cells/events can cause problems there. Adding a constant to the cell/event counts makes every one of the k values computable. The add and to arguments specify which value is added to the counts and under which circumstances, both for computing the estimates and for the Mantel-Haenszel method itself. In the same way, the drop00 argument specifies how to treat studies where both groups have no cases/events (or only cases). How add, to, and drop00 work is explained in the documentation of escalc. With only one value for them (the default), that value is used when calculating the estimates, and the cell/event counts are not adjusted when applying the Mantel-Haenszel method. With two values, the first applies to the calculation of the estimates and the second to the Mantel-Haenszel method.",
+    "drop00 is true by default. The effect size estimates of studies with ai=ci=0 or bi=di=0, or with x1i=x2i=0, are therefore set to missing. The Mantel-Haenszel method does not explicitly drop such studies (unless the second value of the drop00 argument is also true). In practice that is not needed, because they have no influence on the results (provided the cell/event counts are not adjusted when the Mantel-Haenszel method is applied)."
+   ]
+  }
+ ],
+ "value": {
+  "summary": "An object of type RmaMh (R class c(\"rma.mh\",\"rma\")). Field names follow R with '.' replaced by '_'.",
+  "fields": [
+   {
+    "r_name": "beta",
+    "native_name": "beta",
+    "description": "aggregated log risk ratio, log odds ratio, risk difference, log rate ratio, or rate difference."
+   },
+   {
+    "r_name": "se",
+    "native_name": "se",
+    "description": "standard error of the aggregated value."
+   },
+   {
+    "r_name": "zval",
+    "native_name": "zval",
+    "description": "test statistics of the aggregated value."
+   },
+   {
+    "r_name": "pval",
+    "native_name": "pval",
+    "description": "corresponding p-value."
+   },
+   {
+    "r_name": "ci.lb",
+    "native_name": "ci_lb",
+    "description": "lower bound of the confidence interval."
+   },
+   {
+    "r_name": "ci.ub",
+    "native_name": "ci_ub",
+    "description": "upper bound of the confidence interval."
+   },
+   {
+    "r_name": "QE",
+    "native_name": "QE",
+    "description": "test statistic of the test for heterogeneity."
+   },
+   {
+    "r_name": "QEp",
+    "native_name": "QEp",
+    "description": "corresponding p-value."
+   },
+   {
+    "r_name": "MH",
+    "native_name": "MH",
+    "description": "Cochran-Mantel-Haenszel test statistic (measure=\"OR\") or Mantel-Haenszel test statistic (measure=\"IRR\")."
+   },
+   {
+    "r_name": "MHp",
+    "native_name": "MHp",
+    "description": "corresponding p-value."
+   },
+   {
+    "r_name": "TA",
+    "native_name": "TA",
+    "description": "test statistic of Tarone's test for heterogeneity (only when measure=\"OR\")."
+   },
+   {
+    "r_name": "TAp",
+    "native_name": "TAp",
+    "description": "corresponding p-value (only when measure=\"OR\")."
+   },
+   {
+    "r_name": "k",
+    "native_name": "k",
+    "description": "number of studies included in the analysis."
+   },
+   {
+    "r_name": "yi, vi",
+    "native_name": "yi, vi",
+    "description": "the vector of estimates and corresponding sampling variances."
+   },
+   {
+    "r_name": "fit.stats",
+    "native_name": "fit_stats",
+    "description": "the log-likelihood, deviance, AIC, BIC, and AICc values under the unrestricted and restricted likelihood."
+   },
+   {
+    "r_name": "...",
+    "native_name": "...",
+    "description": "some additional elements/values."
+   }
+  ]
+ },
+ "sections": [
+  {
+   "heading": "Methods",
+   "paragraphs": [
+    "The fitted model prints in R's format when displayed. If fit statistics should also be given, use summary(res) (or fitstats). The residuals, rstandard, and rstudent functions extract raw and standardized residuals. Leave-one-out diagnostics can be obtained with leave1out. Forest, funnel, radial, L'Abbe, and Baujat plots can be obtained with the corresponding plotting functions (forest_trace, funnel_trace, radial, labbe, baujat). The qqnorm function provides normal QQ plots of the standardized residuals. One can also call plot_rma on the fitted model object to obtain various plots at once. A cumulative meta-analysis (i.e., adding one observation at a time) can be obtained with cumul. Other extractor functions include coef, vcov, se, logLik, deviance, AIC, and BIC."
+   ]
+  }
+ ],
+ "note": "",
+ "references": [
+  "Cochran, W. G. (1954). Some methods for strengthening the common chi^2 tests. Biometrics, 10(4), 417-451. https://doi.org/10.2307/3001616",
+  "Greenland, S., & Robins, J. M. (1985). Estimation of a common effect parameter from sparse follow-up data. Biometrics, 41(1), 55-68. https://doi.org/10.2307/2530643",
+  "Mantel, N., & Haenszel, W. (1959). Statistical aspects of the analysis of data from retrospective studies of disease. Journal of the National Cancer Institute, 22(4), 719-748. https://doi.org/10.1093/jnci/22.4.719",
+  "Nurminen, M. (1981). Asymptotic efficiency of general noniterative estimators of common relative risk. Biometrika, 68(2), 525-530. https://doi.org/10.1093/biomet/68.2.525",
+  "Robins, J., Breslow, N., & Greenland, S. (1986). Estimators of the Mantel-Haenszel variance consistent in both sparse data and large-strata limiting models. Biometrics, 42(2), 311-323. https://doi.org/10.2307/2531052",
+  "Rothman, K. J., Greenland, S., & Lash, T. L. (2008). Modern epidemiology (3rd ed.). Philadelphia: Lippincott Williams & Wilkins.",
+  "Sato, T., Greenland, S., & Robins, J. M. (1989). On the variance estimator for the Mantel-Haenszel risk difference. Biometrics, 45(4), 1323-1324. https://www.jstor.org/stable/2531784",
+  "Tarone, R. E. (1981). On summary estimators of relative risk. Journal of Chronic Diseases, 34(9-10), 463-468. https://doi.org/10.1016/0021-9681(81)90006-0",
+  "Tarone, R. E. (1985). On heterogeneity tests based on efficient scores. Biometrika, 72(1), 91-95. https://doi.org/10.1093/biomet/72.1.91",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_glmm",
+  "rma_peto",
+  "rma_mv"
+ ],
+ "examples": {
+  "file": "examples/rd/rma.mh.jl",
+  "note": "Both R examples are translated."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

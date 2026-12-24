@@ -1,0 +1,154 @@
+#MIXED
+# fit_alloc
+
+
+Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.3615 (SE = 0.2111)
+tau (square root of estimated tau^2 value):             0.6013
+I^2 (residual heterogeneity / unaccounted variability): 88.77%
+H^2 (unaccounted variability / sampling variability):   8.91
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 10) = 132.3676, p-val < .0001
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 1.7675, p-val = 0.4132
+
+Model Results:
+
+                 estimate      se     zval    pval    ci.lb   ci.ub    
+intrcpt           -0.5180  0.4412  -1.1740  0.2404  -1.3827  0.3468    
+allocrandom       -0.4478  0.5158  -0.8682  0.3853  -1.4588  0.5632    
+allocsystematic    0.0890  0.5600   0.1590  0.8737  -1.0086  1.1867    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+RmaUni(method=REML, k=13, p=3, tau2=0.3615, beta=[-0.518, -0.4478, 0.089])
+
+# rr_groups
+
+
+    pred  ci.lb  ci.ub  pi.lb  pi.ub 
+1 0.5957 0.2509 1.4145 0.1381 2.5695 
+2 0.3807 0.2255 0.6428 0.1048 1.3824 
+3 0.6512 0.3312 1.2804 0.1674 2.5337 
+
+
+
+PredictRma([0.5957371036246193, 0.38068841982282187, 0.6512135460237439], [NaN, NaN, NaN], [0.25090518447013227, 0.22547130477028993, 0.3312116966680041], [1.4144892915805731, 0.6427588341445278, 1.2803867942801006], [0.13812245367511247, 0.10483495864532555, 0.16737585193688212], [2.5694786560181004, 1.3823983417353976, 2.5336933471426946], ["1", "2", "3"], "REML", "z", true)
+
+# ratio_random_alt
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.6390 0.2325 1.7562 0.1353 3.0188 
+
+
+
+# ratio_syst_random
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 1.7106 0.7273 4.0233 0.3988 7.3370 
+
+
+
+# fit_lat
+
+
+Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0764 (SE = 0.0591)
+tau (square root of estimated tau^2 value):             0.2763
+I^2 (residual heterogeneity / unaccounted variability): 68.39%
+H^2 (unaccounted variability / sampling variability):   3.16
+R^2 (amount of heterogeneity accounted for):            75.62%
+
+Test for Residual Heterogeneity:
+QE(df = 11) = 30.7331, p-val = 0.0012
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 16.3571, p-val < .0001
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt    0.2515  0.2491   1.0095  0.3127  -0.2368   0.7397      
+ablat     -0.0291  0.0072  -4.0444  <.0001  -0.0432  -0.0150  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+RmaUni(method=REML, k=13, p=2, tau2=0.0764, beta=[0.2515, -0.0291])
+
+# rr_lat
+
+
+    pred  ci.lb  ci.ub  pi.lb  pi.ub 
+1 1.2859 0.7892 2.0953 0.6202 2.6661 
+2 0.7185 0.5526 0.9343 0.3936 1.3117 
+3 0.4015 0.3151 0.5115 0.2218 0.7266 
+4 0.2595 0.1749 0.3848 0.1328 0.5070 
+
+
+
+PredictRma([1.2859069851306837, 0.7185148366587404, 0.40147816013789656, 0.2594666615063725], [NaN, NaN, NaN, NaN], [0.7891728398876517, 0.5525729753737595, 0.315119069312534, 0.1749450177485943], [2.0953037038670614, 0.9342902992125819, 0.511504154348235, 0.3848234679652855], [0.6202058943754891, 0.3935843816340336, 0.22182258689671278, 0.13279383794671426], [2.666141662637565, 1.3116972994593405, 0.7266379647026789, 0.5069734369773764], ["1", "2", "3", "4"], "REML", "z", true)
+
+# ratio_10
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.7475 0.6492 0.8607 0.4271 1.3082 
+
+
+
+# ratio_20
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.5588 0.4214 0.7408 0.3034 1.0290 
+
+
+
+# fit_c35
+
+
+Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0764 (SE = 0.0591)
+tau (square root of estimated tau^2 value):             0.2763
+I^2 (residual heterogeneity / unaccounted variability): 68.39%
+H^2 (unaccounted variability / sampling variability):   3.16
+R^2 (amount of heterogeneity accounted for):            75.62%
+
+Test for Residual Heterogeneity:
+QE(df = 11) = 30.7331, p-val = 0.0012
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 16.3571, p-val < .0001
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt   -0.7671  0.1098  -6.9858  <.0001  -0.9823  -0.5519  *** 
+ablat35   -0.0291  0.0072  -4.0444  <.0001  -0.0432  -0.0150  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# rr_at_35
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4644 0.3744 0.5759 0.2593 0.8317 
+
+

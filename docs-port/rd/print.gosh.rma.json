@@ -1,0 +1,67 @@
+{
+ "topic": "print.gosh.rma",
+ "title": "Print Method for 'gosh.rma' Objects",
+ "r_functions": [
+  "print.gosh.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "rtext_gosh",
+    "r_name": "print.gosh.rma",
+    "signature": "rtext_gosh(g; digits=nothing)"
+   }
+  ]
+ },
+ "description": "Function printing the output of gosh. In Julia, rtext_gosh gives back, as a string, the text that R would print.",
+ "usage": [
+  "print(rtext_gosh(gosh(res)))"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "g",
+   "default": null,
+   "description": "A result obtained with gosh.",
+   "availability": "available",
+   "note": "Named g in Julia."
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "Integer to specify the number of decimal places to which the printed results should be rounded (the default is to take the value from the object).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "Other arguments.",
+   "availability": "not available yet",
+   "note": "Julia does not take extra arguments here."
+  }
+ ],
+ "details": [
+  "The output reports how many model fits were attempted and how many of them succeeded. It also gives summary statistics (the mean, minimum, first quartile, median, third quartile, and maximum) over all subsets, for the various measures of (residual) heterogeneity and for the model coefficient(s)."
+ ],
+ "value": {
+  "summary": "R prints the output and does not return an object. In Julia, rtext_gosh returns the printed text as a string.",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "gosh",
+  "plot_gosh"
+ ],
+ "examples": {
+  "file": null,
+  "note": "The R help page has no examples."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

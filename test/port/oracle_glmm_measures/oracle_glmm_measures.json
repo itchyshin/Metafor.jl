@@ -1,0 +1,3176 @@
+{
+  "meta": {
+    "metafor": "5.3.4",
+    "lme4": "2.0.1",
+    "R": "R version 4.6.0 (2026-04-24)"
+  },
+  "cases": [
+    {
+      "id": "RR.bcg.UM.FS.FE",
+      "call": "rma.glmm(measure = \"RR\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"UM.FS\", method = \"FE\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "fields": {
+        "beta": [
+          -0.470808932643468
+        ],
+        "se": [
+          0.0392605702141017
+        ],
+        "zval": [
+          -11.9919025647356
+        ],
+        "pval": [
+          3.91801296847425e-33
+        ],
+        "ci.lb": [
+          -0.547758236275613
+        ],
+        "ci.ub": [
+          -0.393859629011322
+        ],
+        "vb": [
+          0.00154139237353641
+        ],
+        "tau2": [
+          0
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          0
+        ],
+        "H2": [
+          1
+        ],
+        "QE.Wld": [
+          152.233008086937
+        ],
+        "QEp.Wld": [
+          1.99676458658457e-26
+        ],
+        "QE.LRT": [
+          166.320301000631
+        ],
+        "QEp.LRT": [
+          2.69764291911271e-29
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          143.805727122112
+        ],
+        "QMp": [
+          3.91801296847426e-33
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          14
+        ],
+        "k.eff": [
+          26
+        ],
+        "p.eff": [
+          14
+        ]
+      },
+      "fit.stats": [
+        -152.33109484905,
+        166.320301000631,
+        332.662189698099,
+        350.2755412304,
+        370.844007879917
+      ],
+      "method": "FE",
+      "model": "UM.FS"
+    },
+    {
+      "id": "RR.nw07.UM.FS.FE",
+      "call": "rma.glmm(measure = \"RR\", ai = ai, n1i = n1i, ci = ci, n2i = n2i, data = nw07, model = \"UM.FS\", method = \"FE\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "1 study with NAs omitted from model fitting.", "Some yi/vi values are NA."],
+      "fields": {
+        "beta": [
+          -1.18818660959033
+        ],
+        "se": [
+          0.217447303098228
+        ],
+        "zval": [
+          -5.46425084450731
+        ],
+        "pval": [
+          4.64865797119117e-08
+        ],
+        "ci.lb": [
+          -1.61437549219822
+        ],
+        "ci.ub": [
+          -0.761997726982437
+        ],
+        "vb": [
+          0.0472833296246926
+        ],
+        "tau2": [
+          0
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          0
+        ],
+        "H2": [
+          1
+        ],
+        "QE.Wld": [
+          11.3755050152925
+        ],
+        "QEp.Wld": [
+          0.78573585038442
+        ],
+        "QE.LRT": [
+          28.1949202512276
+        ],
+        "QEp.LRT": [
+          0.0299653828231556
+        ],
+        "QE.df": [
+          16
+        ],
+        "QM": [
+          29.8580372916989
+        ],
+        "QMp": [
+          4.64865797119115e-08
+        ],
+        "k": [
+          17
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          18
+        ],
+        "k.eff": [
+          34
+        ],
+        "p.eff": [
+          18
+        ]
+      },
+      "fit.stats": [
+        -55.7291980363794,
+        28.1949202512276,
+        147.458396072759,
+        174.93288551585,
+        193.058396072759
+      ],
+      "method": "FE",
+      "model": "UM.FS"
+    },
+    {
+      "id": "RR.bcg.UM.FS.ML",
+      "call": "rma.glmm(measure = \"RR\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"UM.FS\", method = \"ML\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "Model failed to converge with max|grad| = 0.00461405 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting."],
+      "fields": {
+        "beta": [
+          -0.713901502741003
+        ],
+        "se": [
+          0.169075993455057
+        ],
+        "zval": [
+          -4.22237059296516
+        ],
+        "pval": [
+          2.41746198657996e-05
+        ],
+        "ci.lb": [
+          -1.04528436056324
+        ],
+        "ci.ub": [
+          -0.382518644918761
+        ],
+        "vb": [
+          0.0285866915628145
+        ],
+        "tau2": [
+          0.271136061999445
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          91.1206360641603
+        ],
+        "H2": [
+          11.2620679502019
+        ],
+        "QE.Wld": [
+          152.233008086937
+        ],
+        "QEp.Wld": [
+          1.99676458658457e-26
+        ],
+        "QE.LRT": [
+          166.320301000631
+        ],
+        "QEp.LRT": [
+          2.69764291911271e-29
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          17.828413424337
+        ],
+        "QMp": [
+          2.41746198657996e-05
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          15
+        ],
+        "k.eff": [
+          26
+        ],
+        "p.eff": [
+          14
+        ]
+      },
+      "fit.stats": [
+        -71.0395400045074,
+        3.73719131154638,
+        172.079080009015,
+        190.950528079337,
+        220.079080009015
+      ],
+      "method": "ML",
+      "model": "UM.FS"
+    },
+    {
+      "id": "RR.nw07.UM.FS.ML",
+      "call": "rma.glmm(measure = \"RR\", ai = ai, n1i = n1i, ci = ci, n2i = n2i, data = nw07, model = \"UM.FS\", method = \"ML\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "1 study with NAs omitted from model fitting.", "Some yi/vi values are NA.", "Model failed to converge with max|grad| = 0.00207104 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting."],
+      "fields": {
+        "beta": [
+          -1.18343370932712
+        ],
+        "se": [
+          0.263263977464785
+        ],
+        "zval": [
+          -4.49523600123158
+        ],
+        "pval": [
+          6.94928286680936e-06
+        ],
+        "ci.lb": [
+          -1.69942162358487
+        ],
+        "ci.ub": [
+          -0.667445795069378
+        ],
+        "vb": [
+          0.069307921830579
+        ],
+        "tau2": [
+          0.246743860930666
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          20.6769610318074
+        ],
+        "H2": [
+          1.2606677870738
+        ],
+        "QE.Wld": [
+          11.3755050152925
+        ],
+        "QEp.Wld": [
+          0.78573585038442
+        ],
+        "QE.LRT": [
+          28.1949202512276
+        ],
+        "QEp.LRT": [
+          0.0299653828231556
+        ],
+        "QE.df": [
+          16
+        ],
+        "QM": [
+          20.2071467067685
+        ],
+        "QMp": [
+          6.94928286680936e-06
+        ],
+        "k": [
+          17
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          19
+        ],
+        "k.eff": [
+          34
+        ],
+        "p.eff": [
+          18
+        ]
+      },
+      "fit.stats": [
+        -50.0619654341667,
+        16.8604550468022,
+        138.123930868333,
+        167.12478083604,
+        192.409645154048
+      ],
+      "method": "ML",
+      "model": "UM.FS"
+    },
+    {
+      "id": "RR.bcg.UM.RS.FE",
+      "call": "rma.glmm(measure = \"RR\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"UM.RS\", method = \"FE\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "fields": {
+        "beta": [
+          -0.470996333381137
+        ],
+        "se": [
+          0.0392297431723764
+        ],
+        "zval": [
+          -12.0061029028808
+        ],
+        "pval": [
+          3.30034553171944e-33
+        ],
+        "ci.lb": [
+          -0.547885217121751
+        ],
+        "ci.ub": [
+          -0.394107449640523
+        ],
+        "vb": [
+          0.00153897274937061
+        ],
+        "tau2": [
+          0
+        ],
+        "sigma2": [
+          1.86612881116119
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          0
+        ],
+        "H2": [
+          1
+        ],
+        "QE.Wld": [
+          149.780563330212
+        ],
+        "QEp.Wld": [
+          6.28184696676103e-26
+        ],
+        "QE.LRT": [
+          163.572779462013
+        ],
+        "QEp.LRT": [
+          9.81487192161951e-29
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          144.146506914563
+        ],
+        "QMp": [
+          3.30034553171944e-33
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          3
+        ],
+        "k.eff": [
+          26
+        ],
+        "p.eff": [
+          2
+        ]
+      },
+      "fit.stats": [
+        -121.900124137731,
+        163.572779462013,
+        249.800248275462,
+        253.574537889526,
+        250.891157366371
+      ],
+      "method": "FE",
+      "model": "UM.RS"
+    },
+    {
+      "id": "RR.nw07.UM.RS.FE",
+      "call": "rma.glmm(measure = \"RR\", ai = ai, n1i = n1i, ci = ci, n2i = n2i, data = nw07, model = \"UM.RS\", method = \"FE\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "1 study with NAs omitted from model fitting.", "Some yi/vi values are NA.", "unable to evaluate scaled gradient", "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"],
+      "fields": {
+        "beta": [
+          -1.18226891177706
+        ],
+        "se": [
+          0.217282057568965
+        ],
+        "zval": [
+          -5.44117137422545
+        ],
+        "pval": [
+          5.29313633288796e-08
+        ],
+        "ci.lb": [
+          -1.60813391909899
+        ],
+        "ci.ub": [
+          -0.756403904455131
+        ],
+        "vb": [
+          0.0472114925414032
+        ],
+        "tau2": [
+          0
+        ],
+        "sigma2": [
+          0.570561019915947
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          0
+        ],
+        "H2": [
+          1
+        ],
+        "QE.Wld": [
+          12.7425548638008
+        ],
+        "QEp.Wld": [
+          0.691479899038022
+        ],
+        "QE.LRT": [
+          28.2193754343761
+        ],
+        "QEp.LRT": [
+          0.0297634946381895
+        ],
+        "QE.df": [
+          16
+        ],
+        "QM": [
+          29.6063459236905
+        ],
+        "QMp": [
+          5.29313633288799e-08
+        ],
+        "k": [
+          17
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          3
+        ],
+        "k.eff": [
+          34
+        ],
+        "p.eff": [
+          2
+        ]
+      },
+      "fit.stats": [
+        -35.1029341983549,
+        28.2193754343761,
+        76.2058683967098,
+        80.7849499705583,
+        77.0058683967098
+      ],
+      "method": "FE",
+      "model": "UM.RS"
+    },
+    {
+      "id": "RR.bcg.UM.RS.ML",
+      "call": "rma.glmm(measure = \"RR\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"UM.RS\", method = \"ML\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."],
+      "fields": {
+        "beta": [
+          -0.731302033001002
+        ],
+        "se": [
+          0.175477145180756
+        ],
+        "zval": [
+          -4.16750587233283
+        ],
+        "pval": [
+          3.07950581892726e-05
+        ],
+        "ci.lb": [
+          -1.07523091766519
+        ],
+        "ci.ub": [
+          -0.387373148336814
+        ],
+        "vb": [
+          0.0307922284807881
+        ],
+        "tau2": [
+          0.297171589474218
+        ],
+        "sigma2": [
+          1.73782574744443
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          91.8350491701906
+        ],
+        "H2": [
+          12.2474711831589
+        ],
+        "QE.Wld": [
+          150.430533878728
+        ],
+        "QEp.Wld": [
+          4.63682199851137e-26
+        ],
+        "QE.LRT": [
+          163.593316256052
+        ],
+        "QEp.LRT": [
+          9.72062719103987e-29
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          17.3681051959287
+        ],
+        "QMp": [
+          3.07950581892726e-05
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          4
+        ],
+        "k.eff": [
+          26
+        ],
+        "p.eff": [
+          2
+        ]
+      },
+      "fit.stats": [
+        -126.314281625473,
+        33.9925547964386,
+        260.628563250947,
+        265.660949403032,
+        262.533325155708
+      ],
+      "method": "ML",
+      "model": "UM.RS"
+    },
+    {
+      "id": "RR.nw07.UM.RS.ML",
+      "call": "rma.glmm(measure = \"RR\", ai = ai, n1i = n1i, ci = ci, n2i = n2i, data = nw07, model = \"UM.RS\", method = \"ML\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "1 study with NAs omitted from model fitting.", "Some yi/vi values are NA.", "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "unable to evaluate scaled gradient", "Model failed to converge: degenerate  Hessian with 3 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"],
+      "fields": {
+        "beta": [
+          -1.23482355517787
+        ],
+        "se": [
+          0.316675241426603
+        ],
+        "zval": [
+          -3.89933721883361
+        ],
+        "pval": [
+          9.6456358853487e-05
+        ],
+        "ci.lb": [
+          -1.85549562316954
+        ],
+        "ci.ub": [
+          -0.614151487186203
+        ],
+        "vb": [
+          0.100283208532597
+        ],
+        "tau2": [
+          0.647539075841638
+        ],
+        "sigma2": [
+          0.481104084206617
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          40.6204034478396
+        ],
+        "H2": [
+          1.68408015221453
+        ],
+        "QE.Wld": [
+          12.7760952548072
+        ],
+        "QEp.Wld": [
+          0.689053073974684
+        ],
+        "QE.LRT": [
+          28.2216501985227
+        ],
+        "QEp.LRT": [
+          0.029744778609972
+        ],
+        "QE.df": [
+          16
+        ],
+        "QM": [
+          15.204830746181
+        ],
+        "QMp": [
+          9.6456358853487e-05
+        ],
+        "k": [
+          17
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          4
+        ],
+        "k.eff": [
+          34
+        ],
+        "p.eff": [
+          2
+        ]
+      },
+      "fit.stats": [
+        -74.8435842719156,
+        24.3304540480808,
+        157.687168543831,
+        163.792610642296,
+        159.066478888659
+      ],
+      "method": "ML",
+      "model": "UM.RS"
+    },
+    {
+      "id": "RD.bcg.UM.FS.FE",
+      "call": "rma.glmm(measure = \"RD\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"UM.FS\", method = \"FE\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "fields": {
+        "beta": [
+          -0.000998493023439353
+        ],
+        "se": [
+          0.000227747270564505
+        ],
+        "zval": [
+          -4.38421510371757
+        ],
+        "pval": [
+          1.16404710773296e-05
+        ],
+        "ci.lb": [
+          -0.00144486947132308
+        ],
+        "ci.ub": [
+          -0.000552116575555625
+        ],
+        "vb": [
+          5.18688192495816e-08
+        ],
+        "tau2": [
+          0
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          0
+        ],
+        "H2": [
+          1
+        ],
+        "QE.Wld": [
+          276.473712704481
+        ],
+        "QEp.Wld": [
+          4.02080597222205e-52
+        ],
+        "QE.LRT": [
+          294.239516538653
+        ],
+        "QEp.LRT": [
+          7.59950229282835e-56
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          19.2213420756653
+        ],
+        "QMp": [
+          1.16404710773296e-05
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          14
+        ],
+        "k.eff": [
+          26
+        ],
+        "p.eff": [
+          14
+        ]
+      },
+      "fit.stats": [
+        -216.290702618061,
+        294.239516538653,
+        460.581405236121,
+        478.194756768422,
+        498.76322341794
+      ],
+      "method": "FE",
+      "model": "UM.FS"
+    },
+    {
+      "id": "RD.nw07.UM.FS.FE",
+      "call": "rma.glmm(measure = \"RD\", ai = ai, n1i = n1i, ci = ci, n2i = n2i, data = nw07, model = \"UM.FS\", method = \"FE\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "1 study with NAs omitted from model fitting.", "Some yi/vi values are NA."],
+      "error": "Cannot fit FE model (set 'verbose=TRUE' to obtain further details)."
+    },
+    {
+      "id": "RD.bcg.UM.FS.ML",
+      "call": "rma.glmm(measure = \"RD\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"UM.FS\", method = \"ML\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"],
+      "fields": {
+        "beta": [
+          -0.0249408547472874
+        ],
+        "se": [
+          0.0102212783606957
+        ],
+        "zval": [
+          -2.44009152937205
+        ],
+        "pval": [
+          0.0146835410429402
+        ],
+        "ci.lb": [
+          -0.0449741922102096
+        ],
+        "ci.ub": [
+          -0.00490751728436521
+        ],
+        "vb": [
+          0.000104474531326826
+        ],
+        "tau2": [
+          0.00125916675010309
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          99.9325362780231
+        ],
+        "H2": [
+          1482.27813511708
+        ],
+        "QE.Wld": [
+          276.473712704481
+        ],
+        "QEp.Wld": [
+          4.02080597222205e-52
+        ],
+        "QE.LRT": [
+          294.239516538653
+        ],
+        "QEp.LRT": [
+          7.59950229282835e-56
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          5.95404667171321
+        ],
+        "QMp": [
+          0.0146835410429402
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          15
+        ],
+        "k.eff": [
+          26
+        ],
+        "p.eff": [
+          14
+        ]
+      },
+      "fit.stats": [
+        -70.0058020154568,
+        1.66971533344525,
+        170.011604030914,
+        188.883052101236,
+        218.011604030914
+      ],
+      "method": "ML",
+      "model": "UM.FS"
+    },
+    {
+      "id": "RD.nw07.UM.FS.ML",
+      "call": "rma.glmm(measure = \"RD\", ai = ai, n1i = n1i, ci = ci, n2i = n2i, data = nw07, model = \"UM.FS\", method = \"ML\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "1 study with NAs omitted from model fitting.", "Some yi/vi values are NA."],
+      "error": "Cannot fit FE model (set 'verbose=TRUE' to obtain further details)."
+    },
+    {
+      "id": "RD.bcg.UM.RS.FE",
+      "call": "rma.glmm(measure = \"RD\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"UM.RS\", method = \"FE\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"],
+      "fields": {
+        "beta": [
+          -0.000999640503928198
+        ],
+        "se": [
+          0.000227783810564468
+        ],
+        "zval": [
+          -4.38854939449385
+        ],
+        "pval": [
+          1.14109219984232e-05
+        ],
+        "ci.lb": [
+          -0.00144608856889585
+        ],
+        "ci.ub": [
+          -0.000553192438960546
+        ],
+        "vb": [
+          5.18854643552695e-08
+        ],
+        "tau2": [
+          0
+        ],
+        "sigma2": [
+          0.0022757281916426
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          0
+        ],
+        "H2": [
+          1
+        ],
+        "QE.Wld": [
+          269.938979351909
+        ],
+        "QEp.Wld": [
+          9.3704372680617e-51
+        ],
+        "QE.LRT": [
+          "NaN"
+        ],
+        "QEp.LRT": [
+          "NaN"
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          19.2593657879123
+        ],
+        "QMp": [
+          1.14109219984232e-05
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          3
+        ],
+        "k.eff": [
+          26
+        ],
+        "p.eff": [
+          2
+        ]
+      },
+      "fit.stats": [
+        "-Inf",
+        "NaN",
+        "Inf",
+        "Inf",
+        "Inf"
+      ],
+      "method": "FE",
+      "model": "UM.RS"
+    },
+    {
+      "id": "RD.nw07.UM.RS.FE",
+      "call": "rma.glmm(measure = \"RD\", ai = ai, n1i = n1i, ci = ci, n2i = n2i, data = nw07, model = \"UM.RS\", method = \"FE\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "1 study with NAs omitted from model fitting.", "Some yi/vi values are NA."],
+      "error": "Cannot fit FE model (set 'verbose=TRUE' to obtain further details)."
+    },
+    {
+      "id": "RD.bcg.UM.RS.ML",
+      "call": "rma.glmm(measure = \"RD\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"UM.RS\", method = \"ML\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1.", "Model failed to converge with max|grad| = 0.0142203 (tol = 0.002, component 1)\n  See ?lme4::convergence and ?lme4::troubleshooting.", "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?", "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?"],
+      "error": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."
+    },
+    {
+      "id": "RD.nw07.UM.RS.ML",
+      "call": "rma.glmm(measure = \"RD\", ai = ai, n1i = n1i, ci = ci, n2i = n2i, data = nw07, model = \"UM.RS\", method = \"ML\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "1 study with NAs omitted from model fitting.", "Some yi/vi values are NA.", "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."],
+      "error": "Cannot fit FE model (set 'verbose=TRUE' to obtain further details)."
+    },
+    {
+      "id": "RR.bcg.UM.FS.ML.nAGQ1",
+      "call": "rma.glmm(measure = \"RR\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"UM.FS\", nAGQ = 1)",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "fields": {
+        "beta": [
+          -0.713976925174319
+        ],
+        "se": [
+          0.16927345390867
+        ],
+        "zval": [
+          -4.21789068922489
+        ],
+        "pval": [
+          2.46598307006861e-05
+        ],
+        "ci.lb": [
+          -1.04574679837401
+        ],
+        "ci.ub": [
+          -0.382207051974624
+        ],
+        "vb": [
+          0.0286535021981708
+        ],
+        "tau2": [
+          0.271824290181778
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          91.1411259923508
+        ],
+        "H2": [
+          11.288116290361
+        ],
+        "QE.Wld": [
+          152.233008086937
+        ],
+        "QEp.Wld": [
+          1.99676458658457e-26
+        ],
+        "QE.LRT": [
+          166.320301000631
+        ],
+        "QEp.LRT": [
+          2.69764291911271e-29
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          17.79060186625
+        ],
+        "QMp": [
+          2.46598307006861e-05
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          15
+        ],
+        "k.eff": [
+          26
+        ],
+        "p.eff": [
+          14
+        ]
+      },
+      "fit.stats": [
+        -71.0354907537904,
+        3.72909281011243,
+        172.070981507581,
+        190.942429577903,
+        220.070981507581
+      ],
+      "method": "ML",
+      "model": "UM.FS"
+    },
+    {
+      "id": "RR.bcg.UM.FS.ML.mods",
+      "call": "rma.glmm(measure = \"RR\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"UM.FS\", mods = ~ablat)",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "fields": {
+        "beta": [
+          0.297121672940566,
+          -0.0298310655233122
+        ],
+        "se": [
+          0.172645059664184,
+          0.00496005503926069
+        ],
+        "zval": [
+          1.72099725018778,
+          -6.01426098847454
+        ],
+        "pval": [
+          0.0852513228770862,
+          1.8070917156681e-09
+        ],
+        "ci.lb": [
+          -0.041256426110003,
+          -0.0395525947615995
+        ],
+        "ci.ub": [
+          0.635499771991136,
+          -0.0201095362850248
+        ],
+        "vb": [
+          0.0298063166264497,
+          -0.000759264135809005,
+          -0.000759264135809005,
+          2.46021459924954e-05
+        ],
+        "tau2": [
+          0.0253516993021318
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          41.8083484959562
+        ],
+        "H2": [
+          1.71845956276135
+        ],
+        "QE.Wld": [
+          30.7330900141132
+        ],
+        "QEp.Wld": [
+          0.00121429098593083
+        ],
+        "QE.LRT": [
+          30.9021540115045
+        ],
+        "QEp.LRT": [
+          0.00114164255950581
+        ],
+        "QE.df": [
+          11
+        ],
+        "QM": [
+          36.1713352374868
+        ],
+        "QMp": [
+          1.80709171566812e-09
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          2
+        ],
+        "parms": [
+          16
+        ],
+        "k.eff": [
+          26
+        ],
+        "p.eff": [
+          15
+        ]
+      },
+      "fit.stats": [
+        -76.7751597809034,
+        15.2084308643383,
+        185.550319561807,
+        205.67986417015,
+        245.994764006251
+      ],
+      "method": "ML",
+      "model": "UM.FS"
+    },
+    {
+      "id": "RR.bcg.UM.FS.FE.mods",
+      "call": "rma.glmm(measure = \"RR\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"UM.FS\", method = \"FE\", mods = ~ablat)",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "fields": {
+        "beta": [
+          0.351875806763302,
+          -0.0297314907910944
+        ],
+        "se": [
+          0.0808399158275705,
+          0.00262559883730542
+        ],
+        "zval": [
+          4.3527483070844,
+          -11.3236989477064
+        ],
+        "pval": [
+          1.34441466298306e-05,
+          1.00154861553859e-29
+        ],
+        "ci.lb": [
+          0.193432483228015,
+          -0.0348775699500633
+        ],
+        "ci.ub": [
+          0.51031913029859,
+          -0.0245854116321256
+        ],
+        "vb": [
+          0.00653509199100868,
+          -0.000183519073992236,
+          -0.000183519073992236,
+          6.89376925445955e-06
+        ],
+        "tau2": [
+          0
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          0
+        ],
+        "H2": [
+          1
+        ],
+        "QE.Wld": [
+          30.7330900141132
+        ],
+        "QEp.Wld": [
+          0.00121429098593083
+        ],
+        "QE.LRT": [
+          30.9021540115045
+        ],
+        "QEp.LRT": [
+          0.00114164255950581
+        ],
+        "QE.df": [
+          11
+        ],
+        "QM": [
+          128.226157858287
+        ],
+        "QMp": [
+          1.00154861553858e-29
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          2
+        ],
+        "parms": [
+          15
+        ],
+        "k.eff": [
+          26
+        ],
+        "p.eff": [
+          15
+        ]
+      },
+      "fit.stats": [
+        -84.6220213544864,
+        30.9021540115045,
+        199.244042708973,
+        218.115490779295,
+        247.244042708973
+      ],
+      "method": "FE",
+      "model": "UM.FS"
+    },
+    {
+      "id": "RR.bcg.UM.RS.ML.cor",
+      "call": "rma.glmm(measure = \"RR\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"UM.RS\", cor = TRUE)",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."],
+      "fields": {
+        "beta": [
+          -0.713636662379076
+        ],
+        "se": [
+          0.178416824361619
+        ],
+        "zval": [
+          -3.99982829496315
+        ],
+        "pval": [
+          6.3388458099983e-05
+        ],
+        "ci.lb": [
+          -1.06332721236386
+        ],
+        "ci.ub": [
+          -0.363946112394294
+        ],
+        "vb": [
+          0.0318325632152849
+        ],
+        "tau2": [
+          0.316785087437872
+        ],
+        "sigma2": [
+          1.72763378033891
+        ],
+        "rho": [
+          -0.586245768794419
+        ],
+        "I2": [
+          92.3016584845426
+        ],
+        "H2": [
+          12.9898108312304
+        ],
+        "QE.Wld": [
+          150.430533878728
+        ],
+        "QEp.Wld": [
+          4.63682199851137e-26
+        ],
+        "QE.LRT": [
+          163.593316256052
+        ],
+        "QEp.LRT": [
+          9.72062719103987e-29
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          15.9986263891878
+        ],
+        "QMp": [
+          6.33884580999831e-05
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          4
+        ],
+        "k.eff": [
+          26
+        ],
+        "p.eff": [
+          2
+        ]
+      },
+      "fit.stats": [
+        -124.182363339669,
+        29.7287182248292,
+        256.364726679337,
+        261.397112831423,
+        258.269488584099
+      ],
+      "method": "ML",
+      "model": "UM.RS"
+    },
+    {
+      "id": "RR.bcg.UM.FS.ML.coding1",
+      "call": "rma.glmm(measure = \"RR\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"UM.FS\", coding = 1)",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "fields": {
+        "beta": [
+          -0.733840223373019
+        ],
+        "se": [
+          0.167384871848989
+        ],
+        "zval": [
+          -4.38414902892224
+        ],
+        "pval": [
+          1.16440043519566e-05
+        ],
+        "ci.lb": [
+          -1.06190854375389
+        ],
+        "ci.ub": [
+          -0.405771902992148
+        ],
+        "vb": [
+          0.0280176953239026
+        ],
+        "tau2": [
+          0.261094157096152
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          90.8105109571151
+        ],
+        "H2": [
+          10.8819978492086
+        ],
+        "QE.Wld": [
+          152.233008086937
+        ],
+        "QEp.Wld": [
+          1.99676458658457e-26
+        ],
+        "QE.LRT": [
+          166.320301000631
+        ],
+        "QEp.LRT": [
+          2.69764291911271e-29
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          19.2207627077998
+        ],
+        "QMp": [
+          1.16440043519566e-05
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          15
+        ],
+        "k.eff": [
+          26
+        ],
+        "p.eff": [
+          14
+        ]
+      },
+      "fit.stats": [
+        -71.1241246534465,
+        3.90636060942469,
+        172.248249306893,
+        191.119697377215,
+        220.248249306893
+      ],
+      "method": "ML",
+      "model": "UM.FS"
+    },
+    {
+      "id": "RR.bcg.CM.EL.err",
+      "call": "rma.glmm(measure = \"RR\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"CM.EL\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "error": "Cannot use this measure with model='CM.EL' or model='CM.AL'."
+    },
+    {
+      "id": "RD.bcg.CM.AL.err",
+      "call": "rma.glmm(measure = \"RD\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"CM.AL\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "error": "Cannot use this measure with model='CM.EL' or model='CM.AL'."
+    },
+    {
+      "id": "PR.pritz.FE",
+      "call": "rma.glmm(measure = \"PR\", xi = xi, ni = ni, data = pritz, method = \"FE\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details)."],
+      "fields": {
+        "beta": [
+          0.754601226993865
+        ],
+        "se": [
+          0.0238334079604632
+        ],
+        "zval": [
+          31.6614908050774
+        ],
+        "pval": [
+          5.2689593927935e-220
+        ],
+        "ci.lb": [
+          0.707888605762507
+        ],
+        "ci.ub": [
+          0.801313848225224
+        ],
+        "vb": [
+          0.000568031335009872
+        ],
+        "tau2": [
+          0
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          0
+        ],
+        "H2": [
+          1
+        ],
+        "QE.Wld": [
+          "NA"
+        ],
+        "QEp.Wld": [
+          "NA"
+        ],
+        "QE.LRT": [
+          "NA"
+        ],
+        "QEp.LRT": [
+          "NA"
+        ],
+        "QE.df": [
+          "NA"
+        ],
+        "QM": [
+          1002.45
+        ],
+        "QMp": [
+          5.2689593927937e-220
+        ],
+        "k": [
+          14
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          1
+        ],
+        "k.eff": [
+          14
+        ],
+        "p.eff": [
+          1
+        ]
+      },
+      "fit.stats": [
+        -38.6663682093688,
+        "NA",
+        79.3327364187376,
+        79.9717937483529,
+        79.6660697520709
+      ],
+      "method": "FE",
+      "model": "UM.FS"
+    },
+    {
+      "id": "PR.bcgc.FE",
+      "call": "rma.glmm(measure = \"PR\", xi = cpos, mi = cneg, data = bcg, method = \"FE\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "fields": {
+        "beta": [
+          0.00908090424156408
+        ],
+        "se": [
+          0.000232626786417228
+        ],
+        "zval": [
+          39.0363654221532
+        ],
+        "pval": [
+          0
+        ],
+        "ci.lb": [
+          0.00862496411834702
+        ],
+        "ci.ub": [
+          0.00953684436478114
+        ],
+        "vb": [
+          5.41152217588065e-08
+        ],
+        "tau2": [
+          0
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          0
+        ],
+        "H2": [
+          1
+        ],
+        "QE.Wld": [
+          884.29934280969
+        ],
+        "QEp.Wld": [
+          1.35030122023045e-181
+        ],
+        "QE.LRT": [
+          2597.37312591943
+        ],
+        "QEp.LRT": [
+          0
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          1523.83782537188
+        ],
+        "QMp": [
+          0
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          1
+        ],
+        "k.eff": [
+          13
+        ],
+        "p.eff": [
+          1
+        ]
+      },
+      "fit.stats": [
+        -1335.05728012379,
+        2597.37312591943,
+        2672.11456024758,
+        2672.67950960504,
+        2672.47819661121
+      ],
+      "method": "FE",
+      "model": "UM.FS"
+    },
+    {
+      "id": "PR.bcgc.FE.nAGQ1",
+      "call": "rma.glmm(measure = \"PR\", xi = cpos, mi = cneg, data = bcg, method = \"FE\", nAGQ = 1)",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "fields": {
+        "beta": [
+          0.00908090424156408
+        ],
+        "se": [
+          0.000232626786417228
+        ],
+        "zval": [
+          39.0363654221532
+        ],
+        "pval": [
+          0
+        ],
+        "ci.lb": [
+          0.00862496411834702
+        ],
+        "ci.ub": [
+          0.00953684436478114
+        ],
+        "vb": [
+          5.41152217588065e-08
+        ],
+        "tau2": [
+          0
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          0
+        ],
+        "H2": [
+          1
+        ],
+        "QE.Wld": [
+          884.29934280969
+        ],
+        "QEp.Wld": [
+          1.35030122023045e-181
+        ],
+        "QE.LRT": [
+          2597.37312591943
+        ],
+        "QEp.LRT": [
+          0
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          1523.83782537188
+        ],
+        "QMp": [
+          0
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          1
+        ],
+        "k.eff": [
+          13
+        ],
+        "p.eff": [
+          1
+        ]
+      },
+      "fit.stats": [
+        -1335.05728012379,
+        2597.37312591943,
+        2672.11456024758,
+        2672.67950960504,
+        2672.47819661121
+      ],
+      "method": "FE",
+      "model": "UM.FS"
+    },
+    {
+      "id": "PR.pritz.ML",
+      "call": "rma.glmm(measure = \"PR\", xi = xi, ni = ni, data = pritz, method = \"ML\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details)."],
+      "error": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."
+    },
+    {
+      "id": "PR.bcgc.ML",
+      "call": "rma.glmm(measure = \"PR\", xi = cpos, mi = cneg, data = bcg, method = \"ML\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"],
+      "fields": {
+        "beta": [
+          0.0439068378346821
+        ],
+        "se": [
+          0.018720775578716
+        ],
+        "zval": [
+          2.34535356989165
+        ],
+        "pval": [
+          0.0190090437251107
+        ],
+        "ci.lb": [
+          0.00721479193774172
+        ],
+        "ci.ub": [
+          0.0805988837316224
+        ],
+        "vb": [
+          0.00035046743826865
+        ],
+        "tau2": [
+          0.00447016747392316
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          99.9895091973234
+        ],
+        "H2": [
+          9532.15908091857
+        ],
+        "QE.Wld": [
+          884.29934280969
+        ],
+        "QEp.Wld": [
+          1.35030122023045e-181
+        ],
+        "QE.LRT": [
+          2597.37312591943
+        ],
+        "QEp.LRT": [
+          0
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          5.50068336780352
+        ],
+        "QMp": [
+          0.0190090437251108
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          2
+        ],
+        "k.eff": [
+          13
+        ],
+        "p.eff": [
+          1
+        ]
+      },
+      "fit.stats": [
+        -36.5376272498144,
+        0.333820171483694,
+        77.0752544996288,
+        78.2051532145519,
+        78.2752544996288
+      ],
+      "method": "ML",
+      "model": "UM.FS"
+    },
+    {
+      "id": "PR.bcgc.ML.nAGQ1",
+      "call": "rma.glmm(measure = \"PR\", xi = cpos, mi = cneg, data = bcg, method = \"ML\", nAGQ = 1)",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "fields": {
+        "beta": [
+          0.0444700451116578
+        ],
+        "se": [
+          0.0187169141724223
+        ],
+        "zval": [
+          2.37592824874842
+        ],
+        "pval": [
+          0.0175048663347117
+        ],
+        "ci.lb": [
+          0.00778556743198285
+        ],
+        "ci.ub": [
+          0.0811545227913328
+        ],
+        "vb": [
+          0.000350322876137822
+        ],
+        "tau2": [
+          0.00447094300086094
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          99.9895110168605
+        ],
+        "H2": [
+          9533.81263655348
+        ],
+        "QE.Wld": [
+          884.29934280969
+        ],
+        "QEp.Wld": [
+          1.35030122023045e-181
+        ],
+        "QE.LRT": [
+          2597.37312591943
+        ],
+        "QEp.LRT": [
+          0
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          5.64503504320075
+        ],
+        "QMp": [
+          0.0175048663347117
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          2
+        ],
+        "k.eff": [
+          13
+        ],
+        "p.eff": [
+          1
+        ]
+      },
+      "fit.stats": [
+        -36.5361166209636,
+        0.330798913782203,
+        77.0722332419273,
+        78.2021319568504,
+        78.2722332419273
+      ],
+      "method": "ML",
+      "model": "UM.FS"
+    },
+    {
+      "id": "PLN.pritz.FE",
+      "call": "rma.glmm(measure = \"PLN\", xi = xi, ni = ni, data = pritz, method = \"FE\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details)."],
+      "fields": {
+        "beta": [
+          -0.281565845434345
+        ],
+        "se": [
+          0.0315841096818063
+        ],
+        "zval": [
+          -8.91479444160296
+        ],
+        "pval": [
+          4.88722024387419e-19
+        ],
+        "ci.lb": [
+          -0.343469562894448
+        ],
+        "ci.ub": [
+          -0.219662127974242
+        ],
+        "vb": [
+          0.00099755598439237
+        ],
+        "tau2": [
+          0
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          0
+        ],
+        "H2": [
+          1
+        ],
+        "QE.Wld": [
+          "NA"
+        ],
+        "QEp.Wld": [
+          "NA"
+        ],
+        "QE.LRT": [
+          "NA"
+        ],
+        "QEp.LRT": [
+          "NA"
+        ],
+        "QE.df": [
+          "NA"
+        ],
+        "QM": [
+          79.473559936035
+        ],
+        "QMp": [
+          4.88722024387418e-19
+        ],
+        "k": [
+          14
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          1
+        ],
+        "k.eff": [
+          14
+        ],
+        "p.eff": [
+          1
+        ]
+      },
+      "fit.stats": [
+        -38.6663682093688,
+        "NA",
+        79.3327364187376,
+        79.9717937483529,
+        79.666069752071
+      ],
+      "method": "FE",
+      "model": "UM.FS"
+    },
+    {
+      "id": "PLN.bcgc.FE",
+      "call": "rma.glmm(measure = \"PLN\", xi = cpos, mi = cneg, data = bcg, method = \"FE\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "fields": {
+        "beta": [
+          -4.70158150524998
+        ],
+        "se": [
+          0.0256171132965567
+        ],
+        "zval": [
+          -183.532838022071
+        ],
+        "pval": [
+          0
+        ],
+        "ci.lb": [
+          -4.75179012469911
+        ],
+        "ci.ub": [
+          -4.65137288580085
+        ],
+        "vb": [
+          0.000656236493648623
+        ],
+        "tau2": [
+          0
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          0
+        ],
+        "H2": [
+          1
+        ],
+        "QE.Wld": [
+          4678.88088999338
+        ],
+        "QEp.Wld": [
+          0
+        ],
+        "QE.LRT": [
+          2597.37312591943
+        ],
+        "QEp.LRT": [
+          0
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          33684.3026324356
+        ],
+        "QMp": [
+          0
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          1
+        ],
+        "k.eff": [
+          13
+        ],
+        "p.eff": [
+          1
+        ]
+      },
+      "fit.stats": [
+        -1335.05728012379,
+        2597.37312591943,
+        2672.11456024758,
+        2672.67950960504,
+        2672.47819661121
+      ],
+      "method": "FE",
+      "model": "UM.FS"
+    },
+    {
+      "id": "PLN.bcgc.FE.nAGQ1",
+      "call": "rma.glmm(measure = \"PLN\", xi = cpos, mi = cneg, data = bcg, method = \"FE\", nAGQ = 1)",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "fields": {
+        "beta": [
+          -4.70158150524998
+        ],
+        "se": [
+          0.0256171132965567
+        ],
+        "zval": [
+          -183.532838022071
+        ],
+        "pval": [
+          0
+        ],
+        "ci.lb": [
+          -4.75179012469911
+        ],
+        "ci.ub": [
+          -4.65137288580085
+        ],
+        "vb": [
+          0.000656236493648623
+        ],
+        "tau2": [
+          0
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          0
+        ],
+        "H2": [
+          1
+        ],
+        "QE.Wld": [
+          4678.88088999338
+        ],
+        "QEp.Wld": [
+          0
+        ],
+        "QE.LRT": [
+          2597.37312591943
+        ],
+        "QEp.LRT": [
+          0
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          33684.3026324356
+        ],
+        "QMp": [
+          0
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          1
+        ],
+        "k.eff": [
+          13
+        ],
+        "p.eff": [
+          1
+        ]
+      },
+      "fit.stats": [
+        -1335.05728012379,
+        2597.37312591943,
+        2672.11456024758,
+        2672.67950960504,
+        2672.47819661121
+      ],
+      "method": "FE",
+      "model": "UM.FS"
+    },
+    {
+      "id": "PLN.pritz.ML",
+      "call": "rma.glmm(measure = \"PLN\", xi = xi, ni = ni, data = pritz, method = \"ML\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution.", "Cannot fit saturated model (set 'verbose=TRUE' to obtain further details)."],
+      "error": "Cannot fit ML model (set 'verbose=TRUE' to obtain further details)."
+    },
+    {
+      "id": "PLN.bcgc.ML",
+      "call": "rma.glmm(measure = \"PLN\", xi = cpos, mi = cneg, data = bcg, method = \"ML\")",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "fields": {
+        "beta": [
+          -4.16378664042395
+        ],
+        "se": [
+          0.425641409120857
+        ],
+        "zval": [
+          -9.78238148638794
+        ],
+        "pval": [
+          1.34019346312833e-22
+        ],
+        "ci.lb": [
+          -4.99802847262971
+        ],
+        "ci.ub": [
+          -3.32954480821819
+        ],
+        "vb": [
+          0.181170609158389
+        ],
+        "tau2": [
+          2.30245499091524
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          99.5988094209515
+        ],
+        "H2": [
+          249.258096332068
+        ],
+        "QE.Wld": [
+          4678.88088999338
+        ],
+        "QEp.Wld": [
+          0
+        ],
+        "QE.LRT": [
+          2597.37312591943
+        ],
+        "QEp.LRT": [
+          0
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          95.6949875452254
+        ],
+        "QMp": [
+          1.34019346312833e-22
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          2
+        ],
+        "k.eff": [
+          13
+        ],
+        "p.eff": [
+          1
+        ]
+      },
+      "fit.stats": [
+        -36.5609927259107,
+        0.380551123676383,
+        77.1219854518215,
+        78.2518841667445,
+        78.3219854518215
+      ],
+      "method": "ML",
+      "model": "UM.FS"
+    },
+    {
+      "id": "PLN.bcgc.ML.nAGQ1",
+      "call": "rma.glmm(measure = \"PLN\", xi = cpos, mi = cneg, data = bcg, method = \"ML\", nAGQ = 1)",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "fields": {
+        "beta": [
+          -4.16277543381691
+        ],
+        "se": [
+          0.425130473219486
+        ],
+        "zval": [
+          -9.79175969742295
+        ],
+        "pval": [
+          1.22151217335975e-22
+        ],
+        "ci.lb": [
+          -4.99601585005757
+        ],
+        "ci.ub": [
+          -3.32953501757625
+        ],
+        "vb": [
+          0.180735919259824
+        ],
+        "tau2": [
+          2.2998603144437
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          99.5983586201683
+        ],
+        "H2": [
+          248.978329976607
+        ],
+        "QE.Wld": [
+          4678.88088999338
+        ],
+        "QEp.Wld": [
+          0
+        ],
+        "QE.LRT": [
+          2597.37312591943
+        ],
+        "QEp.LRT": [
+          0
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          95.8785579720764
+        ],
+        "QMp": [
+          1.22151217335975e-22
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          2
+        ],
+        "k.eff": [
+          13
+        ],
+        "p.eff": [
+          1
+        ]
+      },
+      "fit.stats": [
+        -36.5614282586408,
+        0.3814221891366,
+        77.1228565172817,
+        78.2527552322048,
+        78.3228565172817
+      ],
+      "method": "ML",
+      "model": "UM.FS"
+    },
+    {
+      "id": "PLN.bcgc.ML.mods",
+      "call": "rma.glmm(measure = \"PLN\", xi = cpos, mi = cneg, data = bcg, mods = ~ablat)",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "fields": {
+        "beta": [
+          -6.37649735392749,
+          0.0663952500426656
+        ],
+        "se": [
+          0.867452060201234,
+          0.0239273668363421
+        ],
+        "zval": [
+          -7.35083544841459,
+          2.77486655747765
+        ],
+        "pval": [
+          1.96971789163195e-13,
+          0.00552243618433438
+        ],
+        "ci.lb": [
+          -8.07667215023698,
+          0.019498472798557
+        ],
+        "ci.ub": [
+          -4.676322557618,
+          0.113292027286774
+        ],
+        "vb": [
+          0.752473076747365,
+          -0.0191493601726694,
+          -0.0191493601726694,
+          0.000572518883720884
+        ],
+        "tau2": [
+          1.40580143152551
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          99.1607118694997
+        ],
+        "H2": [
+          119.148593154047
+        ],
+        "QE.Wld": [
+          2166.60952945441
+        ],
+        "QEp.Wld": [
+          0
+        ],
+        "QE.LRT": [
+          1749.16977895807
+        ],
+        "QEp.LRT": [
+          0
+        ],
+        "QE.df": [
+          11
+        ],
+        "QM": [
+          7.69988441180788
+        ],
+        "QMp": [
+          0.00552243618433439
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          2
+        ],
+        "parms": [
+          3
+        ],
+        "k.eff": [
+          13
+        ],
+        "p.eff": [
+          2
+        ]
+      },
+      "fit.stats": [
+        -36.7397115425039,
+        0.737988756862734,
+        79.4794230850078,
+        81.1742711573924,
+        82.1460897516745
+      ],
+      "method": "ML",
+      "model": "UM.FS"
+    },
+    {
+      "id": "PR.bcgc.model.warn",
+      "call": "rma.glmm(measure = \"PR\", xi = cpos, mi = cneg, data = bcg, method = \"FE\", model = \"UM.RS\")",
+      "warnings": ["Argument 'model' not relevant for this outcome measure.", "The use of this 'measure' is experimental - treat results with caution."],
+      "fields": {
+        "beta": [
+          0.00908090424156408
+        ],
+        "se": [
+          0.000232626786417228
+        ],
+        "zval": [
+          39.0363654221532
+        ],
+        "pval": [
+          0
+        ],
+        "ci.lb": [
+          0.00862496411834702
+        ],
+        "ci.ub": [
+          0.00953684436478114
+        ],
+        "vb": [
+          5.41152217588065e-08
+        ],
+        "tau2": [
+          0
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          0
+        ],
+        "H2": [
+          1
+        ],
+        "QE.Wld": [
+          884.29934280969
+        ],
+        "QEp.Wld": [
+          1.35030122023045e-181
+        ],
+        "QE.LRT": [
+          2597.37312591943
+        ],
+        "QEp.LRT": [
+          0
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          1523.83782537188
+        ],
+        "QMp": [
+          0
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          1
+        ],
+        "k.eff": [
+          13
+        ],
+        "p.eff": [
+          1
+        ]
+      },
+      "fit.stats": [
+        -1335.05728012379,
+        2597.37312591943,
+        2672.11456024758,
+        2672.67950960504,
+        2672.47819661121
+      ],
+      "method": "FE",
+      "model": "UM.RS"
+    },
+    {
+      "id": "PLN.hart.err",
+      "call": "rma.glmm(measure = \"PLN\", xi = x1i, ti = t1i, data = hart)",
+      "warnings": ["The use of this 'measure' is experimental - treat results with caution."],
+      "error": "Cannot compute outcomes. Check that all of the required information is specified\n  via the appropriate arguments (i.e., xi, mi or xi, ni)."
+    },
+    {
+      "id": "OR.bcg.UM.FS.ML",
+      "call": "rma.glmm(measure = \"OR\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"UM.FS\")",
+      "warnings": [],
+      "fields": {
+        "beta": [
+          -0.745023325525543
+        ],
+        "se": [
+          0.175565095046383
+        ],
+        "zval": [
+          -4.24357316201557
+        ],
+        "pval": [
+          2.19988605973621e-05
+        ],
+        "ci.lb": [
+          -1.0891245887588
+        ],
+        "ci.ub": [
+          -0.400922062292281
+        ],
+        "vb": [
+          0.0308231025986454
+        ],
+        "tau2": [
+          0.29490261191044
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          91.0237540282055
+        ],
+        "H2": [
+          11.1405146777644
+        ],
+        "QE.Wld": [
+          163.16491518507
+        ],
+        "QEp.Wld": [
+          1.18877258872639e-28
+        ],
+        "QE.LRT": [
+          176.954448188362
+        ],
+        "QEp.LRT": [
+          1.79790026076893e-31
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          18.0079131813788
+        ],
+        "QMp": [
+          2.19988605973621e-05
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          15
+        ],
+        "k.eff": [
+          26
+        ],
+        "p.eff": [
+          14
+        ]
+      },
+      "fit.stats": [
+        -70.96762891817,
+        3.59336913887165,
+        171.93525783634,
+        190.806705906662,
+        219.93525783634
+      ],
+      "method": "ML",
+      "model": "UM.FS"
+    },
+    {
+      "id": "OR.bcg.UM.RS.ML",
+      "call": "rma.glmm(measure = \"OR\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"UM.RS\")",
+      "warnings": ["Not possible to fit RE/ME model='UM.RS' with nAGQ > 1 with glmer(). nAGQ automatically set to 1."],
+      "fields": {
+        "beta": [
+          -0.761584035470135
+        ],
+        "se": [
+          0.181464511173171
+        ],
+        "zval": [
+          -4.19687591004147
+        ],
+        "pval": [
+          2.70622111003792e-05
+        ],
+        "ci.lb": [
+          -1.11724794184172
+        ],
+        "ci.ub": [
+          -0.405920129098553
+        ],
+        "vb": [
+          0.0329293688153181
+        ],
+        "tau2": [
+          0.31983548575989
+        ],
+        "sigma2": [
+          1.86161840846883
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          91.6651774598982
+        ],
+        "H2": [
+          11.9978559254099
+        ],
+        "QE.Wld": [
+          161.195441409234
+        ],
+        "QEp.Wld": [
+          2.9973104423742e-28
+        ],
+        "QE.LRT": [
+          174.131678536806
+        ],
+        "QEp.LRT": [
+          6.81106826025047e-31
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          17.6137674042864
+        ],
+        "QMp": [
+          2.70622111003793e-05
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          4
+        ],
+        "k.eff": [
+          26
+        ],
+        "p.eff": [
+          2
+        ]
+      },
+      "fit.stats": [
+        -126.296288348061,
+        33.9558508326842,
+        260.592576696122,
+        265.624962848208,
+        262.497338600884
+      ],
+      "method": "ML",
+      "model": "UM.RS"
+    },
+    {
+      "id": "OR.bcg.UM.RS.FE",
+      "call": "rma.glmm(measure = \"OR\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"UM.RS\", method = \"FE\")",
+      "warnings": [],
+      "fields": {
+        "beta": [
+          -0.477458789428038
+        ],
+        "se": [
+          0.0412280010793683
+        ],
+        "zval": [
+          -11.5809347270773
+        ],
+        "pval": [
+          5.14816208908631e-31
+        ],
+        "ci.lb": [
+          -0.558264186698179
+        ],
+        "ci.ub": [
+          -0.396653392157898
+        ],
+        "vb": [
+          0.0016997480730004
+        ],
+        "tau2": [
+          0
+        ],
+        "sigma2": [
+          1.98991607474897
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          0
+        ],
+        "H2": [
+          1
+        ],
+        "QE.Wld": [
+          160.62183648268
+        ],
+        "QEp.Wld": [
+          3.92326299429159e-28
+        ],
+        "QE.LRT": [
+          174.133347921991
+        ],
+        "QEp.LRT": [
+          6.80570782716154e-31
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          134.118049152826
+        ],
+        "QMp": [
+          5.1481620890864e-31
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          3
+        ],
+        "k.eff": [
+          26
+        ],
+        "p.eff": [
+          2
+        ]
+      },
+      "fit.stats": [
+        -127.184280569042,
+        174.133347921991,
+        260.368561138084,
+        264.142850752148,
+        261.459470228993
+      ],
+      "method": "FE",
+      "model": "UM.RS"
+    },
+    {
+      "id": "OR.bcg.CM.AL.ML",
+      "call": "rma.glmm(measure = \"OR\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"CM.AL\")",
+      "warnings": [],
+      "fields": {
+        "beta": [
+          -0.72211699558591
+        ],
+        "se": [
+          0.174401919032874
+        ],
+        "zval": [
+          -4.14053354223581
+        ],
+        "pval": [
+          3.46498935001307e-05
+        ],
+        "ci.lb": [
+          -1.06393847572501
+        ],
+        "ci.ub": [
+          -0.380295515446806
+        ],
+        "vb": [
+          0.0304160293623492
+        ],
+        "tau2": [
+          0.288710350371631
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          90.8488494756201
+        ],
+        "H2": [
+          10.9275877097187
+        ],
+        "QE.Wld": [
+          147.90608160282
+        ],
+        "QEp.Wld": [
+          1.5071659472087e-25
+        ],
+        "QE.LRT": [
+          161.820963365584
+        ],
+        "QEp.LRT": [
+          2.23461890116876e-28
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          17.1440180143798
+        ],
+        "QMp": [
+          3.46498935001306e-05
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          2
+        ],
+        "k.eff": [
+          13
+        ],
+        "p.eff": [
+          1
+        ]
+      },
+      "fit.stats": [
+        -31.5063066020234,
+        3.50925448838855,
+        67.0126132040469,
+        68.1425119189699,
+        68.2126132040469
+      ],
+      "method": "ML",
+      "model": "CM.AL"
+    },
+    {
+      "id": "OR.bcg.UM.FS.ML.NM",
+      "call": "rma.glmm(measure = \"OR\", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg, model = \"UM.FS\", control = list(glmerCtrl = list(optimizer = \"Nelder_Mead\")))",
+      "warnings": [],
+      "fields": {
+        "beta": [
+          -0.744952554477107
+        ],
+        "se": [
+          0.175574803389617
+        ],
+        "zval": [
+          -4.24293543318962
+        ],
+        "pval": [
+          2.20614924422308e-05
+        ],
+        "ci.lb": [
+          -1.08907284571346
+        ],
+        "ci.ub": [
+          -0.400832263240757
+        ],
+        "vb": [
+          0.0308265115853026
+        ],
+        "tau2": [
+          0.294957040709392
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          91.0252617689291
+        ],
+        "H2": [
+          11.142386265239
+        ],
+        "QE.Wld": [
+          163.16491518507
+        ],
+        "QEp.Wld": [
+          1.18877258872639e-28
+        ],
+        "QE.LRT": [
+          176.954448188362
+        ],
+        "QEp.LRT": [
+          1.79790026076893e-31
+        ],
+        "QE.df": [
+          12
+        ],
+        "QM": [
+          18.002501090216
+        ],
+        "QMp": [
+          2.20614924422308e-05
+        ],
+        "k": [
+          13
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          15
+        ],
+        "k.eff": [
+          26
+        ],
+        "p.eff": [
+          14
+        ]
+      },
+      "fit.stats": [
+        -70.9674449030966,
+        3.59300110872482,
+        171.934889806193,
+        190.806337876515,
+        219.934889806193
+      ],
+      "method": "ML",
+      "model": "UM.FS"
+    },
+    {
+      "id": "IRR.hart.UM.FS.ML",
+      "call": "rma.glmm(measure = \"IRR\", x1i = x1i, x2i = x2i, t1i = t1i, t2i = t2i, data = hart, model = \"UM.FS\")",
+      "warnings": [],
+      "fields": {
+        "beta": [
+          -1.03269539748584
+        ],
+        "se": [
+          0.162586601775695
+        ],
+        "zval": [
+          -6.35166358240607
+        ],
+        "pval": [
+          2.12998745673597e-10
+        ],
+        "ci.lb": [
+          -1.35135928133496
+        ],
+        "ci.ub": [
+          -0.714031513636723
+        ],
+        "vb": [
+          0.0264344030769685
+        ],
+        "tau2": [
+          0
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          0
+        ],
+        "H2": [
+          1
+        ],
+        "QE.Wld": [
+          2.96245560317322
+        ],
+        "QEp.Wld": [
+          0.70577421528956
+        ],
+        "QE.LRT": [
+          2.96604718913611
+        ],
+        "QEp.LRT": [
+          0.705220522874457
+        ],
+        "QE.df": [
+          5
+        ],
+        "QM": [
+          40.3436302640635
+        ],
+        "QMp": [
+          2.12998745673597e-10
+        ],
+        "k": [
+          6
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          8
+        ],
+        "k.eff": [
+          12
+        ],
+        "p.eff": [
+          7
+        ]
+      },
+      "fit.stats": [
+        -27.5209196931603,
+        2.96604718913611,
+        71.0418393863207,
+        74.9210925846247,
+        119.041839386321
+      ],
+      "method": "ML",
+      "model": "UM.FS"
+    },
+    {
+      "id": "PLO.pritz.ML",
+      "call": "rma.glmm(measure = \"PLO\", xi = xi, ni = ni, data = pritz)",
+      "warnings": [],
+      "fields": {
+        "beta": [
+          1.37660438897612
+        ],
+        "se": [
+          0.288387192776979
+        ],
+        "zval": [
+          4.77345882013805
+        ],
+        "pval": [
+          1.81088590510316e-06
+        ],
+        "ci.lb": [
+          0.811375877530634
+        ],
+        "ci.ub": [
+          1.94183290042161
+        ],
+        "vb": [
+          0.0831671729577864
+        ],
+        "tau2": [
+          0.589330901868664
+        ],
+        "sigma2": [
+          "NA"
+        ],
+        "rho": [
+          "NA"
+        ],
+        "I2": [
+          67.7897368124087
+        ],
+        "H2": [
+          3.10460052491978
+        ],
+        "QE.Wld": [
+          25.097908911094
+        ],
+        "QEp.Wld": [
+          0.0224092755132587
+        ],
+        "QE.LRT": [
+          42.2323980252337
+        ],
+        "QEp.LRT": [
+          6.00029837577268e-05
+        ],
+        "QE.df": [
+          13
+        ],
+        "QM": [
+          22.7859091075538
+        ],
+        "QMp": [
+          1.81088590510316e-06
+        ],
+        "k": [
+          14
+        ],
+        "p": [
+          1
+        ],
+        "parms": [
+          2
+        ],
+        "k.eff": [
+          14
+        ],
+        "p.eff": [
+          1
+        ]
+      },
+      "fit.stats": [
+        -21.6607308429504,
+        8.22112329239695,
+        47.3214616859009,
+        48.5995763451314,
+        48.41237077681
+      ],
+      "method": "ML",
+      "model": "UM.FS"
+    }
+  ]
+}

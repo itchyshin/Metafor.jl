@@ -1,0 +1,57 @@
+cases whose oracle error is 'object out not found': 7 
+influence-rstudent-u_bcgna-192             model u_bcgna     NAs in data: yes  na.fail -> 'object 'out' not found'           | default na.omit -> returns a result
+influence-cooks.distance-u_bcgna-193       model u_bcgna     NAs in data: yes  na.fail -> 'object 'out' not found'           | default na.omit -> returns a result
+influence-dfbetas-u_bcgna-194              model u_bcgna     NAs in data: yes  na.fail -> 'object 'out' not found'           | default na.omit -> returns a result
+influence-influence-u_bcgna-195            model u_bcgna     NAs in data: yes  na.fail -> 'object 'out' not found'           | default na.omit -> returns a result
+influence-rstandard-u_bcg_reml-207         model u_bcg_reml  NAs in data: no   na.fail -> 'object 'out' not found'           | default na.omit -> returns a result
+influence-rstudent-u_bcg_reml-208          model u_bcg_reml  NAs in data: no   na.fail -> 'object 'out' not found'           | default na.omit -> returns a result
+influence-influence-u_bcg_reml-209         model u_bcg_reml  NAs in data: no   na.fail -> 'object 'out' not found'           | default na.omit -> returns a result
+
+--- where `out` is assigned in R's own code (lines containing 'out <-' or 'na.fail' of each method) ---
+## rstandard.rma.uni 
+  6: na.act <- getOption("na.action")
+  7: on.exit(options(na.action = na.act), add = TRUE)
+  8: if (!is.element(na.act, c("na.omit", "na.exclude", "na.fail",
+  10: stop(mstyle$stop("Unknown 'na.action' specified under options()."))
+  24: options(na.action = "na.omit")
+  26: options(na.action = na.act)
+  51: if (na.act == "na.omit") {
+  52: out <- list(resid = resid[x$not.na], se = seresid[x$not.na],
+  56: if (na.act == "na.exclude" || na.act == "na.pass") {
+  57: out <- list(resid = resid, se = seresid, z = stresid)
+  60: if (na.act == "na.fail" && any(!x$not.na))
+  63: class(out) <- "list.rma"
+  64: return(out)
+## influence.rma.uni 
+  6: na.act <- getOption("na.action")
+  7: on.exit(options(na.action = na.act), add = TRUE)
+  8: if (!is.element(na.act, c("na.omit", "na.exclude", "na.fail",
+  10: stop(mstyle$stop("Unknown 'na.action' specified under options()."))
+  57: options(na.action = "na.omit")
+  59: options(na.action = na.act)
+  126: options(na.action = "na.omit")
+  128: options(na.action = na.act)
+  143: if (na.act == "na.omit") {
+  144: out <- list(rstudent = inf$rstudent[x$not.na], dffits = inf$dffits[x$not.na],
+  150: out <- list(inf = out)
+  154: out <- c(out, list(ids = x$ids[x$not.na], not.na = x$not.na[x$not.na],
+  157: if (na.act == "na.exclude" || na.act == "na.pass") {
+  158: out <- list(rstudent = inf$rstudent, dffits = inf$dffits,
+  163: out <- list(inf = out)
+  166: out <- c(out, list(ids = x$ids, not.na = x$not.na, is.infl = is.infl))
+  168: out <- c(out, list(tau2 = x$tau2, QE = x$QE, k = x$k, p = x$p,
+  170: if (na.act == "na.fail" && any(!x$not.na))
+  174: class(out) <- c("infl.rma.uni")
+  177: out <- out$inf$cook.d
+  180: out <- out$dfbs
+  182: if (na.act == "na.omit") {
+  187: if (na.act == "na.exclude" || na.act == "na.pass") {
+  195: out <- list(resid = resid.f, se = seresid.f, z = stresid.f,
+  197: class(out) <- c("list.rma")
+  203: return(out)
+## cooks.distance.rma.uni 
+  : 
+## dfbetas.rma.uni 
+  : 
+## rstudent.rma.uni 
+  : 

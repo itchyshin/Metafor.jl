@@ -1,0 +1,5 @@
+# Fixed-endpoint CM.EL Hessian reference
+
+Run `Rscript --vanilla test/port/oracle_jlfix14_hessian/generate.R test/port/oracle_jlfix14_hessian/reference.csv` from the repository root with R metafor 5.3-4. The generator uses the archived Hahn and Lao input cells and their pinned R fit endpoints. It evaluates the Hessian of R's own likelihood with four Richardson steps and relative integration tolerance 1e-10. It also evaluates the standard error warning rule using R's Peto reference and this Hessian variance.
+
+For Hahn the archived default differentiation produced an SE near 5.64e-7. At the same endpoint, tighter integration gives about 0.140366. Six and eight Richardson steps with relative tolerance 1e-12 give the same result to the displayed precision. Lao's SE moves from about 0.322354 to 0.323452. Its tight result is likewise stable in the diagnostic range. The original fixtures and the Julia comparisons for coefficients and variance components are unchanged. The SE comparison uses its existing tolerance with the reference for the tight calculation.

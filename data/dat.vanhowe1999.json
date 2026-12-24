@@ -1,0 +1,76 @@
+{
+  "name": "dat.vanhowe1999",
+  "title": "Studies on the Association between Circumcision and HIV Infection",
+  "description": "Results from 33 studies examining the association between male circumcision and HIV infection.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.vanhowe1999.csv",
+  "nrow": 33,
+  "ncol": 6,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study author",
+      "n_missing": 0
+    },
+    {
+      "name": "category",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study type (high-risk group, partner study, or population survey)",
+      "n_missing": 0
+    },
+    {
+      "name": "non.pos",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of non-circumcised HIV positive cases",
+      "n_missing": 0
+    },
+    {
+      "name": "non.neg",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of non-circumcised HIV negative cases",
+      "n_missing": 0
+    },
+    {
+      "name": "cir.pos",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of circumcised HIV positive cases",
+      "n_missing": 0
+    },
+    {
+      "name": "cir.neg",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of circumcised HIV negative cases",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "epidemiology", "odds ratios"],
+  "details": "The 33 studies provide data in terms of 2x2 tables in the form:\n| HIV positive | HIV negative\nnon-circumcised | non.pos | non.neg\ncircumcised | cir.pos | cir.neg\nThe goal of the meta-analysis was to examine if the risk of an HIV infection differs between non-circumcised versus circumcised men.\n\nThe dataset is interesting because it can be used to illustrate the difference between naively pooling results by summing up the counts across studies and then computing the odds ratio based on the aggregated table (as was done by Van Howe, 1999) and conducting a proper meta-analysis (as illustrated by O'Farrell & Egger, 2000). In fact, a proper meta-analysis shows that the HIV infection risk is on average higher in non-circumcised men, which is the opposite of what the naive pooling approach yields (which makes this an illustration of Simpson's paradox).",
+  "source": "Van Howe, R. S. (1999). Circumcision and HIV infection: Review of the literature and meta-analysis. International Journal of STD & AIDS, 10(1), 8–16. https://doi.org/10.1258/0956462991913015",
+  "source_rd": "\\source{\n   Van Howe, R. S. (1999). Circumcision and HIV infection: Review of the literature and meta-analysis. \\emph{International Journal of STD & AIDS}, \\bold{10}(1), 8--16. \\verb{https://doi.org/10.1258/0956462991913015}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

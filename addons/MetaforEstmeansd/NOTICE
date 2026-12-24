@@ -1,0 +1,16 @@
+MetaforEstmeansd: optional add-on for Metafor
+
+Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (the Julia translation)
+Licensed under the GNU General Public License, version 3 or later (GPL-3.0-or-later). The full text is in LICENSE.
+
+This package is a Julia translation of functions of the R package estmeansd 1.0.1 by Sean McGrath, XiaoFei Zhao,
+Russell Steele and Andrea Benedetti (licence GPL (>= 3)): qe.mean.sd, qe.fit, set.qe.fit.control, get.mean.sd,
+bc.mean.sd, get.location.scale.shape, find.lambda, mln.mean.sd and their helpers. Method references:
+McGrath S, Zhao X, Steele R, Thombs BD, Benedetti A (2020). Estimating the sample mean and standard deviation from
+commonly reported quantiles in meta-analysis. Statistical Methods in Medical Research 29(9):2520-2537.
+
+It is kept apart from the package Metafor on purpose: Metafor is licensed GPL-2.0-only (it contains translations of
+code that is GPL-2 only, for example Rsolnp and metaBLUE), and GPL-3.0-or-later code cannot be combined with
+GPL-2.0-only code into one distributed work. The owners decided this on 2026-12-02. At run time the add-on calls
+Metafor's own optimisers and random number generator (translations of R's L-BFGS-B, Brent, Nelder-Mead and
+nlminb, and of R's Mersenne-Twister and inversion).

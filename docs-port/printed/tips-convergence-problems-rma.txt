@@ -1,0 +1,179 @@
+#MIXED
+# fit
+
+
+Random-Effects Model (k = 12; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0159 (SE = 0.0314)
+tau (square root of estimated tau^2 value):      0.1259
+I^2 (total heterogeneity / total variability):   21.05%
+H^2 (total variability / sampling variability):  1.27
+
+Test for Heterogeneity:
+Q(df = 11) = 15.7419, p-val = 0.1510
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.4256  0.0799  5.3271  <.0001  0.2690  0.5823  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+0.015853572097106236 [0.4256461496194386] [0.07990144402849829]
+
+# fit_init
+
+
+Random-Effects Model (k = 12; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0159 (SE = 0.0314)
+tau (square root of estimated tau^2 value):      0.1259
+I^2 (total heterogeneity / total variability):   21.05%
+H^2 (total variability / sampling variability):  1.27
+
+Test for Heterogeneity:
+Q(df = 11) = 15.7419, p-val = 0.1510
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.4256  0.0799  5.3272  <.0001  0.2690  0.5823  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_step
+
+
+Random-Effects Model (k = 12; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0159 (SE = 0.0314)
+tau (square root of estimated tau^2 value):      0.1260
+I^2 (total heterogeneity / total variability):   21.06%
+H^2 (total variability / sampling variability):  1.27
+
+Test for Heterogeneity:
+Q(df = 11) = 15.7419, p-val = 0.1510
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.4256  0.0799  5.3265  <.0001  0.2690  0.5823  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_tight
+
+
+Random-Effects Model (k = 12; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0159 (SE = 0.0314)
+tau (square root of estimated tau^2 value):      0.1259
+I^2 (total heterogeneity / total variability):   21.05%
+H^2 (total variability / sampling variability):  1.27
+
+Test for Heterogeneity:
+Q(df = 11) = 15.7419, p-val = 0.1510
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.4256  0.0799  5.3273  <.0001  0.2690  0.5822  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_pm
+
+
+Random-Effects Model (k = 12; tau^2 estimator: PM)
+
+tau^2 (estimated amount of total heterogeneity): 0.0322 (SE = 0.0403)
+tau (square root of estimated tau^2 value):      0.1794
+I^2 (total heterogeneity / total variability):   35.13%
+H^2 (total variability / sampling variability):  1.54
+
+Test for Heterogeneity:
+Q(df = 11) = 15.7419, p-val = 0.1510
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.4147  0.0887  4.6740  <.0001  0.2408  0.5887  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_mv
+
+
+Multivariate Meta-Analysis Model (k = 12; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed  factor 
+sigma^2    0.0159  0.1259     12     no      id 
+
+Test for Heterogeneity:
+Q(df = 11) = 15.7419, p-val = 0.1510
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.4256  0.0799  5.3273  <.0001  0.2690  0.5822  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_nm
+
+
+Multivariate Meta-Analysis Model (k = 12; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed  factor 
+sigma^2    0.0159  0.1259     12     no      id 
+
+Test for Heterogeneity:
+Q(df = 11) = 15.7419, p-val = 0.1510
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.4256  0.0799  5.3269  <.0001  0.2690  0.5823  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# prof
+
+   tau2        ll
+1  0.00 -2.912971
+2  0.01 -2.809335
+3  0.02 -2.801847
+4  0.03 -2.851329
+5  0.04 -2.936313
+6  0.05 -3.044044
+7  0.06 -3.166504
+8  0.07 -3.298446
+9  0.08 -3.436331
+10 0.09 -3.577717
+11 0.10 -3.720892
+

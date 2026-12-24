@@ -1,0 +1,110 @@
+{
+  "name": "dat.spooner2002",
+  "title": "Studies on Nedocromil Sodium for Preventing Exercise-Induced Bronchoconstriction",
+  "description": "Results from 17 trials, 11 studies in children and 6 studies in adults, reporting the maximum fall in the forced expiratory volume in 1 second (FEV_1) over the course of follow-up, expressed as a percentage.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.spooner2002.csv",
+  "nrow": 17,
+  "ncol": 10,
+  "columns": [
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "first author",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "year of publication",
+      "n_missing": 0
+    },
+    {
+      "name": "Ne",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of participants in nedocromil sodium group",
+      "n_missing": 0
+    },
+    {
+      "name": "Me",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "maximum fall in the FEV_1 (nedocromil sodium)",
+      "n_missing": 0
+    },
+    {
+      "name": "Se",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard deviation (nedocromil sodium)",
+      "n_missing": 0
+    },
+    {
+      "name": "Nc",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of participants in placebo group",
+      "n_missing": 0
+    },
+    {
+      "name": "Mc",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "maximum fall in the FEV_1 (placebo)",
+      "n_missing": 0
+    },
+    {
+      "name": "Sc",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard deviation (placebo)",
+      "n_missing": 0
+    },
+    {
+      "name": "agegroup",
+      "r_class": "factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "age group (children or adults)",
+      "n_missing": 0,
+      "levels": ["Children", "Adults"],
+      "ordered": false
+    },
+    {
+      "name": "order",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "order of studies in Table 1.1 in the Cochrane review",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "pulmonology", "raw mean differences", "subgroup analysis"],
+  "details": "Spooner et al. (2002) conducted a Cochrane review comparing nedocromil sodium (experimental treatment) with placebo (control) for preventing exercise-induced bronchoconstriction. Primary outcome was the maximum fall in the forced expiratory volume in 1 second (FEV_1) over the course of follow-up, expressed as a percentage. This outcome is available for 17 studies, 11 studies in children and 6 studies in adults. For each study, the mean value, standard deviation, and sample size are reported for both the experimental and control group. The authors conducted a random-effects meta-analysis with the mean difference as effect measure, i.e.\\ mean value in the nedocromil sodium group minus mean value in the placebo group.\n\nThis data set is used as an example in Schwarzer et al. (2015).",
+  "source": "Spooner, C., Saunders, L. D., & Rowe, B. H. (2002). Nedocromil sodium for preventing exercise‐induced bronchoconstriction. Cochrane Database of Systematic Reviews, 1, CD001183. https://doi.org/10.1002/14651858.CD001183",
+  "source_rd": "\\source{\n   Spooner, C., Saunders, L. D., & Rowe, B. H. (2002). Nedocromil sodium for preventing exercise‐induced bronchoconstriction. \\emph{Cochrane Database of Systematic Reviews}, \\bold{1}, CD001183. \\verb{https://doi.org/10.1002/14651858.CD001183}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

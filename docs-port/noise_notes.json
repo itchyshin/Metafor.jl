@@ -1,0 +1,136 @@
+{
+ "Matreg": {
+  "text": "matreg(nearpd = TRUE) on the ill-conditioned matrix used for the Julia cases (n = 100): R's own coefficient moves by up to 0.268 absolute (5.5e-9 relative) when every off-diagonal is changed by 1e-14 relative (3 seeds, three placements), and by 0.49 at 1e-8; vcov moves by 1.1e-8 relative. The recorded gaps are 0.2116 absolute (4.5e-9 relative) for the coefficient and 9.0e-9 relative for vcov. Changing only R[1,2] moves it just 2.4e-7, so the size depends on where the change is placed. Printed-text cases stay failures.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), section R-side measurements, first row; R script and output no. 01 in the project's evidence folder for that day."
+ },
+ "matreg": {
+  "text": "matreg(nearpd = TRUE) on the ill-conditioned matrix used for the Julia cases (n = 100): R's own coefficient moves by up to 0.268 absolute (5.5e-9 relative) when every off-diagonal is changed by 1e-14 relative (3 seeds, three placements), and by 0.49 at 1e-8; vcov moves by 1.1e-8 relative. The recorded gaps are 0.2116 absolute (4.5e-9 relative) for the coefficient and 9.0e-9 relative for vcov. Changing only R[1,2] moves it just 2.4e-7, so the size depends on where the change is placed. Printed-text cases stay failures.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), section R-side measurements, first row; R script and output no. 01 in the project's evidence folder for that day."
+ },
+ "matreg_confint": {
+  "text": "matreg(nearpd = TRUE) on the ill-conditioned matrix used for the Julia cases (n = 100): R's own coefficient moves by up to 0.268 absolute (5.5e-9 relative) when every off-diagonal is changed by 1e-14 relative (3 seeds, three placements), and by 0.49 at 1e-8; vcov moves by 1.1e-8 relative. The recorded gaps are 0.2116 absolute (4.5e-9 relative) for the coefficient and 9.0e-9 relative for vcov. Changing only R[1,2] moves it just 2.4e-7, so the size depends on where the change is placed. Printed-text cases stay failures.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), section R-side measurements, first row; R script and output no. 01 in the project's evidence folder for that day."
+ },
+ "matreg_print": {
+  "text": "matreg(nearpd = TRUE) on the ill-conditioned matrix used for the Julia cases (n = 100): R's own coefficient moves by up to 0.268 absolute (5.5e-9 relative) when every off-diagonal is changed by 1e-14 relative (3 seeds, three placements), and by 0.49 at 1e-8; vcov moves by 1.1e-8 relative. The recorded gaps are 0.2116 absolute (4.5e-9 relative) for the coefficient and 9.0e-9 relative for vcov. Changing only R[1,2] moves it just 2.4e-7, so the size depends on where the change is placed. Printed-text cases stay failures.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), section R-side measurements, first row; R script and output no. 01 in the project's evidence folder for that day."
+ },
+ "matreg_summary": {
+  "text": "matreg(nearpd = TRUE) on the ill-conditioned matrix used for the Julia cases (n = 100): R's own coefficient moves by up to 0.268 absolute (5.5e-9 relative) when every off-diagonal is changed by 1e-14 relative (3 seeds, three placements), and by 0.49 at 1e-8; vcov moves by 1.1e-8 relative. The recorded gaps are 0.2116 absolute (4.5e-9 relative) for the coefficient and 9.0e-9 relative for vcov. Changing only R[1,2] moves it just 2.4e-7, so the size depends on where the change is placed. Printed-text cases stay failures.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), section R-side measurements, first row; R script and output no. 01 in the project's evidence folder for that day."
+ },
+ "matreg_coef": {
+  "text": "matreg(nearpd = TRUE) on the ill-conditioned matrix used for the Julia cases (n = 100): R's own coefficient moves by up to 0.268 absolute (5.5e-9 relative) when every off-diagonal is changed by 1e-14 relative (3 seeds, three placements), and by 0.49 at 1e-8; vcov moves by 1.1e-8 relative. The recorded gaps are 0.2116 absolute (4.5e-9 relative) for the coefficient and 9.0e-9 relative for vcov. Changing only R[1,2] moves it just 2.4e-7, so the size depends on where the change is placed. Printed-text cases stay failures.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), section R-side measurements, first row; R script and output no. 01 in the project's evidence folder for that day."
+ },
+ "matreg_vcov": {
+  "text": "matreg(nearpd = TRUE) on the ill-conditioned matrix used for the Julia cases (n = 100): R's own coefficient moves by up to 0.268 absolute (5.5e-9 relative) when every off-diagonal is changed by 1e-14 relative (3 seeds, three placements), and by 0.49 at 1e-8; vcov moves by 1.1e-8 relative. The recorded gaps are 0.2116 absolute (4.5e-9 relative) for the coefficient and 9.0e-9 relative for vcov. Changing only R[1,2] moves it just 2.4e-7, so the size depends on where the change is placed. Printed-text cases stay failures.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), section R-side measurements, first row; R script and output no. 01 in the project's evidence folder for that day."
+ },
+ "fitted": {
+  "text": "rma.glmm UM.FS optimiser end point: R's own beta moves by 9e-5 with another lme4 optimiser setting; with one count changed by 1e-12 R's UM.FS result moves by 0.9e-5 to 3.0e-5, the size of the gap (bcg odds ratio: Julia -0.7450010, R -0.7450233, 3.0e-5 relative; the package's tau2 differs by 9.0e-6, deviance by 1.2e-4). Against R's tightened optimum, the package is 3.1e-6 away and R's default 1.9e-5 away; the spread of R's tightened refits is 4.4e-6. This covers UM.FS fits only: for UM.RS, R moves by just 7e-8 and the note would not apply.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, glmm rows; R script and output no. glmm-optimum report in the project's evidence folder for that day."
+ },
+ "residuals": {
+  "text": "rma.glmm UM.FS optimiser end point: R's own beta moves by 9e-5 with another lme4 optimiser setting; with one count changed by 1e-12 R's UM.FS result moves by 0.9e-5 to 3.0e-5, the size of the gap (bcg odds ratio: Julia -0.7450010, R -0.7450233, 3.0e-5 relative; the package's tau2 differs by 9.0e-6, deviance by 1.2e-4). Against R's tightened optimum, the package is 3.1e-6 away and R's default 1.9e-5 away; the spread of R's tightened refits is 4.4e-6. This covers UM.FS fits only: for UM.RS, R moves by just 7e-8 and the note would not apply.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, glmm rows; R script and output no. glmm-optimum report in the project's evidence folder for that day."
+ },
+ "EmmGrid": {
+  "text": "rma.glmm UM.FS optimiser end point: R's own beta moves by 9e-5 with another lme4 optimiser setting; with one count changed by 1e-12 R's UM.FS result moves by 0.9e-5 to 3.0e-5, the size of the gap (bcg odds ratio: Julia -0.7450010, R -0.7450233, 3.0e-5 relative; the package's tau2 differs by 9.0e-6, deviance by 1.2e-4). Against R's tightened optimum, the package is 3.1e-6 away and R's default 1.9e-5 away; the spread of R's tightened refits is 4.4e-6. This covers UM.FS fits only: for UM.RS, R moves by just 7e-8 and the note would not apply.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, glmm rows; R script and output no. glmm-optimum report in the project's evidence folder for that day."
+ },
+ "EmmSummary": {
+  "text": "rma.glmm UM.FS optimiser end point: R's own beta moves by 9e-5 with another lme4 optimiser setting; with one count changed by 1e-12 R's UM.FS result moves by 0.9e-5 to 3.0e-5, the size of the gap (bcg odds ratio: Julia -0.7450010, R -0.7450233, 3.0e-5 relative; the package's tau2 differs by 9.0e-6, deviance by 1.2e-4). Against R's tightened optimum, the package is 3.1e-6 away and R's default 1.9e-5 away; the spread of R's tightened refits is 4.4e-6. This covers UM.FS fits only: for UM.RS, R moves by just 7e-8 and the note would not apply.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, glmm rows; R script and output no. glmm-optimum report in the project's evidence folder for that day."
+ },
+ "emmprep": {
+  "text": "rma.glmm UM.FS optimiser end point: R's own beta moves by 9e-5 with another lme4 optimiser setting; with one count changed by 1e-12 R's UM.FS result moves by 0.9e-5 to 3.0e-5, the size of the gap (bcg odds ratio: Julia -0.7450010, R -0.7450233, 3.0e-5 relative; the package's tau2 differs by 9.0e-6, deviance by 1.2e-4). Against R's tightened optimum, the package is 3.1e-6 away and R's default 1.9e-5 away; the spread of R's tightened refits is 4.4e-6. This covers UM.FS fits only: for UM.RS, R moves by just 7e-8 and the note would not apply.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, glmm rows; R script and output no. glmm-optimum report in the project's evidence folder for that day."
+ },
+ "emmeans": {
+  "text": "rma.glmm UM.FS optimiser end point: R's own beta moves by 9e-5 with another lme4 optimiser setting; with one count changed by 1e-12 R's UM.FS result moves by 0.9e-5 to 3.0e-5, the size of the gap (bcg odds ratio: Julia -0.7450010, R -0.7450233, 3.0e-5 relative; the package's tau2 differs by 9.0e-6, deviance by 1.2e-4). Against R's tightened optimum, the package is 3.1e-6 away and R's default 1.9e-5 away; the spread of R's tightened refits is 4.4e-6. This covers UM.FS fits only: for UM.RS, R moves by just 7e-8 and the note would not apply.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, glmm rows; R script and output no. glmm-optimum report in the project's evidence folder for that day."
+ },
+ "head_list_rma": {
+  "text": "rma.glmm UM.FS optimiser end point: R's own beta moves by 9e-5 with another lme4 optimiser setting; with one count changed by 1e-12 R's UM.FS result moves by 0.9e-5 to 3.0e-5, the size of the gap (bcg odds ratio: Julia -0.7450010, R -0.7450233, 3.0e-5 relative; the package's tau2 differs by 9.0e-6, deviance by 1.2e-4). Against R's tightened optimum, the package is 3.1e-6 away and R's default 1.9e-5 away; the spread of R's tightened refits is 4.4e-6. This covers UM.FS fits only: for UM.RS, R moves by just 7e-8 and the note would not apply.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, glmm rows; R script and output no. glmm-optimum report in the project's evidence folder for that day."
+ },
+ "addpoly_predict": {
+  "text": "rma.glmm UM.FS optimiser end point: R's own beta moves by 9e-5 with another lme4 optimiser setting; with one count changed by 1e-12 R's UM.FS result moves by 0.9e-5 to 3.0e-5, the size of the gap (bcg odds ratio: Julia -0.7450010, R -0.7450233, 3.0e-5 relative; the package's tau2 differs by 9.0e-6, deviance by 1.2e-4). Against R's tightened optimum, the package is 3.1e-6 away and R's default 1.9e-5 away; the spread of R's tightened refits is 4.4e-6. This covers UM.FS fits only: for UM.RS, R moves by just 7e-8 and the note would not apply.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, glmm rows; R script and output no. glmm-optimum report in the project's evidence folder for that day."
+ },
+ "addpoly_rma": {
+  "text": "rma.glmm UM.FS optimiser end point: R's own beta moves by 9e-5 with another lme4 optimiser setting; with one count changed by 1e-12 R's UM.FS result moves by 0.9e-5 to 3.0e-5, the size of the gap (bcg odds ratio: Julia -0.7450010, R -0.7450233, 3.0e-5 relative; the package's tau2 differs by 9.0e-6, deviance by 1.2e-4). Against R's tightened optimum, the package is 3.1e-6 away and R's default 1.9e-5 away; the spread of R's tightened refits is 4.4e-6. This covers UM.FS fits only: for UM.RS, R moves by just 7e-8 and the note would not apply.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, glmm rows; R script and output no. glmm-optimum report in the project's evidence folder for that day."
+ },
+ "profile_rma_ls": {
+  "text": "rma.ls profile grid (bcg, scale = ~ ablat; profile alpha = 1 and 2): under random relative jitter of 1e-14 to 1e-10 (20 seeds each) R's first grid point moves by 5.1e-3 (alpha 1) and 1.6e-4 (alpha 2), and its numerical-Hessian se.alpha by 2.0e-3 (8.5e-4 relative, the same size at 1e-14 and 1e-10, so it is a noise floor). The gaps are 3.6e-3 and 1.1e-4 (se.alpha: 1.4 times the gap). Caution: an older single-element jitter (yi[1] + 1e-12) moved R by less than the gap.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), section R-side measurements, rma.ls profile row; R script and output no. 05 in the project's evidence folder for that day."
+ },
+ "profile_selmodel": {
+  "text": "selmodel profile (FE model, bcg RR, negexp, steps = 3): under random relative jitter of 1e-14 to 1e-10 (20 seeds each) R's se.delta moves by 6.4e-3 absolute (4.0e-3 relative) and its grid by 0.0166, against gaps of 2.6e-3 (se.delta 1.59024 in R, 1.58762 here) and 3.4e-3 (grid). The estimate of delta is near the boundary (0.0018) on a flat likelihood. Caution: R with a tightened optimiser did not converge, and an older single-element jitter was not recorded for this case.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), section R-side measurements, selmodel profile row; R script and output no. 06 in the project's evidence folder for that day."
+ },
+ "baujat": {
+  "text": "rma.uni with moderators (case uM2): R moves by 2.0e-10 under the 1e-12 jitter against a gap of 4.9e-11; the gap is 1.0e-10 to 1.1e-9 relative against a bound of 1e-10, on an ill-conditioned uncentred year.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, plot-data row; R script and output no. plot-data record in the project's evidence folder for that day."
+ },
+ "plot_rma": {
+  "text": "rma.uni with moderators (case mods2): R moves by 1.3e-10 under the 1e-12 jitter against a gap of 6.0e-11; the gap is about 1e-10 relative on an ill-conditioned uncentred year.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, plot-data row; R script and output no. plot-data record in the project's evidence folder for that day."
+ },
+ "plot_selmodel": {
+  "text": "selmodel plot, case negexp-ci-wald: R moves by 2.2e-7 under the 1e-12 jitter against a gap of 1.77e-7 (1.06e-6 relative).",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, plot-data row; R script and output no. plot-data record in the project's evidence folder for that day."
+ },
+ "hatvalues": {
+  "text": "bcg with ablat + year, condition number about 4.7e5: against extended-precision arithmetic R's error is 1.35e-12 and this package's 8.3e-13; the case's relative gap is 8.4e-8. For three rma.mv cases R's Cook's distance moves by 1.1e-8 relative for a last-bit change in one outcome, more than the gap.",
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, hatvalues row; R script and output no. influence-bias record in the project's evidence folder for that day."
+ },
+ "SummaryRma": {
+  "text": [
+   "rma.glmm UM.FS printed digit: the package's tau2 is 0.2949088 against R's 0.2949026 (2.1e-5 relative), so tau prints 0.5431 against 0.5430; with one count changed by 1e-12, R's own tau2 moves by 9.0e-6 and its deviance by 1.2e-4, more than the gap. Printed text is never set aside, so the case stays a failure.",
+   "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, SummaryRma row; R script and output no. fit-prints record in the project's evidence folder for that day."
+  ],
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, SummaryRma row; R script and output no. fit-prints record in the project's evidence folder for that day."
+ },
+ "SummaryRmaX": {
+  "text": [
+   "rma.glmm UM.FS printed digit: the package's tau2 is 0.2949088 against R's 0.2949026 (2.1e-5 relative), so tau prints 0.5431 against 0.5430; with one count changed by 1e-12, R's own tau2 moves by 9.0e-6 and its deviance by 1.2e-4, more than the gap. Printed text is never set aside, so the case stays a failure.",
+   "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, SummaryRma row; R script and output no. fit-prints record in the project's evidence folder for that day."
+  ],
+  "record": "Record: the written evidence note of 9 December 2026 (\"Evidence for the cannot-be-made-Measured names\"), Julia table, SummaryRma row; R script and output no. fit-prints record in the project's evidence folder for that day."
+ },
+ "forest": {
+  "text": "forest, case forest_trace: R's own value moves by 6.17e-11 under the jitter, against a recorded gap of 5.90e-11 (marginal). The forest polygons move by the same 6e-11 at relative 1e-14 and at 1e-12, so this is a conditioning floor and not a response to the size of the jitter.",
+  "record": "Record: the written R-noise evidence note of 10 December 2026, section \"The nine unknowns\". Protocol: a random relative 1e-12 jitter on every non-integer input of the R call, 10 to 20 seeds; R's value counts as moved when it moves by at least the recorded gap. The owner has not yet accepted this all-input protocol."
+ },
+ "regplot": {
+  "text": "regplot, case mvM point ties: R's own value moves by 1.22 under the jitter, against a recorded gap of 0.05. The case regplot.mod.ablat2 was not met at 1e-12 (R moved 6.26e-11 against a gap of 6.27e-11; met at 1e-14 and at 1e-10), and the digits-label case cannot be tested because it is a printing difference; no note is made for those two. The regplot polygons move by the same 6e-11 at 1e-14 and 1e-12, a conditioning floor.",
+  "record": "Record: the written R-noise evidence note of 10 December 2026, section \"The nine unknowns\". Protocol: a random relative 1e-12 jitter on every non-integer input of the R call, 10 to 20 seeds; R's value counts as moved when it moves by at least the recorded gap. The owner has not yet accepted this all-input protocol."
+ },
+ "rtext_regtest": {
+  "text": "rtext_regtest, case consty-vec: the sign of R's z statistic (about 2e-15) flips in 24 of 60 jittered variants, so the printed sign is not stable in R. This is printed text, so the case is still set aside. The case k2-vec-lm was not met: R gives the same error in 30 of 30 runs.",
+  "record": "Record: the written R-noise evidence note of 10 December 2026, section \"The nine unknowns\". Protocol: a random relative 1e-12 jitter on every non-integer input of the R call, 10 to 20 seeds; R's value counts as moved when it moves by at least the recorded gap. The owner has not yet accepted this all-input protocol."
+ },
+ "rtext_profile": {
+  "text": "rtext_profile, case MV-cs-tau2: R's own printed text changes: it prints 0.26894593 in 35 of 60 jittered runs, while the profile grid moves by 4.7e-9 against a recorded gap of 1e-8. This is a cause found in printed text, not a numeric match.",
+  "record": "Record: the written R-noise evidence note of 10 December 2026, section \"The nine unknowns\". Protocol: a random relative 1e-12 jitter on every non-integer input of the R call, 10 to 20 seeds; R's value counts as moved when it moves by at least the recorded gap. The owner has not yet accepted this all-input protocol."
+ },
+ "as_data_frame_anova": {
+  "text": "as_data_frame of anova, case AN_Ls2_a23: R's own value moves by 4.15e-4 under the jitter, against a recorded gap of 6.49e-5.",
+  "record": "Record: the written R-noise evidence note of 10 December 2026, section \"The nine unknowns\". Protocol: a random relative 1e-12 jitter on every non-integer input of the R call, 10 to 20 seeds; R's value counts as moved when it moves by at least the recorded gap. The owner has not yet accepted this all-input protocol."
+ },
+ "update": {
+  "text": "update, case Fls-add-year (a location-scale fit): R's own value moves by 0.049 to 0.058 under the jitter, against a recorded gap of 2.29e-4.",
+  "record": "Record: the written R-noise evidence note of 10 December 2026, section \"J5, Julia\". Protocol: a random relative 1e-12 jitter on every non-integer input of the R call, 10 to 20 seeds; R's value counts as moved when it moves by at least the recorded gap. The owner has not yet accepted this all-input protocol."
+ },
+ "vcov_mat": {
+  "text": "vcov_mat, case V_Ls_fixed: R's own value moves by 3.4e-3 under the jitter, against a recorded gap of 5.83e-4.",
+  "record": "Record: the written R-noise evidence note of 10 December 2026, section \"J5, Julia\". Protocol: a random relative 1e-12 jitter on every non-integer input of the R call, 10 to 20 seeds; R's value counts as moved when it moves by at least the recorded gap. The owner has not yet accepted this all-input protocol."
+ },
+ "as_data_frame_list_confint": {
+  "text": "as_data_frame of a list of confint results: case CI_Ls2, R moves by 1.4e-3 against a gap of 2.3e-7; case CI_Mv, R moves by 1.43e-7 against a gap of 3.54e-8; case CI_Sbeta, R's own value turns NaN in 8 of 10 jittered runs.",
+  "record": "Record: the written R-noise evidence note of 10 December 2026, section \"J5, Julia\". Protocol: a random relative 1e-12 jitter on every non-integer input of the R call, 10 to 20 seeds; R's value counts as moved when it moves by at least the recorded gap. The owner has not yet accepted this all-input protocol."
+ }
+}

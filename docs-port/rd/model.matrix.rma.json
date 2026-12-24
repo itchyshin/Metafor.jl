@@ -1,0 +1,76 @@
+{
+ "topic": "model.matrix.rma",
+ "title": "Extract the Model Matrix from 'rma' Objects",
+ "r_functions": [
+  "model.matrix.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "model_matrix_rma",
+    "r_name": "model.matrix.rma",
+    "signature": "model_matrix_rma(x; asdf=false, na_action=\"na.omit\")"
+   }
+  ]
+ },
+ "description": "Extracts the model matrix out of fitted rma models and returns it.",
+ "usage": [
+  "model_matrix_rma(res)",
+  "model_matrix_rma(res; asdf=true)"
+ ],
+ "arguments": [
+  {
+   "r_name": "object",
+   "native_name": "x",
+   "default": null,
+   "description": "a fitted rma model.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "asdf",
+   "native_name": "asdf",
+   "default": "false",
+   "description": "logical to specify whether the model matrix should be turned into a data frame (the default is false).",
+   "availability": "available",
+   "note": "With asdf=true the result is a NamedTuple of named columns."
+  },
+  {
+   "r_name": "...",
+   "native_name": null,
+   "default": null,
+   "description": "",
+   "availability": "not available yet",
+   "note": "Julia has no catch-all argument here; the one extra option is na_action (below)."
+  },
+  {
+   "r_name": null,
+   "native_name": "na_action",
+   "default": "\"na.omit\"",
+   "description": "how studies with missing values are handled (R's options(na.action)): \"na.omit\" gives the matrix without them, \"na.exclude\" and \"na.pass\" keep their rows, \"na.fail\" raises an error.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [],
+ "value": {
+  "summary": "The model matrix as a Matrix{Float64} (a NamedTuple of named columns when asdf=true). For location-scale models, a NamedTuple (location=..., scale=...).",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_glmm",
+  "rma_mv",
+  "fitted"
+ ],
+ "examples": {
+  "file": "examples/rd/model.matrix.rma.jl",
+  "note": ""
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

@@ -1,0 +1,28 @@
+class: rma.mh rma 
+vcov(fit, type = "obs"): ERROR: Extraction of marginal var-cov matrix not available for objects of this class.
+vcov(fit, type = "fitted"): a 13x13 matrix
+vcov(fit, type = "resid"): ERROR: no applicable method for 'hatvalues' applied to an object of class "c('rma.mh', 'rma')"
+vcov(fit, type = "fixed"): a 1x1 matrix
+
+--- vcov.rma source (type handling)
+9         stop(mstyle$stop("Unknown 'na.action' specified under options()."))
+11         "obs", "marginal", "fitted", "resid"))
+26             stop(mstyle$stop("Can only extract var-cov matrix of alpha coefficients for location-scale models."))
+32             stop(mstyle$stop("Can only extract var-cov matrix of delta coefficients for selection models."))
+44                 stop(mstyle$stop("Missing values in data."))
+50             stop(mstyle$stop("Extraction of marginal var-cov matrix not available for objects of this class."))
+66     if (type == "resid") {
+68             stop(mstyle$stop("Extraction of var-cov matrix of the residuals not available for objects of this type."))
+70         H <- hatvalues(object, type = "matrix")
+
+--- methods('hatvalues') registered
+[1] hatvalues.lm*            hatvalues.nls*           hatvalues.rma.mv        
+[4] hatvalues.rma.uni        hatvalues.smooth.spline*
+see '?methods' for accessing help and source code
+
+--- same call on rma.peto, rma.glmm, rma.uni
+peto: ERROR: no applicable method for 'hatvalues' applied to an object of class "c('rma.peto', 'rma')"
+glmm: ERROR: no applicable method for 'hatvalues' applied to an object of class "c('rma.glmm', 'rma')"
+uni: a 13x13 matrix
+
+--- the 'resid' documentation line

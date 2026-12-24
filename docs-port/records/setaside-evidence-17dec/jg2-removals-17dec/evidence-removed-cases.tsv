@@ -1,0 +1,6 @@
+# Cases whose set-aside entry is retired because the case matches R in the rerun of 17 Dec 2026. old = run behind the published record (lanes/<lane>/prev/<file>), new = rerun (lanes/<lane>/<file>); same oracle and tolerance.
+# sha256 predconf/prev/results-jl-predict-confint-allclasses.json 28cca2429d1afa70fe4c609540cb44460610603e74367ac50a85e4ac48f0d3fa
+# sha256 predconf/results-jl-predict-confint-allclasses.json 7e9a98fe9912b042ff7efeffe05666e4356ae78f751de17dc4259ccfcdc9dc0d
+name	record	case	old_rule	old_result	old_first_difference	new_result	new_max_rel_gap	results_file
+coef	coef_fresh	coef/GL_umfs	R4	fail	coef numbers (kind B) v[1]: got -0.7450132776944893, R -0.7450233255255426 (abs gap 1.0047831053294765e-5, rel 1.348659929030676e-5)	match	0.0	predconf/results-jl-predict-confint-allclasses.json
+coef	coef_fresh	coef/GL_umfs_t	R4	fail	coef numbers (kind B) v[1]: got -0.7450132776944893, R -0.7450233255255426 (abs gap 1.0047831053294765e-5, rel 1.348659929030676e-5)	match	0.0	predconf/results-jl-predict-confint-allclasses.json

@@ -1,0 +1,297 @@
+{
+ "topic": "to.long",
+ "title": "Convert Data from Vector to Long Format",
+ "r_functions": [
+  "to.long"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "to_long",
+    "r_name": "to.long",
+    "signature": "to_long(measure=nothing; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing, x1i=nothing, x2i=nothing, t1i=nothing, t2i=nothing, m1i=nothing, m2i=nothing, sd1i=nothing, sd2i=nothing, xi=nothing, mi=nothing, ri=nothing, ti=nothing, sdi=nothing, ni=nothing, data=nothing, slab=nothing, subset=nothing, add=0.5, to=\"none\", drop00=false, vlong=false, append=true, var_names=nothing, na_action=\"na.omit\")"
+   }
+  ]
+ },
+ "description": "Converts summary data that come as vectors into the matching long format.",
+ "usage": [
+  "to_long(measure=nothing; ai=nothing, bi=nothing, ci=nothing, di=nothing, n1i=nothing, n2i=nothing, x1i=nothing, x2i=nothing, t1i=nothing, t2i=nothing, m1i=nothing, m2i=nothing, sd1i=nothing, sd2i=nothing, xi=nothing, mi=nothing, ri=nothing, ti=nothing, sdi=nothing, ni=nothing, data=nothing, slab=nothing, subset=nothing, add=0.5, to=\"none\", drop00=false, vlong=false, append=true, var_names=nothing, na_action=\"na.omit\")"
+ ],
+ "arguments": [
+  {
+   "r_name": "measure",
+   "native_name": "measure",
+   "default": "nothing",
+   "description": "a character string to specify the effect size measure corresponding to the summary data supplied. See Details and the documentation of the escalc function for possible options. Given as the first positional argument.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ai",
+   "native_name": "ai",
+   "default": "nothing",
+   "description": "vector with the 2×2 table frequencies (upper left cell). (Vector, or a Symbol naming a column of data)",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "bi",
+   "native_name": "bi",
+   "default": "nothing",
+   "description": "vector with the 2×2 table frequencies (upper right cell).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ci",
+   "native_name": "ci",
+   "default": "nothing",
+   "description": "vector with the 2×2 table frequencies (lower left cell).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "di",
+   "native_name": "di",
+   "default": "nothing",
+   "description": "vector with the 2×2 table frequencies (lower right cell).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "n1i",
+   "native_name": "n1i",
+   "default": "nothing",
+   "description": "vector with the group sizes or row totals (first group/row).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "n2i",
+   "native_name": "n2i",
+   "default": "nothing",
+   "description": "vector with the group sizes or row totals (second group/row).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "x1i",
+   "native_name": "x1i",
+   "default": "nothing",
+   "description": "vector with the number of events (first group).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "x2i",
+   "native_name": "x2i",
+   "default": "nothing",
+   "description": "vector with the number of events (second group).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "t1i",
+   "native_name": "t1i",
+   "default": "nothing",
+   "description": "vector with the total person-times (first group).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "t2i",
+   "native_name": "t2i",
+   "default": "nothing",
+   "description": "vector with the total person-times (second group).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "m1i",
+   "native_name": "m1i",
+   "default": "nothing",
+   "description": "vector with the means (first group or time point).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "m2i",
+   "native_name": "m2i",
+   "default": "nothing",
+   "description": "vector with the means (second group or time point).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "sd1i",
+   "native_name": "sd1i",
+   "default": "nothing",
+   "description": "vector with the standard deviations (first group or time point).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "sd2i",
+   "native_name": "sd2i",
+   "default": "nothing",
+   "description": "vector with the standard deviations (second group or time point).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "xi",
+   "native_name": "xi",
+   "default": "nothing",
+   "description": "vector with the frequencies of the event of interest.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "mi",
+   "native_name": "mi",
+   "default": "nothing",
+   "description": "vector with the frequencies of the complement of the event of interest or the group means.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ri",
+   "native_name": "ri",
+   "default": "nothing",
+   "description": "vector with the raw correlation coefficients.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ti",
+   "native_name": "ti",
+   "default": "nothing",
+   "description": "vector with the total person-times.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "sdi",
+   "native_name": "sdi",
+   "default": "nothing",
+   "description": "vector with the standard deviations.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ni",
+   "native_name": "ni",
+   "default": "nothing",
+   "description": "vector with the sample/group sizes.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "data",
+   "native_name": "data",
+   "default": "nothing",
+   "description": "optional data frame containing the variables given to the arguments above (a NamedTuple of columns, a DataFrame or an RFrame).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "slab",
+   "native_name": "slab",
+   "default": "nothing",
+   "description": "optional vector with labels for the studies.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "subset",
+   "native_name": "subset",
+   "default": "nothing",
+   "description": "optional (logical or numeric) vector to specify the subset of studies that should included in the data frame returned by the function (numeric positions are 1-based, as in R).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "add",
+   "native_name": "add",
+   "default": "0.5",
+   "description": "see the documentation of the escalc function.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "to",
+   "native_name": "to",
+   "default": "\"none\"",
+   "description": "see the documentation of the escalc function.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "drop00",
+   "native_name": "drop00",
+   "default": "false",
+   "description": "see the documentation of the escalc function.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "vlong",
+   "native_name": "vlong",
+   "default": "false",
+   "description": "optional logical whether a very long format should be used (only relevant for 2×2 or 1×2 table data).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "append",
+   "native_name": "append",
+   "default": "true",
+   "description": "logical to specify whether the data frame specified via the data argument (if one has been specified) should be returned together with the long format data (the default is true). Can also be a character or numeric vector to specify which variables from data to append (numeric positions are 1-based).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "var.names",
+   "native_name": "var_names",
+   "default": "nothing",
+   "description": "optional character vector with variable names (the length depends on the data type). If unspecified, the function sets appropriate variable names by default.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": null,
+   "native_name": "na_action",
+   "default": "\"na.omit\"",
+   "description": "how studies with missing values are handled (\"na.omit\", \"na.exclude\", \"na.pass\" or \"na.fail\"); this replaces R's global option getOption(\"na.action\").",
+   "availability": "available",
+   "note": "Julia only."
+  }
+ ],
+ "details": [
+  "The escalc function describes many effect size measures, all computable in a meta-analysis. The summary data behind those measures usually sit in vectors, each element belonging to one study. From these vectors, the to_long function then constructs a long format dataset containing the same information.",
+  "For example, in various fields (such as the health and medical sciences), the response variable measured is often dichotomous (binary), so that the data from a study comparing two different groups can be expressed in terms of a 2×2 table, such as:\n\n|         | outcome 1 | outcome 2 | total |\n|---------|-----------|-----------|-------|\n| group 1 | ai | bi | n1i |\n| group 2 | ci | di | n2i |",
+  "Here ai, bi, ci, and di are the cell frequencies (i.e., how many individuals fall into a given category), while n1i and n2i hold the row totals (i.e., the sizes of the groups).",
+  "To give the cell frequencies of $k$ such 2×2 tables, use arguments ai, bi, ci, and di (or alternatively ai, ci, n1i, and n2i). Out of these, the function produces the matching long format dataset. Set the measure argument to an effect size measure computable from data of this kind, for instance \"RR\", \"OR\", \"RD\" (which specific measure is chosen does not matter, as long as it fits the supplied summary data). Further details on the available data format types are in the escalc documentation.",
+  "For data of this type, the long format has two rows per study and the following variables. A factor named study by default identifies the study. A dummy variable named group by default, coded as 1 and 2, identifies the group. Two variables, out1 and out2 by default, count the individuals with outcome 1 and outcome 2. With vlong=true, the long format has four rows per study instead. Its variables are the study factor (named study by default), the group dummy variable (named group by default, with codes 1 and 2), as well as a dummy variable for the outcome (named outcome by default, with codes 1 and 2), and the frequency of the corresponding outcome (named freq by default).",
+  "Use the var_names argument to change the default variable names. It must have the appropriate length for the data type.",
+  "The examples below show how to use this function."
+ ],
+ "value": {
+  "summary": "A data frame (an RFrame) with either $k$, $2 \\times k$, or $4 \\times k$ rows and an appropriate number of columns (depending on the data type) with the data in long format. If append=true and a data frame was specified via the data argument, then the data in long format are appended to the original data frame (with rows repeated an appropriate number of times).",
+  "fields": []
+ },
+ "sections": [],
+ "note": null,
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "escalc",
+  "to_table"
+ ],
+ "examples": {
+  "file": "examples/rd/to.long.jl",
+  "note": "The examples of the R help page, translated line by line."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

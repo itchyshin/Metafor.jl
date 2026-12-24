@@ -1,0 +1,116 @@
+{
+  "name": "dat.fine1993",
+  "title": "Studies on Radiation Therapy with or without Adjuvant Chemotherapy in Patients with Malignant Gliomas",
+  "description": "Results from 17 trials comparing post-operative radiation therapy with and without adjuvant chemotherapy in patients with malignant gliomas.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.fine1993.csv",
+  "nrow": 17,
+  "ncol": 11,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study number",
+      "n_missing": 0
+    },
+    {
+      "name": "nei",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "sample size in the experimental group receiving radiotherapy plus adjuvant chemotherapy",
+      "n_missing": 0
+    },
+    {
+      "name": "nci",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "sample size in the control group receiving radiotherapy alone",
+      "n_missing": 0
+    },
+    {
+      "name": "e1i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of survivors at 6 months in the experimental group",
+      "n_missing": 1
+    },
+    {
+      "name": "c1i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of survivors at 6 months in the control group",
+      "n_missing": 1
+    },
+    {
+      "name": "e2i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of survivors at 12 months in the experimental group",
+      "n_missing": 0
+    },
+    {
+      "name": "c2i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of survivors at 12 months in the control group",
+      "n_missing": 0
+    },
+    {
+      "name": "e3i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of survivors at 18 months in the experimental group",
+      "n_missing": 1
+    },
+    {
+      "name": "c3i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of survivors at 18 months in the control group",
+      "n_missing": 1
+    },
+    {
+      "name": "e4i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of survivors at 24 months in the experimental group",
+      "n_missing": 0
+    },
+    {
+      "name": "c4i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of survivors at 24 months in the control group",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "oncology", "odds ratios", "longitudinal models"],
+  "details": "The 17 trials report the post-operative survival of patients with malignant gliomas receiving either radiation therapy with adjuvant chemotherapy or radiation therapy alone. Survival was assessed at 6, 12, 18, and 24 months in all but one study (which assessed survival only at 12 and at 24 months).\n\nThe data were reconstructed by Trikalinos and Olkin (2012) based on Table 2 in Fine et al. (1993) and Table 3 in Dear (1994). The data can be used to illustrate how a meta-analysis can be conducted of effect sizes reported at multiple time points using a multivariate model.",
+  "source": "Dear, K. B. G. (1994). Iterative generalized least squares for meta-analysis of survival data at multiple times. Biometrics, 50(4), 989–1002. https://doi.org/10.2307/2533438\n\nTrikalinos, T. A., & Olkin, I. (2012). Meta-analysis of effect sizes reported at multiple time points: A multivariate approach. Clinical Trials, 9(5), 610–620. https://doi.org/10.1177/1740774512453218",
+  "source_rd": "\\source{\n   Dear, K. B. G. (1994). Iterative generalized least squares for meta-analysis of survival data at multiple times. \\emph{Biometrics}, \\bold{50}(4), 989--1002. \\verb{https://doi.org/10.2307/2533438}\n\n   Trikalinos, T. A., & Olkin, I. (2012). Meta-analysis of effect sizes reported at multiple time points: A multivariate approach. \\emph{Clinical Trials}, \\bold{9}(5), 610--620. \\verb{https://doi.org/10.1177/1740774512453218}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

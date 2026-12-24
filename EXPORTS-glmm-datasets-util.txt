@@ -1,0 +1,14 @@
+# glmm, datasets and utilities (Julia): additions for the main module file; that file itself is not edited here.
+# Include order (inside module Metafor), after rma_glmm.jl / uni_methods.jl / print_s5.jl / bias.jl / qqnorm_plot.jl /
+# permutest.jl / robust.jl and the other waves (glmm_methods.jl needs bias.jl's `vif` generic defined first):
+include("glmm_cmel.jl")        # CM.EL math (noncentral hypergeometric, _qagi quadrature, numDeriv Hessian); used by rma_glmm.jl
+include("glmm_methods.jl")     # methods of "rma.glmm": printing/summary, residuals, vif, formula, model_matrix, se, error methods
+include("options_util.jl")        # getmfopt/setmfopt/reporter (checks)/emmprep_args
+include("datasets.jl")    # read_metadat (user-provided CSV export; no data bundled)
+# NOTE: glmm_cmel.jl must be included BEFORE rma_glmm.jl if rma_glmm.jl calls it at load time; it only defines functions
+# (called at run time), so any order before first use works.
+# Names to export:
+export print_rma_glmm, SummaryGlmm, getmfopt, setmfopt, reset_mfopt, set_mfopt_raw, reporter, emmprep_args, emmprep,
+       read_metadat, vif, formula, model_matrix, se, update, simulate, plot, profile
+# (`vif`, `plot`, `profile`, `simulate`, `update`, `formula`, `model_matrix`, `se` are generic stubs created with
+#  `@eval function $nm end` only when not yet defined by another wave; drop duplicates from the export list.)

@@ -1,0 +1,417 @@
+{
+ "Matreg": {
+  "cases": {
+   "matreg_fresh": [
+    "matreg/cor-nearpd"
+   ]
+  },
+  "evidence": [
+   "records/noise-evidence-12dec/jl-matreg-deep-13dec/jitter/evidence-matreg-cor-nearpd.tsv"
+  ],
+  "summary": "Evidence rows: 37 failing element(s) of case matreg/cor-nearpd of the post-fix record matreg_fresh (file id matreg_fresh_13dec; commit b0a18f4, clean export), over 20 seeds plus seed 0 (reproduces the oracle exactly): 27 numeric values with Julia-vs-R gap 6.4e-3 to 3.25e4 (relative 6.6e-10, 1.3e-9 for vb); R's own largest movement under the jitter is 11.2 times the gap at every one. 10 printed lines (print, summary, confint print: the three coefficient lines and the R-squared line) differ only in numbers; R's own text changes at each of these lines in 20 of 20 runs, and every differing printed number is within R's own movement (11 times). No discrete output, error, NA position or bound differs; the summary() crash of the earlier run is fixed, so every compare step ran. Re-measured on 13 Dec 2026 against the values of the post-fix record (results-jl-matreg.json in the evidence folder): the same 37 elements at the same values give an identical evidence table (its record column names the earlier id matreg_fresh). PLATFORM CAVEAT: this measurement holds on the Mac (arm64) build used for the records (Julia 1.13.4) and not on Linux x86_64, where the gap is larger: 1.04e-8 relative (Julia 1.12.6), and R's own movement (about 7.3e-9) is only about 0.7 times that gap (platform note in records/noise-evidence-12dec/jl-matreg-deep-13dec).",
+  "supersedes": "The earlier jitter lane (ju-noise-names-12dec-c1) read this case as not noise: the comparison of summary() had failed with an error in the port (sqrt of the negative error variance), and printed text was classed as not noise although R's own text moved there. Both points are resolved here."
+ },
+ "RmaUni": {
+  "cases": {
+   "rma_uni_fits_fresh": [
+    "U_allocint/fit",
+    "U_allocint/confint",
+    "U_allocint/ranef"
+   ]
+  },
+  "evidence": [
+   "ju-noise-names-12dec-c2/evidence-by-name.tsv"
+  ],
+  "summary": "Evidence rows: 3 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 1.27e-09 to 7.56e-09; R's own largest movement under the jitter 1.9e-09 to 1.13e-08, that is 1.5 times the gap."
+ },
+ "as_data_frame_confint": {
+  "cases": {
+   "as_data_frame_confint_coercion_fresh": [
+    "adf/CI_Mv_s1"
+   ]
+  },
+  "evidence": [
+   "ju-noise-names-12dec-c3/evidence/as_data_frame_confint.tsv",
+   "ju-noise-names-12dec-c2/evidence-by-name.tsv"
+  ],
+  "summary": "Evidence rows: 1 quantity row(s), 20 seeds: values[2] (sigma.1 estimate, R 1.0316e-5): Julia gap abs 3.54e-08 rel 3.43e-03, R moved by abs 1.44e-07 rel 0.0139. 1 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 3.54e-08; R's own largest movement under the jitter 1.52e-07, that is 4.3 times the gap.",
+  "supersedes": "The estimate sits at a variance lower bound (sigma^2.1 = 1.06e-10), which is why R's own value moves so much."
+ },
+ "baujat": {
+  "cases": {
+   "baujat_data_fresh": [
+    "baujat/uM2"
+   ]
+  },
+  "evidence": [
+   "ju-noise-names-12dec-c1/evidence-baujat.tsv"
+  ],
+  "summary": "Evidence rows: 7 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 3.03e-12 to 4.88e-11; R's own largest movement under the jitter 5e-12 to 8.39e-11, that is 1.61 to 1.72 times the gap."
+ },
+ "deltamethod": {
+  "cases": {
+   "deltamethod_fresh": [
+    "deltamethod/edge/zerovar/b-only/o1",
+    "deltamethod/edge/zerovar/b-only/o2"
+   ]
+  },
+  "evidence": [
+   "ju-noise-names-12dec-c0/evidence-DeltaMethod.tsv"
+  ],
+  "summary": "Evidence rows: 2 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 4.99e+09 to 9.43e+10; R's own largest movement under the jitter 1.53e+12 to 1.54e+12, that is 16.3 to 308 times the gap.",
+  "supersedes": "The group record's own sentence calls these two cases 'not R noise' because its earlier check moved a single input; the jitter of 12 December changed every non-integer input, and R's own value (a rounding residue divided by zero) moved by more than the gap."
+ },
+ "forest": {
+  "cases": {
+   "forest_fresh": [
+    "forest.mods2"
+   ]
+  },
+  "evidence": [
+   "ju-noise-names-12dec-c1/evidence-forest.tsv"
+  ],
+  "summary": "Evidence rows: 4 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 4.8e-11 to 5.03e-11; R's own largest movement under the jitter 6.03e-11 to 6.15e-11, that is 1.22 to 1.26 times the gap."
+ },
+ "forest_default_trace": {
+  "cases": {
+   "forest_fresh": [
+    "forest.mods2"
+   ]
+  },
+  "evidence": [
+   "ju-noise-names-12dec-c2/evidence-by-name.tsv"
+  ],
+  "summary": "Evidence rows: 1 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 4.82e-11; R's own largest movement under the jitter 5.78e-11, that is 1.2 times the gap."
+ },
+ "forest_trace": {
+  "cases": {
+   "forest_fresh": [
+    "forest.mods2"
+   ]
+  },
+  "evidence": [
+   "ju-noise-names-12dec-c3/evidence/forest_trace.tsv"
+  ],
+  "summary": "Evidence rows: 5 quantity row(s), 20 seeds: call 6 polygon x element 17968: Julia gap abs 4.8e-11 rel 1.02e-09, R moved by abs 6.35e-11 rel 1.35e-09; call 9 polygon x element 12158: Julia gap abs 5.03e-11 rel 1.02e-09, R moved by abs 6.19e-11 rel 1.26e-09; call 10 polygon x element 19291: Julia gap abs 4.82e-11 rel 1.02e-09, R moved by abs 6.37e-11 rel 1.35e-09; call 12 polygon x element 12387: Julia gap abs 4.91e-11 rel 1.02e-09, R moved by abs 5.87e-11 rel 1.22e-09; case maximum (any polygon element): Julia gap abs 5.9e-11 (recorded case maximum), R moved by abs 9.47e-11."
+ },
+ "hatvalues": {
+  "cases": {
+   "infl_hatvalues_fresh": [
+    "influence-hatvalues-u_bcg_mod2-052"
+   ]
+  },
+  "evidence": [
+   "ju-noise-names-12dec-c0/evidence-hatvalues.tsv"
+  ],
+  "summary": "Evidence rows: 1 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 1.14e-12; R's own largest movement under the jitter 3.11e-12, that is 2.72 times the gap."
+ },
+ "matreg": {
+  "cases": {
+   "matreg_fresh": [
+    "matreg/cor-nearpd"
+   ]
+  },
+  "evidence": [
+   "records/noise-evidence-12dec/jl-matreg-deep-13dec/jitter/evidence-matreg-cor-nearpd.tsv"
+  ],
+  "summary": "Evidence rows: 37 failing element(s) of case matreg/cor-nearpd of the post-fix record matreg_fresh (file id matreg_fresh_13dec; commit b0a18f4, clean export), over 20 seeds plus seed 0 (reproduces the oracle exactly): 27 numeric values with Julia-vs-R gap 6.4e-3 to 3.25e4 (relative 6.6e-10, 1.3e-9 for vb); R's own largest movement under the jitter is 11.2 times the gap at every one. 10 printed lines (print, summary, confint print: the three coefficient lines and the R-squared line) differ only in numbers; R's own text changes at each of these lines in 20 of 20 runs, and every differing printed number is within R's own movement (11 times). No discrete output, error, NA position or bound differs; the summary() crash of the earlier run is fixed, so every compare step ran. Re-measured on 13 Dec 2026 against the values of the post-fix record (results-jl-matreg.json in the evidence folder): the same 37 elements at the same values give an identical evidence table (its record column names the earlier id matreg_fresh). PLATFORM CAVEAT: this measurement holds on the Mac (arm64) build used for the records (Julia 1.13.4) and not on Linux x86_64, where the gap is larger: 1.04e-8 relative (Julia 1.12.6), and R's own movement (about 7.3e-9) is only about 0.7 times that gap (platform note in records/noise-evidence-12dec/jl-matreg-deep-13dec).",
+  "supersedes": "The earlier jitter lane (ju-noise-names-12dec-c1) read this case as not noise: the comparison of summary() had failed with an error in the port (sqrt of the negative error variance), and printed text was classed as not noise although R's own text moved there. Both points are resolved here."
+ },
+ "matreg_coef": {
+  "cases": {
+   "matreg_coef_fresh": [
+    "cor-nearpd/coef"
+   ]
+  },
+  "evidence": [
+   "ju-noise-names-12dec-c2/evidence-by-name.tsv"
+  ],
+  "summary": "Evidence rows: 1 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 0.0438; R's own largest movement under the jitter 0.122, that is 2.78 times the gap."
+ },
+ "matreg_confint": {
+  "cases": {
+   "matreg_fresh": [
+    "matreg/cor-nearpd"
+   ]
+  },
+  "evidence": [
+   "records/noise-evidence-12dec/jl-matreg-deep-13dec/jitter/evidence-matreg-cor-nearpd.tsv"
+  ],
+  "summary": "Evidence rows: 37 failing element(s) of case matreg/cor-nearpd of the post-fix record matreg_fresh (file id matreg_fresh_13dec; commit b0a18f4, clean export), over 20 seeds plus seed 0 (reproduces the oracle exactly): 27 numeric values with Julia-vs-R gap 6.4e-3 to 3.25e4 (relative 6.6e-10, 1.3e-9 for vb); R's own largest movement under the jitter is 11.2 times the gap at every one. 10 printed lines (print, summary, confint print: the three coefficient lines and the R-squared line) differ only in numbers; R's own text changes at each of these lines in 20 of 20 runs, and every differing printed number is within R's own movement (11 times). No discrete output, error, NA position or bound differs; the summary() crash of the earlier run is fixed, so every compare step ran. Re-measured on 13 Dec 2026 against the values of the post-fix record (results-jl-matreg.json in the evidence folder): the same 37 elements at the same values give an identical evidence table (its record column names the earlier id matreg_fresh). PLATFORM CAVEAT: this measurement holds on the Mac (arm64) build used for the records (Julia 1.13.4) and not on Linux x86_64, where the gap is larger: 1.04e-8 relative (Julia 1.12.6), and R's own movement (about 7.3e-9) is only about 0.7 times that gap (platform note in records/noise-evidence-12dec/jl-matreg-deep-13dec).",
+  "supersedes": "The earlier jitter lane (ju-noise-names-12dec-c1) read this case as not noise: the comparison of summary() had failed with an error in the port (sqrt of the negative error variance), and printed text was classed as not noise although R's own text moved there. Both points are resolved here."
+ },
+ "matreg_print": {
+  "cases": {
+   "matreg_fresh": [
+    "matreg/cor-nearpd"
+   ]
+  },
+  "evidence": [
+   "records/noise-evidence-12dec/jl-matreg-deep-13dec/jitter/evidence-matreg-cor-nearpd.tsv"
+  ],
+  "summary": "Evidence rows: 37 failing element(s) of case matreg/cor-nearpd of the post-fix record matreg_fresh (file id matreg_fresh_13dec; commit b0a18f4, clean export), over 20 seeds plus seed 0 (reproduces the oracle exactly): 27 numeric values with Julia-vs-R gap 6.4e-3 to 3.25e4 (relative 6.6e-10, 1.3e-9 for vb); R's own largest movement under the jitter is 11.2 times the gap at every one. 10 printed lines (print, summary, confint print: the three coefficient lines and the R-squared line) differ only in numbers; R's own text changes at each of these lines in 20 of 20 runs, and every differing printed number is within R's own movement (11 times). No discrete output, error, NA position or bound differs; the summary() crash of the earlier run is fixed, so every compare step ran. Re-measured on 13 Dec 2026 against the values of the post-fix record (results-jl-matreg.json in the evidence folder): the same 37 elements at the same values give an identical evidence table (its record column names the earlier id matreg_fresh). PLATFORM CAVEAT: this measurement holds on the Mac (arm64) build used for the records (Julia 1.13.4) and not on Linux x86_64, where the gap is larger: 1.04e-8 relative (Julia 1.12.6), and R's own movement (about 7.3e-9) is only about 0.7 times that gap (platform note in records/noise-evidence-12dec/jl-matreg-deep-13dec).",
+  "supersedes": "The earlier jitter lane (ju-noise-names-12dec-c1) read this case as not noise: the comparison of summary() had failed with an error in the port (sqrt of the negative error variance), and printed text was classed as not noise although R's own text moved there. Both points are resolved here."
+ },
+ "matreg_summary": {
+  "cases": {
+   "matreg_fresh": [
+    "matreg/cor-nearpd"
+   ]
+  },
+  "evidence": [
+   "records/noise-evidence-12dec/jl-matreg-deep-13dec/jitter/evidence-matreg-cor-nearpd.tsv"
+  ],
+  "summary": "Evidence rows: 37 failing element(s) of case matreg/cor-nearpd of the post-fix record matreg_fresh (file id matreg_fresh_13dec; commit b0a18f4, clean export), over 20 seeds plus seed 0 (reproduces the oracle exactly): 27 numeric values with Julia-vs-R gap 6.4e-3 to 3.25e4 (relative 6.6e-10, 1.3e-9 for vb); R's own largest movement under the jitter is 11.2 times the gap at every one. 10 printed lines (print, summary, confint print: the three coefficient lines and the R-squared line) differ only in numbers; R's own text changes at each of these lines in 20 of 20 runs, and every differing printed number is within R's own movement (11 times). No discrete output, error, NA position or bound differs; the summary() crash of the earlier run is fixed, so every compare step ran. Re-measured on 13 Dec 2026 against the values of the post-fix record (results-jl-matreg.json in the evidence folder): the same 37 elements at the same values give an identical evidence table (its record column names the earlier id matreg_fresh). PLATFORM CAVEAT: this measurement holds on the Mac (arm64) build used for the records (Julia 1.13.4) and not on Linux x86_64, where the gap is larger: 1.04e-8 relative (Julia 1.12.6), and R's own movement (about 7.3e-9) is only about 0.7 times that gap (platform note in records/noise-evidence-12dec/jl-matreg-deep-13dec).",
+  "supersedes": "The earlier jitter lane (ju-noise-names-12dec-c1) read this case as not noise: the comparison of summary() had failed with an error in the port (sqrt of the negative error variance), and printed text was classed as not noise although R's own text moved there. Both points are resolved here."
+ },
+ "matreg_vcov": {
+  "cases": {
+   "matreg_vcov_fresh": [
+    "cor-nearpd/vcov"
+   ]
+  },
+  "evidence": [
+   "ju-noise-names-12dec-c2/evidence-by-name.tsv"
+  ],
+  "summary": "Evidence rows: 1 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 8.81e+03; R's own largest movement under the jitter 2.45e+04, that is 2.78 times the gap."
+ },
+ "profile_rma_ls": {
+  "cases": {
+   "profile_ls_fresh": [
+    "LS_REML/all/steps=4",
+    "LS_REML/alpha=1/steps=5"
+   ]
+  },
+  "evidence": [
+   "ju-noise-names-12dec-c2/evidence-by-name.tsv"
+  ],
+  "summary": "Evidence rows: 2 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 0.00169 to 0.00208; R's own largest movement under the jitter 0.00568 to 0.00699, that is 3.36 times the gap."
+ },
+ "profile_selmodel": {
+  "cases": {
+   "profile_sel_fresh": [
+    "S_fe/all/steps=3"
+   ]
+  },
+  "evidence": [
+   "ju-noise-names-12dec-c3/evidence/profile_selmodel.tsv"
+  ],
+  "summary": "Evidence rows: 4 quantity row(s), 20 seeds: grid delta[2]: Julia gap abs 0.00338 rel 0.00165, R moved by abs 0.00635 rel 0.0031; grid delta[3]: Julia gap abs 0.00676 rel 0.00165, R moved by abs 0.0127 rel 0.0031; ll[3]: Julia gap abs 0.00769 rel 0.000105, R moved by abs 0.0145 rel 0.000198; ylim[1]: Julia gap abs 0.00769 rel 0.000105, R moved by abs 0.0145 rel 0.000198."
+ },
+ "ranef": {
+  "cases": {
+   "ranef_fresh": [
+    "ranef/V_fix"
+   ]
+  },
+  "evidence": [
+   "ju-noise-names-12dec-c1/evidence-ranef.tsv"
+  ],
+  "summary": "Evidence rows: 1 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 2.65e-12; R's own largest movement under the jitter 4.17e-12, that is 1.57 times the gap.",
+  "supersedes": "The group record's own sentence says R's jitter moved R by less than the gap; that check changed one input (the first yi). The jitter of 12 December changed every non-integer input."
+ },
+ "regplot": {
+  "cases": {
+   "regplot_fresh": [
+    "regplot.mod.ablat2"
+   ]
+  },
+  "evidence": [
+   "ju-noise-names-13dec-c5/evidence-regplot.tsv"
+  ],
+  "summary": "Evidence rows: 262 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 4.74e-11 to 5.87e-11; R's own largest movement under the jitter 5.94e-11 to 9.88e-11, that is 1.24 to 1.70 times the gap.",
+  "supersedes": "ju-noise-names-13dec-c4/evidence-regplot.tsv covered only the 2 failing quantities that the truncated j24 log printed; the full record lists 4 messages, and the failing y vectors fail at 262 elements in all."
+ },
+ "simulate": {
+  "cases": {
+   "simulate_allclasses_fresh": [
+    "simulate/MV_konst_m1-seed42_n1",
+    "simulate/MV_konst_m1-seed2026_n3_olim",
+    "simulate/MV_konst_m1-withvb_seed11_n2"
+   ]
+  },
+  "evidence": [
+   "ju-noise-names-12dec-c1/evidence-simulate.tsv"
+  ],
+  "summary": "Evidence rows: 7 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 2.01e-08 to 8.85e-08; R's own largest movement under the jitter 8.23e-08 to 4.34e-07, that is 3.72 to 7.82 times the gap.",
+  "supersedes": "The group record's own sentence says R's jitter does not move the first of these cases by the gap; the jitter of 12 December changed every non-integer input of the R call."
+ },
+ "simulate_rma": {
+  "cases": {
+   "simulate_allclasses_fresh": [
+    "simulate/MV_konst_m1-seed42_n1",
+    "simulate/MV_konst_m1-seed2026_n3_olim",
+    "simulate/MV_konst_m1-withvb_seed11_n2"
+   ]
+  },
+  "evidence": [
+   "ju-noise-names-12dec-c2/evidence-by-name.tsv"
+  ],
+  "summary": "Evidence rows: 3 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 2.21e-08 to 3.44e-08; R's own largest movement under the jitter 9.44e-08 to 3.44e-07, that is 4.27 to 10.1 times the gap.",
+  "supersedes": "The group record's own sentence says R's jitter does not move the first of these cases by the gap; the jitter of 12 December changed every non-integer input of the R call."
+ },
+ "rma_uni": {
+  "cases": {
+   "rma_uni_fits_fresh": [
+    "U_allocint/fit",
+    "U_allocint/confint",
+    "U_allocint/ranef"
+   ]
+  },
+  "evidence": [
+   "records/evidence-14dec/ju-noise-names-12dec-c2/evidence-by-name.tsv"
+  ],
+  "summary": "Evidence rows: 3 failing quantity row(s) in the table, over 20 seeds: Julia-vs-R gap 1.27e-09 to 7.56e-09; R's own largest movement under the jitter 1.9e-09 to 1.13e-08, that is 1.5 times the gap. Wired for the name rma_uni by owner decision 5 (14 Dec 2026, the owner decision sheet of 14 December 2026): the same record (rma_uni_fits_fresh) and the same three cases as RmaUni; evidence-by-name.tsv has its rows under RmaUni."
+ },
+ "update": {
+  "cases": {
+   "update_allclasses_fresh": [
+    "update/LS_bcg-method_ML",
+    "update/LS_bcg_m1-formula_plus_year",
+    "update/LS_bcgna-formula_plus_year",
+    "update/MV_bcg-formula_plus",
+    "update/MV_bcgna-formula_plus",
+    "update/MV_bcgna_m1-formula_plus",
+    "update/U_bcg_m1_DL-formula_plus_year"
+   ]
+  },
+  "evidence": [
+   "records/evidence-14dec/jl-emm-frames-14dec/noise/allclasses/verdicts.tsv",
+   "records/evidence-14dec/jl-emm-frames-14dec/noise/allclasses/verdict-14dec.log"
+  ],
+  "summary": "Evidence rows: 110 failing quantity row(s) over 8 case(s) (7 of them wired here; update/MV_konst_m1-subset_num is held and not wired), 20 seeds (agreed protocol, lane jl-emm-frames-14dec; seeds 1..20 plus seed 0 reproducing the oracle): Julia-vs-R gap 1.49e-10 to 0.00848; R's own largest movement under the jitter is 1.1 to 39.6 times the gap. update/MV_konst_m1-subset_num: R lacks r.pval, r.ci.lb, r.ci.ub, r.sigma2 and r.QMp in 2 of 20 seeds (R turns NA or stops there); the other 18 seeds give moves of 6.5 to 9.9 times the gap.",
+  "supersedes": ""
+ },
+ "update_rma": {
+  "cases": {
+   "update_allclasses_fresh": [
+    "update/LS_bcg-method_ML",
+    "update/LS_bcg_m1-formula_plus_year",
+    "update/LS_bcgna-formula_plus_year",
+    "update/MV_bcg-formula_plus",
+    "update/MV_bcgna-formula_plus",
+    "update/MV_bcgna_m1-formula_plus",
+    "update/U_bcg_m1_DL-formula_plus_year"
+   ]
+  },
+  "evidence": [
+   "records/evidence-14dec/jl-emm-frames-14dec/noise/allclasses/verdicts.tsv",
+   "records/evidence-14dec/jl-emm-frames-14dec/noise/allclasses/verdict-14dec.log"
+  ],
+  "summary": "Evidence rows: 110 failing quantity row(s) over 8 case(s) (7 of them wired here; update/MV_konst_m1-subset_num is held and not wired), 20 seeds (agreed protocol, lane jl-emm-frames-14dec; seeds 1..20 plus seed 0 reproducing the oracle): Julia-vs-R gap 1.49e-10 to 0.00848; R's own largest movement under the jitter is 1.1 to 39.6 times the gap. update/MV_konst_m1-subset_num: R lacks r.pval, r.ci.lb, r.ci.ub, r.sigma2 and r.QMp in 2 of 20 seeds (R turns NA or stops there); the other 18 seeds give moves of 6.5 to 9.9 times the gap.",
+  "supersedes": ""
+ },
+ "as_data_frame": {
+  "cases": {
+   "as_data_frame_coercion_fresh": [
+    "adf/AN_Ls2_a23",
+    "adf/CI_Ls2",
+    "adf/LA_Ls_att",
+    "adf/VIF_Ls2",
+    "adf/VIF_Ls2_b2"
+   ]
+  },
+  "evidence": [
+   "records/evidence-14dec/jl-emm-frames-14dec/noise/coercion/verdicts.tsv",
+   "records/evidence-14dec/jl-emm-frames-14dec/noise/coercion/verdict-14dec.log"
+  ],
+  "summary": "Evidence rows: 13 failing quantity row(s) over 5 case(s), 20 seeds (agreed protocol, lane jl-emm-frames-14dec; seeds 1..20 plus seed 0 reproducing the oracle): Julia-vs-R gap 2.31e-07 to 6.49e-05; R's own largest movement under the jitter is 2.2 to 5.45 times the gap.",
+  "supersedes": ""
+ },
+ "as_data_frame_anova": {
+  "cases": {
+   "as_data_frame_anova_coercion_fresh": [
+    "adf/AN_Ls2_a23"
+   ]
+  },
+  "evidence": [
+   "records/evidence-14dec/jl-emm-frames-14dec/noise/coercion/verdicts.tsv",
+   "records/evidence-14dec/jl-emm-frames-14dec/noise/coercion/verdict-14dec.log"
+  ],
+  "summary": "Evidence rows: 2 failing quantity row(s) over 1 case(s), 20 seeds (agreed protocol, lane jl-emm-frames-14dec; seeds 1..20 plus seed 0 reproducing the oracle): Julia-vs-R gap 1.71e-05 to 6.49e-05; R's own largest movement under the jitter is 5.45 to 5.45 times the gap.",
+  "supersedes": ""
+ },
+ "as_data_frame_list_confint": {
+  "cases": {
+   "as_data_frame_list_confint_coercion_fresh": [
+    "adf/CI_Ls2"
+   ]
+  },
+  "evidence": [
+   "records/evidence-14dec/jl-emm-frames-14dec/noise/coercion/verdicts.tsv",
+   "records/evidence-14dec/jl-emm-frames-14dec/noise/coercion/verdict-14dec.log"
+  ],
+  "summary": "Evidence rows: 1 failing quantity row(s) over 1 case(s), 20 seeds (agreed protocol, lane jl-emm-frames-14dec; seeds 1..20 plus seed 0 reproducing the oracle): Julia-vs-R gap 2.31e-07 to 2.31e-07; R's own largest movement under the jitter is 3.18 to 3.18 times the gap.",
+  "supersedes": ""
+ },
+ "as_data_frame_list_anova": {
+  "cases": {
+   "as_data_frame_list_anova_coercion_fresh": [
+    "adf/LA_Ls_att"
+   ]
+  },
+  "evidence": [
+   "records/evidence-14dec/jl-emm-frames-14dec/noise/coercion/verdicts.tsv",
+   "records/evidence-14dec/jl-emm-frames-14dec/noise/coercion/verdict-14dec.log"
+  ],
+  "summary": "Evidence rows: 2 failing quantity row(s) over 1 case(s), 20 seeds (agreed protocol, lane jl-emm-frames-14dec; seeds 1..20 plus seed 0 reproducing the oracle): Julia-vs-R gap 1.12e-05 to 2.76e-05; R's own largest movement under the jitter is 3.44 to 3.44 times the gap.",
+  "supersedes": ""
+ },
+ "as_data_frame_vif": {
+  "cases": {
+   "as_data_frame_vif_coercion_fresh": [
+    "adf/VIF_Ls2",
+    "adf/VIF_Ls2_b2"
+   ]
+  },
+  "evidence": [
+   "records/evidence-14dec/jl-emm-frames-14dec/noise/coercion/verdicts.tsv",
+   "records/evidence-14dec/jl-emm-frames-14dec/noise/coercion/verdict-14dec.log"
+  ],
+  "summary": "Evidence rows: 8 failing quantity row(s) over 2 case(s), 20 seeds (agreed protocol, lane jl-emm-frames-14dec; seeds 1..20 plus seed 0 reproducing the oracle): Julia-vs-R gap 1.93e-06 to 3.87e-06; R's own largest movement under the jitter is 2.2 to 2.2 times the gap.",
+  "supersedes": ""
+ },
+ "as_matrix": {
+  "cases": {
+   "as_matrix_coercion_fresh": [
+    "amat/P_Mun"
+   ]
+  },
+  "evidence": [
+   "records/evidence-14dec/jl-list-coercions-13dec/evidence-list-coercions.tsv"
+  ],
+  "summary": "Evidence rows: 60 failing character-cell row(s) in the table, over 20 seeds (as.matrix of predict() of the rma.mv fit, struct UN, is a character matrix compared as exact strings; the 10 tau2.level cells are equal): Julia-vs-R gap 1.01e-12 to 3.46e-11; R's own text moves at the same cells under the jitter by 4.4e-12 to 1.74e-10, that is 4.4 to 23.9 times the gap. Wired by owner decision B (14 Dec 2026, the owner decision sheet of 14 December 2026)."
+ },
+ "as_matrix_list_rma": {
+  "cases": {
+   "as_matrix_list_rma_coercion_fresh": [
+    "amat/P_Mun"
+   ]
+  },
+  "evidence": [
+   "records/evidence-14dec/jl-list-coercions-13dec/evidence-list-coercions.tsv"
+  ],
+  "summary": "Evidence rows: 60 failing character-cell row(s) in the table, over 20 seeds (as.matrix of predict() of the rma.mv fit, struct UN, is a character matrix compared as exact strings; the 10 tau2.level cells are equal): Julia-vs-R gap 1.01e-12 to 3.46e-11; R's own text moves at the same cells under the jitter by 4.4e-12 to 1.74e-10, that is 4.4 to 23.9 times the gap. Wired by owner decision B (14 Dec 2026, the owner decision sheet of 14 December 2026)."
+ },
+ "Rma": {
+  "cases": {
+   "Rma_fresh": [
+    "rma/LS_bcg",
+    "rma/LS_bcg_knha",
+    "rma/LS_bcg_s",
+    "rma/LS_k3",
+    "rma/LS_ties",
+    "rma/LS_zerovi",
+    "rma/MV_long_two",
+    "rma/S_hn_less",
+    "rma/S_k3_hn",
+    "rma/S_negexp",
+    "rma/S_step4"
+   ]
+  },
+  "evidence": [
+   "records/evidence-14dec/jl-rmauni-14dec/objects/head/evidence-Rma-head.tsv"
+  ],
+  "summary": "CONDITIONAL, not enough alone: re-measured at the HEAD export (Metafor.jl a26e4d0) with the frozen runner and the 13 Dec noise draws (seeds 0..20): the same 11 of the 18 failing cases of record Rma_fresh are every-element FOUND; 6 rma.glmm cases take only integer counts (jitter cannot move R) and rma/S_ex14_hn is NOT FOUND (0.81 times the gap). (The figures this lane quoted for S_ex14_hn with the selmodel patch had no result file behind them and are removed, review B.)"
+ }
+}

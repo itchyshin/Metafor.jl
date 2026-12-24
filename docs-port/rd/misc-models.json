@@ -1,0 +1,82 @@
+{
+ "topic": "misc-models",
+ "title": "Fixed-Effects and Random-Effects Models in Meta-Analysis",
+ "r_functions": [],
+ "native": {
+  "functions": []
+ },
+ "description": "Texts on meta-analysis often contrast the so-called 'fixed-effects model' with the 'random-effects model' (see, for example, Cooper et al., 2009). This documentation mostly avoids the first of these terms, for reasons explained below. It speaks of the 'equal-effects model' instead, because that name states the central assumption of the model: homogeneity of the underlying true effects, meaning that they all equal one another. Other authors in the literature have called this model the 'common-effect(s) model' or the 'homogenous-effect(s) model', and both labels describe it just as well.\n\nThe term 'fixed-effects model' also causes a puzzle. Authors who use it nearly always mean the equal-effects model. Yet a different model exists, the 'real' fixed-effects model, and it is not the same as the equal-effects model. Calling both by one name leaves no label for the second, and inventing an extra term for it would be needless and would only add to the clutter of terminology. Some writers have separated the 'fixed-effect model' (no s on effect!) from the 'fixed-effects model', but such a small difference in spelling is easy to miss. The label 'equal-effects model' removes this confusion and says more.\n\nThat leaves the question of what the real fixed-effects model actually is. This page describes it and sets it against the familiar random-effects model.",
+ "usage": [],
+ "arguments": [],
+ "details": [
+  {
+   "heading": "Fixed-Effects Model",
+   "paragraphs": [
+    "Suppose there are i = 1, ..., k independent studies, and $y_i$ is the effect size estimate from the i-th study. The matching true effect, which is unknown, is $\\theta_i$, so that $y_i \\mid \\theta_i \\sim N(\\theta_i, v_i)$. Put differently, each estimate is taken to be an unbiased, normally distributed estimate of its true effect, with sampling variance $v_i$. The $v_i$ values count as known.",
+    "The fixed-effects model is just $y_i = \\theta_i + \\varepsilon_i$, with $\\theta_i$ standing for the (fixed) true effect of each of the k studies. The model thus 'conditions' on those true effects. Any inference it gives is conditional and concerns only the k studies in the meta-analysis.",
+    "Weighted estimation is the default of rma_uni for method=\"FE\". In that case the fitted model estimates $\\bar{\\theta}_w = \\frac{\\sum_{i=1}^k w_i \\theta_i}{\\sum_{i=1}^k w_i}$. In words, this is the average of the true effects of the k studies, weighted by $w_i = 1/v_i$.",
+    "Take the meta-analysis of Bangert-Drowns et al. (2004) as an example. It looks at how well writing-to-learn interventions raise academic achievement. The dataset (dat.bangertdrowns2004) covers 48 studies of such an intervention. Variable yi holds the observed standardized mean differences and variable vi their sampling variances. A fixed-effects model is fitted to them with res = rma(dat.yi, dat.vi; method=\"FE\"). The output reads: Fixed-Effects Model (k = 48), I^2 = 56.12%, H^2 = 2.28, Q(df = 47) = 107.1061, p-val < .0001, then estimate 0.1656, se 0.0269, zval 6.1499, pval < .0001, ci.lb 0.1128, ci.ub 0.2184.",
+    "According to the Q-test, the underlying true standardized effects differ from study to study, i.e. they are heterogeneous (Q(df = 47) = 107.11, p < .0001). If this is accepted, the number under estimate estimates the 48 studies' true standardized mean differences, averaged with inverse-variance weights (i.e., $\\hat{\\bar{\\theta}}_w = 0.17$).",
+    "Unweighted estimation is also available, by setting weighted=false in rma_uni. In that case the model estimates the plain, unweighted mean of the true effects of all k studies, namely $\\bar{\\theta}_u = \\frac{\\sum_{i=1}^k \\theta_i}{k}$.",
+    "For the example data, rma(dat.yi, dat.vi; method=\"FE\", weighted=false) leaves the heterogeneity statistics unchanged and gives estimate 0.2598, se 0.0380, zval 6.8366, pval < .0001, ci.lb 0.1853, ci.ub 0.3343.",
+    "The value under estimate now refers to the plain, unweighted mean of the 48 true standardized mean differences in these studies (i.e., $\\hat{\\bar{\\theta}}_u = 0.26$).",
+    "Weighted estimation can also target $\\bar{\\theta}_w$ with user-defined $w_i$ values, supplied through the argument weights in rma_uni. Inverse-variance weights and unit weights (the latter as in unweighted estimation) are then two special cases. Whether $\\bar{\\theta}_w$ is a meaningful quantity to estimate, whatever the weights, is for the user to judge.",
+    "One option is to weight by study sample size: rma(dat.yi, dat.vi; method=\"FE\", weights=dat.ni) leaves the heterogeneity statistics unchanged and gives estimate 0.1719, se 0.0269, zval 6.3802, pval < .0001, ci.lb 0.1191, ci.ub 0.2248.",
+    "The result estimates the sample-size weighted mean of the 48 true standardized mean differences, i.e. the studies' true effects averaged with sample-size weights (i.e., $\\hat{\\bar{\\theta}}_w = 0.17$). Sample sizes and inverse sampling variances are very strongly correlated here (ni and 1/vi correlate at 0.999). The results therefore come out nearly the same as with inverse-variance weighting above."
+   ]
+  },
+  {
+   "heading": "Random-Effects Model",
+   "paragraphs": [
+    "Random-effects models are not conditioned on the true effects. It regards the k studies in the meta-analysis as drawn at random out of a wider population of studies. Only in rare cases are the studies really sampled from a larger collection. Usually, the aim was to locate and include every relevant study on the phenomenon of interest. The population of studies is then hypothetical and essentially infinite, made up of all studies that have been done, could have been done, or may be done in the future. The model assumes $\\theta_i \\sim N(\\mu, \\tau^2)$. The true effects in this population thus follow a normal distribution, with average true effect μ and variance τ² (for this reason τ² is commonly described as the 'heterogeneity' of the true effects). An equivalent form is $y_i = \\mu + u_i + \\varepsilon_i$, with $u_i \\sim N(0, \\tau^2)$ and $\\varepsilon_i \\sim N(0, v_i)$. Fitting the model estimates μ and τ². Hence the inference on the mean true effect is unconditional and refers to the population of studies, with the k included studies assumed to be a random draw from it.",
+    "With the example data, the call rma(dat.yi, dat.vi) fits a random-effects model (method=\"REML\" is the default) and gives: Random-Effects Model (k = 48, tau^2 estimator: REML), tau^2 = 0.0499 (SE = 0.0197), tau = 0.2235, I^2 = 58.37%, H^2 = 2.40, Q(df = 47) = 107.1061, p-val < .0001, then estimate 0.2219, se 0.0460, zval 4.8209, pval < .0001, ci.lb 0.1317, ci.ub 0.3122.",
+    "The value under estimate now stands for the mean of the true standardized mean differences across the population that the 48 studies in this dataset were drawn from (i.e., $\\hat{\\mu} = 0.22$).",
+    "For weighted estimation in a random-effects model, the weights are $w_i = 1/(\\tau^2 + v_i)$, where τ² is replaced by its estimate. Rma_uni does this by default whenever method names one of the available τ² estimators. Unweighted estimation (weighted=false) and user-defined weights (via weights) are possible too. Whichever estimation method and weights are used, the parameter being estimated (μ) stays the same. The fixed-effect model differs here: its target parameter changes between weighted and unweighted estimation, and with any weights other than the standard inverse-variance ones. Inverse-variance weighting is the most efficient choice, so it is usually preferred for random-effects models. In the fixed-effect case, by contrast, one has to think carefully about whether $\\bar{\\theta}_w$ or $\\bar{\\theta}_u$ is the more meaningful parameter."
+   ]
+  },
+  {
+   "heading": "Conditional versus Unconditional Inferences",
+   "paragraphs": [
+    "The literature often claims the opposite, yet homogeneous true effects are not an assumption of the fixed-effects model (that is, $\\theta_i$ is not taken to equal a single common θ in every one of the k studies). When the true effects are heterogeneous, the model still yields fully valid inferences, as long as they are limited to the studies in the meta-analysis. What it then estimates is $\\bar{\\theta}_w$ or $\\bar{\\theta}_u$, depending on the estimation method, and not θ or μ. Many accounts miss this point.",
+    "These inferences are, however, always conditional on the included studies. Extending them beyond that set of studies is not permissible, or at best needs 'extra-statistical' arguments to support it. A random-effects model gives unconditional inferences, so it does allow generalization past the included studies. Even so, the target population is usually defined only vaguely, since the included studies do not form a genuine random draw from a specified sampling frame. One must simply assume that the included studies represent some population, and the generalization is to that population.",
+    "Setting this issue aside, nothing is wrong with fitting both a fixed-effects and a random-effects model to the same data. The two answer inherently different questions: the average effect among the studies that were actually conducted and entered this meta-analysis, or the average effect across the broader population of studies."
+   ]
+  },
+  {
+   "heading": "Equal-Effects Model",
+   "paragraphs": [
+    "Suppose the true effects are in fact homogeneous (the equal-effects case). The difference between fixed- and random-effects models then vanishes, since homogeneity means $\\mu = \\bar{\\theta}_w = \\bar{\\theta}_u \\equiv \\theta$. Anyone who believes the true effects are homogeneous can therefore fit an equal-effects model with weighted estimation, since that estimate of θ is the most precise available. (If the true effects really are homogeneous but a random-effects model is fitted, the estimate of τ² may still come out above 0, and efficiency is lost.)",
+    "No infallible test can tell whether homogeneity holds. A researcher should therefore settle on the type of inference wanted before looking at the data, and pick the model to match.",
+    "Output from an equal-effects model (method=\"EE\") is exactly the same as from a fixed-effects model, because both are fitted with identical equations. The two models therefore differ only in how the results are interpreted, and this difference matters for what can be concluded. An equal-effects model assumes homogeneous true effects. If that assumption seems justified, the estimate can be read as an estimate of that single true effect. If the assumption is rejected, the model as a whole should be rejected. A fixed-effects model makes no homogeneity assumption. Its estimate is instead read as the (weighted) mean of the true effects within the included studies."
+   ]
+  },
+  "For more on how the equal-effects, fixed-effects and random-effects models differ, see Laird and Mosteller (1990) and Hedges and Vevea (1998)."
+ ],
+ "value": {
+  "summary": "This is a documentation page; there is no function and no return value.",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [
+  "Cooper, H., Hedges, L. V., & Valentine, J. C. (Eds.) (2009). The handbook of research synthesis and meta-analysis (2nd ed.). New York: Russell Sage Foundation.",
+  "Hedges, L. V., & Vevea, J. L. (1998). Fixed- and random-effects models in meta-analysis. Psychological Methods, 3(4), 486–504. https://doi.org/10.1037/1082-989X.3.4.486",
+  "Laird, N. M., & Mosteller, F. (1990). Some statistical methods for combining experimental results. International Journal of Technology Assessment in Health Care, 6(1), 5–30. https://doi.org/10.1017/S0266462300008916",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma"
+ ],
+ "examples": {
+  "file": null,
+  "note": "The R help page has no example section; the code shown in 'Details' can be run with dat.bangertdrowns2004."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "r_pre_after": {
+  "1": 4,
+  "2": 0,
+  "3": 10,
+  "4": 0
+ }
+}

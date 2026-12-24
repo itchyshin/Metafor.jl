@@ -1,0 +1,197 @@
+{
+ "topic": "predict.matreg",
+ "title": "Predicted Values for 'matreg' Objects",
+ "r_functions": [
+  "predict.matreg"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "matreg_predict",
+    "r_name": "predict.matreg",
+    "signature": "matreg_predict(x::Matreg, newmods=nothing; intercept=nothing, addx::Bool=false, level=nothing, adjust::Bool=false, digits=nothing, transf=nothing, targs=nothing, vcov::Bool=false, names=nothing, colnames=nothing, rownames=nothing, na_action::AbstractString=\"na.omit\")"
+   }
+  ]
+ },
+ "description": "The function returns predicted values for objects of class \"matreg\", together with standard errors and confidence intervals.",
+ "usage": [
+  "matreg_predict(x, newmods; intercept=nothing, addx=false, level=nothing, adjust=false, digits=nothing, transf=nothing, targs=nothing, vcov=false, names=nothing, colnames=nothing, rownames=nothing, na_action=\"na.omit\")",
+  "matreg_predict(res, [120, 4.2, 1]; names=[\"hp\", \"wt\", \"am\"])"
+ ],
+ "arguments": [
+  {
+   "r_name": "object",
+   "native_name": "x",
+   "default": "(required)",
+   "description": "An object of class \"matreg\".",
+   "availability": "available",
+   "note": "A Matreg object from matreg(); positional."
+  },
+  {
+   "r_name": "newmods",
+   "native_name": "newmods",
+   "default": "nothing (must be given)",
+   "description": "Vector or matrix to specify the values of the moderator/predictor values for which the predicted values should be calculated. See 'Details'.",
+   "availability": "available",
+   "note": "A number, Vector or Matrix; second positional argument. R's element names are given through names; matrix dimnames through colnames and rownames."
+  },
+  {
+   "r_name": "intercept",
+   "native_name": "intercept",
+   "default": "nothing",
+   "description": "Logical to specify whether the intercept should be included when calculating the predicted values for newmods. If unspecified, the intercept is automatically added when the model also included an intercept.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "addx",
+   "native_name": "addx",
+   "default": "false",
+   "description": "Logical to specify whether the values of the moderator/predictor variables should be added to the returned object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "level",
+   "native_name": "level",
+   "default": "nothing",
+   "description": "Numeric value between 0 and 100 to specify the confidence interval level. If unspecified, the default is to take the value from the object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "adjust",
+   "native_name": "adjust",
+   "default": "false",
+   "description": "Logical to specify whether the width of confidence intervals should be adjusted using a Bonferroni correction (the default is FALSE).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "Optional integer to specify the number of decimal places to which the printed results should be rounded.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "transf",
+   "native_name": "transf",
+   "default": "nothing",
+   "description": "Optional argument to specify a function to transform the predicted values and interval bounds (e.g., transf=exp). If unspecified, no transformation is used.",
+   "availability": "available",
+   "note": "A function, for example exp."
+  },
+  {
+   "r_name": "targs",
+   "native_name": "targs",
+   "default": "nothing",
+   "description": "Optional arguments needed by the function specified under transf.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "vcov",
+   "native_name": "vcov",
+   "default": "false",
+   "description": "Logical to specify whether the variance-covariance matrix of the predicted values should also be returned (the default is FALSE).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "",
+   "default": "",
+   "description": "Other arguments.",
+   "availability": "not available yet",
+   "note": "Not available in Julia yet; no further arguments are accepted beyond those listed."
+  },
+  {
+   "r_name": "",
+   "native_name": "names",
+   "default": "nothing",
+   "description": "Names for the elements of a vector newmods (R: the names of a named vector, as in c(hp=120, wt=4.2, am=1)); used to match the values to the model's predictors.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "",
+   "native_name": "colnames",
+   "default": "nothing",
+   "description": "Column names for a matrix newmods (R: colnames of the matrix); used to match columns to the model's predictors.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "",
+   "native_name": "rownames",
+   "default": "nothing",
+   "description": "Row names for a matrix newmods (R: rownames of the matrix); used to label the predicted values.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "",
+   "native_name": "na_action",
+   "default": "\"na.omit\"",
+   "description": "How missing values are handled: \"na.omit\", \"na.exclude\", \"na.fail\" or \"na.pass\" (R takes this from options(na.action)).",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "With $p'$ moderator/predictor variables in the model, the new values (for a number $k_{new}$ of hypothetical new studies/cases) have to be supplied by setting newmods to a $k_{new} \\times p'$ matrix. A vector given as newmods yields one predicted value, except when the model has only one moderator/predictor, where a predicted value is computed for every element of the vector. A model object with an intercept has $p' + 1$ coefficients, and the intercept is then added to newmods automatically, unless intercept is set to false. Alternatively, newmods can be a $k_{new} \\times (p'+1)$ matrix. The intercept argument is then ignored, and the matrix's first column decides whether the intercept is used in computing the predictions. If the newmods matrix has row names (here supplied through rownames), they label the predictions in the output.",
+  "With several predicted values, setting adjust to true yields confidence intervals with a Bonferroni-corrected width. For example, the function gives (100-5/$k_{new}$)% CIs instead of 95% CIs, where $k_{new}$ counts the predicted values that were computed."
+ ],
+ "value": {
+  "summary": "A MatregPredict struct (R class c(\"predict.matreg\",\"list.rma\")) with fields pred, se, ci_lb, ci_ub and, with addx=true, X. If vcov=true (and no transf), a NamedTuple (pred=MatregPredict, vcov=Matrix, vcov_names=Vector{String}) is returned instead. The object prints like R's print.list.rma; as_data_frame gives a data frame.",
+  "fields": [
+   {
+    "r_name": "pred",
+    "native_name": "pred",
+    "description": "predicted value(s)."
+   },
+   {
+    "r_name": "se",
+    "native_name": "se",
+    "description": "corresponding standard error(s)."
+   },
+   {
+    "r_name": "ci.lb",
+    "native_name": "ci_lb",
+    "description": "lower bound of the confidence interval(s)."
+   },
+   {
+    "r_name": "ci.ub",
+    "native_name": "ci_ub",
+    "description": "upper bound of the confidence interval(s)."
+   },
+   {
+    "r_name": "X",
+    "native_name": "X",
+    "description": "the moderator/predictor value(s) used to calculate the predicted values (only when addx is true)."
+   },
+   {
+    "r_name": "...",
+    "native_name": "___",
+    "description": "some additional elements/values."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "Under the 'Regular R Matrix' case (see matreg), confidence intervals are constructed based on the critical values from a t-distribution with $k-p$ degrees of freedom, where $p$ denotes the total number of coefficients (i.e., including the intercept term if the model includes one). Otherwise, critical values from a standard normal distribution (i.e., $\\pm 1.96$ for level=95) are used.\n\nWhen using the transf option, the transformation is applied to the predicted values and the corresponding interval bounds. The standard errors are omitted from the printed output. Also, vcov is ignored when using the transf option.",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "matreg",
+  "matreg_summary",
+  "matreg_confint"
+ ],
+ "examples": {
+  "file": "examples/rd/predict.matreg.jl",
+  "note": "R's example first fits the model with lm() and predict(); that comparison step has no counterpart here."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

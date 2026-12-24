@@ -1,0 +1,116 @@
+{
+  "name": "dat.laopaiboon2015",
+  "title": "Studies on the Effectiveness of Azithromycin for Treating Lower Respiratory Tract Infections",
+  "description": "Results from 15 studies on the effectiveness of azithromycin versus amoxycillin or amoxycillin/clavulanic acid (amoxyclav) in the treatment of acute lower respiratory tract infections.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.laopaiboon2015.csv",
+  "nrow": 15,
+  "ncol": 11,
+  "columns": [
+    {
+      "name": "author",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "author(s)",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "publication year",
+      "n_missing": 0
+    },
+    {
+      "name": "ai",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of clinical failures in the group treated with azithromycin",
+      "n_missing": 0
+    },
+    {
+      "name": "n1i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in the group treated with azithromycin",
+      "n_missing": 0
+    },
+    {
+      "name": "ci",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of clinical failures in the group treated with amoxycillin or amoxyclav",
+      "n_missing": 0
+    },
+    {
+      "name": "n2i",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of patients in the group treated with amoxycillin or amoxyclav",
+      "n_missing": 0
+    },
+    {
+      "name": "age",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "whether the trial included adults or children",
+      "n_missing": 0
+    },
+    {
+      "name": "diag.ab",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "trial included patients with a diagnosis of acute bacterial bronchitis",
+      "n_missing": 0
+    },
+    {
+      "name": "diag.cb",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "trial included patients with a diagnosis of chronic bronchitis with acute exacerbation",
+      "n_missing": 0
+    },
+    {
+      "name": "diag.pn",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "trial included patients with a diagnosis of pneumonia",
+      "n_missing": 0
+    },
+    {
+      "name": "ctrl",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "antibiotic in control group (amoxycillin or amoxyclav)",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "pulmonology", "risk ratios"],
+  "details": "Azithromycin is an antibiotic useful for the treatment of a number of bacterial infections. Laopaiboon et al. (2015) conducted a meta-analysis of trials comparing the effectiveness of azithromycin versus amoxycillin or amoxycillin/clavulanic acid (amoxyclav) in the treatment of acute lower respiratory tract infections, including acute bacterial bronchitis, acute exacerbations of chronic bronchitis, and pneumonia. The results from 15 trials are included in this dataset.",
+  "source": "Laopaiboon, M., Panpanich, R., & Swa Mya, K. (2015). Azithromycin for acute lower respiratory tract infections. Cochrane Database of Systematic Reviews, 3, CD001954. https://doi.org/10.1002/14651858.CD001954.pub4",
+  "source_rd": "\\source{\n   Laopaiboon, M., Panpanich, R., & Swa Mya, K. (2015). Azithromycin for acute lower respiratory tract infections. \\emph{Cochrane Database of Systematic Reviews}, \\bold{3}, CD001954. \\verb{https://doi.org/10.1002/14651858.CD001954.pub4}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

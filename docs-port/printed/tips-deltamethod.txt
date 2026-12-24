@@ -1,0 +1,183 @@
+#MIXED
+# res0
+
+
+Random-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.3132 (SE = 0.1664)
+tau (square root of estimated tau^2 value):      0.5597
+I^2 (total heterogeneity / total variability):   92.22%
+H^2 (total variability / sampling variability):  12.86
+
+Test for Heterogeneity:
+Q(df = 12) = 152.2330, p-val < .0001
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.7145  0.1798  -3.9744  <.0001  -1.0669  -0.3622  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res1
+
+
+Mixed-Effects Model (k = 13; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0764 (SE = 0.0591)
+tau (square root of estimated tau^2 value):             0.2763
+I^2 (residual heterogeneity / unaccounted variability): 68.39%
+H^2 (unaccounted variability / sampling variability):   3.16
+R^2 (amount of heterogeneity accounted for):            75.62%
+
+Test for Residual Heterogeneity:
+QE(df = 11) = 30.7331, p-val = 0.0012
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 16.3571, p-val < .0001
+
+Model Results:
+
+         estimate      se     zval    pval    ci.lb    ci.ub      
+intrcpt    0.2515  0.2491   1.0095  0.3127  -0.2368   0.7397      
+mods      -0.0291  0.0072  -4.0444  <.0001  -0.0432  -0.0150  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# dm_a
+
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.4894  0.0880  5.5623  <.0001  0.3170  0.6619  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# pr_a
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.4894 0.3441 0.6962 0.1546 1.5490 
+
+
+
+# dm_b1
+
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.5371  0.0574  9.3521  <.0001  0.4245  0.6497  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# dm_b2
+
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.5371  0.0576  9.3255  <.0001  0.4242  0.6500  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# pr_b
+
+
+   pred  ci.lb  ci.ub  pi.lb  pi.ub 
+ 0.5371 0.4355 0.6623 0.3005 0.9600 
+
+
+
+# dm_c
+
+
+   estimate      se    zval    pval   ci.lb   ci.ub      
+1    0.7185  0.0963  7.4637  <.0001  0.5298  0.9072  *** 
+2    0.4015  0.0496  8.0923  <.0001  0.3042  0.4987  *** 
+3    0.5588  0.0804  6.9487  <.0001  0.4012  0.7164  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# dm_d1
+
+
+estimate      se    zval    pval    ci.lb    ci.ub    
+  8.6409  6.6911  1.2914  0.1966  -4.4735  21.7552    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# dm_d2
+
+
+estimate      se    zval    pval    ci.lb    ci.ub    
+  8.6409  7.0304  1.2291  0.2190  -5.1384  22.4202    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# dm_v
+
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.5371  0.0574  9.3521  <.0001  0.4245  0.6497  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# dm_g
+
+
+    estimate      se    zval    pval   ci.lb   ci.ub      
+1     0.9612  0.1794  5.3587  <.0001  0.6096  1.3128  *** 
+2     0.8311  0.1316  6.3128  <.0001  0.5730  1.0891  *** 
+3     0.7185  0.0963  7.4637  <.0001  0.5298  0.9072  *** 
+4     0.6212  0.0719  8.6393  <.0001  0.4803  0.7621  *** 
+5     0.5371  0.0574  9.3521  <.0001  0.4245  0.6497  *** 
+6     0.4644  0.0510  9.1068  <.0001  0.3644  0.5643  *** 
+7     0.4015  0.0496  8.0923  <.0001  0.3042  0.4987  *** 
+8     0.3471  0.0504  6.8887  <.0001  0.2484  0.4459  *** 
+9     0.3001  0.0515  5.8258  <.0001  0.1991  0.4011  *** 
+10    0.2595  0.0522  4.9726  <.0001  0.1572  0.3617  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# pr_g
+
+
+     pred  ci.lb  ci.ub  pi.lb  pi.ub 
+1  0.9612 0.6668 1.3857 0.5000 1.8478 
+2  0.8311 0.6092 1.1336 0.4452 1.5515 
+3  0.7185 0.5526 0.9343 0.3936 1.3117 
+4  0.6212 0.4951 0.7794 0.3453 1.1175 
+5  0.5371 0.4355 0.6623 0.3005 0.9600 
+6  0.4644 0.3744 0.5759 0.2593 0.8317 
+7  0.4015 0.3151 0.5115 0.2218 0.7266 
+8  0.3471 0.2612 0.4614 0.1883 0.6400 
+9  0.3001 0.2144 0.4201 0.1586 0.5678 
+10 0.2595 0.1749 0.3848 0.1328 0.5070 
+
+

@@ -1,0 +1,10 @@
+done 30 cases; 6 R errors; 2 with warnings
+D/ML/five :: Can only specify 'att' for location-scale models. 
+D/ML/six :: Can only specify 'att' for location-scale models. 
+D/ML/eight :: Can only specify 'att' for location-scale models. 
+E/ls/eight :: Unknown 'adjust' method specified (see 'help(p.adjust)' for options). 
+H/ML/nine :: 'list' object cannot be coerced to type 'double' 
+I/same-two :: Models have the same number of parameters. 
+B/REML/m0-m1-m2 W:: REML comparisons not meaningful for models with different fixed effects
+(use 'refit=TRUE' to refit both models based on ML estimation). 
+B/DL/m0-m1-m2 W:: LRTs should be based on ML/REML estimation. 

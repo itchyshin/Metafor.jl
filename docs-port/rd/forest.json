@@ -1,0 +1,80 @@
+{
+ "topic": "forest",
+ "title": "Forest Plots",
+ "r_functions": [
+  "forest"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "forest",
+    "r_name": "forest / forest.rma",
+    "signature": "forest(x::RmaUni; annotate::Bool=true, addfit::Bool=true, addpred=false, predstyle=\"line\", showweights::Bool=false, header=true, xlim=nothing, alim=nothing, olim=nothing, ylim=nothing, at=nothing, steps::Int=5, level=nothing, refline=0, digits=2, width=nothing, xlab=nothing, slab=nothing, mlab=nothing, ilab=nothing, ilab_lab=nothing, ilab_xpos=nothing, ilab_pos=nothing, order=nothing, transf=nothing, atransf=nothing, targs=nothing, rows=nothing, efac=1, pch=15, psize=nothing, plim=(0.5, 1.5), colout=\"black\", colci=nothing, col=nothing, border=nothing, shade=nothing, colshade=nothing, lty=nothing, cex=nothing, cex_lab=nothing, cex_axis=nothing, textpos=nothing, top=3, rowadj=0, annosym=nothing, at_lab=nothing, decreasing::Bool=false, predtype=\"default\", draw::Bool=true, file=nothing)"
+   },
+   {
+    "native_name": "forest_default_trace",
+    "r_name": "forest.default",
+    "signature": "forest_default_trace(x::AbstractVector; vi=nothing, sei=nothing, ci_lb=nothing, ci_ub=nothing, ...)"
+   },
+   {
+    "native_name": "forest_cumul_trace",
+    "r_name": "forest.cumul.rma",
+    "signature": "forest_cumul_trace(x; ...)"
+   }
+  ]
+ },
+ "description": "Function that creates forest plots.",
+ "usage": [
+  "forest(res)",
+  "forest(res; draw=false)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "A fitted model from rma_uni, rma_mh or rma_peto, a vector of estimates, or the result of cumul. See Details.",
+   "availability": "available",
+   "note": "For a vector of estimates (forest.default) and for results of cumul (forest.cumul.rma), use forest_default_trace and forest_cumul_trace; they compute the plot layout without drawing it. forest itself only takes rma_uni fits. Models from rma_mv, location-scale models and selection models are not available in Julia yet."
+  },
+  {
+   "r_name": "...",
+   "native_name": "the other keyword arguments",
+   "default": null,
+   "description": "Other arguments, passed on to the specific method; see forest.rma.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "The function currently has methods for three situations.",
+  "First, x may be a fitted model object from rma_uni, rma_mh or rma_peto, and the method used is forest.rma. In the Julia version, forest handles rma_uni fits.",
+  "Second, x may be a vector of estimates, and the method used is forest.default. In Julia, use forest_default_trace.",
+  "Third, x may be an object produced by the cumul function, and the method used is forest.cumul.rma. In Julia, use forest_cumul_trace.",
+  "forest returns the plot layout. With draw=true, CairoMakie is loaded on demand (otherwise only the layout is returned, together with a warning), and file saves the figure."
+ ],
+ "value": {
+  "summary": "See forest.rma.",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [
+  "Lewis, S., & Clarke, M. (2001). Forest plots: Trying to see the wood and the trees. British Medical Journal, 322(7300), 1479-1480. https://doi.org/10.1136/bmj.322.7300.1479",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "forest.rma",
+  "forest_default_trace",
+  "forest_cumul_trace"
+ ],
+ "examples": {
+  "file": null,
+  "note": "This help page has no examples of its own; see the example files examples/rd/forest.rma.jl, examples/rd/forest.default.jl and examples/rd/forest.cumul.rma.jl."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "julia_only": {
+  "preddist": "Values of the predictive distribution, used with predstyle=\"dist\". Not available yet in Julia: giving it raises an error.",
+  "predtail": "Which tail(s) of the predictive distribution are shaded with predstyle=\"dist\". Not available yet in Julia."
+ }
+}

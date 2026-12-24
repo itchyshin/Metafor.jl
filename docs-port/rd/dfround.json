@@ -1,0 +1,66 @@
+{
+ "topic": "dfround",
+ "title": "Round Variables in a Data Frame",
+ "r_functions": [
+  "dfround"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "dfround",
+    "r_name": "dfround",
+    "signature": "dfround(x; digits=0, drop0=true)"
+   }
+  ]
+ },
+ "description": "Function that rounds the numeric variables of a data frame.",
+ "usage": [
+  "dfround(x; digits, drop0=true)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "a data frame (a HelperFrame; a matrix of the package's HMatrix type is also accepted).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "0",
+   "description": "either a single integer or a numeric vector of the same length as there are columns in x.",
+   "availability": "available",
+   "note": "R has no default for digits. In Julia this is a keyword argument."
+  },
+  {
+   "r_name": "drop0",
+   "native_name": "drop0",
+   "default": "true",
+   "description": "logical (or a vector thereof) to specify whether trailing zeros after the decimal mark should be removed.",
+   "availability": "available",
+   "note": "In Julia this is a keyword argument (after the semicolon)."
+  }
+ ],
+ "details": [
+  "This is a simple convenience function that rounds the numeric variables of a data frame, optionally to different numbers of digits. The digits argument is therefore either a single integer, applied to every numeric variable, or a numeric vector whose length equals the number of columns of x, giving the number of digits for each variable.",
+  "Variables that are not numeric are skipped. When digits is a vector, an arbitrary value (or missing) may be given for such variables.",
+  "With drop0=false, every number is written with exactly digits decimals (the behavior of R's formatC), so the variables become character (string) variables."
+ ],
+ "value": {
+  "summary": "Returns the data frame with variables rounded as specified.",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [],
+ "see_also": [
+  "fmtx"
+ ],
+ "examples": {
+  "file": "examples/rd/dfround.jl",
+  "note": "Rounds the coefficient table of a BCG meta-regression (ablat and year) to different numbers of digits per column."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

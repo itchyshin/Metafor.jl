@@ -1,0 +1,80 @@
+{
+ "topic": "blsplit",
+ "title": "Split Block Diagonal Matrix",
+ "r_functions": [
+  "blsplit"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "blsplit",
+    "r_name": "blsplit",
+    "signature": "blsplit(x; cluster=nothing, fun=nothing, args=nothing, sort=false)"
+   }
+  ]
+ },
+ "description": "Cuts a matrix with block diagonal structure into a list of its sub-matrices.",
+ "usage": [
+  "blsplit(V; cluster=dat.study)",
+  "blsplit(V; cluster=dat.study, fun=round, args=(digits=3,))"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "required",
+   "description": "a block diagonal matrix.",
+   "availability": "available",
+   "note": "An AbstractMatrix."
+  },
+  {
+   "r_name": "cluster",
+   "native_name": "cluster",
+   "default": "nothing",
+   "description": "vector to specify the clustering variable to use for splitting.",
+   "availability": "available",
+   "note": "Must be given (keyword)."
+  },
+  {
+   "r_name": "fun",
+   "native_name": "fun",
+   "default": "nothing",
+   "description": "optional argument to specify a function to apply to each sub-matrix.",
+   "availability": "available",
+   "note": "A Function or the name of one."
+  },
+  {
+   "r_name": "args",
+   "native_name": "args",
+   "default": "nothing",
+   "description": "optional argument to specify any additional argument(s) for the function specified via fun.",
+   "availability": "available",
+   "note": "Positional values and Symbol => value pairs, or a NamedTuple."
+  },
+  {
+   "r_name": "sort",
+   "native_name": "sort",
+   "default": "false",
+   "description": "logical to specify whether to sort the list by the unique cluster values (the default is false).",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [],
+ "value": {
+  "summary": "An RList of one or more sub-matrices (or the results of fun), named by the cluster values.",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [],
+ "see_also": [
+  "bldiag",
+  "vcalc"
+ ],
+ "examples": {
+  "file": "examples/rd/blsplit.jl",
+  "note": "All R examples are translated."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

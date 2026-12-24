@@ -1,0 +1,52 @@
+#MIXED
+Linear mixed model fit by REML
+ y ~ 1 + age + (1 + age | subject)
+ REML criterion at convergence: 408.8620035972917
+
+Variance components:
+            Column   Variance Std.Dev.   Corr.
+subject  (Intercept)  3.256486 1.804574
+         age          0.082888 0.287903 +0.29
+Residual              2.050348 1.431904
+ Number of obs: 96; levels of grouping factors: 24
+
+  Fixed-effects parameters:
+StatsBase.CoefTable(Any[[22.057541666666445, 0.5566874999999957], [0.4421410796267042, 0.08789333860142409], [49.88801693181152, 6.3336711161291115], [0.0, 2.39395528816838e-10]], ["Coef.", "Std. Error", "z", "Pr(>|z|)"], ["(Intercept)", "age"], 4, 3)
+
+# fit_ts
+
+
+Multivariate Meta-Analysis Model (k = 48; method: REML)
+
+Variance Components:
+
+outer factor: id   (nlvls = 24)
+inner factor: term (nlvls = 2)
+
+            estim    sqrt  k.lvl  fixed      level 
+tau^2.1    3.2321  1.7978     24     no  intercept 
+tau^2.2    0.1689  0.4109     24     no      slope 
+
+           rho.intr  rho.slop    intr  slop 
+intercept         1                 -    24 
+slope       -0.0956         1      no     - 
+
+Test for Residual Heterogeneity:
+QE(df = 46) = 432.0658, p-val < .0001
+
+Test of Moderators (coefficients 1:2):
+QM(df = 2) = 3164.5008, p-val < .0001
+
+Model Results:
+
+               estimate      se     zval    pval    ci.lb    ci.ub      
+termintercept   22.0487  0.4210  52.3749  <.0001  21.2236  22.8738  *** 
+termslope        0.5663  0.1000   5.6617  <.0001   0.3702   0.7623  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+#NOTES
+show of fit_lme raised: MethodError: no method matching size(::MixedModels.ReMat{Float64, 2}) The function `size` exists, but no method is defined for this combination of argument types. You may need to implement the `length

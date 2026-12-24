@@ -1,0 +1,76 @@
+{
+  "name": "dat.senn2013",
+  "title": "Studies on the Effectiveness of Glucose-Lowering Agents",
+  "description": "Results from 26 trials examining the effectiveness of glucose-lowering agents in patients with type 2 diabetes",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.senn2013.csv",
+  "nrow": 53,
+  "ncol": 6,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "(first) author and year of study",
+      "n_missing": 0
+    },
+    {
+      "name": "ni",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "sample size of the study arm",
+      "n_missing": 0
+    },
+    {
+      "name": "treatment",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "treatment given",
+      "n_missing": 0
+    },
+    {
+      "name": "comment",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "whether figures given are based on raw values at outcome or on change from baseline",
+      "n_missing": 0
+    },
+    {
+      "name": "mi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "raw mean or mean change",
+      "n_missing": 0
+    },
+    {
+      "name": "sdi",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard deviation",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "raw mean differences", "network meta-analysis"],
+  "details": "The dataset includes the results from 26 randomized controlled trials examining the effectiveness of adding various oral glucose-lowering agents to a baseline sulfonylurea therapy in patients with type 2 diabetes. The outcome measured in the studies was either the mean HbA1c level at follow-up or the mean change in HbA1c level from baseline to follow-up. A total of 10 different treatment types were examined in these studies: acarbose, benfluorex, metformin, miglitol, pioglitazone, placebo, rosiglitazone, sitagliptin, sulfonylurea alone, and vildagliptin. One study included three treatment arms (Willms, 1999), while the rest of the studies included two treatment arms (hence, the dataset includes the results from 53 treatment arms).\n\nThe data can be used for a network meta-analysis, either using an arm-based or a contrast-based model. See 'Examples' below.",
+  "source": "Senn, S., Gavini, F., Magrez, D., & Scheen, A. (2013). Issues in performing a network meta-analysis. Statistical Methods in Medical Research, 22(2), 169–189. https://doi.org/10.1177/0962280211432220",
+  "source_rd": "\\source{\n   Senn, S., Gavini, F., Magrez, D., & Scheen, A. (2013). Issues in performing a network meta-analysis. \\emph{Statistical Methods in Medical Research}, \\bold{22}(2), 169--189. \\verb{https://doi.org/10.1177/0962280211432220}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

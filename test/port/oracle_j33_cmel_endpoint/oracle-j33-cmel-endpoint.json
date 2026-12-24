@@ -1,0 +1,45 @@
+{
+  "cases": {
+    "bcg.ML": {
+      "beta": -0.753810509096487,
+      "tau2": 0.311634882320745,
+      "ll": -48.3747912395068,
+      "se_tau2": 0.161211675714032,
+      "warnings": []
+    },
+    "nw07.ML": {
+      "beta": -1.35315828266166,
+      "tau2": 0.693459265401438,
+      "ll": -24.9444576107547,
+      "se_tau2": 0.637790154221423,
+      "warnings": [
+        "1 study with NAs omitted from model fitting.",
+        "Some yi/vi values are NA."
+      ]
+    },
+    "bcg.mods-ablat": {
+      "error": "Cannot fit ML model. Optimizer (nlminb) did not achieve convergence (convergence = 1)."
+    },
+    "nw07.mods-year": {
+      "beta": [-316.822798018992, 0.157691998502169],
+      "tau2": 0.459785972518754,
+      "ll": -23.6825754457112,
+      "se_tau2": 0.501260552971265,
+      "warnings": [
+        "1 study with NAs omitted from model fitting.",
+        "Some yi/vi values are NA."
+      ]
+    },
+    "bcg.mods-ablat+year": {
+      "beta": [3.75589637028328, -0.0340459739596456, -0.00169437966927948],
+      "tau2": 0.00062392174905353,
+      "ll": -42.0335339946267,
+      "se_tau2": 0.0203607051438097,
+      "warnings": []
+    }
+  },
+  "meta": {
+    "metafor": "5.3.4",
+    "R": "R version 4.6.0 (2026-04-24)"
+  }
+}

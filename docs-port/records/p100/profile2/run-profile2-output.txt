@@ -1,0 +1,15 @@
+
+==== groups (cases, pass, fail, R-error cases, text equal, raised)
+profile_mv[29, 29, 0, 3, 3, 3]
+profile_parallel[15, 15, 0, 4, 4, 4]
+profile_plot[15, 15, 0, 1, 1, 1]
+total 59 pass 59 fail 0
+==== quantities (compared, ok, max rel gap among matching)
+error raised where R stops        8  8  0.0
+error text equal to R's           8  8  0.0
+graphics calls (trace)            14  14  0.0
+numeric element (opt)             3560  3560  1.893279553677606e-7
+printed text (line by line)       1  1  0.0
+text element                      74  74  0.0
+==== failing cases (first 150)
+rc=0 307s

@@ -1,0 +1,113 @@
+{
+ "topic": "methods.escalc",
+ "title": "Methods for 'escalc' Objects",
+ "r_functions": [
+  "[.escalc",
+  "$<-.escalc",
+  "cbind.escalc",
+  "rbind.escalc"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "rsubset",
+    "r_name": "[.escalc",
+    "signature": "rsubset(x, i=:, j=:; drop=nothing); also x[i, j]"
+   },
+   {
+    "native_name": "setproperty!",
+    "r_name": "$<-.escalc",
+    "signature": "x.name = value (Base.setproperty!(x::EscalcFrame, s::Symbol, value))"
+   },
+   {
+    "native_name": "cbind",
+    "r_name": "cbind.escalc",
+    "signature": "cbind(args...; kwargs...)"
+   },
+   {
+    "native_name": "rbind",
+    "r_name": "rbind.escalc",
+    "signature": "rbind(args...)"
+   }
+  ]
+ },
+ "description": "Methods that work on the results of escalc (objects of R class \"escalc\").",
+ "usage": [
+  "x[i, j]  # or rsubset(x, i, j; drop=nothing)",
+  "x.name = value",
+  "cbind(x, ys...; name=value...)",
+  "rbind(x, ys...)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "an escalc data frame (EscalcFrame) or an Escalc object.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "i",
+   "native_name": "i",
+   "default": ":",
+   "description": "rows to keep: : (all), integers (negative to exclude), logicals (missing gives an NA row), row-name strings, or a function of the frame (this replaces R's evaluation of i inside the object, for example x -> x.alloc .== \"random\").",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "j, drop",
+   "default": ":, nothing",
+   "description": "other arguments. For rsubset: j selects columns and drop specifies whether a single remaining column is returned as the column itself (the default, as in R) or as a frame (drop=false). For cbind and rbind, the objects to combine are given positionally; cbind takes vectors as keyword arguments (they become new columns, as in R's cbind(x, w = 1:13)).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "name",
+   "native_name": "name",
+   "default": null,
+   "description": "x.name = value: the column to add or replace; assigning nothing removes it.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "value",
+   "native_name": "value",
+   "default": null,
+   "description": "x.name = value: the new values (a scalar is recycled to the number of rows); nothing removes the column.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "deparse.level",
+   "native_name": null,
+   "default": null,
+   "description": "R's deparse.level argument of cbind and rbind.",
+   "availability": "not available yet",
+   "note": "Not available in Julia yet. It has no effect in R for these methods either."
+  }
+ ],
+ "details": [],
+ "value": {
+  "summary": "Each function returns an escalc data frame (rsubset can also return a single column, as in R). x.name = value changes x in place.",
+  "fields": []
+ },
+ "sections": [],
+ "note": "For x[i, j] (rsubset), any variables used in the i argument are searched for within object x first when i is given as a function of the frame (see Examples). In R, this happens automatically for an expression such as dat[alloc == \"random\",].",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "escalc",
+  "summary"
+ ],
+ "examples": {
+  "file": "examples/rd/methods.escalc.jl",
+  "note": "The examples of the R help page, translated line by line."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "julia_only": {
+  "deparse_level": "Accepted so that a call written as in R does not turn R's deparse.level into a column. It has no effect on the result."
+ }
+}

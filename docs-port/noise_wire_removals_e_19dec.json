@@ -1,0 +1,167 @@
+{
+ "_note": "19 Dec 2026 (merge E, owner ruling of 17 Dec 2026: stale entries are retired): drops entries of the pinned noise wires for cases that match R in the rerun of the record (the pinned files are never edited). The build STOPS if a removed case is not in the wire for that name and record, if the evidence table has no row 'fail then match' for it, if the record's own gap text still lists the case, or if more entries are left than the record has unmatched cases.",
+ "removals": {
+  "Rma": {
+   "reason": "In the rerun of 17 Dec 2026 at local commit 402c0dd (the ten lanes rerun for the R-order path of rma.ls; the model-utils record on that tree merged with the update fix of 17 Dec 2026) of the lane that holds the record Rma_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 6 cases below match R within the tolerance of the record; they failed in the earlier run, for which the R noise entries were written. The entries are stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/noise-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/noise-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "Rma_fresh": [
+     "rma/LS_bcg",
+     "rma/LS_bcg_knha",
+     "rma/LS_bcg_s",
+     "rma/LS_k3",
+     "rma/LS_ties",
+     "rma/LS_zerovi"
+    ]
+   },
+   "summary_note": "After the removal of 6 stale cases (match R in the rerun of the record), 5 cases of the record stay wired here as R noise; the figures above were measured before the rerun."
+  },
+  "as_data_frame": {
+   "reason": "In the rerun of 17 Dec 2026 at local commit 402c0dd (the ten lanes rerun for the R-order path of rma.ls; the model-utils record on that tree merged with the update fix of 17 Dec 2026) of the lane that holds the record as_data_frame_coercion_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 5 cases below match R within the tolerance of the record; they failed in the earlier run, for which the R noise entries were written. The entries are stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/noise-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/noise-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "as_data_frame_coercion_fresh": [
+     "adf/AN_Ls2_a23",
+     "adf/CI_Ls2",
+     "adf/LA_Ls_att",
+     "adf/VIF_Ls2",
+     "adf/VIF_Ls2_b2"
+    ]
+   },
+   "summary_note": "After the removal of 5 stale cases (match R in the rerun of the record), 0 cases of the record stay wired here as R noise; the figures above were measured before the rerun."
+  },
+  "as_data_frame_anova": {
+   "reason": "In the rerun of 17 Dec 2026 at local commit 402c0dd (the ten lanes rerun for the R-order path of rma.ls; the model-utils record on that tree merged with the update fix of 17 Dec 2026) of the lane that holds the record as_data_frame_anova_coercion_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 1 case below matches R within the tolerance of the record; it failed in the earlier run, for which the R noise entry was written. The entry is stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/noise-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/noise-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "as_data_frame_anova_coercion_fresh": [
+     "adf/AN_Ls2_a23"
+    ]
+   },
+   "summary_note": "After the removal of 1 stale case (matches R in the rerun of the record), 0 cases of the record stay wired here as R noise; the figures above were measured before the rerun."
+  },
+  "as_data_frame_list_anova": {
+   "reason": "In the rerun of 17 Dec 2026 at local commit 402c0dd (the ten lanes rerun for the R-order path of rma.ls; the model-utils record on that tree merged with the update fix of 17 Dec 2026) of the lane that holds the record as_data_frame_list_anova_coercion_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 1 case below matches R within the tolerance of the record; it failed in the earlier run, for which the R noise entry was written. The entry is stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/noise-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/noise-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "as_data_frame_list_anova_coercion_fresh": [
+     "adf/LA_Ls_att"
+    ]
+   },
+   "summary_note": "After the removal of 1 stale case (matches R in the rerun of the record), 0 cases of the record stay wired here as R noise; the figures above were measured before the rerun."
+  },
+  "as_data_frame_list_confint": {
+   "reason": "In the rerun of 17 Dec 2026 at local commit 402c0dd (the ten lanes rerun for the R-order path of rma.ls; the model-utils record on that tree merged with the update fix of 17 Dec 2026) of the lane that holds the record as_data_frame_list_confint_coercion_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 1 case below matches R within the tolerance of the record; it failed in the earlier run, for which the R noise entry was written. The entry is stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/noise-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/noise-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "as_data_frame_list_confint_coercion_fresh": [
+     "adf/CI_Ls2"
+    ]
+   },
+   "summary_note": "After the removal of 1 stale case (matches R in the rerun of the record), 0 cases of the record stay wired here as R noise; the figures above were measured before the rerun."
+  },
+  "as_data_frame_vif": {
+   "reason": "In the rerun of 17 Dec 2026 at local commit 402c0dd (the ten lanes rerun for the R-order path of rma.ls; the model-utils record on that tree merged with the update fix of 17 Dec 2026) of the lane that holds the record as_data_frame_vif_coercion_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 2 cases below match R within the tolerance of the record; they failed in the earlier run, for which the R noise entries were written. The entries are stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/noise-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/noise-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "as_data_frame_vif_coercion_fresh": [
+     "adf/VIF_Ls2",
+     "adf/VIF_Ls2_b2"
+    ]
+   },
+   "summary_note": "After the removal of 2 stale cases (match R in the rerun of the record), 0 cases of the record stay wired here as R noise; the figures above were measured before the rerun."
+  },
+  "profile_rma_ls": {
+   "reason": "In the rerun of 17 Dec 2026 at local commit 402c0dd (the ten lanes rerun for the R-order path of rma.ls; the model-utils record on that tree merged with the update fix of 17 Dec 2026) of the lane that holds the record profile_ls_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 2 cases below match R within the tolerance of the record; they failed in the earlier run, for which the R noise entries were written. The entries are stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/noise-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/noise-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "profile_ls_fresh": [
+     "LS_REML/all/steps=4",
+     "LS_REML/alpha=1/steps=5"
+    ]
+   },
+   "summary_note": "After the removal of 2 stale cases (match R in the rerun of the record), 0 cases of the record stay wired here as R noise; the figures above were measured before the rerun."
+  },
+  "simulate": {
+   "reason": "In the rerun of 19 Dec 2026 on the merged tree (local commit c43e2ee; one of the five lanes rerun for this merge) of the lane that holds the record simulate_allclasses_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 3 cases below match R within the tolerance of the record; they failed in the earlier run, for which the R noise entries were written. The entries are stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/noise-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/noise-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "simulate_allclasses_fresh": [
+     "simulate/MV_konst_m1-seed2026_n3_olim",
+     "simulate/MV_konst_m1-seed42_n1",
+     "simulate/MV_konst_m1-withvb_seed11_n2"
+    ]
+   },
+   "summary_note": "After the removal of 3 stale cases (match R in the rerun of the record), 0 cases of the record stay wired here as R noise; the figures above were measured before the rerun."
+  },
+  "simulate_rma": {
+   "reason": "In the rerun of 19 Dec 2026 on the merged tree (local commit c43e2ee; one of the five lanes rerun for this merge) of the lane that holds the record simulate_allclasses_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 3 cases below match R within the tolerance of the record; they failed in the earlier run, for which the R noise entries were written. The entries are stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/noise-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/noise-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "simulate_allclasses_fresh": [
+     "simulate/MV_konst_m1-seed2026_n3_olim",
+     "simulate/MV_konst_m1-seed42_n1",
+     "simulate/MV_konst_m1-withvb_seed11_n2"
+    ]
+   },
+   "summary_note": "After the removal of 3 stale cases (match R in the rerun of the record), 0 cases of the record stay wired here as R noise; the figures above were measured before the rerun."
+  },
+  "update": {
+   "reason": "In the rerun of 19 Dec 2026 on the merged tree (local commit c43e2ee; one of the five lanes rerun for this merge) of the lane that holds the record update_allclasses_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 3 cases below match R within the tolerance of the record; they failed in the earlier run, for which the R noise entries were written. The entries are stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/noise-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/noise-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "update_allclasses_fresh": [
+     "update/LS_bcg-method_ML",
+     "update/LS_bcg_m1-formula_plus_year",
+     "update/LS_bcgna-formula_plus_year"
+    ]
+   },
+   "summary_note": "After the removal of 3 stale cases (match R in the rerun of the record), 1 case of the record stays wired here as R noise; the figures above were measured before the rerun."
+  },
+  "update_rma": {
+   "reason": "In the rerun of 19 Dec 2026 on the merged tree (local commit c43e2ee; one of the five lanes rerun for this merge) of the lane that holds the record update_allclasses_fresh (frozen runner, oracle and comparison script; only the path of the Julia source changed, to a tree in which the rma.ls fits follow R's order of arithmetic by default on macOS arm64), the 3 cases below match R within the tolerance of the record; they failed in the earlier run, for which the R noise entries were written. The entries are stale. The table gives, for every case, the first difference in the earlier run and the match in the rerun.",
+   "evidence": [
+    "records/noise-evidence-19dec/e-19dec/evidence-removed-cases.tsv",
+    "records/noise-evidence-19dec/e-19dec/case-status-extract.json"
+   ],
+   "cases": {
+    "update_allclasses_fresh": [
+     "update/LS_bcg-method_ML",
+     "update/LS_bcg_m1-formula_plus_year",
+     "update/LS_bcgna-formula_plus_year"
+    ]
+   },
+   "summary_note": "After the removal of 3 stale cases (match R in the rerun of the record), 1 case of the record stays wired here as R noise; the figures above were measured before the rerun."
+  }
+ }
+}

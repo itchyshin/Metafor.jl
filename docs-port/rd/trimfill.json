@@ -1,0 +1,143 @@
+{
+ "topic": "trimfill",
+ "title": "Trim and Fill Analysis for 'rma.uni' Objects",
+ "r_functions": [
+  "trimfill",
+  "trimfill.rma.uni"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "trimfill",
+    "r_name": "trimfill.rma.uni",
+    "signature": "trimfill(x; side=nothing, estimator=\"L0\", maxiter=100, ilim=nothing, verbose=false, dots...)"
+   }
+  ]
+ },
+ "description": "Function for running a trim and fill analysis on rma_uni fits (objects of R class \"rma.uni\").",
+ "usage": [
+  "trimfill(x; side=nothing, estimator=\"L0\", maxiter=100, ilim=nothing, verbose=false, dots...)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "a fitted rma_uni model (an RmaUni object) without moderators.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "side",
+   "native_name": "side",
+   "default": "nothing",
+   "description": "optional character string (either \"left\" or \"right\") to specify on which side of the funnel plot the missing studies should be imputed. If left unspecified, the side is chosen within the function depending on the results of the regression test (see regtest for details on this test).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "estimator",
+   "native_name": "estimator",
+   "default": "\"L0\"",
+   "description": "character string (either \"L0\", \"R0\", or \"Q0\") to specify the estimator for the number of missing studies (the default is \"L0\").",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "maxiter",
+   "native_name": "maxiter",
+   "default": "100",
+   "description": "integer to specify the maximum number of iterations for the trim and fill method (the default is 100).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "verbose",
+   "native_name": "verbose",
+   "default": "false",
+   "description": "logical to specify whether output should be generated on the progress of the iterative algorithm used as part of the trim and fill method (the default is false).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "ilim",
+   "native_name": "ilim",
+   "default": "nothing",
+   "description": "limits for the imputed values (a two-element vector). If unspecified, no limits are used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "dots...",
+   "default": null,
+   "description": "other arguments, passed on to the model refits.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "Duval and Tweedie (2000a, 2000b; see also Duval, 2005) proposed trim and fill, a nonparametric (rank-based) data augmentation technique. It estimates how many studies are missing from a meta-analysis because the most extreme results on one side of the funnel plot were suppressed. The method then adds studies to the observed data to make the funnel plot more symmetric, and recomputes the pooled estimate from the complete data. It can only be used with an equal- or a random-effects model (i.e., models without moderators). Its result should not be seen as a more 'valid' estimate of the pooled effect. It is better seen as a check of how sensitive the results are to one particular selection mechanism (i.e., one particular form of publication bias)."
+ ],
+ "value": {
+  "summary": "A Dict{String,Any} with the elements that R adds to the model, plus \"fit\": the rma_uni model refitted with the augmented data (or x itself when k0 = 0). The augmented estimates and sampling variances are fit.yi and fit.vi. The Dict also holds \"k0.est\", \"k.all\", \"ids\" and \"slab\". Calling funnel on the refitted model provides a funnel plot of the observed and imputed data.",
+  "fields": [
+   {
+    "r_name": "k0",
+    "native_name": "\"k0\"",
+    "description": "estimated number of missing studies."
+   },
+   {
+    "r_name": "side",
+    "native_name": "\"side\"",
+    "description": "either \"left\" or \"right\", indicating on which side of the funnel plot the missing studies (if any) were imputed."
+   },
+   {
+    "r_name": "se.k0",
+    "native_name": "\"se.k0\"",
+    "description": "standard error of k0."
+   },
+   {
+    "r_name": "p.k0",
+    "native_name": "\"p.k0\"",
+    "description": "p-value for the test of $H_0$: no missing studies on the chosen side (only when estimator=\"R0\"; NaN otherwise)."
+   },
+   {
+    "r_name": "yi",
+    "native_name": "\"fit\".yi",
+    "description": "the observed effect size estimates plus the imputed values (if there are any)."
+   },
+   {
+    "r_name": "vi",
+    "native_name": "\"fit\".vi",
+    "description": "the corresponding sampling variances"
+   },
+   {
+    "r_name": "fill",
+    "native_name": "\"fill\"",
+    "description": "a logical vector indicating which of the values in yi are the observed (false) and the imputed (true) data."
+   }
+  ]
+ },
+ "sections": [],
+ "note": "Three different estimators for the number of missing studies were proposed by Duval and Tweedie (2000a, 2000b). Based on these articles and Duval (2005), \"R0\" and \"L0\" are recommended. An advantage of estimator \"R0\" is that it provides a test of the null hypothesis that the number of missing studies (on the chosen side) is zero.\n\nIf the estimates are bounded (e.g., correlations are bounded between -1 and +1, proportions are bounded between 0 and 1), one can use the ilim argument to enforce those limits when imputing values (i.e., imputed values cannot exceed those limits then).\n\nThe model used during the trim and fill procedure is the same as used by the original model object. Hence, if an equal-effects model is passed to the function, then an equal-effects model is also used during the trim and fill procedure and the results provided are also based on an equal-effects model. This would be an 'equal-equal' approach. Similarly, if a random-effects model is passed to the function, then the same model is used as part of the trim and fill procedure and for the final analysis. This would be a 'random-random' approach. However, one can also easily fit a different model for the final analysis than was used for the trim and fill procedure. See Examples for an illustration of an 'equal-random' approach.",
+ "references": [
+  "Duval, S. J., & Tweedie, R. L. (2000a). Trim and fill: A simple funnel-plot-based method of testing and adjusting for publication bias in meta-analysis. Biometrics, 56(2), 455–463. https://doi.org/10.1111/j.0006-341x.2000.00455.x",
+  "Duval, S. J., & Tweedie, R. L. (2000b). A nonparametric \"trim and fill\" method of accounting for publication bias in meta-analysis. Journal of the American Statistical Association, 95(449), 89–98. https://doi.org/10.1080/01621459.2000.10473905",
+  "Duval, S. J. (2005). The trim and fill method. In H. R. Rothstein, A. J. Sutton, & M. Borenstein (Eds.) Publication bias in meta-analysis: Prevention, assessment, and adjustments (pp. 127–144). Chichester, England: Wiley.",
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "funnel",
+  "regtest",
+  "ranktest",
+  "tes",
+  "fsn",
+  "selmodel"
+ ],
+ "examples": {
+  "file": "examples/rd/trimfill.jl",
+  "note": "The examples of the R help page, translated line by line. R calls funnel(taf, cex=1.2, legend=list(show=\"cis\")); the two extra options are not accepted for trim-and-fill results yet, so the script calls funnel(taf)."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

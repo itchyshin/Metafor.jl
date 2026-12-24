@@ -1,0 +1,167 @@
+{
+ "topic": "plot.infl.rma.uni",
+ "title": "Plot Method for 'infl.rma.uni' Objects",
+ "r_functions": [
+  "plot.infl.rma.uni"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "plot_infl",
+    "r_name": "plot.infl.rma.uni",
+    "signature": "plot_infl(x; plotinf=true, plotdfbs=false, dfbsnew=false, logcov=true, slab_style=1, las=0, pch=21, bg=nothing, bg_infl=\"red\", col_na=nothing, rec=nothing, draw=false, file=nothing)"
+   }
+  ]
+ },
+ "description": "Function that plots objects of class \"infl.rma.uni\".",
+ "usage": [
+  "plot_infl(x; plotinf=true, plotdfbs=false, dfbsnew=false, logcov=true, slab_style=1, las=0, pch=21, bg=nothing, bg_infl=\"red\", col_na=nothing, rec=nothing, draw=false, file=nothing)"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "an object of class \"infl.rma.uni\" obtained with influence.",
+   "availability": "available",
+   "note": "The result of influence(res) for an rma_uni fit."
+  },
+  {
+   "r_name": "plotinf",
+   "native_name": "plotinf",
+   "default": "true",
+   "description": "logical to specify whether the various case diagnostics should be plotted (the default is true). Can also be a vector of up to 8 integers to specify which plots to draw. See Details for the numbers corresponding to the various plots.",
+   "availability": "available",
+   "note": "The plot numbers are 1 to 8 as in R (e.g., 1:4)."
+  },
+  {
+   "r_name": "plotdfbs",
+   "native_name": "plotdfbs",
+   "default": "false",
+   "description": "logical to specify whether the DFBETAS values should be plotted (the default is false). Can also be a vector of integers to specify for which coefficient(s) to plot the DFBETAS values.",
+   "availability": "available",
+   "note": "Coefficient numbers start at 1 as in R."
+  },
+  {
+   "r_name": "dfbsnew",
+   "native_name": "dfbsnew",
+   "default": "false",
+   "description": "logical to specify whether a new device should be opened for plotting the DFBETAS values (the default is false).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "logcov",
+   "native_name": "logcov",
+   "default": "true",
+   "description": "logical to specify whether the covariance ratios should be plotted on a log scale (the default is true).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "slab.style",
+   "native_name": "slab_style",
+   "default": "1",
+   "description": "integer to specify the style of the x-axis labels: 1 = study number, 2 = study label, 3 = abbreviated study label. Note that study labels, even when abbreviated, may be too long to fit in the margins.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "las",
+   "native_name": "las",
+   "default": "0",
+   "description": "integer between 0 and 3 to specify the alignment of the axis labels. The most useful alternative to 0 is 3, so that the x-axis labels are drawn vertical to the axis.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "pch",
+   "native_name": "pch",
+   "default": "21",
+   "description": "plotting symbol to use. By default, an open circle is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "bg",
+   "native_name": "bg",
+   "default": "nothing",
+   "description": "optional character string to specify the background color of open plotting symbols. If unspecified, gray is used by default.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "bg.infl",
+   "native_name": "bg_infl",
+   "default": "\"red\"",
+   "description": "optional character string to specify the background color when the point is considered influential. If unspecified, red is used by default.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "col.na",
+   "native_name": "col_na",
+   "default": "nothing",
+   "description": "optional character string to specify the color for lines connecting two points with missing values in between. If unspecified, a light shade of gray is used by default.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "(none)",
+   "default": "nothing",
+   "description": "other arguments.",
+   "availability": "available",
+   "note": "Julia uses explicit keywords; unknown keywords raise a MethodError."
+  },
+  {
+   "r_name": null,
+   "native_name": "draw",
+   "default": "false",
+   "description": "Whether to render the figure (otherwise only the drawing record is built).",
+   "availability": "available",
+   "note": "Julia only argument."
+  },
+  {
+   "r_name": null,
+   "native_name": "rec",
+   "default": "nothing",
+   "description": "An existing drawing record to add to.",
+   "availability": "available",
+   "note": "Julia only argument."
+  },
+  {
+   "r_name": null,
+   "native_name": "file",
+   "default": "nothing",
+   "description": "File name to save the figure to.",
+   "availability": "available",
+   "note": "Julia only argument."
+  }
+ ],
+ "details": [
+  "With plotinf=true, the function plots the (1) externally standardized residuals, (2) DFFITS values, (3) Cook's distances, (4) covariance ratios, (5) leave-one-out τ² estimates, (6) leave-one-out (residual) heterogeneity test statistics, (7) hat values, and (8) weights. With plotdfbs=true, the DFBETAS values are plotted too, after the page change is confirmed when dfbsnew=false, or on a separate device when dfbsnew=true.",
+  "A case (usually the same thing as a study) may count as 'influential' when at least one of these conditions holds. The absolute DFFITS value exceeds $3 \\times \\sqrt{p/(k-p)}$, where p counts the model coefficients and k counts the cases. The area in the lower tail of a chi-square distribution (p degrees of freedom) up to the Cook's distance exceeds 50%. The hat value exceeds $3 \\times (p/k)$. Any DFBETAS value exceeds 1.",
+  "A case that is influential on any of these measures is shown in the color set by the bg_infl argument, where the default is \"red\".",
+  "Horizontal reference lines in the plots mark the cut-offs above. The plot of the externally standardized residuals additionally has lines at -1.96, 0, and 1.96. The plot of the covariance ratios has a line at 1. The plot of leave-one-out τ² estimates has a line at the τ² estimate from all cases. The plot of leave-one-out (residual) heterogeneity test statistics has two lines. One is at the test statistic from all cases, and the other is at k-p, i.e. the degrees of freedom of that test statistic. The plot of the hat values has a line at p/k. The hat values sum to p, so p/k is the value that all k cases would share if their hat values were equal. The plot of weights has a line at 100/k, the value (in %) of equal weights for all k cases. With unweighted model fitting, all weights are automatically equal. In models without moderators, the hat values equal the weights, apart from scaling.",
+  "The chosen cut-offs involve some arbitrariness. Judgment informed by subject-matter knowledge should always guide how the influence of individual cases on the results is evaluated."
+ ],
+ "value": {
+  "summary": "Draws the plots and returns the drawing record.",
+  "fields": []
+ },
+ "sections": [],
+ "note": null,
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1--48. https://doi.org/10.18637/jss.v036.i03",
+  "Viechtbauer, W., & Cheung, M. W.-L. (2010). Outlier and influence diagnostics for meta-analysis. Research Synthesis Methods, 1(2), 112--125. https://doi.org/10.1002/jrsm.11"
+ ],
+ "see_also": [
+  "influence"
+ ],
+ "examples": {
+  "file": "examples/rd/plot.infl.rma.uni.jl",
+  "note": "The examples of the R help page, translated to Julia."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

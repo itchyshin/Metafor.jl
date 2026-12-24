@@ -1,0 +1,87 @@
+#AUGMENTED
+# res
+
+Random-Effects Model (k = 16; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.3526 (SE = 0.2254)
+tau (square root of estimated tau^2 value):      0.5938
+I^2 (total heterogeneity / total variability):   62.35%
+H^2 (total variability / sampling variability):  2.66
+
+Test for Heterogeneity:
+Q(df = 15) = 38.4231, p-val = 0.0008
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.6820  0.2013  -3.3877  0.0007  -1.0766  -0.2874  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_dl
+
+Random-Effects Model (k = 16; tau^2 estimator: DL)
+
+tau^2 (estimated amount of total heterogeneity): 0.3325 (SE = 0.2213)
+tau (square root of estimated tau^2 value):      0.5767
+I^2 (total heterogeneity / total variability):   60.96%
+H^2 (total variability / sampling variability):  2.56
+
+Test for Heterogeneity:
+Q(df = 15) = 38.4231, p-val = 0.0008
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.6787  0.1978  -3.4318  0.0006  -1.0664  -0.2911  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res_fe
+
+Fixed-Effects Model (k = 16)
+
+I^2 (total heterogeneity / total variability):   60.96%
+H^2 (total variability / sampling variability):  2.56
+
+Test for Heterogeneity:
+Q(df = 15) = 38.4231, p-val = 0.0008
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb    ci.ub      
+ -0.5145  0.1128  -4.5625  <.0001  -0.7355  -0.2935  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# res8
+
+Random-Effects Model (k = 8; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.1836 (SE = 0.2124)
+tau (square root of estimated tau^2 value):      0.4285
+I^2 (total heterogeneity / total variability):   49.20%
+H^2 (total variability / sampling variability):  1.97
+
+Test for Heterogeneity:
+Q(df = 7) = 13.8032, p-val = 0.0548
+
+Model Results:
+
+estimate      se     zval    pval    ci.lb   ci.ub    
+ -0.3917  0.2276  -1.7207  0.0853  -0.8378  0.0545  . 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+

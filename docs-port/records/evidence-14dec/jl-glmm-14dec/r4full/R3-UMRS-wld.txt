@@ -1,0 +1,6 @@
+R3 evidence, lane jl-glmm-14dec: G_UM.RS print / print-showfit / summary, the line 'Wld(df = 12) = ...'
+port after the patch (v6) QE.Wld = 161.1954862942
+R-default QE.Wld = 161.195441409234 ; printed: Wld(df = 12) = 161.1954, p-val < .0001
+R-bobyqa-tight QE.Wld = 161.195270476343 ; printed: Wld(df = 12) = 161.1953, p-val < .0001
+R-NM-tight QE.Wld = 161.189331359752 ; printed: Wld(df = 12) = 161.1893, p-val < .0001
+relative gap port vs R default = 2.78e-07 (kind B limit 1e-6 + 1e-8 absolute); rounding of the 4th decimal: R default 161.19544 -> 161.1954, port 161.19549 -> 161.1955; the boundary is 161.19545

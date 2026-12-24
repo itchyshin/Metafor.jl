@@ -1,0 +1,70 @@
+#MIXED
+# fit_fe
+
+
+Fixed-Effects Model (k = 12)
+
+Tests for Heterogeneity:
+Wld(df = 11) = 39.9389, p-val < .0001
+LRT(df = 11) = 46.7095, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub      
+  0.4817  0.0895  5.3826  <.0001  0.3063  0.6571  *** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_re
+
+
+Random-Effects Model (k = 12; tau^2 estimator: ML)
+
+tau^2 (estimated amount of total heterogeneity): 0.3373
+tau (square root of estimated tau^2 value):      0.5808
+I^2 (total heterogeneity / total variability):   75.69%
+H^2 (total variability / sampling variability):  4.11
+
+Tests for Heterogeneity:
+Wld(df = 11) = 39.9389, p-val < .0001
+LRT(df = 11) = 46.7095, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.5011  0.1976  2.5362  0.0112  0.1138  0.8883  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+# fit_ts
+
+
+Random-Effects Model (k = 12; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.3334 (SE = 0.1984)
+tau (square root of estimated tau^2 value):      0.5774
+I^2 (total heterogeneity / total variability):   75.47%
+H^2 (total variability / sampling variability):  4.08
+
+Test for Heterogeneity:
+Q(df = 11) = 39.9389, p-val < .0001
+
+Model Results:
+
+estimate      se    zval    pval   ci.lb   ci.ub    
+  0.4944  0.1982  2.4945  0.0126  0.1059  0.8828  * 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+
+[0.4816924731406079] [0.08949019628469063] [0.5010919735808468] [0.19757903748761468] 0.33732615537166577
+
+(0.4816924734960487, 0.08949077620090307)

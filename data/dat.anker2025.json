@@ -1,0 +1,216 @@
+{
+  "name": "dat.anker2025",
+  "title": "Cardiology Example Data with Subgroup and Interaction Effects",
+  "description": "Treatment effects, overall and in male/female patient subgroups, as well as treatment-by-subgroup interaction effects in six randomized, placebo-controlled trials.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.anker2025.csv",
+  "nrow": 6,
+  "ncol": 23,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "study identifier",
+      "n_missing": 0
+    },
+    {
+      "name": "year",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "study year",
+      "n_missing": 0
+    },
+    {
+      "name": "intv.n",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of patients in the intervention group",
+      "n_missing": 0
+    },
+    {
+      "name": "placebo.n",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of patients in the placebo group",
+      "n_missing": 0
+    },
+    {
+      "name": "iv.iron",
+      "r_class": "factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "the intravenous (IV) iron formulation investigated",
+      "n_missing": 0,
+      "levels": ["carboxymaltose", "derisomaltose"],
+      "ordered": false
+    },
+    {
+      "name": "size",
+      "r_class": "factor",
+      "csv_type": "string",
+      "rd_type": "factor",
+      "description": "study size (\"small\" or \"large\", based on total number of patients)",
+      "n_missing": 0,
+      "levels": ["small", "large"],
+      "ordered": false
+    },
+    {
+      "name": "followup",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "followup duration (months)",
+      "n_missing": 0
+    },
+    {
+      "name": "baseline.age",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean age at baseline (years)",
+      "n_missing": 0
+    },
+    {
+      "name": "baseline.lvef",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean left ventricular ejection fraction (LVEF) at baseline (%)",
+      "n_missing": 0
+    },
+    {
+      "name": "baseline.hgb",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean haemoglobin at baseline (g/dl)",
+      "n_missing": 0
+    },
+    {
+      "name": "baseline.ft",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean ferritin at baseline (mcg/l)",
+      "n_missing": 0
+    },
+    {
+      "name": "baseline.tsat",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "mean transferritin saturation (TSAT) at baseline (%)",
+      "n_missing": 0
+    },
+    {
+      "name": "total.n",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "total number of patients",
+      "n_missing": 0
+    },
+    {
+      "name": "total.logrr",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "overall effect (log-RR)",
+      "n_missing": 0
+    },
+    {
+      "name": "total.se",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard error of overall effect",
+      "n_missing": 0
+    },
+    {
+      "name": "female.n",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of female patients",
+      "n_missing": 0
+    },
+    {
+      "name": "female.logrr",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "effect (log-RR) in females",
+      "n_missing": 0
+    },
+    {
+      "name": "female.se",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard error of effect in females",
+      "n_missing": 0
+    },
+    {
+      "name": "male.n",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "integer",
+      "description": "number of male patients",
+      "n_missing": 0
+    },
+    {
+      "name": "male.logrr",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "effect (log-RR) in males",
+      "n_missing": 0
+    },
+    {
+      "name": "male.se",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard error of effect in males",
+      "n_missing": 0
+    },
+    {
+      "name": "sex.logrrr",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "treatment-by-subgroup interaction (log-RRR)",
+      "n_missing": 0
+    },
+    {
+      "name": "sex.se",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "standard error of treatment-by-subgroup interaction",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["medicine", "cardiology", "incidence rates"],
+  "details": "Anker et al. (2025) analyzed the effects of intravenous (IV) iron therapy observed in six randomized, placebo-controlled trials. The primary endpoint was a composite of (recurrent) heart failure (HF) hospitalizations and cardiovascular (CV) death, and treatment effects were quantified in terms of risk ratios (RRs). Individual participant data were available for five trials, and analyses were harmonized to match the analysis of the sixth trial (the Ironman study). Meta-analyses were then performed based on logarithmic RRs (log-RRs).\n\nBesides investigation of the overall effect, it was of interest to what extent male and female patients benefited, and whether effects differed between both patient subgroups. The data set includes effect estimates within each study's male and female subgroups (in terms of log-RRs), as well as estimates of the difference between the subgroups (in terms of logarithmic ratios of RRs (log-RRRs). Technically, the RRRs then constitute treatment-by-subgroup interaction effects.",
+  "source": "Anker, S. D., Karakas, M., Mentz, R. J., Ponikowski, P., Butler, J., Khan, M. S., Talha, K. M., Kalra, P. R., Hernandez, A. F., Mulder, H., Rockhold, F. W., Placzek, M., Röver, C., Cleland, J. G. F., & Friede, T. (2025). Systematic review and meta-analysis of intravenous iron therapy for patients with heart failure and iron deficiency. Nature Medicine, 31(8), 2640-2646. https://doi.org/10.1038/s41591-025-03671-1",
+  "source_rd": "\\source{\n   Anker, S. D., Karakas, M., Mentz, R. J., Ponikowski, P., Butler, J., Khan, M. S., Talha, K. M., Kalra, P. R., Hernandez, A. F., Mulder, H., Rockhold, F. W., Placzek, M., Röver, C., Cleland, J. G. F., & Friede, T. (2025). Systematic review and meta-analysis of intravenous iron therapy for patients with heart failure and iron deficiency. Nature Medicine, 31(8), 2640-2646. \\verb{https://doi.org/10.1038/s41591-025-03671-1}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

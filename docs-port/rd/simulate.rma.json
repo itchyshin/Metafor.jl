@@ -1,0 +1,86 @@
+{
+ "topic": "simulate.rma",
+ "title": "Simulate Method for 'rma' Objects",
+ "r_functions": [
+  "simulate",
+  "simulate.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "simulate_rma",
+    "r_name": "simulate.rma",
+    "signature": "simulate_rma(x; nsim=1, seed=nothing, olim=nothing, na_action=\"na.omit\", withvb=false, kwargs...)"
+   }
+  ]
+ },
+ "description": "Function that simulates estimates from fitted models (R class \"rma\").",
+ "usage": [
+  "simulate_rma(x; nsim=1, seed=nothing, olim=nothing)"
+ ],
+ "arguments": [
+  {
+   "r_name": "object",
+   "native_name": "x",
+   "default": "",
+   "description": "a fitted model (R class \"rma\").",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "nsim",
+   "native_name": "nsim",
+   "default": "1",
+   "description": "number of response vectors to simulate (defaults to 1).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "seed",
+   "native_name": "seed",
+   "default": "nothing",
+   "description": "either nothing or an integer that will be used to seed the random number generator before simulating the response vectors. The generator is the same Mersenne-Twister stream as R's, so set seeds reproduce R's values. If set, the value is saved with the returned value and the previous generator state is restored afterwards. The default, nothing, does not change the random generator state, and the state used is returned instead; see 'Value'.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "olim",
+   "native_name": "olim",
+   "default": "nothing",
+   "description": "argument to specify observation limits for the simulated values (a pair of numbers). If unspecified, no limits are used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "withvb, na_action, kwargs...",
+   "default": "",
+   "description": "other arguments. withvb=true (as in R's hidden option) adds the uncertainty in the fixed effects; na_action (default \"na.omit\") controls rows for studies with missing values (rows of NaN for \"na.exclude\"/\"na.pass\"). Other keywords are ignored.",
+   "availability": "available",
+   "note": ""
+  }
+ ],
+ "details": [
+  "The model given via x has to be fitted with either rma_uni() or rma_mv()."
+ ],
+ "value": {
+  "summary": "A NamedTuple (values, rownames, colnames, seed): values is the k x nsim matrix with the simulated estimates, rownames and colnames label it, and seed holds the value of the seed argument or, if seed is nothing, the generator state before the simulation was started.",
+  "fields": []
+ },
+ "sections": [],
+ "note": [
+  "If the estimates are bounded (e.g., correlations are bounded between -1 and +1, proportions are bounded between 0 and 1), one can use the olim argument to enforce those limits when simulating the values (i.e., the simulated values cannot exceed those limits then)."
+ ],
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "rma_uni",
+  "rma_mv"
+ ],
+ "examples": {
+  "file": "examples/rd/simulate.rma.jl",
+  "note": "Translation of the examples of the R help page."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

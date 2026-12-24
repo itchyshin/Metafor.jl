@@ -16,4 +16,4 @@ This reference describes the exported API and the scope currently represented in
 
 ## Scope and attribution
 
-Metafor.jl is an independent Julia implementation of selected methods inspired by R [`metafor`](https://www.metafor-project.org/). Wolfgang Viechtbauer authored the upstream R package. Project-intended maintainers for this Julia port are Shinichi Nakagawa, Yefeng Yang, and Wolfgang Viechtbauer; this does not state that any person has accepted a role.
+Metafor.jl is an independent Julia implementation of selected methods inspired by R [`metafor`](https://www.metafor-project.org/). Wolfgang Viechtbauer authored the upstream R package. Project-intended maintainers for this Julia version are Shinichi Nakagawa, Yefeng Yang, and Wolfgang Viechtbauer; this does not state that any person has accepted a role.

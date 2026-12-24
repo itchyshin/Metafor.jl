@@ -1,0 +1,76 @@
+{
+  "name": "dat.bonett2010",
+  "title": "Studies on the Reliability of the CES-D Scale",
+  "description": "Results from 9 studies on the reliability of the Center for Epidemiologic Studies Depression (CES-D) Scale administered to children providing care to an elderly parent.",
+  "r_class": ["data.frame"],
+  "kind": "data.frame",
+  "file": "dat.bonett2010.csv",
+  "nrow": 9,
+  "ncol": 6,
+  "columns": [
+    {
+      "name": "study",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "study number",
+      "n_missing": 0
+    },
+    {
+      "name": "source",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "source of data",
+      "n_missing": 0
+    },
+    {
+      "name": "ni",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "sample size",
+      "n_missing": 0
+    },
+    {
+      "name": "ai",
+      "r_class": "numeric",
+      "csv_type": "double",
+      "rd_type": "numeric",
+      "description": "observed value of Cronbach's alpha",
+      "n_missing": 0
+    },
+    {
+      "name": "mi",
+      "r_class": "integer",
+      "csv_type": "integer",
+      "rd_type": "numeric",
+      "description": "number of items in the scale",
+      "n_missing": 0
+    },
+    {
+      "name": "caregivers",
+      "r_class": "character",
+      "csv_type": "string",
+      "rd_type": "character",
+      "description": "gender of the children in the sample",
+      "n_missing": 0
+    }
+  ],
+  "format_note": "The data frame contains the following columns:",
+  "concepts": ["psychology", "Cronbach's alpha", "reliability generalization", "meta-regression"],
+  "details": "The Center for Epidemiologic Studies Depression (CES-D) Scale is a 20-item questionnaire assessing various symptoms of depression, with each item scored on a 4-point scale. The scale has been used in several studies to examine depressive symptoms in children providing care to an elderly parent. The dataset includes information on the reliability of the scale as measured with Cronbach's alpha in 9 such studies. Also, the gender composition of the children in each sample is indicated.",
+  "source": "Bonett, D. G. (2010). Varying coefficient meta-analytic methods for alpha reliability. Psychological Methods, 15(4), 368–385. https://doi.org/10.1037/a0020142",
+  "source_rd": "\\source{\n   Bonett, D. G. (2010). Varying coefficient meta-analytic methods for alpha reliability. \\emph{Psychological Methods}, \\bold{15}(4), 368--385. \\verb{https://doi.org/10.1037/a0020142}\n}",
+  "metadat_version": "1.6-0",
+  "licence": "GPL (>= 2)",
+  "licence_note": "Data redistributed from the R package metadat (licence GPL (>= 2)); cite the original source given in 'source'.",
+  "export": {
+    "encoding": "UTF-8",
+    "na": "empty unquoted field",
+    "strings": "always double-quoted (so \"\" is an empty string, not NA)",
+    "factors": "written as their level labels (strings); levels listed in the codebook",
+    "numbers": "shortest of %.15g / %.17g that reproduces the R double exactly",
+    "exported_with": "R version 4.6.0 (2026-04-24), metadat 1.6-0, ape 5.8.1"
+  }
+}

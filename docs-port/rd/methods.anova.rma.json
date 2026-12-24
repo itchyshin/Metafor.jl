@@ -1,0 +1,74 @@
+{
+ "topic": "methods.anova.rma",
+ "title": "Methods for 'anova.rma' Objects",
+ "r_functions": [
+  "as.data.frame.anova.rma",
+  "as.data.frame.list.anova.rma"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "as_data_frame_anova",
+    "r_name": "as.data.frame.anova.rma",
+    "signature": "as_data_frame_anova(x::Union{AnovaWald,AnovaLRT})"
+   },
+   {
+    "native_name": "as_data_frame_list_anova",
+    "r_name": "as.data.frame.list.anova.rma",
+    "signature": "as_data_frame_list_anova(x::ListAnovaRma)"
+   },
+   {
+    "native_name": "as_data_frame",
+    "r_name": "as.data.frame",
+    "signature": "as_data_frame(x::Union{AnovaWald,AnovaLRT}); as_data_frame(x::ListAnovaRma)"
+   }
+  ]
+ },
+ "description": "Methods that apply to anova.rma and list.anova.rma objects.",
+ "usage": [
+  "as_data_frame_anova(x)",
+  "as_data_frame_list_anova(x)",
+  "as_data_frame(anova(res; btt=\"alloc\"))"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": "(required)",
+   "description": "An object of class \"anova.rma\" or \"list.anova.rma\".",
+   "availability": "available",
+   "note": "An AnovaWald or AnovaLRT result of anova(), or a ListAnovaRma (anova with a list for btt or att); positional."
+  },
+  {
+   "r_name": "...",
+   "native_name": "",
+   "default": "",
+   "description": "Other arguments.",
+   "availability": "not available yet",
+   "note": "Not available in Julia yet; no further arguments are accepted."
+  }
+ ],
+ "details": [],
+ "value": {
+  "summary": "A data frame (RFrame) with one row per test: for Wald tests of coefficients the columns are coefs, QM (or QS), df and pval (Fval, df1, df2, pval for t- and F-tests); for tests of linear combinations one row per combination; for likelihood ratio tests one row per model with the fit statistics, LRT and pval. as_data_frame(x) dispatches to the right method.",
+  "fields": []
+ },
+ "sections": [],
+ "note": "",
+ "references": [
+  "Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. https://doi.org/10.18637/jss.v036.i03"
+ ],
+ "see_also": [
+  "anova",
+  "as_data_frame"
+ ],
+ "examples": {
+  "file": "examples/rd/methods.anova.rma.jl",
+  "note": ""
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).",
+ "julia_only": {
+  "fixed": "Logical: whether the table of the fixed effects is included (default: when the result has one).",
+  "random": "Logical: whether the table of the variance components is included (default: when the result has one)."
+ }
+}

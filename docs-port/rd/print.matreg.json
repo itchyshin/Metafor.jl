@@ -1,0 +1,105 @@
+{
+ "topic": "print.matreg",
+ "title": "Print and Summary Methods for 'matreg' Objects",
+ "r_functions": [
+  "print.matreg",
+  "summary.matreg",
+  "print.summary.matreg"
+ ],
+ "native": {
+  "functions": [
+   {
+    "native_name": "matreg_print",
+    "r_name": "print.matreg / print.summary.matreg",
+    "signature": "matreg_print(io::IO, x::Union{Matreg,MatregSummary}; digits=nothing, signif_stars::Bool=true, signif_legend::Bool=signif_stars)"
+   },
+   {
+    "native_name": "matreg_summary",
+    "r_name": "summary.matreg",
+    "signature": "matreg_summary(x::Matreg; digits=nothing)"
+   }
+  ]
+ },
+ "description": "Functions that print the results of matreg and of its summary (R classes \"matreg\" and \"summary.matreg\").",
+ "usage": [
+  "matreg_print(stdout, x; digits=nothing, signif_stars=true, signif_legend=signif_stars)",
+  "matreg_summary(x; digits=nothing)",
+  "display(x)  # same text as matreg_print with the defaults"
+ ],
+ "arguments": [
+  {
+   "r_name": "x",
+   "native_name": "x",
+   "default": null,
+   "description": "A Matreg fit or a MatregSummary (for print).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "object",
+   "native_name": "x",
+   "default": null,
+   "description": "A matreg fit (for summary).",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "digits",
+   "native_name": "digits",
+   "default": "nothing",
+   "description": "Integer: number of decimal places to which the printed results are rounded. If unspecified, the value stored in the object is used.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "signif.stars",
+   "native_name": "signif_stars",
+   "default": "true",
+   "description": "Logical: whether p-values should be encoded visually with 'significance stars'.",
+   "availability": "available",
+   "note": "R defaults to the show.signif.stars option (TRUE unless changed); Julia has no such global option, so the default is true."
+  },
+  {
+   "r_name": "signif.legend",
+   "native_name": "signif_legend",
+   "default": "signif_stars",
+   "description": "Logical: whether the legend for the 'significance stars' should be printed. Defaults to the value of signif_stars.",
+   "availability": "available",
+   "note": ""
+  },
+  {
+   "r_name": "...",
+   "native_name": "",
+   "default": null,
+   "description": "Other arguments.",
+   "availability": "not available yet",
+   "note": "No further arguments are accepted."
+  },
+  {
+   "r_name": "",
+   "native_name": "io",
+   "default": null,
+   "description": "Native argument: the IO stream to write to (e.g., stdout).",
+   "availability": "available",
+   "note": "Julia only."
+  }
+ ],
+ "details": [
+  "The output is a table of the estimated coefficients with their standard errors, test statistics, p-values, and confidence interval bounds. With matreg_summary, the output has further statistics, among them $R^2$ and an omnibus test on the model coefficients (which is an F test or a chi-square test)."
+ ],
+ "value": {
+  "summary": "matreg_print writes the text and returns nothing; matreg_summary returns a MatregSummary object that prints with the additional statistics.",
+  "fields": []
+ },
+ "sections": [],
+ "note": null,
+ "references": [],
+ "see_also": [
+  "matreg"
+ ],
+ "examples": {
+  "file": null,
+  "note": "The R help page has no examples section."
+ },
+ "credit": "Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later)."
+}

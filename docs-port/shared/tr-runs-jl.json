@@ -1,0 +1,384 @@
+{
+ "run_date": "2026-11-28",
+ "commit": "8e48808",
+ "note": "one run of each file on the working copy (uncommitted src changes present)",
+ "runs": [
+  {
+   "file": "runtests_tr_Missing_plot_methods_and_plot_family_exports.jl",
+   "header": "Oracle tests: plot.permutest.rma.uni, plot.vif.rma, points.regplot, the plot/qqnorm stubs for rma.mv / rma.glmm, gosh() and the addpoly() generic (metafor 5.3-4) vs src/port/tr_Missing_plot_methods_and_plot_family_exports.jl. Golden: test/port/oracle_tr/Missing_plot_methods_and_plot_family_exports.json (make_...R; simulated data). The plot ports are run on R's own permutest / vif / regplot objects (permutations and VIF simulations use R's RNG); traces are compared with the planning/w3/TRACE-SPEC.md rule (rtol 1e-10; nested histogram / density objects field by field). gosh: closed-form DL/FE and MH/Peto at rtol 1e-10; REML (iterative, threshold 1e-12) at rtol 1e-8, with tau2 at the 0 boundary compared to the 1e-12 convergence threshold (tau not compared there).",
+   "exit": 0,
+   "summary": {
+    "pass": 81,
+    "fail": 0,
+    "error": 0,
+    "broken": 0
+   },
+   "names_in_file": [
+    "NA",
+    "addpoly",
+    "coef",
+    "gosh",
+    "permutest",
+    "plot_permutest",
+    "qqnorm",
+    "regplot",
+    "rma",
+    "vif"
+   ]
+  },
+  {
+   "file": "runtests_tr_Printing_of_permutest_gosh_profile_selmodel_objects.jl",
+   "header": "print.permutest.rma.uni / print.gosh.rma / print.profile.rma and the selmodel branch of print.rma.uni (src/port/tr_Printing_of_permutest_gosh_profile_selmodel_objects.jl) against the R 5.3-4 oracle test/port/oracle_tr/Printing_of_permutest_gosh_profile_selmodel_objects.json (generator beside it; simulated data only). The objects are rebuilt (as NamedTuples / Dicts) from the fields R's print method reads; the text must match exactly.",
+   "exit": 0,
+   "summary": {
+    "pass": 40,
+    "fail": 0,
+    "error": 0,
+    "broken": 0
+   },
+   "names_in_file": [
+    "gosh",
+    "permutest",
+    "profile",
+    "rtext_permutest",
+    "selmodel"
+   ]
+  },
+  {
+   "file": "runtests_tr_R_style_printing_of_bias_heterogeneity_influence_results.jl",
+   "header": "R-identical printing of fsn/regtest/ranktest/tes/hc/hettest/vif/influence results (metafor 5.3-4). Oracle: oracle_tr/R_style_printing_of_bias_heterogeneity_influence_results.json (oracle_tr/make_R_style_printing_of_bias_heterogeneity_influence_results.R).  Each case refits the simulated data, renders the result and compares with R's paste(capture.output(print(res)), collapse = \"\\n\") exactly.",
+   "exit": 0,
+   "summary": {
+    "pass": 60,
+    "fail": 0,
+    "error": 0,
+    "broken": 1
+   },
+   "names_in_file": [
+    "fitted",
+    "fsn",
+    "hc",
+    "hettest",
+    "influence",
+    "ranktest",
+    "regtest",
+    "rma",
+    "rownames",
+    "rtext_fsn",
+    "se",
+    "tes",
+    "vif"
+   ]
+  },
+  {
+   "file": "runtests_tr_Selection_model_confint_and_plot.jl",
+   "header": "Oracle tests: confint.rma.uni.selmodel / plot.rma.uni.selmodel (metafor 5.3-4) vs src/port/tr_Selection_model_confint_and_plot.jl (flat, included into Metafor) Golden: test/port/oracle_tr/Selection_model_confint_and_plot.json (make_Selection_model_confint_and_plot.R; simulated data). Plot values are closed-form given the deltas, so R's deltas / vd / Wald bounds / pvals are put into the Julia fit and compared at rtol 1e-8. Profile CI bounds come from uniroot (tol = eps^0.25) over refitted (BFGS) selection models, so they are compared at 1e-4 absolute (R's own root tolerance). Fixed (Wald) CIs use R's beta and se (rtol 1e-8). METAFOR_SLOW=1 also runs the three slowest profile cases.",
+   "exit": 0,
+   "summary": {
+    "pass": 233,
+    "fail": 0,
+    "error": 0,
+    "broken": 0
+   },
+   "names_in_file": [
+    "NA",
+    "confint",
+    "confint_selmodel",
+    "ncol",
+    "nrow",
+    "plot_selmodel",
+    "profile",
+    "se",
+    "selmodel"
+   ]
+  },
+  {
+   "file": "runtests_tr_confint_rma_mv.jl",
+   "header": "confint.rma.mv (src/port/tr_confint_rma_mv.jl) against the R 5.3-4 oracle test/port/oracle_tr/confint_rma_mv.json (generator make_confint_rma_mv.R beside it; simulated data only). Tolerances: the fitted components come from an iterative optimiser and the profile bounds are uniroot roots (tol = eps^0.25) of iterative refits, so RTOL_PL (1e-6) is stated for profile results and RTOL_FIX for Wald CIs. The 'gh' fit reaches a different optimum than R (rma_mv fit gap, owned by the rma_mv job): NOT asserted, measured gaps are printed. A variance estimate on the boundary (< 1e-8) is compared absolutely (atol 1e-10) and its square root is skipped (sqrt turns a 1e-12 gap into 1e-6).",
+   "exit": 0,
+   "summary": {
+    "pass": 94,
+    "fail": 0,
+    "error": 0,
+    "broken": 0
+   },
+   "names_in_file": [
+    "confint",
+    "confint_rma_mv",
+    "fitted",
+    "profile",
+    "rma_mv"
+   ]
+  },
+  {
+   "file": "runtests_tr_contrast_pair_vector_matrix_helpers.jl",
+   "header": "contrmat / pairmat / vec2mat / cmicalc against test/port/oracle_tr/Contrast_pair_vector_matrix_helpers.json (metafor 5.3-4; generator make_Contrast_pair_vector_matrix_helpers.R; simulated data). Tolerance rtol 1e-8 (atol 1e-12); none of these is iterative. Failures are recorded, never loosened. src/port/tr_contrast_pair_vector_matrix_helpers.jl is not yet included by Metafor.jl, so it is included here.",
+   "exit": 0,
+   "summary": {
+    "pass": 1,
+    "fail": 0,
+    "error": 0,
+    "broken": 0
+   },
+   "names_in_file": [
+    "NA",
+    "cmicalc",
+    "contrmat",
+    "pairmat",
+    "rownames",
+    "vec2mat"
+   ]
+  },
+  {
+   "file": "runtests_tr_deltamethod_and_se_generics.jl",
+   "header": "R 5.3-4 cross-check of deltamethod / coef.deltamethod / vcov.deltamethod / print.deltamethod / se / se.default / se.rma against test/port/oracle_tr/deltamethod_and_se_generics.json (make_deltamethod_and_se_generics.R; simulated data only). The oracle's derivatives are EXACT (symbolic shim; R's 'calculus' package was not installed); R itself and this port use finite differences. Tolerance rtol 1e-8 (atol 1e-12); printed text compared exactly. Known gap (pre-existing): the Julia rma.uni port stores no `digits`, so cases on the fit made with digits = 3 (m_uni_int, m_uni_int_dig) cannot reproduce R's printed digits; their text and digits checks are recorded as skipped.",
+   "exit": 1,
+   "summary": {
+    "pass": 0,
+    "fail": 1,
+    "error": 0,
+    "broken": 0
+   },
+   "names_in_file": [
+    "coef",
+    "deltamethod",
+    "rma",
+    "se",
+    "vcov"
+   ]
+  },
+  {
+   "file": "runtests_tr_list_rma_vcovmat.jl",
+   "header": "list.rma / vcovmat container methods and as.data.frame coercions (src/port/tr_list_rma_vcovmat.jl) against the R 5.3-4 oracle test/port/oracle_tr/list_rma_vcovmat_container_methods_and_as_data_frame_coercions.json (generator make_list_rma_vcovmat_container_methods_and_as_data_frame_coercions.R beside it; simulated data only). Tolerance 1e-8 relative (atol 1e-12), except values from R's iterative rma.ls fit (rtol 1e-5: R's own alpha moves ~5e-7 relative when rel.tol is tightened) and its profile-likelihood CI bounds (rtol 1e-4: uniroot tol eps^0.25). Index arguments are Julia's (1-based); the R call each case mirrors is in the oracle script.",
+   "exit": 0,
+   "summary": {
+    "pass": 80,
+    "fail": 0,
+    "error": 0,
+    "broken": 4
+   },
+   "names_in_file": [
+    "NotImplementedInPort",
+    "PredictRma",
+    "RmaList",
+    "anova",
+    "confint",
+    "fitted",
+    "predict",
+    "profile",
+    "rbind",
+    "rma",
+    "rownames",
+    "se",
+    "subset_list_rma",
+    "vif"
+   ]
+  },
+  {
+   "file": "runtests_tr_list_rma_vcovmat_container_methods_and_as_data_frame_coercions.jl",
+   "header": "list.rma / vcovmat container methods and as.data.frame coercions (src/port/tr_list_rma_vcovmat_container_methods_and_as_data_frame_coercions.jl) against the R 5.3-4 oracle test/port/oracle_tr/list_rma_vcovmat_container_methods_and_as_data_frame_coercions.json (generator make_list_rma_vcovmat_container_methods_and_as_data_frame_coercions.R beside it; simulated data only). Tolerance 1e-8 relative (atol 1e-12), except values from R's iterative rma.ls fit (rtol 1e-5: R's own alpha moves ~5e-7 relative when rel.tol is tightened) and its profile-likelihood CI bounds (rtol 1e-4: uniroot tol eps^0.25). Index arguments are Julia's (1-based); the R call each case mirrors is in the oracle script.",
+   "exit": 0,
+   "summary": {
+    "pass": 80,
+    "fail": 0,
+    "error": 0,
+    "broken": 4
+   },
+   "names_in_file": [
+    "NotImplementedInPort",
+    "PredictRma",
+    "RmaList",
+    "anova",
+    "confint",
+    "fitted",
+    "predict",
+    "profile",
+    "rbind",
+    "rma",
+    "rownames",
+    "se",
+    "subset_list_rma",
+    "vif"
+   ]
+  },
+  {
+   "file": "runtests_tr_matreg_methods.jl",
+   "header": "Oracle tests for src/port/tr_matreg_methods.jl against test/port/oracle_tr/matreg_methods.json (metafor 5.3-4; generator make_matreg_methods.R; simulated data only). rtol 1e-8 (atol 1e-13); text compared exactly.",
+   "exit": 0,
+   "summary": {
+    "pass": 183,
+    "fail": 0,
+    "error": 0,
+    "broken": 0
+   },
+   "names_in_file": [
+    "confint",
+    "matreg",
+    "matreg_predict",
+    "predict",
+    "rownames",
+    "se",
+    "vcov"
+   ]
+  },
+  {
+   "file": "runtests_tr_missing_plot_methods.jl",
+   "header": "Oracle tests: plot.permutest.rma.uni, plot.vif.rma, points.regplot, the plot/qqnorm stubs for rma.mv / rma.glmm, gosh() and the addpoly() generic (metafor 5.3-4) vs src/port/tr_missing_plot_methods.jl. Golden: test/port/oracle_tr/Missing_plot_methods_and_plot_family_exports.json (make_...R; simulated data). The plot ports are run on R's own permutest / vif / regplot objects (permutations and VIF simulations use R's RNG); traces are compared with the planning/w3/TRACE-SPEC.md rule (rtol 1e-10; nested histogram / density objects field by field). gosh: closed-form DL/FE and MH/Peto at rtol 1e-10; REML (iterative, threshold 1e-12) at rtol 1e-8, with tau2 at the 0 boundary compared to the 1e-12 convergence threshold (tau not compared there).",
+   "exit": 0,
+   "summary": {
+    "pass": 81,
+    "fail": 0,
+    "error": 0,
+    "broken": 0
+   },
+   "names_in_file": [
+    "NA",
+    "addpoly",
+    "coef",
+    "gosh",
+    "permutest",
+    "plot_permutest",
+    "qqnorm",
+    "regplot",
+    "rma",
+    "vif"
+   ]
+  },
+  {
+   "file": "runtests_tr_other_rma_mv_extractor_diagnostic_methods.jl",
+   "header": "Oracle test for ranef / weights / residuals / anova / cooks.distance / dfbetas on rma.mv fits. Golden values: test/port/oracle_tr/Other_rma_mv_extractor_diagnostic_methods.json, written by make_Other_rma_mv_extractor_diagnostic_methods.R beside it (metafor 5.3-4, simulated data). Tolerance 1e-8 relative (atol 1e-10). Closed-form methods run on \"pinned\" fits whose variance components are fixed at R's estimates (removes the iterative part). Model comparisons use the port's own REML/ML fits (FIT_TOL); cooks.distance / dfbetas / rstudent rest on leave-one-out refits and are measured (GAP_CEIL).",
+   "exit": 0,
+   "summary": {
+    "pass": 842,
+    "fail": 0,
+    "error": 0,
+    "broken": 0
+   },
+   "names_in_file": [
+    "NotImplementedInPort",
+    "RmaMv",
+    "anova",
+    "cooks_distance",
+    "dfbetas",
+    "ranef",
+    "residuals",
+    "rma",
+    "rownames",
+    "rstandard",
+    "rstudent",
+    "se",
+    "vcov",
+    "weights"
+   ]
+  },
+  {
+   "file": "runtests_tr_print_permutest_gosh_profile_selmodel.jl",
+   "header": "print.permutest.rma.uni / print.gosh.rma / print.profile.rma and the selmodel branch of print.rma.uni (src/port/tr_print_permutest_gosh_profile_selmodel.jl) against the R 5.3-4 oracle test/port/oracle_tr/Printing_of_permutest_gosh_profile_selmodel_objects.json (generator beside it; simulated data only). The objects are rebuilt (as NamedTuples / Dicts) from the fields R's print method reads; the text must match exactly.",
+   "exit": 0,
+   "summary": {
+    "pass": 40,
+    "fail": 0,
+    "error": 0,
+    "broken": 0
+   },
+   "names_in_file": [
+    "gosh",
+    "permutest",
+    "profile",
+    "rtext_permutest",
+    "selmodel"
+   ]
+  },
+  {
+   "file": "runtests_tr_print_rma_mv.jl",
+   "header": "print.rma.mv (metafor 5.3-4) against the R oracle oracle_tr/print_rma_mv_R_style_text_output_for_multilevel_fits_.json (generator oracle_tr/make_print_rma_mv_R_style_text_output_for_multilevel_fits_.R; simulated data only). Two checks per case: (1) the text of the port's own refit, exactly as R's (also needs the iterative REML/ML fit to agree with R to the 4 printed decimals); (2) the text after R's fitted numbers are put into the port's object (renderer only). src/port/tr_print_rma_mv.jl is included here until the integrator adds it to Metafor.jl.",
+   "exit": 0,
+   "summary": {
+    "pass": 82,
+    "fail": 0,
+    "error": 0,
+    "broken": 0
+   },
+   "names_in_file": [
+    "NA",
+    "RmaMv",
+    "fitted",
+    "rma_mv",
+    "robust",
+    "rtext",
+    "rtext_mv",
+    "se"
+   ]
+  },
+  {
+   "file": "runtests_tr_print_rma_mv_R_style_text_output_for_multilevel_fits_.jl",
+   "header": "Group test for \"print.rma.mv (R-style text output for multilevel fits)\": loads Metafor, includes the group file into Metafor, then runs the oracle comparison in runtests_tr_print_rma_mv.jl (exact text, 42 R 5.3-4 cases).",
+   "exit": 0,
+   "summary": {
+    "pass": 82,
+    "fail": 0,
+    "error": 0,
+    "broken": 0
+   },
+   "names_in_file": [
+    "rtext_mv"
+   ]
+  },
+  {
+   "file": "runtests_tr_rma_model_object_utilities.jl",
+   "header": "formula.rma / model.matrix.rma / update.rma / simulate.rma against metafor 5.3-4 (oracle_tr/make_rma_model_object_utilities_formula_model_matrix_update_simulate_.R; simulated data). src/port/tr_rma_model_object_utilities.jl is not yet included by Metafor.jl, so it is loaded into the module here.",
+   "exit": 0,
+   "summary": {
+    "pass": 218,
+    "fail": 0,
+    "error": 0,
+    "broken": 0
+   },
+   "names_in_file": [
+    "model_matrix",
+    "rownames",
+    "se",
+    "update_rma"
+   ]
+  },
+  {
+   "file": "runtests_tr_rma_model_object_utilities_formula_model_matrix_update_simulate_.jl",
+   "header": "formula.rma / model.matrix.rma / update.rma / simulate.rma against metafor 5.3-4 (oracle_tr/make_rma_model_object_utilities_formula_model_matrix_update_simulate_.R; simulated data). src/port/tr_rma_model_object_utilities_formula_model_matrix_update_simulate_.jl (wrapper) is not yet included by Metafor.jl, so it is loaded into the module here.",
+   "exit": 0,
+   "summary": {
+    "pass": 218,
+    "fail": 0,
+    "error": 0,
+    "broken": 0
+   },
+   "names_in_file": [
+    "model_matrix",
+    "rownames",
+    "se",
+    "update_rma"
+   ]
+  },
+  {
+   "file": "runtests_tr_selmodel_confint_plot.jl",
+   "header": "Oracle tests: confint.rma.uni.selmodel / plot.rma.uni.selmodel (metafor 5.3-4) vs src/port/tr_selmodel_confint_plot.jl Golden: test/port/oracle_tr/Selection_model_confint_and_plot.json (make_Selection_model_confint_and_plot.R; simulated data). Plot values are closed-form given the deltas, so R's deltas / vd / Wald bounds / pvals are put into the Julia fit and compared at rtol 1e-8. Profile CI bounds come from uniroot (tol = eps^0.25) over refitted (BFGS) selection models, so they are compared at 1e-4 absolute (R's own root tolerance). Fixed (Wald) CIs use R's beta and se (rtol 1e-8). METAFOR_SLOW=1 also runs the three slowest profile cases.",
+   "exit": 0,
+   "summary": {
+    "pass": 233,
+    "fail": 0,
+    "error": 0,
+    "broken": 0
+   },
+   "names_in_file": [
+    "NA",
+    "confint",
+    "confint_selmodel",
+    "ncol",
+    "nrow",
+    "plot_selmodel",
+    "profile",
+    "se",
+    "selmodel"
+   ]
+  }
+ ]
+}
