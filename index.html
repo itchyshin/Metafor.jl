@@ -24,7 +24,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -76,21 +76,22 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
 <h1>Metafor.jl</h1>
 <p class="project"><strong>metafor for Julia</strong> (the package <code>Metafor</code>) brings the R package <strong>metafor</strong> (version 5.3-4), developed by Wolfgang Viechtbauer, to Julia users. It follows R's functions, arguments and results closely, and is checked against real R output wherever a comparison exists.</p>
-<p><strong>Status: development preview.</strong> The package is called <code>Metafor</code>. It is not on Julia's package registry, so <code>Pkg.add("Metafor")</code> does not work yet. The source is available in <a href="https://github.com/itchyshin/Metafor.jl/pull/2">draft PR #2</a>. The default branch does not contain this preview. <a href="getting-started.html">Getting started</a> shows the commands that a reader with a copy of the project folder would run. Each page states what was compared with R and what was not.</p>
+<p><strong>Status: development version.</strong> The package is called <code>Metafor</code>. It is not yet in Julia's package registry, so <code>Pkg.add("Metafor")</code> does not work. The code is on the development branch <code>parity/metafor-5.3-4</code> (<a href="https://github.com/itchyshin/Metafor.jl/pull/2">draft PR #2</a>). <a href="getting-started.html">Getting started</a> shows how to install it and run a first model. Each page states what was compared with R and what was not.</p>
+<p><strong>Did you use the version of 20 December 2026?</strong> Some of its results differed from R. See the <a href="news.html#errors-20-december">list of errors</a>.</p>
 <h2 id="manual-outline">Manual outline</h2>
 <ul class="outline">
 <li><a href="getting-started.html">Getting started</a>: real calls, run when this site was built.</li>
 <li><a href="analyses/index.html">Analysis examples</a> (45 worked analyses) and <a href="examples/index.html">worked examples</a> (6): the code, its output and how to read it, with the check against R on its own page.</li>
 <li><a href="plots.html">Plots</a>: 23 plots in the gallery and 9 further plot pages, each with its code, how to read it and a link to the check against R.</li>
-<li><a href="recipes.html">Recipes</a> and <a href="datasets.html">Datasets</a>: frequently needed tasks, and the 114 metadat datasets and how to load them in Julia.</li>
+<li><a href="recipes.html">Recipes</a> and <a href="datasets.html">Datasets</a>: frequently needed tasks, and the 110 bundled metadat datasets (of the 114 in R) and how to load them in Julia.</li>
 <li><a href="tips.html">Tips</a>, <a href="notes/index.html">Tips and notes</a>, <a href="help.html">Help</a>, <a href="faq.html">FAQ</a>, <a href="features.html">Features</a> and the <a href="function-map.html">Function map</a>.</li>
 <li><a href="match-r.html">How closely we match R</a>: the scoreboard for Julia; <a href="three-way.html">R, Python and Julia compared</a>: the one page with all three side by side (nlminb, deliberate differences, known gaps, every worked page and every function).</li>
 </ul>
@@ -108,10 +109,10 @@
 </ul>
 <h2 id="what-is-in-this-build">What is in this build</h2>
 <ul>
-<li>330 named items you can call in all: 261 functions and 69 types. The 69 types are 52 result types (what the functions return) and 17 data types (the containers that hold your data table and its columns, listed last in the Reference). 322 have built-in help text and 8 do not yet.</li>
+<li>330 named items you can call in all: 261 functions and 69 types. The 69 types are 52 result types (what the functions return) and 17 data types (the containers that hold your data table and its columns, listed last in the Reference). 321 have built-in help text and 9 do not yet.</li>
 <li>Compared with R: 322 of 322 comparable names are Measured, plus 8 Julia helpers with no R counterpart. Set-asides apply and are listed on each function's page. Names per label: <strong>322</strong> Measured; <strong>0</strong> Matches R, tolerance not recorded; <strong>0</strong> Partly matches R; <strong>0</strong> Translation test against R; <strong>0</strong> Recorded comparison, counts not reconciled; <strong>0</strong> Group result only; this function itself not verified; <strong>0</strong> Group member, not itemised; <strong>0</strong> Not verified; <strong>8</strong> No R counterpart. Belonging to a compared group is not the same as agreeing with R; each name's label comes from one rule and is the same on every page (see the <a href="reference/index.html#label-key">key on the Reference index</a>). Names marked Not verified have no comparison with R on record.</li>
 <li>These counts differ from <a href="match-r.html">How closely we match R</a> because they count different things; see "Why this page and How closely we match R show different numbers" on <a href="verification.html#why-different-numbers">Verification</a>.</li>
-<li>Whether datasets are shipped is not decided yet (the default data folder of read_metadat is not part of the repository). Examples load data the way a user would and show results only.</li>
+<li>Four metadat datasets are not bundled; the other 110 load with load_dataset(). Examples load data the way a user would and show results only.</li>
 </ul>
 <h2 id="licence-and-credit">Licence and credit</h2>
 <p><strong>Copyright (C) Wolfgang Viechtbauer (original R package metafor). Copyright (C) 2026 Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer (Julia version). GPL-2.0-only.</strong></p>

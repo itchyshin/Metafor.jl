@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,15 +75,15 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Comparing estimators of the between-study variance</p><h1>Comparing estimators of the between-study variance</h1><p class="check-badge">Checked against R metafor 5.3-4: 90 values, largest difference 5.0e-14 (tolerance 1.0e-6). <a href="../r-check/analyses/dersimonian2007.html">Details</a></p><h2 id="description">Description</h2>
 <p>In a random-effects meta-analysis the pooled effect depends on the weights, and the weights depend on an estimate of the between-study variance tau2. There are many estimators of tau2, and they can give noticeably different answers when the number of studies is small. DerSimonian and Kacker &#40;2007&#41; discussed the closed-form estimators &#40;moment estimators&#41; and what they imply for the pooled estimate. This page fits nine estimators to one small data set and shows how much tau2, the pooled estimate and its standard error move: the DerSimonian-Laird &#40;<code>DL</code>&#41;, Hedges &#40;<code>HE</code>&#41;, Hunter-Schmidt &#40;<code>HS</code>&#41;, Sidik-Jonkman &#40;<code>SJ</code>&#41;, maximum likelihood &#40;<code>ML</code>&#41;, restricted maximum likelihood &#40;<code>REML</code>&#41;, empirical Bayes &#40;<code>EB</code>&#41;, Paule-Mandel &#40;<code>PM</code>&#41; and generalised Q-statistic &#40;<code>GENQ</code>&#41; estimators.</p>
-<p>The data are ten invented trials typed into the scripts &#40;an effect estimate, its sampling variance and a sample size for each; they are not taken from any publication&#41;, so the numbers are for illustration. The generalised Q-statistic estimator needs weights; here the sample sizes are used.</p>
+<p>The data are ten invented trials typed into the code &#40;an effect estimate, its sampling variance and a sample size for each; they are not taken from any publication&#41;, so the numbers are for illustration. The generalised Q-statistic estimator needs weights; here the sample sizes are used.</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li><p>Type in the effect estimates <code>yi</code>, sampling variances <code>vi</code> and sample sizes <code>ni</code>.</p>
@@ -127,6 +127,22 @@ GENQ 0.01376791843016544 0.14939999999999995 0.0672280578590426</code></pre>
 <h3>Figure</h3>
 <p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-dersimonian2007/fig_dersimonian2007_Julia.png" alt="tau2 and pooled estimate by estimator, Julia" /></p>
 <p>The R version of this analysis, with its own figure, is on the <a href="https://www.metafor-project.org/doku.php/analyses:dersimonian2007">metafor project page</a>.</p>
+<p>Each figure script continues from the code shown above for that language: run it in the same session. It writes the picture to the current folder.</p>
+<h3>Julia figure script</h3>
+<pre class="code"><code class="language-julia">using Metafor, CairoMakie
+yi &#61; &#91;0.12, 0.35, -0.05, 0.48, 0.22, 0.61, 0.09, 0.30, 0.41, -0.12&#93;
+vi &#61; &#91;0.020, 0.045, 0.012, 0.060, 0.030, 0.080, 0.015, 0.025, 0.050, 0.035&#93;
+ni &#61; &#91;200.0, 90, 330, 70, 135, 50, 270, 160, 80, 115&#93;
+methods &#61; &#91;&quot;DL&quot;, &quot;HE&quot;, &quot;HS&quot;, &quot;SJ&quot;, &quot;ML&quot;, &quot;REML&quot;, &quot;EB&quot;, &quot;PM&quot;, &quot;GENQ&quot;&#93;
+fits &#61; &#91;m &#61;&#61; &quot;GENQ&quot; ? rma&#40;yi, vi; weights &#61; ni, method &#61; m&#41; : rma&#40;yi, vi; method &#61; m&#41; for m in methods&#93;
+tau2 &#61; &#91;f.tau2 for f in fits&#93;; mu &#61; &#91;first&#40;f.beta&#41; for f in fits&#93;; lb &#61; &#91;first&#40;f.ci_lb&#41; for f in fits&#93;; ub &#61; &#91;first&#40;f.ci_ub&#41; for f in fits&#93;
+y &#61; collect&#40;length&#40;methods&#41;:-1:1&#41;
+fig &#61; Figure&#40;size &#61; &#40;1200, 675&#41;&#41;
+ax1 &#61; Axis&#40;fig&#91;1, 1&#93;; title &#61; &quot;Between-study variance&quot;, xlabel &#61; &quot;tau² estimate&quot;, yticks &#61; &#40;y, methods&#41;, limits &#61; &#40;0, 1.1 * maximum&#40;tau2&#41;, nothing, nothing&#41;&#41;
+scatter&#33;&#40;ax1, tau2, y; color &#61; :black&#41;
+ax2 &#61; Axis&#40;fig&#91;1, 2&#93;; title &#61; &quot;Pooled estimate, 95&#37; CI&quot;, xlabel &#61; &quot;Pooled estimate&quot;, yticks &#61; &#40;y, methods&#41;&#41;
+rangebars&#33;&#40;ax2, y, lb, ub; direction &#61; :x, color &#61; :black&#41;; scatter&#33;&#40;ax2, mu, y; color &#61; :black&#41;
+save&#40;&quot;fig_dersimonian2007_Julia.png&quot;, fig&#41;</code></pre>
 <h2 id="how-to-read-this">How to read this</h2>
 <p>The nine estimators give between-study variances from 0.0080 &#40;ML&#41; to 0.0293 &#40;SJ&#41;, a ratio of 3.7, and none is cut off at zero. The pooled estimate moves much less, from 0.149 to 0.191, because a larger tau2 only flattens the weights. The <code>GENQ</code> row can sit apart from the others since it uses the weights you supply &#40;here the sample sizes&#41;. No estimator is best for every data set, so a quick comparison like this one is a cheap sensitivity check.</p>
 <p>For Wolfgang Viechtbauer&#39;s own explanation of this analysis, see <a href="https://www.metafor-project.org/doku.php/analyses:dersimonian2007">his page on the metafor project site</a>.</p>

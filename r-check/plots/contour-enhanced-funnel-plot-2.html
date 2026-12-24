@@ -24,7 +24,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -76,13 +76,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="../../r-check/index.html">R checks</a> / Contour-enhanced funnel plot with precision on the vertical axis</p><h1>Numbers checked against R: Contour-enhanced funnel plot with precision on the vertical axis</h1><p>This page is for readers who want to see how closely metafor for Julia matches R. The lesson <a href="../../plots/contour-enhanced-funnel-plot-2.html">Contour-enhanced funnel plot with precision on the vertical axis</a> shows how to run the analysis and how to read the Julia results; this page sets the Julia values beside R metafor 5.3-4 and gives the difference. The numbers are the ones the lesson was built from, written to <code>results_R.json</code> and <code>results_Julia.json</code> by the scripts of the page.</p><p class="check-badge">17 values compared; largest difference 4.3e-14; tolerance 1.0e-6; no value is above the tolerance.</p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="../../r-check/index.html">R checks</a> / Contour-enhanced funnel plot with precision on the vertical axis</p><h1>Numbers checked against R: Contour-enhanced funnel plot with precision on the vertical axis</h1><p>This page is for readers who want to see how closely metafor for Julia matches R. The lesson <a href="../../plots/contour-enhanced-funnel-plot-2.html">Contour-enhanced funnel plot with precision on the vertical axis</a> shows how to run the analysis and how to read the Julia results; this page sets the Julia values beside R metafor 5.3-4 and gives the difference. The numbers are the ones the lesson was built from.</p><p class="check-badge">17 values compared; largest difference 4.3e-14; tolerance 1.0e-6; no value is above the tolerance.</p><h2 id="description">Description</h2>
 <p>A funnel plot shows each study&#39;s effect size against a measure of its size or precision. With no bias, small studies scatter widely at the bottom and large studies cluster tightly at the top, so the points form a funnel around the true effect. Publication bias, among other things, can make the funnel lopsided.</p>
 <p>A contour-enhanced funnel plot adds shaded regions that mark where an effect would be statistically significant at the 10, 5 and 1 percent level &#40;Peters et al., 2008&#41;. The shading helps with a question that a plain funnel cannot answer: where do the missing studies lie? If the empty part of the funnel falls in the white area, where results are not significant, selective reporting of significant findings is a plausible reason for the gap. If the empty part falls in a shaded area, other causes of asymmetry, such as differences in study quality or true heterogeneity, become more plausible.</p>
 <p>This page draws such a plot with precision &#40;1 divided by the standard error&#41; on the vertical axis, so that the most precise trials sit at the top and the contours bend away from the no-effect line like a pair of horns. The data are the 17 randomised trials of injected killed whole-cell cholera vaccines in the data set <code>dat.graves2010</code> &#40;the trials of the Cochrane review by Graves et al., 2010&#41;, analysed as log odds ratios of cholera in vaccinated against control groups. The page runs in R metafor 5.3-4 and metafor for Julia. The figure is drawn by each language&#39;s own plotting code, so fonts and line weights differ a little; the numbers underneath are compared exactly.</p>
@@ -101,7 +101,7 @@
 </li>
 </ol>
 <h3>Julia</h3>
-<pre class="code"><code class="language-julia"># Contour-enhanced funnel plot with precision on the vertical axis &#40;cholera vaccine trials&#41;
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Contour-enhanced funnel plot with precision on the vertical axis &#40;cholera vaccine trials&#41;
 using Metafor, Metadat
 using Metafor: render_trace, funnel_trace
 
@@ -143,7 +143,7 @@ dev.off&#40;&#41;
 # Small-study &#40;Egger-type&#41; regression test
 rt &lt;- regtest&#40;res, model &#61; &quot;rma&quot;, predictor &#61; &quot;sei&quot;&#41;
 rt</code></pre>
-<p>These snippets run on their own once the packages are installed. The scripts that produced the saved results &#40;<code>contour2.R</code>, <code>contour2.jl</code>&#41; run these snippets and additionally write the numbers to a results file.</p>
+<p>These snippets run on their own once the packages are installed.</p>
 <h2 id="results">Results</h2>
 <h3>The figures</h3>
 <p><img style="max-width: 100%; height: auto;" src="../../assets/mirror/plots-contour-enhanced-funnel-plot-2/funnel_contour2_Julia.png" alt="Contour-enhanced funnel plot drawn in Julia" /></p>
@@ -153,7 +153,7 @@ rt</code></pre>
 <table class="ref"><tr><th align="right">Trials inside each shaded contour &#40;two-sided&#41;</th><th align="right">Julia</th><th align="right">R</th><th align="right">Julia minus R</th><th align="right">Check</th></tr><tr><td align="right">Trials with p &lt; 0.10</td><td align="right">15</td><td align="right">15</td><td align="right">0</td><td align="right">ok</td></tr><tr><td align="right">Trials with p &lt; 0.05</td><td align="right">15</td><td align="right">15</td><td align="right">0</td><td align="right">ok</td></tr><tr><td align="right">Trials with p &lt; 0.01</td><td align="right">13</td><td align="right">13</td><td align="right">0</td><td align="right">ok</td></tr></table>
 <table class="ref"><tr><th align="right">Regression test for funnel asymmetry &#40;predictor: standard error&#41;</th><th align="right">Julia</th><th align="right">R</th><th align="right">Julia minus R</th><th align="right">Check</th></tr><tr><td align="right">z value</td><td align="right">-2.96123</td><td align="right">-2.96123</td><td align="right">9.3e-15</td><td align="right">ok</td></tr><tr><td align="right">p value</td><td align="right">0.00306414</td><td align="right">0.00306414</td><td align="right">8.3e-17</td><td align="right">ok</td></tr><tr><td align="right">Slope on the standard error</td><td align="right">-2.63173</td><td align="right">-2.63173</td><td align="right">8.9e-15</td><td align="right">ok</td></tr></table>
 <h2 id="compared-with-r">Compared with R</h2>
-<p>The tables above set the R 5.3-4 value beside the Julia value for 17 quantities. The largest absolute difference from R in any of them is 4.3e-14; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by the scripts in this folder and written to <code>results_R.json</code> and <code>results_Julia.json</code>. The two figures were also compared by eye: the points, the contour curves, the shading and the legend text agree; only fonts, marker sizes and the legend box differ.</p>
+<p>The tables above set the R 5.3-4 value beside the Julia value for 17 quantities. The largest absolute difference from R in any of them is 4.3e-14; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by running the R and Julia code. The two figures were also compared by eye: the points, the contour curves, the shading and the legend text agree; only fonts, marker sizes and the legend box differ.</p>
 <h2 id="how-to-read-it">How to read it</h2>
 <ul>
 <li><p><strong>The funnel.</strong> The pooled log odds ratio is -0.803 &#40;odds ratio 0.45&#41;, so the vaccine is associated with lower odds of cholera. Most points lie to the left of the no-effect line.</p>

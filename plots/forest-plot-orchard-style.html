@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="../plots.html">Plots</a> / Forest plot in orchard style</p><h1>Forest plot in orchard style</h1><p class="small see-also">See also the other page on this topic: <a href="orchard.html">Orchard-style forest plot</a>.</p><p class="check-badge">Checked against R metafor 5.3-4: 52 values, largest difference 1.1e-9 (tolerance 1.0e-6). <a href="../r-check/plots/forest-plot-orchard-style.html">Details</a></p><p class="small r-link-line">Wolfgang Viechtbauer's page for this plot: <a href="https://www.metafor-project.org/doku.php/plots:forest_plot_orchard_style">metafor project site</a>.</p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="../plots.html">Plots</a> / Forest plot in orchard style</p><h1>Forest plot in orchard style</h1><p class="small see-also">See also the other page on this topic: <a href="orchard.html">Orchard-style forest plot</a>.</p><p class="check-badge">Checked against R metafor 5.3-4: 52 values, largest difference 5.0e-10 (tolerance 1.0e-6). <a href="../r-check/plots/forest-plot-orchard-style.html">Details</a></p><p class="small r-link-line">Wolfgang Viechtbauer's page for this plot: <a href="https://www.metafor-project.org/doku.php/plots:forest_plot_orchard_style">metafor project site</a>.</p><h2 id="description">Description</h2>
 <p>A forest plot with one row per effect size becomes unreadable when a meta-analysis has hundreds or thousands of them. A common alternative shows only the pooled estimate for each level of a categorical moderator. The orchard plot &#40;Nakagawa et al., 2021&#41; keeps the individual effect sizes visible as well: they are drawn as scattered points, without their own intervals, and the pooled estimate with its confidence interval and prediction interval is laid on top of them. The picture then shows, for each group, both the typical effect and how widely the individual results scatter around it.</p>
 <p>This page builds such a plot from <code>forest&#40;&#41;</code> and a few low-level drawing calls. The data are correlations between the body size of mating partners &#40;<code>dat.moura2021</code>, a data set that holds several objects; the table of correlations is the component <code>dat</code>&#41;. The full table has 1828 correlations from 457 studies. To keep the example quick we use five subphyla, each limited to its first 100 correlations &#40;Teleostei has only 69&#41;, which gives 469 correlations from 115 studies. The correlations are transformed with Fisher&#39;s z, and a multilevel model with a separate variance for every subphylum, both between studies and within studies, is fitted with <code>rma.mv</code> using <code>struct &#61; &quot;DIAG&quot;</code>. The pooled estimate, confidence interval and prediction interval of each subphylum then come from <code>predict&#40;&#41;</code> with the matching variance levels &#40;<code>tau2.levels</code> and <code>gamma2.levels</code>&#41; and are converted back to correlations.</p>
 <h2 id="steps">Steps</h2>
@@ -98,7 +98,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Orchard-style forest plot: every correlation as a point, pooled estimate with CI and prediction interval for each group
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Orchard-style forest plot: every correlation as a point, pooled estimate with CI and prediction interval for each group
 using Metafor, Metadat
 using DataFrames: DataFrame, rename&#33;, sort, first
 using LinearAlgebra: I
@@ -168,7 +168,7 @@ render_trace&#40;rec.calls; file &#61; &quot;forest_orchard_Julia.png&quot;, siz
 </ul>
 <p>For Wolfgang Viechtbauer&#39;s own explanations, see the <a href="https://wviechtb.github.io/metafor/reference/index.html">R metafor function reference</a>.</p>
 <h2 id="not-yet-available">Not yet available</h2>
-<p>Some options of these functions are not available yet in Julia. The list is under &quot;Not yet available&quot; on the <a href="../r-check/plots/forest-plot-orchard-style.html#not-yet-available">evidence page</a>.</p>
+<p>What differs from R in the Julia version of this page, or is not available yet, is listed under &quot;Not yet available&quot; on the <a href="../r-check/plots/forest-plot-orchard-style.html#not-yet-available">evidence page</a>.</p>
 <h2 id="credit">Credit</h2>
 <p>Inspired by the &quot;Forest Plot in Orchard Style&quot; page of the metafor project wiki &#40;<a href="https://www.metafor-project.org/doku.php/plots:forest_plot_orchard_style">https://www.metafor-project.org/doku.php/plots:forest<em>plot</em>orchard_style</a>&#41;; see the original for the R version. The orchard plot is from Nakagawa, Lagisz, O&#39;Dea, Rutkowska, Yang, Noble and Senior &#40;2021&#41;, Research Synthesis Methods, 12&#40;1&#41;, 4-12, doi 10.1002/jrsm.1424. The data are from the meta-analysis of Rios Moura, Oliveira Gonzaga, Silva Pinto, Vasconcellos-Neto and Requena &#40;2021&#41;, Ecology Letters, 24&#40;5&#41;, 1089-1102, doi 10.1111/ele.13690. The code, text and figures on this page were written for this project.</p>
 <h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>

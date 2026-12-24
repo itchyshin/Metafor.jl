@@ -24,7 +24,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -76,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="../../r-check/index.html">R checks</a> / GOSH plot</p>
 <h1>Figures checked against R: GOSH plot</h1><p>This page is for readers who want to see the Julia figure beside R's. The lesson <a href="../../plots/gosh.html">GOSH plot</a> shows the Julia figure, the Julia code and how to read the plot. Here both figures, both scripts and the known differences are shown.</p>
 <h2 id="what-it-shows">What it shows</h2><p>The model is refitted to every possible subset of the trials (8191 subsets for 13 trials, equal-effects model). Each point shows the pooled estimate and the heterogeneity (I squared) of one subset.</p><p><strong>What to look for.</strong> Look for clusters or separate clouds. They suggest that a few studies pull the result in different directions.</p><p>R function: <code>gosh() and plot()</code>.</p>
@@ -96,6 +96,7 @@
 <div class="pane pane-jl">
 <pre class="code"><code># Run it from the folder that holds img/ and scripts/, with the package environment active.
 # Julia figure: gosh. Canvas 9 x 9 in at 200 dpi.
+mkpath(&quot;img/jl&quot;)   # the folder the figure is written to
 using Metafor
 using Metafor: render_trace, funnel_trace, forest_trace, forest_cumul_trace, plot_cumul, plot_infl,
                plot_gosh, plot_profile, plot_rma, profile_rma_uni
@@ -132,10 +133,9 @@ dev.off()
 </div>
 </div>
 <h2 id="parity-note">Parity note</h2><ul>
-<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-29, R 2026-11-29; this page was built on 2026-12-20.</li>
+<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-29, R 2026-11-29; this page was built on 2026-12-24.</li>
 <li>Julia: metafor for Julia (Metafor 0.1.0), Julia 1.13.4, CairoMakie 0.15.17.</li>
 <li>Same data (<code>dat.bcg</code>, log risk ratio), same random-effects model fitted by REML, and the same canvas size and axis limits in Julia and R. Julia redraws the list of drawing steps that R makes, so fonts and marker sizes differ a little even when the content agrees.</li>
-<li><strong>Known difference.</strong> The horizontal axis reads Log Risk Ratio in R and Overall Estimate in Julia, because the Julia script does not set the label.</li>
 <li><strong>Known difference.</strong> The page shows the full enumeration; random subsets, which gosh now also supports, were not run for this page.</li>
 </ul>
 <h2 id="related">Related reference pages</h2><ul>

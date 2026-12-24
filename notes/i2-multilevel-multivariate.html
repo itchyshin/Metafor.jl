@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Tips and notes</a> / I² for multilevel and multivariate models</p><h1>I² for multilevel and multivariate models</h1><p class="check-badge">Checked against R metafor 5.3-4: 35 values; 1 of them differ by more than the tolerance of 1.0e-6 (largest difference 1.4e-5), and the reason is recorded in the details. <a href="../r-check/notes/i2-multilevel-multivariate.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Tips and notes</a> / I² for multilevel and multivariate models</p><h1>I² for multilevel and multivariate models</h1><p class="check-badge">Checked against R metafor 5.3-4: 35 values, largest difference 6.7e-11 (tolerance 1.0e-6). <a href="../r-check/notes/i2-multilevel-multivariate.html">Details</a></p><h2 id="description">Description</h2>
 <p>In a model with one random effect, I² is the share of the total variability in the observed effects that is due to heterogeneity rather than sampling error, and <code>rma&#40;&#41;</code> prints it. <code>rma.mv&#40;&#41;</code> does not print an I², because with several random effects, or correlated effect sizes, the question has to be made precise: which variance is compared with which, and what is the &quot;typical&quot; sampling variance when the studies have different variances and correlated errors? This page computes I² for any <code>rma.mv</code> model from three ingredients that the fitted object and the sampling covariance matrix supply, and checks it three ways: against <code>rma&#40;&#41;</code> on a one-level model, on a three-level model where I² is split over the levels, and on a multivariate model with a block-diagonal sampling covariance matrix.</p>
 <p>The definition used here: let V be the sampling covariance matrix, W its inverse, X the design matrix of the fixed effects with p columns, and k the number of effect sizes. With P &#61; W - W X &#40;X&#39; W X&#41;^-1 X&#39; W, the typical sampling variance is s^2 &#61; &#40;k - p&#41; / trace&#40;P&#41;. For a model with only a mean and a diagonal V this is the familiar Higgins and Thompson typical variance. The random-effects variance is the average, over the k effect sizes, of the part of the model-implied variance that is not sampling variance; with several random-effects terms and an overall mean it is the sum of the variance components. Then I² &#40;total&#41; &#61; τ² / &#40;τ² &#43; s^2&#41;, and the I² for one level is its variance component divided by &#40;τ² &#43; s^2&#41;, so the levels and the sampling part add up to 100 percent.</p>
 <p>The helper never forms the k x k matrix P; it needs only the diagonal of P, which it gets from W X and &#40;X&#39; W X&#41;^-1, and it can return the quantities for each group of rows &#40;for example each outcome&#41;.</p>
@@ -98,7 +98,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># I^2 for multilevel and multivariate models, from the sampling covariance matrix V
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># I^2 for multilevel and multivariate models, from the sampling covariance matrix V
 using Metafor, Metadat, LinearAlgebra, Statistics
 
 # Typical sampling variance s2, random-effects variance tau2, I^2 and H^2 for a fitted rma_mv model.
@@ -148,6 +148,7 @@ V  &#61; bldiag&#40;&#91;hcat&#40;Float64.&#40;d3.v1i&#91;d3.trial .&#61;&#61; t
 mv_u &#61; rma_mv&#40;Float64.&#40;d3.yi&#41;, V; mods &#61; &quot;~ outcome - 1&quot;, random &#61; &quot;~ outcome | trial&quot;, struct_ &#61; &quot;UN&quot;, data &#61; d3&#41;
 i2_d  &#61; i2_mv&#40;mv_u, V; group &#61; d3.outcome&#41;
 i2_d0 &#61; i2_mv&#40;mv_u, Diagonal&#40;diag&#40;V&#41;&#41;&#41;                  # same fit, but the covariances inside V are dropped</code></pre>
+<p>In Julia the structure option is spelled <code>struct_</code>, because <code>struct</code> is a reserved word of the language.</p>
 <h2 id="results">Results</h2>
 <h3>Output</h3>
 <p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>
@@ -234,7 +235,7 @@ QM&#40;df &#61; 1&#41; &#61; 2.6858, p-val &#61; 0.1012
 Model Results:
 
          estimate       se     zval    pval      ci.lb   ci.ub    
-intrcpt  -53.1711  32.0116  -1.6610  0.0967  -115.9127  9.5705  . 
+intrcpt  -53.1711  32.0116  -1.6610  0.0967  -115.9128  9.5705  . 
 mods       0.0267   0.0163   1.6388  0.1012    -0.0052  0.0585    
 
 ---

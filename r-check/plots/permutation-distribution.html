@@ -24,7 +24,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -76,13 +76,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="../../r-check/index.html">R checks</a> / Plot of a permutation distribution</p><h1>Numbers checked against R: Plot of a permutation distribution</h1><p>This page is for readers who want to see how closely metafor for Julia matches R. The lesson <a href="../../plots/permutation-distribution.html">Plot of a permutation distribution</a> shows how to run the analysis and how to read the Julia results; this page sets the Julia values beside R metafor 5.3-4 and gives the difference. The numbers are the ones the lesson was built from, written to <code>results_R.json</code> and <code>results_Julia.json</code> by the scripts of the page.</p><p class="check-badge">58 values compared; largest difference 2.2e-14; tolerance 1.0e-6; no value is above the tolerance.</p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="../../r-check/index.html">R checks</a> / Plot of a permutation distribution</p><h1>Numbers checked against R: Plot of a permutation distribution</h1><p>This page is for readers who want to see how closely metafor for Julia matches R. The lesson <a href="../../plots/permutation-distribution.html">Plot of a permutation distribution</a> shows how to run the analysis and how to read the Julia results; this page sets the Julia values beside R metafor 5.3-4 and gives the difference. The numbers are the ones the lesson was built from.</p><p class="check-badge">58 values compared; largest difference 2.2e-14; tolerance 1.0e-6; no value is above the tolerance.</p><h2 id="description">Description</h2>
 <p>A permutation test asks how unusual the observed test statistic is among the values it would take if the data were rearranged in every way the null hypothesis allows. For an intercept-only meta-analysis the null hypothesis says the effects are symmetric around zero, so the rearrangements are all the ways of flipping the signs of the effects; for a meta-regression the moderator values are shuffled among the studies. <code>permutest</code> fits the model to each rearrangement and keeps the test statistics, and <code>plot</code> draws that permutation distribution as a histogram, marks the observed value with a dashed line, and shades the part of the distribution at least as extreme as the observed value. The p value is the share of that distribution that is shaded.</p>
 <p>This page uses the six trials of <code>dat.hine1989</code> of the metadat package &#40;events and group sizes in a treatment and a control group&#41;. With six trials every rearrangement can be listed &#40;<code>exact &#61; TRUE</code>&#41;: 2^6 &#61; 64 sign patterns for the intercept-only model and 6&#33; &#61; 720 orderings for a meta-regression, so no random numbers are involved and R and Julia run exactly the same permutations. Part 1 draws the distribution of the z value of the pooled estimate. Part 2 regresses the log odds ratios on the standard error &#40;an Egger-type small-study regression&#41; and draws the distributions of the slope&#39;s z value and of the omnibus QM test. A further figure shows the distribution of the slope itself &#40;<code>stat &#61; &quot;coef&quot;</code>&#41;. Part 3 uses the 13 BCG trials, where there are far too many rearrangements to list, and draws the random version with 2000 draws, which is the one case here where R and Julia cannot give the same numbers.</p>
 <p>Versions: R metafor 5.3-4, Julia Metafor.</p>
@@ -100,7 +100,7 @@
 </li>
 </ol>
 <h3>Julia</h3>
-<pre class="code"><code class="language-julia"># Permutation distribution of a test statistic: the six trials of dat.hine1989
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Permutation distribution of a test statistic: the six trials of dat.hine1989
 using Metafor, CairoMakie            # CairoMakie draws the figures
 using Metadat
 
@@ -114,18 +114,27 @@ res &#61; rma&#40;dat.yi, dat.vi; method &#61; &quot;REML&quot;&#41;
 perm &#61; permutest&#40;res; exact &#61; true, progbar &#61; false&#41;         # all 2^6 &#61; 64 sign patterns
 perm
 
-plot_permutest&#40;perm; breaks &#61; 16, lwd &#61; &#91;2, 2, 0, 4&#93;, legend &#61; true, draw &#61; true, file &#61; &quot;perm_Julia.png&quot;&#41; # histogram of the 64 z values, with the standard normal curve
+# plot_permutest&#40;&#41; returns the figure in .fig; this small function sets its size and saves it
+function save_at&#40;plt, file, size&#41;
+    resize&#33;&#40;plt.fig, size...&#41;
+    save&#40;file, plt.fig&#41;
+end
+
+p1 &#61; plot_permutest&#40;perm; breaks &#61; 16, lwd &#61; &#91;2, 2, 0, 4&#93;, legend &#61; true, draw &#61; true&#41;   # histogram of the 64 z values, with the standard normal curve
+save_at&#40;p1, &quot;perm_Julia.png&quot;, &#40;700, 450&#41;&#41;
 
 # Part 2: meta-regression on the standard error; permutest&#40;&#41; permutes the rows of the model matrix
-res2 &#61; rma&#40;dat.yi, dat.vi; mods &#61; reshape&#40;sei, :, 1&#41;, method &#61; &quot;REML&quot;&#41;
+res2 &#61; rma&#40;dat.yi, dat.vi; mods &#61; &#40;; sei&#41;, method &#61; &quot;REML&quot;&#41;   # a named tuple keeps the name of the moderator
 perm2 &#61; permutest&#40;res2; exact &#61; true, progbar &#61; false&#41;       # all 6&#33; &#61; 720 orderings
 perm2
 
-plot_permutest&#40;perm2; QM &#61; true, draw &#61; true, file &#61; &quot;perm_mods_Julia.png&quot;&#41;                             # slope and omnibus test &#40;the intercept is skipped by default&#41;
+p2 &#61; plot_permutest&#40;perm2; QM &#61; true, draw &#61; true&#41;          # slope and omnibus test &#40;the intercept is skipped by default&#41;
+save_at&#40;p2, &quot;perm_mods_Julia.png&quot;, &#40;700, 700&#41;&#41;
 
 # The same distribution of the coefficient itself instead of the test statistic
 perm3 &#61; permutest&#40;res2; exact &#61; true, progbar &#61; false, control &#61; Dict&#40;&quot;stat&quot; &#61;&gt; &quot;coef&quot;&#41;&#41;
-plot_permutest&#40;perm3; beta &#61; 2, draw &#61; true, file &#61; &quot;perm_coef_Julia.png&quot;&#41;
+p3 &#61; plot_permutest&#40;perm3; beta &#61; 2, draw &#61; true&#41;
+save_at&#40;p3, &quot;perm_coef_Julia.png&quot;, &#40;700, 450&#41;&#41;
 
 # The random version: iter &#61; 1000 random rearrangements instead of all of them &#40;a Monte Carlo approximation of the exact test&#41;
 permr &#61; permutest&#40;res2; iter &#61; 1000, seed &#61; 1234, progbar &#61; false&#41;
@@ -134,10 +143,11 @@ permr
 # Part 3: too many rearrangements to list &#40;13 BCG trials, latitude&#41;: the random version is then a real Monte Carlo approximation
 dat3 &#61; Metadat.dat_bcg&#40;&#41;
 dat3 &#61; escalc&#40;&quot;RR&quot;; ai &#61; dat3.tpos, bi &#61; dat3.tneg, ci &#61; dat3.cpos, di &#61; dat3.cneg, data &#61; dat3&#41;
-res3 &#61; rma&#40;dat3.yi, dat3.vi; mods &#61; reshape&#40;Float64.&#40;dat3.ablat&#41;, :, 1&#41;, method &#61; &quot;REML&quot;&#41;
+res3 &#61; rma&#40;dat3.yi, dat3.vi; mods &#61; &#40;; ablat &#61; Float64.&#40;dat3.ablat&#41;&#41;, method &#61; &quot;REML&quot;&#41;
 permr3 &#61; permutest&#40;res3; iter &#61; 2000, seed &#61; 1234, progbar &#61; false&#41;
 permr3
-plot_permutest&#40;permr3; lwd &#61; &#91;2, 2, 0, 4&#93;, legend &#61; true, draw &#61; true, file &#61; &quot;perm_bcg_Julia.png&quot;&#41;</code></pre>
+p4 &#61; plot_permutest&#40;permr3; lwd &#61; &#91;2, 2, 0, 4&#93;, legend &#61; true, draw &#61; true&#41;
+save_at&#40;p4, &quot;perm_bcg_Julia.png&quot;, &#40;700, 450&#41;&#41;</code></pre>
 <h3>R</h3>
 <pre class="code"><code class="language-r"># Permutation distribution of a test statistic: the six trials of dat.hine1989
 library&#40;metafor&#41;
@@ -171,20 +181,18 @@ plot&#40;perm3, beta &#61; 2&#41;
 dev.off&#40;&#41;
 
 # The random version: iter &#61; 1000 random rearrangements instead of all of them &#40;a Monte Carlo approximation of the exact test&#41;
-set.seed&#40;1234&#41;
-permr &lt;- permutest&#40;res2, iter &#61; 1000, progbar &#61; FALSE&#41;
+permr &lt;- permutest&#40;res2, iter &#61; 1000, seed &#61; 1234, progbar &#61; FALSE&#41;
 permr
 
 # Part 3: too many rearrangements to list &#40;13 BCG trials, latitude&#41;: the random version is then a real Monte Carlo approximation
 dat3 &lt;- escalc&#40;measure &#61; &quot;RR&quot;, ai &#61; tpos, bi &#61; tneg, ci &#61; cpos, di &#61; cneg, data &#61; dat.bcg&#41;
 res3 &lt;- rma&#40;yi, vi, mods &#61; ~ ablat, data &#61; dat3, method &#61; &quot;REML&quot;&#41;
-set.seed&#40;1234&#41;
-permr3 &lt;- permutest&#40;res3, iter &#61; 2000, progbar &#61; FALSE&#41;
+permr3 &lt;- permutest&#40;res3, iter &#61; 2000, seed &#61; 1234, progbar &#61; FALSE&#41;
 permr3
 png&#40;&quot;perm_bcg_R.png&quot;, width &#61; 7, height &#61; 4.5, units &#61; &quot;in&quot;, res &#61; 200&#41;
 plot&#40;permr3, lwd &#61; c&#40;2, 2, 0, 4&#41;, legend &#61; TRUE&#41;
 dev.off&#40;&#41;</code></pre>
-<p>These snippets run on their own once the package and its metadat companion are installed. The scripts that produced the saved results &#40;<code>plots-permutation-distribution.R</code>, <code>plots-permutation-distribution.jl</code>&#41; run these snippets and additionally write the numbers to a results file. In Julia the arguments are <code>permutest&#40;res; exact &#61; true&#41;</code> and <code>plot_permutest&#40;perm; draw &#61; true, file &#61; &quot;...&quot;&#41;</code>, with the figure drawn by CairoMakie.</p>
+<p>These snippets run on their own once the package and its metadat companion are installed. In Julia the arguments are <code>permutest&#40;res; exact &#61; true&#41;</code> and <code>plot_permutest&#40;perm; draw &#61; true&#41;</code>, with the figure drawn by CairoMakie, sized with <code>resize&#33;</code> and written with <code>save</code>.</p>
 <h2 id="figures">Figures</h2>
 <p>The permutation distribution of the z value, intercept-only model, drawn with 16 bins; the dashed lines mark the observed value and its mirror image, the solid line is zero and the curve is the standard normal distribution that normal theory would use. R, Julia:</p>
 <p><img style="max-width: 100%; height: auto;" src="../../assets/mirror/plots-permutation-distribution/perm_Julia.png" alt="Permutation distribution, intercept-only model, Julia" /></p>
@@ -194,7 +202,7 @@ dev.off&#40;&#41;</code></pre>
 <p><img style="max-width: 100%; height: auto;" src="../../assets/mirror/plots-permutation-distribution/perm_coef_Julia.png" alt="Permutation distribution of the slope, Julia" /></p>
 <p>The random version for the BCG trials &#40;latitude as the moderator, 2000 random rearrangements&#41;. R, Julia:</p>
 <p><img style="max-width: 100%; height: auto;" src="../../assets/mirror/plots-permutation-distribution/perm_bcg_Julia.png" alt="Random permutation distribution, BCG trials, Julia" /></p>
-<p>Both languages draw the same histograms with the same bins and the same marked lines, because the permutation distributions are the same. They differ in styling: fonts, line widths, the colour of the shaded tail and the shape of the figure, which is each language&#39;s own drawing code &#40;R base graphics, Makie&#41;. The Julia figures in this run are 1200 pixels wide and 1200 pixels tall, except the meta-regression figure, which is 1200 by 1320; the R figures follow the sizes asked for &#40;1400 by 900, and 1400 by 1400 for the meta-regression&#41;. One further visible difference is in the meta-regression figure, in the title of the coefficient panel: R titles it &quot;Coefficient: sei&quot; &#40;the name of the moderator&#41;, Julia &quot;Coefficient: X1&quot;. Julia falls back to a generic label &quot;X&quot; plus a number when the result carries no coefficient names, and does not count the intercept in that number. Why the name is missing in Julia was not investigated, so the cause is untested; the slope itself is the same coefficient in both.</p>
+<p>Both languages draw the same histograms with the same bins and the same marked lines for the exact tests, because the permutation distributions are the same. The BCG figures of the random version also show the same histogram, because <code>seed &#61; 1234</code> gives the same rearrangements in each language. The figures also differ in styling: fonts, line widths, the colour of the shaded tail and the layout, which is each language&#39;s own drawing code &#40;R base graphics, Makie&#41;. Both sets are drawn at 1400 by 900 pixels, except the meta-regression figure, which is 1400 by 1400. In the meta-regression figure, R and Julia both title the coefficient panel &quot;Coefficient: sei&quot;, the name of the moderator.</p>
 <h2 id="results">Results</h2>
 <p>The tables set R and Julia side by side. For the exact tests every value, including the 64 and 720 permuted statistics summarised by their quantiles, comes from enumerating all rearrangements, so the languages agree to rounding error.</p>
 <h3>Intercept-only model, exact permutation test &#40;64 sign patterns&#41;</h3>
@@ -209,14 +217,14 @@ dev.off&#40;&#41;</code></pre>
 <table class="ref"><tr><th align="right">Permutation distribution of the QM statistic &#40;720 values&#41;</th><th align="right">Julia</th><th align="right">R</th><th align="right">Julia minus R</th><th align="right">Check</th></tr><tr><td align="right">Mean</td><td align="right">0.316637</td><td align="right">0.316637</td><td align="right">3.9e-16</td><td align="right">ok</td></tr><tr><td align="right">Standard deviation</td><td align="right">0.287856</td><td align="right">0.287856</td><td align="right">2.2e-16</td><td align="right">ok</td></tr><tr><td align="right">Minimum</td><td align="right">5.94712e-07</td><td align="right">5.94712e-07</td><td align="right">2.2e-18</td><td align="right">ok</td></tr><tr><td align="right">5th percentile</td><td align="right">0.00344488</td><td align="right">0.00344488</td><td align="right">2.0e-16</td><td align="right">ok</td></tr><tr><td align="right">First quartile</td><td align="right">0.0679415</td><td align="right">0.0679415</td><td align="right">2.5e-15</td><td align="right">ok</td></tr><tr><td align="right">Median</td><td align="right">0.212611</td><td align="right">0.212611</td><td align="right">2.3e-15</td><td align="right">ok</td></tr><tr><td align="right">Third quartile</td><td align="right">0.534502</td><td align="right">0.534502</td><td align="right">3.8e-15</td><td align="right">ok</td></tr><tr><td align="right">95th percentile</td><td align="right">0.870899</td><td align="right">0.870899</td><td align="right">3.1e-15</td><td align="right">ok</td></tr><tr><td align="right">Maximum</td><td align="right">1.07594</td><td align="right">1.07594</td><td align="right">6.7e-15</td><td align="right">ok</td></tr></table>
 <h3>Distribution of the slope itself &#40;stat &#61; coef&#41;</h3>
 <table class="ref"><tr><th align="right">Distribution of the slope itself &#40;stat &#61; coef&#41;</th><th align="right">Julia</th><th align="right">R</th><th align="right">Julia minus R</th><th align="right">Check</th></tr><tr><td align="right">Number of permutations</td><td align="right">720</td><td align="right">720</td><td align="right">0</td><td align="right">ok</td></tr><tr><td align="right">Permutation p value, slope</td><td align="right">0.983333</td><td align="right">0.983333</td><td align="right">3.3e-16</td><td align="right">ok</td></tr><tr><td align="right">Permutations with |slope| at least the observed</td><td align="right">708</td><td align="right">708</td><td align="right">0</td><td align="right">ok</td></tr><tr><td align="right">Mean of the permuted slopes</td><td align="right">0.00869848</td><td align="right">0.00869848</td><td align="right">3.8e-15</td><td align="right">ok</td></tr><tr><td align="right">Standard deviation of the permuted slopes</td><td align="right">0.722414</td><td align="right">0.722414</td><td align="right">1.1e-16</td><td align="right">ok</td></tr><tr><td align="right">Minimum of the permuted slopes</td><td align="right">-1.38326</td><td align="right">-1.38326</td><td align="right">9.5e-15</td><td align="right">ok</td></tr><tr><td align="right">5th percentile of the permuted slopes</td><td align="right">-1.17265</td><td align="right">-1.17265</td><td align="right">9.3e-15</td><td align="right">ok</td></tr><tr><td align="right">First quartile of the permuted slopes</td><td align="right">-0.522161</td><td align="right">-0.522161</td><td align="right">3.8e-15</td><td align="right">ok</td></tr><tr><td align="right">Median of the permuted slopes</td><td align="right">-0.0522303</td><td align="right">-0.0522303</td><td align="right">4.3e-15</td><td align="right">ok</td></tr><tr><td align="right">Third quartile of the permuted slopes</td><td align="right">0.713112</td><td align="right">0.713112</td><td align="right">4.2e-15</td><td align="right">ok</td></tr><tr><td align="right">95th percentile of the permuted slopes</td><td align="right">1.0276</td><td align="right">1.0276</td><td align="right">2.2e-14</td><td align="right">ok</td></tr><tr><td align="right">Maximum of the permuted slopes</td><td align="right">1.32205</td><td align="right">1.32205</td><td align="right">1.4e-14</td><td align="right">ok</td></tr></table>
-<h3>The random version &#40;not compared draw for draw&#41;</h3>
-<p>The random version fits the model to randomly chosen rearrangements, so its p value is an estimate that depends on the random numbers. R and Julia each use their own generator, so their draws, and therefore their p values, are expected to differ by Monte Carlo error; the other rows &#40;the data and the fit&#41; are the same. Each language was run once with its own seed &#40;1234&#41;; the values are single runs, not averages.</p>
-<table class="ref"><tr><th align="right">Quantity</th><th align="right">Julia</th><th align="right">R</th></tr><tr><td align="right">Slope on latitude &#40;BCG trials&#41;</td><td align="right">-0.0291017</td><td align="right">-0.0291017</td></tr><tr><td align="right">z value</td><td align="right">-4.04439</td><td align="right">-4.04439</td></tr><tr><td align="right">p value, normal theory</td><td align="right">5.24586e-05</td><td align="right">5.24586e-05</td></tr><tr><td align="right">Number of random rearrangements</td><td align="right">2000</td><td align="right">2000</td></tr><tr><td align="right">p value, 2000 random rearrangements</td><td align="right">0.004</td><td align="right">0.011</td></tr></table>
+<h3>The random version</h3>
+<p>The random version fits the model to randomly chosen rearrangements, so its p value is an estimate that depends on the random numbers. With <code>seed &#61; 1234</code> in <code>permutest</code>, R and Julia draw the same rearrangements, so their p values agree. The values are from a single run, not averages. In R, calling <code>set.seed&#40;1234&#41;</code> before <code>permutest</code> instead of passing <code>seed &#61; 1234</code> gives other draws &#40;p value 0.011 here&#41;.</p>
+<table class="ref"><tr><th align="right">Quantity</th><th align="right">Julia</th><th align="right">R</th></tr><tr><td align="right">Slope on latitude &#40;BCG trials&#41;</td><td align="right">-0.0291017</td><td align="right">-0.0291017</td></tr><tr><td align="right">z value</td><td align="right">-4.04439</td><td align="right">-4.04439</td></tr><tr><td align="right">p value, normal theory</td><td align="right">5.24586e-05</td><td align="right">5.24586e-05</td></tr><tr><td align="right">Number of random rearrangements</td><td align="right">2000</td><td align="right">2000</td></tr><tr><td align="right">p value, 2000 random rearrangements</td><td align="right">0.004</td><td align="right">0.004</td></tr></table>
 <p>With only six trials the number of rearrangements &#40;64 or 720&#41; is below <code>iter &#61; 1000</code>, and <code>permutest</code> then lists all of them instead of drawing: asking for <code>iter &#61; 1000</code> on the six-trial meta-regression gave the exact p values &#40;0.536111 for the intercept and 0.9875 for the slope in R, and the same in Julia&#41;. That is why the random-version section uses the BCG trials, with about 3.9e8 distinct rearrangements.</p>
 <h2 id="compared-with-r">Compared with R</h2>
-<p>The tables compare 58 quantities for the exact tests. The largest absolute difference from R in any of them is 2.2e-14; no quantity differs by more than 1e-6. The tolerance for the check column is 1e-6. The random version is excluded from this statement, for the reason given above. Every value was produced by the scripts in this folder and written to <code>results_R.json</code> and <code>results_Julia.json</code>.</p>
+<p>The tables compare 58 quantities for the exact tests. The largest absolute difference from R in any of them is 2.2e-14; no quantity differs by more than 1e-6. The tolerance for the check column is 1e-6. The random version is not part of this count; its values are in the table above.</p>
 <h2 id="what-each-language-provides">What each language provides</h2>
-<p>Everything this page uses runs in both languages: exact and random <code>permutest</code> on <code>rma.uni</code> fits, the plot of the permutation distribution of the z value, of the coefficient &#40;<code>stat &#61; &quot;coef&quot;</code>&#41; and of the omnibus test, and the switch from random to exact enumeration when the number of rearrangements is below <code>iter</code>. Checked by running each option above. What cannot match R is the random version, as explained above: Julia does not reproduce R&#39;s <code>set.seed&#40;&#41;</code> stream. If you need the same random rearrangements in R and Julia, one way is to generate the permutation indices once, save them to a file and read them in both; this page does not do that.</p>
+<p>Everything this page uses runs in both languages: exact and random <code>permutest</code> on <code>rma.uni</code> fits, the plot of the permutation distribution of the z value, of the coefficient &#40;<code>stat &#61; &quot;coef&quot;</code>&#41; and of the omnibus test, and the switch from random to exact enumeration when the number of rearrangements is below <code>iter</code>. Checked by running each option above. To get the same random rearrangements as R, pass <code>seed &#61;</code> to <code>permutest</code>.</p>
 <h2 id="how-to-read-it">How to read it</h2>
 <ul>
 <li><p><strong>The smallest possible p value.</strong> With 64 sign patterns the smallest permutation p value is 2/64 &#61; 0.03125, and here the observed z of 1.994 gives 0.0625: normal theory says 0.0461, the permutation test says the result is not significant at the 5&#37; level. With six trials the permutation test simply has little resolution.</p>

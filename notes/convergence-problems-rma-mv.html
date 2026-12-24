@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,15 +75,15 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Tips and notes</a> / Convergence problems with rma.mv()</p><h1>Convergence problems with rma.mv()</h1><p class="check-badge">Checked against R metafor 5.3-4: 43 values; 3 of them differ by more than the tolerance of 1.0e-6 (largest difference 4.9e-6), and the reason is recorded in the details. <a href="../r-check/notes/convergence-problems-rma-mv.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Tips and notes</a> / Convergence problems with rma.mv()</p><h1>Convergence problems with rma.mv()</h1><p class="check-badge">Checked against R metafor 5.3-4: 46 values, largest difference 4.3e-7 (tolerance 1.0e-6). <a href="../r-check/notes/convergence-problems-rma-mv.html">Details</a></p><h2 id="description">Description</h2>
 <p><code>rma.mv</code> estimates variance components and correlations by maximising a &#40;restricted&#41; likelihood with a numerical optimiser. With many parameters and few data the likelihood surface can be flat or have ridges, and the optimiser may stop without having converged, stop at a worse point than another optimiser, or fail at the starting values. This page shows how such a problem looks and four things to try: another optimiser, more iterations, different starting values and a simpler covariance structure.</p>
-<p>The data are constructed here. No real data are used. Two models are fitted. The first has three nested random effects &#40;cluster, study within cluster, effect size within study&#41; and converges easily. The second is an unstructured covariance matrix &#40;<code>struct &#61; &quot;UN&quot;</code>&#41; for the 4 outcomes within studies, that is 4 variances and 6 correlations estimated from 12 studies; this is the kind of model that gives convergence trouble.</p>
+<p>The data are constructed here &#40;46 effect sizes, 12 studies nested in 5 clusters, up to 4 outcomes per study, seed 20261130; the true means of the four outcomes are 0.20, 0.30, 0.40 and 0.35, with variance 0.01 between clusters, 0.04 between studies and 0.02 between effect sizes, and the file is <code>sim-convergence.csv</code>&#41;. No real data are used. Two models are fitted. The first has three nested random effects &#40;cluster, study within cluster, effect size within study&#41; and converges easily. The second is an unstructured covariance matrix &#40;<code>struct &#61; &quot;UN&quot;</code>&#41; for the 4 outcomes within studies, that is 4 variances and 6 correlations estimated from 12 studies; this is the kind of model that gives convergence trouble.</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li><p>Fit the three-level model and check the estimates and the log-likelihood.</p>
@@ -96,6 +96,8 @@
 </li>
 </ol>
 <h3>Code</h3>
+<p>Data file for this code, to save in your working directory: <a href="../data/sim-convergence.csv" download><code>sim-convergence.csv</code></a></p>
+<p class="data-file">Download <a href="../assets/data/tips-convergence-problems-rma-mv/sim-convergence.csv" download>sim-convergence.csv</a> and save it in the folder you run the code from.</p>
 <pre class="code"><code class="language-julia"># Convergence problems in rma_mv&#40;&#41;: compare optimizers and starting values &#40;46 constructed effect sizes&#41;
 using Metafor, DataFrames
 
@@ -187,9 +189,9 @@ estimate      se    zval    pval   ci.lb   ci.ub
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-&#91;0.01791005159249818, 0.04121567457394974, 0.02589354341032035&#93; -10.478788678493267
+&#91;0.017910051587408077, 0.04121567458320711, 0.025893543404332177&#93; -10.478788678493265
 
-&#91;&quot;nlminb&quot; &#61;&gt; -10.478788678493267, &quot;NelderMead&quot; &#61;&gt; -10.478788730274367, &quot;BFGS&quot; &#61;&gt; -10.478788678506227, &quot;LBFGSB&quot; &#61;&gt; -10.478788678493501, &quot;nlm&quot; &#61;&gt; -10.478788678493284&#93;
+&#91;&quot;nlminb&quot; &#61;&gt; -10.478788678493265, &quot;NelderMead&quot; &#61;&gt; -10.47878873027437, &quot;BFGS&quot; &#61;&gt; -10.478788678506245, &quot;LBFGSB&quot; &#61;&gt; -10.478788678493498, &quot;nlm&quot; &#61;&gt; -10.478788678493256&#93;
 
 # fit_un
 
@@ -210,7 +212,7 @@ tau^2.4    0.1123  0.3351     10     no     o4
 o1       1                             -  12  12  10 
 o2  0.6619       1                    no   -  12  10 
 o3  0.3568  0.9364       1            no  no   -  10 
-o4  0.9578  0.8495  0.6103       1    no  no  no   - 
+o4  0.9578  0.8495  0.6104       1    no  no  no   - 
 
 Test for Heterogeneity:
 Q&#40;df &#61; 45&#41; &#61; 129.8708, p-val &lt; .0001
@@ -223,7 +225,7 @@ estimate      se    zval    pval   ci.lb   ci.ub
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-&#91;0.11699037326854474, 0.03839599361097529, 0.09669717955472047, 0.11231063569709161&#93; &#91;0.6619217638169428, 0.35676872978045665, 0.957758500549117, 0.9363985761319562, 0.8495186853957224, 0.6103475813566112&#93; -7.2229572722929785
+&#91;0.11699006666797523, 0.03839566583559569, 0.09669686651124196, 0.1123103916051977&#93; &#91;0.6619253901003065, 0.35677163281058033, 0.9577581006055721, 0.9363979689036241, 0.8495219711159082, 0.6103511443977299&#93; -7.2229572725716835
 
 8×5 DataFrame
  Row │ setting     converged  logLik    tau2_1    message
@@ -303,16 +305,16 @@ estimate      se    zval    pval   ci.lb   ci.ub
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-&#91;-7.2229572722929785 -10.004647420112153 -10.694449910342398; 14.445914544585957 20.009294840224307 21.388899820684795; 36.44591454458596 32.00929484022431 27.388899820684795; 56.31920193205947 42.84926977884622 32.80888728999575; 44.44591454458596 34.21982115601378 27.974265674343332&#93;</code></pre></details>
+&#91;-7.2229572725716835 -10.004647420112192 -10.694449910342374; 14.445914545143367 20.009294840224385 21.38889982068475; 36.44591454514337 32.009294840224385 27.38889982068475; 56.319201932616885 42.849269778846306 32.80888728999571; 44.44591454514337 34.21982115601386 27.974265674343286&#93;</code></pre></details>
 <h3>The easy model</h3>
-<p>The three-level model was refitted with five optimisers (table below, from the script of this page). All fits converged, and the log-likelihoods of the five optimisers differ by at most 1.2e-06 within a language.</p>
+<p>All fits converged, and the log-likelihoods of the five optimisers differ by at most 5.2e-08 within a language.</p>
 <p>REML log-likelihood of the three-level model under each optimiser:</p>
 <h3>The unstructured model with the default optimiser</h3>
 <p>The default optimiser <code>nlminb</code> converges. The log-likelihood is -7.2230. The correlations between outcomes are large and uncertain: the six estimates range from 0.36 to 0.96, which is typical when there are only 12 studies. </p>
 <h3>Other optimisers and starting values</h3>
 <p>Each row refits the unstructured model with one change. A fit that fails is reported with the error text of the package.</p>
 <p>Nelder-Mead fails with the message that <code>optim</code> did not converge; giving it more iterations &#40;<code>maxit &#61; 10000</code>&#41; makes it converge, but to a log-likelihood that is 0.000474 lower than the maximum found by the other optimisers, so the Nelder-Mead result is slightly short of the optimum. The impossible starting correlations &#40;all equal to -0.5, which no 4 x 4 correlation matrix can have&#41; stop the fit before the optimisation starts. Sensible starting values give the same result as the default.</p>
-<p>Julia failed in 3 of the 8 settings &#40;Nelder-Mead; BFGS; impossible starting values&#41;.</p>
+<p>Julia failed in 2 of the 8 settings &#40;Nelder-Mead; impossible starting values&#41;.</p>
 <h3>A simpler covariance structure</h3>
 <p>When the full structure cannot be estimated reliably, a restricted structure may be enough. Here the unstructured model has the best log-likelihood &#40;-7.2230&#41; but uses 10 variance parameters; the heteroscedastic compound-symmetry model &#40;<code>HCS</code>, one variance per outcome and one common correlation&#41; and the compound-symmetry model &#40;<code>CS</code>, one variance and one correlation&#41; have lower log-likelihoods &#40;-10.0046 and -10.6944&#41; but fewer parameters, and <code>CS</code> has the lowest AIC &#40;27.39&#41; and BIC &#40;32.81&#41;.</p>
 <h2 id="how-to-read-this">How to read this</h2>

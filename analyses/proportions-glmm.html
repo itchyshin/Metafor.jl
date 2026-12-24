@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a> / Pooling single proportions: transformations against a binomial model</p><h1>Pooling single proportions: transformations against a binomial model</h1><p class="check-badge">Checked against R metafor 5.3-4: 116 values, largest difference 1.4e-7 (tolerance 1.0e-6). <a href="../r-check/analyses/proportions-glmm.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Pooling single proportions: transformations against a binomial model</p><h1>Pooling single proportions: transformations against a binomial model</h1><p class="check-badge">Checked against R metafor 5.3-4: 116 values, largest difference 1.5e-13 (tolerance 1.0e-6). <a href="../r-check/analyses/proportions-glmm.html">Details</a></p><h2 id="description">Description</h2>
 <p>Many meta-analyses pool one proportion per study: a response rate, a prevalence, a complication rate. The classical route has two steps. Each study is first reduced to an effect size and a sampling variance on some scale, and the effect sizes are then pooled as if they were normally distributed with known variances. The scale is a choice, and there are four common ones:</p>
 <table class="ref"><tr><th align="right">Measure</th><th align="right">Scale</th><th align="right">Sampling variance</th><th align="right">Weak point</th></tr><tr><td align="right"><code>&quot;PR&quot;</code></td><td align="right">the proportion itself</td><td align="right">p&#40;1 - p&#41;/n</td><td align="right">intervals can leave the range 0 to 1; the variance is zero when p is 0 or 1</td></tr><tr><td align="right"><code>&quot;PLO&quot;</code></td><td align="right">logit, log&#40;p/&#40;1 - p&#41;&#41;</td><td align="right">1/x &#43; 1/&#40;n - x&#41;</td><td align="right">undefined when x is 0 or n, so a correction is added</td></tr><tr><td align="right"><code>&quot;PAS&quot;</code></td><td align="right">arcsine of the square root of p</td><td align="right">1/&#40;4n&#41;</td><td align="right">the pooled value is harder to interpret; back-transformation is approximate</td></tr><tr><td align="right"><code>&quot;PFT&quot;</code></td><td align="right">Freeman-Tukey double arcsine</td><td align="right">1/&#40;4n &#43; 2&#41;</td><td align="right">the back-transformation needs a sample size, and the choice matters</td></tr></table>
 <p>The alternative has one step: keep the counts, assume that the number of events in each study is binomial, and put a normal random effect on the logit of the true proportions. This is a logistic regression with a random intercept, fitted by <code>rma.glmm</code> with <code>measure &#61; &quot;PLO&quot;</code>. It needs no correction for studies with 0&#37; or 100&#37;.</p>
@@ -103,7 +103,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Pooling single proportions: four transformations under a normal model, and a binomial model
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Pooling single proportions: four transformations under a normal model, and a binomial model
 using Metafor
 using Metadat
 using DataFrames
@@ -143,7 +143,7 @@ glmm_ee      &#61; rma_glmm&#40;; measure &#61; &quot;PLO&quot;, method &#61; &q
 <h2 id="results">Results</h2>
 <h3>Output</h3>
 <p>The output below is what <code>show</code> prints for each fitted model and result object it creates, in order.</p>
-<pre class="code"><code>pred     se  ci.lb  ci.ub  pi.lb  pi.ub 
+<pre class="code"><code>   pred     se  ci.lb  ci.ub  pi.lb  pi.ub 
  0.7968 0.0423 0.7138 0.8797 0.5306 1.0629 
 
    pred  ci.lb  ci.ub  pi.lb  pi.ub 
@@ -334,7 +334,7 @@ save&#40;joinpath&#40;@__DIR__, &quot;fig_compare_jl.png&quot;&#41;, fig; px_per
 <p>The pooled proportion depends on how the proportions are transformed. The logit with a continuity correction gives the lowest value, because studies at 100&#37; get the largest variances and are down-weighted. The arcsine scales avoid the correction, but the Freeman-Tukey back-transformation needs a sample size and the harmonic mean &#40;12.6 here&#41; is only a convention. The raw scale is the easiest to explain, but with proportions near 1 its intervals leave the range. The binomial model works with the counts directly and is the principled choice for small or extreme studies.</p>
 <p>For Wolfgang Viechtbauer&#39;s own explanations, see the <a href="https://wviechtb.github.io/metafor/reference/index.html">R metafor function reference</a>.</p>
 <h2 id="not-yet-available">Not yet available</h2>
-<p>Some options of these functions are not available yet in Julia. The list is under &quot;Not yet available&quot; on the <a href="../r-check/analyses/proportions-glmm.html#not-yet-available">evidence page</a>.</p>
+<p>What differs from R in the Julia version of this page, or is not available yet, is listed under &quot;Not yet available&quot; on the <a href="../r-check/analyses/proportions-glmm.html#not-yet-available">evidence page</a>.</p>
 <h2 id="credit">Credit</h2>
 <p>Inspired by the Miller &#40;1978&#41; page &#40;<a href="https://www.metafor-project.org/doku.php/analyses:miller1978">https://www.metafor-project.org/doku.php/analyses:miller1978</a>&#41; and the Stijnen et al. &#40;2010&#41; page &#40;<a href="https://www.metafor-project.org/doku.php/analyses:stijnen2010">https://www.metafor-project.org/doku.php/analyses:stijnen2010</a>&#41; of the metafor project wiki; see the originals for the R version. The code, the figures and the text on this page were written for this project. The data are those in <code>dat.pritz1997</code> of Metadat.jl.</p>
 <h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>

@@ -25,7 +25,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -77,73 +77,49 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / R help topic</p>
 <h1><code>influence.rma.mv</code></h1>
 <p class="lead">Model Diagnostics for 'rma.mv' Objects</p>
 <p class="small r-link-line">R's own page for this topic: <a href="https://wviechtb.github.io/metafor/reference/influence.rma.mv.html">influence.rma.mv on the metafor reference site</a>.</p>
 <h2 id="description">Description</h2><p>Functions that compute outlier and influential study diagnostics for models fitted with rma_mv. Some of them show what happens to the model fit, or to the fitted/residual values, when each study in turn is deleted.</p>
 <h2 id="usage">Usage</h2><p class="small">In Julia (read from the source code of the package when this page was built):</p><pre class="sig" id="julia-methods">cooks_distance(x::RmaUni; btt=nothing, na_action=&quot;na.omit&quot;, progbar=false,
-    parallel=(internal default), ncpus=(internal default),
-    cl=(internal default))
-cooks_distance(x::TrimfillRma, args...; cluster=nothing, reestimate=true,
-    btt=nothing, na_action=&quot;na.omit&quot;, progbar=false, parallel=&quot;no&quot;,
-    ncpus=1, cl=nothing)
-cooks_distance(x::RmaMv; cluster=nothing, reestimate=true, btt=nothing,
-    na_action=&quot;na.omit&quot;, progbar=false, parallel=&quot;no&quot;, ncpus=1, cl=nothing)
+    kw...)
+cooks_distance(x::RmaMv; btt=nothing, na_action=&quot;na.omit&quot;, progbar=false,
+    cluster=nothing, reestimate=true, parallel=&quot;no&quot;, ncpus=1, cl=nothing,
+    kw...)
 cooks_distance(x::Rma; btt=nothing, na_action=&quot;na.omit&quot;)
-dfbetas(x::RmaUni; na_action=&quot;na.omit&quot;, progbar=false,
-    parallel=(internal default), ncpus=(internal default),
-    cl=(internal default))
-dfbetas(x::TrimfillRma, args...; cluster=nothing, reestimate=true,
-    na_action=&quot;na.omit&quot;, progbar=false, parallel=&quot;no&quot;, ncpus=1, cl=nothing)
-dfbetas(x::RmaMv; cluster=nothing, reestimate=true, na_action=&quot;na.omit&quot;,
-    progbar=false, parallel=&quot;no&quot;, ncpus=1, cl=nothing)
+dfbetas(x::RmaUni; na_action=&quot;na.omit&quot;, progbar=false, kw...)
+dfbetas(x::RmaMv; na_action=&quot;na.omit&quot;, progbar=false, cluster=nothing,
+    reestimate=true, parallel=&quot;no&quot;, ncpus=1, cl=nothing, kw...)
 dfbetas(x::Rma; na_action=&quot;na.omit&quot;)
 hatvalues(x::RmaUni; type=&quot;diagonal&quot;, na_action=&quot;na.omit&quot;)
 hatvalues(x::RmaMv; type=&quot;diagonal&quot;, na_action=&quot;na.omit&quot;)
-hatvalues(x::TrimfillRma, args...; type=&quot;diagonal&quot;, na_action=&quot;na.omit&quot;)
 hatvalues(x::Rma; type=&quot;diagonal&quot;, na_action=&quot;na.omit&quot;)</pre>
 <p class="small">R's own usage is on <a id="r-usage" href="https://wviechtb.github.io/metafor/reference/influence.rma.mv.html#ref-usage">R's reference page</a>.</p>
-<h2 id="arguments">Arguments</h2><table class="ref args" id="arguments-table"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th><th>Description</th></tr></thead><tbody><tr><td class="argname"><code>x</code></td><td class="rname"><code>model</code></td><td class="default">(required)</td><td>a model fitted with rma_mv.<br><span class="small">In Julia: Named x in Julia.</span></td></tr><tr><td class="argname"><em>(no Julia argument)</em></td><td class="rname"><code>progbar</code></td><td class="default"><em>(not applicable)</em></td><td><strong>Not available yet in Julia.</strong> whether a progress bar should be shown (R default FALSE).<br><span class="small">In Julia: Not available yet in Julia: progress bars are not implemented.</span></td></tr><tr><td class="argname"><code>cluster</code></td><td class="rname"><code>cluster</code></td><td class="default"><code>nothing</code></td><td>optional vector to specify a clustering variable to use for computing the Cook's distances and DFBETAS values. If unspecified, these measures are computed based on the individual estimates.</td></tr><tr><td class="argname"><code>reestimate</code></td><td class="rname"><code>reestimate</code></td><td class="default"><code>true</code></td><td>whether variance/correlation components should be re-estimated after deletion of the $i$th case.</td></tr><tr><td class="argname"><em>(no Julia argument)</em></td><td class="rname"><code>parallel</code></td><td class="default"><em>(not applicable)</em></td><td><strong>Not available yet in Julia.</strong> whether parallel processing should be used (R: &quot;no&quot;, &quot;snow&quot;, or &quot;multicore&quot;).<br><span class="small">In Julia: Not available yet in Julia: the refits always run one after the other.</span></td></tr><tr><td class="argname"><em>(no Julia argument)</em></td><td class="rname"><code>ncpus</code></td><td class="default"><em>(not applicable)</em></td><td><strong>Not available yet in Julia.</strong> number of processes to use in the parallel processing.<br><span class="small">In Julia: Not available yet in Julia: there is no parallel processing.</span></td></tr><tr><td class="argname"><em>(no Julia argument)</em></td><td class="rname"><code>cl</code></td><td class="default"><em>(not applicable)</em></td><td><strong>Not available yet in Julia.</strong> optional cluster to use if parallel=&quot;snow&quot;.<br><span class="small">In Julia: Not available yet in Julia: there is no parallel processing.</span></td></tr><tr><td class="argname"><code>type</code></td><td class="rname"><code>type</code></td><td class="default"><code>&quot;diagonal&quot;</code></td><td>whether only the diagonal of the hat matrix (&quot;diagonal&quot;) or the entire hat matrix (&quot;matrix&quot;) should be returned.<br><span class="small">In Julia: hatvalues only.</span></td></tr><tr><td class="argname"><code>args</code>, <code>kw...</code></td><td class="rname"><code>...</code></td><td class="default">(any number)</td><td>other arguments.<br><span class="small">In Julia: Further positional values are collected by the positional splat. Julia does not take extra arguments here.</span></td></tr><tr><td class="argname"><code>btt</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>nothing</code></td><td>Which model coefficients are used in the Cook's distance (indices or a string to search for in the coefficient names). If unspecified, all coefficients are used.<br><span class="small">In Julia: Native argument (cooks_distance only); R passes it through ...</span> <span class="small">Only for <code>cooks_distance(x::RmaUni; ...)</code>, <code>cooks_distance(x::TrimfillRma, args...; ...)</code>, <code>cooks_distance(x::RmaMv; ...)</code>, <code>cooks_distance(x::Rma; ...)</code>.</span></td></tr><tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td><td>How cases with missing values are handled in the result: &quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot;, or &quot;na.fail&quot; (R takes this from options(na.action)).<br><span class="small">In Julia: Only in Julia.</span></td></tr><tr><td class="argname"><code>progbar</code></td><td class="rname"><code>progbar</code></td><td class="default"><code>false</code></td><td>logical to specify whether a progress bar should be shown.<br><span class="small">In Julia: Accepted by influence(), rstudent(), cooks_distance() and dfbetas() of rma_uni fits (passed on as a keyword argument): the models are fitted one after another and the result is the same as without it; no progress bar is drawn (progbar = true is accepted and ignored).</span> <span class="small">(From R's help topic <a href="influence.html"><code>influence.rma.uni</code></a>.)</span> <span class="small">Only for <code>cooks_distance(x::RmaUni; ...)</code>, <code>cooks_distance(x::TrimfillRma, args...; ...)</code>, <code>cooks_distance(x::RmaMv; ...)</code>, <code>dfbetas(x::RmaUni; ...)</code>, <code>dfbetas(x::TrimfillRma, args...; ...)</code>, <code>dfbetas(x::RmaMv; ...)</code>.</span></td></tr><tr><td class="argname"><code>parallel</code></td><td class="rname"><code>parallel</code></td><td class="default"><code>(internal default)</code> or <code>&quot;no&quot;</code></td><td><strong>Accepted, with no effect in Julia.</strong> character string to specify whether parallel processing should be used (&quot;no&quot;, &quot;snow&quot; or &quot;multicore&quot;).<br><span class="small">In Julia: Accepted (and checked) so that calls written for R still run. The subset models are fitted one after the other.</span> <span class="small">(From R's help topic <a href="gosh.html"><code>gosh</code></a>.)</span> <span class="small">Only for <code>cooks_distance(x::RmaUni; ...)</code>, <code>cooks_distance(x::TrimfillRma, args...; ...)</code>, <code>cooks_distance(x::RmaMv; ...)</code>, <code>dfbetas(x::RmaUni; ...)</code>, <code>dfbetas(x::TrimfillRma, args...; ...)</code>, <code>dfbetas(x::RmaMv; ...)</code>.</span></td></tr><tr><td class="argname"><code>ncpus</code></td><td class="rname"><code>ncpus</code></td><td class="default"><code>(internal default)</code> or <code>1</code></td><td><strong>Accepted, with no effect in Julia.</strong> integer to specify the number of processes to use in the parallel processing.<br><span class="small">In Julia: Accepted; has no effect, because the models are fitted one after the other.</span> <span class="small">(From R's help topic <a href="gosh.html"><code>gosh</code></a>.)</span> <span class="small">Only for <code>cooks_distance(x::RmaUni; ...)</code>, <code>cooks_distance(x::TrimfillRma, args...; ...)</code>, <code>cooks_distance(x::RmaMv; ...)</code>, <code>dfbetas(x::RmaUni; ...)</code>, <code>dfbetas(x::TrimfillRma, args...; ...)</code>, <code>dfbetas(x::RmaMv; ...)</code>.</span></td></tr><tr><td class="argname"><code>cl</code></td><td class="rname"><code>cl</code></td><td class="default"><code>(internal default)</code> or <code>nothing</code></td><td><strong>Accepted, with no effect in Julia.</strong> optional cluster to use if parallel=&quot;snow&quot;.<br><span class="small">In Julia: Accepted; has no effect, because the models are fitted one after the other.</span> <span class="small">(From R's help topic <a href="gosh.html"><code>gosh</code></a>.)</span> <span class="small">Only for <code>cooks_distance(x::RmaUni; ...)</code>, <code>cooks_distance(x::TrimfillRma, args...; ...)</code>, <code>cooks_distance(x::RmaMv; ...)</code>, <code>dfbetas(x::RmaUni; ...)</code>, <code>dfbetas(x::TrimfillRma, args...; ...)</code>, <code>dfbetas(x::RmaMv; ...)</code>.</span></td></tr></tbody></table><h3 id="arguments-by-method">Arguments of each Julia method</h3><p class="small">The arguments and defaults each method has, as written in the source code of the package. What each argument means is in the table above.</p>
+<h2 id="arguments">Arguments</h2><table class="ref args" id="arguments-table"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th><th>Description</th></tr></thead><tbody><tr><td class="argname"><code>x</code></td><td class="rname"><code>model</code></td><td class="default">(required)</td><td>a model fitted with rma_mv.<br><span class="small">In Julia: Named x in Julia.</span></td></tr><tr><td class="argname"><code>progbar</code></td><td class="rname"><code>progbar</code></td><td class="default"><code>false</code></td><td>whether a progress bar should be shown (R default FALSE).<br><span class="small">In Julia: Accepted for rma_uni fits by all three functions, and for rma_mv fits by cooks_distance and dfbetas, with no effect.</span></td></tr><tr><td class="argname"><code>cluster</code></td><td class="rname"><code>cluster</code></td><td class="default"><code>nothing</code></td><td>optional vector to specify a clustering variable to use for computing the Cook's distances and DFBETAS values. If unspecified, these measures are computed based on the individual estimates.</td></tr><tr><td class="argname"><code>reestimate</code></td><td class="rname"><code>reestimate</code></td><td class="default"><code>true</code></td><td>whether variance/correlation components should be re-estimated after deletion of the $i$th case.</td></tr><tr><td class="argname"><code>parallel</code></td><td class="rname"><code>parallel</code></td><td class="default"><code>&quot;no&quot;</code></td><td>whether parallel processing should be used (R: &quot;no&quot;, &quot;snow&quot;, or &quot;multicore&quot;).<br><span class="small">In Julia: For rma_mv fits cooks_distance and dfbetas accept it, with no effect.</span></td></tr><tr><td class="argname"><code>ncpus</code></td><td class="rname"><code>ncpus</code></td><td class="default"><code>1</code></td><td>number of processes to use in the parallel processing.<br><span class="small">In Julia: For rma_mv fits cooks_distance and dfbetas accept it, with no effect.</span></td></tr><tr><td class="argname"><code>cl</code></td><td class="rname"><code>cl</code></td><td class="default"><code>nothing</code></td><td>optional cluster to use if parallel=&quot;snow&quot;.<br><span class="small">In Julia: For rma_mv fits cooks_distance and dfbetas accept it, with no effect.</span></td></tr><tr><td class="argname"><code>type</code></td><td class="rname"><code>type</code></td><td class="default"><code>&quot;diagonal&quot;</code></td><td>whether only the diagonal of the hat matrix (&quot;diagonal&quot;) or the entire hat matrix (&quot;matrix&quot;) should be returned.<br><span class="small">In Julia: hatvalues only.</span></td></tr><tr><td class="argname"><code>kw...</code></td><td class="rname"><code>...</code></td><td class="default"><em>(not applicable)</em></td><td>other arguments.<br><span class="small">In Julia: For <code>cooks_distance(x::RmaMv; ...)</code>, <code>dfbetas(x::RmaMv; ...)</code>, <code>hatvalues(x::RmaUni; ...)</code>, <code>hatvalues(x::RmaMv; ...)</code>: any other keyword raises an error. For <code>cooks_distance(x::RmaUni; ...)</code>, <code>dfbetas(x::RmaUni; ...)</code>: any other keyword is disregarded with a warning.</span></td></tr><tr><td class="argname"><code>btt</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>nothing</code></td><td>Which model coefficients are used in the Cook's distance (indices or a string to search for in the coefficient names). If unspecified, all coefficients are used.<br><span class="small">In Julia: Native argument (cooks_distance only); R passes it through ...</span> <span class="small">Only for <code>cooks_distance(x::RmaUni; ...)</code>, <code>cooks_distance(x::RmaMv; ...)</code>, <code>cooks_distance(x::Rma; ...)</code>.</span></td></tr><tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td><td>How cases with missing values are handled in the result: &quot;na.omit&quot;, &quot;na.exclude&quot;, &quot;na.pass&quot;, or &quot;na.fail&quot; (R takes this from options(na.action)).<br><span class="small">In Julia: Only in Julia.</span></td></tr></tbody></table><h3 id="arguments-by-method">Arguments of each Julia method</h3><p class="small">The arguments each method takes and their defaults. What each argument means is in the table above.</p>
 <h4>Arguments of <code>cooks_distance(x::RmaUni; ...)</code></h4>
 <table class="ref methods-args"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th></tr></thead><tbody>
 <tr><td class="argname"><code>x</code></td><td class="rname"><code>model</code></td><td class="default">(required)</td></tr>
 <tr><td class="argname"><code>btt</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>nothing</code></td></tr>
 <tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td></tr>
 <tr><td class="argname"><code>progbar</code></td><td class="rname"><code>progbar</code></td><td class="default"><code>false</code></td></tr>
-<tr><td class="argname"><code>parallel</code></td><td class="rname"><code>parallel</code></td><td class="default"><code>(internal default)</code></td></tr>
-<tr><td class="argname"><code>ncpus</code></td><td class="rname"><code>ncpus</code></td><td class="default"><code>(internal default)</code></td></tr>
-<tr><td class="argname"><code>cl</code></td><td class="rname"><code>cl</code></td><td class="default"><code>(internal default)</code></td></tr>
-</tbody></table>
-<h4>Arguments of <code>cooks_distance(x::TrimfillRma, args...; ...)</code></h4>
-<table class="ref methods-args"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th></tr></thead><tbody>
-<tr><td class="argname"><code>x</code></td><td class="rname"><code>model</code></td><td class="default">(required)</td></tr>
-<tr><td class="argname"><code>args...</code></td><td class="rname"><code>...</code></td><td class="default">(any number)</td></tr>
 <tr><td class="argname"><code>kw...</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><em>(not applicable)</em></td></tr>
-<tr><td class="argname"><code>cluster</code></td><td class="rname"><code>cluster</code></td><td class="default"><code>nothing</code></td></tr>
-<tr><td class="argname"><code>reestimate</code></td><td class="rname"><code>reestimate</code></td><td class="default"><code>true</code></td></tr>
-<tr><td class="argname"><code>btt</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>nothing</code></td></tr>
-<tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td></tr>
-<tr><td class="argname"><code>progbar</code></td><td class="rname"><code>progbar</code></td><td class="default"><code>false</code></td></tr>
-<tr><td class="argname"><code>parallel</code></td><td class="rname"><code>parallel</code></td><td class="default"><code>&quot;no&quot;</code></td></tr>
-<tr><td class="argname"><code>ncpus</code></td><td class="rname"><code>ncpus</code></td><td class="default"><code>1</code></td></tr>
-<tr><td class="argname"><code>cl</code></td><td class="rname"><code>cl</code></td><td class="default"><code>nothing</code></td></tr>
 </tbody></table>
 <h4>Arguments of <code>cooks_distance(x::RmaMv; ...)</code></h4>
 <table class="ref methods-args"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th></tr></thead><tbody>
 <tr><td class="argname"><code>x</code></td><td class="rname"><code>model</code></td><td class="default">(required)</td></tr>
 <tr><td class="argname"><code>kw...</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><em>(not applicable)</em></td></tr>
-<tr><td class="argname"><code>cluster</code></td><td class="rname"><code>cluster</code></td><td class="default"><code>nothing</code></td></tr>
-<tr><td class="argname"><code>reestimate</code></td><td class="rname"><code>reestimate</code></td><td class="default"><code>true</code></td></tr>
 <tr><td class="argname"><code>btt</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>nothing</code></td></tr>
 <tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td></tr>
 <tr><td class="argname"><code>progbar</code></td><td class="rname"><code>progbar</code></td><td class="default"><code>false</code></td></tr>
+<tr><td class="argname"><code>cluster</code></td><td class="rname"><code>cluster</code></td><td class="default"><code>nothing</code></td></tr>
+<tr><td class="argname"><code>reestimate</code></td><td class="rname"><code>reestimate</code></td><td class="default"><code>true</code></td></tr>
 <tr><td class="argname"><code>parallel</code></td><td class="rname"><code>parallel</code></td><td class="default"><code>&quot;no&quot;</code></td></tr>
 <tr><td class="argname"><code>ncpus</code></td><td class="rname"><code>ncpus</code></td><td class="default"><code>1</code></td></tr>
 <tr><td class="argname"><code>cl</code></td><td class="rname"><code>cl</code></td><td class="default"><code>nothing</code></td></tr>
@@ -159,31 +135,16 @@ hatvalues(x::Rma; type=&quot;diagonal&quot;, na_action=&quot;na.omit&quot;)</pre
 <tr><td class="argname"><code>x</code></td><td class="rname"><code>model</code></td><td class="default">(required)</td></tr>
 <tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td></tr>
 <tr><td class="argname"><code>progbar</code></td><td class="rname"><code>progbar</code></td><td class="default"><code>false</code></td></tr>
-<tr><td class="argname"><code>parallel</code></td><td class="rname"><code>parallel</code></td><td class="default"><code>(internal default)</code></td></tr>
-<tr><td class="argname"><code>ncpus</code></td><td class="rname"><code>ncpus</code></td><td class="default"><code>(internal default)</code></td></tr>
-<tr><td class="argname"><code>cl</code></td><td class="rname"><code>cl</code></td><td class="default"><code>(internal default)</code></td></tr>
-</tbody></table>
-<h4>Arguments of <code>dfbetas(x::TrimfillRma, args...; ...)</code></h4>
-<table class="ref methods-args"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th></tr></thead><tbody>
-<tr><td class="argname"><code>x</code></td><td class="rname"><code>model</code></td><td class="default">(required)</td></tr>
-<tr><td class="argname"><code>args...</code></td><td class="rname"><code>...</code></td><td class="default">(any number)</td></tr>
 <tr><td class="argname"><code>kw...</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><em>(not applicable)</em></td></tr>
-<tr><td class="argname"><code>cluster</code></td><td class="rname"><code>cluster</code></td><td class="default"><code>nothing</code></td></tr>
-<tr><td class="argname"><code>reestimate</code></td><td class="rname"><code>reestimate</code></td><td class="default"><code>true</code></td></tr>
-<tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td></tr>
-<tr><td class="argname"><code>progbar</code></td><td class="rname"><code>progbar</code></td><td class="default"><code>false</code></td></tr>
-<tr><td class="argname"><code>parallel</code></td><td class="rname"><code>parallel</code></td><td class="default"><code>&quot;no&quot;</code></td></tr>
-<tr><td class="argname"><code>ncpus</code></td><td class="rname"><code>ncpus</code></td><td class="default"><code>1</code></td></tr>
-<tr><td class="argname"><code>cl</code></td><td class="rname"><code>cl</code></td><td class="default"><code>nothing</code></td></tr>
 </tbody></table>
 <h4>Arguments of <code>dfbetas(x::RmaMv; ...)</code></h4>
 <table class="ref methods-args"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th></tr></thead><tbody>
 <tr><td class="argname"><code>x</code></td><td class="rname"><code>model</code></td><td class="default">(required)</td></tr>
 <tr><td class="argname"><code>kw...</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><em>(not applicable)</em></td></tr>
-<tr><td class="argname"><code>cluster</code></td><td class="rname"><code>cluster</code></td><td class="default"><code>nothing</code></td></tr>
-<tr><td class="argname"><code>reestimate</code></td><td class="rname"><code>reestimate</code></td><td class="default"><code>true</code></td></tr>
 <tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td></tr>
 <tr><td class="argname"><code>progbar</code></td><td class="rname"><code>progbar</code></td><td class="default"><code>false</code></td></tr>
+<tr><td class="argname"><code>cluster</code></td><td class="rname"><code>cluster</code></td><td class="default"><code>nothing</code></td></tr>
+<tr><td class="argname"><code>reestimate</code></td><td class="rname"><code>reestimate</code></td><td class="default"><code>true</code></td></tr>
 <tr><td class="argname"><code>parallel</code></td><td class="rname"><code>parallel</code></td><td class="default"><code>&quot;no&quot;</code></td></tr>
 <tr><td class="argname"><code>ncpus</code></td><td class="rname"><code>ncpus</code></td><td class="default"><code>1</code></td></tr>
 <tr><td class="argname"><code>cl</code></td><td class="rname"><code>cl</code></td><td class="default"><code>nothing</code></td></tr>
@@ -203,14 +164,6 @@ hatvalues(x::Rma; type=&quot;diagonal&quot;, na_action=&quot;na.omit&quot;)</pre
 <h4>Arguments of <code>hatvalues(x::RmaMv; ...)</code></h4>
 <table class="ref methods-args"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th></tr></thead><tbody>
 <tr><td class="argname"><code>x</code></td><td class="rname"><code>model</code></td><td class="default">(required)</td></tr>
-<tr><td class="argname"><code>kw...</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><em>(not applicable)</em></td></tr>
-<tr><td class="argname"><code>type</code></td><td class="rname"><code>type</code></td><td class="default"><code>&quot;diagonal&quot;</code></td></tr>
-<tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td></tr>
-</tbody></table>
-<h4>Arguments of <code>hatvalues(x::TrimfillRma, args...; ...)</code></h4>
-<table class="ref methods-args"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th></tr></thead><tbody>
-<tr><td class="argname"><code>x</code></td><td class="rname"><code>model</code></td><td class="default">(required)</td></tr>
-<tr><td class="argname"><code>args...</code></td><td class="rname"><code>...</code></td><td class="default">(any number)</td></tr>
 <tr><td class="argname"><code>kw...</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><em>(not applicable)</em></td></tr>
 <tr><td class="argname"><code>type</code></td><td class="rname"><code>type</code></td><td class="default"><code>&quot;diagonal&quot;</code></td></tr>
 <tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td></tr>

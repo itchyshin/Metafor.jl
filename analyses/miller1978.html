@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Pooling proportions with the Freeman-Tukey double arcsine transformation</p><h1>Pooling proportions with the Freeman-Tukey double arcsine transformation</h1><p class="check-badge">Checked against R metafor 5.3-4: 16 values, largest difference 4.3e-14 (tolerance 1.0e-6). <a href="../r-check/analyses/miller1978.html">Details</a></p><h2 id="description">Description</h2>
 <p>A single-group study reports a count: how many of n units showed some outcome. The proportion x/n is awkward to pool, because its sampling variance depends on the proportion itself, and samples with zero or all events have a degenerate variance. A classic remedy is the Freeman-Tukey double arcsine transformation, which makes the sampling variance depend almost only on the sample size. The pooled estimate then lives on the transformed scale and has to be turned back into a proportion. The back-transformation needs a sample size, and Miller &#40;1978&#41; showed that the harmonic mean of the sample sizes is a sensible single choice for a pooled value.</p>
 <p>This page shows the whole sequence: <code>escalc</code> with <code>measure &#61; &quot;PFT&quot;</code>, a random-effects model, the back-transformation of the pooled value with <code>transf.ipft.hm</code>, the back-transformation of single samples with <code>transf.ipft</code>, and a forest plot on the proportion scale. The eight samples are made up for this page &#40;they are not from any study&#41;; sample 3 has no events and sample 7 has a single event, so the transformation does what it is meant to do at the edges.</p>
@@ -123,11 +123,11 @@ pred
 transf_ipft&#40;yi; ni &#61; ni&#41;
 
 # Forest plot on the proportion scale; the harmonic mean of the sample sizes is used for every back-transformation
-back&#40;x&#41; &#61; transf_ipft_hm&#40;x; targs &#61; &#40;ni &#61; ni,&#41;&#41;   # in Julia, targs is a keyword, so wrap it in a small function
-fp &#61; forest_trace&#40;res; transf &#61; back, refline &#61; nothing, xlab &#61; &quot;Proportion&quot;, header &#61; true&#41;
-Metafor.render_trace&#40;fp.trace; file &#61; &quot;forest-jl.png&quot;, size &#61; &#40;500, 350&#41;&#41;</code></pre>
+fp &#61; forest_trace&#40;res; transf &#61; transf_ipft_hm, targs &#61; &#40;ni &#61; ni,&#41;,
+                  refline &#61; nothing, xlab &#61; &quot;Proportion&quot;, header &#61; true&#41;
+Metafor.render_trace&#40;fp.trace; file &#61; &quot;forest-jl.png&quot;, size &#61; &#40;700, 500&#41;&#41;</code></pre>
 <p>Run these snippets from the project folder, as described in Getting started.</p>
-<p>Note that in Julia <code>predict</code> takes <code>targs</code> too, but the forest function applies the transformation to one value at a time without the extra arguments, so the snippet wraps <code>transf_ipft_hm</code> in a small function &#40;<code>back</code>&#41; that already holds the sample sizes.</p>
+<p>As in R, the extra arguments of the back-transformation are passed as <code>targs</code>, to <code>predict</code> and to the forest function alike.</p>
 <h2 id="results">Results</h2>
 <p>On the transformed scale the pooled value is 0.4794. Back-transformed with the harmonic mean sample size, the pooled proportion is 0.2006 with a 95&#37; confidence interval of 0.1104 to 0.3072 and a 95&#37; prediction interval of 0.0157 to 0.4909.</p>
 <h3>Output</h3>

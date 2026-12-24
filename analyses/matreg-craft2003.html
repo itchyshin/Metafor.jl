@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a> / Regression from pooled correlation matrices</p><h1>Regression from pooled correlation matrices</h1><p class="check-badge">Checked against R metafor 5.3-4: 164 values, largest difference 2.4e-7 (tolerance 1.0e-6). <a href="../r-check/analyses/matreg-craft2003.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Regression from pooled correlation matrices</p><h1>Regression from pooled correlation matrices</h1><p class="check-badge">Checked against R metafor 5.3-4: 162 values, largest difference 1.4e-8 (tolerance 1.0e-6). <a href="../r-check/analyses/matreg-craft2003.html">Details</a></p><h2 id="description">Description</h2>
 <p>Many primary studies report only a correlation matrix: how a handful of variables correlate with each other, not the raw data. A regression of one variable on the others can still be recovered from such a matrix, and the matrices of several studies can be pooled first. This is the idea behind two-stage meta-analytic structural equation modelling. Stage one pools the correlations across studies, with a covariance matrix that knows the correlations from one study are not independent. Stage two treats the pooled matrix as the data and fits standardized regression coefficients, carrying the uncertainty of stage one forward.</p>
 <p>This page runs both stages on a small sports-psychology example: 10 studies that correlate four measures taken before competition, cognitive anxiety &#40;<code>acog</code>&#41;, somatic anxiety &#40;<code>asom</code>&#41;, self-confidence &#40;<code>conf</code>&#41; and performance &#40;<code>perf</code>&#41;. Does anxiety or confidence predict performance once the other two are accounted for? The functions are <code>rcalc</code> &#40;data set and covariance matrix of the dependent correlations&#41;, <code>rma.mv</code> &#40;pooling&#41;, <code>vec2mat</code> &#40;from the six pooled values to a matrix&#41; and <code>matreg</code> &#40;the regression&#41;.</p>
 <p>The data are the <code>dat.craft2003</code> data set of Metadat.jl: one row per correlation <code>ri</code> between the pair <code>var1</code>, <code>var2</code>, with the sample size <code>ni</code> and the sport type &#40;<code>sport</code>, individual or team&#41;. Two of the studies report only three of the six correlations. The first rows show the structure:</p>
@@ -104,7 +104,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Pooling correlations from 10 studies, then regressing performance on anxiety and confidence
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Pooling correlations from 10 studies, then regressing performance on anxiety and confidence
 using Metafor, Metadat
 
 d &#61; Metadat.dat_craft2003&#40;&#41;
@@ -135,6 +135,7 @@ tmpz &#61; rcalc&#40;RFormula&#40;&quot;ri ~ var1 &#43; var2 | study&quot;&#41;;
 resz &#61; rma_mv&#40;tmpz.dat&#91;&quot;yi&quot;&#93;, tmpz.V; mods &#61; &quot;~ 0 &#43; var1.var2&quot;, random &#61; &quot;~ var1.var2 | study&quot;, struct_ &#61; &quot;DIAG&quot;, data &#61; tmpz.dat&#41;
 Rz &#61; &#40;mat &#61; vec2mat&#40;resz.beta&#41;, names &#61; names&#41;
 mrz &#61; matreg&#40;&quot;perf&quot;, &#91;&quot;acog&quot;, &quot;asom&quot;, &quot;conf&quot;&#93;; R &#61; Rz, V &#61; vcov&#40;resz&#41;, ztor &#61; true&#41;</code></pre>
+<p>The extra checks in the section on what is not yet available were run separately.</p>
 <p>Idioms differ. In Julia the formula is wrapped in <code>RFormula&#40;...&#41;</code>, the column is given as the symbol <code>:ni</code>, the matrix and its names are a named tuple <code>&#40;mat &#61; ..., names &#61; ...&#41;</code>, and <code>struct_</code> stands in for the keyword <code>struct</code>. The data set that <code>rcalc</code> returns is not a <code>DataFrame</code> in Julia, so columns are read as <code>dat&#91;&quot;yi&quot;&#93;</code>.</p>
 <h2 id="results">Results</h2>
 <p>Why 9 rows are left out when only 6 correlations are missing: the model drops every row whose value or covariance entries are missing. The 6 missing correlations account for 6 rows. The other 3 rows are the three correlations with performance reported by study 17, which are observed but whose covariances with the missing correlations among the predictors cannot be computed by <code>rcalc</code>, so their entries in <code>V</code> are missing and the fitting functions drop them &#40;each warns &quot;9 rows with NAs omitted&quot;&#41;. This was checked by printing the rows of V for study 17.</p>
@@ -240,6 +241,38 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <h3>Figure</h3>
 <p>Left: the six pooled correlations with 95&#37; confidence intervals. Right: the standardized regression coefficients for performance, with the uncertainty of the pooled correlations carried through &#40;filled squares&#41; and with the matrix treated as one large sample &#40;open circles, dotted&#41;. Each panel is written for this page with CairoMakie.</p>
 <p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-matreg-craft2003/fig_matreg-craft2003_Julia.png" alt="Pooled correlations and regression coefficients, Julia" /></p>
+<p>Each figure script continues from the code shown above for that language: run it in the same session. It writes the picture to the current folder.</p>
+<h3>Julia figure script</h3>
+<pre class="code"><code class="language-julia">using Metafor, Metadat, CairoMakie
+d &#61; Metadat.dat_craft2003&#40;&#41;
+names &#61; &#91;&quot;acog&quot;, &quot;asom&quot;, &quot;conf&quot;, &quot;perf&quot;&#93;
+tmp &#61; rcalc&#40;RFormula&#40;&quot;ri ~ var1 &#43; var2 | study&quot;&#41;; ni &#61; :ni, data &#61; d&#41;
+dat, V &#61; tmp.dat, tmp.V
+res &#61; redirect_stderr&#40;devnull&#41; do
+    rma_mv&#40;dat&#91;&quot;yi&quot;&#93;, V; mods &#61; &quot;~ 0 &#43; var1.var2&quot;, random &#61; &quot;~ var1.var2 | study&quot;, struct_ &#61; &quot;DIAG&quot;, data &#61; dat&#41;
+end
+R &#61; &#40;mat &#61; vec2mat&#40;res.beta&#41;, names &#61; names&#41;
+mr &#61; matreg&#40;&quot;perf&quot;, &#91;&quot;acog&quot;, &quot;asom&quot;, &quot;conf&quot;&#93;; R &#61; R, V &#61; vcov&#40;res&#41;&#41;.d&#91;:tab&#93;
+mr_n &#61; matreg&#40;&quot;perf&quot;, &#91;&quot;acog&quot;, &quot;asom&quot;, &quot;conf&quot;&#93;; R &#61; R, n &#61; 1000&#41;.d&#91;:tab&#93;
+
+fig &#61; Figure&#40;size &#61; &#40;900, 450&#41;&#41;
+lab &#61; &#91;replace&#40;replace&#40;n, &quot;var1.var2&quot; &#61;&gt; &quot;&quot;&#41;, &quot;.&quot; &#61;&gt; &quot; - &quot;&#41; for n in res.coefnames&#93;
+a1 &#61; Axis&#40;fig&#91;1, 1&#93;; title &#61; &quot;Pooled correlations&quot;, xlabel &#61; &quot;Pooled correlation&quot;, yticks &#61; &#40;1:6, reverse&#40;lab&#41;&#41;, limits &#61; &#40;&#40;-0.8, 0.8&#41;, nothing&#41;,
+          topspinevisible &#61; false, rightspinevisible &#61; false, xgridvisible &#61; false, ygridvisible &#61; false&#41;
+y &#61; 6:-1:1
+vlines&#33;&#40;a1, &#91;0.0&#93;; color &#61; :black, linestyle &#61; :dash, linewidth &#61; 1&#41;
+rangebars&#33;&#40;a1, y, res.ci_lb, res.ci_ub; direction &#61; :x, color &#61; :black, whiskerwidth &#61; 8&#41;
+scatter&#33;&#40;a1, res.beta, y; color &#61; :black, marker &#61; :rect, markersize &#61; 8&#41;
+a2 &#61; Axis&#40;fig&#91;1, 2&#93;; title &#61; &quot;Regression on performance&quot;, xlabel &#61; &quot;Standardized coefficient for performance&quot;, yticks &#61; &#40;1:3, &#91;&quot;conf&quot;, &quot;asom&quot;, &quot;acog&quot;&#93;&#41;,
+          limits &#61; &#40;&#40;-0.4, 0.7&#41;, &#40;0.5, 3.5&#41;&#41;, topspinevisible &#61; false, rightspinevisible &#61; false, xgridvisible &#61; false, ygridvisible &#61; false&#41;
+vlines&#33;&#40;a2, &#91;0.0&#93;; color &#61; :black, linestyle &#61; :dash, linewidth &#61; 1&#41;
+y2 &#61; &#91;3.0, 2.0, 1.0&#93;
+rangebars&#33;&#40;a2, y2 .&#43; 0.12, mr.ci_lb, mr.ci_ub; direction &#61; :x, color &#61; :black, whiskerwidth &#61; 8&#41;
+s1 &#61; scatter&#33;&#40;a2, mr.beta, y2 .&#43; 0.12; color &#61; :black, marker &#61; :rect, markersize &#61; 8, label &#61; &quot;with V of the pooled correlations&quot;&#41;
+rangebars&#33;&#40;a2, y2 .- 0.12, mr_n.ci_lb, mr_n.ci_ub; direction &#61; :x, color &#61; :black, whiskerwidth &#61; 8, linestyle &#61; :dot&#41;
+s2 &#61; scatter&#33;&#40;a2, mr_n.beta, y2 .- 0.12; color &#61; :white, strokecolor &#61; :black, strokewidth &#61; 1, marker &#61; :circle, markersize &#61; 8, label &#61; &quot;treated as one sample, n &#61; 1000&quot;&#41;
+Legend&#40;fig&#91;2, 1:2&#93;, a2; orientation &#61; :horizontal, framevisible &#61; false, labelsize &#61; 12&#41;
+save&#40;&quot;fig_matreg-craft2003_Julia.png&quot;, fig; px_per_unit &#61; 2&#41;</code></pre>
 <h2 id="how-to-read-this">How to read this</h2>
 <p>The first stage pools the correlations: the two anxiety measures correlate 0.54 with each other and about -0.46 with self-confidence, and only the correlation of self-confidence with performance &#40;0.32&#41; is clearly away from zero. In the joint regression only self-confidence has a clear coefficient &#40;0.34, p &#61; 0.0083&#41;; the anxiety coefficients &#40;0.09 and -0.05&#41; are not distinguishable from zero. The three predictors together explain about 11&#37; of the variance in performance &#40;R2 &#61; 0.107&#41;. Anxiety adds little once confidence is in the model, partly because the predictors are strongly correlated.</p>
 <p>For Wolfgang Viechtbauer&#39;s own explanations, see the <a href="https://wviechtb.github.io/metafor/reference/index.html">R metafor function reference</a>.</p>

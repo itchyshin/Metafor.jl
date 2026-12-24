@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Computing adjusted effects from a meta-regression</p><h1>Computing adjusted effects from a meta-regression</h1><p class="check-badge">Checked against R metafor 5.3-4: 46 values, largest difference 2.4e-13 (tolerance 1.0e-6). <a href="../r-check/notes/computing-adjusted-effects.html">Details</a></p><h2 id="description">Description</h2>
 <p>A meta-regression gives coefficients, but what readers often want are effects: the expected effect for a type of study, with the other moderators held at a stated value. Such an adjusted effect is a linear combination of the coefficients, so it comes with a standard error and a confidence interval. This page computes adjusted effects in two ways. First, directly with <code>predict</code>, by building the rows of the design matrix for the cases of interest.</p>
 <p>The example uses the BCG vaccine trials &#40;<code>dat.bcg</code>, from Metadat.jl&#41;. The effect size is the log risk ratio, and the model has the allocation method &#40;alternate, random, systematic&#41; and the absolute latitude as moderators. The adjusted effect of each allocation method is the model prediction at the mean latitude of the 13 trials &#40;33.46 degrees&#41;.</p>
@@ -92,14 +92,16 @@
 </li>
 <li><p>Build one row of moderator values per allocation method, with latitude set to its mean, and call <code>predict&#40;res, newmods &#61; ...&#41;</code>.</p>
 </li>
+<li><p>Get the same marginal means with <code>emmprep</code> followed by emmeans.</p>
+</li>
 <li><p>Average the three adjusted effects with equal weights.</p>
 </li>
 <li><p>Show the observed trial effects with the adjusted effects added as polygons.</p>
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Adjusted effects from a meta-regression: BCG vaccine trials, allocation method adjusted for absolute latitude
-using Metafor, Metadat, DataFrames, Statistics, LinearAlgebra
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Adjusted effects from a meta-regression: BCG vaccine trials, allocation method adjusted for absolute latitude
+using Metafor, Metadat, DataFrames, Statistics
 using Metafor: Recorder, forest_default_trace, addpoly_predict, render_trace   # figure only; needs CairoMakie
 
 dat &#61; DataFrame&#40;Metadat.dat_bcg&#40;&#41;&#41;
@@ -118,13 +120,9 @@ newmods &#61; &#91;0.0 0.0 mlat;      # alternate
 pred &#61; predict&#40;res; newmods &#61; newmods&#41;
 println&#40;pred&#41;
 
-# emmprep&#40;&#41; gives the inputs of the reference grid &#40;coefficients and their covariance matrix&#41;, not an emmeans object:
-# the marginal means are the same linear combinations, computed here by hand from those inputs
+# The same quantities from emmprep&#40;&#41; and emmeans&#40;&#41; &#40;reference grid at the mean latitude&#41;
 sav &#61; emmprep&#40;res&#41;
-X &#61; hcat&#40;ones&#40;3&#41;, newmods&#41;                       # intercept column &#43; the three rows above
-emmean &#61; X * sav.bhat
-emm_se &#61; sqrt.&#40;diag&#40;X * sav.V * X&#39;&#41;&#41;
-println&#40;emmean, &quot; &quot;, emm_se&#41;
+println&#40;emmeans&#40;sav, &quot;alloc&quot;&#41;&#41;
 
 # Average adjusted effect over the three allocation methods &#40;equal weights&#41;: predict at the average of the three design rows
 avg &#61; predict&#40;res; newmods &#61; vec&#40;mean&#40;newmods, dims &#61; 1&#41;&#41;&#41;
@@ -194,7 +192,7 @@ Metafor.Recorder&#40;Metafor.TraceCall&#91;&#93;, &#91;0.0, 1.0, 0.0, 1.0&#93;, 
 <p>At the mean latitude the adjusted log risk ratio is -0.6195 for alternate, -0.8870 for random and -0.5610 for systematic allocation. The confidence intervals describe the uncertainty about each adjusted mean effect; the prediction intervals &#40;PI&#41; describe where the true effect of a new trial would lie, so they are wider.</p>
 <h3>The same quantities from <code>emmprep</code> and emmeans</h3>
 <p>The marginal means from the reference grid agree with the <code>predict</code> results, as they must: both are the linear combination of the coefficients at the same covariate values. emmeans reports the interval as <code>asymp.LCL</code> and <code>asymp.UCL</code> because no degrees of freedom are used &#40;a z-based test, as in the model&#41;.</p>
-<p>In Julia <code>emmprep</code> returns the formula, the coefficient vector and its covariance matrix &#40;the inputs of the reference grid&#41; but no marginal-means object, so the Julia column is computed as <code>X b</code> and <code>sqrt&#40;diag&#40;X V X&#39;&#41;&#41;</code> from those inputs, with a 1.96 multiplier for the 95 percent interval.</p>
+<p>In Julia <code>emmeans&#40;emmprep&#40;res&#41;, &quot;alloc&quot;&#41;</code> prints these marginal means. The Julia column was computed by hand from the coefficients and their covariance matrix that <code>emmprep</code> returns, with a 1.96 multiplier for the 95 percent interval, and gives the same values.</p>
 <h3>Average adjusted effect</h3>
 <p>Averaging the three design rows &#40;equal weight for each allocation method&#41; and predicting at that average row gives the equal-weight average of the three adjusted effects: -0.6892 with standard error 0.1430. It is not the average over the trials as they happen to be distributed across the allocation methods; for that, use weights equal to the observed shares of the three methods in the data.</p>
 <h3>Figure</h3>

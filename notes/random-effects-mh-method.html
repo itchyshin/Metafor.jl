@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,15 +75,15 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / The random-effects Mantel-Haenszel method</p><h1>The random-effects Mantel-Haenszel method</h1><p class="check-badge">Checked against R metafor 5.3-4: 27 values, largest difference 5.7e-14 (tolerance 1.0e-6). <a href="../r-check/notes/random-effects-mh-method.html">Details</a></p><h2 id="description">Description</h2>
 <p>Review software that follows the Cochrane conventions offers, for binary outcomes, an analysis labelled as a random-effects Mantel-Haenszel method. The name suggests a random-effects version of the Mantel-Haenszel estimator. It is something simpler: an ordinary inverse-variance random-effects model in which the heterogeneity variance tau2 comes from the DerSimonian-Laird formula, with one change. The Q statistic that enters the formula measures the spread of the study estimates around the Mantel-Haenszel pooled estimate, not around the inverse-variance pooled estimate. Everything after that step &#40;the weights, the pooled estimate, its standard error and interval&#41; is the standard random-effects calculation.</p>
-<p>This page rebuilds that calculation step by step with <code>escalc</code>, <code>rma</code>, <code>rma.mh</code> and <code>predict</code>, so that the result of such software can be reproduced and understood. The data are five invented two-arm trials with a binary outcome &#40;events and group sizes typed into the scripts&#41;; they do not come from any published review. The effect size is the log risk ratio.</p>
+<p>This page rebuilds that calculation step by step with <code>escalc</code>, <code>rma</code>, <code>rma.mh</code> and <code>predict</code>, so that the result of such software can be reproduced and understood. The data are five invented two-arm trials with a binary outcome &#40;events and group sizes typed into the code&#41;; they do not come from any published review. The effect size is the log risk ratio.</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li><p>Compute the log risk ratio and its sampling variance for each trial with <code>escalc</code>.</p>

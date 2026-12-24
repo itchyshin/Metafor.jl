@@ -24,7 +24,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -76,13 +76,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="../../r-check/index.html">R checks</a> / Random-effects meta-regression of the BCG vaccine trials</p><h1>Numbers checked against R: Random-effects meta-regression of the BCG vaccine trials</h1><p>This page is for readers who want to see how closely metafor for Julia matches R. The lesson <a href="../../analyses/berkey1995.html">Random-effects meta-regression of the BCG vaccine trials</a> shows how to run the analysis and how to read the Julia results; this page sets the Julia values beside R metafor 5.3-4 and gives the difference. The numbers are the ones the lesson was built from, written to <code>results_R.json</code> and <code>results_Julia.json</code> by the scripts of the page.</p><p class="check-badge">63 values compared; largest difference 2.8e-13; tolerance 1.0e-6; no value is above the tolerance.</p><h2 id="r-code-for-the-figures-and-other-steps">R code for the figures and other steps</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="../../r-check/index.html">R checks</a> / Random-effects meta-regression of the BCG vaccine trials</p><h1>Numbers checked against R: Random-effects meta-regression of the BCG vaccine trials</h1><p>This page is for readers who want to see how closely metafor for Julia matches R. The lesson <a href="../../analyses/berkey1995.html">Random-effects meta-regression of the BCG vaccine trials</a> shows how to run the analysis and how to read the Julia results; this page sets the Julia values beside R metafor 5.3-4 and gives the difference. The numbers are the ones the lesson was built from.</p><p class="check-badge">63 values compared; largest difference 2.8e-13; tolerance 1.0e-6; no value is above the tolerance.</p><h2 id="r-code-for-the-figures-and-other-steps">R code for the figures and other steps</h2>
 <h3>R</h3>
 <pre class="code"><code class="language-r"># Random-effects meta-regression of the BCG vaccine trials with the empirical Bayes estimator
 library&#40;metafor&#41;
@@ -118,8 +118,18 @@ pr &lt;- predict&#40;res1, newmods &#61; c&#40;15, 35, 55&#41;, transf &#61; exp
 <h3>Figure</h3>
 <p>The figure is drawn by <code>regplot</code>: points scaled by their precision, the fitted line from the EB regression and its 95&#37; confidence band.</p>
 <p>The R version of this analysis, with its own figure, is on the <a href="https://www.metafor-project.org/doku.php/analyses:berkey1995">metafor project page</a>.</p>
+<p>It writes the picture to the current folder.</p>
+<h3>Julia figure script</h3>
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia">using Metafor, Metadat
+using Metafor: render_trace
+d &#61; Metadat.dat_bcg&#40;&#41;
+dat &#61; escalc&#40;&quot;RR&quot;; ai &#61; d.tpos, bi &#61; d.tneg, ci &#61; d.cpos, di &#61; d.cneg, data &#61; d&#41;
+res1 &#61; rma&#40;dat.yi, dat.vi; mods &#61; Float64.&#40;d.ablat&#41;, method &#61; &quot;EB&quot;&#41;
+r &#61; regplot&#40;res1; mod &#61; 2, xlab &#61; &quot;Absolute latitude &#40;degrees&#41;&quot;, ylab &#61; &quot;Risk ratio &#40;log scale&#41;&quot;, xlim &#61; &#40;10, 60&#41;, predlim &#61; &#40;10, 60&#41;,
+            refline &#61; 0, atransf &#61; exp, at &#61; log.&#40;&#91;0.25, 0.5, 1, 1.5&#93;&#41;, digits &#61; 2, draw &#61; false&#41;
+render_trace&#40;r.trace; file &#61; &quot;fig_berkey1995_Julia.png&quot;, size &#61; &#40;700, 550&#41;&#41;</code></pre>
 <h2 id="compared-with-r">Compared with R</h2>
-<p>The tables above set the R value beside the Julia value for 63 quantities. The largest absolute difference from R in any of them is 2.8e-13; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was written by the scripts in this folder to <code>results_R.json</code> and <code>results_Julia.json</code>. The EB estimate of tau2 is a closed-form iteration &#40;not a general numerical optimiser&#41;, which is why Julia and R agree this closely.</p>
+<p>The tables above set the R value beside the Julia value for 63 quantities. The largest absolute difference from R in any of them is 2.8e-13; no quantity differs by more than 1e-6. The tolerance used for the check column is 1e-6. Every value was produced by running the R and Julia code. The EB estimate of tau2 is a closed-form iteration &#40;not a general numerical optimiser&#41;, which is why Julia and R agree this closely.</p>
 <p><a href="../../analyses/berkey1995.html">Back to the lesson: Random-effects meta-regression of the BCG vaccine trials</a></p><h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>
   </main>
   

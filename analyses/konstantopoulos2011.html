@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a> / Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</p><h1>Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</h1><p class="check-badge">Checked against R metafor 5.3-4: 58 values, largest difference 3.9e-9 (tolerance 1.0e-6). <a href="../r-check/analyses/konstantopoulos2011.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</p><h1>Konstantopoulos (2011): a three-level meta-analysis with effect sizes nested in districts</h1><p class="check-badge">Checked against R metafor 5.3-4: 58 values, largest difference 2.3e-13 (tolerance 1.0e-6). <a href="../r-check/analyses/konstantopoulos2011.html">Details</a></p><h2 id="description">Description</h2>
 <p>Konstantopoulos &#40;2011, Research Synthesis Methods&#41; describes a multilevel model for meta-analyses in which several effect sizes come from the same higher-level unit, such as a paper, a lab or, here, a school district. True effects from the same district tend to be more alike than true effects from different districts, so the model has two random effects: one for districts &#40;variance between districts&#41; and one for effect sizes within a district &#40;variance within districts&#41;. In metafor this is <code>rma.mv</code> with <code>random &#61; ~ 1 | district/school</code>.</p>
 <p>This page uses <code>dat.konstantopoulos2011</code> from Metadat.jl: 56 standardised mean differences comparing student achievement under a modified school calendar with a conventional one, from 11 districts. It fits the usual two-level model for contrast, the three-level model, profile-likelihood confidence intervals and likelihood-ratio tests for the two variance components, and profile plots, and shows what goes wrong when the nesting is specified incorrectly.</p>
 <h2 id="steps">Steps</h2>
@@ -139,8 +139,10 @@ res_wrong &#61; rma_mv&#40;dat.yi, dat.vi; random &#61; &#91;&quot;~ 1 | distric
 # Profile likelihood plots for the two variance components
 p1 &#61; profile&#40;res3; sigma2 &#61; 1, plot &#61; false&#41;
 p2 &#61; profile&#40;res3; sigma2 &#61; 2, plot &#61; false&#41;
-plot_profile&#40;p1; fit &#61; res3, draw &#61; true, file &#61; &quot;profile_sigma2_1_Julia.png&quot;&#41;
-plot_profile&#40;p2; fit &#61; res3, draw &#61; true, file &#61; &quot;profile_sigma2_2_Julia.png&quot;&#41;</code></pre>
+# draw &#61; false returns the recorded figure; render_trace&#40;&#41; draws it on a 5 x 4 inch canvas &#40;100 units per inch&#41;, as the R figure
+Metafor.render_trace&#40;plot_profile&#40;p1; fit &#61; res3, draw &#61; false&#41;.trace; file &#61; &quot;profile_sigma2_1_Julia.png&quot;, size &#61; &#40;500, 400&#41;&#41;
+Metafor.render_trace&#40;plot_profile&#40;p2; fit &#61; res3, draw &#61; false&#41;.trace; file &#61; &quot;profile_sigma2_2_Julia.png&quot;, size &#61; &#40;500, 400&#41;&#41;</code></pre>
+<p>In <code>sigma2 &#61; c&#40;0, NA&#41;</code> &#40;R&#41;, <code>&#91;0.0, NaN&#93;</code> &#40;Julia&#41;, 0 fixes that component and a missing value means &quot;estimate it&quot;.</p>
 <h2 id="results">Results</h2>
 <p>Ignoring the districts, the average effect is 0.1279 &#40;standard error 0.0439, interval 0.0419 to 0.2139&#41; with τ² &#61; 0.0884. The three-level model gives an average of 0.1847 &#40;standard error 0.0846, interval 0.0190 to 0.3504&#41;, with variance 0.0651 between districts and 0.0327 within districts. The standard error is about 1.9 times larger once districts are modelled, because effect sizes from one district carry overlapping information.</p>
 <h3>Output</h3>
@@ -273,7 +275,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-konstantopoulos2011/profile_sigma2_1_Julia.png" alt="Profile likelihood of the between-district variance, Julia" /></p>
 <p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-konstantopoulos2011/profile_sigma2_2_Julia.png" alt="Profile likelihood of the within-district variance, Julia" /></p>
 <p>The R version of this analysis, with its own figure, is on the <a href="https://www.metafor-project.org/doku.php/analyses:konstantopoulos2011">metafor project page</a>.</p>
-<p>Each plot is drawn by the plot function. The dotted lines mark the estimate and its maximum log-likelihood. The axis labels show the mathematical symbols in plain form.</p>
+<p>Each plot is drawn by the plot function. The dotted lines mark the estimate and its maximum log-likelihood.</p>
 <h2 id="how-to-read-this">How to read this</h2>
 <p>The two variance components are 0.0651 between districts and 0.0327 between schools within a district, so about two thirds &#40;0.665&#41; of the variation between true effects lies between districts. Both components are needed: setting either to zero lowers the log-likelihood clearly, and neither profile interval includes zero. The district variance is estimated imprecisely &#40;95&#37; interval 0.0222 to 0.2072&#41; because there are only 11 districts. School numbers repeat across districts, so the nesting has to be stated with <code>~ 1 | district/school</code> or with unique ids; otherwise the variances change to 0.0814 and 0.0010.</p>
 <p>For Wolfgang Viechtbauer&#39;s own explanation of this analysis, see <a href="https://www.metafor-project.org/doku.php/analyses:konstantopoulos2011">his page on the metafor project site</a>.</p>

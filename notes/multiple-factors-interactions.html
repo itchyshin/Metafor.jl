@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Models with multiple factors and their interactions</p><h1>Models with multiple factors and their interactions</h1><p class="check-badge">Checked against R metafor 5.3-4: 80 values, largest difference 7.1e-14 (tolerance 1.0e-6). <a href="../r-check/notes/multiple-factors-interactions.html">Details</a></p><h2 id="description">Description</h2>
 <p>A meta-regression often has two or more categorical moderators, and the question is whether the effect of one depends on the level of the other: an interaction. This page shows how to build such models: a model with main effects only, a model with the interaction, a cell-means model that gives one estimate for each combination of the factors, all pairwise comparisons between those cells &#40;using the <code>pairmat</code> helper to build the contrast matrix&#41;, predictions for each combination, and a factor crossed with a continuous moderator.</p>
 <p>The data are the 19 trials of the teacher-expectancy experiments &#40;<code>dat.raudenbush1985</code>, standardised mean differences, from Metadat.jl: <code>Metadat.dat_raudenbush1985&#40;&#41;</code>&#41;. The data have two natural factors, the setting of testing &#40;group or individual&#41; and whether the tester was aware of the expectancy manipulation &#40;aware or blind&#41;, but every individual-setting trial has a blind tester, so that pair of factors has an empty cell and its interaction cannot be estimated. For the interaction examples this page therefore builds its own two-level factor from the number of weeks of prior contact between teachers and students &#40;<code>weeks</code>&#41;: &quot;short&quot; for fewer than three weeks and &quot;long&quot; for three or more. The cut at three weeks is a choice made for this illustration, not something the original studies defined. Crossed with the tester factor, it fills all four cells.</p>
@@ -100,7 +100,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Two factors and their interaction in a meta-regression: the teacher-expectancy trials
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Two factors and their interaction in a meta-regression: the teacher-expectancy trials
 using Metafor, Metadat
 
 d &#61; Metadat.dat_raudenbush1985&#40;&#41;

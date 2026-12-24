@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Tips and notes</a> / A comparison of rma() and rma.mv()</p><h1>A comparison of rma() and rma.mv()</h1><p class="check-badge">Checked against R metafor 5.3-4: 81 values, largest difference 2.2e-9 (tolerance 1.0e-6). <a href="../r-check/notes/rma-uni-vs-rma-mv.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Tips and notes</a> / A comparison of rma() and rma.mv()</p><h1>A comparison of rma() and rma.mv()</h1><p class="check-badge">Checked against R metafor 5.3-4: 81 values, largest difference 2.3e-13 (tolerance 1.0e-6). <a href="../r-check/notes/rma-uni-vs-rma-mv.html">Details</a></p><h2 id="description">Description</h2>
 <p><code>rma&#40;&#41;</code> fits the standard meta-analytic models &#40;equal-effects, random-effects and mixed-effects meta-regression&#41; with one heterogeneity parameter, τ². <code>rma.mv&#40;&#41;</code> fits the much wider family of multilevel and multivariate models. The two overlap: a standard random-effects model can be written as a model for the effect sizes with one random effect per study, and <code>rma.mv&#40;&#41;</code> then has to return the same answer. This page checks that overlap on the BCG vaccine trials &#40;13 trials, log odds ratios&#41; and points out where the two functions legitimately differ: the heterogeneity estimator &#40;a dedicated routine against a general optimiser&#41;, the available tests, and what each function reports.</p>
 <p>The data come from <code>dat.bcg</code> &#40;Julia: <code>Metadat.dat_bcg&#40;&#41;</code>&#41;. Log risk ratios and their sampling variances are computed with <code>escalc</code>. The rows are not shown here.</p>
 <h2 id="steps">Steps</h2>
@@ -98,7 +98,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># The same meta-analysis with rma&#40;&#41; and with rma_mv&#40;&#41;: the BCG vaccine trials &#40;log odds ratios&#41;
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># The same meta-analysis with rma&#40;&#41; and with rma_mv&#40;&#41;: the BCG vaccine trials &#40;log odds ratios&#41;
 using Metafor, Metadat
 
 bcg &#61; Metadat.dat_bcg&#40;&#41;
@@ -421,7 +421,7 @@ RmaMv&#40;method&#61;REML, k&#61;13, p&#61;1, sigma2&#61;&#91;0.3378&#93;, tau2&
 <h2 id="not-yet-available">Not yet available</h2>
 <p>Nothing that this page needs is missing from the Julia version.</p>
 <h2 id="reproducibility">Reproducibility</h2>
-<p>All values on this page come from one run of each script.</p>
+<p>All values on this page come from one run in each language.</p>
 <h2 id="credit">Credit</h2>
 <p>Inspired by the &quot;A Comparison of rma.uni&#40;&#41; and rma.mv&#40;&#41;&quot; page of the metafor project documentation, https://www.metafor-project.org/doku.php/tips:rma.uni<em>vs</em>rma.mv; see the original for the R version. The text, code and examples on this page were written for this project.</p>
 <h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>

@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,16 +75,16 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a> / Confidence intervals for the between-study variance</p><h1>Confidence intervals for the between-study variance</h1><p class="check-badge">Checked against R metafor 5.3-4: 82 values, largest difference 1.2e-11 (tolerance 1.0e-6). <a href="../r-check/analyses/viechtbauer2007a.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Confidence intervals for the between-study variance</p><h1>Confidence intervals for the between-study variance</h1><p class="check-badge">Checked against R metafor 5.3-4: 82 values, largest difference 9.9e-14 (tolerance 1.0e-6). <a href="../r-check/analyses/viechtbauer2007a.html">Details</a></p><h2 id="description">Description</h2>
 <p>The between-study variance tau2 is estimated with considerable uncertainty when a meta-analysis has only a handful of studies, yet most reports give a point estimate alone. This page shows three ways to get an interval for tau2 in metafor. The Q-profile method &#40;Viechtbauer, 2007, Statistics in Medicine&#41; finds the values of tau2 for which the generalised Q statistic equals the relevant chi-square quantiles; the profile likelihood method collects the values of tau2 that a likelihood ratio test does not reject; a parametric bootstrap simulates new data sets from the fitted model and takes percentiles of the re-estimated tau2. A Wald interval is not offered for tau2 because its sampling distribution is skewed and bounded at zero.</p>
 <p>The data are nine trials of corticosteroid treatment before preterm birth, from the <code>dat.collins1985b</code> data set of Metadat.jl, analysed as log odds ratios of preterm birth.</p>
-<p>The bootstrap is written out here in a few lines; it uses the DerSimonian-Laird estimator &#40;closed form, so every resample gives an estimate&#41;, and reads the standard normal draws from a file &#40;<code>boot-normals.csv</code>&#41; so that the resampling is repeatable. The profile and interval functions are metafor&#39;s own.</p>
+<p>The bootstrap is written out here in a few lines; it uses the DerSimonian-Laird estimator &#40;closed form, so every resample gives an estimate&#41;, and reads the standard normal draws from a file &#40;<code>boot-normals.csv</code>, 500 rows of 9 standard normal draws made in R after <code>set.seed&#40;20261130&#41;</code>&#41; so that R and Julia resample identical numbers and the results can be compared. The profile and interval functions are metafor&#39;s own in both R and Julia.</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li><p>Compute log odds ratios and sampling variances with <code>escalc</code>.</p>
@@ -101,6 +101,8 @@
 </li>
 </ol>
 <h3>Code</h3>
+<p>Data file for this code, to save in your working directory: <a href="../data/boot-normals.csv" download><code>boot-normals.csv</code></a></p>
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><p class="data-file">Download <a href="../assets/data/analyses-viechtbauer2007a/boot-normals.csv" download>boot-normals.csv</a> and save it in the folder you run the code from.</p>
 <pre class="code"><code class="language-julia"># Confidence intervals for the between-study variance: Q-profile, profile likelihood and a parametric bootstrap
 using Metafor, Metadat, CairoMakie, DelimitedFiles, Statistics
 
@@ -142,6 +144,7 @@ mu, tau2 &#61; Float64&#40;res_dl.beta&#91;1&#93;&#41;, Float64&#40;res_dl.tau2&
 tau2_boot &#61; &#91;Float64&#40;rma_uni&#40;mu .&#43; sqrt.&#40;vi .&#43; tau2&#41; .* Z&#91;b, :&#93;, vi; method &#61; &quot;DL&quot;&#41;.tau2&#41; for b in 1:size&#40;Z, 1&#41;&#93;
 println&#40;quantile&#40;tau2_boot, &#91;0.025, 0.975&#93;&#41;&#41;   # percentile interval
 println&#40;mean&#40;tau2_boot&#41;, &quot; &quot;, mean&#40;tau2_boot .&#61;&#61; 0&#41;&#41;</code></pre>
+<p>These snippets run on their own once the package and the data package are installed and <code>boot-normals.csv</code> is in the working directory.</p>
 <h2 id="results">Results</h2>
 <h3>Output</h3>
 <p>The output below is what <code>show</code> prints for each fitted model and result object it creates, in order.</p>

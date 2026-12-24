@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a></p><h1>Heterogeneity: Q, τ², I², H², confidence intervals and prediction intervals</h1><p class="check-badge">Checked against R metafor 5.3-4: 98 values, largest difference 3.6e-13 (tolerance 1.0e-6). <a href="../r-check/analyses/heterogeneity.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a></p><h1>Heterogeneity: Q, τ², I², H², confidence intervals and prediction intervals</h1><p class="check-badge">Checked against R metafor 5.3-4: 98 values, largest difference 2.8e-13 (tolerance 1.0e-6). <a href="../r-check/analyses/heterogeneity.html">Details</a></p><h2 id="description">Description</h2>
 <p>Thirteen trials of the BCG vaccine against tuberculosis do not all find the same effect. A meta-analysis has to say how much they differ, how sure we are about that amount, and what it means for the next trial. These are different questions and they have different statistics:</p>
 <ul>
 <li><p><strong>Q</strong> tests whether the trials differ more than sampling error alone would produce.</p>
@@ -155,7 +155,7 @@ display&#40;rg&#41;
 display&#40;confint&#40;rg&#41;&#41;
 pred_lat &#61; predict&#40;rg; newmods &#61; reshape&#40;&#91;20.0, 35.0, 50.0&#93;, :, 1&#41;&#41;
 display&#40;pred_lat&#41;</code></pre>
-<p>Run these snippets from the project folder, as described in Getting started. The scripts that produced the saved results &#40;<code>heterogeneity.R</code>, <code>heterogeneity.jl</code>&#41; fit the same models and additionally write the numbers to a results file; they also compute the prediction interval by hand, which needs a normal quantile &#40;<code>Distributions</code>&#41;.</p>
+<p>Run these snippets from the project folder, as described in Getting started. The prediction interval was also computed by hand, which needs a normal quantile &#40;<code>Distributions</code>&#41;.</p>
 <h2 id="results">Results</h2>
 <p>Effects are log risk ratios &#40;negative means fewer cases among the vaccinated&#41;. The summary table lists the main results; the tables after it give the details.</p>
 <h3>Output</h3>
@@ -229,7 +229,7 @@ Model Results:
 
          estimate      se     zval    pval    ci.lb    ci.ub      
 intrcpt    0.2515  0.2491   1.0095  0.3127  -0.2368   0.7397      
-X1        -0.0291  0.0072  -4.0444  &lt;.0001  -0.0432  -0.0150  *** 
+          -0.0291  0.0072  -4.0444  &lt;.0001  -0.0432  -0.0150  *** 
 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1

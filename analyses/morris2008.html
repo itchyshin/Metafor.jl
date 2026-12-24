@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Standardized mean change in pre-post studies</p><h1>Standardized mean change in pre-post studies</h1><p class="check-badge">Checked against R metafor 5.3-4: 20 values, largest difference 9.0e-13 (tolerance 1.0e-6). <a href="../r-check/analyses/morris2008.html">Details</a></p><h2 id="description">Description</h2>
 <p>In a pre-post design the same participants are measured before and after an intervention, and the effect size of interest is the change in the mean divided by a standard deviation. Morris &#40;2008&#41; compared several ways to do that division and recommended standardizing by the pre-test SD, which gives the effect size <code>SMCR</code> in metafor. Its sampling variance needs the correlation between the before and after scores, and its small-sample bias is removed by multiplying by a correction factor that depends on the degrees of freedom. The factor is available by itself as <code>cmicalc</code>.</p>
 <p>This page works through that on seven made-up pre-post studies &#40;they are not from any real study&#41;: <code>escalc</code> with <code>measure &#61; &quot;SMCR&quot;</code>, the correction factor from <code>cmicalc</code> checked by hand, a random-effects model, and a sensitivity analysis in which the reported correlations are replaced by one assumed value.</p>
@@ -132,9 +132,9 @@ res5
 
 # Forest plot
 fp &#61; forest_trace&#40;res; xlab &#61; &quot;Standardized mean change&quot;, header &#61; true&#41;
-Metafor.render_trace&#40;fp.trace; file &#61; &quot;forest-jl.png&quot;, size &#61; &#40;500, 330&#41;&#41;</code></pre>
+Metafor.render_trace&#40;fp.trace; file &#61; &quot;forest-jl.png&quot;, size &#61; &#40;667, 433&#41;&#41;   # 6.67 x 4.33 in, as the R figure</code></pre>
 <p>Run these snippets from the project folder, as described in Getting started.</p>
-<p>In Julia the option of cmicalc</code> that chooses the exact or approximate factor is called <code>correct</code> &#40;it takes <code>&quot;exact&quot;</code>, <code>&quot;approx&quot;</code>, <code>true</code> or <code>false</code>&#41;.</p>
+<p>Not yet available, or different: nothing. R calls the option of <code>cmicalc</code> that chooses the exact or approximate factor <code>method</code>; Julia accepts <code>method</code> and also <code>correct</code>.</p>
 <h2 id="results">Results</h2>
 <p>The pooled standardized mean change is 0.4564 &#40;standard error 0.0875, 95&#37; interval 0.2848 to 0.6279&#41;, so on average participants moved by about half a pre-test SD. With every correlation set to 0.5 the pooled value is 0.4529 &#40;standard error 0.0875&#41;.</p>
 <h3>Output</h3>

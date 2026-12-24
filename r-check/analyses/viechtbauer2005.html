@@ -24,7 +24,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -76,13 +76,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="../../r-check/index.html">R checks</a> / Eight estimators of the between-study variance in the random-effects model</p><h1>Numbers checked against R: Eight estimators of the between-study variance in the random-effects model</h1><p>This page is for readers who want to see how closely metafor for Julia matches R. The lesson <a href="../../analyses/viechtbauer2005.html">Eight estimators of the between-study variance in the random-effects model</a> shows how to run the analysis and how to read the Julia results; this page sets the Julia values beside R metafor 5.3-4 and gives the difference. The numbers are the ones the lesson was built from, written to <code>results_R.json</code> and <code>results_Julia.json</code> by the scripts of the page.</p><p class="check-badge">47 values compared; largest difference 1.8e-14; tolerance 1.0e-6; no value is above the tolerance.</p><h2 id="r-code-for-the-figures-and-other-steps">R code for the figures and other steps</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="../../r-check/index.html">R checks</a> / Eight estimators of the between-study variance in the random-effects model</p><h1>Numbers checked against R: Eight estimators of the between-study variance in the random-effects model</h1><p>This page is for readers who want to see how closely metafor for Julia matches R. The lesson <a href="../../analyses/viechtbauer2005.html">Eight estimators of the between-study variance in the random-effects model</a> shows how to run the analysis and how to read the Julia results; this page sets the Julia values beside R metafor 5.3-4 and gives the difference. The numbers are the ones the lesson was built from.</p><p class="check-badge">47 values compared; largest difference 1.8e-14; tolerance 1.0e-6; no value is above the tolerance.</p><h2 id="r-code-for-the-figures-and-other-steps">R code for the figures and other steps</h2>
 <h3>R</h3>
 <pre class="code"><code class="language-r"># Eight between-study variance estimators on two small made-up data sets
 library&#40;metafor&#41;
@@ -137,7 +137,7 @@ dev.off&#40;&#41;</code></pre>
 <p>Forest plot of data set A from the REML fit, drawn by the <code>forest</code> function.</p>
 <p>The R version of this analysis, with its own figure, is on the <a href="https://www.metafor-project.org/doku.php/analyses:viechtbauer2005">metafor project page</a>.</p>
 <h2 id="compared-with-r">Compared with R</h2>
-<p>The tables above set Julia beside R for 47 quantities. The largest absolute difference from R is 1.8e-14 &#40;row: Q statistic &#40;11 df&#41;&#41;; no quantity differs by more than 1e-6. The tolerance for the check column is 1e-6. The non-iterative estimators &#40;HS, HE, DL, SJ&#41; agree to rounding error, and the iterative ones &#40;ML, REML, EB, PM&#41; agree to the convergence tolerance of the optimiser or root finder. Every value was produced by the scripts in this folder and written to <code>results_R.json</code> and <code>results_Julia.json</code>.</p>
+<p>The tables above set Julia beside R for 47 quantities. The largest absolute difference from R is 1.8e-14 &#40;row: Q statistic &#40;11 df&#41;&#41;; no quantity differs by more than 1e-6. The tolerance for the check column is 1e-6. The non-iterative estimators &#40;HS, HE, DL, SJ&#41; agree to rounding error, and the iterative ones &#40;ML, REML, EB, PM&#41; agree to the convergence tolerance of the optimiser or root finder. Every value was produced by running the R and Julia code.</p>
 <p><a href="../../analyses/viechtbauer2005.html">Back to the lesson: Eight estimators of the between-study variance in the random-effects model</a></p><h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>
   </main>
   

@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Tips and notes</a> / Confidence intervals for R2 in a meta-regression</p><h1>Confidence intervals for R2 in a meta-regression</h1><p class="check-badge">Checked against R metafor 5.3-4: 23 values, largest difference 6.6e-13 (tolerance 1.0e-6). <a href="../r-check/notes/ci-for-r2.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Tips and notes</a> / Confidence intervals for R2 in a meta-regression</p><h1>Confidence intervals for R2 in a meta-regression</h1><p class="check-badge">Checked against R metafor 5.3-4: 23 values, largest difference 6.2e-13 (tolerance 1.0e-6). <a href="../r-check/notes/ci-for-r2.html">Details</a></p><h2 id="description">Description</h2>
 <p>In a mixed-effects meta-regression, <code>rma</code> reports R2: the percentage by which the moderators reduce the among-study variance &#40;τ²&#41; compared with the model without moderators. It is a point estimate only, and no standard error or confidence interval is given. R2 is hard to give an interval for. It is truncated at zero, it is a ratio of two estimated variances, and with a few dozen studies the variances are imprecise, so the usual normal-theory interval is not appropriate. A common remedy is the bootstrap: resample whole studies with replacement, refit both models, recompute R2, and read an interval off the distribution of the resampled values.</p>
 <p>The data are the studies in <code>dat.bangertdrowns2004</code> &#40;writing-to-learn interventions, standardised mean differences&#41; from Metadat.jl, restricted to the 44 studies with complete values for the two moderators used: <code>length</code> &#40;number of weeks of the intervention&#41; and <code>meta</code> &#40;whether the intervention included metacognitive prompts&#41;. The data rows are not printed here.</p>
 <h2 id="steps">Steps</h2>
@@ -96,6 +96,8 @@
 </li>
 </ol>
 <h3>Code</h3>
+<p>Data file for this code, to save in your working directory: <a href="../data/boot-indices.csv" download><code>boot-indices.csv</code></a></p>
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><p class="note">This code also needs Distributions: <code>using Pkg; Pkg.add([&quot;Distributions&quot;])</code>.</p><p class="data-file">Download <a href="../assets/data/tips-ci-for-r2/boot-indices.csv" download>boot-indices.csv</a> and save it in the folder you run the code from.</p>
 <pre class="code"><code class="language-julia"># Bootstrap confidence intervals for R2 in a meta-regression &#40;study-level case resampling&#41;
 using Metafor, Metadat, Statistics, Distributions, DelimitedFiles
 using CairoMakie
@@ -197,16 +199,14 @@ Model Results:
 
          estimate      se    zval    pval    ci.lb   ci.ub    
 intrcpt    0.0274  0.0836  0.3283  0.7427  -0.1364  0.1913    
-X1         0.0112  0.0074  1.5022  0.1330  -0.0034  0.0257    
-X2         0.1685  0.0964  1.7485  0.0804  -0.0204  0.3574  . 
+.1         0.0112  0.0074  1.5022  0.1330  -0.0034  0.0257    
+.2         0.1685  0.0964  1.7485  0.0804  -0.0204  0.3574  . 
 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 0.046675425788814055 0.04132335430698432 11.46657238017608
-
 &#91;0.0, 69.56526544506917&#93; &#91;-46.63212068471701, 22.93314476035216&#93; &#91;0.0, 52.6763810017473&#93;
-
 21.0567420148183 20.144663111462922 0.216 0</code></pre>
 <h3>Figure</h3>
 <p>The figure shows the bootstrap distribution, drawn in Julia &#40;CairoMakie&#41;. The solid line is the estimate, dashed lines are the percentile limits and dotted lines the BCa limits.</p>

@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a> / Odds ratios from 2x2 tables: the exact conditional likelihood</p><h1>Odds ratios from 2x2 tables: the exact conditional likelihood</h1><p class="check-badge">Checked against R metafor 5.3-4: 61 values; 10 of them differ by more than the tolerance of 1.0e-6 (largest difference 2.6e-4), and the reason is recorded in the details. <a href="../r-check/analyses/vanhouwelingen1993.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Odds ratios from 2x2 tables: the exact conditional likelihood</p><h1>Odds ratios from 2x2 tables: the exact conditional likelihood</h1><p class="check-badge">Checked against R metafor 5.3-4: 61 values; 10 of them differ by more than the tolerance of 1.0e-6 (largest difference 3.7e-4), and the reason is recorded in the details. <a href="../r-check/analyses/vanhouwelingen1993.html">Details</a></p><h2 id="description">Description</h2>
 <p>A 2x2 table from one trial does not have to be reduced to a log odds ratio and a standard error before it can be pooled. If the total number of events in the trial is treated as fixed, the number of events in the treated arm follows a noncentral hypergeometric distribution that depends on one parameter only, the log odds ratio. This gives an exact likelihood for each trial. It needs no continuity correction, and a trial with few events simply has a flat, wide likelihood. van Houwelingen, Zwinderman and Stijnen &#40;1993, Statistics in Medicine, 12, 2273 to 2284&#41; built a random-effects meta-analysis on these exact likelihoods, with either a normal distribution for the true log odds ratios or a distribution that is left unspecified and estimated as a discrete mixture.</p>
 <p>This page works through that idea with <code>dat.collins1985a</code> from Metadat.jl: 27 randomized trials of a histamine H2 antagonist &#40;cimetidine or ranitidine&#41; against control in patients with upper gastrointestinal bleeding. The outcome used here is persistent or recurrent bleeding, which 25 of the 27 trials give for both arms.</p>
 <h2 id="steps">Steps</h2>
@@ -102,7 +102,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Exact conditional likelihood for odds ratios from 2x2 tables &#40;H2 blocker trials, outcome: persistent or recurrent bleeding&#41;
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Exact conditional likelihood for odds ratios from 2x2 tables &#40;H2 blocker trials, outcome: persistent or recurrent bleeding&#41;
 using Metafor
 using Metadat
 
@@ -155,7 +155,7 @@ ll_common &#61; sum&#40;log&#40;condlik&#40;cell..., el_ee.beta&#91;1&#93;&#41;&
 <p>The exact-likelihood fits use one trial fewer than the other methods. One trial has no bleeding in either arm. Its table says nothing about the odds ratio, and <code>rma.glmm</code> leaves it out &#40;<code>drop00 &#61; TRUE</code>&#41;; the two-step analysis keeps it, with a continuity correction.</p>
 <h3>Output</h3>
 <p>The output below is what <code>show</code> prints for each fitted model and result object it creates, in order.</p>
-<pre class="code"><code>PredictRma&#40;&#91;0.8399552575441828&#93;, &#91;NaN&#93;, &#91;0.6427811206283275&#93;, &#91;1.097612876349657&#93;, &#91;0.4057211257882939&#93;, &#91;1.7389403455521781&#93;, &#91;&quot;&quot;&#93;, &quot;ML&quot;, &quot;z&quot;, true&#41;
+<pre class="code"><code>PredictRma&#40;&#91;0.839955257492997&#93;, &#91;NaN&#93;, &#91;0.6429311648258841&#93;, &#91;1.0973567205770687&#93;, &#91;0.40575593106116353&#93;, &#91;1.7387911810555305&#93;, &#91;&quot;&quot;&#93;, &quot;ML&quot;, &quot;z&quot;, true&#41;
 # nn_ee
 
 Equal-Effects Model &#40;k &#61; 25&#41;
@@ -239,7 +239,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 Random-Effects Model &#40;k &#61; 24; tau^2 estimator: ML&#41;
 Model Type: Conditional Model with Exact Likelihood
 
-tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.1192 &#40;SE &#61; 0.1396&#41;
+tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.1192 &#40;SE &#61; 0.1395&#41;
 tau &#40;square root of estimated tau^2 value&#41;:      0.3453
 I^2 &#40;total heterogeneity / total variability&#41;:   30.86&#37;
 H^2 &#40;total variability / sampling variability&#41;:  1.45
@@ -251,7 +251,7 @@ LRT&#40;df &#61; 23&#41; &#61; 40.3423, p-val &#61; 0.0141
 Model Results:
 
 estimate      se     zval    pval    ci.lb   ci.ub    
- -0.1744  0.1365  -1.2777  0.2014  -0.4420  0.0931    
+ -0.1744  0.1364  -1.2788  0.2010  -0.4417  0.0929    
 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</code></pre>
@@ -266,7 +266,7 @@ using Metadat
 raw &#61; Metadat.dat_collins1985a&#40;&#41;
 keep &#61; .&#33;ismissing.&#40;raw&#91;Symbol&#40;&quot;b.xti&quot;&#41;&#93;&#41; .&amp; .&#33;ismissing.&#40;raw&#91;Symbol&#40;&quot;b.xci&quot;&#41;&#93;&#41;
 ai &#61; Int.&#40;raw&#91;Symbol&#40;&quot;b.xti&quot;&#41;&#93;&#91;keep&#93;&#41;; ci &#61; Int.&#40;raw&#91;Symbol&#40;&quot;b.xci&quot;&#41;&#93;&#91;keep&#93;&#41;
-bi &#61; raw.nti&#91;keep&#93; .- ai; di &#61; raw.nci&#91;keep&#93; .- ci        # the four cells: the group-size form is not yet available here
+bi &#61; raw.nti&#91;keep&#93; .- ai; di &#61; raw.nci&#91;keep&#93; .- ci        # the four cells
 plot &#61; llplot&#40;&quot;OR&quot;; ai &#61; ai, bi &#61; bi, ci &#61; ci, di &#61; di, xlim &#61; &#40;-4, 4&#41;, xlab &#61; &quot;Log odds ratio&quot;, ylab &#61; &quot;Scaled likelihood&quot;,
               draw &#61; false&#41;
 render_trace&#40;plot.trace; file &#61; joinpath&#40;@__DIR__, &quot;fig_llplot_jl.png&quot;&#41;, size &#61; &#40;900, 700&#41;&#41;</code></pre>
@@ -275,7 +275,7 @@ render_trace&#40;plot.trace; file &#61; joinpath&#40;@__DIR__, &quot;fig_llplot_
 <p>Every method gives a pooled odds ratio between 0.84 and 0.90 and every interval includes 1, so the data show no clear effect of the treatment on bleeding. Mantel-Haenszel &#40;0.8859&#41; and the exact common odds ratio &#40;0.8855&#41; are nearly the same, and neither needs a continuity correction. The exact likelihood finds more heterogeneity &#40;tau2 &#61; 0.119 against 0.046 in the two-step model&#41;. The prediction interval for a new trial runs from 0.41 to 1.74. Allowing heterogeneity raises the log-likelihood by only about 0.69, weak evidence that it is needed.</p>
 <p>For Wolfgang Viechtbauer&#39;s own explanations, see the <a href="https://wviechtb.github.io/metafor/reference/index.html">R metafor function reference</a>.</p>
 <h2 id="not-yet-available">Not yet available</h2>
-<p>Some options of these functions are not available yet in Julia. The list is under &quot;Not yet available&quot; on the <a href="../r-check/analyses/vanhouwelingen1993.html#not-yet-available">evidence page</a>.</p>
+<p>What differs from R in the Julia version of this page, or is not available yet, is listed under &quot;Not yet available&quot; on the <a href="../r-check/analyses/vanhouwelingen1993.html#not-yet-available">evidence page</a>.</p>
 <h2 id="credit">Credit</h2>
 <p>Inspired by the van Houwelingen et al. &#40;1993&#41; page of the metafor project wiki &#40;<a href="https://www.metafor-project.org/doku.php/analyses:vanhouwelingen1993">https://www.metafor-project.org/doku.php/analyses:vanhouwelingen1993</a>&#41;; see the original for the R version. The code, the figures and the text on this page were written for this project. The method is that of van Houwelingen, Zwinderman and Stijnen &#40;1993&#41;, Statistics in Medicine, 12, 2273 to 2284.</p>
 <h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>

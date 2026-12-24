@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a></p><h1>Outliers and influential studies: residuals, leave-one-out, Cook's distance and DFBETAS</h1><p class="check-badge">Checked against R metafor 5.3-4: 16 values, largest difference 3.0e-12 (tolerance 1.0e-6). <a href="../r-check/analyses/influence.html">Details</a></p><h2 id="description">Description</h2>
 <p><strong>The question.</strong> A pooled estimate can be dominated by one study that does not look like the others. Before trusting a random-effects result we ask three things: which studies fit the model poorly &#40;outliers&#41;, which studies move the result most when they are removed &#40;influential studies&#41;, and what happens to the conclusions if we set the worst offender aside.</p>
 <p><strong>The data.</strong> Nine trials of a treatment compared with a control, with the standardised mean difference &#40;Hedges&#39; g, <code>measure &#61; &quot;SMD&quot;</code>&#41; as the effect size, from the data set <code>dat.normand1999</code> that ships with the Julia version. A negative value means a lower outcome in the treated group. The model is a random-effects model fitted by REML &#40;the same model as the random-effects fit on the equal-effects versus random-effects page&#41;.</p>
@@ -97,7 +97,7 @@
 <li><p>what to do with the findings: refit without the flagged study and compare.</p>
 </li>
 </ol>
-<p>Every number below was produced by the calls shown on this page.</p>
+<p>Every number in the tables was produced by a full run in R and in Julia, which makes the same calls as the snippets shown on this page; the numbers each snippet prints were checked against those tables.</p>
 <h2 id="steps">Steps</h2>
 <p><strong>Step 1. Fit the model and look at residuals.</strong> <code>rma</code> gives the random-effects fit. <code>residuals</code> returns raw residuals, the observed effect minus the fitted pooled effect. <code>rstandard</code> divides by the standard error of each residual. <code>rstudent</code> does the same after refitting the model without that study, so a study cannot hide its own misfit by pulling the fit toward itself; this is the usual outlier check. <code>hatvalues</code> gives leverage and <code>weights</code> the percentage weights.</p>
 <p><strong>Step 2. Leave one out.</strong> <code>leave1out</code> refits the model without each study in turn and returns the pooled estimate, its standard error, τ², I² and Q for each refit.</p>
@@ -124,7 +124,7 @@ cd &#61; cooks_distance&#40;res&#41;
 dfb &#61; dfbetas&#40;res&#41;
 
 pl &#61; plot_infl&#40;inf&#41;           # the influence plot
-Metafor.render_trace&#40;pl.trace; file &#61; &quot;influence-plot.png&quot;, size &#61; &#40;700, 500&#41;&#41;
+Metafor.render_trace&#40;pl.trace; file &#61; &quot;influence-plot.png&quot;, size &#61; &#40;933, 667&#41;&#41;   # 9.33 x 6.67 in, as the R figure &#40;1400 x 1000 px at 150 dpi&#41;
 
 keep &#61; 1:length&#40;yi&#41; .&#33;&#61; 3     # without study 3
 res_wo &#61; rma&#40;yi&#91;keep&#93;, vi&#91;keep&#93;; method &#61; &quot;REML&quot;&#41;
@@ -162,7 +162,7 @@ loo tau2 &#91;0.9162370862230993, 0.9096931014334155, 0.30966832194360416, 0.669
 cooks &#91;0.007387834472715771, 0.007033308735276619, 0.6843635919785186, 0.23727986536897755, 0.0035552846663747992, 0.09067503269939678, 0.110062884246491, 0.003139722970786299, 0.12198829863697402&#93;
 dfbetas &#91;0.08026186287746805, 0.07857521682792051, -1.2564576370625196, -0.5257886359603617, 0.05624433395074559, 0.29381529575340953, 0.3278279284068486, 0.05223729082363865, 0.3468605580332628&#93;
 infl dffits &#91;0.07994351952463552, 0.07858261642266885, -1.2691378963904614, -0.5213527926040574, 0.05669243518040738, 0.293594537043462, 0.3278164651069292, 0.052033453367131874, 0.3467842732023749&#93;
-infl flagged &#91;0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0&#93;
+infl flagged Bool&#91;0, 0, 1, 0, 0, 0, 0, 0, 0&#93;
 without3 estimate &#91;-0.2817641164386114&#93;
 without3 se &#91;0.21617065049022385&#93;
 without3 tau2 0.30966832194360416

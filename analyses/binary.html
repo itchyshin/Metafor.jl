@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a></p><h1>Binary data: Mantel-Haenszel and Peto against inverse variance</h1><p class="check-badge">Checked against R metafor 5.3-4: 44 values, largest difference 3.4e-13 (tolerance 1.0e-6). <a href="../r-check/analyses/binary.html">Details</a></p><h2 id="description">Description</h2>
 <p>Thirteen trials of the BCG vaccine against tuberculosis report, for each trial, how many vaccinated and unvaccinated people did and did not develop the disease. Such a 2 x 2 table per study can be pooled in several ways. The usual inverse-variance method first turns each table into a log odds ratio &#40;or log risk ratio&#41; and its sampling variance, then weights by the inverse of that variance. The Mantel-Haenszel method pools the tables directly with weights built from the cell counts, and Peto&#39;s method pools observed minus expected counts in the vaccinated arm. The last two work without a per-study variance estimate, which makes them behave well when counts are small.</p>
 <p>This page fits all three on the same data with a common-effect &#40;fixed-effect&#41; model, so that differences come only from the way the tables are combined. Data set: <code>dat.bcg</code>, shipped with every version of the package.</p>
@@ -119,6 +119,7 @@ peto &#61; rma_peto&#40;; cells...&#41;
 for &#40;name, fit&#41; in pairs&#40;&#40;iv_or &#61; iv_or, mh_or &#61; mh_or, peto &#61; peto, iv_rr &#61; iv_rr, mh_rr &#61; mh_rr&#41;&#41;
     println&#40;name, &quot; &quot;, first&#40;fit.beta&#41;&#41;
 end</code></pre>
+<p>Run these snippets from the project folder, as described in Getting started.</p>
 <h2 id="results">Results</h2>
 <p>Estimates are on the log scale &#40;a negative value means fewer cases among the vaccinated&#41;. The summary table shows the pooled result of each method.</p>
 <h3>Output</h3>

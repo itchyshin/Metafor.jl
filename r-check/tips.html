@@ -24,7 +24,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -76,13 +76,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">R checks</a> / Tips</p><h1>Numbers checked against R: Tips</h1><p>This page is for readers who want to see how closely metafor for Julia matches R metafor 5.3-4 on the 15 tips. The lesson <a href="../tips.html">Tips</a> shows each snippet in Julia and how to read it; here each tip also shows the R code and the table of Julia and R values.</p><p class="check-badge">44 values compared; largest difference 6.0e-6; tolerance 1.0e-6; 2 value(s) above the tolerance (the BFGS rows of Tip 11, where the optimiser stops at a slightly different point).</p><p>15 short tips for people who know R metafor or are meeting meta-analysis for the first time. Each snippet was run in R and Julia &#40;R metafor 5.3-4, Julia Metafor&#41; and the numbers under it are the real results. Each snippet runs as it stands, in a fresh session, and prints the values listed in its table.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">R checks</a> / Tips</p><h1>Numbers checked against R: Tips</h1><p>This page is for readers who want to see how closely metafor for Julia matches R metafor 5.3-4 on the 15 tips. The lesson <a href="../tips.html">Tips</a> shows each snippet in Julia and how to read it; here each tip also shows the R code and the table of Julia and R values.</p><p class="check-badge">44 values compared; largest difference 0; tolerance 1.0e-6; no value is above the tolerance.</p><p>15 short tips for people who know R metafor or are meeting meta-analysis for the first time. Each snippet was run in R and Julia &#40;R metafor 5.3-4, Julia Metafor&#41; and the numbers under it are the real results. Each snippet runs as it stands, in a fresh session, and prints the values listed in its table.</p>
 <h3>Tip 1. Name columns with symbols</h3>
 <p>In R you write bare column names, because the data argument is searched for them. Julia has no such lookup, so you pass the name as a value: a symbol &#40;a colon in front of the name&#41;. You can also pass the vectors themselves, which is handy for results computed on the fly. The same rule holds for every argument that points at a column, such as <code>ai</code>, <code>slab</code>, <code>mods</code> terms in a formula string or <code>cluster</code>. The values below are the effect size and variance of the first BCG study, and they agree with R.</p>
 <pre class="code"><code class="language-julia">using Metafor
@@ -233,8 +233,8 @@ println&#40;out&#41;</code></pre>
 <pre class="code"><code class="language-r">library&#40;metafor&#41;
 m &lt;- function&#40;...&#41; rma.mv&#40;yi, vi, random &#61; ~ 1 | district/school, data&#61;dat.konstantopoulos2011, ...&#41;&#36;sigma2
 c&#40;m&#40;control&#61;list&#40;optimizer&#61;&quot;nlminb&quot;&#41;&#41;, m&#40;control&#61;list&#40;optimizer&#61;&quot;optim&quot;, optmethod&#61;&quot;BFGS&quot;&#41;&#41;&#41;</code></pre>
-<table class="ref"><tr><th align="right">Quantity</th><th align="right">Julia</th><th align="right">R</th></tr><tr><td align="right">District variance, nlminb</td><td align="right">0.0650619</td><td align="right">0.0650619</td></tr><tr><td align="right">School variance, nlminb</td><td align="right">0.0327365</td><td align="right">0.0327365</td></tr><tr><td align="right">District variance, BFGS</td><td align="right">0.0650605</td><td align="right">0.0650619</td></tr><tr><td align="right">School variance, BFGS</td><td align="right">0.0327305</td><td align="right">0.0327365</td></tr></table>
-<p>Largest absolute difference from R: 6e-06.</p>
+<table class="ref"><tr><th align="right">Quantity</th><th align="right">Julia</th><th align="right">R</th></tr><tr><td align="right">District variance, nlminb</td><td align="right">0.0650619</td><td align="right">0.0650619</td></tr><tr><td align="right">School variance, nlminb</td><td align="right">0.0327365</td><td align="right">0.0327365</td></tr><tr><td align="right">District variance, BFGS</td><td align="right">0.0650619</td><td align="right">0.0650619</td></tr><tr><td align="right">School variance, BFGS</td><td align="right">0.0327365</td><td align="right">0.0327365</td></tr></table>
+<p>Largest absolute difference from R: 6.9e-09.</p>
 <h3>Tip 12. Add cluster-robust standard errors to a multilevel model</h3>
 <p>When the same district or lab contributes several effect sizes, errors within a cluster are not independent. A multilevel model addresses this through its random effects, and <code>robust</code> adds a second safeguard: standard errors that stay valid even if the variance model is only roughly right. Pass the cluster identifier as a vector: the column of your data, such as <code>dat&#36;district</code> in R and <code>d.district</code> in Julia. The call returns a new object, so keep the original fit if you still need it. The value below is the robust standard error of the overall effect in the district-and-school model.</p>
 <pre class="code"><code class="language-julia">using Metafor
@@ -248,7 +248,7 @@ dat &lt;- dat.konstantopoulos2011
 res &lt;- rma.mv&#40;yi, vi, random &#61; ~ 1 | district/school, data&#61;dat&#41;
 robust&#40;res, cluster&#61;dat&#36;district&#41;&#36;se</code></pre>
 <table class="ref"><tr><th align="right">Quantity</th><th align="right">Julia</th><th align="right">R</th></tr><tr><td align="right">Cluster-robust standard error of the intercept</td><td align="right">0.0845022</td><td align="right">0.0845022</td></tr></table>
-<p>Largest absolute difference from R: 6e-11.</p>
+<p>Largest absolute difference from R: 0.</p>
 <h3>Tip 13. Move an R script over line by line</h3>
 <p>Most of a typical R script translates with three rules: dots in names become underscores &#40;<code>rma.uni</code> becomes <code>rma_uni</code>&#41;, <code>TRUE</code>, <code>FALSE</code> and <code>NULL</code> become the language&#39;s own values, and columns are named with a symbol. The call below uses a method, a Knapp-Hartung test and a 90 percent confidence level, and each argument keeps its name. Fit the model in R and in your language, and compare tau squared, I squared and the interval before you trust the rest of the script. The numbers should agree to many digits. If a call fails or differs, check the cheat sheet in this section and then report the case.</p>
 <pre class="code"><code class="language-julia">using Metafor

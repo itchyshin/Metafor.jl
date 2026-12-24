@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Tips and notes</a> / Hunter and Schmidt estimator for correlations</p><h1>Hunter and Schmidt estimator for correlations</h1><p class="check-badge">Checked against R metafor 5.3-4: 35 values, largest difference 2.8e-14 (tolerance 1.0e-6). <a href="../r-check/notes/hunter-schmidt-method.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Tips and notes</a> / Hunter and Schmidt estimator for correlations</p><h1>Hunter and Schmidt estimator for correlations</h1><p class="check-badge">Checked against R metafor 5.3-4: 35 values, largest difference 1.8e-12 (tolerance 1.0e-6). <a href="../r-check/notes/hunter-schmidt-method.html">Details</a></p><h2 id="description">Description</h2>
 <p>Hunter and Schmidt proposed a way to meta-analyse correlations that predates most of the random-effects machinery used today. It has three ingredients: the raw correlation is the effect size &#40;no Fisher transformation&#41;, studies are weighted by their sample size, and the between-study variance is what is left of the observed variance of the correlations after the variance expected from sampling error alone is taken away. metafor contains a moment estimator of τ² named <code>HS</code> &#40;a Hunter-Schmidt type estimator&#41; and an option to supply your own weights, so the pieces can be assembled in <code>rma&#40;&#41;</code>.</p>
 <p>This page uses the validity data of a meta-analysis of employment interviews, 160 correlations between interview scores and job performance, with the sample size of each correlation. The data come from Metadat.jl, data set <code>dat.mcdaniel1994</code>; the rows are not shown here. We fit the model and check that the two agree.</p>
 <h2 id="steps">Steps</h2>
@@ -100,7 +100,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Hunter-Schmidt estimator for correlations: McDaniel &#40;1994&#41; validity data, 160 correlations
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Hunter-Schmidt estimator for correlations: McDaniel &#40;1994&#41; validity data, 160 correlations
 using Metafor, Metadat, Statistics
 
 d  &#61; Metadat.dat_mcdaniel1994&#40;&#41;

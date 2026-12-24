@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a> / Two outcomes per study with missing outcomes: coaching for the SAT</p><h1>Two outcomes per study with missing outcomes: coaching for the SAT</h1><p class="check-badge">Checked against R metafor 5.3-4: 132 values, largest difference 2.9e-8 (tolerance 1.0e-6). <a href="../r-check/analyses/kalaian1996.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Two outcomes per study with missing outcomes: coaching for the SAT</p><h1>Two outcomes per study with missing outcomes: coaching for the SAT</h1><p class="check-badge">Checked against R metafor 5.3-4: 132 values, largest difference 2.8e-14 (tolerance 1.0e-6). <a href="../r-check/analyses/kalaian1996.html">Details</a></p><h2 id="description">Description</h2>
 <p>Coaching programmes for the Scholastic Aptitude Test &#40;SAT&#41; have been evaluated in many studies. Some studies report the effect of coaching on the verbal part of the test, some on the math part, and some on both. Two effects measured on the same students are not independent, and a study that reports only one of them still tells us something about the other when the two true effects are correlated. A bivariate random-effects model uses all of this at once: it estimates one average effect per outcome, lets the true effects of the two outcomes vary and correlate across studies, and takes the correlation of the sampling errors within a study as known. Kalaian and Raudenbush &#40;1996&#41; proposed a multivariate mixed linear model for exactly this situation; this page is an independent worked example written for this project.</p>
 <p>The data are the <code>dat.kalaian1996</code> data set of Metadat.jl &#40;47 studies, 67 effect sizes&#41;. There is one row per study and outcome: 27 studies contribute one row and 20 studies contribute two. <code>yi</code> is the standardized mean difference between coached and uncoached students, <code>vi</code> its sampling variance, <code>outcome</code> is <code>verbal</code> or <code>math</code>, and <code>hrs</code> is the length of the coaching in hours &#40;missing in two rows&#41;. The first rows:</p>
 <table class="ref"><tr><th align="right">id</th><th align="right">study</th><th align="right">year</th><th align="right">n1i</th><th align="right">n2i</th><th align="right">outcome</th><th align="right">yi</th><th align="right">vi</th><th align="right">hrs</th></tr><tr><td align="right">1</td><td align="right">Alderman &amp; Powers &#40;A&#41;</td><td align="right">1980</td><td align="right">28</td><td align="right">22</td><td align="right">verbal</td><td align="right">0.22</td><td align="right">0.0817</td><td align="right">7</td></tr><tr><td align="right">2</td><td align="right">Alderman &amp; Powers &#40;B&#41;</td><td align="right">1980</td><td align="right">39</td><td align="right">40</td><td align="right">verbal</td><td align="right">0.09</td><td align="right">0.0507</td><td align="right">10</td></tr><tr><td align="right">3</td><td align="right">Alderman &amp; Powers &#40;C&#41;</td><td align="right">1980</td><td align="right">22</td><td align="right">17</td><td align="right">verbal</td><td align="right">0.14</td><td align="right">0.1045</td><td align="right">10.5</td></tr></table>
@@ -101,7 +101,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Two outcomes per study, some studies with only one: coaching for the SAT
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Two outcomes per study, some studies with only one: coaching for the SAT
 using Metafor, Metadat, DataFrames
 
 dat &#61; DataFrame&#40;Metadat.dat_kalaian1996&#40;&#41;&#41;          # one row per study and outcome &#40;&quot;verbal&quot; or &quot;math&quot;&#41;
@@ -134,7 +134,7 @@ sens &#61; &#91;rma_mv&#40;dat.yi, vcalc&#40;dat.vi; cluster &#61; dat.study, ty
 # The estimated correlation of the true effects sits at -1 &#40;see the text&#41;: compare with a model that fixes it at 0
 res_r0 &#61; rma_mv&#40;dat.yi, V; mods &#61; &quot;~ 0 &#43; outcome&quot;, random &#61; &quot;~ outcome | study&quot;, struct_ &#61; &quot;UN&quot;, rho &#61; 0, data &#61; dat&#41;
 lrt &#61; anova&#40;res, res_r0&#41;</code></pre>
-<p>The snippet works on a <code>DataFrame</code> with <code>groupby</code> and <code>combine</code>, uses broadcasting &#40;<code>log.&#40;...&#41;</code>&#41; and the keyword <code>struct_</code> &#40;because <code>struct</code> is a reserved word in Julia&#41;. In Julia, <code>nrow</code> is exported by both DataFrames and Metafor, so write <code>DataFrames.nrow</code> if you need it next to <code>using Metafor</code> &#40;the snippet counts with <code>length</code> to stay clear of the clash&#41;.</p>
+<p>The snippet works on a <code>DataFrame</code> with <code>groupby</code> and <code>combine</code>, uses broadcasting &#40;<code>log.&#40;...&#41;</code>&#41; and the keyword <code>struct_</code> &#40;because <code>struct</code> is a reserved word in Julia&#41;.</p>
 <h2 id="results">Results</h2>
 <h3>Output</h3>
 <p>The output below is what <code>show</code> prints for each fitted model and result object it creates, in order.</p>
@@ -212,13 +212,13 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 
 # pr
 
-    pred     se   ci.lb  ci.ub   pi.lb  pi.ub 
-1 0.0567 0.0579 -0.0568 0.1702 -0.2104 0.3238 
-2 0.1742 0.0485  0.0792 0.2691 -0.0856 0.4339 
-3 0.2916 0.0800  0.1348 0.4484  0.0034 0.5798 
-4 0.0968 0.0397  0.0190 0.1745 -0.0100 0.2035 
-5 0.1307 0.0350  0.0621 0.1993  0.0304 0.2310 
-6 0.1647 0.0538  0.0592 0.2702  0.0363 0.2930 
+    pred     se   ci.lb  ci.ub   pi.lb  pi.ub tau2.level 
+1 0.0567 0.0579 -0.0568 0.1702 -0.2104 0.3238       math 
+2 0.1742 0.0485  0.0792 0.2691 -0.0856 0.4339       math 
+3 0.2916 0.0800  0.1348 0.4484  0.0034 0.5798       math 
+4 0.0968 0.0397  0.0190 0.1745 -0.0100 0.2035     verbal 
+5 0.1307 0.0350  0.0621 0.1993  0.0304 0.2310     verbal 
+6 0.1647 0.0538  0.0592 0.2702  0.0363 0.2930     verbal 
 
 # res_r0
 
@@ -254,6 +254,31 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <h3>Figure</h3>
 <p>Each panel is drawn with CairoMakie: the observed effects against the hours of coaching, with larger symbols for more precise estimates, and the fitted line with its 95&#37; confidence band for each outcome from the model with log hours.</p>
 <p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-kalaian1996/fig_kalaian1996_Julia.png" alt="Coaching effect against hours of coaching for the two outcomes, Julia" /></p>
+<p>Each figure script continues from the code shown above for that language: run it in the same session. It writes the picture to the current folder.</p>
+<h3>Julia figure script</h3>
+<pre class="code"><code class="language-julia">using CairoMakie
+
+grid &#61; exp.&#40;range&#40;log&#40;4&#41;, log&#40;300&#41;; length &#61; 60&#41;&#41;
+gh &#61; log.&#40;grid ./ 20&#41;
+o, z &#61; ones&#40;length&#40;gh&#41;&#41;, zeros&#40;length&#40;gh&#41;&#41;
+design &#61; Dict&#40;&quot;math&quot; &#61;&gt; &#91;o z gh z&#93;, &quot;verbal&quot; &#61;&gt; &#91;z o z gh&#93;&#41;
+style &#61; Dict&#40;&quot;math&quot; &#61;&gt; &#40;colorant&quot;#1b6ca8&quot;, :circle&#41;, &quot;verbal&quot; &#61;&gt; &#40;colorant&quot;#c8553d&quot;, :utriangle&#41;&#41;
+
+fig &#61; Figure&#40;size &#61; &#40;700, 500&#41;&#41;
+ax &#61; Axis&#40;fig&#91;1, 1&#93;; xscale &#61; log10, xlabel &#61; &quot;Hours of coaching &#40;log scale&#41;&quot;, ylabel &#61; &quot;Standardized mean difference&quot;,
+          xticks &#61; &#91;5, 10, 20, 50, 100, 200&#93;&#41;
+hlines&#33;&#40;ax, 0; color &#61; :gray60, linestyle &#61; :dot&#41;
+for sub in groupby&#40;dropmissing&#40;dat, :hrs&#41;, :outcome&#41;
+    outcome &#61; first&#40;sub.outcome&#41;
+    color, marker &#61; style&#91;outcome&#93;
+    p &#61; predict&#40;res_h; newmods &#61; design&#91;outcome&#93;&#41;
+    band&#33;&#40;ax, grid, p.ci_lb, p.ci_ub; color &#61; &#40;color, 0.18&#41;&#41;
+    lines&#33;&#40;ax, grid, p.pred; color &#61; color, linewidth &#61; 2&#41;
+    scatter&#33;&#40;ax, sub.hrs, sub.yi; color &#61; &#40;color, 0.75&#41;, marker &#61; marker, markersize &#61; 5 .&#43; 2 ./ sqrt.&#40;sub.vi&#41;, label &#61; outcome&#41;
+end
+ylims&#33;&#40;ax, -0.6, 1.3&#41;
+axislegend&#40;ax; position &#61; :lt, framevisible &#61; false&#41;
+save&#40;&quot;fig_kalaian1996_Julia.png&quot;, fig; px_per_unit &#61; 1.5&#41;</code></pre>
 <h2 id="how-to-read-this">How to read this</h2>
 <p>Coaching raises the math score by about 0.14 and the verbal score by about 0.12 standard deviations on average; both intervals exclude zero and the difference between them &#40;0.021, p &#61; 0.67&#41; is within chance. There is little heterogeneity &#40;QE &#61; 72.2 on 65 degrees of freedom, p &#61; 0.25&#41;. The estimated correlation of -1 between the two outcomes is not a finding: with 20 studies reporting both outcomes it is barely identified, and fixing it at 0 changes the fit little &#40;p &#61; 0.19&#41;. Report the two means, not the correlation.</p>
 <p>For Wolfgang Viechtbauer&#39;s own explanations, see the <a href="https://wviechtb.github.io/metafor/reference/index.html">R metafor function reference</a>.</p>

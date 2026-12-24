@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,23 +75,83 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="../plots.html">Plots</a> / Forest plot that keeps missing data</p>
 <h1>Forest plot that keeps missing data</h1>
 <p class="check-badge">Checked against R metafor 5.3-4 by eye, not by numbers: the Julia and R figures were put side by side and no values were extracted. <a href="../r-check/plots/missing.html">Details</a></p>
-<h2 id="what-it-shows">What it shows</h2><p>Risk ratios from the 13 BCG trials after the estimate and sampling variance of two trials were set to missing. By default (<code>na.omit</code>) a forest plot drops such trials; with <code>options(na.action=&quot;na.pass&quot;)</code> set before the model is fitted and before <code>forest()</code> is called, the two trials keep their rows, which are left empty (label only, no point or interval). The pooled estimate (diamond) uses the 11 trials with data.</p>
+<h2 id="what-it-shows">What it shows</h2><p>Risk ratios from the 13 BCG trials after the estimate and sampling variance of two trials were set to missing. By default (<code>na.omit</code>) a forest plot drops such trials; with <code>na_action=&quot;na.pass&quot;</code> in the call of the forest function, the two trials keep their rows, which are left empty (label only, no point or interval). The pooled estimate (diamond) uses the 11 trials with data.</p>
 <p class="small r-link-line">Wolfgang Viechtbauer's pages for this plot: <a href="https://www.metafor-project.org/doku.php/tips:handling_missing_data">metafor project site</a> and <a href="https://wviechtb.github.io/metafor/reference/forest.html">forest in the metafor reference</a>.</p>
 <h2 id="figure">Figure</h2><div class="plotrow">
-<figure class="plotfig missing" id="fig-missing-jl"><div class="missingbox" role="note"><strong>Not yet available in Julia.</strong> The Julia functions forest_trace and forest_default_trace always leave out rows with a missing estimate, so this figure cannot be drawn yet.</div><figcaption>Julia: figure not yet available.</figcaption></figure>
+<figure class="plotfig" id="fig-missing-jl"><a href="../assets/plots/missing-jl.png"><img src="../assets/plots/missing-jl.png" alt="Julia figure, drawn with metafor for Julia. A forest plot of 13 rows with study labels on the left and risk ratios with intervals on the right. Two rows, between the second and fourth, and between the seventh and ninth, show a label but no square, interval or numbers. A black diamond at the bottom shows the pooled risk ratio of about 0.46." loading="lazy"></a><figcaption>Julia: forest plot that keeps missing data. Click for the full-size image.</figcaption></figure>
 </div>
 <h2 id="code">Code</h2><p>The complete script. The script draws the figure above and nothing else.</p><div>
 <div>
-<div class="missingbox" role="note"><strong>Not yet available in Julia.</strong> The Julia functions forest_trace and forest_default_trace always leave out rows with a missing estimate, so this figure cannot be drawn yet.</div>
+<pre class="code"><code>mkpath(&quot;img/jl&quot;)   # the folder the figure is written to
+using Metafor
+using Metafor: render_trace, forest_trace
+tr(r) = hasproperty(r, :trace) ? r.trace : r.calls
+include(joinpath(@__DIR__, &quot;xlab_under_axis.jl&quot;))   # x-axis title centred under the axis
+save(r, pid, w, h) = save_xlab(tr(r), &quot;img/jl/$pid-jl.png&quot;, (100w, 100h); cex=0.8)
+d   = load_dataset(&quot;dat.bcg&quot;)
+dat = escalc(&quot;RR&quot;; ai=d.tpos, bi=d.tneg, ci=d.cpos, di=d.cneg)
+yi  = Vector{Float64}(dat.yi); vi = Vector{Float64}(dat.vi)
+yi[[3, 8]] .= NaN; vi[[3, 8]] .= NaN                                       # trials 3 and 8 lose their estimates and variances
+slab = string.(d.author, &quot;, &quot;, Int.(d.year))
+res = rma(yi, vi; method=&quot;REML&quot;, slab=slab)                               # warns that 2 studies are omitted from the fit
+r = forest_trace(res; na_action=&quot;na.pass&quot;, atransf=exp, at=log.([0.1, 0.25, 0.5, 1, 2]), xlim=[-6, 4], cex=0.8, xlab=&quot;Risk Ratio&quot;,
+                 header=[&quot;Author(s) and Year&quot;, &quot;Risk Ratio [95% CI]&quot;], mlab=&quot;RE Model&quot;)   # &quot;na.pass&quot; keeps the empty rows
+save(r, &quot;missing&quot;, 9, 7)
+</code></pre>
+<p class="small">The script above also needs the helper file <code>xlab_under_axis.jl</code>. <a href="../assets/data/plots/xlab_under_axis.jl" download>Download xlab_under_axis.jl</a> into the folder you run the script from. It reads:</p>
+<pre class="code"><code># render_trace() hands the title to Makie's Axis, which centres it on the whole panel (the full xlim), so in a
+# forest plot it lands under the text columns. Here the Axis title is kept for spacing but made transparent,
+# and the same text is written in the figure at the centre of the first and last tick of the side-1 axis.
+# Usage: include(joinpath(@__DIR__, &quot;xlab_under_axis.jl&quot;)); save_xlab(trace, &quot;img/jl/&lt;id&gt;-jl.png&quot;, (900, 700); cex=0.75)
+using Metafor
+using Metafor: render_trace, TraceCall, _load_makie
+
+# `cex`, when given, scales the tick labels and the title as forest() does (cex.axis and cex.lab default to cex);
+# render_trace() draws them at 12 pt (Metafor._PLOT_FS canvas units) whatever the cex of the plot.
+function save_xlab(trace::AbstractVector{TraceCall}, file, size; cex=nothing)
+    M = _load_makie()                                     # CairoMakie is loaded on demand, so call the rest in the newest world
+    fig = render_trace(trace; size=size)
+    Base.invokelatest(_xlab_draw_save, M, fig, trace, file, cex)
+end
+
+function _xlab_draw_save(M, fig, trace, file, cex)
+    ax = first(c for c in fig.content if c isa M.Axis)
+    if cex !== nothing
+        ax.xticklabelsize = Metafor._PLOT_FS * cex; ax.xlabelsize = Metafor._PLOT_FS * cex   # render_trace's 12 pt
+    end
+    at = Float64[]
+    for c in trace
+        if c.fn == &quot;axis&quot; &amp;&amp; Int(c.args[&quot;side&quot;]) == 1 &amp;&amp; haskey(c.args, &quot;at&quot;)
+            v = c.args[&quot;at&quot;]; append!(at, Float64.(v isa AbstractVector ? v : [v]))
+        end
+    end
+    lab = ax.xlabel[]
+    if !isempty(at) &amp;&amp; !isempty(lab)
+        ax.xlabelcolor = M.RGBAf(0, 0, 0, 0)              # keep the space the title takes, hide the text
+        M.Makie.update_state_before_display!(fig)         # settle the layout so the positions below are final
+        vp = ax.scene.viewport[]                          # plot area in figure units
+        lim = ax.finallimits[]
+        xc = (minimum(at) + maximum(at)) / 2
+        px = vp.origin[1] + (xc - lim.origin[1]) / lim.widths[1] * vp.widths[1]
+        lt = ax.xaxis.elements[:labeltext]
+        # top of the title: bottom of the tick labels (their bounding box, in figure units) minus Makie's label padding
+        tb = M.Makie.boundingbox(ax.xaxis.elements[:ticklabels], :data)
+        py = tb.origin[2] - ax.xlabelpadding[]
+        M.text!(fig.scene, px, py; text=lab, align=lt.align[], fontsize=ax.xlabelsize[], font=lt.font[], color=:black)
+    end
+    M.save(String(file), fig)
+    fig
+end
+</code></pre>
 </div>
 </div>
 <h2 id="how-to-read">How to read this</h2><p>That the empty rows are still listed, so that a reader sees which trials contributed nothing instead of finding them silently missing.</p>

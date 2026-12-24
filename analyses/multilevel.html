@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a></p><h1>Multilevel model: schools nested in districts</h1><p class="check-badge">Checked against R metafor 5.3-4: 41 values, largest difference 2.0e-9 (tolerance 1.0e-6). <a href="../r-check/analyses/multilevel.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a></p><h1>Multilevel model: schools nested in districts</h1><p class="check-badge">Checked against R metafor 5.3-4: 41 values, largest difference 3.4e-13 (tolerance 1.0e-6). <a href="../r-check/analyses/multilevel.html">Details</a></p><h2 id="description">Description</h2>
 <p>Effect sizes often come in clusters. In this classic data set, 56 studies of the effect of modified school calendars on student achievement come from 11 school districts. Studies in the same district resemble each other more than studies in different districts, so treating all 56 as independent understates the uncertainty. A three-level model separates three sources of variation: sampling error within each study &#40;known, supplied through the sampling variances&#41;, differences between studies within a district, and differences between districts.</p>
 <p>In <code>rma_mv</code>this is written <code>random &#61; ~ 1 | district/school</code>, which adds a random intercept for each district and a random intercept for each school &#40;study&#41; nested in it. Data set: <code>dat.konstantopoulos2011</code>.</p>
 <h2 id="steps">Steps</h2>
@@ -117,12 +117,13 @@ mv_reml_year &#61; rma_mv&#40;yi, vi; mods &#61; &quot;~ yearc&quot;, random &#6
 
 println&#40;mv_reml.beta, &quot; &quot;, mv_reml.se&#41;
 println&#40;mv_reml.sigma2&#41;   # variance between districts, then between schools within districts</code></pre>
+<p>Run these snippets from the project folder, as described in Getting started.</p>
 <h2 id="results">Results</h2>
 <p>The summary table shows the main results. For the model with study year, the intercept is the average effect in 1976.</p>
 <h3>Output</h3>
 <p>The output below is what <code>show</code> prints for each fitted model and result object it creates, in order.</p>
-<pre class="code"><code>&#91;0.18471316367331975&#93; &#91;0.08455591876196591&#93;
-&#91;0.06506194431141364, 0.03273651703004242&#93;
+<pre class="code"><code>&#91;0.18471316367214888&#93; &#91;0.08455591874261692&#93;
+&#91;0.06506194427561414, 0.032736517031211165&#93;
 # uni_reml
 
 Random-Effects Model &#40;k &#61; 56; tau^2 estimator: REML&#41;

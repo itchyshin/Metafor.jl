@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Peto's method for sparse trials: beta blockers after a heart attack</p><h1>Peto's method for sparse trials: beta blockers after a heart attack</h1><p class="check-badge">Checked against R metafor 5.3-4: 48 values, largest difference 9.0e-13 (tolerance 1.0e-6). <a href="../r-check/analyses/yusuf1985.html">Details</a></p><h2 id="description">Description</h2>
 <p>Randomised trials of a treatment for a rare outcome often report small counts, and some arms have no events at all. Pooling such trials with an ordinary inverse-variance model on the log odds ratio is awkward, because a table with a zero cell has no finite odds ratio. Peto&#39;s one-step method sidesteps this: for each trial it uses the difference between the observed and the expected number of events in the treated arm, and it works when events are rare and the two arms are of similar size. In metafor it is <code>rma.peto</code>, and the same estimate can be reached with <code>escalc&#40;measure &#61; &quot;PETO&quot;&#41;</code> followed by an equal-effects <code>rma</code>.</p>
 <p>The data are the short-term oral beta blocker trials of Yusuf and colleagues &#40;1985&#41;, a meta-analysis of treatments after a myocardial infarction, available as <code>dat.yusuf1985</code> in Metadat.jl. The outcome is death. The data set holds several tables of the article; this page uses the first table of oral trials &#40;table &quot;6&quot;&#41;, which has 22 trials. One of them has no counts at all, so 21 trials are analysed, and three of those have no events in either arm and therefore contribute nothing to the pooled estimate. Rows of the data are not printed on this page.</p>
@@ -100,7 +100,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Peto&#39;s method for sparse 2x2 tables: beta blockers after myocardial infarction &#40;short-term oral trials&#41;
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Peto&#39;s method for sparse 2x2 tables: beta blockers after myocardial infarction &#40;short-term oral trials&#41;
 using Metafor, Metadat, CairoMakie, Statistics
 
 d &#61; Metadat.dat_yusuf1985&#40;&#41;
@@ -130,6 +130,7 @@ pl &#61; llplot&#40;&quot;OR&quot;; ai &#61; ai, bi &#61; bi, ci &#61; ci, di &#
 Metafor.render_trace&#40;pl.trace; file &#61; &quot;likelihood-jl-scaled.png&quot;, size &#61; &#40;700, 500&#41;&#41;
 pu &#61; llplot&#40;&quot;OR&quot;; ai &#61; ai, bi &#61; bi, ci &#61; ci, di &#61; di, scale &#61; false&#41;      # unscaled curves
 Metafor.render_trace&#40;pu.trace; file &#61; &quot;likelihood-jl-unscaled.png&quot;, size &#61; &#40;700, 500&#41;&#41;</code></pre>
+<p>Run these snippets from the project folder, as described in Getting started.</p>
 <h2 id="results">Results</h2>
 <h3>Output</h3>
 <p>The output below is what <code>show</code> prints for each fitted model and result object it creates, in order.</p>
@@ -221,7 +222,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <p>Peto&#39;s pooled odds ratio is 0.933 &#40;95&#37; interval 0.738 to 1.179&#41;, so the interval allows both a reduction and an increase in the odds of death. Q &#61; 10.83 on 17 degrees of freedom &#40;p &#61; 0.865&#41; and I2 is 0&#37;, which shows no sign of differences between trials, although with few events the test has little power. The arms are of similar size &#40;ratio of group sizes from 0.91 to 2.01&#41;, the situation where Peto&#39;s method behaves well. Three trials without events have no effect size, so the estimate rests on 18 trials. The likelihood curves mostly peak near a log odds ratio of 0 and overlap heavily.</p>
 <p>For Wolfgang Viechtbauer&#39;s own explanation of this analysis, see <a href="https://www.metafor-project.org/doku.php/analyses:yusuf1985">his page on the metafor project site</a>.</p>
 <h2 id="not-yet-available">Not yet available</h2>
-<p>Some options of these functions are not available yet in Julia. The list is under &quot;Not yet available&quot; on the <a href="../r-check/analyses/yusuf1985.html#not-yet-available">evidence page</a>.</p>
+<p>What differs from R in the Julia version of this page, or is not available yet, is listed under &quot;Not yet available&quot; on the <a href="../r-check/analyses/yusuf1985.html#not-yet-available">evidence page</a>.</p>
 <h2 id="credit">Credit</h2>
 <p>Inspired by the Yusuf et al. &#40;1985&#41; page of the metafor project wiki &#40;<a href="https://www.metafor-project.org/doku.php/analyses:yusuf1985">https://www.metafor-project.org/doku.php/analyses:yusuf1985</a>&#41;; see the original for the R version. The code, the figures and the text on this page were written for this project.</p>
 <h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>

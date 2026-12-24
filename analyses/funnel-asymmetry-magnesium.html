@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Funnel asymmetry tests and their options: the magnesium trials</p><h1>Funnel asymmetry tests and their options: the magnesium trials</h1><p class="small see-also">See also the other page on this topic: <a href="../plots/funnel.html">Funnel plot</a>.</p><p class="check-badge">Checked against R metafor 5.3-4: 239 values, largest difference 1.1e-12 (tolerance 1.0e-6). <a href="../r-check/analyses/funnel-asymmetry-magnesium.html">Details</a></p><h2 id="description">Description</h2>
 <p>A funnel plot sets each trial&#39;s effect against its precision. When small trials report larger benefits than large ones, the plot is lopsided, and a family of methods tries to put a number on that: regression tests, a rank correlation test, trim and fill, and fail-safe N. Each of them has options, and the options are not cosmetic. This page runs them side by side on one data set, so that the spread of the answers can be seen.</p>
 <p>The data are the 16 trials of intravenous magnesium after an acute myocardial infarction, <code>dat.egger2001</code> in Metadat.jl. The outcome is death. Fifteen of the trials are small or of moderate size and most of them favour magnesium. The sixteenth, ISIS-4, randomised about 58000 patients and found no benefit. The set is a standard teaching example for small-study effects, because here the answer is known: the largest trial disagrees with the pooled small ones.</p>
@@ -101,7 +101,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Funnel plot asymmetry in the magnesium trials: how much the answer depends on the options
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Funnel plot asymmetry in the magnesium trials: how much the answer depends on the options
 using Metafor
 using Metadat
 using DataFrames
@@ -240,81 +240,51 @@ Bertschat 1989    0.0000 0.2926 73.6401  3.7936</code></pre>
 <p>The funnel plot of the default call &#40;random-effects fit, <code>L0</code>, right-hand side&#41;, with the filled-in trials as open circles:</p>
 <p>Julia:</p>
 <pre class="code"><code class="language-julia"># Funnel plot of the random-effects fit after trim and fill &#40;estimator L0&#41;; open circles are the filled-in trials.
-# Drawn with CairoMakie from the numbers of the fit. Writes fig_funnel_jl.png.
+# Writes fig_funnel_jl.png. CairoMakie does the drawing.
 using Metafor
 using Metadat
 using DataFrames
 using CairoMakie
+using Metafor: Recorder, funnel_trace, abline&#33;, legend&#33;, render_trace
 
 dat &#61; DataFrame&#40;Metadat.dat_egger2001&#40;&#41;&#41;
 re &#61; rma&#40;; measure &#61; &quot;OR&quot;, ai &#61; dat.ai, n1i &#61; dat.n1i, ci &#61; dat.ci, n2i &#61; dat.n2i, method &#61; &quot;REML&quot;&#41;
 tf &#61; trimfill&#40;re&#41;
 
-sei &#61; sqrt.&#40;tf.vi&#41;
-filled &#61; Bool.&#40;tf.fill&#41;
-center &#61; tf.beta&#91;1&#93;
-top &#61; maximum&#40;sei&#41; * 1.04
-half &#61; 1.96 * top   # half-width of the pseudo confidence region at the bottom of the plot
-grid &#61; &#91;0, top&#93;
-reach &#61; 1.96 .* grid
-
-fig &#61; Figure&#40;size &#61; &#40;800, 650&#41;&#41;
-ax &#61; Axis&#40;fig&#91;1, 1&#93;; xlabel &#61; &quot;Log odds ratio&quot;, ylabel &#61; &quot;Standard error&quot;, yreversed &#61; true,
-          xgridvisible &#61; false, ygridvisible &#61; false, backgroundcolor &#61; :gray85&#41;
-band&#33;&#40;ax, Point2f.&#40;center .- reach, grid&#41;, Point2f.&#40;center .&#43; reach, grid&#41;; color &#61; :white&#41;
-vlines&#33;&#40;ax, center; color &#61; :black, linestyle &#61; :dot, label &#61; &quot;Estimate after filling&quot;&#41;
-vlines&#33;&#40;ax, re.beta&#91;1&#93;; color &#61; :black, linestyle &#61; :dash, label &#61; &quot;Estimate before filling&quot;&#41;
-scatter&#33;&#40;ax, tf.yi&#91;.&#33;filled&#93;, sei&#91;.&#33;filled&#93;; color &#61; :black, markersize &#61; 11, label &#61; &quot;Observed trials&quot;&#41;
-scatter&#33;&#40;ax, tf.yi&#91;filled&#93;, sei&#91;filled&#93;; color &#61; :white, strokecolor &#61; :black, strokewidth &#61; 1.5, markersize &#61; 11,
-         label &#61; &quot;Filled-in trials&quot;&#41;
-xlims&#33;&#40;ax, center - half, center &#43; half&#41;
-ylims&#33;&#40;ax, top, 0&#41;
-axislegend&#40;ax; position &#61; :lt, framevisible &#61; true&#41;
-save&#40;joinpath&#40;@__DIR__, &quot;fig_funnel_jl.png&quot;&#41;, fig; px_per_unit &#61; 1.5&#41;</code></pre>
+rec &#61; Recorder&#40;&#41;
+funnel_trace&#40;tf; rec &#61; rec, xlab &#61; &quot;Log odds ratio&quot;&#41;
+abline&#33;&#40;rec; v &#61; re.beta&#91;1&#93;, lty &#61; &quot;dashed&quot;&#41;   # the estimate before filling
+legend&#33;&#40;rec, &quot;topleft&quot;; bg &#61; &quot;white&quot;, pch &#61; &#91;19, 21, nothing, nothing&#93;, var&quot;pt.bg&quot; &#61; &quot;white&quot;, lty &#61; &#91;nothing, nothing, &quot;dotted&quot;, &quot;dashed&quot;&#93;,
+        legend &#61; &#91;&quot;Observed trials&quot;, &quot;Filled-in trials&quot;, &quot;Estimate after filling&quot;, &quot;Estimate before filling&quot;&#93;&#41;
+render_trace&#40;rec.calls; file &#61; joinpath&#40;@__DIR__, &quot;fig_funnel_jl.png&quot;&#41;, size &#61; &#40;600, 487.5&#41;&#41;</code></pre>
 <p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-funnel-asymmetry-magnesium/fig_funnel_jl.png" alt="Julia: funnel plot after trim and fill" /></p>
-<p>The figure is drawn with CairoMakie from the numbers of the trim-and-fill fit &#40;<code>tf.yi</code>, <code>tf.vi</code>, <code>tf.fill</code>&#41;; the reason is given under &quot;Not yet available&quot;.</p>
+<p>The figures come from each package&#39;s own plot functions, with a legend added. In R that is <code>funnel</code>, with the legend from base graphics. In Julia the plot and the legend are recorded with <code>funnel_trace</code>, <code>abline&#33;</code> and <code>legend&#33;</code> and drawn by <code>render_trace</code>, which uses CairoMakie.</p>
 <h3>Figure</h3>
 <p>Random-effects odds ratio after each added trial, most precise trial first:</p>
 <p>And in order of publication &#40;year; trials of the same year in the order of the data set&#41;:</p>
 <p>Sorted by precision, the pooled odds ratio starts at 1.06 with ISIS-4 alone and drifts down as the smaller trials are added, to 0.46 with all sixteen. A drift in one direction as precision falls is the cumulative picture of a small-study effect. Sorted by year, the estimate was 0.39 after the thirteen trials up to 1991 and still 0.42 just before ISIS-4; adding ISIS-4 under a random-effects model moves it only to 0.46.</p>
 <p>Julia:</p>
-<pre class="code"><code class="language-julia"># Cumulative forest plot: trials added from the most to the least precise.
-# Drawn with CairoMakie from the cumulative results. Writes fig_cumul_jl.png.
+<pre class="code"><code class="language-julia"># Cumulative forest plot: trials added from the most to the least precise. Writes fig_cumul_jl.png.
+# CairoMakie does the drawing.
 using Metafor
 using Metadat
 using DataFrames
 using CairoMakie
-using Printf
+using Metafor: forest_cumul_trace, render_trace
 
 dat &#61; DataFrame&#40;Metadat.dat_egger2001&#40;&#41;&#41;
-labels &#61; string.&#40;dat.study, &quot; &quot;, dat.year&#41;
-re &#61; rma&#40;; measure &#61; &quot;OR&quot;, ai &#61; dat.ai, n1i &#61; dat.n1i, ci &#61; dat.ci, n2i &#61; dat.n2i, method &#61; &quot;REML&quot;, slab &#61; labels&#41;
+re &#61; rma&#40;; measure &#61; &quot;OR&quot;, ai &#61; dat.ai, n1i &#61; dat.n1i, ci &#61; dat.ci, n2i &#61; dat.n2i, method &#61; &quot;REML&quot;,
+         slab &#61; string.&#40;dat.study, &quot; &quot;, dat.year&#41;&#41;
 cum &#61; cumul&#40;re; order &#61; re.vi&#41;
-
-k &#61; length&#40;cum.estimate&#41;
-added &#61; labels&#91;sortperm&#40;re.vi&#41;&#93;
-rows &#61; k:-1:1
-text &#61; &#91;@sprintf&#40;&quot;&#37;.2f &#91;&#37;.2f, &#37;.2f&#93;&quot;, exp&#40;cum.estimate&#91;i&#93;&#41;, exp&#40;cum.ci_lb&#91;i&#93;&#41;, exp&#40;cum.ci_ub&#91;i&#93;&#41;&#41; for i in 1:k&#93;
-
-fig &#61; Figure&#40;size &#61; &#40;800, 650&#41;&#41;
-ax &#61; Axis&#40;fig&#91;1, 1&#93;; xlabel &#61; &quot;Pooled odds ratio &#40;log scale&#41;&quot;, xscale &#61; log10, xticks &#61; &#91;0.25, 0.5, 1, 2&#93;,
-          yticks &#61; &#40;rows, &#91;i &#61;&#61; 1 ? added&#91;i&#93; : &quot;&#43; &quot; * added&#91;i&#93; for i in 1:k&#93;&#41;, xgridvisible &#61; false, ygridvisible &#61; false,
-          title &#61; &quot;Trial added&quot;, titlealign &#61; :left&#41;
-rangebars&#33;&#40;ax, rows, exp.&#40;cum.ci_lb&#41;, exp.&#40;cum.ci_ub&#41;; direction &#61; :x, color &#61; :black, whiskerwidth &#61; 8&#41;
-scatter&#33;&#40;ax, exp.&#40;cum.estimate&#41;, rows; marker &#61; :rect, color &#61; :black, markersize &#61; 12&#41;
-vlines&#33;&#40;ax, 1; color &#61; :black, linestyle &#61; :dot&#41;
-xlims&#33;&#40;ax, 0.22, 2.2&#41;
-ax2 &#61; Axis&#40;fig&#91;1, 2&#93;; yticks &#61; &#40;rows, text&#41;, yaxisposition &#61; :right, yticksvisible &#61; false, title &#61; &quot;Odds ratio &#91;95&#37; CI&#93;&quot;, titlealign &#61; :right&#41;
-hidexdecorations&#33;&#40;ax2&#41;; hidespines&#33;&#40;ax2&#41;; hidespines&#33;&#40;ax, :t, :r&#41;
-linkyaxes&#33;&#40;ax, ax2&#41;; ylims&#33;&#40;ax, 0.3, k &#43; 0.7&#41;
-colsize&#33;&#40;fig.layout, 2, Fixed&#40;1&#41;&#41;
-save&#40;joinpath&#40;@__DIR__, &quot;fig_cumul_jl.png&quot;&#41;, fig; px_per_unit &#61; 1.5&#41;</code></pre>
+p &#61; forest_cumul_trace&#40;cum; atransf &#61; exp, at &#61; log.&#40;&#91;0.25, 0.5, 1, 2&#93;&#41;, xlab &#61; &quot;Pooled odds ratio &#40;log scale&#41;&quot;,
+                       header &#61; &#91;&quot;Trial added&quot;, &quot;Odds ratio &#91;95&#37; CI&#93;&quot;&#93;&#41;
+render_trace&#40;p.trace; file &#61; joinpath&#40;@__DIR__, &quot;fig_cumul_jl.png&quot;&#41;, size &#61; &#40;600, 487.5&#41;&#41;</code></pre>
 <p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-funnel-asymmetry-magnesium/fig_cumul_jl.png" alt="Julia: cumulative forest plot by precision" /></p>
 <h2 id="how-to-read-this">How to read this</h2>
 <p>Say which option you used with each result: Egger&#39;s test alone is incomplete without the model and predictor, and likewise for the trim-and-fill estimator and side and the type of fail-safe N. For log odds ratios the standard error is tied to the effect size, which can produce asymmetry by itself, so predictors based on sample size &#40;<code>ninv</code>, <code>sqrtninv</code>&#41; are safer. Conclusions differ across predictors here, so the limit estimate should not be read as an adjusted effect. One dominant trial changes how every tool behaves, and it takes away the power of the rank test.</p>
 <p>For Wolfgang Viechtbauer&#39;s own explanations, see the <a href="https://wviechtb.github.io/metafor/reference/index.html">R metafor function reference</a>.</p>
 <h2 id="not-yet-available">Not yet available</h2>
-<p>Some options of these functions are not available yet in Julia. The list is under &quot;Not yet available&quot; on the <a href="../r-check/analyses/funnel-asymmetry-magnesium.html#not-yet-available">evidence page</a>.</p>
+<p>What differs from R in the Julia version of this page, or is not available yet, is listed under &quot;Not yet available&quot; on the <a href="../r-check/analyses/funnel-asymmetry-magnesium.html#not-yet-available">evidence page</a>.</p>
 <h2 id="credit">Credit</h2>
 <p>Inspired by the worked analyses and plot pages of the metafor project wiki &#40;<a href="https://www.metafor-project.org/doku.php/metafor">https://www.metafor-project.org/doku.php/metafor</a>&#41;; see the wiki for the R originals. This page has no single counterpart there. The code, the figures and the text were written for this project. The data are those in <code>dat.egger2001</code> of Metadat.jl.</p>
 <h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>

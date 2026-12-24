@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a></p><h1>Multivariate model with a given sampling covariance matrix</h1><p class="check-badge">Checked against R metafor 5.3-4: 62 values, largest difference 8.0e-7 (tolerance 1.0e-6). <a href="../r-check/analyses/multivariate.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a></p><h1>Multivariate model with a given sampling covariance matrix</h1><p class="check-badge">Checked against R metafor 5.3-4: 62 values, largest difference 4.8e-13 (tolerance 1.0e-6). <a href="../r-check/analyses/multivariate.html">Details</a></p><h2 id="description">Description</h2>
 <p>Five trials compare two ways of treating gum disease, and each trial reports two outcomes on the same patients: the change in probing depth &#40;PD&#41; and the change in clinical attachment level &#40;AL&#41;. The two outcomes within a trial are correlated, so their sampling errors are correlated too. The data set <code>dat.berkey1998</code> supplies, for each trial, the two sampling variances and the sampling covariance &#40;columns <code>v1i</code> and <code>v2i</code>, which together form a 2 x 2 block per trial&#41;.</p>
 <p>The multivariate model needs the full sampling variance-covariance matrix V, with one 2 x 2 block per trial and zeros between trials. It is built here with <code>bldiag</code> from the blocks that the data provide. A second fit builds V with <code>vcalc</code> from the variances alone, assuming the same within-trial correlation of 0.5 for every trial, to show the other way of obtaining V when covariances are not reported.</p>
 <p>The random-effects part is <code>random &#61; ~ outcome | trial</code>: each outcome gets its own between-trial variance, and the two random effects within a trial may correlate. With <code>struct &#61; &quot;UN&quot;</code> &#40;unstructured&#41; that correlation is estimated freely; with <code>struct &#61; &quot;CS&quot;</code> &#40;compound symmetry&#41; the two variances are forced to be equal.</p>
@@ -130,11 +130,12 @@ V2 &#61; vcalc&#40;dat.vi; cluster &#61; dat.trial, obs &#61; dat.outcome, rho &
 un_ml_vcalc &#61; fit&#40;&quot;~ 0 &#43; outcome&quot;, &quot;UN&quot;, &quot;ML&quot;; V &#61; V2&#41;
 
 println&#40;un_ml.beta, &quot; &quot;, lrt.LRT, &quot; &quot;, lrt.pval&#41;</code></pre>
+<p>Run these snippets from the project folder, as described in Getting started.</p>
 <h2 id="results">Results</h2>
 <p>The first outcome is AL &#40;attachment level&#41;, the second PD &#40;probing depth&#41;; outcome levels are sorted alphabetically. The summary table shows the two outcome coefficients; the year model has two further slope coefficients, shown in its own table below.</p>
 <h3>Output</h3>
 <p>The output below is what <code>show</code> prints for each fitted model and result object it creates, in order.</p>
-<pre class="code"><code>&#91;-0.3379381131357793, 0.3448391673801927&#93; 1.270198955533786 0.25972935929877616
+<pre class="code"><code>&#91;-0.33793811313758926, 0.3448391673818738&#93; 1.270198955533779 0.2597293592987775
 # un_ml
 
 Multivariate Meta-Analysis Model &#40;k &#61; 10; method: ML&#41;

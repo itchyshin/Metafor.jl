@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a> / Crede et al. (2010): class attendance and grades</p><h1>Crede et al. (2010): class attendance and grades</h1><p class="check-badge">Checked against R metafor 5.3-4: 71 values, largest difference 2.4e-8 (tolerance 1.0e-6). <a href="../r-check/analyses/crede2010.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Crede et al. (2010): class attendance and grades</p><h1>Crede et al. (2010): class attendance and grades</h1><p class="check-badge">Checked against R metafor 5.3-4: 71 values, largest difference 4.8e-12 (tolerance 1.0e-6). <a href="../r-check/analyses/crede2010.html">Details</a></p><h2 id="description">Description</h2>
 <p>Do students who attend class more often get better grades? Crede, Roch and Kieszczynka &#40;2010&#41; collected correlations between class attendance and two outcomes in college students: the grade in the class concerned, and the grade point average &#40;GPA&#41;. The data set <code>dat.crede2010</code> &#40;in Metadat.jl&#41; has 97 correlations, one per sample: 67 with a class grade &#40;54 studies&#41; and 30 with GPA &#40;24 studies&#41;.</p>
 <p>Two things make this more than a one-line meta-analysis. First, the effect size is a correlation, so there is a choice of scale: Fisher&#39;s z &#40;variance stabilising, back-transformed at the end&#41; or the raw correlation with sample-size weights, which is the Hunter and Schmidt tradition the original authors worked in. Second, some studies report several samples, and samples from one study tend to resemble each other. A model with samples nested in studies allows for that.</p>
 <p>This page fits these models to the class-grade correlations, and repeats the main model for GPA.</p>
@@ -104,9 +104,9 @@
 </ol>
 <p>In Julia the data are a <code>DataFrame</code> from DataFrames.jl &#40;<code>subset</code>, <code>groupby</code>, <code>combine</code>&#41;. The figure is drawn with Makie.</p>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Class attendance and grades in college: correlations from Crede, Roch and Kieszczynka &#40;2010&#41;
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Class attendance and grades in college: correlations from Crede, Roch and Kieszczynka &#40;2010&#41;
 using Metafor, Metadat, DataFrames, CairoMakie
-using DataFrames: nrow        # Metafor also exports a function of this name
+using DataFrames: nrow
 
 dat &#61; DataFrame&#40;dat_crede2010&#40;&#41;&#41;   # one row per sample: studyid, year, source, sampleid, criterion, class, ni, ri
 combine&#40;groupby&#40;dat, :criterion&#41;, nrow&#41;

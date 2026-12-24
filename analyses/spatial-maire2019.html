@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a> / Spatially correlated effects: distance-based structures</p><h1>Spatially correlated effects: distance-based structures</h1><p class="check-badge">Checked against R metafor 5.3-4: 70 values, largest difference 9.7e-9 (tolerance 1.0e-6). <a href="../r-check/analyses/spatial-maire2019.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Spatially correlated effects: distance-based structures</p><h1>Spatially correlated effects: distance-based structures</h1><p class="check-badge">Checked against R metafor 5.3-4: 68 values, largest difference 2.4e-14 (tolerance 1.0e-6). <a href="../r-check/analyses/spatial-maire2019.html">Details</a></p><h2 id="description">Description</h2>
 <p>Sometimes the effects in a meta-analysis are not independent because they come from places that are close to each other: two sampling stations on the same river share their environment, so their true effects are alike, and the closer they are the more alike. A spatial random-effects structure puts this into the model: the correlation between the random effects of two stations is a decreasing function of the distance between them, controlled by a range parameter &#40;called <code>rho</code> in <code>rma.mv</code>&#41;, next to the usual variance &#40;<code>tau2</code>&#41;. This page fits such models to trends in fish communities along French rivers and asks what changes compared with treating the stations as independent.</p>
 <p>The data are the <code>dat.maire2019</code> data set of Metadat.jl. It has one row for each of 35 sampling stations at 11 sites, with Mann-Kendall trend statistics for three groups of species and their sampling variances &#40;corrected for autocorrelation over time&#41;, and a second table, a 35 x 35 matrix of river distances in kilometres. Stations not linked through the river network were given a distance of 10,000 km, which forces their correlation to be zero; 223 of the 595 pairs of stations are connected. This page uses the first outcome, the trend of non-local species &#40;<code>s1</code>, positive &#61; increasing&#41;. The first rows show the structure:</p>
 <table class="ref"><tr><th align="right">site</th><th align="right">station</th><th align="right">site_station</th><th align="right">s1</th><th align="right">vars1</th><th align="right">s2</th><th align="right">vars2</th><th align="right">s3</th><th align="right">vars3</th></tr><tr><td align="right">site1</td><td align="right">sta1</td><td align="right">site1_sta1</td><td align="right">168</td><td align="right">3502.7</td><td align="right">9</td><td align="right">2301</td><td align="right">-109</td><td align="right">2301</td></tr><tr><td align="right">site1</td><td align="right">sta2</td><td align="right">site1_sta2</td><td align="right">123</td><td align="right">2301</td><td align="right">-9</td><td align="right">2301</td><td align="right">-71</td><td align="right">1603.5</td></tr></table>
@@ -101,14 +101,14 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Trends in fish communities at 35 river stations, with the correlation between stations decaying with river distance
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Trends in fish communities at 35 river stations, with the correlation between stations decaying with river distance
 using Metafor, Metadat, DataFrames
 
 # Mann-Kendall trend statistic for non-local species &#40;s1&#41;, its sampling variance &#40;vars1&#41;, and the matrix of river distances &#40;km&#41;
 x &#61; Metadat.dat_maire2019&#40;&#41;
 dat &#61; DataFrame&#40;x.dat&#41;
 dmat &#61; Float64.&#40;x.dmat.matrix&#41;
-# Julia needs a numeric inner variable for the spatial structures, so the stations are numbered 1 to 35 in the row order of the distance matrix
+# The stations are numbered 1 to 35 in the row order of the distance matrix &#40;station names with a named matrix also work and give the same results&#41;
 dat.sid &#61; collect&#40;1:35&#41;
 
 # Ordinary random-effects model: stations are treated as independent
@@ -127,11 +127,12 @@ res_sph &#61; rma_mv&#40;dat.s1, dat.vars1; struct_ &#61; &quot;SPSPH&quot;, kw.
 pr &#61; predict&#40;res_exp&#41;
 
 # Profile likelihood of the variance &#40;tau2&#41; and of the range parameter &#40;rho&#41; of the exponential model
-# profile&#40;&#41; refits the model on a grid. After a fit with dist&#61; it must be told how to refit &#40;the default refit leaves the distance matrix out&#41;
+# profile&#40;&#41; refits the model on a grid. refit_exp says how to refit &#40;no longer needed: the default refit now keeps the distance matrix&#41;
 refit_exp&#40;; tau2 &#61; nothing, rho &#61; nothing, kw_...&#41; &#61; rma_mv&#40;dat.s1, dat.vars1; struct_ &#61; &quot;SPEXP&quot;, kw..., tau2 &#61; tau2, rho &#61; rho&#41;
 prof &#61; profile&#40;res_exp; refit &#61; refit_exp, plot &#61; false&#41;      # no component named: every variance component is profiled
 prof_tau2, prof_rho &#61; prof&#91;&quot;parts&quot;&#93;</code></pre>
-<p>Idioms differ. In Julia the spatial structures need a <em>numeric</em> inner variable, so the stations are numbered 1 to 35 &#40;<code>sid</code>&#41; in the row order of the distance matrix, and <code>struct_</code> stands in for the keyword <code>struct</code>. Julia also needs a <code>refit</code> function for <code>profile</code> after a <code>dist&#61;</code> fit, as the comment in the Julia snippet says and the section on what is not yet available explains. <code>profile</code> with no component named profiles every variance component and returns the pieces as <code>prof&#91;&quot;parts&quot;&#93;</code> in Julia.</p>
+<p>The extra checks in the section on what is not yet available were run separately.</p>
+<p>Idioms differ. The Julia snippet numbers the stations 1 to 35 &#40;<code>sid</code>; station names with a named matrix also work and give the same results&#41; in the row order of the distance matrix, and <code>struct_</code> stands in for the keyword <code>struct</code>. The Julia snippet passes a <code>refit</code> function to <code>profile</code>; current versions no longer need it &#40;see the section on what is not yet available&#41;. <code>profile</code> with no component named profiles every variance component and returns the pieces as <code>prof&#91;&quot;parts&quot;&#93;</code> in Julia.</p>
 <h2 id="results">Results</h2>
 <h3>Output</h3>
 <p>The output below is what <code>show</code> prints for each fitted model and result object it creates, in order.</p>
@@ -213,7 +214,7 @@ outer factor: const &#40;nlvls &#61; 1&#41;
 inner term:   ~sid  &#40;nlvls &#61; 35&#41;
 
                 estim      sqrt  fixed 
-tau^2      11534.5394  107.3990     no 
+tau^2      11534.5393  107.3990     no 
 rho          130.7615               no 
 
 Test for Heterogeneity:
@@ -259,6 +260,25 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <p>The first figure draws the correlation each model implies between two stations at a given river distance, with the observed distances between connected pairs as ticks along the bottom; the curves use the <code>rho</code> of each fitted model and are written for this page with CairoMakie. The second figure is the package&#39;s own profile plot of the restricted log-likelihood for <code>tau2</code> and <code>rho</code>, with the dotted lines marking the maximum.</p>
 <p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-spatial-maire2019/fig1_spatial-maire2019_Julia.png" alt="Fitted correlation against river distance, Julia" /></p>
 <p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-spatial-maire2019/fig2_spatial-maire2019_Julia.png" alt="Profile likelihood of tau2 and rho, Julia" /></p>
+<p>Each figure script continues from the code shown above for that language: run it in the same session. It writes the picture to the current folder.</p>
+<h3>Julia figure script</h3>
+<pre class="code"><code class="language-julia">using CairoMakie
+
+d &#61; range&#40;0, 400; length &#61; 401&#41;
+fig &#61; Figure&#40;size &#61; &#40;700, 500&#41;&#41;
+ax &#61; Axis&#40;fig&#91;1, 1&#93;; xlabel &#61; &quot;River distance between two stations &#40;km&#41;&quot;, ylabel &#61; &quot;Correlation of the random effects&quot;, limits &#61; &#40;nothing, &#40;0, 1&#41;&#41;,
+          topspinevisible &#61; false, rightspinevisible &#61; false, xgridvisible &#61; false, ygridvisible &#61; false&#41;
+lines&#33;&#40;ax, d, exp.&#40;-d ./ res_exp.rho&#91;1&#93;&#41;; color &#61; :black, linewidth &#61; 2, linestyle &#61; :solid, label &#61; &quot;exponential&quot;&#41;
+lines&#33;&#40;ax, d, exp.&#40;-&#40;d ./ res_gau.rho&#91;1&#93;&#41; .^ 2&#41;; color &#61; :black, linewidth &#61; 2, linestyle &#61; :dash, label &#61; &quot;Gaussian&quot;&#41;
+lines&#33;&#40;ax, d, 1 ./ &#40;1 .&#43; &#40;d ./ res_rat.rho&#91;1&#93;&#41; .^ 2&#41;; color &#61; :black, linewidth &#61; 2, linestyle &#61; :dot, label &#61; &quot;rational quadratic&quot;&#41;
+lines&#33;&#40;ax, d, &#91;x &lt; res_sph.rho&#91;1&#93; ? 1 - 1.5 * x / res_sph.rho&#91;1&#93; &#43; 0.5 * &#40;x / res_sph.rho&#91;1&#93;&#41;^3 : 0.0 for x in d&#93;; color &#61; :black, linewidth &#61; 2, linestyle &#61; :dashdot, label &#61; &quot;spherical&quot;&#41;
+dd &#61; &#91;dmat&#91;i, j&#93; for i in 1:35 for j in &#40;i &#43; 1&#41;:35 if dmat&#91;i, j&#93; &lt;&#61; 400&#93;
+scatter&#33;&#40;ax, dd, fill&#40;0.005, length&#40;dd&#41;&#41;; color &#61; :gray, marker &#61; :vline, markersize &#61; 10&#41;
+axislegend&#40;ax; position &#61; :rt, framevisible &#61; false&#41;
+save&#40;&quot;fig1_spatial-maire2019_Julia.png&quot;, fig; px_per_unit &#61; 2&#41;
+
+pp &#61; plot_profile&#40;prof; fit &#61; res_exp, draw &#61; false&#41;
+Metafor.render_trace&#40;pp.trace; file &#61; &quot;fig2_spatial-maire2019_Julia.png&quot;, size &#61; &#40;700, 700&#41;, mfrow &#61; pp.mfrow&#41;   # 7 x 7 inch canvas, as the R figure</code></pre>
 <h2 id="how-to-read-this">How to read this</h2>
 <p>If the stations were independent the mean trend would be 187.6 &#40;standard error 20.0&#41;. Letting nearby stations be correlated moves it to 179.8 and raises the standard error to 31.5, because the stations carry less independent information than 35 separate ones. The prediction interval &#40;-25 to 384&#41; reaches below zero, so a new station could show a falling trend. With exponential decay and a range of 38.4 km, two stations 10 km apart have a correlation of 0.77, 0.27 at 50 km and 0.07 at 100 km. The four decay shapes give ranges from 38 to 209 km but a similar mean.</p>
 <p>For Wolfgang Viechtbauer&#39;s own explanations, see the <a href="https://wviechtb.github.io/metafor/reference/index.html">R metafor function reference</a>.</p>

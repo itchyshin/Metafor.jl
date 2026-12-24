@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
-<h1>Tips</h1><p class="check-badge">Checked against R metafor 5.3-4: 44 values, largest difference 6.0e-6 (tolerance 1.0e-6); 2 of them differ by more than the tolerance (optimiser choice in Tip 11). <a href="r-check/tips.html">Details</a></p><p>The argument names that differ from the usual metafor names are listed on the <a href="cheat-sheet.html">Cheat sheet</a>.</p><p class="small r-link-line">Wolfgang Viechtbauer's pages: <a href="https://wviechtb.github.io/metafor/reference/index.html">every metafor function, one page each</a>; <a href="https://www.metafor-project.org/doku.php/metafor">the metafor project site</a>.</p><p>15 short tips for people who are new to metafor for Julia or to meta-analysis. Each snippet runs as it stands, in a fresh session, and the output under it is what it prints. Every number below comes from running that code.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
+<h1>Tips</h1><p class="check-badge">Checked against R metafor 5.3-4: 44 values, largest difference 0 (tolerance 1.0e-6). <a href="r-check/tips.html">Details</a></p><p>The argument names that differ from the usual metafor names are listed on the <a href="cheat-sheet.html">Cheat sheet</a>.</p><p class="small r-link-line">Wolfgang Viechtbauer's pages: <a href="https://wviechtb.github.io/metafor/reference/index.html">every metafor function, one page each</a>; <a href="https://www.metafor-project.org/doku.php/metafor">the metafor project site</a>.</p><p>15 short tips for people who are new to metafor for Julia or to meta-analysis. Each snippet runs as it stands, in a fresh session, and the output under it is what it prints. Every number below comes from running that code.</p>
 <h3>Tip 1. Name columns with symbols</h3>
 <p>Julia does not look names up inside the data argument, so you pass the name as a value: a symbol &#40;a colon in front of the name&#41;. You can also pass the vectors themselves, which is handy for results computed on the fly. The same rule holds for every argument that points at a column, such as <code>ai</code>, <code>slab</code>, <code>mods</code> terms in a formula string or <code>cluster</code>. The values below are the effect size and variance of the first BCG study.</p>
 <pre class="code"><code class="language-julia">using Metafor
@@ -341,7 +341,7 @@ out &#61; &#91;m&#40;control&#61;&#40;optimizer&#61;&quot;nlminb&quot;,&#41;&#41
 println&#40;out&#41;</code></pre>
 <h4>Output</h4>
 <p>The output below is what the code above prints.</p>
-<pre class="code"><code>&#91;0.06506194431141364, 0.03273651703004242, 0.06506194835343192, 0.03273651702558233&#93;</code></pre>
+<pre class="code"><code>&#91;0.06506194427561414, 0.032736517031211165, 0.06506194140902626, 0.03273651968473715&#93;</code></pre>
 <h4>How to read this</h4>
 <p>The default optimiser &#40;nlminb&#41; gives variance components of 0.06506 and 0.03274 and BFGS gives 0.06506 and 0.03273, so the two agree and the model is well determined by the data.</p>
 <h3>Tip 12. Add cluster-robust standard errors to a multilevel model</h3>
@@ -374,7 +374,7 @@ estimate      se    zval    pval   ci.lb   ci.ub
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-&#91;0.08450221715256363&#93;</code></pre>
+&#91;0.08450221715210426&#93;</code></pre>
 <h4>How to read this</h4>
 <p>The cluster-robust standard error of the overall effect is 0.0845, almost the same as the model-based one &#40;0.0846&#41;, so the variance model is a good description here.</p>
 <h3>Tip 13. Write a call with the usual argument names</h3>

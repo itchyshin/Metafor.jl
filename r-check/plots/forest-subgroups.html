@@ -24,7 +24,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -76,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="../../r-check/index.html">R checks</a> / Forest plot by subgroup</p>
 <h1>Figures checked against R: Forest plot by subgroup</h1><p>This page is for readers who want to see the Julia figure beside R's. The lesson <a href="../../plots/forest-subgroups.html">Forest plot by subgroup</a> shows the Julia figure, the Julia code and how to read the plot. Here both figures, both scripts and the known differences are shown.</p>
 <h2 id="what-it-shows">What it shows</h2><p>Forest plot of the BCG trials grouped by method of allocation (systematic, random, alternate). Each group has its own random-effects summary diamond, below them sits the overall summary, and the last line reports the test for differences between groups (QM, two degrees of freedom for three groups).</p><p><strong>What to look for.</strong> Compare the group diamonds with each other and with the overall diamond, then read the subgroup test on the last line.</p><p>R function: <code>forest() and addpoly()</code>.</p>
@@ -96,6 +96,7 @@
 <div class="pane pane-jl">
 <pre class="code"><code># Run it from the folder that holds img/ and scripts/, with the package environment active.
 # Julia figure: forest-subgroups (by allocation method, with subgroup summaries). Canvas 9 x 9 in at 200 dpi.
+mkpath(&quot;img/jl&quot;)   # the folder the figure is written to
 using Metafor
 using Metafor: render_trace, forest_trace, addpoly_rma, text!, segments!, points!
 using Printf
@@ -123,7 +124,7 @@ mod = rma(dat.yi, dat.vi; mods=Xm, method=&quot;REML&quot;)
 text!(r.rec, -8, -1.9, @sprintf(&quot;Test for subgroup differences: QM(df = %d) = %.2f, p = %.2f&quot;, Int(first(mod.QMdf)), mod.QM, mod.QMp); pos=4, cex=0.75)
 save(r, &quot;forest-subgroups&quot;, 9, 9)
 </code></pre>
-<p class="small">Helper file <code>xlab_under_axis.jl</code>, loaded by the script above from the same folder.</p>
+<p class="small">The script above also needs the helper file <code>xlab_under_axis.jl</code>. <a href="../../assets/data/plots/xlab_under_axis.jl" download>Download xlab_under_axis.jl</a> into the folder you run the script from. It reads:</p>
 <pre class="code"><code># Run it from the folder that holds img/ and scripts/, with the package environment active.
 # Helper for the batch-2 Julia figures: draw the x-axis title centred under the axis, as R does.
 # render_trace() hands the title to Makie's Axis, which centres it on the whole panel (the full xlim), so in a
@@ -206,7 +207,7 @@ dev.off()
 </div>
 </div>
 <h2 id="parity-note">Parity note</h2><ul>
-<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-30, R 2026-11-30; this page was built on 2026-12-20.</li>
+<li>Reference: R package metafor 5.3-4. Figures made on Julia 2026-11-30, R 2026-11-30; this page was built on 2026-12-24.</li>
 <li>Julia: metafor for Julia (Metafor 0.1.0), Julia 1.13.4, CairoMakie 0.15.17.</li>
 <li>Julia redraws the list of drawing steps that R makes, so fonts and marker sizes differ a little even when the content agrees.</li>
 <li><strong>Known differences.</strong> Both figures show the same estimates (group summaries 0.65, 0.38 and 0.58; all trials 0.49; QM = 1.77 on 2 degrees of freedom, p = 0.41), and both read the degrees of freedom from the fitted model. Real differences: the Julia text columns reach closer to the page edge than R's. The Julia axis title is placed under the axis by a helper in the script (<code>xlab_under_axis.jl</code>, shown under the Julia tab), because the Julia renderer centres it on the whole panel; the same helper scales the Julia tick labels by <code>cex</code> as R does. R takes the subgroup fits with <code>subset=</code>, Julia the same through a logical mask; the subgroup test uses <code>mods=~alloc</code> in R and two indicator columns in Julia (same test, same result).</li>

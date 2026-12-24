@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a> / Repeated measurements over time: autoregressive structures</p><h1>Repeated measurements over time: autoregressive structures</h1><p class="check-badge">Checked against R metafor 5.3-4: 128 values; 17 of them differ by more than the tolerance of 1.0e-6 (largest difference 8.3e-5), and the reason is recorded in the details. <a href="../r-check/analyses/ishak2007.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Repeated measurements over time: autoregressive structures</p><h1>Repeated measurements over time: autoregressive structures</h1><p class="check-badge">Checked against R metafor 5.3-4: 128 values, largest difference 6.8e-13 (tolerance 1.0e-6). <a href="../r-check/analyses/ishak2007.html">Details</a></p><h2 id="description">Description</h2>
 <p>Studies that follow the same patients often report the outcome at several occasions. The estimates of one study are then dependent in two ways. Their sampling errors are correlated, because the same patients are measured each time, and their true effects are correlated, because a study with a large effect at one occasion tends to have a large effect at the next. A natural model for both is autoregressive: the correlation is strongest between neighbouring occasions and fades as the occasions lie further apart.</p>
 <p>The example is deep-brain stimulation for Parkinson&#39;s disease. Ishak, Platt, Joseph, Hanley and Caro &#40;2007&#41; collected 46 studies that measured motor function with the UPDRS scale before implantation of the stimulator and at up to four occasions afterwards &#40;3 months, 6 months, 12 months and a long-term follow-up&#41;. The effect size is the mean difference from baseline, so negative values mean better motor function. This page is an independent worked example written for this project.</p>
 <p>The data are the <code>dat.ishak2007</code> data set of Metadat.jl. It is in wide format, one row per study, with <code>y1i</code> to <code>y4i</code> and <code>v1i</code> to <code>v4i</code> for the four occasions and missing values where a study did not measure. The first rows:</p>
@@ -102,7 +102,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Repeated measurements over time: deep-brain stimulation and motor scores in Parkinson&#39;s disease
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Repeated measurements over time: deep-brain stimulation and motor scores in Parkinson&#39;s disease
 using Metafor, Metadat, DataFrames, LinearAlgebra
 
 wide &#61; DataFrame&#40;Metadat.dat_ishak2007&#40;&#41;&#41;    # one row per study; y1i..y4i and v1i..v4i are the four occasions
@@ -147,9 +147,9 @@ inner factor: time  &#40;nlvls &#61; 4&#41;
 
              estim    sqrt  k.lvl  fixed  level 
 tau^2.1    22.7258  4.7672     24     no      1 
-tau^2.2    33.7295  5.8077     22     no      2 
-tau^2.3    26.1426  5.1130     25     no      3 
-tau^2.4    31.1803  5.5839     11     no      4 
+tau^2.2    33.7294  5.8077     22     no      2 
+tau^2.3    26.1425  5.1130     25     no      3 
+tau^2.4    31.1804  5.5839     11     no      4 
 rho         0.8832                    no        
 
 Test for Residual Heterogeneity:
@@ -161,7 +161,7 @@ QM&#40;df &#61; 4&#41; &#61; 873.1568, p-val &lt; .0001
 Model Results:
 
             estimate      se      zval    pval     ci.lb     ci.ub      
-occasiont1  -25.9047  1.0118  -25.6022  &lt;.0001  -27.8879  -23.9216  *** 
+occasiont1  -25.9047  1.0118  -25.6021  &lt;.0001  -27.8879  -23.9216  *** 
 occasiont2  -27.4608  1.1406  -24.0768  &lt;.0001  -29.6963  -25.2254  *** 
 occasiont3  -28.6559  1.0321  -27.7634  &lt;.0001  -30.6789  -26.6330  *** 
 occasiont4  -26.4934  1.3817  -19.1743  &lt;.0001  -29.2015  -23.7853  *** 
@@ -239,6 +239,22 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <h3>Figure</h3>
 <p>Each panel is drawn with CairoMakie. Grey lines join the estimates of one study, larger points are more precise estimates, the red diamonds and bars are the pooled means of the AR model with their 95&#37; confidence intervals, and the shaded band is the 95&#37; prediction interval.</p>
 <p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-ishak2007/fig_ishak2007_Julia.png" alt="Study trajectories over the four occasions with the pooled means, Julia" /></p>
+<p>Each figure script continues from the code shown above for that language: run it in the same session. It writes the picture to the current folder.</p>
+<h3>Julia figure script</h3>
+<pre class="code"><code class="language-julia">using CairoMakie
+
+fig &#61; Figure&#40;size &#61; &#40;700, 500&#41;&#41;
+ax &#61; Axis&#40;fig&#91;1, 1&#93;; xlabel &#61; &quot;Time since implantation&quot;, ylabel &#61; &quot;Mean difference in motor score &#40;UPDRS&#41;&quot;,
+          xticks &#61; &#40;1:4, &#91;&quot;3 months&quot;, &quot;6 months&quot;, &quot;12 months&quot;, &quot;long term&quot;&#93;&#41;&#41;
+for s in groupby&#40;long, :id&#41;
+    lines&#33;&#40;ax, s.time, s.yi; color &#61; :gray75, linewidth &#61; 1&#41;
+end
+scatter&#33;&#40;ax, long.time, long.yi; color &#61; &#40;:gray40, 0.6&#41;, markersize &#61; 3 .&#43; 9 ./ sqrt.&#40;long.vi&#41;&#41;
+band&#33;&#40;ax, 1:4, pr.pi_lb, pr.pi_ub; color &#61; &#40;colorant&quot;#c8553d&quot;, 0.10&#41;&#41;
+rangebars&#33;&#40;ax, 1:4, pr.ci_lb, pr.ci_ub; color &#61; colorant&quot;#c8553d&quot;, linewidth &#61; 2, whiskerwidth &#61; 10&#41;
+scatterlines&#33;&#40;ax, 1:4, pr.pred; color &#61; colorant&quot;#c8553d&quot;, linewidth &#61; 2, marker &#61; :diamond, markersize &#61; 14&#41;
+limits&#33;&#40;ax, 0.7, 4.3, -42, -5&#41;
+save&#40;&quot;fig_ishak2007_Julia.png&quot;, fig; px_per_unit &#61; 1.5&#41;</code></pre>
 <h2 id="how-to-read-this">How to read this</h2>
 <p>Deep-brain stimulation lowers the motor score by about 26 points at 3 months and 29 points at 12 months, and the long-term mean &#40;-26.4&#41; is close to the 3-month one, so there is no sign that the benefit is lost. The four means are not all equal &#40;p &#61; 0.0037&#41;: there is a small further improvement to 12 months and a partial return afterwards &#40;long term minus 12 months: 2.31, p &#61; 0.018&#41;. The estimated autocorrelation of 0.87 means that a study with a larger than average effect at one occasion keeps it at the next. These are before-after comparisons without controls, and only 11 studies have a long-term value.</p>
 <p>For Wolfgang Viechtbauer&#39;s own explanations, see the <a href="https://wviechtb.github.io/metafor/reference/index.html">R metafor function reference</a>.</p>

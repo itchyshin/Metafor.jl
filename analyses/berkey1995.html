@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Random-effects meta-regression of the BCG vaccine trials</p><h1>Random-effects meta-regression of the BCG vaccine trials</h1><p class="check-badge">Checked against R metafor 5.3-4: 63 values, largest difference 2.8e-13 (tolerance 1.0e-6). <a href="../r-check/analyses/berkey1995.html">Details</a></p><h2 id="description">Description</h2>
 <p>The BCG vaccine is used to prevent tuberculosis. Thirteen trials compared vaccinated and unvaccinated groups, and the log risk ratio of tuberculosis differs a lot between them &#40;the Q test is far beyond chance&#41;. One candidate explanation is the absolute latitude of the trial site, which stands in for how common other mycobacteria are. This page walks through a random-effects meta-regression of the log risk ratio on latitude, using the empirical Bayes &#40;EB&#41; estimator of the between-trial variance, and compares it with the same regression under a fixed-effects assumption. Berkey, Hoaglin, Mosteller and Colditz &#40;1995&#41; proposed a random-effects regression model for meta-analysis and used trials of this kind as an example; this page is an independent worked example written for this project.</p>
 <p>The data are the <code>dat.bcg</code> data set of Metadat.jl &#40;13 trials&#41;. The columns used are the counts of tuberculosis cases and non-cases in the vaccinated and control groups &#40;<code>tpos</code>, <code>tneg</code>, <code>cpos</code>, <code>cneg</code>&#41; and the absolute latitude <code>ablat</code>. The first rows show the structure:</p>
@@ -101,7 +101,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Random-effects meta-regression of the BCG vaccine trials with the empirical Bayes estimator
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Random-effects meta-regression of the BCG vaccine trials with the empirical Bayes estimator
 using Metafor, Metadat
 
 d &#61; Metadat.dat_bcg&#40;&#41;
@@ -202,6 +202,16 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <p>The figure is drawn by <code>regplot</code>: points scaled by their precision, the fitted line from the EB regression and its 95&#37; confidence band.</p>
 <p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-berkey1995/fig_berkey1995_Julia.png" alt="Regression of the log risk ratio on absolute latitude, Julia" /></p>
 <p>The R version of this analysis, with its own figure, is on the <a href="https://www.metafor-project.org/doku.php/analyses:berkey1995">metafor project page</a>.</p>
+<p>Each figure script continues from the code shown above for that language: run it in the same session. It writes the picture to the current folder.</p>
+<h3>Julia figure script</h3>
+<pre class="code"><code class="language-julia">using Metafor, Metadat
+using Metafor: render_trace
+d &#61; Metadat.dat_bcg&#40;&#41;
+dat &#61; escalc&#40;&quot;RR&quot;; ai &#61; d.tpos, bi &#61; d.tneg, ci &#61; d.cpos, di &#61; d.cneg, data &#61; d&#41;
+res1 &#61; rma&#40;dat.yi, dat.vi; mods &#61; Float64.&#40;d.ablat&#41;, method &#61; &quot;EB&quot;&#41;
+r &#61; regplot&#40;res1; mod &#61; 2, xlab &#61; &quot;Absolute latitude &#40;degrees&#41;&quot;, ylab &#61; &quot;Risk ratio &#40;log scale&#41;&quot;, xlim &#61; &#40;10, 60&#41;, predlim &#61; &#40;10, 60&#41;,
+            refline &#61; 0, atransf &#61; exp, at &#61; log.&#40;&#91;0.25, 0.5, 1, 1.5&#93;&#41;, digits &#61; 2, draw &#61; false&#41;
+render_trace&#40;r.trace; file &#61; &quot;fig_berkey1995_Julia.png&quot;, size &#61; &#40;700, 550&#41;&#41;</code></pre>
 <h2 id="how-to-read-this">How to read this</h2>
 <p>With no moderator the pooled risk ratio is 0.49, but I2 is 92&#37;, so the trials disagree far more than chance and one average is a poor summary. Each extra degree of latitude lowers the log risk ratio by about 0.029 &#40;a factor of 0.972 on the risk ratio, p &#61; 0.0016&#41; and explains 55&#37; of the between-trial variance. Some heterogeneity remains &#40;residual tau2 &#61; 0.142, residual Q test p &#61; 0.0012&#41;. The random-effects standard error of the slope &#40;0.0091&#41; is much larger than the fixed-effects one &#40;0.0027&#41; and is the honest one here.</p>
 <p>For Wolfgang Viechtbauer&#39;s own explanation of this analysis, see <a href="https://www.metafor-project.org/doku.php/analyses:berkey1995">his page on the metafor project site</a>.</p>

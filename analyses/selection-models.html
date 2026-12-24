@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a> / Selection models: step functions and smooth weight functions</p><h1>Selection models: step functions and smooth weight functions</h1><p class="check-badge">Checked against R metafor 5.3-4: 169 values, largest difference 2.2e-2 (tolerance 1.0e-6). <a href="../r-check/analyses/selection-models.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Selection models: step functions and smooth weight functions</p><h1>Selection models: step functions and smooth weight functions</h1><p class="check-badge">Checked against R metafor 5.3-4: 170 values, largest difference 3.0e-10 (tolerance 1.0e-6). <a href="../r-check/analyses/selection-models.html">Details</a></p><h2 id="description">Description</h2>
 <p>A meta-analysis can only use the studies that were written up and found. If studies with significant results are more likely to be published, the mean of the published effects overstates the true mean. A selection model describes this process directly. It combines the usual random-effects model with a weight function <code>w&#40;p&#41;</code> that gives the relative chance that a study with one-sided p value <code>p</code> ends up in the data. The model is fitted by maximum likelihood, and it returns a mean effect and a heterogeneity variance adjusted for the estimated selection, together with a test of whether any selection is needed at all.</p>
 <p>Two families of weight functions are common:</p>
 <ul>
@@ -114,7 +114,7 @@
 </ol>
 <p>In Julia the data are DataFrames.jl tables and the fits sit in a <code>Dict</code>. Julia has no <code>NA</code>, so the Julia table uses <code>missing</code> for the model without selection.</p>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Selection models for publication bias: step functions and smooth weight functions
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Selection models for publication bias: step functions and smooth weight functions
 using Metafor, Metadat, DataFrames, CairoMakie
 
 # Part 1. 81 effects from studies of whether the colour red makes a person look more attractive
@@ -191,6 +191,7 @@ severe   &#61; selmodel&#40;res_b; type &#61; &quot;stepfun&quot;, steps &#61; s
 moderate
 severe
 sel_b &#61; selmodel&#40;res_b; type &#61; &quot;stepfun&quot;, steps &#61; 0.025&#41;   # an estimated weight, for comparison</code></pre>
+<p>The options listed under &quot;Not yet available&quot; were tried separately in R and Julia.</p>
 <h2 id="results">Results</h2>
 <p>Without selection the mean effect of red is 0.207 &#40;95&#37; interval 0.119 to 0.295&#41;. The step, half-normal, negative exponential and logistic selection models all pull it towards zero: 0.133 with one cutpoint, 0.073 with two, and 0.085, 0.112 and 0.099 for the half-normal, negative exponential and logistic functions. The power and beta functions do not behave like this, as described below. In the one-cutpoint model a non-significant result is estimated to be 0.55 times as likely to be in the data as a significant one, but the profile likelihood interval for that weight runs from 0.22 to 1.33 and includes 1, and the likelihood ratio test of the weight gives p &#61; 0.18. So the data are compatible with a good deal of selection and also with none.</p>
 <h3>Output</h3>
@@ -442,7 +443,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <p>A selection model asks how much the conclusion could change if significant results were more likely to be published; read it as a sensitivity analysis. The step, half-normal, negative exponential and logistic models all lower the mean, but the adjusted value ranges from 0.07 to 0.13 and none of their tests of selection is significant &#40;p &#61; 0.18 to 0.36&#41;. Extra cutpoints add little &#40;the second improves the fit with p &#61; 0.33&#41;, because each weight rests on fewer studies. The power function ends at a weight of zero for p &#61; 1 and gives a negative mean &#40;-0.26, interval -0.81 to 0.30&#41;, so the answer depends on the model.</p>
 <p>For Wolfgang Viechtbauer&#39;s own explanations, see the <a href="https://wviechtb.github.io/metafor/reference/index.html">R metafor function reference</a>.</p>
 <h2 id="not-yet-available">Not yet available</h2>
-<p>Some options of these functions are not available yet in Julia. The list is under &quot;Not yet available&quot; on the <a href="../r-check/analyses/selection-models.html#not-yet-available">evidence page</a>.</p>
+<p>What differs from R in the Julia version of this page, or is not available yet, is listed under &quot;Not yet available&quot; on the <a href="../r-check/analyses/selection-models.html#not-yet-available">evidence page</a>.</p>
 <h2 id="credit">Credit</h2>
 <p>Inspired by the selection model examples of the metafor project &#40;https://www.metafor-project.org/doku.php/metafor and the <code>selmodel</code> help page, https://wviechtb.github.io/metafor/reference/selmodel.html&#41;; see the original for the R version. References: Hedges, L. V. &#40;1992&#41;. Modeling publication selection effects in meta-analysis. Statistical Science, 7, 246-255. Vevea, J. L. and Hedges, L. V. &#40;1995&#41;. A general linear model for estimating effect size in the presence of publication bias. Psychometrika, 60, 419-435. Vevea, J. L. and Woods, C. M. &#40;2005&#41;. Publication bias in research synthesis: sensitivity analysis using a priori weight functions. Psychological Methods, 10, 428-443. Preston, C., Ashby, D. and Smyth, R. &#40;2004&#41;. Adjusting for publication bias: modelling the selection process. Journal of Evaluation in Clinical Practice, 10, 313-322. Citkowicz, M. and Vevea, J. L. &#40;2017&#41;. A parsimonious weight function for modeling publication bias. Psychological Methods, 22, 28-41. Lehmann, G. K., Elliot, A. J. and Calin-Jageman, R. J. &#40;2018&#41;. Meta-analysis of the effect of red on perceived attractiveness. Evolutionary Psychology, 16&#40;4&#41;. Baskerville, N. B., Liddy, C. and Hogg, W. &#40;2012&#41;. Systematic review and meta-analysis of practice facilitation within primary care settings. Annals of Family Medicine, 10, 63-74.</p>
 <h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>

@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a></p><h1>Is the pooled effect inflated by publication bias?</h1><p class="check-badge">Checked against R metafor 5.3-4: 71 values; 1 of them differ by more than the tolerance of 1.0e-6 (largest difference 1.3e-6), and the reason is recorded in the details. <a href="../r-check/analyses/pubbias.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a></p><h1>Is the pooled effect inflated by publication bias?</h1><p class="check-badge">Checked against R metafor 5.3-4: 71 values, largest difference 9.8e-15 (tolerance 1.0e-6). <a href="../r-check/analyses/pubbias.html">Details</a></p><h2 id="description">Description</h2>
 <p><strong>The question.</strong> Studies with small samples and unimpressive results are less likely to be published. If that happens, the studies we can find overestimate the effect, and a funnel plot of effect size against precision looks lopsided. How strong is the evidence of such a pattern here, and how much would the pooled effect change if we allowed for it?</p>
 <p>We use the 37 studies of <code>dat.hackshaw1998</code> &#40;lung cancer in non-smoking women and exposure to a partner&#39;s smoking; the effect size is the log odds ratio, already stored as <code>yi</code> with its sampling variance <code>vi</code>&#41;. The page covers five tools:</p>
 <table class="ref"><tr><th align="right">Tool</th><th align="right">What it does</th><th align="right">Function</th></tr><tr><td align="right">Funnel plot</td><td align="right">Effect size against standard error &#40;or precision&#41;, with a reference line &#40;here at zero&#41; and significance contours</td><td align="right"><code>funnel</code></td></tr><tr><td align="right">Regression and rank tests</td><td align="right">Test whether effect size is related to standard error or sampling variance &#40;regression&#41;, or to the ranks &#40;Kendall&#39;s tau&#41;</td><td align="right"><code>regtest</code>, <code>ranktest</code></td></tr><tr><td align="right">Trim and fill</td><td align="right">Estimates how many studies are missing on one side, adds them, and re-estimates the pooled effect</td><td align="right"><code>trimfill</code></td></tr><tr><td align="right">Fail-safe N and excess significance</td><td align="right">How many null results would overturn the finding; whether there are more significant studies than their power predicts</td><td align="right"><code>fsn</code>, <code>tes</code></td></tr><tr><td align="right">Selection models</td><td align="right">Model the chance that a study is reported as a function of its p-value, and estimate the effect allowing for that</td><td align="right"><code>selmodel</code></td></tr></table>
@@ -135,47 +135,48 @@ for ty in &#91;&quot;negexp&quot;, &quot;halfnorm&quot;, &quot;logistic&quot;&#9
     println&#40;&quot;selmodel &quot;, ty, &quot; &quot;, s.beta, &quot; &quot;, s.tau2, &quot; &quot;, s.delta, &quot; &quot;, s.se_delta, &quot; &quot;, s.LRT, &quot; &quot;, s.LRTp&#41;
 end</code></pre>
 <h3>Code for the figures &#40;Steps 2 and 6&#41;</h3>
-<p>The figures below came from the following calls (the script <code>figures-jl.jl</code> also saves them as images).</p>
+<p>The figures below came from the following calls, run after the code above. The Julia block saves each picture to the current folder; the R block draws to the current graphics device &#40;the R pictures shown were saved at 6.5 by 5 inches and 150 dpi&#41;.</p>
 <pre class="code"><code class="language-julia">using Metafor, CairoMakie                             # CairoMakie writes the image files
 using Metafor: funnel_trace, render_trace             # not exported
-res &#61; rma&#40;d.yi, d.vi&#41;
 tf &#61; trimfill&#40;res&#41;
+lab &#61; &quot;Log odds ratio&quot;
 shade &#61; &#91;&quot;white&quot;, &quot;gray55&quot;, &quot;gray75&quot;&#93;
-render_trace&#40;funnel_trace&#40;res; level &#61; &#91;90, 95, 99&#93;, shade &#61; shade, refline &#61; 0, xlab &#61; &quot;Log odds ratio&quot;&#41;; file &#61; &quot;funnel-contour.png&quot;&#41;
-render_trace&#40;funnel_trace&#40;tf; level &#61; &#91;90, 95, 99&#93;, shade &#61; shade, refline &#61; 0, xlab &#61; &quot;Log odds ratio&quot;&#41;; file &#61; &quot;funnel-trimfill.png&quot;&#41;
-render_trace&#40;funnel_trace&#40;res; yaxis &#61; &quot;seinv&quot;, level &#61; &#91;90, 95, 99&#93;, shade &#61; shade, refline &#61; 0, xlab &#61; &quot;Log odds ratio&quot;&#41;; file &#61; &quot;funnel-precision.png&quot;&#41;
-render_trace&#40;plot_selmodel&#40;selmodel&#40;res; type &#61; &quot;negexp&quot;&#41;; draw &#61; false&#41;.trace; file &#61; &quot;selmodel-negexp.png&quot;&#41;</code></pre>
-<p>In Julia the plain <code>funnel&#40;res&#41;</code> was not used for the figures, because the drawing is made by recording the call with <code>funnel_trace</code> and rendering it, as shown. The scripts hold the exact code, including the image sizes.</p>
+sz &#61; &#40;487.5, 375&#41;                                     # written as 975 by 750 pixels, give or take one
+render_trace&#40;funnel_trace&#40;res; level &#61; &#91;90, 95, 99&#93;, shade &#61; shade, refline &#61; 0, xlab &#61; lab&#41;.trace; file &#61; &quot;funnel-contour-jl.png&quot;, size &#61; sz&#41;
+render_trace&#40;funnel_trace&#40;tf; level &#61; &#91;90, 95, 99&#93;, shade &#61; shade, refline &#61; 0, xlab &#61; lab&#41;.trace; file &#61; &quot;funnel-trimfill-jl.png&quot;, size &#61; sz&#41;
+render_trace&#40;funnel_trace&#40;res; yaxis &#61; &quot;seinv&quot;, level &#61; &#91;90, 95, 99&#93;, shade &#61; shade, refline &#61; 0, xlab &#61; lab&#41;.trace; file &#61; &quot;funnel-precision-jl.png&quot;, size &#61; sz&#41;
+render_trace&#40;plot_selmodel&#40;selmodel&#40;res; type &#61; &quot;negexp&quot;&#41;; draw &#61; false&#41;.trace; file &#61; &quot;selmodel-negexp-jl.png&quot;, size &#61; sz&#41;</code></pre>
+<p>In Julia the plain <code>funnel&#40;res&#41;</code> was not used for the figures, because the drawing is made by recording the call with <code>funnel_trace</code> and rendering it, as shown.</p>
 <h2 id="results">Results</h2>
 <h3>Output</h3>
 <p>The output below is what the code above prints.</p>
 <pre class="code"><code>random-effects fit &#91;0.2188897743081239&#93; &#91;0.04939579453284755&#93; 0.022395174931287946
 regtest sei 2.1055070024313496 0.035247198423027044 0.021609667878163655 -0.17744167387677165 0.22066100963309895
 regtest vi 1.8396073738159533 0.06582590101680816 0.1405468423139428 0.019498132371849095 0.2615955522560365
-regtest lm 2.3824144166025634 0.02276419970340672 35 0.005037323075463606 -0.16935367122428294 0.17942831737521017
+regtest lm 2.3824144166025634 0.02276419970340672 35 0.005037323075463496 -0.16935367122428308 0.1794283173752101
 ranktest 0.14414414414414414 0.21568812466961074
-trimfill L0 7 4.039937260046916 &#91;0.17447117205471013&#93; &#91;0.07954674127982005&#93; &#91;0.26939560282960023&#93;
-trimfill R0 7 4.0 &#91;0.17447117205471013&#93; &#91;0.07954674127982005&#93; &#91;0.26939560282960023&#93;
+trimfill L0 7 4.039937260046916 &#91;0.1744711720547102&#93; &#91;0.07954674127982009&#93; &#91;0.2693956028296003&#93;
+trimfill R0 7 4.0 &#91;0.1744711720547102&#93; &#91;0.07954674127982009&#93; &#91;0.2693956028296003&#93;
 fsn Rosenthal 393.0
 fsn Orwin 37.0
 fsn Rosenberg 202.0
 fsn General 112.0
-tes 7 7.024418471804873 0.9965237731916334 0.00010477572921884117 0.5040835025207482 0.10283370342677402
-selmodel stepfun &#91;0.1944015384616927&#93; 0.016622629712504652 0.764395243037059 0.5989381990577373 0.11705272748248063 0.7322532918273412
-selmodel negexp &#91;0.0048863925638426885&#93; 0.026217277234697186 &#91;2.776778420586899&#93; &#91;1.5416217432967894&#93; 4.127702396899533 0.04218659108562105
-selmodel halfnorm &#91;0.101111173849844&#93; 0.032101963477241716 &#91;2.02868337750272&#93; &#91;1.4126215264281397&#93; 2.5336618708308087 0.11144132599183902
-selmodel logistic &#91;0.032387750902006164&#93; 0.029190412710686682 &#91;3.196869119565568&#93; &#91;1.5401265472916135&#93; 3.6886984682369004 0.0547823486961759</code></pre>
+tes 7 7.024418471804917 0.9965237731916273 0.00010477572921921306 0.5040835025207554 0.10283370342677169
+selmodel stepfun &#91;0.1944015385147781&#93; 0.016622629712507914 0.764395243031215 0.5989381989591857 0.11705272748245577 0.7322532918273685
+selmodel negexp &#91;0.0048863925641862115&#93; 0.026217277234641744 &#91;2.7767784205840838&#93; &#91;1.5416199907443635&#93; 4.127702396899533 0.04218659108562105
+selmodel halfnorm &#91;0.10111117385003526&#93; 0.032101963477303014 &#91;2.028683377499156&#93; &#91;1.4126215235295803&#93; 2.533661870830805 0.11144132599183923
+selmodel logistic &#91;0.03238775092853888&#93; 0.02919041271071568 &#91;3.1968691195840964&#93; &#91;1.5401265675467246&#93; 3.6886984682368826 0.05478234869617651</code></pre>
 <h3>Funnel plots</h3>
 <p>Standard error axis with significance contours:</p>
 <p><img style="max-width: 100%; height: auto;" src="../assets/analyses/pubbias/img/funnel-contour-jl.png" alt="Funnel plot, Julia" /></p>
-<p>After trim and fill (Julia draws the added studies as solid black circles, the same as the observed studies, so in the Julia figure they cannot be told apart; see &quot;What Julia cannot do yet&quot; below&#41;:</p>
+<p>After trim and fill &#40;the added studies are the light grey circles with a black outline&#41;:</p>
 <p><img style="max-width: 100%; height: auto;" src="../assets/analyses/pubbias/img/funnel-trimfill-jl.png" alt="Trim and fill funnel, Julia" /></p>
 <p>Precision axis:</p>
 <p><img style="max-width: 100%; height: auto;" src="../assets/analyses/pubbias/img/funnel-precision-jl.png" alt="Funnel plot, precision axis, Julia" /></p>
 <p> Figures are judged by eye; no numbers were extracted from them. The plots mark a reference line at zero, not the pooled estimate.</p>
 <p>Selection function of the negative exponential model &#40;relative likelihood that a study is reported, against its one-sided p-value&#41;:</p>
 <p><img style="max-width: 100%; height: auto;" src="../assets/analyses/pubbias/img/selmodel-negexp-jl.png" alt="Selection function, Julia" /></p>
-<p>The Julia figure has no rug of the observed p-values along the bottom axis &#40;see below&#41;.</p>
+<p>The two curves agree, and both mark the observed p-values as a rug along the bottom axis.</p>
 <h2 id="how-to-read-this">How to read this</h2>
 <p>The pooled log odds ratio is 0.219 &#40;95&#37; interval 0.122 to 0.316&#41;, and the funnel plot is lopsided but not dramatically: several small imprecise studies lie to the right of the pooled value and few to the left. The asymmetry tests lean mildly towards asymmetry and do not agree: regression on the standard error z &#61; 2.11 &#40;p &#61; 0.035&#41;, on the variance p &#61; 0.066, the weighted regression p &#61; 0.023, and the rank test Kendall&#39;s tau &#61; 0.14 &#40;p &#61; 0.22&#41;. Treat this as borderline evidence of a small-study effect rather than deciding by which p value crosses 0.05.</p>
 <p>For Wolfgang Viechtbauer&#39;s own explanations, see the <a href="https://wviechtb.github.io/metafor/reference/index.html">R metafor function reference</a>.</p>

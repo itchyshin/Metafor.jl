@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
 <h1>Frequently asked questions</h1><p class="check-badge">Checked against R metafor 5.3-4: 31 values, largest difference 5.7e-14 (tolerance 1.0e-6). <a href="r-check/faq.html">Details</a></p><h2 id="description">Description</h2>
 <p>Questions that come up often when people start with metafor, answered in short form and, where a number is involved, computed. The data are the 13 BCG vaccine trials &#40;<code>dat.bcg</code>, from Metadat.jl&#41; and a few small invented tables that are typed into the code. The computations are collected in one snippet; the answers below refer to its results.</p>
 <h2 id="questions-that-need-no-computation">Questions that need no computation</h2>
@@ -92,7 +92,7 @@
 <table class="ref"><tr><th align="right">Question</th><th align="right">Functions</th><th align="right">Section below</th></tr><tr><td align="right">How are I squared and H squared computed?</td><td align="right"><code>rma</code>, <code>fit.I2</code></td><td align="right">I squared and H squared</td></tr><tr><td align="right">What does R squared mean for a model with moderators?</td><td align="right"><code>rma</code> with <code>mods</code></td><td align="right">R squared</td></tr><tr><td align="right">How is the prediction interval computed?</td><td align="right"><code>predict</code>, <code>test &#61; &quot;knha&quot;</code></td><td align="right">Prediction intervals</td></tr><tr><td align="right">What is the Freeman-Tukey transformation?</td><td align="right"><code>escalc</code> with <code>PFT</code>, <code>IRFT</code></td><td align="right">Freeman-Tukey</td></tr><tr><td align="right">Why do Mantel-Haenszel results differ between programs?</td><td align="right"><code>rma.mh</code>, <code>add</code>, <code>to</code>, <code>drop00</code></td><td align="right">Mantel-Haenszel</td></tr><tr><td align="right">Why not use <code>lm&#40;&#41;</code> with weights?</td><td align="right"><code>rma</code>, <code>lm</code></td><td align="right">Weighted regression</td></tr></table>
 <h2 id="runnable-part">Runnable part</h2>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Frequently asked questions: six short computations &#40;13 BCG trials plus small invented tables&#41;
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Frequently asked questions: six short computations &#40;13 BCG trials plus small invented tables&#41;
 using Metafor, Metadat, LinearAlgebra
 
 bcg &#61; Metadat.dat_bcg&#40;&#41;
@@ -137,7 +137,7 @@ res_w &#61; yi - X * b_wls
 se_wls_fixed &#61; sqrt.&#40;diag&#40;inv&#40;X&#39; * W * X&#41;&#41;&#41;                                      # sampling variances taken as known
 se_wls_lm &#61; se_wls_fixed * sqrt&#40;sum&#40;res_w .^ 2 ./ vi&#41; / &#40;length&#40;yi&#41; - 2&#41;&#41;        # what weighted lm&#40;&#41; reports
 fit_fe_mod &#61; rma_uni&#40;yi, vi; mods &#61; reshape&#40;ablat, :, 1&#41;, method &#61; &quot;FE&quot;&#41;</code></pre>
-<p>Run these snippets from the project folder, as described in Getting started. Two of the calls warn that some tables have no events in either arm &#40;the double-zero table of the Mantel-Haenszel example&#41;; that is expected and is explained below.</p>
+<p>Run these snippets from the project folder, as described in Getting started. The numbers were saved from those runs. Two of the calls warn that some tables have no events in either arm &#40;the double-zero table of the Mantel-Haenszel example&#41;; that is expected and is explained below.</p>
 <h2 id="results">Results</h2>
 <h3>Output</h3>
 <p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>
@@ -201,7 +201,7 @@ Model Results:
 
          estimate      se     zval    pval    ci.lb    ci.ub      
 intrcpt    0.2515  0.2491   1.0095  0.3127  -0.2368   0.7397      
-X1        -0.0291  0.0072  -4.0444  &lt;.0001  -0.0432  -0.0150  *** 
+          -0.0291  0.0072  -4.0444  &lt;.0001  -0.0432  -0.0150  *** 
 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
@@ -341,7 +341,7 @@ Model Results:
 
          estimate      se      zval    pval    ci.lb    ci.ub      
 intrcpt    0.3436  0.0810    4.2390  &lt;.0001   0.1847   0.5024  *** 
-X1        -0.0292  0.0027  -11.0227  &lt;.0001  -0.0344  -0.0240  *** 
+          -0.0292  0.0027  -11.0227  &lt;.0001  -0.0344  -0.0240  *** 
 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</code></pre></details>
@@ -352,7 +352,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <h3>Prediction intervals</h3>
 <p>The confidence interval describes where the average effect lies. The prediction interval describes where the effect of a new study from the same population would lie, so it also includes tau squared. The default interval adds tau squared to the variance of the estimate and uses a normal reference distribution. With <code>test &#61; &quot;knha&quot;</code> the Knapp-Hartung adjustment is used, which uses a t distribution and rescales the variance of the estimate, and <code>predict</code> then gives a wider interval. For the BCG data the default prediction interval runs from -1.867 to 0.438 and the Knapp-Hartung one from -1.996 to 0.567 &#40;log risk ratios; the interval includes 0, even though the confidence interval of the average effect does not&#41;.</p>
 <h3>Freeman-Tukey transformation</h3>
-<p>For a count <code>xi</code> out of <code>ni</code>, the double-arcsine &#40;Freeman-Tukey&#41; transformation of a proportion averages the arcsine square roots of <code>xi / &#40;ni &#43; 1&#41;</code> and <code>&#40;xi &#43; 1&#41; / &#40;ni &#43; 1&#41;</code>, and its sampling variance is 1 / &#40;4 ni &#43; 2&#41;, so that the variance depends on the sample size but not on the unknown proportion. The version for rates uses the square roots of <code>xi / ti</code> and <code>&#40;xi &#43; 1&#41; / ti</code>, with sampling variance 1 / &#40;4 ti&#41;. These transformations allow studies with 0 events, which the plain logit or log cannot handle without a correction. Results are on the transformed scale, so they need back-transformation before they are reported as a proportion or a rate. The counts here are invented. The row for study 3 has 0 events and still gives a finite effect size. In the last row of the table, the difference column is the largest difference over all six studies, not only the study shown.</p>
+<p>For a count <code>xi</code> out of <code>ni</code>, the double-arcsine &#40;Freeman-Tukey&#41; transformation of a proportion averages the arcsine square roots of <code>xi / &#40;ni &#43; 1&#41;</code> and <code>&#40;xi &#43; 1&#41; / &#40;ni &#43; 1&#41;</code>, and its sampling variance is 1 / &#40;4 ni &#43; 2&#41;, so that the variance depends on the sample size but not on the unknown proportion. The version for rates uses the square roots of <code>xi / ti</code> and <code>&#40;xi &#43; 1&#41; / ti</code>, with sampling variance 1 / &#40;4 ti&#41;. These transformations allow studies with 0 events, which the plain logit or log cannot handle without a correction. Results are on the transformed scale, so they need back-transformation before they are reported as a proportion or a rate. The counts here are invented. The row for study 3 has 0 events and still gives a finite effect size. In the table, the difference column is the largest difference over all six studies, not only the study shown.</p>
 <h3>Mantel-Haenszel and zero cells</h3>
 <p>The Mantel-Haenszel estimate of an odds ratio is a ratio of two sums over tables, so a table with a zero cell does not break it, and for these tables the estimate and its standard error do not depend on the continuity correction. What does depend on the correction is anything that works on each table separately, such as the Q statistic for heterogeneity. Programs differ in the default for zero cells &#40;whether half a unit is added, to which cells, and whether tables with no events in either group are dropped&#41;, so two programs can give the same pooled estimate but different heterogeneity statistics. In metafor the settings are <code>add</code>, <code>to</code> and <code>drop00</code>. In this example the default log odds ratio is -0.9273 with standard error 0.3541 under all three settings, while Q is 0.5722 by default, 0.3261 with no correction and 0.8648 when half a unit is added to every cell.</p>
 <h3>Weighted regression is not the same as rma&#40;&#41;</h3>

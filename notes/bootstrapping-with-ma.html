@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Tips and notes</a> / Bootstrapping with meta-analytic models</p><h1>Bootstrapping with meta-analytic models</h1><p class="check-badge">Checked against R metafor 5.3-4: 17 values, largest difference 3.6e-15 (tolerance 1.0e-6). <a href="../r-check/notes/bootstrapping-with-ma.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Tips and notes</a> / Bootstrapping with meta-analytic models</p><h1>Bootstrapping with meta-analytic models</h1><p class="check-badge">Checked against R metafor 5.3-4: 18 values, largest difference 3.6e-15 (tolerance 1.0e-6). <a href="../r-check/notes/bootstrapping-with-ma.html">Details</a></p><h2 id="description">Description</h2>
 <p>The confidence intervals that <code>rma</code> reports rest on large-sample approximations. With few studies, or for a variance component such as tau2 whose sampling distribution is skewed and bounded at zero, a bootstrap gives another view of the uncertainty. This page shows two ways to bootstrap a random-effects model fitted by REML, using only the package&#39;s own <code>rma</code> inside a loop and no bootstrap library:</p>
 <ul>
 <li><p><strong>Case resampling &#40;nonparametric&#41;.</strong> Draw whole studies with replacement, refit the model, and keep the overall mean and tau2 from each resample. Data: the 48 studies of <code>dat.bangertdrowns2004</code> &#40;standardized mean differences with sampling variances&#41;.</p>
@@ -104,6 +104,9 @@
 </li>
 </ol>
 <h3>Code</h3>
+<p>Data file for this code, to save in your working directory: <a href="../data/boot_idx.csv" download><code>boot_idx.csv</code></a></p>
+<p>Data file for this code, to save in your working directory: <a href="../data/boot_z.csv" download><code>boot_z.csv</code></a></p>
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><p class="data-file">Download <a href="../assets/data/tips-bootstrapping-with-ma/boot_idx.csv" download>boot_idx.csv</a> and <a href="../assets/data/tips-bootstrapping-with-ma/boot_z.csv" download>boot_z.csv</a> and save them in the folder you run the code from.</p>
 <pre class="code"><code class="language-julia"># Bootstrapping a random-effects model: case resampling of studies and a parametric bootstrap
 using Metafor, Metadat
 using DelimitedFiles, Statistics

@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,17 +75,17 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
 <h1>Frequently needed recipes</h1><p class="check-badge">Checked against R metafor 5.3-4: 115 values, largest difference 3.2e-11 (tolerance 1.0e-6). <a href="r-check/recipes.html">Details</a></p><h2 id="description">Description</h2>
 <p>The recipes build on each other: recipe 1 creates the data used by recipes 2 to 10, and the names of the fitted models &#40;<code>res</code>, <code>mr</code>, <code>by_alloc</code>&#41; are reused later.</p>
 <p>The data are three sets from Metadat.jl: the 13 BCG vaccine trials &#40;<code>dat.bcg</code>, counts of tuberculosis cases&#41;, nine studies of specialist stroke care &#40;<code>dat.normand1999</code>, means and standard deviations of the length of hospital stay&#41; and 100 effect sizes from 17 studies on the association between recidivism and mental health &#40;<code>dat.assink2016</code>&#41;.</p>
 <h2 id="setup">Setup</h2>
-<pre class="code"><code class="language-julia"># Fifteen short recipes for common meta-analysis tasks, each a few lines
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Fifteen short recipes for common meta-analysis tasks, each a few lines
 using Metafor, Metadat, DataFrames
 using Metafor: forest_trace, funnel_trace, addpoly_rma, render_trace
 
@@ -127,6 +127,9 @@ estimate      se     zval    pval    ci.lb    ci.ub
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 # pred
+
+  pred ci.lb ci.ub pi.lb pi.ub 
+ 0.489 0.344 0.696 0.155 1.549 
 
   pred ci.lb ci.ub pi.lb pi.ub 
  0.489 0.344 0.696 0.155 1.549</code></pre>
@@ -188,7 +191,10 @@ estimate      se     zval    pval    ci.lb    ci.ub
  -0.7452  0.1860  -4.0057  &lt;.0001  -1.1098  -0.3806  *** 
 
 ---
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</code></pre>
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+  pred ci.lb ci.ub pi.lb pi.ub 
+ 0.475 0.330 0.683 0.144 1.570</code></pre>
 <h2 id="6-test-moderators-and-predict-at-chosen-values">6. Test moderators and predict at chosen values</h2>
 <p>Moderators go into <code>mods</code> as a formula. The omnibus test of the two slopes is requested with <code>btt</code>. <code>predict</code> with <code>newmods</code> gives the expected effect at chosen values: one row per scenario, one column per moderator, in the order of the formula. At latitude 20 the predicted risk ratio is 0.71, at latitude 40 it is 0.40.</p>
 <pre class="code"><code class="language-julia"># 6. Test moderators and predict at chosen values &#40;latitude 20 and 40 degrees, year 1970&#41;
@@ -224,7 +230,14 @@ year       0.0019   0.0147   0.1299  0.8966   -0.0269   0.0307
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
+Test of Moderators &#40;coefficients 2:3&#41;:
+QM&#40;df &#61; 2&#41; &#61; 12.2043, p-val &#61; 0.0022
+
 # pred_mr
+
+    pred  ci.lb  ci.ub  pi.lb  pi.ub 
+1 0.7062 0.5149 0.9686 0.3421 1.4579 
+2 0.4033 0.2956 0.5502 0.1958 0.8306 
 
     pred  ci.lb  ci.ub  pi.lb  pi.ub 
 1 0.7062 0.5149 0.9686 0.3421 1.4579 
@@ -332,6 +345,13 @@ estimate      se     zval    pval    ci.lb    ci.ub
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 # lrt
+
+        df     AIC     BIC    AICc   logLik    LRT   pval       QE  tau^2 
+Full     3 21.3713 23.0662 24.0380  -7.6857                30.7331 0.0344 
+Reduced  2 29.3302 30.4601 30.5302 -12.6651 9.9588 0.0016 152.2330 0.2800 
+             R^2 
+Full             
+Reduced 87.7302&#37; 
 
         df     AIC     BIC    AICc   logLik    LRT   pval       QE  tau^2 
 Full     3 21.3713 23.0662 24.0380  -7.6857                30.7331 0.0344 
@@ -453,7 +473,7 @@ assink &#61; DataFrame&#40;Metadat.dat_assink2016&#40;&#41;&#41;
 es_a &#61; escalc&#40;&quot;GEN&quot;; yi &#61; :yi, vi &#61; :vi, data &#61; assink&#41;   # mark yi and vi as effect sizes and variances
 agg &#61; aggregate&#40;es_a; cluster &#61; assink.study, rho &#61; 0.6&#41;
 res_agg &#61; rma&#40;agg.yi, agg.vi&#41;
-println&#40;size&#40;assink, 1&#41;, &quot; &quot;, length&#40;agg.yi&#41;&#41;   # Metafor and DataFrames both export nrow, so size&#40;&#41; is used here</code></pre>
+println&#40;size&#40;assink, 1&#41;, &quot; &quot;, length&#40;agg.yi&#41;&#41;</code></pre>
 <h4>Output</h4>
 <p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>
 <pre class="code"><code># res_agg
@@ -488,20 +508,19 @@ println&#40;first&#40;asdf&#40;wide&#41;, 2&#41;&#41;</code></pre>
 <h4>Output</h4>
 <p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>
 <pre class="code"><code>4×13 DataFrame
- Row │ trial     author            year      tpos      tneg      cpos      cneg      ablat     alloc    study   group   out1      out2
-     │ Float64?  String?           Float64?  Float64?  Float64?  Float64?  Float64?  Float64?  String?  String  String  Float64?  Float64?
-─────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-   1 │      1.0  Aronson             1948.0       4.0     119.0      11.0     128.0      44.0  random   1       1            4.0     119.0
-   2 │      1.0  Aronson             1948.0       4.0     119.0      11.0     128.0      44.0  random   1       2           11.0     128.0
-   3 │      2.0  Ferguson &amp; Simes    1949.0       6.0     300.0      29.0     274.0      55.0  random   2       1            6.0     300.0
-   4 │      2.0  Ferguson &amp; Simes    1949.0       6.0     300.0      29.0     274.0      55.0  random   2       2           29.0     274.0
-
+ Row │ trial   author            year    tpos    tneg    cpos    cneg    ablat   alloc    study   group   out1    out2
+     │ Int64?  String?           Int64?  Int64?  Int64?  Int64?  Int64?  Int64?  String?  String  String  Int64?  Int64?
+─────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │      1  Aronson             1948       4     119      11     128      44  random   1       1            4     119
+   2 │      1  Aronson             1948       4     119      11     128      44  random   1       2           11     128
+   3 │      2  Ferguson &amp; Simes    1949       6     300      29     274      55  random   2       1            6     300
+   4 │      2  Ferguson &amp; Simes    1949       6     300      29     274      55  random   2       2           29     274
 2×19 DataFrame
- Row │ trial     author            year      tpos      tneg      cpos      cneg      ablat     alloc    study   group.1  out1.1    out2.1    group.2  out1.2    out2.2    id     comp     design
-     │ Float64?  String?           Float64?  Float64?  Float64?  Float64?  Float64?  Float64?  String?  String  String   Float64?  Float64?  String   Float64?  Float64?  Int64  String?  String?
-─────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-   1 │      1.0  Aronson             1948.0       4.0     119.0      11.0     128.0      44.0  random   1       1             4.0     119.0  2            11.0     128.0      1  1-2      1-2
-   2 │      2.0  Ferguson &amp; Simes    1949.0       6.0     300.0      29.0     274.0      55.0  random   2       1             6.0     300.0  2            29.0     274.0      2  1-2      1-2</code></pre>
+ Row │ trial   author            year    tpos    tneg    cpos    cneg    ablat   alloc    study   group.1  out1.1  out2.1  group.2  out1.2  out2.2  id     comp     design
+     │ Int64?  String?           Int64?  Int64?  Int64?  Int64?  Int64?  Int64?  String?  String  String   Int64?  Int64?  String   Int64?  Int64?  Int64  String?  String?
+─────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   1 │      1  Aronson             1948       4     119      11     128      44  random   1       1             4     119  2            11     128      1  1-2      1-2
+   2 │      2  Ferguson &amp; Simes    1949       6     300      29     274      55  random   2       1             6     300  2            29     274      2  1-2      1-2</code></pre>
 <h2 id="14-export-a-table-of-results">14. Export a table of results</h2>
 <p>Collect what you want to report in a data frame and write it with the usual tool of the language: <code>write.csv</code> or a delimited-file writer. The file can then go into a manuscript table or a supplementary file.</p>
 <pre class="code"><code class="language-julia"># 14. Export a table of results to a CSV file &#40;DelimitedFiles is a standard library; CSV.jl works as well&#41;
@@ -533,17 +552,13 @@ render_trace&#40;f.rec.calls; file &#61; &quot;funnel_Julia.png&quot;, size &#61
 <ul>
 <li><p>Julia: <code>DataFrame&#40;es&#41;</code> on the result of <code>escalc</code> raises an error &#40;the effect size object is not a Tables.jl table&#41;, so the recipes take <code>es.yi</code> and <code>es.vi</code>.</p>
 </li>
-<li><p>Julia: <code>Metafor</code> and <code>DataFrames</code> both export a function called <code>nrow</code>, so a bare <code>nrow&#40;df&#41;</code> is ambiguous when both are loaded. Use <code>size&#40;df, 1&#41;</code> or <code>DataFrames.nrow&#40;df&#41;</code>.</p>
-</li>
 <li><p>The values are the same.</p>
 </li>
 <li><p>Julia: <code>aggregate</code> needs an effect size object &#40;where the method belongs to the <code>escalc</code> class&#41;. A plain Julia DataFrame is rejected with an error.</p>
 </li>
 </ul>
 </li>
-<li><p>Not yet available: nothing needed for these recipes is missing from the Julia version.</p>
-</li>
-<li><p>The Julia figures need CairoMakie.</p>
+<li><p>Not yet available: nothing needed for these recipes is missing from the Julia version. The Julia figures need CairoMakie.</p>
 </li>
 </ul>
 <h2 id="source-of-the-idea">Source of the idea</h2>

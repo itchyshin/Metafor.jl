@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,17 +75,17 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="verification.html">Verification</a> lists what was compared.</p>
 <h1>Datasets: the metadat data in Julia</h1><p class="check-badge">Checked against R metafor 5.3-4: 27 values, largest difference 2.9e-11 (tolerance 1.0e-6). <a href="r-check/datasets.html">Details</a></p><h2 id="description">Description</h2>
-<p>The examples on this site use published meta-analytic datasets from the metadat collection (version 1.6.0). The Julia package ships 110 of the 114 datasets of that collection and reads them with <code>load_dataset</code>, under the names the collection uses. The four that are not shipped are <code>dat.crede2010</code>, <code>dat.hannum2020</code>, <code>dat.landenberger2005</code> and <code>dat.lopez2019</code> (their source rights are doubtful). The counts, tables and figures further down describe all 114 datasets; they were made with Metadat.jl, a separate data package that is not part of metafor for Julia. This page shows how to list and load them in Julia, counts the contents of the collection, lists every dataset with its size, and draws one summary figure for each of three datasets with different layouts: counts in 2x2 tables &#40;<code>dat.bcg</code>&#41;, ready-made effect sizes &#40;<code>dat.konstantopoulos2011</code>&#41; and one row per treatment arm &#40;<code>dat.senn2013</code>&#41;.</p>
+<p>metafor for Julia includes 110 data sets from metadat (version 1.6.0), a data package for R, which is distributed under GPL version 2 or later. <code>load_dataset</code> reads them, under the names that collection uses. The metadat collection has 114. The four that are not shipped are <code>dat.crede2010</code>, <code>dat.hannum2020</code>, <code>dat.landenberger2005</code> and <code>dat.lopez2019</code>. The counts, tables and figures further down describe all 114 datasets; they were made with Metadat.jl, a separate data package that is not part of metafor for Julia. This page shows how to list and load them in Julia, counts the contents of the collection, lists every dataset with its size, and draws one summary figure for each of three datasets with different layouts: counts in 2x2 tables &#40;<code>dat.bcg</code>&#41;, ready-made effect sizes &#40;<code>dat.konstantopoulos2011</code>&#41; and one row per treatment arm &#40;<code>dat.senn2013</code>&#41;.</p>
 <h2 id="loading-a-dataset">Loading a dataset</h2>
 <table class="ref"><tr><th align="right"></th><th align="right">Julia</th></tr><tr><td align="right">One dataset</td><td align="right"><code>DataFrame&#40;Metadat.dat_bcg&#40;&#41;&#41;</code> or <code>DataFrame&#40;Metadat.load&#40;&quot;dat.bcg&quot;&#41;&#41;</code></td></tr><tr><td align="right">What you get</td><td align="right">a named tuple of column vectors, which <code>DataFrame</code> accepts</td></tr><tr><td align="right">All names</td><td align="right"><code>Metadat.datasets&#40;&#41;</code> &#40;names, titles, kinds&#41;</td></tr><tr><td align="right">Help text</td><td align="right"><code>Metadat.info&#40;&quot;dat.bcg&quot;&#41;</code></td></tr><tr><td align="right">Missing value</td><td align="right"><code>missing</code></td></tr><tr><td align="right">Categorical column (factor)</td><td align="right">strings; the levels are returned by <code>Metadat.levels</code></td></tr></table>
-<p>These rows were checked by running the calls. Julia accepts <code>&quot;dat.bcg&quot;</code> and <code>&quot;dat_bcg&quot;</code> &#40;and the function <code>dat_bcg&#40;&#41;</code>&#41; but not the short name <code>&quot;bcg&quot;</code>, which raises an error.</p>
+<p>These rows were checked by running the calls. <code>Metadat.load</code> accepts <code>&quot;dat.bcg&quot;</code> and <code>&quot;dat_bcg&quot;</code> &#40;and there is a function <code>dat_bcg&#40;&#41;</code>&#41; but not the short name <code>&quot;bcg&quot;</code>, which raises an error.</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li><p>List the dataset names and count them.</p>
@@ -100,7 +100,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># The metadat datasets: count them, describe each one, and draw three summary figures
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># The metadat datasets: count them, describe each one, and draw three summary figures
 using Metafor, Metadat, DataFrames
 
 # 1. Names of all datasets in the Metadat package
@@ -111,7 +111,7 @@ println&#40;length&#40;nms&#41;&#41;
 isnum&#40;col&#41; &#61; nonmissingtype&#40;eltype&#40;col&#41;&#41; &lt;: Real
 function describe_frame&#40;d::DataFrame&#41;
     total &#61; sum&#40;&#40;sum&#40;Float64, skipmissing&#40;c&#41;; init &#61; 0.0&#41; for c in eachcol&#40;d&#41; if isnum&#40;c&#41;&#41;; init &#61; 0.0&#41;
-    &#40;rows &#61; size&#40;d, 1&#41;, cols &#61; size&#40;d, 2&#41;,   # size&#40;&#41; because Metafor and DataFrames both export nrow
+    &#40;rows &#61; size&#40;d, 1&#41;, cols &#61; size&#40;d, 2&#41;,
      missing &#61; sum&#40;count&#40;ismissing, c&#41; for c in eachcol&#40;d&#41;&#41;, total &#61; total, trees &#61; 0&#41;
 end
 describe_part&#40;x::AbstractString&#41; &#61; &#40;rows &#61; 0, cols &#61; 0, missing &#61; 0, total &#61; 0.0, trees &#61; 1&#41;   # a phylogenetic tree &#40;Newick text&#41;
@@ -187,8 +187,6 @@ forest&#40;pairs_df.yi; vi &#61; pairs_df.vi, slab &#61; pairs_df.study, ilab &#
 <h2 id="notes">Notes</h2>
 <ul>
 <li><p>Not yet available in the <code>load_dataset</code> function of the Julia metafor package: <code>dat.crede2010</code>, <code>dat.hannum2020</code>, <code>dat.landenberger2005</code>, <code>dat.lopez2019</code> &#40;tested; each call raises an error&#41;. Load them from Metadat.jl instead, as shown above.</p>
-</li>
-<li><p>Julia: <code>Metafor</code> and <code>DataFrames</code> both export <code>nrow</code>, so the snippet uses <code>size&#40;d, 1&#41;</code>.</p>
 </li>
 <li><p><code>forest</code> and <code>funnel</code> save a figure when you pass <code>file &#61; &quot;name.png&quot;</code> and CairoMakie is loaded.</p>
 </li>

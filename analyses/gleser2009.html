@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,15 +75,15 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Several treatments against one control: correlated effects and a block-diagonal covariance matrix</p><h1>Several treatments against one control: correlated effects and a block-diagonal covariance matrix</h1><p class="check-badge">Checked against R metafor 5.3-4: 76 values, largest difference 3.7e-14 (tolerance 1.0e-6). <a href="../r-check/analyses/gleser2009.html">Details</a></p><h2 id="description">Description</h2>
 <p>Some trials compare more than one treatment with the same control group. The two treatment-versus-control effects from such a trial are not independent, because they share the control arm and its sampling error. Treating them as independent double-counts the control group and understates the standard error of the pooled effect. Gleser and Olkin &#40;2009&#41; describe the remedy: write down the covariance between the shared-control effects, assemble a full sampling variance-covariance matrix that is block-diagonal across trials, and fit a model that uses the whole matrix. This page does that with <code>escalc</code>, <code>bldiag</code> and <code>rma.mv</code> for four effect measures: the risk difference &#40;<code>RD</code>&#41;, the log risk ratio &#40;<code>RR</code>&#41;, the log odds ratio &#40;<code>OR</code>&#41; and the arcsine difference &#40;<code>AS</code>&#41;.</p>
-<p>The data are eight treatment-versus-control contrasts from six invented trials &#40;events and group sizes; typed into the scripts, not taken from any publication&#41;. Trials 1 to 4 each compare one treatment &#40;A or B&#41; with a control. In trials 5 and 6 both treatments are compared with the same control arm, so each contributes two correlated rows.</p>
+<p>The data are eight treatment-versus-control contrasts from six invented trials &#40;events and group sizes; typed into the code, not taken from any publication&#41;. Trials 1 to 4 each compare one treatment &#40;A or B&#41; with a control. In trials 5 and 6 both treatments are compared with the same control arm, so each contributes two correlated rows.</p>
 <p>For two contrasts <code>treatment minus control</code> that share a control arm with <code>ci</code> events among <code>n2i</code> participants, the covariance between the two effects is the sampling variance of the control term alone:</p>
 <table class="ref"><tr><th align="right">Measure</th><th align="right">Covariance between the two effects</th></tr><tr><td align="right"><code>RD</code></td><td align="right"><code>ci &#40;n2i - ci&#41; / n2i^3</code></td></tr><tr><td align="right"><code>RR</code></td><td align="right"><code>1 / ci - 1 / n2i</code></td></tr><tr><td align="right"><code>OR</code></td><td align="right"><code>1 / ci &#43; 1 / &#40;n2i - ci&#41;</code></td></tr><tr><td align="right"><code>AS</code></td><td align="right"><code>1 / &#40;4 n2i&#41;</code></td></tr></table>
 <p>&#40;These come from the usual large-sample variance formulas of each measure, applied to the control group only.&#41; The covariance matrix <code>V</code> is built with one small matrix per trial and <code>bldiag</code>. Three models are then fitted with <code>rma.mv</code>: a common-effect model &#40;fixed effects, intercept only&#41;, a fixed-effects model with a treatment indicator &#40;so the second coefficient is B minus A&#41;, and a random-effects model with one random intercept per trial.</p>
@@ -149,6 +149,20 @@ println&#40;fits&#91;&quot;OR&quot;&#93;&#91;&quot;common&quot;&#93;&#41;</code>
 <p>The eight log odds ratios with 95&#37; intervals &#40;red: treatment A, blue: treatment B; the dashed line is the common-effect estimate&#41;. Rows from trials 5 and 6 share a control group.</p>
 <p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-gleser2009/fig_gleser2009_Julia.png" alt="Log odds ratios of the eight contrasts, Julia" /></p>
 <p>The R version of this analysis, with its own figure, is on the <a href="https://www.metafor-project.org/doku.php/analyses:gleser2009">metafor project page</a>.</p>
+<p>Each figure script continues from the code shown above for that language: run it in the same session. It writes the picture to the current folder.</p>
+<h3>Julia figure script</h3>
+<pre class="code"><code class="language-julia">using CairoMakie
+es &#61; escalc&#40;&quot;OR&quot;; ai &#61; dat.ai, n1i &#61; dat.n1i, ci &#61; dat.ci, n2i &#61; dat.n2i, data &#61; dat&#41;
+yi &#61; Float64.&#40;es.yi&#41;; se &#61; sqrt.&#40;Float64.&#40;es.vi&#41;&#41;
+lab &#61; &#91;&quot;Trial &#36;&#40;s&#41;, &#36;&#40;t&#41; vs control&quot; for &#40;s, t&#41; in zip&#40;dat.study, dat.trt&#41;&#93;
+col &#61; &#91;t &#61;&#61; &quot;A&quot; ? :firebrick : :steelblue for t in dat.trt&#93;
+y &#61; collect&#40;length&#40;yi&#41;:-1:1&#41;
+fig &#61; Figure&#40;size &#61; &#40;1050, 750&#41;&#41;
+ax &#61; Axis&#40;fig&#91;1, 1&#93;; title &#61; &quot;Treatment-versus-control contrasts&quot;, xlabel &#61; &quot;Log odds ratio&quot;, yticks &#61; &#40;y, lab&#41;&#41;
+rangebars&#33;&#40;ax, y, yi .- 1.96 .* se, yi .&#43; 1.96 .* se; direction &#61; :x, color &#61; col&#41;
+scatter&#33;&#40;ax, yi, y; color &#61; col&#41;
+vlines&#33;&#40;ax, &#91;first&#40;fits&#91;&quot;OR&quot;&#93;&#91;&quot;common&quot;&#93;.beta&#41;&#93;; linestyle &#61; :dash, color &#61; :black&#41;; vlines&#33;&#40;ax, &#91;0.0&#93;; color &#61; :grey&#41;
+save&#40;&quot;fig_gleser2009_Julia.png&quot;, fig&#41;</code></pre>
 <h2 id="how-to-read-this">How to read this</h2>
 <p>Treatment A and B share a control group in some trials, so their effects are correlated; the covariance for trial 5 on the log odds ratio scale is 0.0375, against variances of about 0.104. The pooled effect is -0.596 &#40;standard error 0.117&#41;: the event is less likely in treated groups, and the other three scales point the same way. B minus A is -0.221 &#40;p &#61; 0.243&#41;, but only two of the six trials have both treatments, so this says little about whether the treatments differ. The between-trial variance is estimated as zero on all four scales, so the random-effects and common-effect results coincide.</p>
 <p>For Wolfgang Viechtbauer&#39;s own explanation of this analysis, see <a href="https://www.metafor-project.org/doku.php/analyses:gleser2009">his page on the metafor project site</a>.</p>

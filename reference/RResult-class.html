@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,15 +75,15 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Type</p>
 <h1><code>RResult</code></h1>
-<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.RResult" href="#Metafor.RResult"><code>Metafor.RResult</code></a><span class="docstring-category">Type</span><a class="docstring-source" href="https://github.com/itchyshin/Metafor.jl/blob/6f996841c1a0d74a0c45f3e6196cefbc4cda176a/src/port/show_r.jl#L180-L191" title="The definition in the package source on GitHub">source</a></header><div class="docstring-body"><pre class="sig" id="julia-methods">RResult</pre></div></article>
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.RResult" href="#Metafor.RResult"><code>Metafor.RResult</code></a><span class="docstring-category">Type</span><a class="docstring-source" href="https://github.com/itchyshin/Metafor.jl/blob/parity/metafor-5.3-4/src/port/show_r.jl#L203-L214" title="The definition in the package source on GitHub">source</a></header><div class="docstring-body"><pre class="sig" id="julia-methods">RResult</pre></div></article>
 <div class="plainbox has-title"><header class="admonition-header">In plain words</header><p>The general container behind the result types listed below (<code>TrimfillRma</code>, <code>RobustRma</code>, <code>RegtestResult</code> and so on). It is a lookup table (a Julia <code>AbstractDict</code>) whose keys are R's element names: <code>r["se.k0"]</code>, or as a property with the dot written as an underscore, <code>r.se_k0</code>. When R's object extends a fitted model (trimfill, robust), the fields of that model can be read the same way, for example <code>r.beta</code>. Typing the name of the object in the REPL shows the text R's <code>print()</code> would write. You do not create these objects yourself.</p></div>
 <h2 id="documentation">Documentation</h2>
 <article class="docstring"><header class="docstring-header"><a class="docstring-binding" href="#Metafor.RResult"><code>Metafor.RResult</code></a><span class="docstring-category">Type</span></header><div class="docstring-body"><pre><code>RResult&#123;C&#125; &lt;: AbstractDict&#123;String,Any&#125;</code></pre>

@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,15 +75,15 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a></p><h1>Multilevel meta-analysis with a known sampling covariance matrix</h1><p class="check-badge">Checked against R metafor 5.3-4: 25 values, largest difference 2.2e-10 (tolerance 1.0e-6). <a href="../r-check/analyses/multilevel-vcalc.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a></p><h1>Multilevel meta-analysis with a known sampling covariance matrix</h1><p class="check-badge">Checked against R metafor 5.3-4: 25 values, largest difference 5.0e-13 (tolerance 1.0e-6). <a href="../r-check/analyses/multilevel-vcalc.html">Details</a></p><h2 id="description">Description</h2>
 <p>Many studies report several effect sizes, so the effect sizes are not independent. A multilevel model for such data has two random effects: one for studies &#40;the among-study variance&#41; and one for each effect size &#40;the within-study variance&#41;. On top of that, effect sizes from the same study have sampling errors that are correlated, and the sampling variances are known. The usual approach, described for the glmmTMB R package by Williams, McGillycuddy, Brooks, Bolker, Mizuno, Yang, Viechtbauer, Warton and Nakagawa &#40;2026, Research Synthesis Methods, doi 10.1017/rsm.2026.10128&#41;, first builds an approximate sampling variance-covariance matrix from the known sampling variances and an assumed within-study correlation of 0.6, then fits the two random effects around it. In metafor this is <code>vcalc</code> followed by <code>rma.mv</code> with <code>random &#61; list&#40;~ 1 | study, ~ 1 | id&#41;</code>.</p>
-<p>The data are simulated here &#40;17 studies, 100 effect sizes, set.seed&#40;20260101&#41;; the generating script is <code>make_data.R</code> in this folder and the file is <code>sim-multilevel.csv</code>&#41;, with true overall mean 0.35, among-study variance 0.08, within-study variance 0.15 and within-study sampling correlation 0.6. No real data are used. The paper fits the same model to the published data set <code>dat.assink2016</code>; those values are quoted as text below, not shown as a table. The glmmTMB model of the paper is not shown, because there is no equivalent package in Julia here.</p>
+<p>The data are simulated here &#40;17 studies, 100 effect sizes, set.seed&#40;20260101&#41;; the file is <code>sim-multilevel.csv</code>&#41;, with true overall mean 0.35, among-study variance 0.08, within-study variance 0.15 and within-study sampling correlation 0.6. No real data are used. The paper fits the same model to the published data set <code>dat.assink2016</code>; those values are quoted as text below, not shown as a table. The glmmTMB model of the paper is not shown, because there is no equivalent package in Julia here.</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li><p>Read the simulated data &#40;columns <code>study</code>, <code>id</code>, <code>yi</code>, <code>vi</code>&#41;.</p>
@@ -98,6 +98,8 @@
 </li>
 </ol>
 <h3>Code</h3>
+<p>Data file for this code, to save in your working directory: <a href="../data/sim-multilevel.csv" download><code>sim-multilevel.csv</code></a></p>
+<p class="data-file">Download <a href="../assets/data/multilevel-vcalc/sim-multilevel.csv" download>sim-multilevel.csv</a> and save it in the folder you run the code from.</p>
 <pre class="code"><code class="language-julia"># Multilevel meta-analysis with a known sampling covariance matrix &#40;17 studies, 100 simulated effect sizes&#41;
 using Metafor
 
@@ -118,13 +120,14 @@ println&#40;fit.sigma2&#91;2&#93;&#41;   # within-study variance
 fit_f &#61; rma_mv&#40;dat.yi, VCV; random &#61; &#91;&quot;~ 1 | study&quot;, &quot;~ 1 | id&quot;&#93;, data &#61; dat, method &#61; &quot;REML&quot;,
                control &#61; Dict&#40;:REMLf &#61;&gt; false&#41;&#41;
 println&#40;logLik&#40;fit_f&#41;&#41;</code></pre>
+<p>These snippets run on their own once the package is installed and the file <code>sim-multilevel.csv</code> is in the working directory.</p>
 <h2 id="results">Results</h2>
 <h3>Output</h3>
 <p>The output below is what <code>show</code> prints for each fitted model and result object it creates, in order.</p>
-<pre class="code"><code>&#91;0.29521977373609726&#93; &#91;0.08137860936714483&#93; &#91;3.6277318576948674&#93; &#91;0.00028592197728323623&#93;
-0.0652523401815592
-0.10473798886721424
--51.74211847634478
+<pre class="code"><code>&#91;0.2952197737363099&#93; &#91;0.08137860937210449&#93; &#91;3.6277318574763866&#93; &#91;0.0002859219775251166&#93;
+0.0652523401948705
+0.10473798886775988
+-51.742118476344864
 # fit
 
 Multivariate Meta-Analysis Model &#40;k &#61; 100; method: REML&#41;

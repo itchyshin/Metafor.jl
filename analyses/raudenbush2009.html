@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,12 +75,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Analysis examples</a> / Estimators of between-study variance, Knapp-Hartung and robust inference</p><h1>Estimators of between-study variance, Knapp-Hartung and robust inference</h1><p class="check-badge">Checked against R metafor 5.3-4: 95 values, largest difference 5.7e-14 (tolerance 1.0e-6). <a href="../r-check/analyses/raudenbush2009.html">Details</a></p><h2 id="description">Description</h2>
 <p>A random-effects meta-analysis needs an estimate of the between-study variance τ², and the choice of estimator changes the pooled effect and its standard error. This page puts five estimators side by side on one data set, the 19 teacher-expectancy experiments in <code>dat.raudenbush1985</code> &#40;standardised mean differences <code>yi</code>, sampling variances <code>vi</code>, and the weeks of prior contact <code>weeks</code>&#41;, and then looks at three ways to test the effect of a moderator: the usual z-test, the Knapp-Hartung adjustment &#40;a t- or F-test with an adjusted variance&#41; and cluster-robust &#40;sandwich&#41; standard errors. It finishes with prediction intervals and BLUPs.</p>
 <p>The page is an original write-up, inspired by the treatment of these data in the metafor project&#39;s worked examples &#40;see the credit line at the end&#41;. A companion page covers the REML fit, predictions and plot in more detail.</p>
@@ -98,7 +98,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Teacher expectancy data &#40;19 studies&#41;: estimators of tau^2, Knapp-Hartung test, robust inference, prediction
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Teacher expectancy data &#40;19 studies&#41;: estimators of tau^2, Knapp-Hartung test, robust inference, prediction
 using Metafor, Metadat
 
 d &#61; Metadat.dat_raudenbush1985&#40;&#41;   # named tuple: yi, vi, weeks of prior contact

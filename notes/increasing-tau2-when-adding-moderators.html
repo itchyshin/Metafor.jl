@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,14 +75,14 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / When τ² goes up after adding a moderator</p><h1>When τ² goes up after adding a moderator</h1><p class="check-badge">Checked against R metafor 5.3-4: 29 values, largest difference 1.8e-13 (tolerance 1.0e-6). <a href="../r-check/notes/increasing-tau2-when-adding-moderators.html">Details</a></p><h2 id="description">Description</h2>
-<p>In a meta-regression the estimate of τ² is the leftover, residual heterogeneity after the moderators have been accounted for. People often expect that adding a moderator can only lower it, and are surprised, sometimes alarmed, when it goes up. This page shows that this can happen with perfectly ordinary data, explains why it is not a bug, and gives the numbers that tell you what the moderator did. We use two examples: 48 trials of writing-to-learn interventions with school grade level as the moderator &#40;data set <code>dat.bangertdrowns2004</code> from Metadat.jl; rows not shown&#41; and a table of eight invented studies written out in the scripts, where the effect is easy to see.</p>
+<p>In a meta-regression the estimate of τ² is the leftover, residual heterogeneity after the moderators have been accounted for. People often expect that adding a moderator can only lower it, and are surprised, sometimes alarmed, when it goes up. This page shows that this can happen with perfectly ordinary data, explains why it is not a bug, and gives the numbers that tell you what the moderator did. We use two examples: 48 trials of writing-to-learn interventions with school grade level as the moderator &#40;data set <code>dat.bangertdrowns2004</code> from Metadat.jl; rows not shown&#41; and a table of eight invented studies written out in the code, where the effect is easy to see.</p>
 <p>We run everything and check that the two agree.</p>
 <h2 id="steps">Steps</h2>
 <ol>
@@ -98,7 +98,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Why the residual tau^2 can go up when a moderator is added
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Why the residual tau^2 can go up when a moderator is added
 using Metafor, Metadat
 
 # Part 1: writing-intervention trials &#40;48 studies&#41;, grade level &#40;1 to 4&#41; as a moderator

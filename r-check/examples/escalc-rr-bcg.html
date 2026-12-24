@@ -24,7 +24,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -76,12 +76,12 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="../../examples/index.html">Examples</a> / <a href="../../examples/escalc-rr-bcg.html">Turning the 13 BCG vaccine trials' 2x2 counts into one effect size per trial</a> / numbers checked against R</p>
 <h1>Numbers checked against R: Turning the 13 BCG vaccine trials' 2x2 counts into one effect size per trial</h1>
 <p>This page is for readers who want to see how closely metafor for Julia matches R. The lesson <a href="../../examples/escalc-rr-bcg.html">Turning the 13 BCG vaccine trials' 2x2 counts into one effect size per trial</a> shows the Julia code and output; this page adds the R code, the R output and the comparison table.</p>
@@ -90,11 +90,11 @@
 <div class="plainbox has-title"><header class="admonition-header">In plain words</header><p>Each trial counted how many vaccinated and unvaccinated people did and did not get tuberculosis. escalc turns those four counts into one number per trial (the log risk ratio) plus a measure of how uncertain it is. This is the first step before any meta-analysis.</p><p><strong>Terms used on this page.</strong></p><ul class="gloss-list"><li><strong>yi</strong> is the effect size of each study and <strong>vi</strong> its sampling variance (how uncertain that study's estimate is; smaller means more precise).</li><li>A <strong>risk ratio</strong> compares the chance of the event (here tuberculosis) in two groups. It is analysed on the log scale: a log risk ratio below 0 means a risk ratio below 1, that is fewer cases in the vaccinated group.</li><li><strong>Absolute difference</strong> is |Julia value minus R value|; a very small number means the two agree to nearly every digit. Where R printed a value to only 2 or 4 decimals, the difference can be much larger because it is R's rounding; the page says so for those rows.</li></ul></div>
 <p class="lead">Each trial reports vaccinated and control counts with and without tuberculosis. escalc turns the four counts into a log risk ratio (yi) and its sampling variance (vi). The example loads the data the way a user would and shows only the resulting yi and vi.</p>
 <p>R functions: <code>escalc(measure=&quot;RR&quot;, ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)</code></p>
-<h2 id="data">Data</h2><p>dat.bcg comes from the R package metadat (version 1.6.0) in your own installation; no data are bundled here, and no rows are printed on this page. In R, export it once with write.csv(metadat::dat.bcg, 'export/dat.bcg.csv', row.names = FALSE). Julia: read_metadat(&quot;dat.bcg&quot;; dir=&quot;export&quot;).</p>
-<p class="note">No dataset rows are shown or bundled on this site. The code loads the data the way you would, and only results are shown. The export steps are explained once under <a href="../../examples/index.html#getting-the-data">Getting the data</a> on the Examples page.</p>
+<h2 id="data">Data</h2><p>The data are the BCG vaccine trials, dat.bcg, from the metadat collection (13 trials). Metafor comes with this data set: in Julia, load_dataset(&quot;dat.bcg&quot;) returns it as a DataFrame. No data rows are printed on this page.</p>
+<p class="note">No dataset rows are shown or bundled on this site. The code loads the data the way you would, and only results are shown. The loading steps are explained once under <a href="../../examples/index.html#getting-the-data">Getting the data</a> on the Examples page.</p>
 <h2 id="julia-code">Julia code</h2><pre class="code">using Metafor, Printf
 
-bcg = read_metadat(&quot;dat.bcg&quot;; dir=&quot;export&quot;)
+bcg = load_dataset(&quot;dat.bcg&quot;)
 dat = escalc(&quot;RR&quot;; ai=bcg.tpos, bi=bcg.tneg, ci=bcg.cpos, di=bcg.cneg)
 
 println(&quot;     yi      vi&quot;)
@@ -106,7 +106,7 @@ end
 library(metadat)
 dat &lt;- escalc(measure=&quot;RR&quot;, ai=tpos, bi=tneg, ci=cpos, di=cneg, data=dat.bcg)
 print(dat[, c(&quot;yi&quot;, &quot;vi&quot;)], digits=4)</pre>
-<p class="gloss"><code>read_metadat</code> loads a CSV file that you export once from R's metadat package; <code>escalc("RR"; ai, bi, ci, di)</code> asks for the log risk ratio from the four cell counts of each 2x2 table (events and non-events in the vaccinated group, then in the control group).</p>
+<p class="gloss"><code>load_dataset</code> loads a data set of the metadat collection that comes with Metafor (no R needed); <code>escalc("RR"; ai, bi, ci, di)</code> asks for the log risk ratio from the four cell counts of each 2x2 table (events and non-events in the vaccinated group, then in the control group).</p>
 <h2 id="output">Output</h2>
 <h3>Julia</h3>
 <pre class="out">     yi      vi
@@ -172,7 +172,7 @@ print(dat[, c(&quot;yi&quot;, &quot;vi&quot;)], digits=4)</pre>
 </tbody></table>
 <h2 id="status">Status</h2>
 <div class="notice has-title"><header class="admonition-header">Partly measured</header><p>The values in the table were compared with R metafor 5.3-4 reference output (stored output of that version). It is not marked measured because: <br>- R was not run for this page: no R call was made, and the R output block is stored metafor 5.3-4 reference output (the installed R has metafor 5.0-1, so it could not reproduce it); the R column is not a re-run<br>- 2 item(s) are listed below as NOT VERIFIED</p><details><summary>Source of the R values, as recorded</summary><p>R metafor 5.3-4 reference output. The printed yi/vi table (4 digits) is the yi/vi columns of the printed escalc result; the full-precision yi and vi values come from the same 5.3-4 run. No R call was made for this page: the locally installed metafor is 5.0-1, not 5.3-4.</p></details></div>
-<div class="status-nv"><p><strong>NOT VERIFIED</strong> (not yet compared with R):</p><p class="small">Not verified (written NOT VERIFIED in the lists of the worked examples) means no comparison with R is on record for this output. Where a function was checked in one worked example, or in the R 5.3-4 cross-check on simulated data, its page says so, but that does not turn Not verified into a match label. It may well be right, but we cannot say so. It does not mean the result is wrong.</p><ul><li>A fresh run of R metafor 5.3-4 for this page: no R call was made and the installed R has metafor 5.0-1, so the R column is the stored 5.3-4 reference output, not a re-run. <span class="gloss">In plain words: R 5.3-4 was not re-run for this page; the R column is its stored output.</span></li><li>That the CSV export used here (from the installed metadat) is identical to the data behind the 5.3-4 reference output beyond the agreement of all computed quantities listed in the table. <span class="gloss">In plain words: it was not checked that the CSV you export is identical to the data behind the stored R numbers, beyond the agreement of the computed values in the table.</span></li></ul></div>
+<div class="status-nv"><p><strong>NOT VERIFIED</strong> (not yet compared with R):</p><p class="small">Not verified (written NOT VERIFIED in the lists of the worked examples) means no comparison with R is on record for this output. Where a function was checked in one worked example, or in the R 5.3-4 cross-check on simulated data, its page says so, but that does not turn Not verified into a match label. It may well be right, but we cannot say so. It does not mean the result is wrong.</p><ul><li>A fresh run of R metafor 5.3-4 for this page: no R call was made and the installed R has metafor 5.0-1, so the R column is the stored 5.3-4 reference output, not a re-run. <span class="gloss">In plain words: R 5.3-4 was not re-run for this page; the R column is its stored output.</span></li><li>That the CSV export used here (from the installed metadat) is identical to the data behind the 5.3-4 reference output beyond the agreement of all computed quantities listed in the table. <span class="gloss">In plain words: it was not checked that the data file you load is identical to the data behind the stored R numbers, beyond the agreement of the computed values in the table.</span></li></ul></div>
 <h2 id="notes">Notes</h2><details><summary>Technical notes, as recorded</summary><p>All 26 rows compare against R metafor 5.3-4 reference output at full precision. Maximum absolute difference over the 26 values: Julia 4.66e-15. The printed 4-digit tables match the R text. escalc has no iterative fit, so there is no control argument (threshold, maxiter) to set. The Julia block was run exactly as shown and its output is pasted unchanged. The R block is the equivalent call; the R reference printed the full data frame, and only the yi and vi columns are shown here.</p></details>
 <p class="small">Metafor.jl is GPL-2.0-only. metafor is by Wolfgang Viechtbauer (GPL (>= 2)); see the notice at the foot of the page.</p>
 

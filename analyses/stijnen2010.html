@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a> / Sparse event data: exact likelihoods in place of the normal approximation</p><h1>Sparse event data: exact likelihoods in place of the normal approximation</h1><p class="check-badge">Checked against R metafor 5.3-4: 143 values; 24 of them differ by more than the tolerance of 1.0e-6 (largest difference 1.9e-3), and the reason is recorded in the details. <a href="../r-check/analyses/stijnen2010.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Sparse event data: exact likelihoods in place of the normal approximation</p><h1>Sparse event data: exact likelihoods in place of the normal approximation</h1><p class="check-badge">Checked against R metafor 5.3-4: 124 values; 5 of them differ by more than the tolerance of 1.0e-6 (largest difference 2.2e-4), and the reason is recorded in the details. <a href="../r-check/analyses/stijnen2010.html">Details</a></p><h2 id="description">Description</h2>
 <p>The usual random-effects meta-analysis works in two steps. First each trial is reduced to an effect size and a sampling variance, for example a log odds ratio and its large-sample variance. Then the effect sizes are pooled as if each one were normally distributed with a known variance. With rare events this breaks down: a trial with no events in one arm needs a continuity correction before a log odds ratio exists, the variance is estimated badly, and the estimate and its variance are correlated. Stijnen, Hamza and Ozdemir &#40;2010, Statistics in Medicine, 29, 3046 to 3067&#41; describe one-step models that keep the random effects normal but replace the normal within-study model by the exact distribution of the counts: binomial for events out of patients, Poisson for events over person-time. These are generalized linear mixed models, fitted with <code>rma.glmm</code>.</p>
 <p>This page fits both kinds of model to two sets of trials of anti-infective catheters, taken from Metadat.jl:</p>
 <ul>
@@ -107,7 +107,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Sparse event data: approximate &#40;normal&#41; likelihood against exact &#40;binomial or Poisson&#41; likelihood
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Sparse event data: approximate &#40;normal&#41; likelihood against exact &#40;binomial or Poisson&#41; likelihood
 using Metafor
 using Metadat
 
@@ -154,10 +154,10 @@ println&#40;predict&#40;irr_el; transf &#61; exp&#41;&#41;</code></pre>
 <h3>Output</h3>
 <p>The output below is what <code>show</code> prints for each fitted model and result object it creates, in order.</p>
 <pre class="code"><code>PredictRma&#40;&#91;0.03586312040506151&#93;, &#91;NaN&#93;, &#91;0.02311987232027647&#93;, &#91;0.055233082145925545&#93;, &#91;0.0075063231836659&#93;, &#91;0.1546517699447651&#93;, &#91;&quot;&quot;&#93;, &quot;ML&quot;, &quot;z&quot;, true&#41;
-PredictRma&#40;&#91;0.029413595028130193&#93;, &#91;NaN&#93;, &#91;0.01798381119707501&#93;, &#91;0.04775443185934397&#93;, &#91;0.004804536342969106&#93;, &#91;0.1598280165360951&#93;, &#91;&quot;&quot;&#93;, &quot;ML&quot;, &quot;z&quot;, true&#41;
-PredictRma&#40;&#91;0.2584228803220633&#93;, &#91;NaN&#93;, &#91;0.12992522976764914&#93;, &#91;0.5140062880272079&#93;, &#91;0.04397029370464924&#93;, &#91;1.5188068909098538&#93;, &#91;&quot;&quot;&#93;, &quot;ML&quot;, &quot;z&quot;, true&#41;
-PredictRma&#40;&#91;4.058012096790482&#93;, &#91;NaN&#93;, &#91;2.5803213185115808&#93;, &#91;6.381942457924928&#93;, &#91;1.2320320722149758&#93;, &#91;13.366098617946125&#93;, &#91;&quot;&quot;&#93;, &quot;ML&quot;, &quot;z&quot;, true&#41;
-PredictRma&#40;&#91;0.6211147498270039&#93;, &#91;NaN&#93;, &#91;0.3897991308913666&#93;, &#91;0.9896982878604105&#93;, &#91;0.27100600286458293&#93;, &#91;1.4235239381226215&#93;, &#91;&quot;&quot;&#93;, &quot;ML&quot;, &quot;z&quot;, true&#41;
+PredictRma&#40;&#91;0.02941359496219224&#93;, &#91;NaN&#93;, &#91;0.017983812059054985&#93;, &#91;0.04775442942976101&#93;, &#91;0.004804536312223382&#93;, &#91;0.15982801677925906&#93;, &#91;&quot;&quot;&#93;, &quot;ML&quot;, &quot;z&quot;, true&#41;
+PredictRma&#40;&#91;0.25842279819811137&#93;, &#91;NaN&#93;, &#91;0.12987471659984343&#93;, &#91;0.5142058776097633&#93;, &#91;0.043963567164094414&#93;, &#91;1.5190383068615902&#93;, &#91;&quot;&quot;&#93;, &quot;ML&quot;, &quot;z&quot;, true&#41;
+PredictRma&#40;&#91;4.058012096551644&#93;, &#91;NaN&#93;, &#91;2.5803213369807287&#93;, &#91;6.381942411493711&#93;, &#91;1.2320320773936762&#93;, &#91;13.366098560189966&#93;, &#91;&quot;&quot;&#93;, &quot;ML&quot;, &quot;z&quot;, true&#41;
+PredictRma&#40;&#91;0.6211147499159966&#93;, &#91;NaN&#93;, &#91;0.38979913415330264&#93;, &#91;0.9896982798619752&#93;, &#91;0.2710060044991177&#93;, &#91;1.4235239299447582&#93;, &#91;&quot;&quot;&#93;, &quot;ML&quot;, &quot;z&quot;, true&#41;
 # plo_nn
 
 Random-Effects Model &#40;k &#61; 18; tau^2 estimator: ML&#41;
@@ -224,9 +224,9 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 Random-Effects Model &#40;k &#61; 17; tau^2 estimator: ML&#41;
 Model Type: Unconditional Model with Fixed Study Effects
 
-tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.3200
-tau &#40;square root of estimated tau^2 value&#41;:      0.5657
-I^2 &#40;total heterogeneity / total variability&#41;:   24.38&#37;
+tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.3198
+tau &#40;square root of estimated tau^2 value&#41;:      0.5655
+I^2 &#40;total heterogeneity / total variability&#41;:   24.37&#37;
 H^2 &#40;total variability / sampling variability&#41;:  1.32
 
 Tests for Heterogeneity:
@@ -236,7 +236,7 @@ LRT&#40;df &#61; 16&#41; &#61; 28.7359, p-val &#61; 0.0258
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -1.2371  0.2805  -4.4112  &lt;.0001  -1.7868  -0.6874  *** 
+ -1.2369  0.2804  -4.4111  &lt;.0001  -1.7865  -0.6873  *** 
 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
@@ -255,7 +255,7 @@ sigma^2 &#40;estimated amount of study level variability&#41;: 0.5212
 sigma &#40;square root of estimated sigma^2 value&#41;:        0.7219
 
 Tests for Heterogeneity:
-Wld&#40;df &#61; 16&#41; &#61; 12.9663, p-val &#61; 0.6752
+Wld&#40;df &#61; 16&#41; &#61; 12.9204, p-val &#61; 0.6786
 LRT&#40;df &#61; 16&#41; &#61; 28.4328, p-val &#61; 0.0281
 
 Model Results:
@@ -293,7 +293,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 Random-Effects Model &#40;k &#61; 17; tau^2 estimator: ML&#41;
 Model Type: Conditional Model with Exact Likelihood
 
-tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.6935 &#40;SE &#61; 0.6378&#41;
+tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.6935 &#40;SE &#61; 0.6399&#41;
 tau &#40;square root of estimated tau^2 value&#41;:      0.8327
 I^2 &#40;total heterogeneity / total variability&#41;:   41.13&#37;
 H^2 &#40;total variability / sampling variability&#41;:  1.70
@@ -305,7 +305,7 @@ LRT&#40;df &#61; 16&#41; &#61; 28.6093, p-val &#61; 0.0267
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub      
- -1.3532  0.3508  -3.8569  0.0001  -2.0408  -0.6655  *** 
+ -1.3532  0.3510  -3.8547  0.0001  -2.0412  -0.6651  *** 
 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
@@ -378,7 +378,7 @@ Model Type: Unconditional Model with Fixed Study Effects
 
 tau^2 &#40;estimated amount of total heterogeneity&#41;: 0.0956
 tau &#40;square root of estimated tau^2 value&#41;:      0.3092
-I^2 &#40;total heterogeneity / total variability&#41;:   21.24&#37;
+I^2 &#40;total heterogeneity / total variability&#41;:   21.23&#37;
 H^2 &#40;total variability / sampling variability&#41;:  1.27
 
 Tests for Heterogeneity:
@@ -388,7 +388,7 @@ LRT&#40;df &#61; 8&#41; &#61; 11.6018, p-val &#61; 0.1699
 Model Results:
 
 estimate      se     zval    pval    ci.lb    ci.ub    
- -0.4587  0.2248  -2.0404  0.0413  -0.8994  -0.0181  * 
+ -0.4588  0.2248  -2.0406  0.0413  -0.8994  -0.0181  * 
 
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
@@ -459,7 +459,7 @@ render_trace&#40;plot.trace; file &#61; joinpath&#40;@__DIR__, &quot;fig_forest_
 <p>With sparse counts the normal model and the exact models disagree. The normal model gives an odds ratio of 0.38 and tau2 &#61; 0, while the four exact models give 0.26 to 0.29 and tau2 between 0.32 and 0.73. The continuity correction for trials with a zero count pulls the per-trial odds ratios toward 1 and hides the between-trial variance. The exact models therefore give wider and more honest intervals. The same pattern appears, more weakly, for rate ratios &#40;0.69 under the normal model, about 0.62 under the exact ones&#41;.</p>
 <p>For Wolfgang Viechtbauer&#39;s own explanation of this analysis, see <a href="https://www.metafor-project.org/doku.php/analyses:stijnen2010">his page on the metafor project site</a>.</p>
 <h2 id="not-yet-available">Not yet available</h2>
-<p>Some options of these functions are not available yet in Julia. The list is under &quot;Not yet available&quot; on the <a href="../r-check/analyses/stijnen2010.html#not-yet-available">evidence page</a>.</p>
+<p>What differs from R in the Julia version of this page, or is not available yet, is listed under &quot;Not yet available&quot; on the <a href="../r-check/analyses/stijnen2010.html#not-yet-available">evidence page</a>.</p>
 <h2 id="credit">Credit</h2>
 <p>Inspired by the Stijnen et al. &#40;2010&#41; page of the metafor project wiki &#40;<a href="https://www.metafor-project.org/doku.php/analyses:stijnen2010">https://www.metafor-project.org/doku.php/analyses:stijnen2010</a>&#41;; see the original for the R version. The code, the figure and the text on this page were written for this project. The models are those of Stijnen, Hamza and Ozdemir &#40;2010&#41;, Statistics in Medicine, 29, 3046 to 3067.</p>
 <h2 id="licence-and-credit">Licence and credit</h2><p class="note">metafor for Julia is translated from R metafor by <strong>Wolfgang Viechtbauer</strong> (metafor 5.3-4, Copyright (C) Wolfgang Viechtbauer) and is licensed under <strong>GPL-2.0-only</strong> (metafor itself is GPL (>= 2)). R's results are the ground truth. The text, code and numbers on this page were written for this project; nothing is copied from the R project wiki. No dataset rows are shown, only results.</p>

@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Tips and notes</a> / Testing factors and linear combinations of coefficients</p><h1>Testing factors and linear combinations of coefficients</h1><p class="check-badge">Checked against R metafor 5.3-4: 70 values, largest difference 3.7e-13 (tolerance 1.0e-6). <a href="../r-check/notes/testing-factors-lincoms.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Tips and notes</a> / Testing factors and linear combinations of coefficients</p><h1>Testing factors and linear combinations of coefficients</h1><p class="check-badge">Checked against R metafor 5.3-4: 71 values, largest difference 3.7e-13 (tolerance 1.0e-6). <a href="../r-check/notes/testing-factors-lincoms.html">Details</a></p><h2 id="description">Description</h2>
 <p>When a meta-regression contains a categorical moderator, the individual coefficient tests answer narrow questions &#40;each level against the reference level&#41;. Most analyses need broader ones: does the factor as a whole matter, what is the mean of one level, how do two non-reference levels differ, and which pairs of levels differ at all? In metafor all of these are linear hypotheses about the coefficient vector, and <code>anova&#40;&#41;</code> tests any of them through its <code>btt</code> &#40;a set of coefficients tested jointly&#41; and <code>X</code> &#40;a matrix of linear combinations&#41; arguments. This page shows the pattern on the BCG vaccine trials with allocation method &#40;alternate, random, systematic&#41; as the factor, and also shows how to predict the mean of each level, how to build all pairwise comparisons with <code>pairmat&#40;&#41;</code>, how the Knapp and Hartung adjustment changes the tests, and how a permutation test of the omnibus hypothesis compares.</p>
 <p>The data come from <code>dat.bcg</code> &#40;Julia: <code>Metadat.dat_bcg&#40;&#41;</code>&#41;; 13 trials, with the counts used by <code>escalc</code> to form log risk ratios and the allocation method as a three-level factor. The rows are not shown here.</p>
 <h2 id="steps">Steps</h2>
@@ -102,7 +102,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Testing a factor and linear combinations of its coefficients: the BCG vaccine trials
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Testing a factor and linear combinations of its coefficients: the BCG vaccine trials
 using Metafor, Metadat
 
 bcg &#61; Metadat.dat_bcg&#40;&#41;
@@ -297,6 +297,7 @@ PermutestRmaUni&#40;random, iter&#61;1000, pval&#61;&#91;0.644, 0.45, 0.891&#93;
 <p>With <code>test &#61; &quot;knha&quot;</code> the tests use t and F distributions with 10 degrees of freedom &#40;k - p&#41; and a rescaled variance of the estimates, so standard errors and p values change but the point estimates do not. The omnibus test of the three means being equal to zero &#40;in the no-intercept model, <code>btt &#61; 1:3</code>&#41; becomes an F test.</p>
 <h3>Permutation test</h3>
 <p>With 13 trials and the allocation counts, there are 25740 distinct rearrangements of the labels, so the permutation test can be enumerated exactly &#40;<code>exact &#61; TRUE</code>&#41; rather than approximated by random draws.</p>
+<p>These are Monte Carlo estimates of the exact value above.</p>
 <h2 id="how-to-read-this">How to read this</h2>
 <p>The intercept &#40;-0.518&#41; is the mean log risk ratio for alternate allocation, and the other two coefficients are differences from it &#40;-0.448 for random, 0.089 for systematic&#41;. The omnibus test of the factor gives QM &#61; 1.77 &#40;p &#61; 0.41&#41;, so there is no evidence that allocation matters. The pairwise table adds the comparison the intercept model hides: systematic minus random is 0.537 &#40;p &#61; 0.22&#41;. Predicted level means and their intervals come from the same coefficients, and the prediction intervals are much wider because they include tau2. With the Knapp and Hartung adjustment the omnibus test of the three means being zero becomes an F test &#40;5.83, p &#61; 0.014&#41;. The exact permutation p value for the factor is 0.461.</p>
 <p>For Wolfgang Viechtbauer&#39;s own explanations, see the <a href="https://wviechtb.github.io/metafor/reference/index.html">R metafor function reference</a>.</p>

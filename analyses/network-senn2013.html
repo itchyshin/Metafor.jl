@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a> / Network meta-analysis from contrasts: glucose-lowering drugs</p><h1>Network meta-analysis from contrasts: glucose-lowering drugs</h1><p class="check-badge">Checked against R metafor 5.3-4: 86 values, largest difference 4.7e-8 (tolerance 1.0e-6). <a href="../r-check/analyses/network-senn2013.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Network meta-analysis from contrasts: glucose-lowering drugs</p><h1>Network meta-analysis from contrasts: glucose-lowering drugs</h1><p class="check-badge">Checked against R metafor 5.3-4: 86 values, largest difference 2.6e-13 (tolerance 1.0e-6). <a href="../r-check/analyses/network-senn2013.html">Details</a></p><h2 id="description">Description</h2>
 <p>A network meta-analysis compares more than two treatments at once. Trials that compare A with B and trials that compare B with C together say something about A against C, even if no trial compared them directly. The contrast-based form of the model needs three things: one row per comparison within a trial, a sampling covariance matrix that knows which rows share a trial arm, and a design matrix with &#43;1 and -1 marking the two treatments of each row &#40;<code>contrmat</code>&#41;. The model is then an ordinary <code>rma.mv</code> meta-regression without an intercept, with one coefficient per treatment against a common reference.</p>
 <p>This page uses <code>dat.senn2013</code> from Metadat.jl: 26 trials of 10 treatments &#40;9 drugs and placebo&#41; in people with type 2 diabetes, with the change in HbA1c &#40;in percentage points; lower is better&#41; as the outcome. One trial has three arms, so there are 27 contrasts and 15 different designs &#40;sets of treatments compared within a trial&#41;. The page builds the contrasts from the arm-level means, fits the consistency model, derives all pairwise comparisons from it, and asks in two ways whether direct and indirect evidence agree.</p>
 <h2 id="steps">Steps</h2>
@@ -160,8 +160,10 @@ lrt_inc
 
 # Forest plot of every treatment against placebo, best &#40;most negative&#41; first
 o &#61; sortperm&#40;vec&#40;res.beta&#41;&#41;
-forest&#40;vec&#40;res.beta&#41;&#91;o&#93;; sei &#61; vec&#40;res.se&#41;&#91;o&#93;, slab &#61; trts&#91;o&#93;, header &#61; &#91;&quot;Treatment&quot;, &quot;Difference from placebo &#91;95&#37; CI&#93;&quot;&#93;,
-       xlab &#61; &quot;Mean difference in HbA1c &#40;percentage points&#41;&quot;, file &#61; &quot;forest_Julia.png&quot;&#41;</code></pre>
+fp &#61; forest&#40;vec&#40;res.beta&#41;&#91;o&#93;; sei &#61; vec&#40;res.se&#41;&#91;o&#93;, slab &#61; trts&#91;o&#93;, header &#61; &#91;&quot;Treatment&quot;, &quot;Difference from placebo &#91;95&#37; CI&#93;&quot;&#93;,
+            xlab &#61; &quot;Mean difference in HbA1c &#40;percentage points&#41;&quot;, draw &#61; false&#41;
+Metafor.render_trace&#40;fp.trace; file &#61; &quot;forest_Julia.png&quot;, size &#61; &#40;850, 550&#41;&#41;   # 8.5 x 5.5 inch canvas &#40;100 units per inch&#41;, as the R figure</code></pre>
+<p>In Julia <code>to_wide</code> and <code>contrmat</code> return the package&#39;s own small table and matrix types; the snippet turns them into a DataFrames.jl DataFrame straight away and carries on with the usual Julia idioms.</p>
 <h2 id="results">Results</h2>
 <p>Every drug lowers HbA1c compared with placebo. The largest average reduction is for rosiglitazone &#40;-1.23 percentage points, 95&#37; interval -1.48 to -0.99&#41;, followed closely by pioglitazone &#40;-1.13&#41;. The heterogeneity variance is 0.0999 &#40;a standard deviation of 0.32 percentage points between trials of the same comparison&#41;.</p>
 <h3>Output</h3>

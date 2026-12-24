@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,14 +75,14 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="../plots.html">Plots</a> / Forest plot in a RevMan-like layout</p><h1>Forest plot in a RevMan-like layout</h1><p class="check-badge">Checked against R metafor 5.3-4: 35 values, largest difference 4.3e-14 (tolerance 1.0e-6). <a href="../r-check/plots/forest-plot-revman.html">Details</a></p><p class="small r-link-line">Wolfgang Viechtbauer's page for this plot: <a href="https://www.metafor-project.org/doku.php/plots:forest_plot_revman">metafor project site</a>.</p><h2 id="description">Description</h2>
-<p>Systematic reviews written with the Cochrane software RevMan usually show each trial on one row: the number of events and participants in each arm, a square sized by the trial&#39;s weight, the odds ratio with its confidence interval, and a diamond for the pooled result. This page builds that kind of figure with <code>forest</code>, from one small made-up data set: eight trials of a binary outcome &#40;events out of group size, treatment and control arm&#41;. The data are invented for this page, describe no real trial, and are stored in <code>trials.csv</code> &#40;written by <code>make_data.R</code>&#41;. Trial E has no events in either arm; such a trial carries no information about an odds ratio, so <code>escalc&#40;..., drop00 &#61; TRUE&#41;</code> sets its effect size to missing and the model is fitted to the other seven.</p>
+<p>Systematic reviews written with the Cochrane software RevMan usually show each trial on one row: the number of events and participants in each arm, a square sized by the trial&#39;s weight, the odds ratio with its confidence interval, and a diamond for the pooled result. This page builds that kind of figure with <code>forest</code>, from one small made-up data set: eight trials of a binary outcome &#40;events out of group size, treatment and control arm&#41;. The data are invented for this page, describe no real trial, and are stored in <code>trials.csv</code>. Trial E has no events in either arm; such a trial carries no information about an odds ratio, so <code>escalc&#40;..., drop00 &#61; TRUE&#41;</code> sets its effect size to missing and the model is fitted to the other seven.</p>
 <p>The pooled result is a random-effects model with the DerSimonian-Laird estimator of the between-trial variance, as in many RevMan reviews. The layout uses only options of <code>forest</code>: count columns through <code>ilab</code>, weights through <code>showweights</code>, a log-scaled axis labelled in odds ratios through <code>atransf</code> and <code>at</code>, and column headings through <code>header</code>.</p>
 <h2 id="steps">Steps</h2>
 <ol>
@@ -96,6 +96,8 @@
 </li>
 </ol>
 <h3>Code</h3>
+<p>Data file for this code, to save in your working directory: <a href="../data/trials.csv" download><code>trials.csv</code></a></p>
+<p class="data-file">Download <a href="../assets/data/plots-forest-plot-revman/trials.csv" download>trials.csv</a> and save it in the folder you run the code from.</p>
 <pre class="code"><code class="language-julia"># Forest plot in a RevMan-like layout: counts, weights and odds ratios beside the squares
 using Metafor
 using Metafor: forest_trace, render_trace, Recorder, text&#33;
@@ -139,7 +141,7 @@ render_trace&#40;rec.calls; file &#61; &quot;forest_Julia.png&quot;, size &#61; 
 <h3>Trial-level quantities &#40;seven trials&#41;</h3>
 <table class="ref"><tr><th align="right">Trial-level quantities &#40;seven trials&#41;</th><th align="right">Julia</th></tr><tr><td align="right">Trial A: log odds ratio</td><td align="right">-0.74444</td></tr><tr><td align="right">Trial A: sampling variance</td><td align="right">0.180482</td></tr><tr><td align="right">Trial A: weight &#40;percent&#41;</td><td align="right">15.5919</td></tr><tr><td align="right">Trial B: log odds ratio</td><td align="right">-2.02815</td></tr><tr><td align="right">Trial B: sampling variance</td><td align="right">0.642982</td></tr><tr><td align="right">Trial B: weight &#40;percent&#41;</td><td align="right">7.91916</td></tr><tr><td align="right">Trial C: log odds ratio</td><td align="right">-0.427038</td></tr><tr><td align="right">Trial C: sampling variance</td><td align="right">0.0754027</td></tr><tr><td align="right">Trial C: weight &#40;percent&#41;</td><td align="right">19.9929</td></tr><tr><td align="right">Trial D: log odds ratio</td><td align="right">0.0870114</td></tr><tr><td align="right">Trial D: sampling variance</td><td align="right">0.753788</td></tr><tr><td align="right">Trial D: weight &#40;percent&#41;</td><td align="right">7.08399</td></tr><tr><td align="right">Trial F: log odds ratio</td><td align="right">0.834226</td></tr><tr><td align="right">Trial F: sampling variance</td><td align="right">0.153309</td></tr><tr><td align="right">Trial F: weight &#40;percent&#41;</td><td align="right">16.533</td></tr><tr><td align="right">Trial G: log odds ratio</td><td align="right">-0.741087</td></tr><tr><td align="right">Trial G: sampling variance</td><td align="right">0.236753</td></tr><tr><td align="right">Trial G: weight &#40;percent&#41;</td><td align="right">13.9477</td></tr><tr><td align="right">Trial H: log odds ratio</td><td align="right">-0.630432</td></tr><tr><td align="right">Trial H: sampling variance</td><td align="right">0.0962782</td></tr><tr><td align="right">Trial H: weight &#40;percent&#41;</td><td align="right">18.9313</td></tr></table>
 <h2 id="not-yet-available">Not yet available</h2>
-<p>Some options of these functions are not available yet in Julia. The list is under &quot;Not yet available&quot; on the <a href="../r-check/plots/forest-plot-revman.html#not-yet-available">evidence page</a>.</p>
+<p>What differs from R in the Julia version of this page, or is not available yet, is listed under &quot;Not yet available&quot; on the <a href="../r-check/plots/forest-plot-revman.html#not-yet-available">evidence page</a>.</p>
 <h2 id="how-to-read-this">How to read this</h2>
 <ul>
 <li><p><strong>Rows.</strong> Each square marks a trial&#39;s odds ratio; its size grows with the weight, and the line is the 95&#37; confidence interval.</p>

@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,13 +75,13 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
-<p class="crumb"><a href="index.html">Analysis examples</a> / Cumulative meta-analysis over time</p><h1>Cumulative meta-analysis over time</h1><p class="check-badge">Checked against R metafor 5.3-4: 18 values, largest difference 5.0e-14 (tolerance 1.0e-6). <a href="../r-check/analyses/cumulative-lau1992.html">Details</a></p><h2 id="description">Description</h2>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="crumb"><a href="index.html">Analysis examples</a> / Cumulative meta-analysis over time</p><h1>Cumulative meta-analysis over time</h1><p class="check-badge">Checked against R metafor 5.3-4: 15 values, largest difference 5.0e-14 (tolerance 1.0e-6). <a href="../r-check/analyses/cumulative-lau1992.html">Details</a></p><h2 id="description">Description</h2>
 <p>A cumulative meta-analysis asks how the pooled answer would have looked at each point in time. You line the studies up &#40;usually by publication year&#41;, pool the first one, then the first two, then the first three, and so on, and watch whether the estimate settles and when the confidence interval first leaves the line of no effect. This page does that for 33 randomised trials of intravenous streptokinase given after a myocardial infarction, and compares it with leave-one-out, which answers a different question &#40;how much does any single trial matter?&#41;. The trials were reported between 1959 and 1988; Lau and colleagues &#40;1992&#41; used them to argue that cumulating the evidence would have revealed the benefit years before the large trials of the late 1980s.</p>
 <p>The data are the <code>dat.lau1992</code> data set of Metadat.jl. Each row is one trial: <code>ai</code> and <code>n1i</code> are the deaths and the number of patients given streptokinase, <code>ci</code> and <code>n2i</code> the deaths and patients in the control group, and <code>year</code> the publication year. The first rows show the structure:</p>
 <table class="ref"><tr><th align="right">trial</th><th align="right">year</th><th align="right">ai</th><th align="right">n1i</th><th align="right">ci</th><th align="right">n2i</th></tr><tr><td align="right">Fletcher</td><td align="right">1959</td><td align="right">1</td><td align="right">12</td><td align="right">4</td><td align="right">11</td></tr><tr><td align="right">Dewar</td><td align="right">1963</td><td align="right">4</td><td align="right">21</td><td align="right">7</td><td align="right">21</td></tr><tr><td align="right">European 1</td><td align="right">1969</td><td align="right">20</td><td align="right">83</td><td align="right">15</td><td align="right">84</td></tr></table>
@@ -101,7 +101,7 @@
 </li>
 </ol>
 <h3>Code</h3>
-<pre class="code"><code class="language-julia"># Cumulative meta-analysis of 33 trials of intravenous streptokinase after myocardial infarction
+<p class="note metadat-note">Examples that begin with <code>using Metafor, Metadat</code> take their data from Metadat, a separate package that is not public yet. Until it is, call <code>load_dataset("dat.bcg")</code> from Metafor instead of <code>Metadat.dat_bcg()</code>, and so on for the other names. It returns the same values for 110 of the 114 data sets; dat.lim2014, dat.maire2019, dat.metap and dat.moura2021 come as a NamedTuple of tables, the others as a data frame. Whole numbers come as decimals, so years and counts can print as 1948.0.</p><pre class="code"><code class="language-julia"># Cumulative meta-analysis of 33 trials of intravenous streptokinase after myocardial infarction
 using Metafor, Metadat
 
 d &#61; Metadat.dat_lau1992&#40;&#41;
@@ -151,6 +151,28 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 <p>The first figure is the cumulative forest plot drawn by <code>forest</code> for a <code>cumul</code> result: the first row is the first trial alone, and every later row is the pooled estimate after adding that trial. The second is a plain line plot of the estimate after each publication year with its 95&#37; band, written for this page with CairoMakie.</p>
 <p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-cumulative-lau1992/fig1_cumulative-lau1992_Julia.png" alt="Cumulative forest plot of the streptokinase trials, Julia" /></p>
 <p><img style="max-width: 100%; height: auto;" src="../assets/mirror/analyses-cumulative-lau1992/fig2_cumulative-lau1992_Julia.png" alt="Cumulative risk ratio by publication year, Julia" /></p>
+<p>Each figure script continues from the code shown above for that language: run it in the same session. It writes the picture to the current folder.</p>
+<h3>Julia figure script</h3>
+<pre class="code"><code class="language-julia">using Metafor, Metadat, CairoMakie
+d &#61; Metadat.dat_lau1992&#40;&#41;
+dat &#61; escalc&#40;&quot;RR&quot;; ai &#61; d.ai, n1i &#61; d.n1i, ci &#61; d.ci, n2i &#61; d.n2i, data &#61; d&#41;
+res &#61; rma&#40;dat.yi, dat.vi; slab &#61; d.trial&#41;
+cu &#61; cumul&#40;res; order &#61; d.year&#41;
+r &#61; forest&#40;cu; xlim &#61; &#91;-5, 3&#93;, at &#61; log.&#40;&#91;0.25, 0.5, 1, 2&#93;&#41;, atransf &#61; exp, digits &#61; &#91;2, 3&#93;, cex &#61; 0.75,
+           header &#61; &#91;&quot;Trial &#40;added in year order&#41;&quot;, &quot;Risk ratio &#91;95&#37; CI&#93;&quot;&#93;, xlab &#61; &quot;Cumulative risk ratio &#40;log scale&#41;&quot;, draw &#61; false&#41;
+Metafor.render_trace&#40;r.trace; file &#61; &quot;fig1_cumulative-lau1992_Julia.png&quot;, size &#61; &#40;700, 800&#41;&#41;   # 7 x 8 inch canvas, as the R figure
+
+# Own Makie figure: the cumulative estimate after each publication year
+cy &#61; cumul&#40;res; order &#61; d.year, collapse &#61; true&#41;
+yr &#61; parse.&#40;Int, string.&#40;cy.slab&#41;&#41;
+fig &#61; Figure&#40;size &#61; &#40;700, 500&#41;&#41;
+ax &#61; Axis&#40;fig&#91;1, 1&#93;; xlabel &#61; &quot;Publication year &#40;all trials up to and including this year&#41;&quot;, ylabel &#61; &quot;Cumulative risk ratio &#40;log scale&#41;&quot;,
+          yscale &#61; log10, yticks &#61; &#40;&#91;0.05, 0.1, 0.25, 0.5, 1, 2&#93;, &#91;&quot;0.05&quot;, &quot;0.1&quot;, &quot;0.25&quot;, &quot;0.5&quot;, &quot;1&quot;, &quot;2&quot;&#93;&#41;, xgridvisible &#61; false, ygridvisible &#61; false,
+          topspinevisible &#61; false, rightspinevisible &#61; false&#41;
+band&#33;&#40;ax, yr, exp.&#40;cy.ci_lb&#41;, exp.&#40;cy.ci_ub&#41;; color &#61; &#40;:gray, 0.25&#41;&#41;
+hlines&#33;&#40;ax, &#91;1.0&#93;; color &#61; :black, linestyle &#61; :dash, linewidth &#61; 1&#41;
+scatterlines&#33;&#40;ax, yr, exp.&#40;cy.estimate&#41;; color &#61; :black, markersize &#61; 7&#41;
+save&#40;&quot;fig2_cumulative-lau1992_Julia.png&quot;, fig; px_per_unit &#61; 2&#41;</code></pre>
 <h2 id="how-to-read-this">How to read this</h2>
 <p>All 33 trials together give a risk ratio of 0.79 with I2 of 2&#37;, so very little heterogeneity is left. Adding the trials in year order, the cumulative interval lies wholly below a risk ratio of 1 from 1979 &#40;19 trials&#41; and stays there, years before the later trials of 1986 to 1988. From 1971 the point estimate stays between 0.79 and 0.89 while the interval narrows. A cumulative analysis describes the past; it is not a stopping rule, because each step tests the same accumulating data without any correction.</p>
 <p>For Wolfgang Viechtbauer&#39;s own explanations, see the <a href="https://wviechtb.github.io/metafor/reference/index.html">R metafor function reference</a>.</p>

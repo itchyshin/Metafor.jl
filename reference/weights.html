@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,50 +75,21 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Reference</a> / Function</p>
 <h1><code>weights</code></h1>
 <p class="small r-link-line">R's own page for this function: <a href="https://wviechtb.github.io/metafor/reference/weights.rma.html">weights.rma on the metafor reference site</a>.</p>
-<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.weights" href="#Metafor.weights"><code>Metafor.weights</code></a><span class="docstring-category">Function</span><a class="docstring-source" href="https://github.com/itchyshin/Metafor.jl/blob/6f996841c1a0d74a0c45f3e6196cefbc4cda176a/src/port/tr_other_rma_mv_extractor_diagnostic_methods.jl#L199-L226" title="The definition in the package source on GitHub">source</a></header><div class="docstring-body"><pre class="sig" id="julia-methods">weights(x::RmaUni; type=&quot;diagonal&quot;, na_action=&quot;na.omit&quot;)
-weights(x::TrimfillRma, args...; type=&quot;diagonal&quot;, na_action=&quot;na.omit&quot;,
-    kw...)
+<article class="docstring docstring-lead"><header class="docstring-header"><a class="docstring-binding" id="Metafor.weights" href="#Metafor.weights"><code>Metafor.weights</code></a><span class="docstring-category">Function</span><a class="docstring-source" href="https://github.com/itchyshin/Metafor.jl/blob/parity/metafor-5.3-4/src/port/tr_other_rma_mv_extractor_diagnostic_methods.jl#L199-L226" title="The definition in the package source on GitHub">source</a></header><div class="docstring-body"><pre class="sig" id="julia-methods">weights(x::RmaUni; type=&quot;diagonal&quot;, na_action=&quot;na.omit&quot;)
 weights(x::RmaMv; type=&quot;diagonal&quot;, na_action=&quot;na.omit&quot;)
 weights(x::Rma; type=&quot;diagonal&quot;, na_action=&quot;na.omit&quot;)</pre><p class="lead docstring-summary">Compute Weights for 'rma' Objects</p></div></article>
 <h2 id="description">Description</h2><p>Functions that compute the weights the estimates receive during model fitting, for fits of rma_uni, rma_mh, rma_peto, and rma_mv.</p>
 <h2 id="usage">Usage</h2><p class="small">The Julia signature is at the top of this page. R's own usage is on <a id="r-usage" href="https://wviechtb.github.io/metafor/reference/weights.rma.html#ref-usage">R's reference page</a>.</p>
-<h2 id="arguments">Arguments</h2><table class="ref args" id="arguments-table"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th><th>Description</th></tr></thead><tbody><tr><td class="argname"><code>x</code></td><td class="rname"><code>object</code></td><td class="default">(required)</td><td>a fitted model: an RmaUni, RmaMh, RmaPeto or RmaMv object. The method is not (yet) implemented for RmaGlmm objects (an error is thrown).</td></tr><tr><td class="argname"><code>type</code></td><td class="rname"><code>type</code></td><td class="default"><code>&quot;diagonal&quot;</code></td><td>character string to specify whether to return only the diagonal of the weight matrix (&quot;diagonal&quot;) or the entire weight matrix (&quot;matrix&quot;). For rma_mv fits, this can also be &quot;rowsum&quot; for 'row-sum weights' (for intercept-only models).</td></tr><tr><td class="argname"><code>args</code>, <code>kw...</code></td><td class="rname"><code>...</code></td><td class="default">(any number)</td><td>other arguments.<br><span class="small">In Julia: Further positional values are collected by the positional splat. Julia has no other arguments here; na_action is explicit.</span></td></tr><tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td><td>how studies with missing values are handled: &quot;na.omit&quot;, &quot;na.exclude&quot; (pads the result with missing values for the omitted studies), &quot;na.pass&quot; or &quot;na.fail&quot;. This replaces R's global option getOption(&quot;na.action&quot;).<br><span class="small">In Julia: Julia only.</span></td></tr></tbody></table><h3 id="arguments-by-method">Arguments of each Julia method</h3><p class="small">The arguments and defaults each method has, as written in the source code of the package. What each argument means is in the table above.</p>
-<h4>Arguments of <code>weights(x::RmaUni; ...)</code></h4>
-<table class="ref methods-args"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th></tr></thead><tbody>
-<tr><td class="argname"><code>x</code></td><td class="rname"><code>object</code></td><td class="default">(required)</td></tr>
-<tr><td class="argname"><code>type</code></td><td class="rname"><code>type</code></td><td class="default"><code>&quot;diagonal&quot;</code></td></tr>
-<tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td></tr>
-</tbody></table>
-<h4>Arguments of <code>weights(x::TrimfillRma, args...; ...)</code></h4>
-<table class="ref methods-args"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th></tr></thead><tbody>
-<tr><td class="argname"><code>x</code></td><td class="rname"><code>object</code></td><td class="default">(required)</td></tr>
-<tr><td class="argname"><code>args...</code></td><td class="rname"><code>...</code></td><td class="default">(any number)</td></tr>
-<tr><td class="argname"><code>kw...</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><em>(not applicable)</em></td></tr>
-<tr><td class="argname"><code>type</code></td><td class="rname"><code>type</code></td><td class="default"><code>&quot;diagonal&quot;</code></td></tr>
-<tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td></tr>
-</tbody></table>
-<h4>Arguments of <code>weights(x::RmaMv; ...)</code></h4>
-<table class="ref methods-args"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th></tr></thead><tbody>
-<tr><td class="argname"><code>x</code></td><td class="rname"><code>object</code></td><td class="default">(required)</td></tr>
-<tr><td class="argname"><code>type</code></td><td class="rname"><code>type</code></td><td class="default"><code>&quot;diagonal&quot;</code></td></tr>
-<tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td></tr>
-</tbody></table>
-<h4>Arguments of <code>weights(x::Rma; ...)</code></h4>
-<table class="ref methods-args"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th></tr></thead><tbody>
-<tr><td class="argname"><code>x</code></td><td class="rname"><code>object</code></td><td class="default">(required)</td></tr>
-<tr><td class="argname"><code>type</code></td><td class="rname"><code>type</code></td><td class="default"><code>&quot;diagonal&quot;</code></td></tr>
-<tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td></tr>
-</tbody></table>
-
+<h2 id="arguments">Arguments</h2><table class="ref args" id="arguments-table"><thead><tr><th>Julia argument</th><th>R argument</th><th>Default (Julia)</th><th>Description</th></tr></thead><tbody><tr><td class="argname"><code>x</code></td><td class="rname"><code>object</code></td><td class="default">(required)</td><td>a fitted model: an RmaUni, RmaMh, RmaPeto or RmaMv object. The method is not (yet) implemented for RmaGlmm objects (an error is thrown).</td></tr><tr><td class="argname"><code>type</code></td><td class="rname"><code>type</code></td><td class="default"><code>&quot;diagonal&quot;</code></td><td>character string to specify whether to return only the diagonal of the weight matrix (&quot;diagonal&quot;) or the entire weight matrix (&quot;matrix&quot;). For rma_mv fits, this can also be &quot;rowsum&quot; for 'row-sum weights' (for intercept-only models).</td></tr><tr><td class="argname"><em>(no Julia argument)</em></td><td class="rname"><code>...</code></td><td class="default"><em>(not applicable)</em></td><td>other arguments.<br><span class="small">In Julia: The Julia function takes no further keyword arguments.</span></td></tr><tr><td class="argname"><code>na_action</code></td><td class="rname"><em>(Julia only)</em></td><td class="default"><code>&quot;na.omit&quot;</code></td><td>how studies with missing values are handled: &quot;na.omit&quot;, &quot;na.exclude&quot; (pads the result with missing values for the omitted studies), &quot;na.pass&quot; or &quot;na.fail&quot;. This replaces R's global option getOption(&quot;na.action&quot;).<br><span class="small">In Julia: Julia only.</span></td></tr></tbody></table>
 <h2 id="value">Value</h2><p>Either a vector with the diagonal elements of the weight matrix or the entire weight matrix. When only the diagonal elements are returned, they are given in % (and they add up to 100%).</p><p>When the entire weight matrix is requested, this is always a diagonal matrix for rma_uni, rma_mh and rma_peto fits.</p><p>For rma_mv fits, the structure of the weight matrix depends on the model fitted (i.e., the random effects included and the variance-covariance matrix of the sampling errors) but is often more complex and not just diagonal.</p><p>For intercept-only rma_mv models, one can also take the sum over the rows in the weight matrix, which are actually the weights assigned to the estimates when estimating the model intercept. These weights can be obtained with type=&quot;rowsum&quot; (as with type=&quot;diagonal&quot;, they are also given in %). See <a href="https://www.metafor-project.org/doku.php/tips:weights_in_rma.mv_models">https://www.metafor-project.org/doku.php/tips:weights_in_rma.mv_models</a> for a discussion of this.</p>
 <h2 id="author">Author</h2><p>Wolfgang Viechtbauer (wvb@metafor-project.org, https://www.metafor-project.org).</p><p><span class="jl-note">Julia version (metafor for Julia): Shinichi Nakagawa, Yefeng Yang and Wolfgang Viechtbauer.</span></p><p class="small">Adapted from the R package metafor by Wolfgang Viechtbauer (GPL-2.0-or-later).</p>
 <h2 id="references">References</h2><ul class="refs"><li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. <a href="https://doi.org/10.18637/jss.v036.i03">https://doi.org/10.18637/jss.v036.i03</a></li><li>Viechtbauer, W. (2021). Model checking in meta-analysis. In C. H. Schmid, T. Stijnen, &amp; I. R. White (Eds.), Handbook of meta-analysis (pp. 219–254). Boca Raton, FL: CRC Press. <a href="https://doi.org/10.1201/9781315119403">https://doi.org/10.1201/9781315119403</a></li></ul>
@@ -176,7 +147,7 @@ round.(weights(res; type=&quot;matrix&quot;); digits=4)</pre>
 <dt>Matched by Julia</dt><dd>37 of 37 matched (fresh run, same inputs both sides): 35 of 35 successful R results within tolerance (largest relative gap among this function's matching cases, values with |R| &gt;= 1e-3: 2.5e-12); 2 of 2 R errors reproduced with R's exact message.</dd>
 <dt>Unmatched, measured gap</dt><dd>none</dd>
 <dt>Tolerance recorded</dt><dd>rtol 1e-9; rtol 1e-4</dd>
-<dt>Source</dt><dd><code>post-fix rerun of 16 December 2026, not blind: Julia side only, on macOS arm64 with the default R-order path (METAFOR_MV_VECLIB not set; Julia local commit 8b4bf7f), the frozen R reference, runner and comparison script of the 14 December rerun (only the path of the Julia source changed): results-jl-influence-bias.json (folder docs-wire-jl-16dec-l3b)</code></dd>
+<dt>Source</dt><dd><code>post-fix rerun of 16 December 2026, not blind: Julia side only, on macOS arm64 with the default R-order path (METAFOR_MV_VECLIB not set; Julia local commit 8b4bf7f), the frozen R reference, runner and comparison script of the 14 December rerun (only the path of the Julia source changed)</code></dd>
 </dl>
 <p class="notice">A second fresh record covers this function too: weights on rma.uni and rma.mv fits (47 of 47 matched; label Measured). Its figures are in the note below. The most cautious label of the records is the one shown for this function.</p>
 <p class="notice">A second fresh record covers this function too: weights (all model classes) (42 of 42 matched; label Measured). Its figures are in the note below. The most cautious label of the records is the one shown for this function.</p>

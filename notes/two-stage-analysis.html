@@ -23,7 +23,7 @@
 <aside class="docs-sidebar" id="docs-sidebar" aria-label="Site">
   <div class="docs-sidebar-head">
     <p class="docs-package-name"><a href="../index.html">Metafor.jl</a></p>
-    <p class="docs-version">early preview &middot; not registered</p>
+    <p class="docs-version">development version &middot; not registered</p>
     <form class="docs-search" role="search" onsubmit="return false">
       <label class="sr-only" for="docs-search-query">Search page titles and headings</label>
       <span class="docs-search-icon"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -75,14 +75,15 @@
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <p class="docs-settings-note">Generated on 2026-12-20 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
+        <p class="docs-settings-note">Generated on 2026-12-24 with Julia 1.13.4 by this site's own generator script (it does not use Documenter.jl).</p>
       </div>
     </div>
   </header>
   <main id="main" class="content">
-<p class="notice">Preview built 2026-12-20, not yet released. <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
+<p class="notice">Documentation of a development version, not a registered release (built 2026-12-24). <strong>Not verified</strong> means no comparison with R is on record; <a href="../verification.html">Verification</a> lists what was compared.</p>
 <p class="crumb"><a href="index.html">Tips and notes</a> / Two-stage analysis versus linear mixed-effects models</p><h1>Two-stage analysis versus linear mixed-effects models</h1><p class="check-badge">Checked against R metafor 5.3-4: 25 values; 5 of them differ by more than the tolerance of 1.0e-6 (largest difference 1.7e-5), and the reason is recorded in the details. <a href="../r-check/notes/two-stage-analysis.html">Details</a></p><h2 id="description">Description</h2>
 <p>Longitudinal &#40;growth curve&#41; data, in which each person is measured repeatedly over time, are usually analysed with a linear mixed-effects model with a random intercept and a random slope for every person. The same information can be summarised in two stages: first fit a straight line to each person&#39;s own data, then combine the intercepts and slopes of all persons in a second step that respects their sampling errors. That second step is a multivariate meta-analysis, which <code>rma.mv&#40;&#41;</code> fits with a block-diagonal sampling covariance matrix built by <code>bldiag&#40;&#41;</code>. This page runs both routes on the same data, and sets the results side by side.</p>
+<p>The data are simulated for this page: 24 subjects, each measured at four time points &#40;0, 2, 4 and 6 years after baseline&#41;, with average intercept 22, average slope 0.6, SD of the true intercepts 2.0, SD of the true slopes 0.25, correlation 0.2 between them and residual SD 1.3.</p>
 <h2 id="steps">Steps</h2>
 <ol>
 <li><p>One-stage route: fit the mixed-effects model with random intercepts and slopes by REML.</p>
@@ -97,6 +98,8 @@
 </li>
 </ol>
 <h3>Code</h3>
+<p>Data file for this code, to save in your working directory: <a href="../data/growth.csv" download><code>growth.csv</code></a></p>
+<p class="note">This code also needs MixedModels and CSV: <code>using Pkg; Pkg.add([&quot;MixedModels&quot;, &quot;CSV&quot;])</code>.</p><p class="data-file">Download <a href="../assets/data/tips-two-stage-analysis/growth.csv" download>growth.csv</a> and save it in the folder you run the code from.</p>
 <pre class="code"><code class="language-julia"># Two-stage analysis versus a linear mixed-effects model for longitudinal data &#40;simulated growth data&#41;
 using Metafor, MixedModels, DataFrames, CSV, LinearAlgebra, Statistics
 
@@ -127,19 +130,14 @@ fit_ts
 
 # Residual SD as seen from stage 1: root of the average within-subject residual variance
 sqrt&#40;mean&#40;s2_all&#41;&#41;</code></pre>
-<p>In Julia the structure option is spelled <code>struct_</code>, because <code>struct</code> is a reserved word of the language.</p>
-<h3>Julia figure script</h3>
+<p>In Julia the structure option is spelled <code>struct_</code>, because <code>struct</code> is a reserved word of the language. The figure code below continues the Julia code above and uses its fitted models.</p>
+<h3>Julia figure</h3>
 <pre class="code"><code class="language-julia"># Figure: subject profiles with the average line from the mixed-effects model and from the two-stage analysis.
-# Run in a separate session from the model script &#40;the plotting package and the mixed-model package live in different environments&#41;.
-using CairoMakie, DelimitedFiles
+# Continues the code above &#40;it uses growth, fit_lme and fit_ts&#41;.
+using CairoMakie
 
-raw &#61; readdlm&#40;&quot;growth.csv&quot;, &#39;,&#39;, skipstart &#61; 1&#41;
-subj, age, y &#61; String.&#40;raw&#91;:, 1&#93;&#41;, Float64.&#40;raw&#91;:, 2&#93;&#41;, Float64.&#40;raw&#91;:, 3&#93;&#41;
-
-# Coefficients saved by two-stage.jl
-txt &#61; read&#40;&quot;results_Julia.json&quot;, String&#41;
-getvec&#40;key&#41; &#61; parse.&#40;Float64, split&#40;match&#40;Regex&#40;&quot;\&quot;&#36;key\&quot;:\\s*\\&#91;&#40;&#91;^\\&#93;&#93;*&#41;\\&#93;&quot;&#41;, txt&#41;.captures&#91;1&#93;, &quot;,&quot;&#41;&#41;
-fe, cf &#61; getvec&#40;&quot;lme_beta&quot;&#41;, getvec&#40;&quot;ts_beta&quot;&#41;
+fe, cf &#61; fixef&#40;fit_lme&#41;, fit_ts.beta        # intercept and slope of the two average lines
+subj, age, y &#61; growth.subject, Float64.&#40;growth.age&#41;, Float64.&#40;growth.y&#41;
 
 fig &#61; Figure&#40;size &#61; &#40;700, 450&#41;&#41;
 ax &#61; Axis&#40;fig&#91;1, 1&#93;, xlabel &#61; &quot;Time &#40;years since baseline&#41;&quot;, ylabel &#61; &quot;Outcome &#40;mm&#41;&quot;&#41;
@@ -148,28 +146,32 @@ for s in unique&#40;subj&#41;
     lines&#33;&#40;ax, age&#91;i&#93;, y&#91;i&#93;, color &#61; :gray70, linewidth &#61; 1&#41;
 end
 xs &#61; &#91;0.0, 6.0&#93;
-l0 &#61; lines&#33;&#40;ax, &#91;NaN&#93;, &#91;NaN&#93;, color &#61; :gray70, linewidth &#61; 1, label &#61; &quot;Subjects&quot;&#41;
-l1 &#61; lines&#33;&#40;ax, xs, fe&#91;1&#93; .&#43; fe&#91;2&#93; .* xs, color &#61; :black, linewidth &#61; 3, label &#61; &quot;Mixed-effects model&quot;&#41;
-l2 &#61; lines&#33;&#40;ax, xs, cf&#91;1&#93; .&#43; cf&#91;2&#93; .* xs, color &#61; :firebrick, linewidth &#61; 3, linestyle &#61; :dash, label &#61; &quot;Two-stage analysis&quot;&#41;
+lines&#33;&#40;ax, &#91;NaN&#93;, &#91;NaN&#93;, color &#61; :gray70, linewidth &#61; 1, label &#61; &quot;Subjects&quot;&#41;
+lines&#33;&#40;ax, xs, fe&#91;1&#93; .&#43; fe&#91;2&#93; .* xs, color &#61; :black, linewidth &#61; 3, label &#61; &quot;Mixed-effects model&quot;&#41;
+lines&#33;&#40;ax, xs, cf&#91;1&#93; .&#43; cf&#91;2&#93; .* xs, color &#61; :firebrick, linewidth &#61; 3, linestyle &#61; :dash, label &#61; &quot;Two-stage analysis&quot;&#41;
 axislegend&#40;ax, position &#61; :lt, framevisible &#61; false&#41;
-save&#40;&quot;two-stage_Julia.png&quot;, fig; px_per_unit &#61; 2&#41;
-println&#40;&quot;ok&quot;&#41;</code></pre>
+save&#40;&quot;two-stage_Julia.png&quot;, fig; px_per_unit &#61; 2&#41;</code></pre>
 <h2 id="results">Results</h2>
 <h3>Output</h3>
 <p>The output below is what the code above prints, in order. Where the code only stores a fitted model or result object, the output also shows it &#40;what <code>show</code> prints&#41;, under a line with its name. Very long results are left out.</p>
 <pre class="code"><code>Linear mixed model fit by REML
  y ~ 1 &#43; age &#43; &#40;1 &#43; age | subject&#41;
- REML criterion at convergence: 408.8620035972917
+ REML criterion at convergence: 408.8620035755122
 
 Variance components:
             Column   Variance Std.Dev.   Corr.
-subject  &#40;Intercept&#41;  3.256486 1.804574
-         age          0.082888 0.287903 &#43;0.29
-Residual              2.050348 1.431904
+subject  &#40;Intercept&#41;  3.256358 1.804538
+         age          0.082886 0.287899 &#43;0.29
+Residual              2.050368 1.431911
  Number of obs: 96; levels of grouping factors: 24
 
-  Fixed-effects parameters:
-StatsBase.CoefTable&#40;Any&#91;&#91;22.057541666666445, 0.5566874999999957&#93;, &#91;0.4421410796267042, 0.08789333860142409&#93;, &#91;49.88801693181152, 6.3336711161291115&#93;, &#91;0.0, 2.39395528816838e-10&#93;&#93;, &#91;&quot;Coef.&quot;, &quot;Std. Error&quot;, &quot;z&quot;, &quot;Pr&#40;&gt;|z|&#41;&quot;&#93;, &#91;&quot;&#40;Intercept&#41;&quot;, &quot;age&quot;&#93;, 4, 3&#41;
+Fixed-effects parameters:
+───────────────────────────────────────────────────
+                 Coef.  Std. Error      z  Pr&#40;&gt;|z|&#41;
+───────────────────────────────────────────────────
+&#40;Intercept&#41;  22.0575      0.442136  49.89    &lt;1e-99
+age           0.556687    0.087893   6.33    &lt;1e-09
+───────────────────────────────────────────────────
 
 # fit_ts
 
