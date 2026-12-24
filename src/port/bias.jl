@@ -2299,5 +2299,5 @@ end
 # R: regtest(x, vi), ranktest(x, vi), fsn(x, vi), tes(x, vi), hettest(x, vi): the sampling variances may be given as the
 # second positional argument, as in R
 for f in (:regtest, :ranktest, :fsn, :tes, :hettest)
-    @eval $f(x::AbstractVector{<:Real}, vi::AbstractVector{<:Real}; kw...) = $f(x; vi=vi, kw...)
+    @eval $f(x::AbstractVector{<:Union{Missing,Real}}, vi::AbstractVector{<:Union{Missing,Real}}; kw...) = $f(x; vi=vi, kw...)
 end
