@@ -1666,6 +1666,7 @@ _argframe(a) = a
 _argframe(a::Escalc) = _asframe(a)
 _argframe(a::_PM.HelperFrame) = _ef(_PM.es_frame(copy(a)), copy(a.cls))
 _argframe(a::_PM.Reshape.RFrame) = _ef(_PM.es_frame(a), ["data.frame"])
+_argframe(a::DataFrames.DataFrame) = _ef(_PM.es_frame(a), ["data.frame"])
 
 Base.show(io::IO, ::MIME"text/plain", x::Escalc; kwargs...) = print_escalc(io, x; kwargs...)
 Base.show(io::IO, x::Escalc) = print_escalc(io, x)
