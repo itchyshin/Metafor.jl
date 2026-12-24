@@ -85,7 +85,7 @@ function vif(x::RmaGlmm; btt=nothing, table::Bool=false, reestimate::Bool=false,
 end
 
 formula(x::RmaGlmm) = x.formula_mods === nothing ? nothing : deparse_formula(x.formula_mods)    # R: the deparsed formula, "~ablat"
-model_matrix(x::RmaGlmm) = x.X
+model_matrix(x::RmaGlmm) = copy(x.X)     # changing the result must not change the fit
 se(x::RmaGlmm; type=nothing) = NamedVec(copy(x.coefnames), copy(x.se))   # R: named by the coefficient names
 
 # R: residuals.rma(); only type = "response" exists for rma.glmm

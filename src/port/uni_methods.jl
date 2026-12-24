@@ -1780,6 +1780,15 @@ for f in (:isnan, :isinf, :isfinite, :signbit)
     @eval Base.$f(x::LogLik) = $f(x.value)
 end
 Base.hash(x::LogLik, h::UInt) = hash(x.value, h)
+# what worked while logLik() gave a plain Float64: rounding (also to an integer type), sign() and the like
+Base.round(x::LogLik, r::RoundingMode) = round(x.value, r)
+Base.Int(x::LogLik) = Int(x.value)
+Base.isinteger(x::LogLik) = isinteger(x.value)
+Base.sign(x::LogLik) = sign(x.value)
+for f in (:zero, :one)
+    @eval Base.$f(::Type{LogLik}) = $f(Float64)
+    @eval Base.$f(::LogLik) = $f(Float64)
+end
 Base.rtoldefault(::Type{LogLik}) = Base.rtoldefault(Float64)
 Base.show(io::IO, x::LogLik) = show(io, x.value)
 Base.show(io::IO, ::MIME"text/plain", x::LogLik) = print(io, "'log Lik.' ", _r_as_character(round(x.value; sigdigits=7)), " (df=", x.df, ")")
